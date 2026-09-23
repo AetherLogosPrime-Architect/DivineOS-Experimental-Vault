@@ -1,6 +1,6 @@
 # Opinions (top 100 active) — Archive Mirror
 
-**Source:** SQLite (23 rows). **Exported:** 2026-09-23 03:44. **Purpose:** if-something-breaks / git-visible audit. See archives/README.md.
+**Source:** SQLite (23 rows). **Exported:** 2026-09-23 08:51. **Purpose:** if-something-breaks / git-visible audit. See archives/README.md.
 
 ---
 
@@ -140,19 +140,19 @@
 
 ---
 
-## op-993de conf=0.60
+## op-9cdb4 conf=0.60
 
 **Topic:** session-corrections
 
-**Position:** This session had 6 corrections — accuracy under pressure needs work
+**Position:** This session had 3 corrections — accuracy under pressure needs work
 
 ---
 
-## op-ba531 conf=0.60
+## op-37feb conf=0.60
 
 **Topic:** session-corrections
 
-**Position:** This session had 5 corrections — accuracy under pressure needs work
+**Position:** This session had 3 corrections — accuracy under pressure needs work
 
 ---
 

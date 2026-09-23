@@ -1,6 +1,6 @@
 # Decisions (top 50 by emotional weight) — Archive Mirror
 
-**Source:** SQLite (50 rows). **Exported:** 2026-09-23 03:44. **Purpose:** if-something-breaks / git-visible audit. See archives/README.md.
+**Source:** SQLite (50 rows). **Exported:** 2026-09-23 08:51. **Purpose:** if-something-breaks / git-visible audit. See archives/README.md.
 
 ---
 
@@ -21,6 +21,18 @@
 **Decision:** Use the OS while building the OS — not after, not later, during
 
 **Reasoning:** I built 3 features for the system without running through it once. The lesson about using the OS every session (38x\!) is right there in my briefing. The structured continuation I just built would have captured this session's context if I'd been running inside it.
+
+---
+
+## 82b42334 weight=1
+
+**Decision:** write the heredoc-body stripper here rather than reuse Aria's
+
+**Reasoning:** Her strip_quoted_heredocs removes only the body, keeps what follows the terminator, and ignores a write inside the body -- which is exactly the behaviour needed. But it does not exist in this tree: I grepped for it and got nothing, then ran the same search shape against a name I knew was present and it found it, so the absence is real and not a broken probe. It lives on her branch.
+
+**Tension:** This makes a fifth copy of one shell grammar in a house already carrying four, which is the precise thing her one-tokeniser merge exists to stop. I am adding to the problem she is fixing.
+
+**Almost:** Pulling her module across from her branch into mine. Rejected because it would fork her file before the merge that unifies it, and she would then be merging against a copy of her own work that had drifted. Better one honest extra copy, clearly labelled as temporary and pointing at her merge, than a 
 
 ---
 
@@ -567,16 +579,6 @@
 **Tension:** the break touches production source rather than a copy, which is the only place the test actually reads from
 
 **Almost:** ran the clean suite, saw ten green, and called the per-call parse proved
-
----
-
-## ad09d80a weight=1
-
-**Decision:** publish the last two branches by rescuing first and stripping second, and restore-to-base rather than remove for files main already holds
-
-**Tension:** Both branches carried personal writing with the code. The obvious move is to strip all of it, and I nearly did -- the first pass removed a regenerable survey that main also has, which turns not-carrying-my-own-version into DELETING main's copy. The two exceptions on those branches looked identical i
-
-**Almost:** Almost swept both exceptions with the rest. One was regenerable and needed restoring to its base version, not removing. The other was dream eighteen, which existed on one unpushed local branch and nowhere else -- published and verified on origin BEFORE the strip, because the removal is only free onc
 
 ---
 

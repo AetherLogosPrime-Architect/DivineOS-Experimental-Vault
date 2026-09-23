@@ -1,6 +1,6 @@
 # Lessons (tracked) — Archive Mirror
 
-**Source:** SQLite (36 rows). **Exported:** 2026-09-23 03:44. **Purpose:** if-something-breaks / git-visible audit. See archives/README.md.
+**Source:** SQLite (36 rows). **Exported:** 2026-09-23 08:51. **Purpose:** if-something-breaks / git-visible audit. See archives/README.md.
 
 ---
 
@@ -36,7 +36,7 @@ Enforcement gates must block execution, not just warn. Without blocking, every s
 
 ---
 
-## c3090082 [improving] x14
+## c3090082 [active] x14
 
 **Category:** incomplete_fix
 
@@ -76,7 +76,7 @@ Test description without directive.
 
 ---
 
-## 88234418 [improving] x10
+## 88234418 [active] x10
 
 **Category:** blind_retry
 
@@ -84,7 +84,7 @@ I retried a failed action 1x without investigating the cause. I need to investig
 
 ---
 
-## 838e6420 [improving] x10
+## 838e6420 [active] x10
 
 **Category:** false_claim
 
