@@ -117,7 +117,7 @@ def add_goal(text: str, original_words: str = "") -> None:
     if not text.strip():
         return
     path = _ensure_hud_dir() / "active_goals.json"
-    goals: list[dict[str, str]] = []
+    goals: list[dict[str, Any]] = []
     if path.exists():
         try:
             goals = json.loads(path.read_text(encoding="utf-8"))

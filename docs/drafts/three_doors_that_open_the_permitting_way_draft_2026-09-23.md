@@ -85,6 +85,41 @@ in the result for its answer to live. And if it turns out there is a reason it
 was left unwired, that reason written down where the next person finds it,
 because an unexplained orphan invites exactly one more of these.
 
+## What the first fix then found, which is worse than what it fixed
+
+Written after doing it, because the finding does not belong only in a commit.
+
+With the predicate repaired, the checker immediately reported a door it could
+not conclude about. Chasing that turned up the real fault: the runner invoked
+the shell by bare name, and on this machine that resolves to a stub which
+cannot execute the script at all. It died instantly with no output — and the
+old predicate read that as a refusal.
+
+So the checker was not merely mis-grading doors. It had never reached a single
+one of them, and was reporting the failure-to-launch as the door holding firm.
+Fixing only the predicate would have left every verdict just as wrong, in a
+differently-spelled way.
+
+That is the thing to carry: the first repair's value was not the repair. It was
+that a truthful *unknown* is loud enough to investigate, and a false *pass* is
+not. The unknown is what led to the real defect within minutes.
+
+## Two findings this draft ran into on its way here
+
+Not part of the fix; recorded where they happened so they are not lost.
+
+**The doorman reads the wrong tree.** Its drafts directory is derived from
+where the installed code lives, so with the work in a worktree it looked in the
+main checkout, found nothing, and reported that no draft had been written while
+the draft sat finished on disk. Exactly the defect PR 540 repairs for the
+instruments index: a path taken from where the module is rather than from where
+the work is.
+
+**And its own station-one remedy is refused on a directory target.** Copying a
+draft *into* the drafts directory is blocked, while writing a named file under
+the same directory is allowed. The gate telling me to write a draft will not
+let me put one there by every route.
+
 ## What I am not doing
 
 Aria also found a cost defect: one edit owes a doorman walk, a council log and
