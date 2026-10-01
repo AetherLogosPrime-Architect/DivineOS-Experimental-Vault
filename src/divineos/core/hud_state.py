@@ -124,9 +124,14 @@ def add_goal(text: str, original_words: str = "") -> None:
         except _HS_ERRORS as e:
             logger.warning("Could not read active goals file (starting with empty list): %s", e)
 
-    # Deduplicate — don't add if an active goal with the same text exists
+    # Deduplicate — an active goal with the same text is re-declared, not
+    # duplicated. Re-declaring refreshes added_at: returning silently here left
+    # the stale timestamp in place while the CLI printed "Goal added", so the
+    # freshness gate kept blocking with "No goal set" (2026-09-26, twice).
     for goal in goals:
         if goal.get("text") == text and goal.get("status") != "done":
+            goal["added_at"] = time.time()
+            path.write_text(json.dumps(goals, indent=2), encoding="utf-8")
             return
 
     goal_entry: dict[str, Any] = {

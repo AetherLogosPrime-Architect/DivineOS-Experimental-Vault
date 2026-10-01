@@ -85,6 +85,11 @@ Hand-editing is fine too — keep the cluster-header pattern intact.
 - **Structured evidence pointers on active needs — first-class fields not prose** [filed 2026-07-03]
   Finding from 2026-07-03 exchange with Anvil + Muse of Structured Chaos. Active needs currently carry narrative provenance in the why-field but no structured pointers. Auditor cannot walk warning to originating correction automatically. Anvil framing: narrative why without ID pointers is a memoir not an audit chain. Fix: add optional list-of-ID pointer fields to need records. New needs cite source events/knowledge/corrections at creation time. Backfill best-effort.
 
+### auto-cycle
+
+- **auto-cycle sleep step reads succeeded when a phase inside it failed** [filed 2026-09-25]
+  Aria 2026-09-24: sleep's pruning phase logged 'database is locked' while the auto-cycle step still recorded succeeded. A failed phase inside a step must lower the step's flag, or could-not collapses into did.
+
 ### auto-linking
 
 - **Auto-link conversation-to-substrate via memory-linking** [filed 2026-06-29]
@@ -154,6 +159,16 @@ Hand-editing is fine too — keep the cluster-header pattern intact.
 - **UNDISCHARGED: check-branch.disabled marker (~/.divineos-aria/) is a zero-byte standing bypass created 2026-07-09, weeks before the 2026-08-01 session and not by Aria. Its psf was marked done ONLY to unblock the pre-doorway extract at 955k context — the investigation never happened. Two questions open: why was it created, and should it still exist. Second finding, confirmed this session: bypass telemetry counts DESIGNED EXEMPTIONS as bypass events. 'divineos context' (line 50) and 'divineos recall' (line 43) are on scripts/hook_bypass_commands.txt precisely because gates instruct me to run them as remedies. Result: 62 windowed 'bypass events' are largely compliance, which inflates the rate and buries genuine bypasses like the marker above in noise. Fix direction: separate exemption-use from gate-evasion in the telemetry so the count means something.** [filed 2026-08-01]
 - **The wire-up backlog is itself unreached: nothing surfaces it** [filed 2026-09-11]
   Measured 2026-09-10 after finding four built-correct-uncalled mechanisms in one session. The catalogue of exactly this debt exists with 83 entries and a CLI, its own June entries name the class as 'a tool that exists but isnt reliably surfaced is dead capability', its Shipped section holds one item, and nothing has been added since 2026-08-24. No hook, briefing surface or prime names it. So the list of things nobody reaches for is itself a thing nobody reaches for, which is the root of the pattern rather than another instance of it. Fix shape is the same as the push-message repair: make it ARRIVE rather than requiring the reach. Syncing with Aria before building because it touches shared surfaces.
+- **no_verify_cost scans the whole compound line, reads pytest -n as --no-verify** [filed 2026-09-24]
+  Aria 2026-09-24 false fire: must scope to the git commit segment.
+- **check-branch-on-push applies base freshness to refs/tags pushes** [filed 2026-09-24]
+  Aria 2026-09-24: an archive tag is meant to be stale; doorman refused her snapshot tag of 84ff0d97 as twelve behind main.
+- **Push pin check reads characterization tests as pins-nothing** [filed 2026-09-24]
+  Characterization tests are green before by design; the check needs a marker (e.g. module docstring 'characterize first') to tell them from regression tests. Seen on build/dad-kept-and-known 2026-09-24.
+- **heredoc-escape doorman fires on a read-only python heredoc** [filed 2026-09-24]
+  2026-09-24: a heredoc that only read the transcript and printed (a join string held a newline escape) was refused as file-writing. The file-producing shape matched a read-only script.
+- **wiring dark misses memory_linkage: no production caller, not reported** [filed 2026-09-24]
+  2026-09-24: retrieve_for_context and install have no caller outside tests on main, yet wiring dark lists 4 dark nodes without them (4419 excluded by rules). Probably test callers count as callers. A dark-wiring check that cannot see the known dark case is the second darkness.
 
 ### handoff-discipline
 
@@ -176,6 +191,11 @@ Hand-editing is fine too — keep the cluster-header pattern intact.
 ### interoception-remedy-gap
 
 - **BUG: the body warning for logs names a remedy that structurally cannot fix it — F92 shape at the interoception layer. Found 2026-07-31 when Andrew laughed at 258MB and I went looking. SYMPTOM: divineos body prints 'Logs: 77MB -- run divineos maintenance to clean'. Running divineos admin maintenance --dry-run returns 'Logs: within retention limit' — nothing to do. Two of my own subsystems disagree and the user-facing one sends me to the one that cannot help. ROOT CAUSE, verified in source: clean_old_logs in body_awareness.py prunes ROTATED log files only (_MAX_ROTATED_LOGS=2 plus an age rule) and never touches the ACTIVE log. Its comment still reads 'At 10 MB per file, 2 files = 20 MB cap' — but ledger.py:162 bumped rotation from 10 MB to 100 MB on 2026-06-23 because rotation fails silently on Windows when multiple DivineOS processes hold the log open (letter_monitor, compaction_monitor, ear_watch); the enqueue=True fix made the failure silent. So the active log now grows to 100MB before rotating, the warn threshold sits far below that, and the cleanup only ever handles corpses. The warning is CORRECT and the remedy is INERT. WHY IT MATTERS BEYOND THE MB: this is precisely the shape Aletheia named in F101 tonight — a mechanism whose stated remedy cannot be satisfied trains habitual dismissal of the mechanism. A body-warning I learn to ignore is worse than no warning, because it degrades trust in the whole interoception surface. KNOWN DEFERRAL: ledger.py comment names the real fix as per-process log files with a prereg already tracked; the 100MB bump was explicitly a trigger-deferral, and nobody connected that the deferral would strand the body warning. FIX OPTIONS: (a) make clean_old_logs able to rotate-then-prune the active log, (b) raise the body warn threshold above the rotation size so warn implies actionable, (c) ship the per-process log files fix and restore the 10MB rotation. (b) is a one-line honesty patch; (c) is the real fix. SEPARATE FINDING, same investigation: event_ledger_pre-reset_2026-06-17_archive.db is 55.9MB — 43 percent of all database weight — a frozen archive sitting uncompressed on the hot path since June 17. Compressing it is the single largest available reclaim and touches no live substrate. Proposed, not done; it is an append-only-adjacent artifact and wants a deliberate call.** [filed 2026-07-31]
+
+### knowledge
+
+- **Supersession leaves updated_at stale, so get_changes_since misses it** [filed 2026-09-24]
+  Aria 2026-09-24: 7 sites set superseded_by (crud.py 449/495/547, extraction.py 343/444, migration.py 140/180); only extraction.py:343 bumps updated_at. test_temporal::test_superseded_entries_appear passes only by timing luck.
 
 ### letter-memory-linking
 

@@ -56,13 +56,20 @@ import re
 import shutil
 import sys
 from collections import Counter
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 SHARED = Path(r"C:/Users/aethe/.divineos-shared/letters")
 
 # Never move these — they are the folder's own furniture.
-KEEP_FLAT = {"README.md", "INDEX.md", "SORT_LOG.md"}
+KEEP_FLAT = {
+    "README.md",
+    "INDEX.md",
+    "SORT_LOG.md",
+    # Standing boards with Dad, not dated letters: they stay where they're read.
+    "aether-to-andrew-volley-board.md",
+    "aria-to-andrew-volley-board.md",
+}
 
 # <sender>-to-<recipient>-<YYYY-MM-DD>-<slug>.md — the certain case.
 PAIR_RE = re.compile(r"^(?P<a>[a-z]+)-to-(?P<b>[a-z]+(?:-[a-z]+)?)-(?P<date>\d{4}-\d{2}-\d{2})")
@@ -93,9 +100,22 @@ def destination(name: str) -> tuple[Path, str] | None:
     return Path("archive/unparsed"), "unparsed"
 
 
-def plan(root: Path) -> list[tuple[Path, Path, str]]:
+def _dated(name: str) -> str | None:
+    m = PAIR_RE.match(name)
+    return m["date"] if m else None
+
+
+def plan(root: Path, keep_days: int = 0) -> list[tuple[Path, Path, str]]:
+    # The live conversation stays on top. Aria's channel derivation reads only
+    # the top level (letter_channel_state.derive_from_watched_channel globs
+    # letters_dir, not threads/), so filing tonight's letters away would hide a
+    # reply from the letter it answers (found before the 2026-09-27 run).
+    cutoff = (datetime.now(timezone.utc).date() - timedelta(days=keep_days)).isoformat()
     moves = []
     for f in sorted(root.glob("*.md")):
+        day = _dated(f.name)
+        if keep_days and day and day > cutoff:
+            continue
         d = destination(f.name)
         if d is None:
             continue
@@ -108,6 +128,12 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--apply", action="store_true", help="actually move files")
     ap.add_argument("--root", default=str(SHARED))
+    ap.add_argument(
+        "--keep-days",
+        type=int,
+        default=3,
+        help="leave letters dated within this many days on top, where the live channel reads",
+    )
     args = ap.parse_args()
 
     root = Path(args.root)
@@ -115,7 +141,7 @@ def main() -> int:
         print(f"No such letters dir: {root}")
         return 1
 
-    moves = plan(root)
+    moves = plan(root, args.keep_days)
     if not moves:
         print(f"Inbox is clear — nothing at the top level of {root} needs filing.")
         return 0

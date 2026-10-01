@@ -593,3 +593,25 @@ def test_every_required_station_has_a_remedy_and_a_plain_sentence() -> None:
     for station in doorman.REQUIRED_BEFORE_BUILD:
         assert doorman._PLAIN.get(station), f"{station} refuses without saying what is missing"
         assert doorman._HOW.get(station), f"{station} refuses without saying what to do"
+
+
+def test_every_option_the_how_text_names_exists_on_the_real_command():
+    """The council-walk text said `walk apply <id> --lens L`; --lens never existed,
+    and Aria followed it into eight failed applies (2026-09-27). A door that
+    teaches a wrong key is worse than one that says nothing."""
+    import re
+
+    import click
+
+    from divineos.cli import council_walk_commands
+
+    cli = click.Group()  # only the walk group: the full CLI is too slow to import here
+    council_walk_commands.register(cli)
+    for station, how in doorman._HOW.items():
+        for cmd in re.findall(r"`(walk \w+)[^`]*`", how):
+            group, sub = cmd.split()
+            command = cli.commands[group].commands[sub]
+            real = {o for p in command.params for o in getattr(p, "opts", [])}
+            snippet = re.search(r"`" + cmd + r"[^`]*`", how).group(0)
+            for opt in re.findall(r"--[a-z-]+", snippet):
+                assert opt in real, f"{station}: {cmd} has no {opt}"

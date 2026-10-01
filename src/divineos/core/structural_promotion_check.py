@@ -225,6 +225,25 @@ def _is_descriptive_match(text: str, m: re.Match[str]) -> str | None:
 
     if _DESCRIPTIVE_AUX.search(before):
         return "aux-before"
+    # "I would never have known": a counterfactual about the past, not a vow.
+    # Measured 2026-09-28 on 67b540e3, the only pure false positive among the
+    # five holding a merge Dad had confirmed.
+    if (
+        lowered.startswith("never")
+        and nxt.lower() == "have"
+        and re.search(r"\b(would|could|might|should)\s+$", before, re.IGNORECASE)
+    ):
+        return "counterfactual"
+    # "the reach to check it never fires": a third-person verb names what
+    # something else does. A rule of mine takes the base form ("never fire").
+    # Base forms that end in s ("pass", "focus", "bypass") are kept as rules.
+    if (
+        lowered.startswith(("never", "always"))
+        and len(nxt) > 3
+        and nxt.lower().endswith("s")
+        and not nxt.lower().endswith(("ss", "us", "is"))
+    ):
+        return "third-person"
     if lowered.startswith(("never", "always")) and (_PARTICIPLE_OR_GERUND.match(nxt)):
         return "participle"
     # "must be", and also "must not be" / "must never be": the negation sits

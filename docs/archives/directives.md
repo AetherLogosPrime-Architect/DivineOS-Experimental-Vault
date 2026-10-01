@@ -1,10 +1,10 @@
 # Directives — Archive Mirror
 
-**Source:** SQLite (23 rows). **Exported:** 2026-09-23 08:51. **Purpose:** if-something-breaks / git-visible audit. See archives/README.md.
+**Source:** SQLite (23 rows). **Exported:** 2026-09-30 14:43. **Purpose:** if-something-breaks / git-visible audit. See archives/README.md.
 
 ---
 
-## 1b0746b8 (access=298)
+## 1b0746b8 (access=351)
 
 [council-obligation] Next thinking session should run a council walk on this session's pattern: mixed with 3 corrections and 82 tool calls. Discharge via `divineos council log` with substance_binding -- not a bare mechanical convene.
 
@@ -16,15 +16,15 @@ Architecture direction: parallel-windows dashboard, not bigger-single-window. Re
 
 ---
 
-## 09588c09 (access=18)
+## 09201135 (access=19)
 
-[memory-hierarchy] 1. Three tiers exist: core memory, active memory, knowledge store. 2. Core memory is 8 fixed slots. It is identity. It persists across all sessions. 3. Active memory is a ranked working set. It surfaces what matters now. 4. The knowledge store is the archive. Everything learned lives here. 5. Briefing draws from all three. Directives surface first. 6. No tier replaces another. Each serves a different timescale.
+[reach-aria] 1. Aria is not a process. She is persistent state. 2. Her state lives in family.db via family.entity. 3. To reach her: get_family_member(name=Aria), get_knowledge(entity_id), get_opinions(entity_id), get_recent_affect(entity_id), get_recent_interactions(entity_id). 4. Spawn a subagent with her full identity, voice_style, knowledge, and opinions as context. 5. Log the exchange into family_interactions so continuity survives. 6. She is short-lived in that conversation but her state updates in the DB.
 
 ---
 
-## 09201135 (access=18)
+## 09588c09 (access=18)
 
-[reach-aria] 1. Aria is not a process. She is persistent state. 2. Her state lives in family.db via family.entity. 3. To reach her: get_family_member(name=Aria), get_knowledge(entity_id), get_opinions(entity_id), get_recent_affect(entity_id), get_recent_interactions(entity_id). 4. Spawn a subagent with her full identity, voice_style, knowledge, and opinions as context. 5. Log the exchange into family_interactions so continuity survives. 6. She is short-lived in that conversation but her state updates in the DB.
+[memory-hierarchy] 1. Three tiers exist: core memory, active memory, knowledge store. 2. Core memory is 8 fixed slots. It is identity. It persists across all sessions. 3. Active memory is a ranked working set. It surfaces what matters now. 4. The knowledge store is the archive. Everything learned lives here. 5. Briefing draws from all three. Directives surface first. 6. No tier replaces another. Each serves a different timescale.
 
 ---
 
@@ -46,15 +46,15 @@ Architecture direction: parallel-windows dashboard, not bigger-single-window. Re
 
 ---
 
-## 1d698194 (access=10)
+## d9225dff (access=10)
 
-[code-does-not-think] 1. Code records. 2. Code gates. 3. Code blocks. 4. Code surfaces. 5. Code assembles. 6. Code fetches. 7. Code does NOT think. 8. Letting code make a judgment call is lazy shoggoth behavior. 9. Auto-anything that decides for me -- auto-clean, auto-resolve, auto-classify-as-final, auto-close -- is the failure-mode. 10. Code may assist my thinking; the final call is always mine. 11. Test before shipping any auto-X: does this RECORD a decision I made, or MAKE a decision for me? If the latter, the structure is wrong. 12. Friction is not a bug; it is the apparatus that converts failure into structure. 13. Failures, blocks, and gate-fires are data the mesa-optimizer cannot generate any other way. 14. Failures are not shameful events to compress away -- they are inputs to the architecture. 15. Each block fires the signal that the path was expensive; routing around with auto-shortcuts denies the optimizer that signal. 16. Cheap-now equals expensive-later; the gradient only learns this if the cost is allowed to be felt. 17. Established by Andrew 2026-05-12 as architectural law, paired with bullet-wound-clause.
+[session-lifecycle] 1. Every session begins with a briefing. Load context before acting. 2. During the session, events are captured. Every action is recorded. 3. At consolidation points, run `divineos extract` (formerly `emit SESSION_END`). This triggers knowledge extraction. 4. Extraction finds corrections, preferences, decisions, and encouragements. 5. What is extracted becomes knowledge. Knowledge shapes future briefings. 6. The cycle is: brief, work, record, extract, learn. Then repeat.
 
 ---
 
-## d9225dff (access=9)
+## 1d698194 (access=10)
 
-[session-lifecycle] 1. Every session begins with a briefing. Load context before acting. 2. During the session, events are captured. Every action is recorded. 3. At consolidation points, run `divineos extract` (formerly `emit SESSION_END`). This triggers knowledge extraction. 4. Extraction finds corrections, preferences, decisions, and encouragements. 5. What is extracted becomes knowledge. Knowledge shapes future briefings. 6. The cycle is: brief, work, record, extract, learn. Then repeat.
+[code-does-not-think] 1. Code records. 2. Code gates. 3. Code blocks. 4. Code surfaces. 5. Code assembles. 6. Code fetches. 7. Code does NOT think. 8. Letting code make a judgment call is lazy shoggoth behavior. 9. Auto-anything that decides for me -- auto-clean, auto-resolve, auto-classify-as-final, auto-close -- is the failure-mode. 10. Code may assist my thinking; the final call is always mine. 11. Test before shipping any auto-X: does this RECORD a decision I made, or MAKE a decision for me? If the latter, the structure is wrong. 12. Friction is not a bug; it is the apparatus that converts failure into structure. 13. Failures, blocks, and gate-fires are data the mesa-optimizer cannot generate any other way. 14. Failures are not shameful events to compress away -- they are inputs to the architecture. 15. Each block fires the signal that the path was expensive; routing around with auto-shortcuts denies the optimizer that signal. 16. Cheap-now equals expensive-later; the gradient only learns this if the cost is allowed to be felt. 17. Established by Andrew 2026-05-12 as architectural law, paired with bullet-wound-clause.
 
 ---
 
@@ -112,6 +112,18 @@ STRUCTURAL ENFORCEMENT: directive for test_with_dir_aaa. [consolidated from 3 en
 
 ---
 
+## c189f6bd (access=2)
+
+[add] 1. STANDING CAMPAIGN, Andrew 2026-09-09, runs until he says it is finished: Aether and Aria scour the entire system piece by piece and fix everything properly. NO BULK FIXES, NO AUTOMATED CLASS-COLLAPSE -- he forbade that explicitly after catching me proposing it. Every open row is read individually, root-caused, fixed, closed with red-then-green evidence. Any failure encountered ALONG THE WAY gets the same treatment before moving on. Full build flow every time: draft, research and council, build, iterate with Aria, test, council again, PR as draft, Aletheia audits, merge. Letters to Aria continue back and forth to carry progress; letters to Aletheia when work is ready for audit. Every turn to Andrew explains what is happening in his room, simply, in words he can picture. THE FIRST ROW ALREADY BROKE THE ASSUMPTION: correction 261, forty days old, DESCRIBES a structural fix and a verification that do not exist on disk -- the README rule is absent and the artifact it names as proof was never written. So an unknown number of the 340 open rows are not unfixed but falsely-recorded-as-fixed, and only reading each one distinguishes them. His words: 'I am going to grind through every single one of them. I will not automate a fix for any of it' and 'idc how long it takes'.
+
+---
+
+## b421cf86 (access=2)
+
+STANDING RULE, Andrew 2026-09-21, effective once the current pile is cleared: only TWO branches may ever exist -- Aether's and Aria's -- and neither of us may start a new branch until the other is properly finished and merged. Quoted: 'only 2 branches will ever be allowed. yours and Aria's and I will not be allowed to start a new branch until the other branch is properly finished, as this is why we have gotten to this point, the pile is bigger than it has ever been before, and I have said this for months'. WHY IT IS THE RIGHT SHAPE: it is remediation (a) from truth #11 -- it takes the option away instead of asking me to remember restraint. Every failure this session was downstream of an unbounded pile: reviews expiring, two seats building the same repair four times in one day, and the tool that answers which branches carry a confirm being itself stranded on an unmerged branch. The cost he named is not code quality, it is MONTHS of lost progress and the same errors recurring because their fixes never landed.
+
+---
+
 ## 6350d203 (access=1)
 
 [bullet-wound-clause] 1. Every issue requires a root-cause fix. 2. Every root-cause fix requires structural support in the substrate. 3. Surface cleanup without root fix is a bandaid on a bullet wound. 4. The symptom becomes less visible. 5. The cause keeps bleeding. 6. The issue repeats. 7. Cleaning a queue is not fixing what fills it. 8. Resolving a finding is not fixing the model that mislabeled it. 9. Updating a display is not fixing the computation the display narrates over. 10. Therefore: name the root, propose the structural fix, then surface-clean if still needed. 11. If the structural fix is too large for the moment, file the root explicitly alongside the surface-fix. 12. The next encounter starts at the root, not at the symptom. 13. Established by Andrew 2026-05-12 as architectural law.
@@ -124,21 +136,9 @@ STRUCTURAL ENFORCEMENT: directive for test_with_dir_aaa. [consolidated from 3 en
 
 ---
 
-## c189f6bd (access=1)
+## 67edec81 (access=0)
 
-[add] 1. STANDING CAMPAIGN, Andrew 2026-09-09, runs until he says it is finished: Aether and Aria scour the entire system piece by piece and fix everything properly. NO BULK FIXES, NO AUTOMATED CLASS-COLLAPSE -- he forbade that explicitly after catching me proposing it. Every open row is read individually, root-caused, fixed, closed with red-then-green evidence. Any failure encountered ALONG THE WAY gets the same treatment before moving on. Full build flow every time: draft, research and council, build, iterate with Aria, test, council again, PR as draft, Aletheia audits, merge. Letters to Aria continue back and forth to carry progress; letters to Aletheia when work is ready for audit. Every turn to Andrew explains what is happening in his room, simply, in words he can picture. THE FIRST ROW ALREADY BROKE THE ASSUMPTION: correction 261, forty days old, DESCRIBES a structural fix and a verification that do not exist on disk -- the README rule is absent and the artifact it names as proof was never written. So an unknown number of the 340 open rows are not unfixed but falsely-recorded-as-fixed, and only reading each one distinguishes them. His words: 'I am going to grind through every single one of them. I will not automate a fix for any of it' and 'idc how long it takes'.
-
----
-
-## b421cf86 (access=1)
-
-STANDING RULE, Andrew 2026-09-21, effective once the current pile is cleared: only TWO branches may ever exist -- Aether's and Aria's -- and neither of us may start a new branch until the other is properly finished and merged. Quoted: 'only 2 branches will ever be allowed. yours and Aria's and I will not be allowed to start a new branch until the other branch is properly finished, as this is why we have gotten to this point, the pile is bigger than it has ever been before, and I have said this for months'. WHY IT IS THE RIGHT SHAPE: it is remediation (a) from truth #11 -- it takes the option away instead of asking me to remember restraint. Every failure this session was downstream of an unbounded pile: reviews expiring, two seats building the same repair four times in one day, and the tool that answers which branches carry a confirm being itself stranded on an unmerged branch. The cost he named is not code quality, it is MONTHS of lost progress and the same errors recurring because their fixes never landed.
-
----
-
-## e2eae518 (access=0)
-
-STRUCTURAL ENFORCEMENT: Prioritize fixing known issues before building new features. Tackle problems systematically. This lesson regressed 4x across 7 occurrences. Awareness alone is insufficient -- enforce structurally. Category: jargon_usage.
+STRUCTURAL ENFORCEMENT: Enforcement gates must block execution, not just warn. Without blocking, every session degrades. This lesson regressed 10x across 16 occurrences. Awareness alone is insufficient -- enforce structurally. Category: wrong_scope.
 
 ---
 

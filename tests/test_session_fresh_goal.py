@@ -49,6 +49,16 @@ def test_fresh_but_completed_goal_still_counts(goals_file):
     assert hud_state.has_session_fresh_goal() is True
 
 
+def test_re_adding_the_same_goal_makes_it_fresh(goals_file):
+    """Re-declaring a goal whose text already exists printed 'Goal added' but
+    kept the old time, so the gate kept saying 'No goal set' (2026-09-26)."""
+    goals_file([{"text": "sort his words", "added_at": time.time() - 99999, "status": "active"}])
+    assert hud_state.has_session_fresh_goal() is False
+    hud_state.add_goal("sort his words")
+    assert hud_state.has_session_fresh_goal() is True
+    assert len(hud_state.get_active_goals()) == 1
+
+
 def test_fresh_active_goal_counts(goals_file):
     goals_file([{"goal": "x", "added_at": time.time() - 60, "status": "active"}])
     assert hud_state.has_session_fresh_goal() is True

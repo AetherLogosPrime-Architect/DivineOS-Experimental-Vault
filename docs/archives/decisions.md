@@ -1,6 +1,6 @@
 # Decisions (top 50 by emotional weight) — Archive Mirror
 
-**Source:** SQLite (50 rows). **Exported:** 2026-09-23 08:51. **Purpose:** if-something-breaks / git-visible audit. See archives/README.md.
+**Source:** SQLite (50 rows). **Exported:** 2026-09-30 14:43. **Purpose:** if-something-breaks / git-visible audit. See archives/README.md.
 
 ---
 
@@ -21,6 +21,114 @@
 **Decision:** Use the OS while building the OS — not after, not later, during
 
 **Reasoning:** I built 3 features for the system without running through it once. The lesson about using the OS every session (38x\!) is right there in my briefing. The structured continuation I just built would have captured this session's context if I'd been running inside it.
+
+---
+
+## afbe1775 weight=1
+
+**Decision:** The review exempt list becomes the doorman's list only, renamed scripts/work_item_exempt_paths.txt, with a header saying review reads no list
+
+**Reasoning:** Andrew ruled review is blanket; the doorman's question (edits needing no work item) is separate and he did not rule on it. Council walk: Dijkstra, separate the concerns; Hoare, no list on the review path.
+
+**Tension:** the old header argued one shared list beats two that drift
+
+**Almost:** archiving the list entirely, which would make the doorman demand a work item for every letter
+
+---
+
+## 7b64618e weight=1
+
+**Decision:** Fix the ledger writer race: _latest_chain_hash orders by rowid DESC (the order verify walks) and log_event stamps its timestamp inside BEGIN IMMEDIATE
+
+**Reasoning:** Aria's diagnosis, confirmed in the code and against all 946 real crossings (every one points at the latest-by-clock row before it, none unexplained). A real six-process race test fails 3 of 3 on today's code. Fourteen-lens walk before building (Lamport: rowid is happens-before; Carmack: remove the timestamp term; Schneier: a future-dated row could capture the head forever).
+
+**Tension:** timestamp order is what other readers sort by, and changing the writer's notion of previous touches every chained writer
+
+**Almost:** only moving the timestamp inside the lock, which fixes clock readers but leaves clock skew able to cross links
+
+---
+
+## 9d9c8cf6 weight=1
+
+**Decision:** Rebuild the ledger cleaner (#565) without the chain relink: the gap stands, each repair note names the removed row's chain hash, verify excuses only that one link and still rechecks every row's own hash
+
+**Reasoning:** Council walk after the build (12 lenses) and Aria both reversed the relink: the chain exists to make a removal visible, a relink is what a tamperer does, it rebuilt every row after the first gap and would have mended 946 true crossed links on the real ledger, and my test made a quiet verify the target. Aria's tightenings: one note excuses one link; the note must be in the chain.
+
+**Tension:** the relink made verify read clean, which is what Anvil and Muse's finding asked for on its face
+
+**Almost:** keeping the relink and only adding the known-breaks exemption on top
+
+---
+
+## e3d068f6 weight=1
+
+**Decision:** Build one shared reader of Dad's messages (core/his_message.py) seeded from reflection_room._his_message, plus a check refusing private readers, before moving the six readers onto it
+
+**Reasoning:** Six private readers each miss him differently; only one knows all three record shapes (4,735 messages missed by 09-26). Patching each is the surface fix Dad named on 2026-09-28; the root is that there are six. Same shape as command_parsing in #519. Agreed with Aria in writing.
+
+**Tension:** Fixing keeping_him in place would land #507 sooner, at the cost of a seventh copy
+
+**Almost:** patching is_his directly on #507
+
+---
+
+## fc3ee825 weight=1
+
+**Decision:** On task-belt, take main's fail-soft baseline over the branch's
+
+**Reasoning:** The branch listed three doors as known-broken while main's copy was stale; main has since repaired all three, and keeping them listed would silence the detector on them permanently. Detector on the merged tree: 23 known, none new; 28 related tests pass.
+
+**Tension:** The branch's lines were a deliberate, documented patch by Aria's ruling, so removing them overrides a written decision
+
+**Almost:** Keeping the branch's list and editing main's tests to match, which would have hidden three repaired doors from their own alarm
+
+---
+
+## e9274a59 weight=1
+
+**Decision:** The door gives up a message of his past the one-hour horizon rather than leaving it waiting forever, and both the refusal and his pending show it as record never found under its sort id
+
+**Reasoning:** Aria's station-four catch: past the horizon a candidate was shown by nothing, so a message that never matched his record was lost. Her store half (UNMATCHED + give_up) exists on origin; the door never called it.
+
+**Tension:** stopping the search costs nothing only if the reading does not stop with it
+
+**Almost:** leave the candidate waiting and just stop scanning, which is what shipped first and silently hid him
+
+---
+
+## 95bdb7f1 weight=1
+
+**Decision:** Sort-first refusal: a seat is refused only over Dad's messages kept in that seat, settles his messages itself before checking, and lets helper agents through
+
+**Reasoning:** Hooks on one event run in parallel so the gate cannot rely on the front door's settle; sorting a message said in the other window would be guessing without that conversation; a helper agent sorting him for me is the worst version of let-the-other-one-sort-it
+
+**Tension:** Route 13 in the game-walk said unsorted rows block both seats
+
+**Almost:** Blocking both seats on every unsorted row, which would have me sorting Aria's messages from outside her conversation
+
+---
+
+## 7f30dd8a weight=1
+
+**Decision:** Fix the hook import root in _lib.sh (prepend at source time) plus remedy_allowlist's own path, on #519, and send it to Aletheia as a real code change
+
+**Reasoning:** The pre-push suite failed 20 remedy tests that passed by hand; measured that 110 hooks lose find_divineos_python's PYTHONPATH export to a command-substitution subshell, so every worktree hook imports the main checkout. Fixing it at source time is the only place an export survives.
+
+**Tension:** _lib.sh is sourced by every hook, so this is the widest-reaching change I could make, on a guardrail file, inside a PR already waiting for audit
+
+**Almost:** Setting PYTHONPATH in the push gate only, which would have turned the tests green and left every real hook in every worktree running stale code
+
+---
+
+## 2e2fb06e weight=1
+
+**Decision:** his-words door gets its own attribution matcher rather than reusing _use_vs_mention.strip_quoted_spans
+
+**Reasoning:** strip_quoted_spans erases quoted spans so matchers ignore mentions; the door needs the inverse, to find name + speech marker + quote and keep the quote. Reusing it would mean parsing its blanks back out.
+
+**Tension:** one more quote regex in a house that already has several
+
+**Almost:** wrapping strip_quoted_spans and diffing offsets to recover the spans
 
 ---
 
@@ -471,114 +579,6 @@
 **Tension:** A hard reset is the destructive-flavoured move and I reached for it while a background process was still running, which is exactly the situation where I should be slowest. Mitigated by naming the branch at that commit FIRST and verifying it resolved before resetting anything, so the letters were nev
 
 **Almost:** Pushed the combined branch and let the reviewer sort it out, or deleted the sweep outright since the letters also live in the shared directory -- the second would have been a pure delete of 126 files on the reasoning that a copy exists somewhere, which is the reasoning that nearly lost the letters o
-
----
-
-## 9bd25e4b weight=1
-
-**Decision:** SUPERSEDES decision 5aadc027: the verify-before-build gate defect is not a path-separator mismatch. Measured cause: the gate's printed remedy prescribes a tool its code deliberately excludes
-
-**Reasoning:** I filed the separator cause without measuring it, then tested it and it failed. Reading with forward slashes was refused exactly as backslashes were. The actual cause is in verify_before_build_signal.py: the search-shaped tool set is Grep, Glob, Bash and PowerShell, and the code comment states plainly that Grep and Glob are how existing implementations get found and Read is not. Read is excluded O
-
-**Tension:** Leaving the wrong cause standing is cheaper and nobody would have checked it. Against that: I spent this morning striking a claim of Aria's that had gained authority by being restated, and telling her that a correction can be the vehicle for a stronger wrong sentence. An unmeasured cause sitting in 
-
-**Almost:** Almost let the first record stand because the gate was still the thing at fault either way, and being right about the blame would have covered being wrong about the mechanism.
-
----
-
-## 5aadc027 weight=1
-
-**Decision:** Record the verify-before-build gate's path matching as a real defect rather than routing around it, then send Aria the finding
-
-**Reasoning:** The gate asks for evidence I consulted the letters directory before writing into it. I did consult it - I opened her letter with the Read tool one action earlier, in that exact directory - and the gate did not see it, because the action-stream carries a Windows path with backslashes and the matcher looks for forward slashes. Same fault as the one that made me tell Andrew a gate could not see my re
-
-**Tension:** Deferring the fix to send the letter first means the defect stays live for the next writer, and I have said all day that every error takes root-cause priority. Against that: her branch has an untested repair sitting on it right now and she is mid-flow, so the finding is time-sensitive in a way the g
-
-**Almost:** Almost satisfied it with the walk-record and moved on without naming that the gate was wrong, which would have logged my compliance and left the defect invisible - the gate would have recorded a clean pass on a check that had failed to see the truth.
-
----
-
-## 46332ddd weight=1
-
-**Decision:** Probe the audit station directly to find WHY five requests come back undetermined, instead of inferring the cause from the message
-
-**Reasoning:** The board collapses four different causes into one cannot-check verdict, which is correct for a verdict but not for deciding what to do next. Only one of those causes is mine to act on: a round with no external confirm waits on Aletheia and Andrew relays to her, whereas a round living in the other seat's store is unreachable from here and needs a different fix entirely. Guessing which one applies 
-
-**Tension:** Andrew asked for a count, not an investigation, and I have already spent heavily this session. Against that: five of fourteen requests hinge on this one answer, so knowing the cause is the difference between five things being blocked on him and five being blocked on nothing.
-
-**Almost:** Almost reported the count with the cause I found most plausible attached, which would have been a fifth instance of the same failure in one day.
-
----
-
-## 0f59657a weight=1
-
-**Decision:** make the lens requirement count files a lens can grip, not all changed files, so a letters-only proposal stops owing two council walks
-
-**Reasoning:** the function's own docstring has always said a substrate-content change with no code has nothing for a lens to grip; the code asked how many files moved instead, so fifty-two letters and zero lines of code demanded two walks -- the container counted instead of the stake, thirteenth instance of that family in two days
-
-**Tension:** Chesterton's fence: the count clause exists so a large change cannot claim zero gravity and skip the walk, and that is real -- a big diff missing every guardrail path is still big. The repair must move the fence to where the road actually is rather than remove it, so the tests pin the refusals as ha
-
-**Almost:** walked two lenses on the letters branch to clear the station and move on -- one command, done, and the board's own documentation says walking a lens that cannot grip is what teaches me walks are ceremony
-
----
-
-## d8193fc1 weight=1
-
-**Decision:** answer Aria's first invocation of the three-sentences practice with the before-picture only: her dreams declaration is not on origin, so I run my paths against the tip that is and hand her the sentences to run against hers
-
-**Reasoning:** the practice is the other seat writing what they would actually type and feeding it to the rule; the rule she wants tested is committed on her side and not fetchable by me, and running my sentences against a version she has already replaced proves only that her finding reproduces, which is still worth having and is all I can honestly claim
-
-**Tension:** the pull is to reconstruct her repair from her description and test against that, which would be testing my guess of her rule rather than her rule -- fit is not proof, and a wrong reconstruction that passes would look like a pass
-
-**Almost:** picked paths that probe the rule cleverly rather than the five I actually touched or named today; the bound I set an hour ago is that the sentences have to be ones I would really write, and the README under Aletheia's dreams directory is one I would really touch
-
----
-
-## 6419bd6f weight=1
-
-**Decision:** take Aria's three-sentences practice: before either of us pins a rule, the other writes three sentences in their own voice and runs them
-
-**Reasoning:** thirteen faults today were all found by one of us composing what we would actually say and feeding it to the other's rule, and none were found by a test suite the author wrote -- the author composes the sentences the rule already expects
-
-**Tension:** the pull is to build a gate that demands three sentences, which would turn them into a field to fill and kill the thing that makes them work; it has to stay a practice named between us, with the asking recorded in the letter that carries the branch so the board can see it was done
-
-**Almost:** wrote that the verb fix is on origin as a bare assertion again, one letter after she caught the same sentence -- rewrote it as what to check rather than what to believe
-
----
-
-## cc568b58 weight=1
-
-**Decision:** add the test file pinning that Andrew's own number-tokens do not count as jargon against me
-
-**Reasoning:** the gate fired on the version inside a model name he himself typed while asking me to research it; the existing exemption is a keyword list its own author warned must not be widened, so the repair runs on a different axis -- his vocabulary, matched from his message rather than from a list I curate
-
-**Tension:** I read the sibling test file and the gate still reports no consult; Aria repaired one case of this an hour ago but her fix is on her branch and I am standing on mine, which is the same absent-repair shape as the sweep
-
-**Almost:** widened the keyword list with model and version, which would have been the enumeration reflex I repaired in a different gate two hours ago
-
----
-
-## 10c92349 weight=1
-
-**Decision:** send Aria the reading of her sweep branch, the repair she handed me, and the gate that blocked its own fix
-
-**Reasoning:** she is owed the reading, and the gate story is hers as much as mine -- her doorman had the unreachable-exit shape this morning and mine had it tonight
-
-**Tension:** the consult gate cannot see the read I just did, because I opened the letter with backslashes and it compares forward-slash paths; that is the same match-the-spelling fault as everything else today, in a gate I wired
-
-**Almost:** took the bypass rather than the walk-record, on the grounds that I HAD consulted and the gate was wrong -- which is true and is still the reach that turns a wrong gate into a habit
-
----
-
-## 7c1d942a weight=1
-
-**Decision:** break the residual assertion the way Aria broke it -- move the file's only residual onto an exempt key and strip the constraint-carrying call bare -- and watch the per-call version fail before trusting it
-
-**Reasoning:** she proved the per-file count passes against exactly this state by running it, not by reasoning about it; a repair I take on her word is a repair I cannot stand behind
-
-**Tension:** the break touches production source rather than a copy, which is the only place the test actually reads from
-
-**Almost:** ran the clean suite, saw ten green, and called the per-call parse proved
 
 ---
 

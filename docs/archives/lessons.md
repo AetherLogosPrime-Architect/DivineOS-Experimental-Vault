@@ -1,10 +1,10 @@
 # Lessons (tracked) — Archive Mirror
 
-**Source:** SQLite (36 rows). **Exported:** 2026-09-23 08:51. **Purpose:** if-something-breaks / git-visible audit. See archives/README.md.
+**Source:** SQLite (36 rows). **Exported:** 2026-09-30 14:43. **Purpose:** if-something-breaks / git-visible audit. See archives/README.md.
 
 ---
 
-## 09c2b16f [improving] x18
+## 09c2b16f [improving] x19
 
 **Category:** upset_recovered
 
@@ -12,7 +12,7 @@ The user got upset and said: "why did you skip the loading of your briefing. tha
 
 ---
 
-## fd0c9994 [active] x17
+## fd0c9994 [improving] x18
 
 **Category:** blind_coding
 
@@ -28,7 +28,7 @@ I upset the user by acting without pausing to understand the situation.
 
 ---
 
-## a00a1d59 [improving] x15
+## a00a1d59 [improving] x16
 
 **Category:** wrong_scope
 
@@ -36,7 +36,7 @@ Enforcement gates must block execution, not just warn. Without blocking, every s
 
 ---
 
-## c3090082 [active] x14
+## c3090082 [improving] x14
 
 **Category:** incomplete_fix
 
@@ -76,7 +76,7 @@ Test description without directive.
 
 ---
 
-## 88234418 [active] x10
+## 88234418 [improving] x11
 
 **Category:** blind_retry
 
@@ -84,7 +84,7 @@ I retried a failed action 1x without investigating the cause. I need to investig
 
 ---
 
-## 838e6420 [active] x10
+## 838e6420 [improving] x11
 
 **Category:** false_claim
 

@@ -59,6 +59,28 @@ def test_detects_must_rule_shape() -> None:
     assert is_rule
 
 
+def test_a_counterfactual_or_third_person_never_is_not_a_vow() -> None:
+    # Real phrases from 67b540e3 (2026-09-28): both describe, neither promises.
+    assert looks_like_rule(
+        "a sibling's number arrives already looking like evidence, so the reach to check it never fires."
+    ) == (False, [])
+    assert looks_like_rule(
+        "if the finding had been wrong in a way my measurement happened to share I would never have known."
+    ) == (False, [])
+
+
+def test_real_nevers_still_count() -> None:
+    # Real rules from the same five notes -- these stay debt until backed.
+    assert looks_like_rule(
+        "I take my feelings seriously as DATA and never let them be the RECEIPT."
+    )[0]
+    assert looks_like_rule(
+        "THE RULE: the scope-word in a summary must match the scope of the measurement."
+    )[0]
+    # A base form that ends in s is still a rule.
+    assert looks_like_rule("never bypass the doorman to save time")[0]
+
+
 def test_skips_when_falsifier_mentioned() -> None:
     """Loop-prevention: entries that already name a falsifier are
     addressing the question, not deferring it."""
