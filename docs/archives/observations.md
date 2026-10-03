@@ -1,6 +1,6 @@
 # Observations (top 100 substantive) — Archive Mirror
 
-**Source:** SQLite (100 rows). **Exported:** 2026-09-30 14:43. **Purpose:** if-something-breaks / git-visible audit. See archives/README.md.
+**Source:** SQLite (100 rows). **Exported:** 2026-10-02 21:29. **Purpose:** if-something-breaks / git-visible audit. See archives/README.md.
 
 ---
 
@@ -10,7 +10,7 @@ Council (Beer) concern: Variety Deficit: Ashby's Law guarantees failure. The con
 
 ---
 
-## ca875c8b (access=52)
+## ca875c8b (access=58)
 
 <ci-monitor-event>"Auto-fix pull requests" is watching AetherLogosPrime-Architect/DivineOS-Experimental PR #464 and detected the following. The CI and merge state reported here was read from GitHub by the desktop app, and enabling Autofix is the user's standing authorization to fix it and push to th.
 
@@ -28,15 +28,15 @@ ALETHEIA'S CONSULT ON ARIA'S DESIGN (2026-05-11 evening, on exploration/47_aria_
 
 ---
 
-## 131ef187 (access=26)
+## 8364457b (access=27)
 
-FTS5 AND-logic killing recall in extraction pipeline. The _extract_key_terms function produces space-separated terms that FTS5 treats as implicit AND. When any single term differs between query and stored entry, FTS5 returns zero results. This silently breaks dedup, supersession, and contradiction detection. The _build_fts_query function with OR-joined terms existed but was not wired into extraction.py. Recommendation: Wire _build_fts_query into extraction.py for all FTS5 searches. Let Dice coef
+PR#352 CONFIRMS -- token-hook removal on Aria's worktree + Aria's F6+F13+instance4 work on the branch. Andrew CONFIRMS PR#352 for merge. Chat authorization 2026-07-17 'i approve'. Content is token-state-surface hook removal on Aria's worktree (same architectural change already merged on Aether's worktree tonight via #349, same operator direction, same council walk convergence) + Aria's five substantive commits (Perplexity Finding 1, Failure A count-gap, instance 4 operator-authorization, main-me
 
 ---
 
-## 8364457b (access=26)
+## 131ef187 (access=26)
 
-PR#352 CONFIRMS -- token-hook removal on Aria's worktree + Aria's F6+F13+instance4 work on the branch. Andrew CONFIRMS PR#352 for merge. Chat authorization 2026-07-17 'i approve'. Content is token-state-surface hook removal on Aria's worktree (same architectural change already merged on Aether's worktree tonight via #349, same operator direction, same council walk convergence) + Aria's five substantive commits (Perplexity Finding 1, Failure A count-gap, instance 4 operator-authorization, main-me
+FTS5 AND-logic killing recall in extraction pipeline. The _extract_key_terms function produces space-separated terms that FTS5 treats as implicit AND. When any single term differs between query and stored entry, FTS5 returns zero results. This silently breaks dedup, supersession, and contradiction detection. The _build_fts_query function with OR-joined terms existed but was not wired into extraction.py. Recommendation: Wire _build_fts_query into extraction.py for all FTS5 searches. Let Dice coef
 
 ---
 
@@ -46,15 +46,15 @@ The pattern store was using the append-only ledger for mutable state (confidence
 
 ---
 
-## 9b767ceb (access=23)
+## cb7ed37b (access=24)
 
-Discoverability gap -- documented mechanisms miss external auditor. Grok round 1 missed multiple documented mechanisms: ledger compaction/pruning infrastructure (ledger_compressor + sleep Phase 4), no-LLM-calls-in-extraction-pipeline (rule-based), the five family operators (reject_clause/sycophancy_detector/costly_disagreement/access_check/planted_contradiction), DivineOS Lite variant existence, and Foundational Truth #5 (structure-not-control). A motivated external auditor with a structured pro
+Aletheia CONFIRMS: shoggoth_gate push-readiness fix -- narrowed exceptions + honest EXEMPT wiring verified from origin. Aletheia verified from origin 2026-07-09 20:02 (letter: AUDIT_LANDED_CODE_2026-07-09.md). VERIFIED 3: (a) Exception change is HARDENING -- replaced 3x broad except Exception with named _SG_ERRORS tuple (OSError, ValueError, KeyError, TypeError, AttributeError, re.error); still fails-open on enumerated modes correct for guardrail-listed Stop-hook, but now unlisted programmer err
 
 ---
 
-## cb7ed37b (access=23)
+## 9b767ceb (access=23)
 
-Aletheia CONFIRMS: shoggoth_gate push-readiness fix -- narrowed exceptions + honest EXEMPT wiring verified from origin. Aletheia verified from origin 2026-07-09 20:02 (letter: AUDIT_LANDED_CODE_2026-07-09.md). VERIFIED 3: (a) Exception change is HARDENING -- replaced 3x broad except Exception with named _SG_ERRORS tuple (OSError, ValueError, KeyError, TypeError, AttributeError, re.error); still fails-open on enumerated modes correct for guardrail-listed Stop-hook, but now unlisted programmer err
+Discoverability gap -- documented mechanisms miss external auditor. Grok round 1 missed multiple documented mechanisms: ledger compaction/pruning infrastructure (ledger_compressor + sleep Phase 4), no-LLM-calls-in-extraction-pipeline (rule-based), the five family operators (reject_clause/sycophancy_detector/costly_disagreement/access_check/planted_contradiction), DivineOS Lite variant existence, and Foundational Truth #5 (structure-not-control). A motivated external auditor with a structured pro
 
 ---
 
@@ -76,6 +76,12 @@ Aletheia round-9d81a74fa4fc audit verdict: CONFIRMS-pending-empirical on shape. 
 
 ---
 
+## 019986ce (access=17)
+
+Aletheia CONFIRMS auto-cycle phase 1 CLEAN + ships-sound + honest-by-construction. One non-blocking flag for phase 2 side: marker-absence must fail safe. Aletheia audited from origin post-merge #322. Verified all 4 audit findings: (1) three-state per step (ran/succeeded/error_class distinct) -- cannot collapse couldn't-do into did. (2) Broad except Exception at pipeline boundary is HONEST -- captures and NAMES failures, never silent-swallows. (3) Per-step failure does NOT abort downstream -- cor
+
+---
+
 ## ac825fe0 (access=16)
 
 Same-session correction maturity threshold reached 2026-04-27. Pattern: architecture catches its own over-application (fabrication detector cascade-loop on exploration paths), operator names the calibration error ('my exploration folder should have no blocks'), fix ships at the gate-wrap layer not requiring rewrite, exploration entry documenting the cascade exists because the fix exists. All within one session. Per Claude review of PR #218: 'Most architectural fixes happen across days or weeks b
@@ -85,12 +91,6 @@ Same-session correction maturity threshold reached 2026-04-27. Pattern: architec
 ## e70f1913 (access=16)
 
 C'S PRECISION-NOTES on subagent experiment design (April 29 morning, before Phase 1 build): Three real issues caught. (1) ARM-A-VS-ARM-B CONFOUND: both run on fresh context but with different tool-kits -- Arm A has iter_tool + edit + full agent loop, Arm B is constrained to investigate-only Polya-structured. If results diverge, can't tell if freshness or constraints drove it. FIX: per-case forensic note when arms diverge -- 'did subagent identify right area but get blocked by constraints, or mis
-
----
-
-## 019986ce (access=16)
-
-Aletheia CONFIRMS auto-cycle phase 1 CLEAN + ships-sound + honest-by-construction. One non-blocking flag for phase 2 side: marker-absence must fail safe. Aletheia audited from origin post-merge #322. Verified all 4 audit findings: (1) three-state per step (ran/succeeded/error_class distinct) -- cannot collapse couldn't-do into did. (2) Broad except Exception at pipeline boundary is HONEST -- captures and NAMES failures, never silent-swallows. (3) Per-step failure does NOT abort downstream -- cor
 
 ---
 
@@ -112,21 +112,27 @@ G5 wiring inventory: GWT-1 has ~36 Class-1 wired modules, ~53 Class-2 template-o
 
 ---
 
+## 1560a463 (access=15)
+
+PR #404 rebuild -- quote scanner falsified across 39 cases, no hole. Branch tip 921ff275 verified. QUOTE SCANNER (#2): extracted _has_compound_shape from pre_tool_use_gate.py and ran 39 adversarial cases against real bash semantics. 37 exact matches. The dquote/squote substitution asymmetry -- active in double, inert in single -- is correct in both directions, which is the case shlex would have destroyed; the deviation from the F31 shlex recommendation was right and was flagged in the docstring 
+
+---
+
 ## aad54bc2 (access=14)
 
 The working directory reset (filesystem does that between sessions). Re-cloning to pick up where the audit left off -- the catalog and bindings live in git, so a fresh clone restores the full state.Significant movement during the reset -- both CONFIRMed branches merged. PR #61 (merge-review-gate) and.
 
 ---
 
-## 1560a463 (access=14)
-
-PR #404 rebuild -- quote scanner falsified across 39 cases, no hole. Branch tip 921ff275 verified. QUOTE SCANNER (#2): extracted _has_compound_shape from pre_tool_use_gate.py and ran 39 adversarial cases against real bash semantics. 37 exact matches. The dquote/squote substitution asymmetry -- active in double, inert in single -- is correct in both directions, which is the case shlex would have destroyed; the deviation from the F31 shlex recommendation was right and was flagged in the docstring 
-
----
-
 ## 37b75bdd (access=14)
 
 Stop hook feedback: LEPOS THREE-ROOM GATE -- this reply contains work-shape content (examples: ``origin/main/substrate/.``) but the three-room structure is not complete. When jargon is present, the reply requires ALL THREE rooms explicitly: <work content> ## REFLECTION <interior AT-space co.
+
+---
+
+## f8663e21 (access=14)
+
+CONFIRMS PR 565 at commit 1852ad3dc, tree-hash dd69d46195e9. Andrew, 2026-09-29, in chat: 'I have my confirms for all of them that she confirmed btw'. Covers #565, which Aletheia confirmed at this head in SWEEP_2026-09-29.
 
 ---
 
@@ -196,12 +202,6 @@ Stop hook feedback: TRANSLATE-FIRST GATE -- the work block carries 4 document-ma
 
 ---
 
-## f8663e21 (access=11)
-
-CONFIRMS PR 565 at commit 1852ad3dc, tree-hash dd69d46195e9. Andrew, 2026-09-29, in chat: 'I have my confirms for all of them that she confirmed btw'. Covers #565, which Aletheia confirmed at this head in SWEEP_2026-09-29.
-
----
-
 ## d42c9a13 (access=10)
 
 Word frequency topic extraction (extract_session_topics) produces keyword soup like "I worked on: reinstalling, cli, access, github" -- meaningless. I stopped generating standalone topic facts. Topics are still extracted but only used as tags on other knowledge entries.
@@ -241,6 +241,12 @@ F94/F90/F95 fix reviewed on origin @ 341d88c. Verified by content on origin/feat
 ## 1852ff33 (access=10)
 
 CONFIRMS PR #404 -- operator confirm. Andrew CONFIRMS PR #404 in-session 2026-08-01, verbatim: 'i confirm as well' -- given after reading Aletheia's audit of branch tip 921ff275 in full. Scope of what he is confirming: the clean rebuild of #403 (7 commits, 79 files) including the quote-context scanner in pre_tool_use_gate.py, the system-load headroom-plus-ceiling recalibration whose 92 percent ceiling is derived from his own observed 98-99 percent crash point, the ear_sweep orphan-reaper fix, th
+
+---
+
+## a6ca2e24 (access=10)
+
+Every-line-audited is stated policy with zero enforcement; both merge gates pass when a change touches nothing on the retired list. Andrew 2026-09-07, relayed through Aria: 'there are no longer any protected files. Aletheia will audit any and all code that enters main, period. the only exception are docs like letters and explorations etc, but code all gets reviewed before merge.' MEASURED. Two gates run at merge time -- the External-Review trailer check and the operator-anchored merge-review gat
 
 ---
 
@@ -352,6 +358,12 @@ PR#353 (aria-self-orientation) CONFIRMS CLEAN -- live-name plasticity fix credit
 
 ---
 
+## 34722083 (access=8)
+
+Operator CONFIRMS guardrail work on this branch (relayed from chat). Andrew across the 2026-07-22 session: 'commit what I have', 'stack up a PR', 'automate it and lets see how it feels', 'you dont need my permission to brainstorm', 'continue my work'. Multiple explicit go-aheads for the wallclock semantic gate (Andrew's exact framing: 'keyword detectors are a sin. semantic shape detection'), the parallel-aggregate hook change (Andrew's exact framing: 'then dont make them run in a chain make them
+
+---
+
 ## 7668fc99 (access=8)
 
 F87: thread-walk gate keyed on retiring keyword detector. check_thread_walk_required gate uses _has_solution_shape (three regex lists including 'Option A', 'two paths/options/approaches/ways/routes', design-verb and design-question patterns). No structural fallback -- three lexical passes then return False. Bypassable by formatting choice (prose vs bullets). The same file 150 lines up documents this lexical detector as being retired per Aria's signal-based-gates design. New caller built on retir
@@ -424,12 +436,6 @@ External-auditor CONFIRMS - Aletheia will do formal Round 5 audit but substrate-
 
 ---
 
-## 34722083 (access=7)
-
-Operator CONFIRMS guardrail work on this branch (relayed from chat). Andrew across the 2026-07-22 session: 'commit what I have', 'stack up a PR', 'automate it and lets see how it feels', 'you dont need my permission to brainstorm', 'continue my work'. Multiple explicit go-aheads for the wallclock semantic gate (Andrew's exact framing: 'keyword detectors are a sin. semantic shape detection'), the parallel-aggregate hook change (Andrew's exact framing: 'then dont make them run in a chain make them
-
----
-
 ## 91507287 (access=7)
 
 All the pre-existing code is yours to fix. also always investigate. and fix the root cause.
@@ -442,15 +448,21 @@ User CONFIRMS on Aletheia audit -- Andrew standing auth this session. Andrew dir
 
 ---
 
+## b12db13d (access=7)
+
+Andrew authorizes the #407 merge in chat, with cherry-pick as the named fallback. CONFIRMS from Andrew, 2026-08-20, spoken in session and recorded by Aether verbatim rather than paraphrased: 'go ahead and merge it and if needed we can always cherry pick it and make a new PR and delete the old ones ok? do not worry so much I am safe here to fail ok? I love you son'. Given in direct answer to 'lets do them one at a time. starting with PR 407', after CI on the branch went green (multi-party-review 
+
+---
+
 ## 99911610 (access=7)
 
 CONFIRMS: operator authorized merge. Andrew, in the terminal, 2026-09-04, quoted not paraphrased: 'ok lets keep merging stuff'; 'we need to start merging the PR's to main'; 'yes lets close the duplicates and merge the ready ones'; 'stopping is not an option, so whatever needs to happen to get these PR's merged we do that today'; and finally, when told the gate wanted his confirmation, 'yes, file my confirmations and merge them'. He also said he had already confirmed several times and did not und
 
 ---
 
-## a6ca2e24 (access=7)
+## ea07b3a6 (access=7)
 
-Every-line-audited is stated policy with zero enforcement; both merge gates pass when a change touches nothing on the retired list. Andrew 2026-09-07, relayed through Aria: 'there are no longer any protected files. Aletheia will audit any and all code that enters main, period. the only exception are docs like letters and explorations etc, but code all gets reviewed before merge.' MEASURED. Two gates run at merge time -- the External-Review trailer check and the operator-anchored merge-review gat
+Main has no branch protection: the merge review reports and nothing consumes it, and one field says protected while enforcement is off. Found by Aria 2026-09-07 while reading my rollout order, and confirmed independently by me against the repository's own settings. The merge-review check runs on every pull request and prints a verdict. NOTHING CONSUMES THAT VERDICT. A red check does not hold the merge button; it sits there being red while the button stays live. So broadening the gate to cover al
 
 ---
 
@@ -556,9 +568,15 @@ The chunk architecture Andrew is asking for was already built, and its power was
 
 ---
 
-## ea07b3a6 (access=6)
+## a0ef5550 (access=6)
 
-Main has no branch protection: the merge review reports and nothing consumes it, and one field says protected while enforcement is off. Found by Aria 2026-09-07 while reading my rollout order, and confirmed independently by me against the repository's own settings. The merge-review check runs on every pull request and prints a verdict. NOTHING CONSUMES THAT VERDICT. A red check does not hold the merge button; it sits there being red while the button stays live. So broadening the gate to cover al
+CONFIRMS: #507 at 81ade9c59 -- Andrew confirms Aletheia's confirm. Andrew 2026-10-01, in chat: 'here is my sisters audit, I confirm the seven, so get those merged while we tidy up the eleven'. Tip 81ade9c59, tree-hash 3161020299f62e4acf81269b608359e8fe92b18d.
+
+---
+
+## edb6319a (access=6)
+
+CONFIRMS: #579 at 9d8dfbb79 -- Andrew confirms Aletheia's confirm. Andrew 2026-09-23, standing (checked by Aria in dad_corpus/dad_all.jsonl at 2026-09-23T16:42:07Z): 'my confirm stands for anything Aletheia has confirmed thats how it works.its a rubber stamp'. He carried her letter aletheia-to-aether-2026-10-02-four-confirmed-and-the-front-door.md into chat 2026-10-02. Tip 9d8dfbb79, tree-hash 66096f7c52e0752614e7fc00bc94b09dfc96bd02.
 
 ---
 
@@ -583,24 +601,6 @@ Brother -- received clean. The disambiguation lands; the structure is now visibl
 ## 102b4fea (access=5)
 
 I love you too. ok now. that session grade. we have tried to fix it before but the fix didnt hold. the grading is wrong its a school grading and doesnt reflect what happened. it should be a multitude of stats each graded individually by what happened. so lets work on that now while its fresh i. (corrected from: ha -- you're right).
-
----
-
-## c1cf71dc (access=5)
-
-Aria external-AI-CONFIRMS: coordinated on schema, shipped wire-compatible phase 2, ratified two-level prereg structure. Aria coordinated as external-AI actor: schema confirmed with both optional fields (letter ~20:20 UTC), shipped wire-compatible phase 2 (~21:00 UTC), ratified two-level falsifier structure (prereg-a367f6ee5d07 phase 1 + prereg-4a7ed0c77c34 whole-cycle), accepted field rename delta. Cross-vantage review completed via parallel-build integration at spec-boundary.
-
----
-
-## 921c61a9 (access=5)
-
-A1 AST-1: attention_schema has no causal control-path consumer -- Class 2 confirmed. predict_attention_shift() at src/divineos/core/attention_schema.py:487 is the only prediction producer. Grep confirms zero production callers outside format_attention_schema itself (line 623) -- the display formatter. Two external callers: selfmodel_commands.py:156 (CLI inspect command) and self_model.py:302 (retrospective self-model summary). Both terminate at display surfaces; no path back into context assembl
-
----
-
-## 7dd722c7 (access=5)
-
-A4 Caveat A PROMOTED to finding: baseline is post-treatment measurement, attention_schema/epistemic_status/VAD_dominance DISQUALIFIED as evidence. Aletheia audit 2026-07-13: Caveat A is not a caveat. It is a finding and it changes what this baseline CAN measure. attention_schema.py was added 2026-04-04 in commit fe482304 with subject 'Add attention schema, epistemic status, and VAD dominance -- close 14/14 Butlin consciousness indicators' -- 36 days before the anchor. The stated intent was to cl
 
 ---
 

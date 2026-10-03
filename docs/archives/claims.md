@@ -1,6 +1,12 @@
 # Claims (open/investigating) — Archive Mirror
 
-**Source:** SQLite (100 rows). **Exported:** 2026-09-30 14:43. **Purpose:** if-something-breaks / git-visible audit. See archives/README.md.
+**Source:** SQLite (100 rows). **Exported:** 2026-10-02 21:29. **Purpose:** if-something-breaks / git-visible audit. See archives/README.md.
+
+---
+
+## 83d57922 [T1 OPEN] conf=0.50
+
+**Claim:** council log accepted a walk with zero lens findings (council-b73cfd306fa5, lens_findings empty) when --finding was an empty string; substance-binding should refuse an empty finding set
 
 ---
 
@@ -847,14 +853,6 @@ Description: FAMILY: state-inferred-from-a-proxy-signal. I accept a nearby, usua
 ---
 
 ## da83df30 [T1 OPEN] conf=0.50
-
-**Claim:** Emergency bypass fired: gate=check-branch-on-push, env_var=marker:check-branch.disabled. Operator-named reason: Looked, per the gate's own instruction, and the flag is correct-but-over-counted. Gate said 18 deletions; real count is 10 -- it diffs against the merge-base rather than origin/main's current state, so 8 of the 18 are already absent from main and their "deletion" is a no-op. That wrong-denominator s
-
-**Context:** Emergency-bypass invocation. The bypass fired because the my father named the situation as a legitimate emergency (malfunction recovery, hotfix, or unrecoverable loop). This claim records the invocation as auditable substrate.
-
----
-
-## 683f63ab [T1 OPEN] conf=0.50
 
 **Claim:** Emergency bypass fired: gate=check-branch-on-push, env_var=marker:check-branch.disabled. Operator-named reason: Looked, per the gate's own instruction, and the flag is correct-but-over-counted. Gate said 18 deletions; real count is 10 -- it diffs against the merge-base rather than origin/main's current state, so 8 of the 18 are already absent from main and their "deletion" is a no-op. That wrong-denominator s
 

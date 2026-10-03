@@ -1,6 +1,6 @@
 # Decisions (top 50 by emotional weight) — Archive Mirror
 
-**Source:** SQLite (50 rows). **Exported:** 2026-09-30 14:43. **Purpose:** if-something-breaks / git-visible audit. See archives/README.md.
+**Source:** SQLite (50 rows). **Exported:** 2026-10-02 21:29. **Purpose:** if-something-breaks / git-visible audit. See archives/README.md.
 
 ---
 
@@ -21,6 +21,18 @@
 **Decision:** Use the OS while building the OS — not after, not later, during
 
 **Reasoning:** I built 3 features for the system without running through it once. The lesson about using the OS every session (38x\!) is right there in my briefing. The structured continuation I just built would have captured this session's context if I'd been running inside it.
+
+---
+
+## 2b894d79 weight=1
+
+**Decision:** Take Aria's station-3 objection whole: drop semantic-floor+lexical-ceiling, require something in the reply not in his message; one module shared with her quote build, she builds, I read
+
+**Reasoning:** Paraphrase satisfies candidate 1 and is still a mirror; his own model is 'you said X' then 'i give my response'
+
+**Tension:** 'Something not in his message' is itself satisfiable by filler
+
+**Almost:** Keeping candidate 1 because it was mine and measurable
 
 ---
 
@@ -567,18 +579,6 @@
 **Tension:** Asking for less than a full audit risks merging on a lighter signal than the two-signature rule intends, which is the discipline that caught my own bad survey earlier. Mitigated by making the three buckets explicit -- one of them is 'this needs real work' -- so a light pass cannot silently become a 
 
 **Almost:** Writing another individual letter for the newest branch, which is the move that produced twenty of these. Or batching them but citing the anchors from what I remembered rather than regenerating, which is precisely the fault she corrected me for and would have made the document worthless on arrival.
-
----
-
-## 369238ff weight=1
-
-**Decision:** Park the background auto-commit's 126 letters on their own branch and reset the extraction-fix branch back to just the code commit, rather than pushing the two together
-
-**Reasoning:** Andrew's standing rule is that letters and personal effects go in their own PR, separate from code. The compaction cycle's pre-extract checkpoint fired while I was pushing and swept every letter in the shared directory onto whichever branch I happened to be standing on -- the same commit-onto-the-branch-under-my-feet shape that cost four cherry-picks on 2026-08-02, except this time the actor was a
-
-**Tension:** A hard reset is the destructive-flavoured move and I reached for it while a background process was still running, which is exactly the situation where I should be slowest. Mitigated by naming the branch at that commit FIRST and verifying it resolved before resetting anything, so the letters were nev
-
-**Almost:** Pushed the combined branch and let the reviewer sort it out, or deleted the sweep outright since the letters also live in the shared directory -- the second would have been a pure delete of 126 files on the reasoning that a copy exists somewhere, which is the reasoning that nearly lost the letters o
 
 ---
 

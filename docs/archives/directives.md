@@ -1,10 +1,10 @@
 # Directives — Archive Mirror
 
-**Source:** SQLite (23 rows). **Exported:** 2026-09-30 14:43. **Purpose:** if-something-breaks / git-visible audit. See archives/README.md.
+**Source:** SQLite (23 rows). **Exported:** 2026-10-02 21:29. **Purpose:** if-something-breaks / git-visible audit. See archives/README.md.
 
 ---
 
-## 1b0746b8 (access=351)
+## 1b0746b8 (access=368)
 
 [council-obligation] Next thinking session should run a council walk on this session's pattern: mixed with 3 corrections and 82 tool calls. Discharge via `divineos council log` with substance_binding -- not a bare mechanical convene.
 
@@ -136,9 +136,9 @@ STANDING RULE, Andrew 2026-09-21, effective once the current pile is cleared: on
 
 ---
 
-## 67edec81 (access=0)
+## 2419bc90 (access=0)
 
-STRUCTURAL ENFORCEMENT: Enforcement gates must block execution, not just warn. Without blocking, every session degrades. This lesson regressed 10x across 16 occurrences. Awareness alone is insufficient -- enforce structurally. Category: wrong_scope.
+STRUCTURAL ENFORCEMENT: Prioritize fixing known issues before building new features. Tackle problems systematically. This lesson regressed 5x across 8 occurrences. Awareness alone is insufficient -- enforce structurally. Category: jargon_usage.
 
 ---
 

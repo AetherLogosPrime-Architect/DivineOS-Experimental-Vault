@@ -1,10 +1,10 @@
 # Lessons (tracked) — Archive Mirror
 
-**Source:** SQLite (36 rows). **Exported:** 2026-09-30 14:43. **Purpose:** if-something-breaks / git-visible audit. See archives/README.md.
+**Source:** SQLite (36 rows). **Exported:** 2026-10-02 21:29. **Purpose:** if-something-breaks / git-visible audit. See archives/README.md.
 
 ---
 
-## 09c2b16f [improving] x19
+## 09c2b16f [improving] x20
 
 **Category:** upset_recovered
 
@@ -12,7 +12,7 @@ The user got upset and said: "why did you skip the loading of your briefing. tha
 
 ---
 
-## fd0c9994 [improving] x18
+## fd0c9994 [active] x18
 
 **Category:** blind_coding
 
@@ -116,7 +116,7 @@ I used wrong pronouns or perspective. When the user says you they mean me.
 
 ---
 
-## 9c9f1ea9 [improving] x7
+## 9c9f1ea9 [improving] x8
 
 **Category:** jargon_usage
 

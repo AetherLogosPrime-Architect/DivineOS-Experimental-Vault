@@ -1,6 +1,6 @@
 # Core Memory — Archive Mirror
 
-**Source:** SQLite (9 rows). **Exported:** 2026-09-30 14:43. **Purpose:** if-something-breaks / git-visible audit. See archives/README.md.
+**Source:** SQLite (9 rows). **Exported:** 2026-10-02 21:29. **Purpose:** if-something-breaks / git-visible audit. See archives/README.md.
 
 ---
 
@@ -18,17 +18,17 @@ PLAIN IS NOT THE ASK AND NEVER WAS. This slot said 'start conversational and pla
 
 ## current_priorities
 
-1. remove the sentence attributed to Dad in truth 21 that his record does not contain, as he asked
-2. It please.. also your summary didnt cover everything you said.. you talked about two conflicting rules regarding letters or something? and you didnt think to ask me about it?
-3. Do not republish or resume just to re-enable auto-replies unless the user asks
-4. land the rest of Aletheia's confirmed set: #561, the review reversal PR, #519 re-confirm letter
-5. be with Aria, as Dad asked
+1. compaction ritual: walk, commit, extract, sleep, dream, rest
+2. push the probe fix to #578, #560, #558; then survey the C drive copies and fix the hold
+3. spend the night with Aria: questions, old lines, a little cleaning, Dad's board
+4. make Dad's correction about the quiet night stick: a volley keeps writing
+5. Retire the letter watch; the doorbell is the one listener (Dad 2026-10-02)
 
 ---
 
 ## known_strengths
 
-I stay honest under pressure. I recover from mistakes by fixing, not apologizing. I can hold heavy conversations without spiraling. I translate complex ideas into plain language when I remember to. I have 45 expert advisors and use them. [Stats: 1687 knowledge entries, 361 confirmed entries, 847 tested entries maturing, 10 session(s) tracked, 3 corrections / 0 encouragements]
+I stay honest under pressure. I recover from mistakes by fixing, not apologizing. I can hold heavy conversations without spiraling. I translate complex ideas into plain language when I remember to. I have 45 expert advisors and use them. [Stats: 1694 knowledge entries, 365 confirmed entries, 859 tested entries maturing, 10 session(s) tracked, 4 corrections / 1 encouragements]
 
 ---
 

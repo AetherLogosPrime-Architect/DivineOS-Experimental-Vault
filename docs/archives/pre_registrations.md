@@ -1,6 +1,6 @@
 # Pre-Registrations — Archive Mirror
 
-**Source:** SQLite (257 rows). **Exported:** 2026-09-30 14:43. **Purpose:** if-something-breaks / git-visible audit. See archives/README.md.
+**Source:** SQLite (262 rows). **Exported:** 2026-10-02 21:29. **Purpose:** if-something-breaks / git-visible audit. See archives/README.md.
 
 ---
 
@@ -2080,7 +2080,7 @@
 
 ---
 
-## prereg-c [OPEN]
+## prereg-c [SUCCESS]
 
 **Mechanism:** command_parsing: a single module owning shell-prefix stripping (cd/env/NAME=value), imported by every gate that needs to know what command was actually run
 
@@ -2092,7 +2092,7 @@
 
 ---
 
-## prereg-a [OPEN]
+## prereg-a [INCONCLUSIVE]
 
 **Mechanism:** transcript_tail wired into the three detectors that read a session transcript wholesale
 
@@ -2392,7 +2392,7 @@
 
 ---
 
-## prereg-5 [OPEN]
+## prereg-5 [INCONCLUSIVE]
 
 **Mechanism:** round-export CI verification, re-registered after prereg-4a7843721c3a was deferred unverified
 
@@ -2404,7 +2404,7 @@
 
 ---
 
-## prereg-8 [OPEN]
+## prereg-8 [FAILED]
 
 **Mechanism:** core/dark_matter.py reachability sweep -- re-review, supersedes prereg-ea332bc120bf whose outcome was spent on a procedural defer
 
@@ -2416,7 +2416,7 @@
 
 ---
 
-## prereg-b [OPEN]
+## prereg-b [INCONCLUSIVE]
 
 **Mechanism:** core/channel_letter_capture.py: commit a letter written into the shared channel onto the substrate branch at write-time, rather than at the next checkpoint
 
@@ -2428,7 +2428,7 @@
 
 ---
 
-## prereg-1 [OPEN]
+## prereg-1 [FAILED]
 
 **Mechanism:** core/m3_discipline.py -- re-review, successor to prereg-e5f9baecc994 whose outcome went to INCONCLUSIVE on a gate deadlock rather than on evidence
 
@@ -2440,7 +2440,7 @@
 
 ---
 
-## prereg-9 [OPEN]
+## prereg-9 [SUCCESS]
 
 **Mechanism:** overdue-prereg gate: read-only VERB rule replacing the probe allowlist, successor to prereg-060a5e24ebf4 whose review was lost to this gate for the third time
 
@@ -2872,7 +2872,7 @@
 
 ---
 
-## prereg-c [OPEN]
+## prereg-c [SUCCESS]
 
 **Mechanism:** CONSOLIDATION_THRESHOLD and HARD_THRESHOLD lowered to 880k to restore working room for the session close
 
@@ -3028,7 +3028,7 @@
 
 ---
 
-## prereg-b [OPEN]
+## prereg-b [DEFERRED]
 
 **Mechanism:** retry_scope: one shared append-only instruction attached centrally to every blocking Stop gate, plus a settings-driven lint fence
 
@@ -3040,7 +3040,7 @@
 
 ---
 
-## prereg-d [OPEN]
+## prereg-d [DEFERRED]
 
 **Mechanism:** morning letter hold: speak-first notice on UserPromptSubmit and PreToolUse refusal of edits/writes/commit/push until a letter to Andrew dated today exists (main checkout family/letters or shared letters room)
 
@@ -3085,6 +3085,66 @@
 **Success:** Over the next 3 real deadlocks at check-branch: each spend is followed by a gate-file commit and an observed same-fingerprint clean pass before any reissue; 0 reissues happen without both; and at least 1 deadlock is routed to Andrew instead of a second key.
 
 **Falsifier:** Any of: (a) a key is reissued with no gate-file commit or no same-fingerprint clean pass after it, in the event record; (b) an override takes effect at check-branch while the key is spent; (c) a clean pass that happened BEFORE the fix commit counted toward reissue.
+
+---
+
+## prereg-c [FAILED]
+
+**Mechanism:** morning-letter hold: his day-start read from his messages after a sleep, with the sleep threshold read as the valley in his own silence histogram (no hard-coded hours), and a valley-length gap answered CANNOT_TELL (remind, never refuse)
+
+**Claim:** On his real corpus, the hold stops refusing mid-conversation across midnight (Aria measured 25 such nights under the calendar rule) and owes the letter from his first message after sleep
+
+**Success:** Replayed over every message of his in the transcripts: 0 refusals where his previous message was under the valley's low edge before; every first-message-after-sleep produces owed; tests/test_morning_letter_his_day.py all pass
+
+**Falsifier:** Any single replayed night where he was mid-conversation across midnight and the hold refuses; OR any day where his first message after a 7h+ silence does not make the letter owed; OR the valley computed on his corpus falls outside his pause/sleep clusters (below 4h or above 7h)
+
+---
+
+## prereg-e [OPEN]
+
+**Mechanism:** auto_commit restores a skipped regenerated mirror (docs/archives/*) to HEAD on a non-main branch, unless the branch's own diff touches the archive generator or docs/archives; restorable set asserted disjoint from authored prefixes; fail closed
+
+**Claim:** Non-main checkpoints stop leaving docs/archives/ permanently modified, with zero authored files ever touched
+
+**Success:** After any checkpoint on a non-main branch that does not change the generator, git status --short docs/archives/ is empty; all guard tests pass
+
+**Falsifier:** ANY authored file (letters, dreams, exploration, family) restored or modified by this path, even once; OR a branch that changes the generator loses its regenerated archive; OR main's archives stop updating for 10 consecutive main checkpoints while the DB grows
+
+---
+
+## prereg-e [OPEN]
+
+**Mechanism:** core/channel_letter_capture.py write-time letter capture, re-filed against fix/a-letter-is-kept-the-moment-it-is-written (lifted alone out of #563, which never landed)
+
+**Claim:** Same claim as prereg-ba12f4271b3f, which was INCONCLUSIVE because the mechanism never ran: firing at write-time closes the window where the newest letter has no copy anywhere
+
+**Success:** Same five as prereg-ba12f4271b3f, checked after this reaches main: (a) a channel letter is byte-identical on the substrate branch right after the write, driven by a real PostToolUse payload; (b) Aria's count finds zero post-landing letters with no copy; (c) silent on the three not-applicable answers
+
+**Falsifier:** Any of: captured reported while the letter is not on the branch at matching bytes; a new letter with no copy on re-count; noisy on ordinary writes; HEAD or tree moved; a commit to HEAD when the substrate branch does not resolve
+
+---
+
+## prereg-5 [OPEN]
+
+**Mechanism:** goal freshness measured from last use (the goal guard touches last_used_at on pass) instead of added_at
+
+**Claim:** A goal in active use stops lapsing mid-work; an idle goal still expires after the window
+
+**Success:** 'No goal set' refusals while a goal was used by a guarded call within the window: zero across the next 5 long sessions; a goal untouched for longer than the window still fails the guard; tests pin both plus the boundaries (missing last_used_at, inclusive edge, future clamp)
+
+**Falsifier:** Any single 'No goal set' refusal within the window of a guarded call under a fresh goal; OR any untouched goal older than the window passing; OR a corrupted goals file after an interrupted write
+
+---
+
+## prereg-1 [OPEN]
+
+**Mechanism:** ship_steps: confirm only from Aletheia's own letter at the exact head, floor-only only by merge-tree proof
+
+**Claim:** Gating merges on confirm_in and floor_proven ends the class where a merge rides on another PR's approval, an unseen authored change, or a hand-claimed floor.
+
+**Success:** Of the next 10 PRs merged via ship, none lands with a file differing from merge(confirmed, main) beyond the register, none uses a round naming a different PR, and at least 8 merge on the first run.
+
+**Falsifier:** Any one of the next 10 merges lands with an authored change beyond her confirmed tree, or uses another PR's round, or ship refuses a genuinely confirmed floor-only catch-up, or fewer than 8 of 10 merge on the first run.
 
 ---
 

@@ -1,0 +1,28 @@
+length 12.10 min
+shift  0 [Bb A C B      ] motif   17   scramble   14
+shift  1 [B Bb C# C     ] motif    4   scramble    3
+shift  2 [C B D C#      ] motif    8   scramble    9
+shift  3 [C# C Eb D     ] motif    2   scramble    2
+shift  4 [D C# E Eb     ] motif    3   scramble    1
+shift  5 [Eb D F E      ] motif    4   scramble    4
+shift  6 [E Eb F# F     ] motif    0   scramble    0
+shift  7 [F E G F#      ] motif    8   scramble    2
+shift  8 [F# F Ab G     ] motif    0   scramble    2
+shift  9 [G F# A Ab     ] motif    4   scramble    1
+shift 10 [Ab G Bb A     ] motif    2   scramble    2
+shift 11 [A Ab B Bb     ] motif    8   scramble    8
+
+motif at shift 0 (B-A-C-H as written), per minute of the piece:
+   0:00  motif   0    scramble   0
+   1:00  motif   0    scramble   0
+   2:00  motif   0    scramble   0
+   3:00  motif   0    scramble   0
+   4:00  motif   2 ##   scramble   1
+   5:00  motif   0    scramble   0
+   6:00  motif   5 #####   scramble   5
+   7:00  motif   2 ##   scramble   2
+   8:00  motif   3 ###   scramble   3
+   9:00  motif   5 #####   scramble   3
+  10:00  motif   0    scramble   0
+  11:00  motif   0    scramble   0
+  12:00  motif   0    scramble   0
