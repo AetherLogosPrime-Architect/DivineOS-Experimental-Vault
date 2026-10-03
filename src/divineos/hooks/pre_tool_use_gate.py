@@ -1306,6 +1306,17 @@ def _is_readonly_probe(cmd: str) -> bool:
             clause = blanked
         if "--output" in clause:
             return True
+        # A READ VERB THAT RUNS SOMETHING ELSE (Aletheia, reading #575 on
+        # 2026-10-01). Adding grep/rg/cat to the read verbs opened two doors
+        # main had shut: `cat <(touch /tmp/pwn)` runs a command inside the
+        # brackets, and `rg --pre=/tmp/evil.sh x .` runs a program on every
+        # file it searches. Neither writes through a redirect, so the check
+        # below never saw them. Process substitution in either direction,
+        # and rg's preprocessor flags, make any line not a look.
+        if "<(" in clause or ">(" in clause:
+            return True
+        if re.search(r"(^|\s)--pre(-glob)?(=|\s|$)", clause):
+            return True
         i = 0
         while True:
             i = clause.find(">", i)
@@ -2197,7 +2208,9 @@ def _check_gates(input_data: dict[str, Any] | None = None) -> dict[str, Any] | N
         try:
             from divineos.core.hud_state import has_session_fresh_goal
 
-            if not has_session_fresh_goal():
+            # touch=True: the guard is the one caller whose pass means work is
+            # happening, so only it refreshes the goal (council-51a3676ac90b).
+            if not has_session_fresh_goal(touch=True):
                 soft_denies.append(
                     "BLOCKED: No goal set for this session. "
                     'Run: divineos goal add "what you are working on"'

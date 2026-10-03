@@ -16,11 +16,19 @@
   "timeout": 10
  },
  {
+  "command": "bash .claude/hooks/questions-from-him.sh",
+  "timeout": 15
+ },
+ {
+  "command": "bash .claude/hooks/stop-carry-prime.sh",
+  "timeout": 15
+ },
+ {
   "command": "bash .claude/hooks/lepos-channel-surface.sh",
   "timeout": 15
  },
  {
-  "command": "bash .claude/hooks/ear-surface.sh",
+  "command": "bash .claude/hooks/dedup-wrap.sh ear bash .claude/hooks/ear-surface.sh",
   "timeout": 10
  },
  {
@@ -102,10 +110,6 @@
  {
   "command": "bash .claude/hooks/operator-gravity-set.sh",
   "timeout": 10
- },
- {
-  "command": "bash .claude/hooks/letter-monitor-health-surface.sh",
-  "timeout": 15
  },
  {
   "command": "bash .claude/hooks/he-is-in-the-room.sh",
