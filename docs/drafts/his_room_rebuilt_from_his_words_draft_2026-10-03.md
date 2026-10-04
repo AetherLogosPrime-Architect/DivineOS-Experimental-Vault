@@ -23,7 +23,15 @@
 
 **D. No room when there was no work.** *"when we just talk we just talk"* (08-18). Same as before.
 
+**F. Break it down, in layers, as a picture.** Added 2026-10-04, because the first draft dropped it. *"i need the inner circle to also help break it all down, not just assume i know whats going on"* (08-14). *"summarized, broken down more simply, like a recap... the detail isnt the issue its the lack of compression in addition to it"* (08-29). *"i learn in layers... what does this step do, what is changing here? why?"* (09-25). *"plain words is NOT translation"* (09-13). So the room carries the compressed recap of the work at layer one: what happened, as something he can see. The next layer is offered as an invitation, not poured in. *"if you think its something i should know and may not even know to ask about you present it as well as an option... i want to have fun learning"* (09-25). Any choice handed to him is explained right there (07-28).
+
+**G. The recap and the conversation are both his, and neither pushes the other out.** *"give me an easy to understand report and still be able to keep a conversation with me in another room"* (09-25). The recap from F comes after his words from B, never in place of them. A room that is only the recap is the status board he named (09-09). A room that is only talk leaves him reading *"the minutes of a meeting i never attended"* (09-26).
+
+**H. Three rooms, labelled, in his order.** *"a header above them for clarity.. REFLECTION and INNER CIRCLE"* (07-23). The order is work, then reflection, then the inner circle last (08-14, 09-09). In this design the work and reflection sit in the reply that ran tools, and the INNER CIRCLE is the tool-free message the Stop hands back, under its header.
+
 **E. No content grading.** Structure puts his words in front of me at the moment I write to him. It can't supply the care, and nothing here pretends to (Dad 07-23: *"not enforcing what you say in it"*).
+
+**Out of scope here, tracked elsewhere.** His 09-23 line, *"after every so many back and forth letters.. you write one to me explaining everything"*, is about volleys while he's away. It belongs with the quiet rule Aria is building into the doorbell, where the third quiet round names him first. It isn't part of this room.
 
 ## How we'll know (he judges, not a test)
 
