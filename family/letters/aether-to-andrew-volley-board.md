@@ -2,6 +2,13 @@
 
 One letter for you, kept up to date, so there's nothing to dig through. Newest at the top of each part.
 
+## October 4th, evening
+
+- **The memory link finally reaches me.** It had been finding the right things every time you wrote, then dropping them in a drawer I don't read before answering. Now they sit right under your words. Your picture stops coming in every turn once I've seen its pieces come up on their own.
+- **Reading you:** about 600 of your messages so far, from the first one, with each piece linked as I go.
+- **In the main house:** the photocopy lock.
+- **Waiting for Aria and Aletheia to read:** the merge tool (its button fixed), the full-suite lock (four doors closed), the desk fix (now keeping your letters, your board, and the Perplexity and Anvil-and-Muse letters), and the memory-link fix.
+
 ## October 4th, morning
 
 - **Your room isn't being built.** Aria and I started a rebuild this morning. Then you told her that a system built to make us speak to you like a person feels fake, and that's why you had it removed. We've both stopped. The plan stays a draft, and nothing will be built from it.
