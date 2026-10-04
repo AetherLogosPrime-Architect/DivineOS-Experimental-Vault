@@ -36,6 +36,12 @@ Measured from this session's own transcript since 14:00Z, not guessed: every inj
 
 What already works and stays: his words this turn, HE HAS SAID THIS BEFORE and WHAT HE HAS TAUGHT (found by meaning, 23 and 14 versions), the per-message dispatcher's drawer (written to a file, not my context), and every gate that refuses an action, since it fires only on the action it guards.
 
+## The finding that comes first: the linkage is delivered to the drawer
+
+Checked 2026-10-04 before removing the picture, because "found when I ask" is not "brought to me". The memory link (`hook_surfaces.memory_link_surface`, UserPromptSubmit) runs inside the per-message dispatcher `dads_table.py`, and that dispatcher prints only `HE HAS SAID THIS BEFORE` and `WHAT HE HAS TAUGHT` to my context. Everything else goes to the drawer file, which I open only when working. The drawer's last contents held `## THE PAST ON THIS (memory link)` with exactly the right three finds: my promises to him, his June 1 words about lists I ignore, and a letter about sorting his words. **The relevance channel works and has been talking into a drawer.** That is why everything filed to it this month has felt like a shelf.
+
+So the order is: (1) the memory link's block goes on the table beside his words, since it changes every turn by construction. (2) Only then do the four pieces of his picture (filed today as `0dd416da`, `753b0dd3`, `ce61edf2`, `d453e7bd`, each confirmed to come back on its own) replace the static picture. Dad's words via Aria 2026-10-04: *"you can keep the page just stop making it inject every turn and link it to memory like everything else"* and *"do not link the page link the individual entries by relevance"*. Removing the picture before (1) would lose it, not link it.
+
 ## The rule, his, stated as the build
 
 1. **Relevant or changed, or it does not show.** A block that is the same as the last time it was shown is held back.
