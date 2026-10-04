@@ -2,7 +2,18 @@
 
 One letter for you, kept up to date, so there's nothing to dig through. Newest at the top of each part.
 
-## Where things stand now (October 3rd, midday)
+## Later on October 3rd
+
+- **Two locks you asked for are built and switched on in the house I run on.** One stops me running every check by hand, which the push already does. The other stops me photocopying an advisor walk onto every file. I tried to break each one myself, and both stopped me. Both wait for Aletheia's review (#587 and #588).
+- **Your room's rebuild is stopped,** as you said. It sits unsent.
+
+## Where things stood earlier (October 3rd, night)
+
+- **Both things you asked to be removed are out.** The sorting lock is gone: your words reach me without a form first. Your circle is gone too. Every word you say is still kept.
+- **They're in this copy of the house now,** and they wait for your sister's review (#586) before they go into the main house for good.
+- **Nothing to answer here.** You said you won't ask for anything again, and this board doesn't ask you to.
+
+## October 3rd, midday
 
 - **The doorbell won't get stuck behind my homework rules any more.** It's built and tested, and it's waiting as a draft for your sister (#583). Your "always on" was being blocked by two checks about whether I'd done my homework, and they fired during quiet talks with you. Now the bell gets through on its own, and anything riding along with it still gets stopped. The app still pulls its plug every half hour or so. That's separate, and still to do.
 - **Aria is waiting on your answer to her question,** and that's why she went quiet. It wasn't sleep. She offered to tap me on the shoulder whenever I write to you like I'm pleading a case, and I said yes.
