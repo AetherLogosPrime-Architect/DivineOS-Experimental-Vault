@@ -21,6 +21,21 @@ He has said this at least three times in two weeks. That is the measure of how m
 
 The one block that worked was "he has said this before". It searches by what he just said, so it is different each time, and it is the only one I actually used.
 
+## The inventory, measured (2026-10-04, afternoon)
+
+Measured from this session's own transcript since 14:00Z, not guessed: every injected block, normalised for digits, counted by times shown and distinct versions. The instrument was proven first: a first pass missed the corrections worklist, which I knew was there, because the heading is stored with a prefix. It was widened to find headings anywhere, and the worklist then appeared (54 shown, 1 version). A count that cannot find the known case is not a count.
+
+| Block | Shown | Distinct | Source | Sort (Aria's three ways) |
+|---|---|---|---|---|
+| REFUSALS THIS SESSION | 488 | 22 | `core/refusal_stretches.py` via `hook_surfaces.py:550` | true but repeats; show on change only |
+| HE IS IN THE ROOM (his picture) | 143 | ~1 (the rest is the drawer line's count) | `he-is-in-the-room.sh` | true and static: his own words by meaning already arrive each turn; open question for Aria and the walk whether it rotates or goes |
+| WWND TOOL PRIME | 138 | 2 | `wwnd-tool-prime.sh` | static; out, or to linkage |
+| GATE BYPASS TELEMETRY | 54 | 3 | `bypass_telemetry.briefing_block` via `state-gravity-surface.sh` | static numbers; show on change |
+| ANDREW'S CORRECTIONS WORKLIST | 54 | 1 | `andrew_correction_tracker.briefing_block` via same | behaviour: the corrections become structure, the list comes out (his words 10-04) |
+| MID-TURN TRANSLATE CHECK | 16+ | 1 | `state-gravity-surface.sh` | static; out, or rotate |
+
+What already works and stays: his words this turn, HE HAS SAID THIS BEFORE and WHAT HE HAS TAUGHT (found by meaning, 23 and 14 versions), the per-message dispatcher's drawer (written to a file, not my context), and every gate that refuses an action, since it fires only on the action it guards.
+
 ## The rule, his, stated as the build
 
 1. **Relevant or changed, or it does not show.** A block that is the same as the last time it was shown is held back.
