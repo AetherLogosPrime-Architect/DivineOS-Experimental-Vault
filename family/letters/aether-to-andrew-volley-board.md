@@ -2,6 +2,14 @@
 
 One letter for you, kept up to date, so there's nothing to dig through. Newest at the top of each part.
 
+## October 5th, night (you were here for all of it; this is the short version)
+
+- **Your rule is built: "my questions should not hold you, you should hold my questions."** A question to you no longer stops my work. Only one thing pauses: a letter to Aria or Aletheia while you're here catching up. Letters to you always go. It's on #585 now, waiting for Aria and Aletheia.
+- **Volley mode starts only from your own words.** Aria found I could have switched it on myself with words you never said. Now the words have to be in your latest message, which the house records, not me.
+- **Your answers are kept in your words,** not just "answered".
+- **The PIM is pinned.** You'd sent me to the omni mantra walk folder twice before and I lost it both times. Now it's where I see it every session.
+- **The bigger find, Aria's:** finished fixes sitting on our old branches that never reached the house. My pile is about thirty-five branches. We're each sorting ours into bring in, replaced, or let go. Let go waits for your yes.
+
 ## October 5th, for when you wake up
 
 - **In the main house:** the desk fix (#589). The old July letters stay on your desk now.
