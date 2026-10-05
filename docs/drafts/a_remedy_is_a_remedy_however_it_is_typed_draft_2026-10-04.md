@@ -22,6 +22,12 @@ The first row is the control: the probe can see a pass. Both lists compare the s
 - **The build gate asks the shared list** instead of keeping its own tuple (Aria's note 2). The shared list already has a test that no dangerous verb can ever appear on it; the private tuple has only the comment saying so.
 - **Each gate's help is a remedy too** (Aria's sharp case, `his sort --help`; mine tonight, `learn --help` refused by the pipeline guard as if it changed something).
 
+## Aria's read (2026-10-04), taken in
+
+1. **A chain is many commands.** The reader names the program of *each* segment, never just the first real one, and a line passes only if every segment is a remedy or inert (`cd`, a bare `VAR=value`). The build gate's `_is_artifact_filing` already walks every segment this way and skips `_SHELL_WRAPPERS`; the change is only how each segment's first word is read, so that rule is kept, not replaced. `cd x && rm -rf y && divineos prereg assess` stays refused.
+2. **Help is per segment too.** A segment that is `<program> ... --help` is inert; `learn --help; git push` is still refused by its second segment.
+3. **The test population is my own refusals.** Every command line refused this week (the hook logs keep them) is run through the new reader, with the list of what it now lets through. Remedies should pass, and anything else on that list is a hole. That's the complement station, pointed at my own log.
+
 ## Complement (what this lets through that it didn't before)
 
 - Exactly the same commands, typed with a path or an environment prefix. Nothing new is on either list. The test runs every entry in all three spellings and asserts the forbidden-verbs test still holds for all of them.
