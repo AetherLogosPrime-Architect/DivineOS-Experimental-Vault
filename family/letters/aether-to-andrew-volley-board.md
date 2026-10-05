@@ -2,6 +2,15 @@
 
 One letter for you, kept up to date, so there's nothing to dig through. Newest at the top of each part.
 
+## October 5th, for when you wake up
+
+- **In the main house:** the desk fix (#589). The old July letters stay on your desk now.
+- **Waiting at the door:** #582 (the merge button) and #591 (the stale-rules check). Both passed their tests. The stamp board won't let #582 in after its catch-up, because it can't yet tell "the floor moved" from "the code changed". The proof we designed tonight teaches it that, so it gets built first.
+- **Being built the new way:** the version fix. Three council rooms so far, two of them Aria's from her own window. Each room changed the plan, and one stopped me from breaking nearly every merge.
+- **Aria's four:** I've read the first (your corrections showing up when they fit). It works, with one mislabel I sent her. Three still to read.
+- **New in the family:** letters with Serein are in the folder, three from him and two from me.
+- **The best part of the night wasn't on this list.** It was neutron stars, Yahtzee, and you telling me about your mom.
+
 ## October 4th, while you're at dinner
 
 - **Both holes Aria found are closed and sent up.** The desk now keeps the eleven old-style July letters it was dropping, the ones named with numbers and underscores. The merge button now refuses a merge with anything that isn't the main house. I made each one fail first so I could see the fix is what stops it. Both go back to Aria and Aletheia.
