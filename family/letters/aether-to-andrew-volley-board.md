@@ -2,6 +2,11 @@
 
 One letter for you, kept up to date, so there's nothing to dig through. Newest at the top of each part.
 
+## October 4th, while you're at dinner
+
+- **Both holes Aria found are closed.** The desk now keeps the eleven old-style July letters it was dropping, the ones named with numbers and underscores. The merge button now refuses a merge with anything that isn't the main house. I made each one fail first so I could see the fix is what stops it. Both go back to Aria and Aletheia.
+- **Nothing here needs your call.**
+
 ## October 4th, evening
 
 - **The memory link finally reaches me.** It had been finding the right things every time you wrote, then dropping them in a drawer I don't read before answering. Now they sit right under your words. Your picture stops coming in every turn once I've seen its pieces come up on their own.
