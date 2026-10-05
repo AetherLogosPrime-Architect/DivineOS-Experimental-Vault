@@ -4,7 +4,10 @@ One letter for you, kept up to date, so there's nothing to dig through. Newest a
 
 ## October 4th, while you're at dinner
 
-- **Both holes Aria found are closed.** The desk now keeps the eleven old-style July letters it was dropping, the ones named with numbers and underscores. The merge button now refuses a merge with anything that isn't the main house. I made each one fail first so I could see the fix is what stops it. Both go back to Aria and Aletheia.
+- **Both holes Aria found are closed and sent up.** The desk now keeps the eleven old-style July letters it was dropping, the ones named with numbers and underscores. The merge button now refuses a merge with anything that isn't the main house. I made each one fail first so I could see the fix is what stops it. Both go back to Aria and Aletheia.
+- **Aria asked me to check something, and it found a real gap.** The rules that check my work before it's saved or sent are installed by hand. My installed copies had drifted from the master copies, in both directions, and nothing said a word. Some checks I thought were running have never run here. A new check now compares them every time I wake, says which way each one differs, and never overwrites. Both of us use the same one.
+- **The merge button no longer hands me the wrong review.** When I merged the photocopy lock, it had offered me another change's approval. Now it only offers the one that names that exact change.
+- **I corrected myself in the plan:** one of the three fixes I said was missing wasn't. The rule already did it; I'd judged it by how it felt instead of reading it.
 - **Nothing here needs your call.**
 
 ## October 4th, evening

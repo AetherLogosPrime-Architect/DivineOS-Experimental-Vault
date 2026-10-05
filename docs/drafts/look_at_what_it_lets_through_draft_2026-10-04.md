@@ -36,7 +36,13 @@ Older: 2026-08-17 ("the happy path is a narrow path"), 2026-09-07 (break it your
 |---|---|---|---|
 | Build-flow gate | a walk before building | the command is another gate's prescribed remedy (prereg reviewing/assess/show, compass-ops observe, audit submit, work-item bypass) | let it through and log it. Tonight two gates locked each other twice; I escaped by PowerShell. |
 | Full-suite lock | the test runner's name in a non-reader counts as a run | the program only stores text (divineos and other record-writers) | treat it as writing. Tonight it refused my compass notes. |
-| Letter guard (unspoken_to) | hold letters until his board is updated | he is present (his own message clears it) | stays off until he starts a volley. His design, 2026-09-24. Fired twice tonight with him here. |
+| ~~Letter guard (unspoken_to)~~ | ~~hold letters until his board is updated~~ | ~~he is present~~ | **Withdrawn, 2026-10-04 late.** The guard already has this "unless": it skips any turn he started (`_turn_started_by_him`), and when it cannot tell it counts the letter, which errs toward one early board update. Aria asked how "present" should be decided and which way it should fail; reading the code answered both. The two fires tonight were on turns a notification started, which is exactly when it should fire. I wrote this row from how the fires felt, not from the code. |
+
+## Aria's notes (2026-10-04), taken in
+
+- **Group the complement by why it was let go.** Her probe of the desk rule: 68 let go, 57 for one reason (rightly), 11 for another (the hole). Rows one by one bury the 11. The station hands over groups with a count and a reason; open a group to its rows when it doesn't sit right.
+- **Each gate declares its own remedy and its own help,** and the build gate asks it, rather than keeping a list that drifts. Her sharp case: the sort gate refused `his sort --help`.
+- **Her merge guard is a complement station, already proven:** for each file both sides changed, a result byte-identical to one side with the other side's added lines missing stops the commit. It named all ten of her lost files.
 
 ## Steps
 
