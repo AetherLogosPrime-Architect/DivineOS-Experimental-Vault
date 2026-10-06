@@ -42,6 +42,16 @@ When pytest exits non-zero **and** the log carries `crashed while running`:
    counted, so a rising rate is visible.
 4. If they fail alone: block, as a real failure.
 
+## From walk-3d234701aed3 (2026-10-05, eight lenses) — this supersedes the matching step above
+
+- **Match by junit, not by the log line (Schneier, Dijkstra).** The first draft said to match crash victims by prefix because the log's crash line is cut short. That was wrong: a prefix can match the wrong test. Run pytest with `--junitxml`; the record carries the full node id and a message beginning `worker 'gwN' crashed while running`. Parse it into two sets: assertion failures, and crash victims. No policy in the parser.
+- **One-line verdict (Dijkstra).** Pass if there are no assertion failures and every crash victim passed alone, serially, in the same isolated worktree. Anything else blocks as today. A failure that merely shares a run with a crash is NOT a crash victim and still blocks.
+- **A ceiling (Kahneman).** More than a few crash victims in one run, or any other red alongside, blocks outright: a pile of crashes is a fact about the machine and not noise to retry past.
+- **Loud and counted (Kahneman, Dekker, Deming).** The push says plainly which worker crashed, which test it held, that it passed alone, and how many times this has happened lately; the count is kept so a rising rate shows in the briefing. Rising means change the system (fewer workers, a higher memory floor), not the verdict.
+- **Do not believe the cause (Feynman).** Memory is a story: 6.1 GB was free. Record free memory and worker count at crash time so the cause can be measured later.
+- **Pre-register it (Yudkowsky).** Falsifier: if a retry-pass ever precedes a regression that reaches main, the rule is wrong and comes out.
+- **Tests that must exist, and break on purpose (Schneier).** A fabricated junit file for each: crash victim passes alone (allow); crash victim fails alone (block); real failure beside a crash (block); a test that kills its own process (block, it dies alone too); missing junit file (block).
+
 ## Not covered, named
 
 - A test that only fails *because* of parallel load is masked when it passes
