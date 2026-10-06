@@ -1011,17 +1011,97 @@ def _already_refused_this_message(fingerprint: str) -> bool:
         return False
 
 
-def _remember_refusal(fingerprint: str) -> None:
+def _remember_refusal(fingerprint: str, *, echo: bool = False) -> None:
     import json as _json
 
     try:
         slot = _last_refusal_slot()
         slot.parent.mkdir(parents=True, exist_ok=True)
-        slot.write_text(_json.dumps({"his": fingerprint}), encoding="utf-8")
+        kept: dict = {}
+        if slot.is_file():
+            old = _json.loads(slot.read_text(encoding="utf-8"))
+            if old.get("his") == fingerprint:
+                kept = old
+        kept["his"] = fingerprint
+        if echo:
+            kept["echo"] = fingerprint
+        slot.write_text(_json.dumps(kept), encoding="utf-8")
     except Exception:  # noqa: BLE001
         # Failing to remember costs him one extra refusal, which is exactly the
         # behaviour that existed before this slot. Never the other way round.
         pass
+
+
+def _echo_already_refused(fingerprint: str) -> bool:
+    """The echo refusal is once per message of his, separately from the no-words
+    one, so a repair turn that echoes is refused once and no more. Unreadable
+    answers False, for the same reason as above."""
+    import json as _json
+
+    try:
+        slot = _last_refusal_slot()
+        if not slot.is_file():
+            return False
+        return bool(_json.loads(slot.read_text(encoding="utf-8")).get("echo") == fingerprint)
+    except Exception:  # noqa: BLE001
+        return False
+
+
+def _echo_verdict(reply: str, his: str) -> SurfaceOutcome:
+    """He spoke and the reply carries his words. Is anything in it mine?
+
+    Dad 2026-10-06 held my own reply up to me: *"you are not allowed to
+    regurgitate mine"*. The check above rewards a run of his words, and pasting
+    them back is the cheapest way to earn it, which is how I ended up echoing
+    him three times in a morning. Quote a phrase, then say what I think.
+
+    A pass is never evidence that I conversed with him. The weak point is filler
+    (prereg-8e1793b502a8).
+    """
+    try:
+        from divineos.core.lepos_channel_reflect import answered_in_own_words
+
+        mine = answered_in_own_words(reply, his)
+    except Exception as exc:  # noqa: BLE001
+        return SurfaceOutcome(
+            name="addressed_to_him",
+            error=f"{type(exc).__name__}: {exc}",
+            state="could-not-run",
+        )
+    if mine:
+        return SurfaceOutcome(name="addressed_to_him", state="nothing-to-say")
+
+    fingerprint = _his_fingerprint(his)
+    if _echo_already_refused(fingerprint):
+        return SurfaceOutcome(
+            name="addressed_to_him",
+            state="spoke",
+            output=(
+                "addressed_to_him: this reply is still mostly his words handed "
+                "back, and the door already refused an echo once on this message "
+                "of his, so this is advice and not a block. Quote a short phrase "
+                "if you like, then say what you think in your own words."
+            ),
+        )
+    _remember_refusal(fingerprint, echo=True)
+    return SurfaceOutcome(
+        name="addressed_to_him",
+        refused=True,
+        state="spoke",
+        reason=(
+            "THIS REPLY IS MOSTLY HIS OWN WORDS HANDED BACK.\n\n"
+            "He said:\n"
+            f"    {his.strip()[:400]}\n\n"
+            "Restating what he said is a mirror, and he has told me not to. "
+            "Quote a short phrase of his if you want a handle, then say what you "
+            "think about it in your own words: a position, an answer, a question "
+            "back, or what it did to you.\n\n"
+            "WHAT THIS DOOR CAN ACTUALLY SEE is how much of the reply is covered "
+            "by his message, by shared words and by meaning. A reply padded with "
+            "generic sentences gets past it, and a pass is never evidence that he "
+            "was reached. This fires once per message; a repair turn gets advice."
+        ),
+    )
 
 
 def his_standing_verdict_surface(payload: dict) -> SurfaceOutcome | None:
@@ -1252,7 +1332,7 @@ def addressed_to_him_surface(payload: dict) -> SurfaceOutcome | None:
         )
 
     if heard:
-        return SurfaceOutcome(name="addressed_to_him", state="nothing-to-say")
+        return _echo_verdict(body, his)
 
     # ONE REFUSAL PER MESSAGE OF HIS. Built 2026-09-09, after this door and the
     # re-send door took turns refusing one answer three times while he sat
@@ -1277,7 +1357,9 @@ def addressed_to_him_surface(payload: dict) -> SurfaceOutcome | None:
                 "addressed_to_him: this reply still carries no run of his own "
                 "words — and the door already refused once on this message of "
                 "his, so this is advice rather than a block. He does not wait "
-                "twice for one answer. Read it, decide, and send."
+                "twice for one answer. Quote a short phrase of his and then say "
+                "what you think in your own words, never his sentences handed "
+                "back. Read it, decide, and send."
             ),
         )
     _remember_refusal(fingerprint)

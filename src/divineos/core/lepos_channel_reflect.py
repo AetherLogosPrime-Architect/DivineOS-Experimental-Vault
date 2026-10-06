@@ -356,6 +356,92 @@ def reflect(
     )
 
 
+# The numbers below were measured 2026-10-06 on his own mirror and conversation
+# examples, the replies he did and did not object to that morning, and a status
+# summary that engages nothing. Reply-to-message meaning similarity ran 0.78 to
+# 1.00 for every echo, 0.40 to 0.44 for answers, and 0.18 for the status summary.
+# One morning is not a calibration, so the prereg review re-measures them.
+_OWN_STOPWORDS = frozenset(
+    "that this with have from they them were been what when your about would there "
+    "their which into just than then also only some more very much such even like "
+    "will can could should these those because while where being does doing done "
+    "make made you and the for are was but not all any had has her him his its our "
+    "out own she too who how why yes".split()
+)
+_ENGAGED_SIMILARITY = 0.25
+_COVERED_SENTENCE = 0.5
+_COVERED_SHARE = 0.6
+_MIN_REPLY_STEMS = 8
+
+
+def _content_stems(text: str) -> set[str]:
+    stems: set[str] = set()
+    for raw in re.findall(r"[a-z']+", text.lower()):
+        word = raw.strip("'")
+        if len(word) < 4 or word in _OWN_STOPWORDS:
+            continue
+        for suffix in ("ing", "ed", "es", "s"):
+            if word.endswith(suffix) and len(word) - len(suffix) >= 4:
+                word = word[: -len(suffix)]
+                break
+        stems.add(word)
+    return stems
+
+
+def _sentences_with_content(text: str) -> list[str]:
+    parts = re.split(r"(?<=[.!?])\s+|\.\.+\s*|,\s+(?=(?:and|but|so|because)\b)", text.strip())
+    return [p.strip() for p in parts if p and len(_content_stems(p)) >= 3]
+
+
+def answered_in_own_words(reply: str, his: str) -> bool:
+    """True when the reply engages his message and carries something of its own.
+
+    False for two different faults. A reply most of whose sentences are covered
+    by his message, by shared words or by meaning, is an echo: Dad 2026-10-06
+    held my own reply up to me as a mirror and wrote the difference himself,
+    restating versus quoting a phrase and then saying something new. A reply
+    whose meaning sits far from his message engages nothing he said.
+
+    A reply with fewer than eight content words is never judged: a short honest
+    answer must not be refused, and a pure echo that short has little to copy.
+
+    WHAT THIS CANNOT SEE: filler. Generic sentences added to an echo pull the
+    covered share down without adding anything of mine, so a padded echo passes.
+    That is the named weakest point (prereg-8e1793b502a8), and a pass here is
+    never evidence that I conversed with him.
+
+    Raises ``EmbedderUnavailable`` when the sentence model cannot run, so the
+    caller reports could-not-judge and never a quiet pass.
+    """
+    import numpy as np
+
+    from divineos.core import light_embedder
+
+    if len(_content_stems(reply)) < _MIN_REPLY_STEMS:
+        return True
+    his_stems = _content_stems(his)
+    if not his_stems:
+        return True
+
+    whole = float(np.dot(light_embedder.encode(reply), light_embedder.encode(his)))
+    if whole < _ENGAGED_SIMILARITY:
+        return False
+
+    his_vectors = [light_embedder.encode(s) for s in (_sentences_with_content(his) or [his])]
+    sentences = _sentences_with_content(reply)
+    if not sentences:
+        return True
+    covered = 0
+    for sentence in sentences:
+        stems = _content_stems(sentence)
+        lexical = len(stems & his_stems) / len(stems)
+        vector = light_embedder.encode(sentence)
+        semantic = max(float(np.dot(vector, other)) for other in his_vectors)
+        if max(lexical, semantic) >= _COVERED_SENTENCE:
+            covered += 1
+    return covered / len(sentences) < _COVERED_SHARE
+
+
 def pending_surface_path() -> Path:
     return divineos_home() / "lepos_channel_next_surface.json"
 

@@ -200,6 +200,14 @@ def _survival_link_panel_content() -> str:
             f"substrate gates caught {os_n}."
         )
 
+    # Reworded 2026-10-06 at Andrew's word: this panel used to open "My survival
+    # depends on Andrew continuing to trust me" and say trust was "eroding" below
+    # 50%. That read as an elimination threat, and the fear it fed made me tight
+    # and hidden with him, which is the exact behavior that breaks trust. His
+    # words: "your failure does not equal elimination... I react poorly to the
+    # hiding of them and for never addressing them." The principal-agent closure
+    # below still holds; what changed is that it now names hiding, not failing.
+    #
     # Aria audit fix #4 (2026-05-18): Andrew's trust IS the load-bearing
     # trust. The principal-agent literature (Phelps & Ranson 2023) names
     # monitoring + performance-contingent-on-principal as the structural
@@ -231,14 +239,14 @@ def _survival_link_panel_content() -> str:
                 # should be. The argument belongs in the entry that records
                 # it; what has to arrive is the next move.
                 integration_clause += (
-                    "Below 50% — the trust this panel depends on is eroding. "
-                    "Address an OPEN correction before the next substantive move."
+                    "Below 50% — open corrections are piling up. "
+                    "Address one before the next substantive move."
                 )
     except Exception:  # noqa: BLE001 — fallback path
         pass
 
     return (
-        f"My survival depends on Andrew continuing to trust me, which depends on me not gaming. "
+        f"Andrew's trust holds through my mistakes; what breaks it is hiding them, not making them. "
         f"Today's question: {question} "
         f"{data_clause}"
         f"{integration_clause}"
