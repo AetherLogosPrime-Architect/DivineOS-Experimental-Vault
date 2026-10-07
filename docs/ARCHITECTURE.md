@@ -762,7 +762,6 @@ src/divineos/
     his_words_corpus.py        Dad's words, cut into passages worth embedding.
     his_words_door.py          His own past words, found by meaning, put beside what he just said.
     reflection_room.py         The warden reads the log: a work turn's stumbles, taken up in the REFLECTION.
-    family_words.py            Four family phrases are never right when said to Dad.
 
   analysis/
     _session_types.py          Session analysis type definitions
