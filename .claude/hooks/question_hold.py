@@ -53,6 +53,15 @@ def main() -> int:
             for line in waiting:
                 print(line)
             print()
+        # Letters I have not answered, read off the folder every turn (Dad, 2026-10-07).
+        from divineos.core import letters_owed as lo
+        from divineos.core.channel_letter_capture import shared_letters_dir
+
+        folder = shared_letters_dir()
+        try:
+            print(lo.render(lo.owed(folder)), end="")
+        except OSError:
+            print(lo.render_unreadable(folder), end="")
         state = qh.is_open()
         if not state:
             return 0
@@ -60,8 +69,9 @@ def main() -> int:
             print(
                 "## STILL WAITING FOR DAD\n"
                 f"I asked him: {state['question']}\n"
-                "Something else arrived. I tell him it came and that I am waiting for\n"
-                "his answer; I do not open it or act on it until he speaks.\n"
+                "Something else arrived. I read it now, so nothing sits unopened. I tell him\n"
+                "it came and that I am waiting for his answer; I do not answer it or act on\n"
+                "it until he speaks, and then I answer it and carry on with him.\n"
             )
             return 0
         from divineos.core.his_message import _his_part
