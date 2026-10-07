@@ -436,6 +436,55 @@ def test_the_marks_window_reaches_back_to_the_last_commit(monkeypatch) -> None:
         doorman.close_item(item_id)
 
 
+def _first_edit_after_a_landing(monkeypatch, marks_missing):
+    """Run the very first edit on a branch whose last piece of work just landed."""
+    branch = f"test-first-edit-{time.time_ns()}"
+    landing = time.time() - 600
+    seen = {}
+
+    def fake_missing(item_id, window):
+        seen["window"] = window
+        return marks_missing
+
+    monkeypatch.setattr(doorman, "current_branch", lambda: branch)
+    monkeypatch.setattr(doorman, "head_commit_time", lambda: landing)
+    monkeypatch.setattr(doorman, "missing_marks", fake_missing)
+    target = str(doorman.REPO_ROOT / "src" / "divineos" / "core" / "a_first_edit_probe.py")
+    decision = doorman.decide("Write", {"file_path": target}, session="first-edit-probe")
+    if decision.item_id:
+        doorman.close_item(decision.item_id)
+    return decision, landing, seen
+
+
+def test_the_first_edit_after_a_landing_passes_when_the_steps_are_already_done(monkeypatch) -> None:
+    """2026-10-07: the first edit after a commit opened a new item and refused
+    with all three steps listed as missing, WITHOUT reading them, so I did the
+    search, the draft and the walk, was refused anyway, and filed four bypasses
+    blaming the wrong cause. Marks since the last landing count (the window test
+    above says so); this is the one branch that did not ask."""
+    decision, landing, seen = _first_edit_after_a_landing(monkeypatch, marks_missing=())
+    assert decision.allows, decision.message
+    assert seen["window"] == landing, "the first edit was not read against the landing window"
+
+
+def test_the_first_edit_lists_only_the_steps_still_missing(monkeypatch) -> None:
+    decision, _landing, _seen = _first_edit_after_a_landing(
+        monkeypatch, marks_missing=("council walk",)
+    )
+    assert not decision.allows
+    assert decision.missing == ("council walk",)
+    assert "council walk" in decision.message
+    assert (
+        "prior-art" not in decision.message and "nothing has been searched" not in decision.message
+    )
+
+
+def test_the_first_edit_holds_when_the_marks_cannot_be_read(monkeypatch) -> None:
+    decision, _landing, _seen = _first_edit_after_a_landing(monkeypatch, marks_missing=None)
+    assert not decision.allows
+    assert decision.state is doorman.State.CANNOT_CHECK
+
+
 def test_the_key_works_while_the_door_is_jammed_shut(monkeypatch) -> None:
     """Jam it shut, then try the key. The rule the whole night produced.
 

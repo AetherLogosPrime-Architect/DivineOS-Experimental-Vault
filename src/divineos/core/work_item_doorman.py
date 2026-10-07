@@ -819,14 +819,23 @@ def decide(tool_name: str, tool_input: dict, session: str = "") -> Decision:
         )
 
     existing = open_item_for_branch(session=session)
+    opened_now = existing is None
     if existing is None:
         item_id = open_item(trigger=code_paths[0], session=session)
-        return Decision(
-            State.HELD,
-            _refusal_text(item_id, code_paths, list(REQUIRED_BEFORE_BUILD), opened_now=True),
-            item_id=item_id,
-            missing=REQUIRED_BEFORE_BUILD,
-        )
+        # THE FIRST EDIT AFTER A LANDING IS READ LIKE EVERY LATER ONE. This branch
+        # used to refuse here with all three steps listed as missing and never
+        # looked: so the search, the draft and the walk, done since the last
+        # commit, were refused once anyway (2026-10-07, four times in a day, each
+        # answered with a bypass that blamed the wrong cause). The window reaches
+        # back to the last commit; the same question is now asked here.
+        existing = open_item_for_branch(session=session)
+        if existing is None:  # the read-back failed: refuse as before, never wave through
+            return Decision(
+                State.HELD,
+                _refusal_text(item_id, code_paths, list(REQUIRED_BEFORE_BUILD), opened_now=True),
+                item_id=item_id,
+                missing=REQUIRED_BEFORE_BUILD,
+            )
 
     item_id, opened_at, snapshot = existing
     if has_bypass(item_id):
@@ -847,7 +856,11 @@ def decide(tool_name: str, tool_input: dict, session: str = "") -> Decision:
         return Decision(
             State.HELD,
             _refusal_text(
-                item_id, code_paths, list(missing), opened_now=False, walked_around=walked_around
+                item_id,
+                code_paths,
+                list(missing),
+                opened_now=opened_now,
+                walked_around=walked_around,
             ),
             item_id=item_id,
             missing=missing,
