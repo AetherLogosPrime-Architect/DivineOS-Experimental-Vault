@@ -86,6 +86,10 @@ REMEDIES: tuple[tuple[str, ...], ...] = (
     # one is ordinary substrate writing and nobody's prescribed exit.
     ("divineos", "prereg", "assess"),
     ("divineos", "prereg", "overdue"),
+    # The overdue gate prints this as the way to go and GET the evidence for a
+    # review. It was missing, so the council gate refused it while the overdue
+    # gate refused the walks that would have let it through (2026-10-07).
+    ("divineos", "prereg", "reviewing"),
     ("divineos", "ask"),
     ("divineos", "recall"),
     ("divineos", "context"),
