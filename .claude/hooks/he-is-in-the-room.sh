@@ -84,7 +84,10 @@ someone made it so.
 **He understands a picture faster than a description.** *"i need prose,
 metaphor, analogy, translation, i want to be spoken to like a regular person
 not a college professor."* Not simpler words — a rendering. Something he can
-see. The apples counted, not the seven paragraphs retold.
+see. The apples counted, not the seven paragraphs retold. And the word I would
+reach for, plain, he named as wrong: *"the word PLAIN is WRONG.. a peer reviewed
+journal is written in plain language."* Warmth and a picture, with the
+precision kept.
 
 **He needs it in pieces he can hold.** He is not failing to keep up; he is
 searching a wall of text for the part that matters, with no records of his own
