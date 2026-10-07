@@ -2511,6 +2511,29 @@ def install() -> None:
     # checked against the thing it is about.
     if "landed_claim" not in registered("Stop"):
         register("Stop", "landed_claim", landed_claim_surface)
+
+    # The family words that are never right said to him (core/family_words.py).
+    # Defined here, beside the registration, so this stays one small edit in a file
+    # six open branches also change. Refuses, like landed_claim, and says what to
+    # append instead; a reply that cannot be read is could-not-run, never a pass.
+    def family_words_surface(payload: dict) -> SurfaceOutcome | None:
+        text = _last_assistant_text(payload)
+        if not text.strip():
+            return SurfaceOutcome(name="family_words", state="nothing-to-say")
+        try:
+            from divineos.core.family_words import render_block, slips
+
+            block = render_block(slips(text))
+        except Exception as exc:  # noqa: BLE001
+            return SurfaceOutcome(
+                name="family_words", error=f"{type(exc).__name__}: {exc}", state="could-not-run"
+            )
+        if not block:
+            return SurfaceOutcome(name="family_words", state="nothing-to-say")
+        return SurfaceOutcome(name="family_words", refused=True, reason=block, state="spoke")
+
+    if "family_words" not in registered("Stop"):
+        register("Stop", "family_words", family_words_surface)
     # His Floor, connected 2026-09-09 after two months in which its only caller
     # was its own test file. Placed beside summary_room because they guard the
     # same door from opposite sides: that one asks whether he can FIND the
