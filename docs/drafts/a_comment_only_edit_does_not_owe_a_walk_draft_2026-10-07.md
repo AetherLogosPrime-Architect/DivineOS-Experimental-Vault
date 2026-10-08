@@ -11,3 +11,15 @@
 **What I do not claim.** That a comment cannot mislead. A false comment is a defect, but it is not a change in behaviour, and the cost of one is paid by a reader, not by the system. The gate guards behaviour; reviewing prose is the review's job.
 
 **Controls.** A trailing comment passes; a code change fails; a comment AND a code change together fails; a directive comment fails; a `#` inside a string literal is not mistaken for a comment; an unreadable fragment fails; Write and non-Python files fail; and the real hook, run end to end, exits 0 for a comment-only edit and 2 for a code edit on the same path.
+
+## Repair, same night: decide on the whole file, not the fragment (Aria's find)
+
+**What she found.** The first version tokenized `old_string` and `new_string` as fragments. A fragment cut from inside a string literal tokenizes as if it were code, so a `#` inside a URL, a hex colour or a docstring line reads as the start of a comment and is set aside. Four edits that change the program's meaning were exempt: a URL fragment, a hex colour, a triple-quoted line, and a `replace_all` over one real comment and one `#` inside a string. It was the one place the module was certain and wrong, because a fragment always tokenizes cleanly, so nothing ever read as unreadable. I wrote "every uncertainty falls toward the walk" and this was an uncertainty that could not announce itself.
+
+**Root cause.** I asked the tokenizer a question about a piece of the file that only the whole file can answer. Whether a `#` starts a comment depends on what surrounds it, so the unit of proof has to be the file, not the edit.
+
+**The repair.** Read the file named in the tool input, build the text as it will be after the edit (the first occurrence, all of them when `replace_all` is set, a MultiEdit applied in order), and compare the token streams of the whole file before and after. A `#` inside a string is then a string token in both, so changing it changes the token and the edit is refused. Anything the file cannot settle (missing file, old text absent or ambiguous, tokenizer error) returns false. Line endings are normalised on both sides so a CRLF file on this machine is not refused for being CRLF.
+
+**Second, smaller, hers too.** The exemption used to be granted even when the log line could not be written. The log is the audit trail for a decision that now rests on a file read, and a pass that leaves no trace is the gate gone blind, so an exemption whose line cannot be written is not granted. Strict direction again.
+
+**What it costs.** One file read and tokenize per Python edit that reaches the check. Tests for the four finds are built the way she described: build the file, apply the edit, assert the exemption is false whenever the two files' `ast.dump` differs, plus a loop over generated strings with `#` in them to pin the class and not the four examples.
