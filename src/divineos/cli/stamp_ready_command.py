@@ -757,7 +757,10 @@ def register(cli: click.Group) -> None:
                     "view",
                     str(pr_number),
                     "--json",
-                    "headRefName,title,isDraft",
+                    # ``body`` is read below to keep what the author wrote. It was
+                    # never asked for until 2026-10-07, so every stamp replaced
+                    # the description with the three-line block.
+                    "headRefName,title,isDraft,body",
                 ],
                 capture_output=True,
                 text=True,

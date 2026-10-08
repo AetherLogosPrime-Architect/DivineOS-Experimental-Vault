@@ -31,4 +31,6 @@ The reason it lasted: the rule changed in speech and the tool that taught the ol
 
 `divineos stamp-ready <pr>` validates the round, writes the trailer into the PR body, and takes the PR out of draft. It no longer touches the branch's commits, and no longer refuses because a branch is behind main; that is GitHub's rule at merge. `divineos audit prepare-merge` prints the block for the squash-merge message.
 
+The stamp binds the PR head's tree. So a branch that merges main in after stamping has a different head and a different tree, and has to be stamped again; stamping used to refuse a branch that was behind main to save that wasted round, and no longer does. Checked 2026-10-07 on the ruleset (`main protection`, `strict_required_status_checks_policy: false`): GitHub does not require a branch to be up to date before merge, so nothing forces a merge-forward and nothing is lost by the refusal being gone.
+
 The retired code is in `archive/superseded/` at its original paths, with a row in its `LEDGER.md`.

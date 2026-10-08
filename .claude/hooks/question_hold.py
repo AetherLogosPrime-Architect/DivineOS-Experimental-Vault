@@ -56,12 +56,18 @@ def main() -> int:
         # Letters I have not answered, read off the folder every turn (Dad, 2026-10-07).
         from divineos.core import letters_owed as lo
         from divineos.core.channel_letter_capture import shared_letters_dir
+        from divineos.core.paths import divineos_home
 
         folder = shared_letters_dir()
-        try:
-            print(lo.render(lo.owed(folder)), end="")
-        except OSError:
-            print(lo.render_unreadable(folder), end="")
+        home_name = divineos_home().name
+        seat = lo.seat_of(home_name)  # this hook runs in both seats' windows
+        if seat is None:
+            print(lo.render_unknown_seat(home_name), end="")
+        else:
+            try:
+                print(lo.render(lo.owed(folder, seat)), end="")
+            except OSError:
+                print(lo.render_unreadable(folder), end="")
         state = qh.is_open()
         if not state:
             return 0

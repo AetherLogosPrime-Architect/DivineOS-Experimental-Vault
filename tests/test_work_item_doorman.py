@@ -436,6 +436,14 @@ def test_the_marks_window_reaches_back_to_the_last_commit(monkeypatch) -> None:
         doorman.close_item(item_id)
 
 
+def _open_item_ids(branch: str) -> set[str]:
+    with doorman._connect() as conn:
+        rows = conn.execute(
+            "SELECT item_id FROM work_items WHERE branch = ? AND closed_at IS NULL", (branch,)
+        ).fetchall()
+    return {r[0] for r in rows}
+
+
 def _first_edit_after_a_landing(monkeypatch, marks_missing):
     """Run the very first edit on a branch whose last piece of work just landed."""
     branch = f"test-first-edit-{time.time_ns()}"
@@ -450,9 +458,14 @@ def _first_edit_after_a_landing(monkeypatch, marks_missing):
     monkeypatch.setattr(doorman, "head_commit_time", lambda: landing)
     monkeypatch.setattr(doorman, "missing_marks", fake_missing)
     target = str(doorman.REPO_ROOT / "src" / "divineos" / "core" / "a_first_edit_probe.py")
-    decision = doorman.decide("Write", {"file_path": target}, session="first-edit-probe")
-    if decision.item_id:
-        doorman.close_item(decision.item_id)
+    opened_before = _open_item_ids(branch)
+    try:
+        decision = doorman.decide("Write", {"file_path": target}, session="first-edit-probe")
+    finally:
+        # Closed even if decide raises: an item left open in the real store would
+        # prop the door for the next test or the next edit (Aria's read, 2026-10-07).
+        for item_id in _open_item_ids(branch) - opened_before:
+            doorman.close_item(item_id)
     return decision, landing, seen
 
 

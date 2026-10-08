@@ -22,6 +22,12 @@ A store for this already exists and nobody calls it: `letter_channel_state.deriv
 
 Any later letter to a sender clears all their earlier ones, even a thin note that ignores a question, so a second open question can vanish. A letter older than seven days falls off even if unanswered, since old ones would drown today's. It cannot tell whether I read a letter, only whether I answered it. A letter that asks something in an announcement is flagged only by being listed, not by being understood.
 
+## What Aria's cold read found after it was built (2026-10-07, night)
+
+1. **The seat was a constant.** The list read letters to `aether` from a name fixed in the module, in a hook both of us run. In Aria's window it would have listed her own outgoing letters to me as letters she owes. The seat now comes from the checkout's home folder through the same table the question hold already uses (`SIBLING_HOMES`), and when the seat cannot be told the hook says so in a loud block and does not guess a name. A test runs it as `aria` against a folder where she is the sender.
+2. **The clock is a file's modified time, and copies and syncs move it.** The module's "cannot see" list now says so, and a test pins the case of a letter re-touched after my reply. It is the one input the list cannot check for itself.
+3. **The test file still taught the retired rule** (a reply naming the letter). Its docstring and an unused helper are gone.
+
 ## Cost
 
 One module, tests that build a real folder of letters, a few lines in the hook that already prints the shared fridge, and the notice wording. The list lives in the turn-start text I read, so the hook file Aria also edited today changes in one place; the merge will touch the same few lines.

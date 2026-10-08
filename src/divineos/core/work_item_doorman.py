@@ -822,12 +822,8 @@ def decide(tool_name: str, tool_input: dict, session: str = "") -> Decision:
     opened_now = existing is None
     if existing is None:
         item_id = open_item(trigger=code_paths[0], session=session)
-        # THE FIRST EDIT AFTER A LANDING IS READ LIKE EVERY LATER ONE. This branch
-        # used to refuse here with all three steps listed as missing and never
-        # looked: so the search, the draft and the walk, done since the last
-        # commit, were refused once anyway (2026-10-07, four times in a day, each
-        # answered with a bypass that blamed the wrong cause). The window reaches
-        # back to the last commit; the same question is now asked here.
+        # The first edit after a landing is read against the marks like every later
+        # one. Why: docs/drafts/the_front_door_checks_marks_on_the_first_edit_draft_2026-10-07.md
         existing = open_item_for_branch(session=session)
         if existing is None:  # the read-back failed: refuse as before, never wave through
             return Decision(
