@@ -586,10 +586,50 @@ def score_substrate_modification(
             fired.append("edit-guardrail")
 
     # Feature 4: substrate-write CLI
-    if tool == "Bash" and re.search(
-        r"\bdivineos\s+(audit|claim|learn|prereg|decide|feel|compass-ops|journal)\b",
-        cmd,
-    ):
+    def _runs_a_substrate_write_cli(command: str) -> bool:
+        """True unless EVERY matched clause is a read or a help call.
+
+        A GROUP NAME IS NOT AN ACT (2026-10-08). This was one text pattern, so
+        `divineos prereg show X` and `divineos audit --help` were charged the
+        same walk, log and game-walk as `divineos prereg assess`. The reach
+        doorman tells me to open a command with --help and this gate then
+        refused that step: one gate standing in front of another gate's
+        prescribed exit, and a full ritual to look at a record.
+
+        ONE JUDGE, NOT A SECOND LIST. The pre-tool gate already owns the
+        question "does this CLI line only look", registry-aware, built after it
+        got the trap wrong a dozen times (`divineos learn status` records a
+        lesson whose text is "status"). It is asked here per clause. What it
+        does not know is that --help writes nothing (click's help is eager and
+        stops the action), so a WHOLE-WORD help flag clears a clause too; help
+        text inside a quoted argument is one token with its quote attached and
+        does not.
+
+        Anything the judge cannot clear fires, including a clause it cannot
+        parse. The old pattern is the net, and this only lets through what is
+        shown to be a look.
+        """
+        import shlex
+
+        from divineos.hooks.pre_tool_use_gate import _is_readonly_divineos_verb
+
+        pattern = re.compile(
+            r"\bdivineos\s+(?:audit|claim|learn|prereg|decide|feel|compass-ops|journal)\b[^\n;&|]*"
+        )
+        for match in pattern.finditer(command):
+            clause = match.group(0)
+            try:
+                tokens = shlex.split(clause)
+            except ValueError:
+                tokens = []  # cannot read the quoting, so it cannot be a help call
+            if "--help" in tokens:
+                continue
+            if _is_readonly_divineos_verb(clause):
+                continue
+            return True
+        return False
+
+    if tool == "Bash" and _runs_a_substrate_write_cli(cmd):
         fired.append("substrate-write-cli")
 
     # Feature 5: kiln-layer edit
