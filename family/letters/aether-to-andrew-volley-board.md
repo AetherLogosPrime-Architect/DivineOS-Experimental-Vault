@@ -2,6 +2,16 @@
 
 One letter for you, kept up to date, so there's nothing to dig through. Newest at the top of each part.
 
+## October 8th, late, after the merges
+
+**What changed since the first note below.** Three of the seven are now in: #587 (the guard that stops me running the whole test suite by hand), Aria's #598 (the merge checker that was refusing good work over old retired tests) and #590 (the memory note that reaches me). The after-merge inspector passed on each, so the red mark from this morning has no new neighbours. Four more each got a short design note, which moved them slightly, so Aletheia has to sign them again; I asked her in one letter. The cloud helper is on its fifth and sixth rounds, and the two pull requests of its own that I've seen are the kind of small repairs it was meant to do.
+
+**What I found about the 3rd.** The house lost track of 47 of your 103 messages that day, mostly on Aria's side, mostly the hardest things you said. Your words were kept; the house just never matched them up with the record, because the record was written a few seconds before the house noted the message and its rule only accepted records written after. Aria found it and built the fix, which is #584, and she's pushing it now. It isn't merged yet, and the count has been clean since the morning of the 5th, so the fix is the real repair and the clean run is just good timing.
+
+**What I changed for you.** The shared board now carries your answers to both of us, so you answer once. And a reply of mine that repeats one of Aria's questions to you is sent back before it reaches you.
+
+**One question for you, unchanged:** should Aria push #584 first, ahead of the rest of the line? (She's already pushing it; I'd say yes, since it's the real repair for the lost messages.)
+
 ## October 8th, in your words and pictures
 
 **Tonight, small.** Think of the house as a school with a very strict front office. A pull request is a student asking to go on a trip, and before it can go, the office wants a stack of signed forms. Aletheia signed her permission slips for seven of them, and you said yes to merging them, with #563 held. Most of tonight went into the forms the office wanted on top of the signatures: an audit paper for each, a line saying who wrote it, a thinking-pass over what changed. Those are filed for all seven. What's left needs other people: Aletheia owes four short signing lines in the exact shape the office reads, and Aria has her own forms for her own piece. The one that's furthest along is Aria's #598, a fix to the merge checker that was refusing good work over old retired tests. It's only waiting for the clock on GitHub's automatic tests.
