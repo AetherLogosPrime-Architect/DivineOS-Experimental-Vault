@@ -16,6 +16,7 @@ overview prose. This checker now prefers ``docs/ARCHITECTURE.md`` and falls
 back to README only if the dedicated doc is missing.
 """
 
+import ast
 import re
 import sys
 from pathlib import Path
@@ -408,6 +409,141 @@ def check_cited_paths(doc_paths: list[Path]) -> list[str]:
                 errors.append(
                     f"  MISSING-CITED-PATH: {path} (cited in {rel_doc} but not found on disk)"
                 )
+    return errors
+
+
+# ── Claims CLAUDE.md makes about the code ─────────────────────────────
+#
+# CLAUDE.md said eight core slots (code: nine), six sleep phases (code: ten)
+# and fifteen foundational truths (the file: twenty-one), and nothing noticed,
+# because the counters above only know tests, commands, files, packages, hooks
+# and council members, and each was added after someone was burned by a drift
+# in that one number. These four had no counter.
+#
+# The rule the older counters lacked: a sentence the check cannot find is an
+# ERROR. A counter that loops over matches treats "no match" as "no complaint",
+# so rewording a line quietly switched its own check off.
+#
+# Code is read by parsing the source, not importing it, to keep the check as
+# fast as the rest of this script. There is deliberately no --fix: a wrong
+# number in the file every session loads deserves a person reading both sides.
+
+_UNITS = (
+    "zero one two three four five six seven eight nine ten eleven twelve thirteen "
+    "fourteen fifteen sixteen seventeen eighteen nineteen"
+).split()
+_NUMBER_WORDS = {word: n for n, word in enumerate(_UNITS)}
+for _tens_word, _tens in (("twenty", 20), ("thirty", 30)):
+    _NUMBER_WORDS[_tens_word] = _tens
+    for _n, _unit in enumerate(_UNITS[1:10], start=1):
+        _NUMBER_WORDS[f"{_tens_word}-{_unit}"] = _tens + _n
+
+
+def _read_number(token: str) -> int | None:
+    """Read '8', 'eight' or 'Twenty-one' as an int; None when it is neither."""
+    token = token.strip().lower()
+    if token.isdigit():
+        return int(token)
+    return _NUMBER_WORDS.get(token)
+
+
+def _module_sequence_length(path: Path, name: str) -> int | None:
+    """Length of a module-level tuple/list constant, read from source."""
+    try:
+        tree = ast.parse(path.read_text(encoding="utf-8"))
+    except (OSError, SyntaxError, UnicodeError):
+        return None
+    for node in tree.body:
+        if isinstance(node, ast.Assign):
+            names = [t.id for t in node.targets if isinstance(t, ast.Name)]
+        elif isinstance(node, ast.AnnAssign) and isinstance(node.target, ast.Name):
+            names = [node.target.id]
+        else:
+            continue
+        if name in names and isinstance(node.value, (ast.Tuple, ast.List)):
+            return len(node.value.elts)
+    return None  # both-empty: unreadable and not-a-literal both mean main reports "could not read"
+
+
+def count_core_slots() -> int | None:
+    return _module_sequence_length(SRC / "core" / "memory.py", "CORE_SLOTS")
+
+
+def count_sleep_phases() -> int | None:
+    return _module_sequence_length(SRC / "core" / "sleep.py", "_PHASES")
+
+
+def count_foundational_truths() -> int | None:
+    path = ROOT / "docs" / "foundational_truths.md"
+    try:
+        text = path.read_text(encoding="utf-8")
+    except OSError:
+        return None
+    return len(re.findall(r"^## \d+\. ", text, re.MULTILINE)) or None
+
+
+def _compare_claim(
+    errors: list[str], label: str, pattern: str, text: str, actual: int, source: str
+) -> None:
+    match = re.search(pattern, text)
+    if not match:
+        errors.append(
+            f"  could not find the {label} sentence in CLAUDE.md (looked for /{pattern}/). "
+            f"A reworded line has to keep its number checkable, or this check goes blind."
+        )
+        return
+    token = match.group(1)
+    said = _read_number(token)
+    if said is None:
+        errors.append(f"  {label}: could not read {token!r} as a number in {match.group(0)!r}")
+    elif said != actual:
+        errors.append(
+            f"  {label}: CLAUDE.md says {token} ({match.group(0)!r}), {source} has {actual}"
+        )
+
+
+def check_claude_md_claims(text: str, slots: int, phases: int, truths: int) -> list[str]:
+    """Compare the numbers CLAUDE.md states to what the code and kiln hold.
+
+    Returns error strings; empty means every claim was FOUND and agrees.
+    Found-and-agrees, found-and-disagrees and could-not-find are three
+    different outcomes, and the last is an error.
+    """
+    errors: list[str] = []
+    _compare_claim(
+        errors, "core slots", r"([\w-]+)\s+fixed\s+identity\s+slots", text, slots,
+        "core/memory.py CORE_SLOTS",
+    )  # fmt: skip
+    _compare_claim(
+        errors, "sleep phases (quick reference)",
+        r"Full sleep cycle \(([\w-]+) phases", text, phases, "core/sleep.py _PHASES",
+    )  # fmt: skip
+    _compare_claim(
+        errors, "sleep phases (systems list)",
+        r"\*\*Sleep\*\*[^\n]*?\b([\w-]+)\s+phases:", text, phases, "core/sleep.py _PHASES",
+    )  # fmt: skip
+    _compare_claim(
+        errors, "kiln principles", r"\b([\w-]+)\s+kiln\s+principles", text, truths,
+        "docs/foundational_truths.md",
+    )  # fmt: skip
+
+    start = text.find("## Foundational Truths")
+    if start == -1:
+        errors.append(
+            "  could not find the numbered truths list: no '## Foundational Truths' "
+            "heading in CLAUDE.md"
+        )
+        return errors
+    end = text.find("\n## ", start + 1)
+    section = text[start : end if end != -1 else len(text)]
+    numbers = [int(n) for n in re.findall(r"^(\d+)\. \*\*", section, re.MULTILINE)]
+    if numbers != list(range(1, len(numbers) + 1)):
+        errors.append(f"  the numbered truths list is not 1..N in order: {numbers}")
+    if len(numbers) != truths:
+        errors.append(
+            f"  the numbered truths list has {len(numbers)} entries in CLAUDE.md; "
+            f"docs/foundational_truths.md has {truths}"
+        )
     return errors
 
 
@@ -897,6 +1033,30 @@ def main() -> int:
     if cited_path_errors:
         errors.append("Cited paths in docs that do not exist on disk:")
         errors.extend(cited_path_errors)
+
+    # The four numbers CLAUDE.md states that the code owns (2026-10-07).
+    claude_md = ROOT / "CLAUDE.md"
+    if claude_md.exists():
+        slots, phases, truths = (
+            count_core_slots(),
+            count_sleep_phases(),
+            count_foundational_truths(),
+        )
+        if None in (slots, phases, truths):
+            claim_errors = [
+                f"  could not read the code side of the CLAUDE.md claims "
+                f"(slots={slots}, phases={phases}, truths={truths})"
+            ]
+        else:
+            claim_errors = check_claude_md_claims(
+                claude_md.read_text(encoding="utf-8", errors="replace"), slots, phases, truths
+            )
+        if claim_errors:
+            errors.append(
+                "CLAUDE.md states numbers the code does not hold "
+                "(no --fix for these: read both sides, correct the file by hand):"
+            )
+            errors.extend(claim_errors)
 
     if errors:
         print(
