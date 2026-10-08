@@ -113,6 +113,68 @@ class TestWritesStillFire:
         assert _write_cli('divineos prereg show "unterminated')
 
 
+class TestAriaFoundTwoWritesThatGotThrough:
+    """Aria attacked the first version cold (2026-10-08) and two writes passed.
+
+    1. A write NESTED inside a read: the clause class ran past `$(` and a
+       backtick to the end of the line, so the first match (a read) swallowed the
+       nested command and it was never examined.
+    2. The help word as an option's VALUE: click takes the next token as the value
+       even when it looks like a flag, so `learn --content --help` records a
+       lesson whose text is "--help". The help word only clears a clause when it
+       is itself an option, i.e. when the token before it is not an option.
+    """
+
+    @pytest.mark.parametrize(
+        "command",
+        [
+            "divineos prereg show $(divineos prereg assess abc --outcome FAILED)",
+            "divineos journal list `divineos journal save x`",
+            "divineos audit list $(divineos learn lesson-text-here)",
+            "divineos prereg show X && echo $(divineos decide what)",
+        ],
+    )
+    def test_a_write_nested_inside_a_read_fires(self, command):
+        assert _write_cli(command)
+
+    @pytest.mark.parametrize(
+        "command",
+        [
+            "divineos prereg show $(echo prereg-abc)",
+            "divineos audit list `echo round-1`",
+        ],
+    )
+    def test_a_read_with_a_harmless_substitution_still_passes(self, command):
+        """CONTROL: stopping the clause at a substitution must not make every
+        substitution fire."""
+        assert not _write_cli(command)
+
+    @pytest.mark.parametrize(
+        "command",
+        [
+            "divineos learn --content --help",
+            "divineos learn -c --help",
+            "divineos decide --why --help",
+            "divineos learn -- --help",
+        ],
+    )
+    def test_help_as_an_options_value_is_a_write(self, command):
+        assert _write_cli(command)
+
+    @pytest.mark.parametrize(
+        "command",
+        [
+            "divineos audit --help",
+            "divineos audit list --help",
+            "divineos prereg file --help",
+            'divineos learn "some text" --help',
+        ],
+    )
+    def test_help_after_a_command_or_a_positional_still_clears(self, command):
+        """CONTROL: the real help calls are unchanged."""
+        assert not _write_cli(command)
+
+
 class TestTheScorerAndTheJudgeAgree:
     """One judge, not two. If the pre-tool gate's judge changes its mind, this
     follows because it asks that judge, and this test says so out loud."""

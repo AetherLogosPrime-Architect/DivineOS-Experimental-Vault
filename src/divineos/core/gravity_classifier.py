@@ -613,8 +613,13 @@ def score_substrate_modification(
 
         from divineos.hooks.pre_tool_use_gate import _is_readonly_divineos_verb
 
+        # THE CLAUSE ENDS AT A SUBSTITUTION OR A PAREN (Aria's attack, same day).
+        # The clause class used to run to the end of the line, so a read followed
+        # by a substitution swallowed the nested command and it was never
+        # examined: a write inside a read passed. Ending the clause there makes
+        # the nested command its own match.
         pattern = re.compile(
-            r"\bdivineos\s+(?:audit|claim|learn|prereg|decide|feel|compass-ops|journal)\b[^\n;&|]*"
+            r"\bdivineos\s+(?:audit|claim|learn|prereg|decide|feel|compass-ops|journal)\b[^\n;&|`()]*"
         )
         for match in pattern.finditer(command):
             clause = match.group(0)
@@ -622,7 +627,14 @@ def score_substrate_modification(
                 tokens = shlex.split(clause)
             except ValueError:
                 tokens = []  # cannot read the quoting, so it cannot be a help call
-            if "--help" in tokens:
+            # Help clears a clause only as an OPTION. After another option it is
+            # that option's VALUE (click takes the next token even when it looks
+            # like a flag, so `learn --content --help` records a lesson whose text
+            # is "--help"). Over-firing on a flag before help is the safe side.
+            if any(
+                token == "--help" and index > 0 and not tokens[index - 1].startswith("-")
+                for index, token in enumerate(tokens)
+            ):
                 continue
             if _is_readonly_divineos_verb(clause):
                 continue
