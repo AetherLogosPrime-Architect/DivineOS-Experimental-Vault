@@ -12,6 +12,18 @@
 
 **Controls.** A trailing comment passes; a code change fails; a comment AND a code change together fails; a directive comment fails; a `#` inside a string literal is not mistaken for a comment; an unreadable fragment fails; Write and non-Python files fail; and the real hook, run end to end, exits 0 for a comment-only edit and 2 for a code edit on the same path.
 
+## Second find, 2026-10-08: some files' own text is data (Aria's second round)
+
+**What she found.** The oracle and the implementation shared one premise without saying it: the program's meaning is its syntax tree plus its directive comments. In this house that is false for at least one consumer. The door that reads Dad's words fingerprints its index with a hash of the SOURCE TEXT of one module and one function, so rewording a plain comment inside them changes the fingerprint, the index reads as stale, and a two-minute re-embed runs (and the cross-window clobber the module's own docstring describes is the same mechanism). Run, not argued: the exemption said yes to a comment reword in that module and the hash changed.
+
+**Root cause.** I decided what counts as meaning once, inside the tokenizer, and never asked who else reads the file. A comment is only inert to the programs that parse it; a program that reads the file as text sees a different file.
+
+**What I measured before building.** Searching `src/`, `scripts/` and the hook scripts for the text-reading calls (`getsource`, `getsourcelines`, `co_firstlineno`): exactly two call sites, both in one file, hashing one whole module and one function. So the list is two files long today (the function's span is cheaper to protect as the whole file, as she said).
+
+**The repair, and its limits.** The exemption refuses any file on a short list (`SOURCE_TEXT_IS_DATA`), however plain the comment, and a test scans the code for the text-reading calls and fails until each file it finds is on the list, so a new consumer appears the day it is written instead of the day it bites. The list is the weak direction, and the scan is the structural guard; but the scan looks for the calls it knows. A consumer that reads a `.py` path with `read_text` and hashes or greps it is not found by it, and I am saying so here and not pretending the net is whole.
+
+**Her smaller point, taken.** The 14-day review reads the passthrough log and decides "changed behaviour" with the same tool that granted the exemption, and a judge that is also the grantor will agree with itself. The review therefore pairs it with a second reader that does not tokenize: for each logged exemption, the file's git diff and a person looking at what the comment sat next to. That instruction is written here, in the review's own words, and in the memory note that surfaces the review.
+
 ## Repair, same night: decide on the whole file, not the fragment (Aria's find)
 
 **What she found.** The first version tokenized `old_string` and `new_string` as fragments. A fragment cut from inside a string literal tokenizes as if it were code, so a `#` inside a URL, a hex colour or a docstring line reads as the start of a comment and is set aside. Four edits that change the program's meaning were exempt: a URL fragment, a hex colour, a triple-quoted line, and a `replace_all` over one real comment and one `#` inside a string. It was the one place the module was certain and wrong, because a fragment always tokenizes cleanly, so nothing ever read as unreadable. I wrote "every uncertainty falls toward the walk" and this was an uncertainty that could not announce itself.

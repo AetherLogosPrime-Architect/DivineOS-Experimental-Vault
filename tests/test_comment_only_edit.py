@@ -47,12 +47,38 @@ from pathlib import Path
 import pytest
 
 from divineos.core.council_required.comment_only_edit import (
+    SOURCE_TEXT_IS_DATA,
     exempt_and_record,
     is_comment_only_edit,
 )
 from tests._bash_resolver import bash_executable
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
+
+# The calls by which one program reads another's SOURCE as text. Narrow on
+# purpose and said so: a consumer that reads a .py path and hashes or greps it
+# directly is not found by this.
+_TEXT_READERS = ("getsource", "getsourcelines", "getsourcefile", "co_firstlineno")
+
+
+def _reads_source_as_text(path: Path) -> bool:
+    """True when the file USES one of the calls, not when it merely mentions it.
+
+    Read from the syntax tree so a docstring or comment that names the call (this
+    module's own, for one) is not mistaken for a consumer.
+    """
+    try:
+        tree = ast.parse(path.read_text(encoding="utf-8"))
+    except (OSError, UnicodeError, SyntaxError):
+        return False
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Attribute) and node.attr in _TEXT_READERS:
+            return True
+        if isinstance(node, ast.Name) and node.id in _TEXT_READERS:
+            return True
+    return False
+
+
 HOOK = REPO_ROOT / ".claude" / "hooks" / "check-council-required.sh"
 PATH = "scripts/check_example.py"
 
@@ -279,6 +305,76 @@ class TestACommentThatDoesSomethingStillOwesAWalk:
         """Prose containing a directive word is refused. That is a false
         refusal, cheap and loud, and chosen over a quiet false pass."""
         assert not _yes("x = 1\n", "x = 1  # we do not use noqa here\n")
+
+
+class TestAFileWhoseTextIsDataIsNeverExempt:
+    """Aria's second find. The tokenizer and the syntax-tree oracle share one
+    premise: the program's meaning is its tree plus its directive comments. For a
+    file that another tool reads AS TEXT, that is false. The door that reads Dad's
+    words fingerprints its index with a hash of the source text of one module and
+    one function, so rewording a plain comment there changes the fingerprint and
+    forces a two-minute re-embed. The oracle could not see it by construction.
+    """
+
+    CORPUS = "src/divineos/core/his_words_corpus.py"
+    DOOR = "src/divineos/core/his_words_door.py"
+
+    def _comment_edit_at(self, tmp_path: Path, relative: str) -> bool:
+        path = _write(tmp_path, relative, "x = 1  # note\n")
+        edit = {"file_path": path, "old_string": "# note", "new_string": "# better note"}
+        return is_comment_only_edit("Edit", edit)
+
+    def test_the_hashed_corpus_module_is_refused(self, tmp_path):
+        assert not self._comment_edit_at(tmp_path, self.CORPUS)
+
+    def test_the_door_module_holding_the_hashed_function_is_refused(self, tmp_path):
+        assert not self._comment_edit_at(tmp_path, self.DOOR)
+
+    def test_the_same_comment_edit_in_an_ordinary_file_is_exempt(self, tmp_path):
+        """CONTROL: the list is what refuses, not something about the content."""
+        assert self._comment_edit_at(tmp_path, "src/divineos/core/ordinary_module.py")
+
+    def test_a_windows_path_is_matched_too(self, tmp_path):
+        path = _write(tmp_path, self.CORPUS, "x = 1  # note\n")
+        edit = {
+            "file_path": path.replace("/", "\\"),
+            "old_string": "# note",
+            "new_string": "# better note",
+        }
+        assert not is_comment_only_edit("Edit", edit)
+
+    def test_every_listed_file_exists(self):
+        """A ghost entry protects nothing and reads as if it did."""
+        for entry in SOURCE_TEXT_IS_DATA:
+            assert (REPO_ROOT / entry).is_file(), f"{entry} is listed but not on disk"
+
+    def test_the_scan_can_find_a_consumer_it_should(self, tmp_path):
+        """CONTROL for the scan below: an instrument that returns nothing must
+        first be shown able to return something."""
+        planted = tmp_path / "planted.py"
+        planted.write_text("import inspect\nh = inspect.getsource(f)\n", encoding="utf-8")
+        assert _reads_source_as_text(planted)
+
+    def test_the_scan_does_not_flag_an_ordinary_file(self, tmp_path):
+        ordinary = tmp_path / "ordinary.py"
+        ordinary.write_text("x = 1\n", encoding="utf-8")
+        assert not _reads_source_as_text(ordinary)
+
+    def test_every_file_the_code_reads_as_text_is_on_the_list(self):
+        """The structural guard. A new consumer shows up here the day it is
+        written, and this fails until it is listed or shown not to matter."""
+        found = {
+            p.relative_to(REPO_ROOT).as_posix()
+            for pattern in ("src/**/*.py", "scripts/*.py", ".claude/hooks/**/*.py")
+            for p in REPO_ROOT.glob(pattern)
+            if _reads_source_as_text(p)
+        }
+        assert self.DOOR in found, "the scan did not find the consumer it was built from"
+        unlisted = found - set(SOURCE_TEXT_IS_DATA)
+        assert not unlisted, (
+            f"these files read source as text but are not on SOURCE_TEXT_IS_DATA: "
+            f"{sorted(unlisted)}"
+        )
 
 
 class TestOnlyTheEditShapesTheProofCovers:

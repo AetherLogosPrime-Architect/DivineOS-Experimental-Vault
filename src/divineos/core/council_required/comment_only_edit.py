@@ -146,12 +146,43 @@ def _apply(content: str, edits: list[_Edit]) -> str | None:
     return content
 
 
+# FILES WHOSE OWN TEXT IS DATA (Aria's second find). Some other program reads
+# these as text, so a plain comment reword is not inert in them: the door that
+# reads Dad's words fingerprints its index with a hash of the source of one whole
+# module and one function, and a reworded comment inside them changes the
+# fingerprint and forces a two-minute re-embed. The syntax tree cannot see this,
+# which is why both the tokenizer and the oracle that tests it missed it: they
+# share the premise that a file's meaning is its tree plus its directive
+# comments. The function's span is protected as its whole file, the cheap safe
+# version.
+#
+# THE LIST IS THE WEAK DIRECTION AND THE SCAN IS THE GUARD. A test finds every
+# file in the code that calls the source-reading functions and fails until it is
+# listed here. The scan sees only the calls it names; a consumer that reads a
+# .py path with read_text and hashes or greps it is not found, and the fortnight
+# review's second reader (the file's git diff, looked at by a person) is what
+# reads for that.
+SOURCE_TEXT_IS_DATA: frozenset[str] = frozenset(
+    {
+        "src/divineos/core/his_words_corpus.py",
+        "src/divineos/core/his_words_door.py",
+    }
+)
+
+
+def _is_listed_as_data(path: str) -> bool:
+    """True when a slash-normalised path, with a leading slash, ends with a listed file."""
+    return any(path.endswith("/" + entry) for entry in SOURCE_TEXT_IS_DATA)
+
+
 def is_comment_only_edit(tool_name: str, tool_input: dict[str, Any]) -> bool:
     """True only when the whole file's code tokens are the same after the edit."""
     if tool_name not in _EDIT_TOOLS or not isinstance(tool_input, dict):
         return False
     path = tool_input.get("file_path")
     if not isinstance(path, str) or not path.lower().endswith(".py"):
+        return False
+    if _is_listed_as_data("/" + path.replace("\\", "/")):
         return False
     edits = _edits(tool_name, tool_input)
     if edits is None:
