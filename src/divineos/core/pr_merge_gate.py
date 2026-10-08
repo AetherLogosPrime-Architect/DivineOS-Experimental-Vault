@@ -311,15 +311,15 @@ def _find_usable_audit_round(pr_number: int, recency_days: int = 14) -> tuple[st
             continue
 
         # Valid round found — compose the ready-to-paste merge body.
-        # Phase 2 (2026-06-13): include tree-hash from HEAD so the
-        # server-side CI gate can verify substance-binding. Falls back
-        # to legacy form if git is unreachable.
-        tree_hash = _current_head_tree_hash()
-        trailer = (
-            f"External-Review: {round_id} tree-hash:{tree_hash}"
-            if tree_hash
-            else f"External-Review: {round_id}"
-        )
+        #
+        # ROUND ONLY (2026-10-08). This used to add the checkout's HEAD
+        # tree-hash, so the body the gate handed out repeated the very defect
+        # it should prevent. A squash commit's tree is main plus the branch and
+        # cannot equal any tree known before the merge, so the post-merge audit
+        # found no trailer tree-hash matching and went red on a fully reviewed
+        # commit (#582, permanent). The tree binding belongs on the pull
+        # request body, where the head's tree exists.
+        trailer = f"External-Review: {round_id}"
         focus = getattr(rnd, "focus", "") or f"PR #{pr_number} merge under audit"
         merge_body = (
             f"{focus}\n\n"
@@ -364,6 +364,27 @@ def block_reason(bash_command: str) -> str | None:
         pr_number = int(match.group(1))
     except ValueError:
         return None
+    # A TREE-HASH IN THE SQUASH MESSAGE IS ALWAYS WRONG (2026-10-08, #582). The
+    # tree of a squash commit is main plus the branch and does not exist until
+    # the merge, so no value typed beforehand can match except by accident.
+    # The pull request body is the right place for a tree-hash (the head's tree
+    # exists there); the merge message carries the round only. This runs before
+    # the guardrail question on purpose: the post-merge audit applies to
+    # everything entering main now, not to a listed few.
+    stamped = re.search(r"External-Review:\s*(\S+)\s+tree-hash:[a-f0-9]{7,40}", bash_command, re.I)
+    if stamped:
+        return (
+            f"BLOCKED: this merge message carries a tree-hash after the round "
+            f"'{stamped.group(1)}'.\n\n"
+            f"  A squash commit's tree is main plus the branch, and it does not exist "
+            f"until the merge happens, so a tree-hash typed into the message can never "
+            f"match it. The post-merge Integrity Audit then goes red on a reviewed "
+            f"commit, and a red badge on main is permanent (#582, 2026-10-08).\n\n"
+            f"  Use the round only:\n\n"
+            f"      External-Review: {stamped.group(1)}\n\n"
+            f"  The tree-hash belongs on the pull request body, where the head's tree "
+            f"exists, and `divineos ship {pr_number}` composes the right message for you."
+        )
     try:
         touches, touched_files = audit_pr_for_guardrail_touches(pr_number)
     except Exception:  # noqa: BLE001
