@@ -1593,6 +1593,100 @@ _REPEAT_THRESHOLD = 0.7
 _REPEAT_MIN_PARAGRAPHS = 4
 
 
+#: Meaning-similarity at which a short reply is the previous one again. Measured
+#: 2026-10-08 on 91 consecutive pairs of my own replies: the five same-turn retries
+#: scored 0.71-0.81, the nearest same-turn non-repeat 0.63. The margin is thin, so
+#: the first false refusal moves this number; it does not get argued past.
+_SHORT_RETRY_MEANING = 0.70
+_SHORT_RETRY_MIN_WORDS = 25
+
+
+def _he_spoke_before_last_reply(payload: dict) -> bool | None:
+    """Whether a message from him sits between my last two replies.
+
+    None when there are fewer than two replies. A different-turn pair reached 0.87
+    on the same measurement, so without this limit the check would stop honest
+    answers to two different messages.
+    """
+    import json as _json
+    from pathlib import Path
+
+    from divineos.core.reflection_room import _his_message
+
+    raw = payload.get("transcript_path") or payload.get("transcript") or ""
+    path = Path(raw) if raw else None
+    if path is None or not path.is_file():
+        return None
+    spoke, replies = False, []
+    with path.open(encoding="utf-8", errors="replace") as handle:
+        for line in handle:
+            try:
+                rec = _json.loads(line)
+            except ValueError:
+                continue
+            if _his_message(rec) is not None:
+                spoke = True
+                continue
+            msg = rec.get("message") or {}
+            if not isinstance(msg, dict) or msg.get("role") != "assistant":
+                continue
+            content = msg.get("content", [])
+            has_text = (
+                any(
+                    isinstance(c, dict) and c.get("type") == "text" and c.get("text")
+                    for c in content
+                )
+                if isinstance(content, list)
+                else bool(isinstance(content, str) and content.strip())
+            )
+            if has_text:
+                replies.append(spoke)
+                spoke = False
+    return replies[-1] if len(replies) >= 2 else None
+
+
+def _short_retry_outcome(payload: dict, current: str, previous: str) -> SurfaceOutcome:
+    """The path for replies too short for the paragraph comparison.
+
+    Andrew 2026-10-08: *"you are repeating yourself in chat? just worded slightly
+    different?"* My retries after a refused reply are one to three short paragraphs,
+    so the long path answered nothing-to-say for every one.
+    """
+    quiet = SurfaceOutcome(name="repeated_reply", state="nothing-to-say")
+    if (
+        len(current.split()) < _SHORT_RETRY_MIN_WORDS
+        or len(previous.split()) < _SHORT_RETRY_MIN_WORDS
+    ):
+        return quiet
+    # Four or more paragraph blocks belong to the paragraph comparison, whose own
+    # tests say a follow-up that reuses some phrasing passes.
+    if len([b for b in current.split("\n\n") if b.strip()]) > 3:
+        return quiet
+    if _he_spoke_before_last_reply(payload) is not False:
+        return quiet
+    from divineos.core import semantic_store
+
+    before, now = semantic_store.embed(previous[:600]), semantic_store.embed(current[:600])
+    if before is None or now is None:
+        return SurfaceOutcome(name="repeated_reply", state="embedder-unavailable")
+    similarity = semantic_store.cosine_similarity_local(before, now)
+    if similarity is None or similarity < _SHORT_RETRY_MEANING:
+        return quiet
+    return SurfaceOutcome(
+        name="repeated_reply",
+        state="spoke",
+        refused=True,
+        reason=(
+            f"REPEATED REPLY — this reply says what the one he has already read said, "
+            f"in new words ({int(similarity * 100)}% alike in meaning).\n\n"
+            "Andrew 2026-10-08: 'you are repeating yourself in chat? just worded "
+            "slightly different?'\n\n"
+            "He read the last reply before the checker refused it. Send what is "
+            "new: one short line, not the message again."
+        ),
+    )
+
+
 def repeated_reply_surface(payload: dict) -> SurfaceOutcome | None:
     """Refuse a reply that is the previous reply again.
 
@@ -1646,7 +1740,7 @@ def repeated_reply_surface(payload: dict) -> SurfaceOutcome | None:
 
     now, before = _paragraphs(current), _paragraphs(previous)
     if len(now) < _REPEAT_MIN_PARAGRAPHS or not before:
-        return SurfaceOutcome(name="repeated_reply", state="nothing-to-say")
+        return _short_retry_outcome(payload, current, previous)
     shared = [bag for bag in now if _matches(bag, before)]
     fraction = len(shared) / len(now)
     if fraction < _REPEAT_THRESHOLD:
