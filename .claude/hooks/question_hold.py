@@ -48,9 +48,10 @@ def main() -> int:
                 print(told)
         # The shared fridge: shown, never held (Dad, 2026-10-01).
         waiting = qh.others_waiting()
-        if waiting:
-            print("## ON THE SHARED FRIDGE (seen, not holding me)")
-            for line in waiting:
+        answered = qh.new_answers()
+        if waiting or answered:
+            print("## ON THE SHARED FRIDGE (for the two of us, never to be repeated to him)")
+            for line in waiting + answered:
                 print(line)
             print()
         # Letters I have not answered, read off the folder every turn (Dad, 2026-10-07).
@@ -92,6 +93,10 @@ def main() -> int:
         if not reply:
             return 0
         if not data.get("stop_hook_active"):
+            recital = qh.recites_other_seat(reply)
+            if recital:
+                print(json.dumps({"decision": "block", "reason": recital}))
+                return 0
             buried = qh.question_not_last(reply)
             if buried:
                 print(json.dumps({"decision": "block", "reason": buried}))
