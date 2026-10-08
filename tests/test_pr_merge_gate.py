@@ -56,10 +56,14 @@ class TestBlockReason:
             cmd = 'gh pr merge 99 --squash --body "fix\n\nExternal-Review: round-abc123"'
             assert pr_merge_gate.block_reason(cmd) is None
 
-    def test_guardrail_pr_with_tree_hash_trailer_passes(self) -> None:
-        """Phase 2 (2026-06-13): the trailer can carry an optional
-        tree-hash suffix for substance-binding. The local gate accepts
-        it; substance verification happens at the CI layer."""
+    def test_guardrail_pr_with_tree_hash_trailer_is_refused(self) -> None:
+        """REVERSED 2026-10-08. This used to assert the opposite (Phase 2,
+        2026-06-13: the local gate accepted a tree-hash suffix and left
+        substance verification to the CI layer). That is how #582 merged with a
+        pull-request-head tree-hash in its squash message and the post-merge
+        audit went red on a fully reviewed commit: the squash commit's tree does
+        not exist until the merge, so no hash typed beforehand can match. The
+        local gate now refuses it; see test_a_squash_body_carries_the_round_only."""
         with patch.object(
             pr_merge_gate,
             "audit_pr_for_guardrail_touches",
@@ -67,7 +71,9 @@ class TestBlockReason:
         ):
             tree_hash = "a" * 40
             cmd = f'gh pr merge 99 --squash --body "fix\n\nExternal-Review: round-abc123 tree-hash:{tree_hash}"'
-            assert pr_merge_gate.block_reason(cmd) is None
+            reason = pr_merge_gate.block_reason(cmd)
+            assert reason is not None
+            assert "tree-hash" in reason
 
     def test_gh_module_failure_fails_open(self) -> None:
         with patch.object(
@@ -166,10 +172,12 @@ class TestEmbeddedAuditBody:
             # The body should appear inline as a paste-ready snippet.
             assert "gh pr merge 99 --squash --body" in reason
 
-    def test_emitted_body_includes_tree_hash_when_git_available(self) -> None:
-        """Phase 2 (2026-06-13): the gate's embedded merge body now carries
-        tree-hash binding when git can resolve HEAD's tree. The server-side
-        CI gate verifies the binding at merge time."""
+    def test_emitted_body_never_includes_a_tree_hash(self) -> None:
+        """REVERSED 2026-10-08. Phase 2 (2026-06-13) made the gate's embedded
+        merge body carry the checkout's HEAD tree-hash, which cannot match the
+        squash commit's tree, so following the gate's own suggestion produced the
+        red audit on #582. The body is now the round only, even when git can
+        resolve a tree."""
         from dataclasses import dataclass
 
         @dataclass
@@ -204,7 +212,9 @@ class TestEmbeddedAuditBody:
         ):
             reason = pr_merge_gate.block_reason("gh pr merge 99 --squash")
             assert reason is not None
-            assert f"External-Review: round-abc123 tree-hash:{fake_tree}" in reason
+            assert "External-Review: round-abc123" in reason
+            assert "tree-hash:" not in reason
+            assert fake_tree not in reason
 
     def test_emitted_body_falls_back_to_legacy_when_git_unreachable(self) -> None:
         """If _current_head_tree_hash returns empty (git unavailable), the
