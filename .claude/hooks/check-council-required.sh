@@ -491,6 +491,24 @@ if not gw.is_game_walk_required(gravity):
 if bash_command and _is_artifact_filing(bash_command):
     sys.exit(0)
 
+# COMMENT-ONLY EDITS DO NOT OWE A FRESH WALK (2026-10-07, Dad: lets fix it).
+# Decided from the edit content, not from a path: the tokens of the old and new
+# Python text are identical once plain comments are set aside, which the
+# tokenizer proves. Directive comments (noqa, fail-soft and kin) still owe the
+# walk. This is in its own try on purpose: the import try near the top exits
+# zero on failure and would switch this whole gate off, whereas a failure here
+# leaves the gate exactly as strict as it was. Every exemption leaves a line in
+# comment_only_edit_passthrough.log under the home folder, so use can be audited.
+try:
+    from divineos.core.council_required.comment_only_edit import exempt_and_record
+    comment_only = exempt_and_record(tool_name, tool_input)
+except Exception as e:
+    comment_only = False
+    sys.stderr.write(f'[council-required] comment-only check raised, gate stays strict: {e}\n')
+if comment_only:
+    sys.stderr.write('[council-required] comment-only edit: code tokens identical, no walk owed.\n')
+    sys.exit(0)
+
 fingerprint = _primary_fingerprint()
 
 # READ-ONLY PRESENCE FIRST, CONSUME NOTHING YET. Checking the game-walk
