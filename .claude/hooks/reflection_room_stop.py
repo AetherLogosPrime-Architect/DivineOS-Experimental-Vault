@@ -28,7 +28,9 @@ def main() -> int:
         return 0
     from divineos.core import reflection_room as room
 
-    worked, stumbles, reply = room.this_turn(room.read_tail(Path(path)))
+    records = room.read_tail(Path(path))
+    worked, stumbles, reply = room.this_turn(records)
+    reply = room.with_filed_notes(reply, room.filed_notes_this_turn(records))
     owed = room.owed_lines(reply)
     if owed:
         room.file_owed(owed, stumbles)

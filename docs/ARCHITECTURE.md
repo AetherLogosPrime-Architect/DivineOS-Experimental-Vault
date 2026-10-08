@@ -35,6 +35,7 @@ src/divineos/
     hud_commands.py            hud, goal, plan, checkpoint, context-status
     journal_commands.py        journal save/list/search/link
     work_item_commands.py      work-item open/show/bypass — the build-flow front door
+    reflection_note_commands.py  reflection-note — file the warden's reflection in my own place
     directive_commands.py      directive management
     knowledge_health_commands.py  health, distill, migrate, backfill
     claim_commands.py          Claims engine and affect log

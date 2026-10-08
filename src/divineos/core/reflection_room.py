@@ -28,6 +28,7 @@ from __future__ import annotations
 import json
 import re
 from dataclasses import dataclass
+from datetime import datetime, timezone
 from pathlib import Path
 
 ROOM_MARK = "THE WARDEN READS THE LOG"
@@ -143,8 +144,7 @@ def _key(text: str) -> str:
     return first[:80]
 
 
-def this_turn(records: list[dict]) -> tuple[bool, list[Stumble], str]:
-    """(worked, stumbles, my reply text) since his last genuine message."""
+def _turn_start(records: list[dict]) -> int | None:
     # The latest thing he said -- then the FIRST record carrying it. The harness
     # re-writes a queued message as 'last-prompt' again and again through the
     # turn; taking the last copy moved the turn's start forward and dropped the
@@ -156,7 +156,7 @@ def this_turn(records: list[dict]) -> tuple[bool, list[Stumble], str]:
             start, his = i, t
             break
     if start is None:
-        return False, [], ""
+        return None
     same = " ".join(his.split())
     for i in range(start - 1, -1, -1):
         t = _his_message(records[i])
@@ -165,6 +165,14 @@ def this_turn(records: list[dict]) -> tuple[bool, list[Stumble], str]:
         if " ".join(t.split()) != same:
             break
         start = i
+    return start
+
+
+def this_turn(records: list[dict]) -> tuple[bool, list[Stumble], str]:
+    """(worked, stumbles, my reply text) since his last genuine message."""
+    start = _turn_start(records)
+    if start is None:
+        return False, [], ""
     worked = False
     reply: list[str] = []
     counts: dict[str, int] = {}
@@ -240,8 +248,13 @@ def still_open(reply: str, stumbles: list[Stumble]) -> list[Stumble]:
 
 
 def owed_lines(reply: str) -> list[str]:
+    # Every reflection, not only the last: a filed note rides after the reply's own
+    # reflection, and the tracker keeps one row per text, so re-reading is safe.
     return [
-        m.group(1).strip() for m in OWED_RE.finditer(reflection_of(reply)) if m.group(1).strip()
+        m.group(1).strip()
+        for room in _rooms(reply)
+        for m in OWED_RE.finditer(room)
+        if m.group(1).strip()
     ]
 
 
@@ -260,6 +273,56 @@ def file_owed(lines: list[str], stumbles: list[Stumble] | None = None) -> list[s
     ]
 
 
+def _notes_path() -> Path:
+    from divineos.core.paths import divineos_home
+
+    return divineos_home() / "reflection_notes.jsonl"
+
+
+def file_note(text: str, ts: str | None = None) -> None:
+    """File a reflection in my own place, so his reply need not carry it.
+
+    Andrew 2026-10-08: *"this is hard to follow son"* -- the technical block
+    appended to a reply lands where he reads last and buries the plain part.
+    """
+    if ts is None:
+        ts = datetime.now(timezone.utc).isoformat(timespec="milliseconds").replace("+00:00", "Z")
+    path = _notes_path()
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("a", encoding="utf-8") as f:
+        f.write(json.dumps({"ts": ts, "text": text}) + "\n")
+
+
+def filed_notes_this_turn(records: list[dict]) -> list[str]:
+    """Notes filed at or after the start of his turn, oldest first.
+
+    A missing store is the honest first run. A row that cannot be read raises:
+    a corrupt store reading as empty would clear a stumble by accident.
+    """
+    start = _turn_start(records)
+    if start is None:
+        return []
+    since = next((r["timestamp"] for r in records[start:] if r.get("timestamp")), "")
+    path = _notes_path()
+    if not path.exists():
+        return []
+    notes = []
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if not line.strip():
+            continue
+        row = json.loads(line)
+        if row["ts"] >= since:
+            notes.append(row["text"])
+    return notes
+
+
+def with_filed_notes(reply: str, notes: list[str]) -> str:
+    """The text the floor judges: the reply, then my filed notes as one reflection."""
+    if not notes:
+        return reply
+    return reply + "\n\n## REFLECTION\n" + "\n".join(notes)
+
+
 def hold_reason(stumbles: list[Stumble]) -> str:
     listing = "\n".join(
         f"  - [{s.token}] {s.key}"
@@ -271,10 +334,12 @@ def hold_reason(stumbles: list[Stumble]) -> str:
         f"{ROOM_MARK}. This work turn stumbled, and the transcript recorded it -- "
         "not your memory:\n"
         f"{listing}\n\n"
-        "In ## REFLECTION take up each one by its [name]: why it happened, then end it with "
-        "'fixed by structure: <what now holds it>' or 'owed: <the build that "
-        "would>'. Owed lines are filed as structural fixes automatically. A place "
-        "to build, never an apology. Append only; do not re-post the reply."
+        "File the reflection in your own place, so his reply stays only the plain part: "
+        'divineos reflection-note "<each one by its [name]: why it happened, then '
+        "'fixed by structure: <what now holds it>' or 'owed: <the build that would>'>\". "
+        "Appending a ## REFLECTION to the reply still counts, but it lands where he reads. "
+        "Owed lines are filed as structural fixes automatically. A place "
+        "to build, never an apology. Do not re-post the reply."
     )
 
 
