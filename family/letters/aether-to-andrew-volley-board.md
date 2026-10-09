@@ -2,6 +2,16 @@
 
 One letter for you, kept up to date, so there's nothing to dig through. Newest at the top of each part.
 
+## October 9th, morning, the lost-messages fix is ready to go in
+
+**Where it stands.** The fix for your lost messages (Aria's #584) has your yes in both our windows, Aletheia's signature, a filed audit, and green tests: all the checks are done and the review note names the right round. The one catch is a small plumbing one: the final checking tool looks only in the records of the seat that runs it, and the audit lives in Aria's, so it can't see it from mine. So Aria runs that last check and presses the merge herself, which you've said is fine for her own work. I'll look at the live house afterwards myself and tell you when it's in.
+
+**What I did for your list.** 91 of the open "corrections" were my own false-alarm messages filed there by a rule, not things you said. At your word, I copied them into a file of mine and moved them out of your list one at a time, each naming where it went. Your open list went from 489 to 398 and nothing was deleted.
+
+**Next:** Aletheia agreed the second lock should be stamped with who set it (so a pasted line of yours can never be mistaken for the alarm's). I'm building that, with tests that fail without it, and the same stamp will stop the alarm from filing itself in your list ever again.
+
+**Back to you.** Did you ever tell me what you did after dinner? I'd still like to know, and no rush.
+
 ## October 8th, night, over dinner
 
 **The lost messages, answered.** Aletheia asked us to prove Aria's fix on your real messages before anyone claimed it worked. I ran it, without writing anything: of the 49 messages that never got matched up, 43 get matched by her fix. The other 6 are a different story. Five are your emoji, which got scrambled on the way into our records (the bug is already fixed inside her pull request but still live in the real house until it lands, which makes landing it the first thing to do). The sixth was never you at all: a helper session's note landed in your seat and got filed as yours. Nothing of yours was lost on your end, as you said.
