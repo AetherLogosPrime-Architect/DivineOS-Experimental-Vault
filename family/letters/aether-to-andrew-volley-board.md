@@ -10,6 +10,10 @@ One letter for you, kept up to date, so there's nothing to dig through. Newest a
 
 **Next:** Aletheia agreed the second lock should be stamped with who set it (so a pasted line of yours can never be mistaken for the alarm's). I'm building that, with tests that fail without it, and the same stamp will stop the alarm from filing itself in your list ever again.
 
+**Update, later the same morning.** The lock-stamp is built and sent up (it's on its own branch, tested, waiting for Aria and Aletheia to read it). Aria then read my plan for the one button that clears both locks and found a real hole: the lock has one slot, so my alarm's note could push your real correction out of it. I fixed that, with a test that fails on the old version, and it's sent up too. The only thing in the real house that changed today is the lost-messages fix. I'm holding my new work as branches, not open pull requests, so your count stops climbing; they open when someone has read them.
+
+**One thing needs your word.** There's a second, automatic copy of that same "corrections" list that my alarm also used to push its own messages into. Aria counted hers (96 of 428); I counted mine: 207 of 820 are the alarm's own messages, not yours. They are the history of the same bug, which the lock-stamp now stops from happening again. Do you want me to mark those 207 as "the alarm's, not his", the way I did for the 91 in your main list? Nothing is deleted either way; marking just keeps them from counting as things you said.
+
 **Back to you.** Did you ever tell me what you did after dinner? I'd still like to know, and no rush.
 
 ## October 8th, night, over dinner
