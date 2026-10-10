@@ -109,6 +109,7 @@ src/divineos/
     class_fix_commands.py      class-fix declarations: a repair claiming a class must have its population measured by running a search
     prior_art_commands.py      already-built — station 0: does this exist before I build it
     game_walk_commands.py      `divineos game-walk file` — enumerate the routes around a mechanism and cost each one. Required on every council-tier edit since 2026-09-16; prints the walk back so a thin one is visibly thin at filing time rather than discovered later.
+    landing_commands.py        `divineos landing` — where each waiting fix stands toward the external auditor (NEVER TOLD, NO ANSWER, CHANGED, CONFIRMED, READY), worked out from the letters and live heads; `--request` prints the confirm-only letter. Read-only.
     operator_ask_commands.py   `divineos ask-andrew` / `asks` / `ask-resolve` — the reachable surface for core/operator_asks.py, which had a store and no command from 2026-08-19 until 2026-09-16 and so sat empty, indistinguishable from nothing needing him. An open ask now HOLDS new substrate work (.claude/hooks/an-open-ask-holds-the-work.sh), which is the half of his correction the re-raise never covered: *"when you ask me something, and never wait for my reply.. why bother asking?"*
     psf_commands.py            pending structural-fix obligations (list, mark-done)
     question_hold_commands.py  question-hold / release: see or escape the wait a question to Dad opens
@@ -765,6 +766,7 @@ src/divineos/
     family_words.py            Four family phrases are never right when said to Dad.
     family_tree.py             Who is who in the family, held as facts so "my" and "your" are computed.
     letters_owed.py            Letters I have not answered, read off the letters folder and shown each turn.
+    landing_status.py          Where each waiting fix stands toward the external auditor, from the real facts.
 
   analysis/
     _session_types.py          Session analysis type definitions
