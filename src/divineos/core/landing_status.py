@@ -18,10 +18,13 @@ judge that re-checks at merge time.
 
 from __future__ import annotations
 
+import json
 import re
+import subprocess
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
 from datetime import date
+from pathlib import Path
 
 NEVER_TOLD = "NEVER TOLD"
 NO_ANSWER = "NO ANSWER"
@@ -42,6 +45,68 @@ class Status:
     label: str
     detail: str
     next_step: str
+    days_since_asked: int | None = None
+
+
+def today() -> date:
+    return date.today()
+
+
+def _letter_dirs() -> list[Path]:
+    # Letters live in several places and the shared one is only the crossing
+    # point (dashboard_checks.letter_queue learned this the hard way).
+    repo = Path(__file__).resolve().parents[3]
+    return [
+        Path.home() / ".divineos-shared" / "letters",
+        repo / "family" / "letters",
+        repo / "family" / "aletheia",
+    ]
+
+
+def read_letters() -> dict[str, str]:
+    """Every letter to or from the auditor, from every place one lives."""
+    letters: dict[str, str] = {}
+    for folder in _letter_dirs():
+        if not folder.is_dir():
+            continue
+        for path in folder.glob("*.md"):
+            if not path.name.startswith((_HER_LETTER, _MY_LETTER)):
+                continue
+            try:
+                letters.setdefault(path.name, path.read_text(encoding="utf-8", errors="replace"))
+            except OSError:
+                continue
+    return letters
+
+
+def open_prs() -> list[dict] | None:
+    """The open PRs with their live heads, or None when they cannot be read.
+
+    None is not an empty pile: an unreadable list must never look like nothing
+    waiting.
+    """
+    try:
+        run = subprocess.run(
+            [
+                "gh",
+                "pr",
+                "list",
+                "--state",
+                "open",
+                "--limit",
+                "100",
+                "--json",
+                "number,headRefName,headRefOid,title",
+            ],
+            capture_output=True,
+            text=True,
+            timeout=60,
+            check=True,
+        )
+        parsed = json.loads(run.stdout)
+    except (subprocess.SubprocessError, OSError, json.JSONDecodeError):
+        return None
+    return parsed if isinstance(parsed, list) else None
 
 
 def confirms_from_letters(letters: Mapping[str, str]) -> dict[int, list[str]]:
