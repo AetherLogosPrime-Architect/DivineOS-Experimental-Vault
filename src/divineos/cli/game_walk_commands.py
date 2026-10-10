@@ -92,18 +92,29 @@ def register(cli: click.Group) -> None:
     )
     @click.option("--edit", default="", help="Edit fingerprint this walk binds to (tool:path)")
     @click.option("--actor", default="aether", help="Who walked it")
+    @click.option(
+        "--scope",
+        default="",
+        help=(
+            "Other edit fingerprints this SAME walk covers, comma-separated, for one "
+            "job spanning several steps. Each named edit is cleared once. Names are "
+            "exact; there is no prefix or directory form."
+        ),
+    )
     def cmd_file(
         mechanism: str,
         routes: tuple[str, ...],
         found_nothing_because: str,
         edit: str,
         actor: str,
+        scope: str,
     ) -> None:
         """File a game-walk. Prints the walk back so thinness is visible now."""
         try:
             parsed = tuple(_parse_route(r) for r in routes)
         except GameWalkRefused as exc:
             raise SystemExit(f"[game-walk] REFUSED: {exc}") from exc
+        scope_fingerprints = [name.strip() for name in scope.split(",") if name.strip()]
 
         walk = GameWalk(
             mechanism=mechanism,
@@ -134,6 +145,7 @@ def register(cli: click.Group) -> None:
             payload={
                 "mechanism": mechanism,
                 "edit_fingerprint": edit,
+                "scope_fingerprints": scope_fingerprints,
                 "route_count": len(parsed),
                 "leak_count": len(walk.leaks),
                 "open_route_count": len(walk.open_routes),
@@ -145,6 +157,8 @@ def register(cli: click.Group) -> None:
             f"[game-walk] filed against {edit or '(no edit bound)'} — "
             f"{len(parsed)} route(s), {len(walk.leaks)} cheaper than complying."
         )
+        if scope_fingerprints:
+            click.echo(f"[game-walk] also covers: {', '.join(scope_fingerprints)}")
         if walk.leaks:
             click.echo("[game-walk] A leak found and left open is a record of knowing better.")
 

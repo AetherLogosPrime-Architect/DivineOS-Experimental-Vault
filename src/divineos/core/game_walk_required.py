@@ -80,6 +80,7 @@ import time
 from typing import Any
 
 from divineos.core.council_required.types import (
+    COMPOUND_KEY_JOINER,
     COUNCIL_RECENCY_MINUTES,
     _normalize_edit_fingerprint,
 )
@@ -125,15 +126,37 @@ def _event_time(row: dict[str, Any]) -> float | None:
     return parsed.timestamp()
 
 
-def _consumed_event_ids(rows: list[dict[str, Any]]) -> set[str]:
-    spent: set[str] = set()
+def _consumed_by(rows: list[dict[str, Any]]) -> dict[str, set[str]]:
+    """Walk id -> the fingerprints that spent it."""
+    spent: dict[str, set[str]] = {}
     for row in rows:
         if row.get("event_type") != GAME_WALK_CONSUMED:
             continue
-        source = _event_payload(row).get("source_event_id")
+        payload = _event_payload(row)
+        source = payload.get("source_event_id")
         if source:
-            spent.add(str(source))
+            spent.setdefault(str(source), set()).add(
+                str(payload.get("consumed_by_fingerprint", ""))
+            )
     return spent
+
+
+def _covers(payload: dict[str, Any], wanted: str) -> bool:
+    """Whether a filed walk covers this fingerprint: its own, or one it listed.
+
+    Exact string equality against names a person typed, never a prefix or a
+    directory, so a walk cannot reach a file nobody listed. A command that
+    writes several files is covered only when every part is named. Same rules
+    as the council side (council_required/store.py), because one job priced
+    differently on the two sides of the door teaches that the dearer side is
+    the pointless one.
+    """
+    filed = str(payload.get("edit_fingerprint") or "").strip()
+    named = {filed} | {str(f).strip() for f in (payload.get("scope_fingerprints") or [])}
+    if wanted in named:
+        return True
+    parts = wanted.split(COMPOUND_KEY_JOINER)
+    return len(parts) > 1 and all(part in named for part in parts)
 
 
 def find_recently_consumed_walk(
@@ -201,7 +224,7 @@ def _find_walk(
         event_type=[GAME_WALK_FILED, GAME_WALK_CONSUMED],
         order="desc",
     )
-    spent = _consumed_event_ids(rows)
+    spent = _consumed_by(rows)
 
     for row in rows:
         if row.get("event_type") != GAME_WALK_FILED:
@@ -209,10 +232,14 @@ def _find_walk(
         event_id = str(row.get("event_id") or row.get("id") or "")
         if not event_id:
             continue
+        payload = _event_payload(row)
+        if not _covers(payload, wanted):
+            continue
         if not include_consumed and event_id in spent:
-            continue
-        if str(_event_payload(row).get("edit_fingerprint") or "").strip() != wanted:
-            continue
+            # A walk that listed other edits is spent per name, so spending it
+            # on one leaves the rest; an unscoped walk is retired outright.
+            if not payload.get("scope_fingerprints") or wanted in spent[event_id]:
+                continue
         filed_at = _event_time(row)
         if filed_at is None or (now - filed_at) > recency_seconds:
             continue
@@ -336,6 +363,8 @@ def format_missing_message(missing: list[str], fingerprint: str) -> str:
             "      --route 'route | cheaper-or-costlier | why' --edit '<fingerprint>'",
             "    Name at least one route the mechanism does not already close, or",
             "    say what you tried and found nothing. Finding nothing is a real answer.",
+            "    One job spanning several steps? File once with --scope 'fp1,fp2,...'",
+            "    naming every other edit it covers (exact names, each cleared once).",
             "",
         ]
     lines += [
