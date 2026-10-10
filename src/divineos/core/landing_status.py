@@ -194,8 +194,46 @@ def classify(
             NO_ANSWER,
             f"asked {told_dates[pr].isoformat()}, {days} {unit}, no confirm",
             "put it in the next confirm request and check the last letter reached her",
+            days_since_asked=days,
         )
     return Status(NEVER_TOLD, "no letter to her names it", "put it in the next confirm request")
+
+
+def classify_pile(
+    prs: list[dict],
+    letters: Mapping[str, str],
+    on: date,
+    held_by_pr: Mapping[int, tuple[str, ...]] | None,
+    unread_board: tuple[str, ...] = ("board",),
+) -> list[tuple[dict, Status]]:
+    """Label every open PR.
+
+    ``held_by_pr`` None means the readiness board was not read. Every fix is
+    then held by ``unread_board``, so READY is impossible: could not look is not
+    a pass.
+    """
+    branches = {int(p["number"]): str(p.get("headRefName") or "") for p in prs}
+    confirms = confirms_from_letters(letters)
+    told = told_dates_from_letters(letters, branches)
+    rows: list[tuple[dict, Status]] = []
+    for pr in prs:
+        number = int(pr["number"])
+        stations = held_by_pr.get(number, unread_board) if held_by_pr is not None else unread_board
+        rows.append(
+            (
+                pr,
+                classify(
+                    pr=number,
+                    branch=branches[number],
+                    head_sha=str(pr.get("headRefOid") or ""),
+                    confirms=confirms,
+                    told_dates=told,
+                    held_stations=stations,
+                    today=on,
+                ),
+            )
+        )
+    return rows
 
 
 def render_request(waiting: list[tuple[int, str, str]]) -> str:
