@@ -767,6 +767,7 @@ src/divineos/
     family_tree.py             Who is who in the family, held as facts so "my" and "your" are computed.
     letters_owed.py            Letters I have not answered, read off the letters folder and shown each turn.
     landing_status.py          Where each waiting fix stands toward the external auditor, from the real facts.
+    landing_homework.py        A clerk for the author's side of landing a fix.
 
   analysis/
     _session_types.py          Session analysis type definitions

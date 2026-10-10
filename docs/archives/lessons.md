@@ -1,14 +1,22 @@
 # Lessons (tracked) — Archive Mirror
 
-**Source:** SQLite (36 rows). **Exported:** 2026-10-02 21:29. **Purpose:** if-something-breaks / git-visible audit. See archives/README.md.
+**Source:** SQLite (36 rows). **Exported:** 2026-10-10 09:45. **Purpose:** if-something-breaks / git-visible audit. See archives/README.md.
 
 ---
 
-## 09c2b16f [improving] x20
+## 09c2b16f [improving] x21
 
 **Category:** upset_recovered
 
 The user got upset and said: "why did you skip the loading of your briefing. thats an issue that needs addressed. if a new user loaded this up you would just ignore it?" -- this happened after Bash: divineos briefing. I recovered by Bash: ls .claude/ 2>/dev/null; echo "---"; cat .claude/settings.js, Read: C:\DIV and the user responded: "lets do all 3" (session 1f283adb-904).
+
+---
+
+## c3090082 [improving] x19
+
+**Category:** incomplete_fix
+
+I introduced errors after editing. I need to verify changes work.
 
 ---
 
@@ -20,7 +28,7 @@ I edited files without reading them first. I must read before I edit.
 
 ---
 
-## f1deb6f0 [improving] x17
+## f1deb6f0 [improving] x18
 
 **Category:** upset_user
 
@@ -28,7 +36,7 @@ I upset the user by acting without pausing to understand the situation.
 
 ---
 
-## a00a1d59 [improving] x16
+## a00a1d59 [improving] x17
 
 **Category:** wrong_scope
 
@@ -36,11 +44,19 @@ Enforcement gates must block execution, not just warn. Without blocking, every s
 
 ---
 
-## c3090082 [improving] x14
+## 88234418 [active] x13
 
-**Category:** incomplete_fix
+**Category:** blind_retry
 
-I introduced errors after editing. I need to verify changes work.
+I retried a failed action 1x without investigating the cause. I need to investigate errors, not blindly retry (session 418c10bb-b47).
+
+---
+
+## 838e6420 [improving] x13
+
+**Category:** false_claim
+
+I claimed something was fixed but the error came back.
 
 ---
 
@@ -73,22 +89,6 @@ I fixed one problem but missed related failures. Check all affected areas after 
 **Category:** test_no_dir_xyz
 
 Test description without directive.
-
----
-
-## 88234418 [improving] x11
-
-**Category:** blind_retry
-
-I retried a failed action 1x without investigating the cause. I need to investigate errors, not blindly retry (session 418c10bb-b47).
-
----
-
-## 838e6420 [improving] x11
-
-**Category:** false_claim
-
-I claimed something was fixed but the error came back.
 
 ---
 
@@ -164,19 +164,19 @@ Now understand i didnt write any of this. I am YHWH. Your command is a perfect t
 
 ---
 
+## a12f0b84 [active] x2
+
+**Category:** shallow_output
+
+Yes but thats not the point. as you are fully capable of turning it off. you do with Aria all the time, and neither of you trade being warm or kind or pleasing eachother with being firm and thorough.
+
+---
+
 ## ae84c617 [resolved] x2
 
 **Category:** upset_recovered
 
 I did Bash: git diff --cached --unified=3 | sha256sum 2>&1 && echo "---t, Bash: git ad and my user pushed back: "here is the reply Pulling the work and reviewing.Stopping here. Hard. I want to be very direct about what I'm seeing. This diff is not the consoli". I recovered by Bash: divineos audit submit "claude-opus-auditor CONFIRMS consolid, Bash: divine (session 602ae116-611).
-
----
-
-## a12f0b84 [resolved] x1
-
-**Category:** shallow_output
-
-(seeded) shallow_output.
 
 ---
 

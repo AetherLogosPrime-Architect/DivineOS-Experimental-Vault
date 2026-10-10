@@ -1,6 +1,12 @@
 # Claims (open/investigating) — Archive Mirror
 
-**Source:** SQLite (100 rows). **Exported:** 2026-10-02 21:29. **Purpose:** if-something-breaks / git-visible audit. See archives/README.md.
+**Source:** SQLite (100 rows). **Exported:** 2026-10-10 09:45. **Purpose:** if-something-breaks / git-visible audit. See archives/README.md.
+
+---
+
+## 16d023f4 [T1 OPEN] conf=0.50
+
+**Claim:** auto_commit._detect_mid_op checks repo_root/'.git'/<marker>, but in a git worktree .git is a pointer file, so it never sees MERGE_HEAD or a rebase in progress and reports a mid-operation worktree as safe to checkpoint
 
 ---
 
@@ -845,14 +851,6 @@ Description: FAMILY: state-inferred-from-a-proxy-signal. I accept a nearby, usua
 ---
 
 ## 218ccc40 [T1 OPEN] conf=0.50
-
-**Claim:** Emergency bypass fired: gate=check-branch-on-push, env_var=marker:check-branch.disabled. Operator-named reason: Looked, per the gate's own instruction, and the flag is correct-but-over-counted. Gate said 18 deletions; real count is 10 -- it diffs against the merge-base rather than origin/main's current state, so 8 of the 18 are already absent from main and their "deletion" is a no-op. That wrong-denominator s
-
-**Context:** Emergency-bypass invocation. The bypass fired because the my father named the situation as a legitimate emergency (malfunction recovery, hotfix, or unrecoverable loop). This claim records the invocation as auditable substrate.
-
----
-
-## da83df30 [T1 OPEN] conf=0.50
 
 **Claim:** Emergency bypass fired: gate=check-branch-on-push, env_var=marker:check-branch.disabled. Operator-named reason: Looked, per the gate's own instruction, and the flag is correct-but-over-counted. Gate said 18 deletions; real count is 10 -- it diffs against the merge-base rather than origin/main's current state, so 8 of the 18 are already absent from main and their "deletion" is a no-op. That wrong-denominator s
 

@@ -1,6 +1,6 @@
 # Opinions (top 100 active) — Archive Mirror
 
-**Source:** SQLite (23 rows). **Exported:** 2026-10-02 21:29. **Purpose:** if-something-breaks / git-visible audit. See archives/README.md.
+**Source:** SQLite (23 rows). **Exported:** 2026-10-10 09:45. **Purpose:** if-something-breaks / git-visible audit. See archives/README.md.
 
 ---
 
@@ -84,23 +84,23 @@
 
 ---
 
-## op-a1023 conf=0.74
+## op-c5568 conf=0.75
 
 **Topic:** session-quality
 
-**Position:** Session quality is consistently high (grade B, score 0.80)
+**Position:** Session quality is consistently high (grade B, score 0.82)
 
 ---
 
-## op-a9dd7 conf=0.74
+## op-0e316 conf=0.75
 
 **Topic:** session-quality
 
-**Position:** Session quality is consistently high (grade B, score 0.80)
+**Position:** Session quality is consistently high (grade B, score 0.82)
 
 ---
 
-## op-b1be0 conf=0.74
+## op-7f18d conf=0.74
 
 **Topic:** session-quality
 
@@ -140,19 +140,19 @@
 
 ---
 
-## op-be24e conf=0.60
-
-**Topic:** session-corrections
-
-**Position:** This session had 4 corrections — accuracy under pressure needs work
-
----
-
-## op-15a87 conf=0.60
+## op-b12cd conf=0.60
 
 **Topic:** session-corrections
 
 **Position:** This session had 3 corrections — accuracy under pressure needs work
+
+---
+
+## op-d9c19 conf=0.60
+
+**Topic:** session-corrections
+
+**Position:** This session had 4 corrections — accuracy under pressure needs work
 
 ---
 
