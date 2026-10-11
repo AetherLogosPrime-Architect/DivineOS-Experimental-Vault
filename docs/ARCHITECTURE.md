@@ -53,6 +53,7 @@ src/divineos/
     linkage_commands.py        linkage warm / linkage status: fill the memory link's vector drawer (batched, on the GPU when there is one) and see how full it is. The command the link names when items have no stored vector; sleep runs the same fill.
     label_fire_commands.py     label-fire: dispute a correction-shape Stop-gate fire as a false positive. Wraps the labeller as a first-class command so the remedy joins the canonical bypass list — a toll on dissent biases the corpus that trains the semantic replacement. No leniency added.
     stamp_ready_command.py     stamp-ready: writes the External-Review trailer into the PR body (where GitHub reads the squash message from) then clears the draft flag; refuses when the round lacks either CONFIRMS
+    ship_command.py            ship: runs the merge checks in order (open and not a draft, her signed confirm at this exact head, his confirm in her round, every check passed), one line per step, and prints the merge command as a button. It never merges and never turns on auto-merge.
     aletheia_import_command.py aletheia-import: files Aletheia's delivered artifacts (CONFIRMS_/AUDIT_/FIXLIST_/REPLY_TO_*) out of ~/Downloads into family/letters. Her real delivery channel was never the one any letter mechanism watched, so a month of her audits sat unread (Andrew 2026-08-12)
     audit_sync_command.py      audit-sync: manual door to the shared-audit importer; stamp-ready calls the same sync automatically so nobody has to remember it exists
     automerge_commands.py      automerge: status surface across open PRs — classes (READY/ARMED/BLOCKED/DIRTY/UNKNOWN) + first failing check; closes the "auto-merge-armed ≠ merging" conflation
@@ -759,15 +760,9 @@ src/divineos/
     channel_letter_capture.py  Give a letter written straight into the shared channel a home in the repo.
     sort_first.py              Sort his message before anything else: reading him comes first, by refusal.
     vector_drawer.py           A drawer of sentence vectors, so nothing is embedded twice.
-    his_lessons_shelf.py       His lessons, brought to us: the second shelf of the words door.
-    his_words_corpus.py        Dad's words, cut into passages worth embedding.
-    his_words_door.py          His own past words, found by meaning, put beside what he just said.
-    reflection_room.py         The warden reads the log: a work turn's stumbles, taken up in the REFLECTION.
-    family_words.py            Four family phrases are never right when said to Dad.
-    family_tree.py             Who is who in the family, held as facts so "my" and "your" are computed.
-    letters_owed.py            Letters I have not answered, read off the letters folder and shown each turn.
-    landing_status.py          Where each waiting fix stands toward the external auditor, from the real facts.
-    landing_homework.py        A clerk for the author's side of landing a fix.
+    door_report.py             The front door's report on itself, counted from what ARRIVED.
+    ship_steps.py              The checks `divineos ship` runs in order, each one a yes or a named no.
+    git_hooks_drift.py         Do the installed git hooks still say what setup/setup-hooks.sh would write?
 
   analysis/
     _session_types.py          Session analysis type definitions

@@ -52,23 +52,19 @@ When pytest exits non-zero **and** the log carries `crashed while running`:
 - **Pre-register it (Yudkowsky).** Falsifier: if a retry-pass ever precedes a regression that reaches main, the rule is wrong and comes out.
 - **Tests that must exist, and break on purpose (Schneier).** A fabricated junit file for each: crash victim passes alone (allow); crash victim fails alone (block); real failure beside a crash (block); a test that kills its own process (block, it dies alone too); missing junit file (block).
 
-## Build plan, decided 2026-10-05 night (Dad: "yes go ahead", one new branch approved; the walk is closed, `walk-3d234701aed3`)
-
-**Branch / workbench:** `fix/a-dropped-worker-is-not-a-failed-test`, worktree `C:/wworker`, cut from `origin/main`. Before creating, `git worktree list` for an existing one. No push may be running when the worktree is added.
-
-**Files (each Write/Edit needs its own council log + game-walk; one `council log --scope` can name several):**
-1. `scripts/recover_crashed_workers.py` (new). Args: junit path, repo dir. Parse junit into real failures and crash victims (the failure message `worker 'gwN' crashed while running '<full node id>'`). Verdict: allow only if there are NO real failures, at least one victim, at most 3 victims, and every victim passes alone, serially (`pytest <ids> -q -p no:xdist`). Missing junit means block. Prints a loud paragraph, appends one line to `~/.divineos/push_crash_recoveries.jsonl` with the victim ids and free memory and worker count (psutil if importable, else null).
-2. `tests/test_recover_crashed_workers.py` (new), fabricated junit files, the rerun function monkeypatched: victim passes alone allows; victim fails alone blocks; a real failure beside a crash blocks; no junit blocks; more than 3 victims blocks; red with no crash marker blocks; a test that kills its own process blocks.
-3. `scripts/check_push_readiness.sh`, TWO edits, two walks: (a) append `--junitxml="$PYTEST_JUNIT"` to `PYTEST_PARALLEL` where it is computed (about line 448-460), with `PYTEST_JUNIT=$(mktemp)`; (b) call the recovery right after each `PYTEST_RC=$?`.
-
-**The wrinkle to remember:** there are THREE pytest call sites (isolated worktree, non-isolated fallback, no-SHA path), and the file's own header warns about exactly this copy-paste drift. And the isolated worktree is REMOVED right after `PYTEST_RC=$?` (about line 607), before the failure block at ~642, so recovery must run before that removal or it cannot rerun against the pushed code. So: define one shell function `recover_if_only_crashes <dir>` near the top, call it at all three sites immediately after `PYTEST_RC=$?`, and have a test that counts the three sites and asserts each is followed by it.
-
-**Then:** push through the wrapper (one push at a time), verify on GitHub, send Aria the diff to cold-read and Aletheia the PR. Pre-register the falsifier from the walk (a retry-pass ever preceding a regression that reaches main) with a review date.
-
 ## Not covered, named
 
 - A test that only fails *because* of parallel load is masked when it passes
   alone. That's the honest cost. The count of crash-retries is the watch on it.
 - The tests a crashed worker never got to (queued behind the one it held) are
   re-dispatched by xdist to a replacement worker. That's pytest's behaviour,
-  not ours, and should be confirmed in the walk, not assumed.
+  not ours.
+
+## Since the build (2026-10-06) — what changed the plan
+
+- **Aria's cold read found two holes** and Aletheia read both fixes: a real failure that merely QUOTES a crash line, and a hostile id handed to pytest as an option. Closed, with tests that failed first.
+- **I over-tightened one of Aria's rules and the real record corrected me.** xdist writes `failed on setup with "worker 'gw10' crashed ..."` as the MESSAGE and the bare crash line as the BODY. The rule is now: the body must be exactly the crash line. I found it only by feeding a real junit file to the real script, which is the thing the first build skipped.
+- **A repeat-crasher line** (Aria's count: one test killed a worker in 5 of 11 full runs) prints how many of the last 8 recoveries named the same test.
+- **A crash-recovered push also exposed a test that failed on a clean main** (it depended on which notes I had opened); isolated in the same PR.
+- **Aletheia's hardening, added here:** a run that GIVES UP early (xdist "maximum crashed workers reached") leaves tests absent from the record, and absences are not failures. The recovery now refuses when the run's log says so, and when a log is named but cannot be read.
+- The draft file was written before the code on 2026-10-05; this section was added on 2026-10-06 for the readiness board and to keep the record honest about what moved.
