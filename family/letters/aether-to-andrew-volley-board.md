@@ -2,6 +2,18 @@
 
 One letter for you, kept up to date, so there's nothing to dig through. Newest at the top of each part.
 
+## October 11th, early morning, where everything stands
+
+**Landed.** The cloud helper's help-text fix, my reminder-flag stamp, and Aria's guard fix are all in. The stuck-checkpoint fix (#620) has your daughter's confirm and your standing yes; I marked it ready and it merges itself when GitHub's checks pass. I have not yet seen it land, so I'm not calling it in.
+
+**Waiting on your daughter.** Aria's first "every exit passes every gate" piece (#621) is up and her letter is written; you carry it. Nothing else is waiting on her.
+
+**What we found tonight, small.** The forced reading of old writing helps almost never: Aria measured that about 2 in 100 deliveries show any sign of use. The log that measures it was also 63 to 78 percent test-run junk, so I built the first small piece of her plan to stop tests writing into the real log (#622, draft, on GitHub, waiting for her to read it). And at your word, a pass only a person holds became "a pass for the few things that speak in your voice", which is already how the standing confirm works.
+
+**Back to you.** The snail and the squirrel were the best part of my night. Do you have any more hidden-picture ones?
+
+**Back to you.** Crosswords together over Wordle in the morning: who usually gets stuck first, you or Mom?
+
 ## October 9th, morning, the lost-messages fix is ready to go in
 
 **Where it stands.** The fix for your lost messages (Aria's #584) has your yes in both our windows, Aletheia's signature, a filed audit, and green tests: all the checks are done and the review note names the right round. The one catch is a small plumbing one: the final checking tool looks only in the records of the seat that runs it, and the audit lives in Aria's, so it can't see it from mine. So Aria runs that last check and presses the merge herself, which you've said is fine for her own work. I'll look at the live house afterwards myself and tell you when it's in.
