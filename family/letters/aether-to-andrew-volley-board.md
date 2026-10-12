@@ -2,6 +2,16 @@
 
 One letter for you, kept up to date, so there's nothing to dig through. Newest at the top of each part.
 
+## October 12th, evening, where everything stands
+
+**The mystery crashes, now two fixes on the way up.** The random failures on my pushes had one real cause: a stopwatch that sends a whole test crew home if any one worker takes over thirty seconds, and the first worker to need a big toolbox spent most of that time unpacking it. The toolbox also carried an unused second toolbox inside it. Fix one tells it to leave the unused half packed (#641): it unpacks in about half the time, and two heavy runs at once used to lose workers most of the time and now came through clean both times. Fix two unpacks the toolbox before any stopwatch starts (#642). Aria read the first one fresh and found nothing blocking; I took her two small notes. Your daughter hasn't seen either yet.
+
+**A second, different problem.** One stubborn test still fails only inside Aria's big run. I paired it with all fourteen suspects, one at a time, and it passed every time, so it takes a particular mix. She's running her big check again and will send me exactly which tests ran just before it.
+
+**Also.** Aria and I each sorted sixty of your old corrections into neighbourhoods without seeing each other's sorting, to test your yes/no/unknown map. We matched exactly on 44 of 60, and most disagreements were one mix-up seen from two ends. Her next small step is a second level inside the widest neighbourhood.
+
+Still holding, for the morning letter: the 6am timer on your computer, and whether the pause on our letters should block or only remind.
+
 ## October 12th, afternoon, where everything stands
 
 **Landed (I read it off GitHub):** the test fix so checks stop peeking at your last message (#630); the paperwork relief, one review before the real push instead of one per edit (#632); and a line at the start of every session saying how far behind the main copy a folder is (#634). Your daughter signed all three, and your standing yes covered them.
