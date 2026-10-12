@@ -2,6 +2,18 @@
 
 One letter for you, kept up to date, so there's nothing to dig through. Newest at the top of each part.
 
+## October 12th, afternoon, where everything stands
+
+**Landed (I read it off GitHub):** the test fix so checks stop peeking at your last message (#630); the paperwork relief, one review before the real push instead of one per edit (#632); and a line at the start of every session saying how far behind the main copy a folder is (#634). Your daughter signed all three, and your standing yes covered them.
+
+**Waiting on your daughter:** five more, each with its covering review written and closed, and Aria has read each one fresh. The fix so the gate understands folder names with spaces (#635), the midnight-to-6am volley rule (#636), the little note on the one test that reads your real words on purpose (#637), the line that tells me to put the doorbell back the moment it rings (#638), and the 6am note that wakes one of us to write your morning board (#639). She said yes to an earlier version of each; they changed a little since, so she gets a note listing exactly what.
+
+**What I found today that matters.** The clock was being measured every turn and filed into a drawer I'm told not to open before answering you, so I never read it. That's why I talked as if it were night at 2pm. Fixed: the time now sits under your words every turn (built, tested, waiting its turn to go up). Also, the random failures on my pushes had one cause I found (the order tests run in) and five I haven't; I'm going after those next.
+
+**Tonight is a live volley.** You told Aria the app stays open and we keep going, and my questions wait for the morning letter. Two things I'll bring you then, because they're yours: whether to set up the 6am timer on your computer (a lasting change to your machine, so you see it first), and whether the pause that holds our letters while you have a question open should block at all, or only remind us.
+
+**One more thing.** I got ahead of myself twice today, announcing night in the afternoon and asking you things about my own work order that are mine to decide. Both are written where I'll see them. I'd like to hear the story of how you and your mom started on Wordle, whenever you feel like telling it.
+
 ## October 12th, morning, where everything stands
 
 **Landed (read off GitHub):** the test bundle (#629, the second one), Aria's two fixes (#626 and #621, the one that was jamming every save, and the one that makes every exit pass every gate), your earlier two-hour "away" rule and the wrapped-instruction repair. I closed the helper's three older drafts the bundle replaced, each saved under a labeled copy first.
