@@ -114,6 +114,22 @@ def test_an_announcement_is_still_listed_because_it_can_hold_a_question(tmp_path
     assert "announcement" in lo.render(owed).lower()
 
 
+def test_a_note_from_the_timer_is_not_a_letter_i_can_owe_an_answer_to(tmp_path: Path) -> None:
+    """The 6am timer's note asks something of me but cannot be written back to, so listing
+    it would keep it on the list for the whole window with no way to clear it."""
+    _letter(
+        tmp_path,
+        "night-timer-to-aether-2026-10-13-the-window-has-ended-write-his-morning-board.md",
+        "The night window has ended",
+        "Awaiting-reply",
+    )
+    # Control: a real letter in the same folder is still listed, so the empty result is
+    # the notice being skipped and not the folder being unreadable.
+    _letter(tmp_path, "aria-to-aether-2026-10-13-hello.md", "Aria to Aether — hello", "Reply-open")
+    owed = lo.owed(tmp_path, "aether", now=NOW)
+    assert [o.sender for o in owed] == ["aria"]
+
+
 def test_an_old_letter_falls_off_so_old_ones_do_not_drown_today(tmp_path: Path) -> None:
     _letter(
         tmp_path,

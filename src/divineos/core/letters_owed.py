@@ -38,6 +38,12 @@ from pathlib import Path
 
 WINDOW_DAYS = 7
 
+# Senders that are machines, not people. A note from one of these asks something of me but
+# cannot be written back to, so listing it as a letter I owe would keep it on the list for
+# the whole window with no way to clear it. The 6am timer note is the first
+# (scripts/night_timer_letter.py); the doorbell still rings for it and I read it when it does.
+NOTICE_SENDERS = frozenset({"night-timer"})
+
 
 def seat_of(home_name: str) -> str | None:
     """The seat whose checkout home folder has this name, or None if no seat does."""
@@ -88,6 +94,8 @@ def owed(letters_dir: Path, me: str, now: float | None = None) -> list[Owed]:
         if stamp < cutoff:
             continue
         sender = path.name.split("-to-", 1)[0]
+        if sender in NOTICE_SENDERS:
+            continue
         if last_to.get(sender, 0.0) >= stamp:
             continue
         text = path.read_text(encoding="utf-8", errors="replace")
