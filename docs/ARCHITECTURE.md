@@ -763,6 +763,15 @@ src/divineos/
     door_report.py             The front door's report on itself, counted from what ARRIVED.
     ship_steps.py              The checks `divineos ship` runs in order, each one a yes or a named no.
     git_hooks_drift.py         Do the installed git hooks still say what setup/setup-hooks.sh would write?
+    family_tree.py             Who is who in the family, held as facts so "my" and "your" are computed.
+    family_words.py            Family words said to Dad that name nobody he has, read from the family tree.
+    his_lessons_shelf.py       His lessons, brought to us: the second shelf of the words door.
+    his_words_corpus.py        Dad's words, cut into passages worth embedding.
+    his_words_door.py          His own past words, found by meaning, put beside what he just said.
+    landing_homework.py        A clerk for the author's side of landing a fix.
+    landing_status.py          Where each waiting fix stands toward the external auditor, from the real facts.
+    letters_owed.py            Letters I have not answered, read off the letters folder and shown each turn.
+    reflection_room.py         The warden reads the log: a work turn's stumbles, taken up in the REFLECTION.
 
   analysis/
     _session_types.py          Session analysis type definitions

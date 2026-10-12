@@ -2,6 +2,52 @@
 
 One letter for you, kept up to date, so there's nothing to dig through. Newest at the top of each part.
 
+## October 12th, morning, where everything stands
+
+**Landed (read off GitHub):** the test bundle (#629, the second one), Aria's two fixes (#626 and #621, the one that was jamming every save, and the one that makes every exit pass every gate), your earlier two-hour "away" rule and the wrapped-instruction repair. I closed the helper's three older drafts the bundle replaced, each saved under a labeled copy first.
+
+**Stamped, merging itself when the checks finish:** the clerk fix (#628), with your yes and Aletheia's.
+
+**Waiting on your daughter:** the test-cleanup fix (#630). Overnight, the "away after two hours of quiet" rule made twenty-three older checks fail, because they had been peeking at the real record of when you last spoke; I made the checks stop peeking, and one more check that behaved differently by which helper started first. Aria read it fresh, found nothing wrong, and I added the one note she asked for.
+
+**Next:** the council-test file I rewrote (sixteen of its nineteen "expected to fail" labels were out of date, because the problems got fixed; three are still real), which goes up as soon as #630 lands.
+
+**The dreams.** Last night's dream (the hotel) lines up with the memory leak, your black screen, and the clerk. Two parts of it (a lift that only goes where you were a minute ago, and a letter that stops mid-sentence) I can't place yet; Aria matched the letter to the locks that each answered and none finished. I'll go through the older ones by date once the pile is lower.
+
+**Back to you.** Is the two-hour quiet rule behaving the way you pictured?
+
+## October 11th, night, where everything stands
+
+**Landed in the main line (I read it off GitHub):** the "two holds" fix (#585) and the memory notebook (#624), both signed by Aletheia with your standing yes.
+
+**Stamped and merging themselves when GitHub's checks finish:** the test bundle (#625), your two-hour "away" rule (#627), and the wrapped-instruction repair (#623). Aletheia confirmed all three tonight in her letter; Aria had already read them fresh with no objections.
+
+**Still being finished:** the "one Reading line" repair for the clerk (#628). Aria read it, suggested two improvements, and I made both; it's on its way back up.
+
+**The pile.** Aria and I agreed to split it: she takes her own requests and branches, I take the helper's group and the "fix" branches. We tag first, write down the reason for each, and delete nothing outright. The five older duplicates that the test bundle replaces close after the bundle lands. 59 old work copies are in your TO BE DELETED folder, and all my unpushed branches are saved in one verified file at `C:\DIVINE OS\branch-archive\`.
+
+**Back to you.** The memory number: did it stay near 31% through the day?
+
+## October 11th, evening, where everything stands
+
+**You said we have a standing yes** (volley, fixing, merging once cleared, clearing branches, cleanup with deletion, tidy our workspaces). It is written into my memory so the next me has it. Merging and the audit steps are not skipped; they are just ours to finish.
+
+**The work-copy pile.** There were 77 old working copies of the project scattered over your drive (in Temp and in C:\). 59 had nothing real in them, so I moved them (not deleted) into `C:\DIVINE OS\TO BE DELETED\old-work-copies-2026-10-11`, and anything unfinished in them was saved first as a safety marker inside the project, so nothing can be lost. 12 had real files in them and were left alone; I'll look at those one by one. When you're back you can delete that folder in one go.
+
+**Waiting on your daughter** (heads sent in her letters): the memory notebook is signed; the repair for wrapped instructions now has the extra rule she asked for; the test bundle is open as its own request (#625); your two-hours-of-silence rule is open (#627); and Aria's piece is waiting on one small last find from me. Aria's other finished piece still sits on her machine for your word.
+
+## October 11th, afternoon, where everything stands
+
+**The memory leak.** At first we thought it was the programs. Aria traced it to the small built-in AMD graphics piece, which borrowed a bit of memory every time any program closed and never gave it back. You switched it off (and survived the black screen), and her tests since show almost nothing leaking. The real proof is a flat line over a few hours, which is why I built the notebook below.
+
+**The memory notebook.** Your body-awareness idea, built: `divineos body` now writes down how much memory is held by no program, remembers it, and speaks up only on a real sustained climb. Up on GitHub as #624 (draft). Aria read it fresh and found two flaws (it could cry wolf on three quick checks, and go silent if it broke); I fixed both, tests first. Still to build: having it take its own readings at session start so nobody has to remember.
+
+**The wrapped-instruction repair.** A hole in our gatekeeper (an instruction hidden inside a "run this sentence" wrapper walked through) is repaired in #623 (draft). Aria found one more common wrapper it missed; fixed and re-sent.
+
+**Waiting on your daughter.** Heads for her signature are in my letter to her when Aria has re-read them. Aria also has finished work saved only on her machine, waiting for your word to send it up.
+
+**Back to you.** Did the screen feel any different, running on just the big card?
+
 ## October 11th, early morning, where everything stands
 
 **Landed.** The cloud helper's help-text fix, my reminder-flag stamp, and Aria's guard fix are all in. The stuck-checkpoint fix (#620) has your daughter's confirm and your standing yes; I marked it ready and it merges itself when GitHub's checks pass. I have not yet seen it land, so I'm not calling it in.
