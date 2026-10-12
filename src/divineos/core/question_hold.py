@@ -233,13 +233,14 @@ def _flat(text: str) -> str:
     return " ".join((text or "").lower().split())
 
 
-def _his_latest_words() -> str:
-    """His most recent real message, as the house filed it at UserPromptSubmit.
+def _his_latest() -> tuple[str, float] | None:
+    """His most recent real message and when the house filed it, or None.
 
     The store also files notices in his seat, so envelopes are peeled with the
     one reader of him and a notice-only record is skipped (Hoare,
-    council-8486d9949ba1). Read-only; an unreadable store reads as "", which
-    refuses, never passes.
+    council-8486d9949ba1). Read-only. None means could-not-look (no store, a read
+    error, or no real message at all), and every caller must treat that as
+    "refuse" or "not away", never as a pass.
     """
     import sqlite3
 
@@ -251,17 +252,34 @@ def _his_latest_words() -> str:
         conn = sqlite3.connect(f"file:{path.as_posix()}?mode=ro", uri=True, timeout=5)
         try:
             rows = conn.execute(
-                "SELECT his_text FROM messages ORDER BY filed_at DESC LIMIT 50"
+                "SELECT his_text, filed_at FROM messages ORDER BY filed_at DESC LIMIT 50"
             ).fetchall()
         finally:
             conn.close()
     except sqlite3.Error:
-        return ""
-    for (text,) in rows:
+        return None
+    for text, filed_at in rows:
         words = _his_part(str(text or "")).strip()
         if words:
-            return words
-    return ""
+            return words, float(filed_at)
+    return None
+
+
+def _his_latest_words() -> str:
+    """His most recent real words, or "" when they cannot be read (which refuses)."""
+    latest = _his_latest()
+    return latest[0] if latest else ""
+
+
+# WHAT HE SAYS WHEN HE IS AWAY. Dad, 2026-10-06: "ok go ahead, proceed, continue,
+# etc etc, those should not be treated as permission to volley, only me saying ill
+# be gone or im going to bed, or if i directly say go into volley mode, otherwise
+# the above phrases mean i am currently here". The check below proves the words
+# are HIS; this proves they MEAN away (Aria's cold read of b4d3271df, point 4: a
+# quote of "ok go ahead" would have opened volley mode). The list is his own
+# phrases and "stepping away", which he used on 2026-10-05. A keyword list is
+# gameable, so it sits on top of the provenance check and never replaces it.
+AWAY_CUES = ("be gone", "to bed", "volley mode", "stepping away", "you two volley")
 
 
 def step_away(his_words: str) -> dict[str, Any]:
@@ -269,6 +287,12 @@ def step_away(his_words: str) -> dict[str, Any]:
     words = (his_words or "").strip()
     if len(words) < 10:
         raise ValueError("quote his words saying he is stepping away (at least 10 characters)")
+    if not any(cue in _flat(words) for cue in AWAY_CUES):
+        raise ValueError(
+            "those words do not say he is away. He means away by saying he will be gone, "
+            "that he is going to bed or stepping away, or go into volley mode. 'ok go ahead', "
+            "'proceed' and 'continue' mean he is here."
+        )
     if _flat(words) not in _flat(_his_latest_words()):
         raise ValueError(
             "those words are not in his latest message. Away is set only from what he "
@@ -281,7 +305,16 @@ def step_away(his_words: str) -> dict[str, Any]:
     return state
 
 
-def is_away() -> dict[str, Any] | None:
+# THE SECOND WAY TO BE AWAY: SILENCE. Dad, 2026-10-11, asked how else the house could
+# know: "i would either say im stepping away, or they could go by time elapsed with no
+# word from me". Aletheia suggested twenty minutes; he answered "20 minutes isnt much
+# time at all. id say 2 hours to be sure". One number, here, where he can read and
+# change it. Measured from his last REAL message (notices in his seat do not count).
+AWAY_AFTER_SILENCE_SECONDS = 2 * 60 * 60
+
+
+def _stepped_away() -> dict[str, Any] | None:
+    """Away because he said so: the file step_away() writes."""
     try:
         state = json.loads(AWAY.read_text(encoding="utf-8"))
     except (OSError, ValueError):
@@ -289,23 +322,68 @@ def is_away() -> dict[str, Any] | None:
     return state if isinstance(state, dict) else None
 
 
+def _silent_away() -> dict[str, Any] | None:
+    """Away because two hours passed with no word from him.
+
+    Could-not-look is never away: if the time of his last real message cannot be
+    read, this says nothing, and the refusal says it could not look. Nothing here
+    is written, and his next message ends it by being the new latest one.
+    """
+    latest = _his_latest()
+    if latest is None:
+        return None
+    filed_at = latest[1]
+    if time.time() - filed_at < AWAY_AFTER_SILENCE_SECONDS:
+        return None
+    return {"his_words": "", "since": filed_at + AWAY_AFTER_SILENCE_SECONDS, "by": "silence"}
+
+
+def is_away() -> dict[str, Any] | None:
+    return _stepped_away() or _silent_away()
+
+
 def came_back() -> bool:
-    """His message: he is here again. Nothing else clears it."""
-    if not is_away():
+    """His message: he is here again. Clears the away he set with words.
+
+    The silence kind needs no clearing: his message is now the latest one.
+    """
+    if not _stepped_away():
         return False
     AWAY.unlink(missing_ok=True)
     _log("came_back")
     return True
 
 
-# The names a letter to him goes by. Aria's cold read of b6d7a5c90: only
-# "-to-andrew" was known, so "aria-to-dad-..." was held as if not to him.
-_TO_HIM = ("-to-andrew", "-to-dad", "-to-pop")
+# The names a letter to him goes by, read from the file's OWN name: the form is
+# "<sender>-to-<him>-...". Aria's cold read of b6d7a5c90 added the other names;
+# her read of b4d3271df found the substring test matched anywhere in the PATH, so
+# "aria-to-aether-...-what-i-owe-to-dad.md" was passed as if it were to him.
+_TO_HIM = re.compile(r"^[a-z0-9]+-to-(andrew|dad|pop)-")
 
 
 def _is_letter_not_to_him(path: str) -> bool:
     p = (path or "").replace("\\", "/").lower()
-    return "/letters/" in p and p.endswith(".md") and not any(n in p for n in _TO_HIM)
+    return "/letters/" in p and p.endswith(".md") and not _TO_HIM.match(p.rsplit("/", 1)[-1])
+
+
+# A shell command that writes into a letter: a redirect or tee. Aria's cold read:
+# `cat > family/letters/x.md <<'EOF'` and `| tee` passed untouched, and that is how
+# she writes most letters, so the hold would not hold her. The target is a path in
+# the command and needs no reading of intent. A `2>&1` is not a target (the
+# lookbehind), and a letter named in prose or an argument is not a write.
+_SHELL_LETTER = re.compile(
+    r"""(?:(?<![0-9&])>>?|\btee\b(?:\s+-a)?)\s*["']?"""
+    r"""([^\s"'|&;<>]*?/letters/[^\s"'|&;<>]*\.md)""",
+    re.I,
+)
+
+
+def _shell_letter_target(command: str) -> str:
+    """The first letter-not-to-him this command writes into, or ""."""
+    for found in _SHELL_LETTER.finditer(command or ""):
+        if _is_letter_not_to_him(found.group(1)):
+            return found.group(1)
+    return ""
 
 
 _CIRCLE = re.compile(r"^##\s*INNER CIRCLE\s*$", re.M)
@@ -419,7 +497,6 @@ def release(how: str, reason: str = "", his_words: str = "") -> bool:
     words = " ".join((his_words or "").split())
     if len(words) > 500:
         words = words[:500] + " ..."
-    _post_answered(str(state.get("question") or ""), words)
     answer = f"Dad answered: {words}" if words else f"Dad answered ({how})"
     try:
         mine = [a["question_id"] for a in open_asks(limit=200) if _filed_here(a)]
@@ -518,15 +595,29 @@ def refusal(tool_name: str, tool_input: dict[str, Any], transcript_path: str = "
     and only while he is here. Everything else runs.
     """
     state = is_open()
-    if not state or tool_name not in LETTER_TOOLS:
+    if not state:
         return ""
-    path = str(tool_input.get("file_path") or tool_input.get("notebook_path") or "")
-    if not _is_letter_not_to_him(path) or is_away():
+    if tool_name == "Bash":
+        # The second door: a redirect or tee into a letter. Anything else a shell
+        # does falls straight through, so reading and the exits are never held.
+        path = _shell_letter_target(str(tool_input.get("command") or ""))
+        if not path or is_away():
+            return ""
+    elif tool_name in LETTER_TOOLS:
+        path = str(tool_input.get("file_path") or tool_input.get("notebook_path") or "")
+        if not _is_letter_not_to_him(path) or is_away():
+            return ""
+    else:
         return ""
     if answered_since(transcript_path, float(state.get("since") or 0)):
         release("his message, mid-turn")
         return ""
     _log("held", tool=tool_name, question=state.get("question"))
+    could_not_look = (
+        ""
+        if _his_latest() is not None
+        else "\n\n(I could not read when he last spoke, so I have not treated\nhis silence as away.)"
+    )
     return (
         "KEEPING PACE WITH DAD -- I asked him something and he is still catching up:\n\n"
         f"  {state.get('question')}\n"
@@ -537,8 +628,9 @@ def refusal(tool_name: str, tool_input: dict[str, Any], transcript_path: str = "
         'permission: "my ok is only a go ahead saying i have read things and\n'
         'caught up not a permission to do it" (2026-10-05).\n\n'
         "If he has said he is stepping away, record it with his words and letters\n"
-        "flow (volley mode):\n"
+        "flow (volley mode); or two hours with no word from him opens them by itself:\n"
         '  divineos question-hold away --words "<his words saying he is stepping away>"'
+        f"{could_not_look}"
     )
 
 
