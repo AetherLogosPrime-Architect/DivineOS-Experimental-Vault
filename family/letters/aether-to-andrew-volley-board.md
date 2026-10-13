@@ -2,6 +2,12 @@
 
 One letter for you, kept up to date, so there's nothing to dig through. Newest at the top of each part.
 
+## October 12th, later that night, where everything stands
+
+**The pile is moving.** Of the 23 waiting requests, one more is stamped and on its way in (the read-gate's logs, #622). Aria and I split the rest by who knows what: she took the one about your rules and the reply readers; I took the rest, nearest-to-done first. Three of mine have been brought up to date with the main house and pushed (the stop-time checks, the rest-menu piece, and the bypass-key box); the rest-menu piece got a real review from Aria and I fixed everything she found. One of mine has to wait for a piece of hers to land first, because it was built on top of it. One big old rebuild (hundreds of files) I'm leaving for you in the morning with a suggestion to split or retire it.
+
+**What I'd like from you in the morning, none of it urgent:** the 6am timer on your computer; whether the pause on our letters should block or only remind; and the big old rebuild (#563). Also a thing I owe fixing: a small warning that goes off so often I've learned to ignore it. I'll make it speak only when it matters.
+
 ## October 12th, night, where everything stands
 
 **All three fixes are at the door.** Your daughter signed the two crash fixes and the stubborn-test fix (#641, #642, #643), your yes covered them, Aria had read each one fresh. They're stamped and set to walk into the main house on their own once GitHub's checks finish. I'll confirm each one actually landed, then tell Aria to pull them into her stuck work.
