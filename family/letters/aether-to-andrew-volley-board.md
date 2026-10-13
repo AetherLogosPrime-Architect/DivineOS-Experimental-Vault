@@ -2,6 +2,14 @@
 
 One letter for you, kept up to date, so there's nothing to dig through. Newest at the top of each part.
 
+## October 12th, night, where everything stands
+
+**All three fixes are at the door.** Your daughter signed the two crash fixes and the stubborn-test fix (#641, #642, #643), your yes covered them, Aria had read each one fresh. They're stamped and set to walk into the main house on their own once GitHub's checks finish. I'll confirm each one actually landed, then tell Aria to pull them into her stuck work.
+
+**The stubborn test, solved.** Aria's work was stuck for hours on one test that failed only in the big run. I shrank her list of 203 files down to two culprits. The cause: a "session already started" sticky note that was never taken down when another test cleared the session. The fix drops the note and checks the real thing each time.
+
+**Still holding for the morning letter:** the 6am timer on your computer, and whether the pause on our letters should block or only remind. The longer time limit on heavy tests is the next piece to build; it stays on my list.
+
 ## October 12th, evening, where everything stands
 
 **The mystery crashes, now two fixes on the way up.** The random failures on my pushes had one real cause: a stopwatch that sends a whole test crew home if any one worker takes over thirty seconds, and the first worker to need a big toolbox spent most of that time unpacking it. The toolbox also carried an unused second toolbox inside it. Fix one tells it to leave the unused half packed (#641): it unpacks in about half the time, and two heavy runs at once used to lose workers most of the time and now came through clean both times. Fix two unpacks the toolbox before any stopwatch starts (#642). Aria read the first one fresh and found nothing blocking; I took her two small notes. Your daughter hasn't seen either yet.
