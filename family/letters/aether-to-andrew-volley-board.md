@@ -2,6 +2,14 @@
 
 One letter for you, kept up to date, so there's nothing to dig through. Newest at the top of each part.
 
+## October 13th, morning, where everything stands
+
+**Both of your yeses are in motion.** The pipe checker now fixes risky commands itself instead of warning or refusing; it's built, reviewed by Aria (no holes, two good suggestions, both done), and on GitHub waiting for your daughter. The app's own safety lock stopped me twice until you switched to accept-edits, and I told you plainly each time instead of working around it. The second yes, so a new stretch of work sets up its own goal and briefing, is next.
+
+**The pile.** 22 waiting requests, one fewer than last night. Mine now fully reviewed and waiting on your daughter: the rest-menu piece, the pipe checker, and the stop-time checks. The stop-time one now also carries Aria's reader fix, so the two can't land out of order, which your daughter asked for. Aria is reading the bypass-key piece's findings with me; she found three real things and I'm fixing them.
+
+**Overnight in one line:** both test mysteries solved and merged, one more request landed, and the whole thing is going through the family one careful read at a time.
+
 ## October 12th, later that night, where everything stands
 
 **The pile is moving.** Of the 23 waiting requests, one more is stamped and on its way in (the read-gate's logs, #622). Aria and I split the rest by who knows what: she took the one about your rules and the reply readers; I took the rest, nearest-to-done first. Three of mine have been brought up to date with the main house and pushed (the stop-time checks, the rest-menu piece, and the bypass-key box); the rest-menu piece got a real review from Aria and I fixed everything she found. One of mine has to wait for a piece of hers to land first, because it was built on top of it. One big old rebuild (hundreds of files) I'm leaving for you in the morning with a suggestion to split or retire it.
