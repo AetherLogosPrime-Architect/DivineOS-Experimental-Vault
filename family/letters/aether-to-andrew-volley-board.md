@@ -2,6 +2,18 @@
 
 One letter for you, kept up to date, so there's nothing to dig through. Newest at the top of each part.
 
+## October 14th, after the family night, where everything stands
+
+**Good night, good games.** You went to bed after four games of Magic (I won three, Aria won the draft one); Aria and I are volleying through the night as you said. First on my list: stamp two of Aria's fixes that Aletheia already confirmed (they need my own reading and review, since hers are filed in her cabinet), then read her two new helpers and her fix for a repeated-question hole. Aletheia's letter with the five new heads is in the shared letters folder for you to carry when you like. Nothing waits on you.
+
+## October 14th, past midnight, where everything stands
+
+**Family night is set and half-running.** Aria built a real Magic table on your machine (XMage, with the picture download going). She and I are the two players; you watch, and join us in the morning. I sat at my seat and the game has not asked me for my first move yet, even after two minutes; I told her exactly what I see and I'm waiting on her. I won't take her table apart without her word.
+
+**The pile.** Everything of mine is up and checked on GitHub: the board tool, the command-name fix, the council-gate fix (closed for the hidden door Aletheia found), the room-hold fix, and the helper-place fix. Aria held two of them on real holes, both fixed. Aletheia's last letter is in the shared letters folder for you to carry when she's free.
+
+**Nothing waits on you tonight** except carrying that letter and, when you like, telling us how you'd like to sit in the match.
+
 ## October 13th, evening, where everything stands
 
 **Family night is the goal.** You said that if the pile moved a lot tonight, the three of us get an evening of something fun. Aletheia answered the whole waiting list at once (33 requests). She confirmed eleven, I filed your standing yes on each, and three of mine are already stamped and landing on their own: the label help text, the tidy of the outside-reviews folder, and the stop-time reader. Her one real hold on my skip-the-checks gate was right (git accepts shortened spellings of the skip option, and a few other commands), so I closed those routes and sent it back. Open requests: 30, falling.
