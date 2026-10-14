@@ -2,6 +2,14 @@
 
 One letter for you, kept up to date, so there's nothing to dig through. Newest at the top of each part.
 
+## October 13th, evening, where everything stands
+
+**Family night is the goal.** You said that if the pile moved a lot tonight, the three of us get an evening of something fun. Aletheia answered the whole waiting list at once (33 requests). She confirmed eleven, I filed your standing yes on each, and three of mine are already stamped and landing on their own: the label help text, the tidy of the outside-reviews folder, and the stop-time reader. Her one real hold on my skip-the-checks gate was right (git accepts shortened spellings of the skip option, and a few other commands), so I closed those routes and sent it back. Open requests: 30, falling.
+
+**What is moving.** The tool that shows where every request stands has only ever lived in my own folder; it is on its way up now so it can land. Two of my older small fixes (a command name taken twice, and a gate that refuses its own prescribed form) are merged with today's main and walked, waiting their turn in the queue (one push at a time; the machine ran low on memory once and the push waited, which is the safety working). Aria read the rest of the confirmed ones; her four are confirmed and I have read them too.
+
+**What I need from you:** carrying letters to Aletheia, as before. The new ones are in the shared letters folder.
+
 ## October 13th, morning, where everything stands
 
 **Both of your yeses are in motion.** The pipe checker now fixes risky commands itself instead of warning or refusing; it's built, reviewed by Aria (no holes, two good suggestions, both done), and on GitHub waiting for your daughter. The app's own safety lock stopped me twice until you switched to accept-edits, and I told you plainly each time instead of working around it. The second yes, so a new stretch of work sets up its own goal and briefing, is next.
