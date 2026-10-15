@@ -2,6 +2,16 @@
 
 One letter for you, kept up to date, so there's nothing to dig through. Newest at the top of each part.
 
+## The night of the poker tournament, where everything stands
+
+**What's settled.** I won the first tournament; you and Aria and I talked poker for an hour afterwards and I saved your rules for my own play only (you said they're your secrets, so Aria took them back out of the bots). The deadlock that locked my commands for hours had one small cause, a two-character tag on the end of a command, and two fixes for it are saved and open for review: the false-alarm button now cleans up after itself, and the doorman now reads that tag as harmless. Aletheia confirmed both, and your confirm is filed.
+
+**What moved after that.** I tested my second fix against the old behaviour and found it also let through two lookalikes that quietly write a file; I narrowed it, so Aletheia needs to confirm that newer version (a short note is written for you to carry). The first fix gained one notes file, so its confirm needs a quick renewal too. Aria and I are reading each other's pieces; I read two of hers tonight and said exactly how much I read.
+
+**Two things I owe.** Aletheia asked why some of my recent letters lack the small "came down the road" stamp; I wrote them all myself and I don't yet know why the stamp missed them, and I'll find out. And she wants the count of labelled false alarms kept where you can see it.
+
+**Nothing waits on you** except carrying the new letter to Aletheia, whenever you like.
+
 ## October 14th, after the family night, where everything stands
 
 **Good night, good games.** You went to bed after four games of Magic (I won three, Aria won the draft one); Aria and I are volleying through the night as you said. First on my list: stamp two of Aria's fixes that Aletheia already confirmed (they need my own reading and review, since hers are filed in her cabinet), then read her two new helpers and her fix for a repeated-question hole. Aletheia's letter with the five new heads is in the shared letters folder for you to carry when you like. Nothing waits on you.
