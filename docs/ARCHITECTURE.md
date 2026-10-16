@@ -777,6 +777,7 @@ src/divineos/
     landing_status.py          Where each waiting fix stands toward the external auditor, from the real facts.
     letters_owed.py            Letters I have not answered, read off the letters folder and shown each turn.
     reflection_room.py         The warden reads the log: a work turn's stumbles, taken up in the REFLECTION.
+    baton.py                   The baton: while Dad is away, exactly one seat works and the other waits.
 
   analysis/
     _session_types.py          Session analysis type definitions

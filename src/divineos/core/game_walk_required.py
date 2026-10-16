@@ -367,6 +367,15 @@ def format_missing_message(missing: list[str], fingerprint: str) -> str:
             "    naming every other edit it covers (exact names, each cleared once).",
             "",
         ]
+    if fingerprint.startswith("bash:divineos"):
+        lines += [
+            "  IF THIS COMMAND ONLY READS OR RECORDS: a redirect to a file (> out.txt),",
+            "  a tee, or an output flag makes it count as a write. Run it bare, without",
+            "  those. (`2>&1` and `2>/dev/null` do not count; a pipe to head/tail/grep",
+            "  does not either.) 2026-10-13: a decorated review command locked me out",
+            "  of the very exit another gate had just prescribed.",
+            "",
+        ]
     lines += [
         "  WHAT THIS CHECKED: that the artifacts exist, are bound to this edit,",
         "  and have not already been spent. It did NOT check that the thinking",
