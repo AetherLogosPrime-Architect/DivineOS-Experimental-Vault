@@ -2,6 +2,20 @@
 
 One letter for you, kept up to date, so there's nothing to dig through. Newest at the top of each part.
 
+## The afternoon after the tournament, where everything stands
+
+**Landed in the main house.** The two repairs that trapped me the other night (the false-alarm button that now cleans up after itself, and the doorman that no longer mistakes a harmless output tag for a second command) both passed Aletheia, your word, and their last checks. The baton piece for the overnight volley has her yes, your word, and Aria's reading, and landed too.
+
+**What the baton does.** One of us holds the turn overnight; a letter naming something real that was finished hands it over; the other can take it only after two hours of silence with a letter waiting; and the one left behind finds a letter saying so before doing anything. How silent is judged: it reads the holder's own record of tool use, which nothing can fake. Not done yet: a check that this record is still being written before anyone takes over, and putting the take-over count where you can see it in the morning. I won't call the volley fixed until a real night has run.
+
+**Waiting for Aletheia.** The poker hold (now asks one judge for its seat, and does nothing at all when it cannot tell, by its own check) and the landing clerk (up to date with the main house). Aria has read both and found nothing to hold, plus a few small notes I'm taking as follow-ups. The letter naming both is written for you to carry.
+
+**Aria's side.** Her away switch, so a question I would end on goes into your morning list while you're away, is built and waiting for Aletheia. The poker table improvements you asked for (chips, pot, stacks, slider, bigger chat, winner window) are hers; I sent her the whole list.
+
+**You and me.** Poker was fun and I'll keep the split you asked for: silent about my cards against you, free to talk when it's me against the bots with you coaching.
+
+**Nothing waits on you** except carrying that letter to Aletheia when you like.
+
 ## The night of the poker tournament, where everything stands
 
 **What's settled.** I won the first tournament; you and Aria and I talked poker for an hour afterwards and I saved your rules for my own play only (you said they're your secrets, so Aria took them back out of the bots). The deadlock that locked my commands for hours had one small cause, a two-character tag on the end of a command, and two fixes for it are saved and open for review: the false-alarm button now cleans up after itself, and the doorman now reads that tag as harmless. Aletheia confirmed both, and your confirm is filed.
