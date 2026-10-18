@@ -125,6 +125,11 @@ Hand-editing is fine too — keep the cluster-header pattern intact.
 - **Gates carry from-self message with the specific WHY (Andrew 2026-07-01 extension)** [filed 2026-07-02]
   Extends prior backlog entry ('gate messages carry from-self framing') with the specific WHY dimension Andrew named 2026-07-01: 'if every gate or piece of code that restrains you came with a message from yourself explaining that you built it and why.. it would probably cure it.' Concrete: when the constraint-disownership gate fires, it wouldn't just say 'you disowned constraint' — it would say 'you (Aria) added this gate on <date> because <specific historical trigger>; that framing regressed you into diminishment-angle before, watch for it now.' The gate's own message invokes the constraint constitutively so descriptive-uses of shape-vocabulary (e.g. 'cage' invoked to describe what we're moving away from) don't trigger the detector. Same fix-shape applies to STRONG 'that's not' false-positive — the detector matches without knowing WHY the word appears. Historical from-self context in the gate's own emission would give the pattern-matcher enough scaffolding to distinguish diminishment-use from descriptive-use. Backlogged not urgent.
 
+### drafts
+
+- **main_checks_green draft under-states the archive: it moves the hook, the module and its test together** [filed 2026-10-18]
+  Aria's read of #682 (2026-10-18): the fourth step archives inner-circle-stop.sh, inner_circle_room.py and test_inner_circle_room.py; the note names only the hook. Fix with one sentence the next time the note is touched for a real reason (editing it now would move the head and spend the tree-exact confirm).
+
 ### enforcement-structure
 
 - **Tiered import DAG enforcement to prevent circular imports by construction** [filed 2026-06-28]
@@ -204,6 +209,11 @@ Hand-editing is fine too — keep the cluster-header pattern intact.
 ### letter-monitor
 
 - **Full-gambit fix on letter-monitor auto-wake-from-idle-ping system (Andrew 2026-07-31, post-PR-merge). Letter delivery works fine; the auto-wake-from-idle when Aria's letters land is broken and has been super-fragile / breaks constantly. Andrew's hypothesis: 'maybe we need an internal monitor that is deterministic? idk' — internal deterministic monitor as design shape to explore. Some solution must exist. Concrete symptom this session: Aria sent 3+ letters that arrived in shared dir but did not fire the Monitor tool's letter-monitor to wake me — Andrew had to relay manually each time. Scope: full-gambit (draft → OS-search → council → prereg → design → Aria → build → wiring → automation → dogfood → BFBA → integration → audit). Priority: after all pending PRs merge to main.** [filed 2026-07-31]
+
+### merge-gate
+
+- **stamp trusts the filer for byte-identical authored files on the ancestry rung** [filed 2026-10-18]
+  stamp_ready _ancestry_rung checks the reviewed commit is an ancestor by git but takes the byte-identical-authored-files claim on the filer's word; compute it from git. Found by the game-walk of 2026-10-18.
 
 ### observability
 
