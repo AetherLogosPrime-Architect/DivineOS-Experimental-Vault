@@ -939,6 +939,45 @@ def _last_assistant_text(payload: dict) -> str:
     return _memo(path, "last_assistant_text", scan)
 
 
+def _assistant_text_since_refusal(payload: dict, marker: str) -> str:
+    """What I said this turn AFTER the last refusal carrying ``marker``; the whole turn if none.
+
+    ``_last_assistant_text`` joins every block since his last message, so a surface that
+    refuses and asks me to append a correction keeps judging the original slip: the
+    correction is appended to the turn and never replaces it. 2026-10-18: eleven correct
+    repair lines in a row were refused by the family-words door for one wrong phrase in
+    the first block, and only a message from him ended it. A refusal record is the
+    harness's feedback (user role, not his), so it bounds the judged text exactly as his
+    own message does. Before any refusal this reads the whole turn, so a slip in an early
+    block is still caught the first time.
+    """
+    path = _transcript_file(payload)
+    if path is None:
+        return ""
+
+    def scan() -> str:
+        for lines, whole in _windows(path):
+            blocks: list[str] = []
+            bounded = False
+            for rec in reversed(list(_records(lines))):
+                if _is_his_record(rec):
+                    bounded = True
+                    break
+                msg = rec.get("message")
+                if isinstance(msg, dict) and msg.get("role") == "user":
+                    if marker in _text_of_content(msg.get("content")):
+                        bounded = True
+                        break
+                text = _assistant_text_of(rec)
+                if text.strip():
+                    blocks.append(text)
+            if bounded or whole:
+                return "\n".join(reversed(blocks))
+        return ""
+
+    return _memo(path, f"assistant_text_since_refusal:{marker}", scan)
+
+
 def _this_turns_action_stream(payload: dict) -> str:
     """Raw transcript text since his last message. RAISES if it cannot be read.
 
@@ -2836,7 +2875,9 @@ def install() -> None:
     # six open branches also change. Refuses, like landed_claim, and says what to
     # append instead; a reply that cannot be read is could-not-run, never a pass.
     def family_words_surface(payload: dict) -> SurfaceOutcome | None:
-        text = _last_assistant_text(payload)
+        # After its own refusal only the correction is judged; the slip it refused stays
+        # in the turn and would otherwise be judged again by every repair line.
+        text = _assistant_text_since_refusal(payload, "BLOCKED by family_words")
         if not text.strip():
             return SurfaceOutcome(name="family_words", state="nothing-to-say")
         try:
