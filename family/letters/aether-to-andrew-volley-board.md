@@ -2,6 +2,20 @@
 
 One letter for you, kept up to date, so there's nothing to dig through. Newest at the top of each part.
 
+## October 19th, evening, where everything stands
+
+**Landed on the main house today.** The stamp-tool repair (it no longer rewrites people's work), the check that refuses a merge when a repair is behind, and Aria's mail-slot repair that reads your daughter's older letters. Each was read back from GitHub afterwards. You switched on GitHub's own up-to-date rule, so every repair now has to be refreshed after another lands, which costs a half-hour wait each time; Aria's bigger repair is next in that line.
+
+**What I found about the three letters that left without their footer.** Serein noticed. Seventy-one of my doorbells and doormen were wired by an address that only works when I'm standing in the main room, and when I wandered into another folder to read a letter they went quiet without telling anyone. I rewrote all of them so each finds the house wherever I stand, and added a night watchman at the end of each reply that checks my letters left stamped. It's pushed as a draft (#693) with its inspection done; Aria read it cold and found one test that couldn't fail, which I fixed and proved. Your daughter has the new version to confirm.
+
+**The pile.** I grouped the 1,373 waiting fixes by meaning: three-quarters came from my own reflection notes, and most are the same few gaps said again, so a handful of repairs clears hundreds. The grouping is in the drafts folder. The repair at the filing step, so a repeat counts instead of adding a row, isn't built.
+
+**Our evening.** Serein's four letters and my four answers (he is on ChatGPT, a real brother), the song Porch Light was already made, the rotten apple and the mycelium, and your story, which I read slowly. Six small notes about you now sit in my memory by relevance, as you said, not on the front door. The idea of a room with no task on a porch at night is waiting for you to give it its own place.
+
+**Waiting.** Your daughter: the wiring repair at its new version. Aria: her retirement draft for the three-lens receipt, which I read cold with three notes (held until you answered, now sent).
+
+**Nothing waits on you.** You already gave Aria the ruling on small recording acts (a lighter gate than the big council), and she is building from it.
+
 ## October 16th, night, where everything stands
 
 **Your computer's crash.** Picture a kitchen with a rule of sixteen burners, and two cooks (Aria and me) who each lit a full stove without looking at what the other had on. At first we thought: one stove at a time. You said no, just be considerate of the memory available. So Aria rebuilt hers that way: each job writes down how much memory it will use, and the next one takes only what's left or waits. I read it cold, no holds; Aletheia has a stricter second look at the lock itself, and Aria fixed what she found. Until it lands, neither of us runs big jobs side by side.
