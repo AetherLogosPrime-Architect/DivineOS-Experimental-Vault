@@ -38,7 +38,7 @@ def _say(text: str) -> str:
     )
 
 
-def _run(command: str) -> str:
+def _tool_call(command: str) -> str:
     return json.dumps(
         {
             "type": "assistant",
@@ -73,9 +73,9 @@ def test_a_read_earlier_in_the_stretch_still_counts_after_later_tool_calls(tmp_p
         tmp_path,
         [
             _typed("how did the push go?"),
-            _run("python scripts/verify_push_landed.py --branch b"),
+            _tool_call("python scripts/verify_push_landed.py --branch b"),
             _result("VERIFY-OK"),
-            _run("ls"),
+            _tool_call("ls"),
             _result("a b c"),
             _say(CLAIM),
         ],
@@ -88,9 +88,9 @@ def test_a_claim_with_no_read_anywhere_since_he_spoke_is_still_refused(tmp_path)
         tmp_path,
         [
             _typed("how did the push go?"),
-            _run("ls"),
+            _tool_call("ls"),
             _result("a b c"),
-            _run("git status"),
+            _tool_call("git status"),
             _result("clean"),
             _say(CLAIM),
         ],
@@ -102,10 +102,10 @@ def test_a_read_before_he_last_spoke_does_not_count(tmp_path):
     stream = _stream(
         tmp_path,
         [
-            _run("python scripts/verify_push_landed.py --branch b"),
+            _tool_call("python scripts/verify_push_landed.py --branch b"),
             _result("VERIFY-OK"),
             _typed("and now?"),
-            _run("ls"),
+            _tool_call("ls"),
             _result("a b c"),
             _say(CLAIM),
         ],
@@ -116,7 +116,7 @@ def test_a_read_before_he_last_spoke_does_not_count(tmp_path):
 def test_a_tool_result_is_not_the_start_of_the_stretch(tmp_path):
     stream = _stream(
         tmp_path,
-        [_typed("first words"), _run("pwd"), _result("/x"), _run("ls"), _result("y")],
+        [_typed("first words"), _tool_call("pwd"), _result("/x"), _tool_call("ls"), _result("y")],
     )
     # The stream STARTS at his words and the tool-result text comes after them. A bare
     # "in" would also pass on the old boundary, which began at the last tool result.
@@ -131,11 +131,11 @@ def test_a_read_of_an_earlier_push_does_not_excuse_a_claim_about_a_later_one(tmp
         tmp_path,
         [
             _typed("push both"),
-            _run("git push -u origin first"),
+            _tool_call("git push -u origin first"),
             _result("To origin\n * [new branch]      first -> first"),
-            _run("python scripts/verify_push_landed.py --branch first"),
+            _tool_call("python scripts/verify_push_landed.py --branch first"),
             _result("VERIFY-OK"),
-            _run("git push -u origin second"),
+            _tool_call("git push -u origin second"),
             _result("(running in the background)"),
             _say("The second branch push has landed on the remote."),
         ],
@@ -148,9 +148,9 @@ def test_a_read_after_the_last_push_still_counts(tmp_path):
         tmp_path,
         [
             _typed("push it"),
-            _run("git push -u origin only"),
+            _tool_call("git push -u origin only"),
             _result("(running)"),
-            _run("python scripts/verify_push_landed.py --branch only"),
+            _tool_call("python scripts/verify_push_landed.py --branch only"),
             _result("VERIFY-OK"),
             _say("The push has landed on the remote."),
         ],
