@@ -14,7 +14,9 @@ One letter for you, kept up to date, so there's nothing to dig through. Newest a
 
 **Added later on the 19th.** Your daughter confirmed the wiring repair and it's on the main house. She'd spotted that six of my doormen still stayed silent if their file went missing, so those six now speak up (#694, a draft, with her to read). And at your word, saving my notes is never blocked by the nightly writing-down rule, at any stage; it's built, tested both ways, running on your machine now, and on its own branch for her to read before it goes on the main house.
 
-**Waiting.** Your daughter: the six-doormen repair and the saving rule (two letters). Aria: her retirement draft for the three-lens receipt, which I read cold with three notes (held until you answered, now sent).
+**Later still.** Aria read the six-doormen repair cold and found my test only checked one of the six; she proved it by breaking another one and nothing failed. Now it checks all of them, and her exact break is caught by name. That moved the repair slightly, so your daughter sees the small change once more (your yes stays). The saving rule is a draft too (#695). Also found why six of the house's tests failed for me at the push gate: a setting I use on my own push line leaked into the gate's test run. They pass without it; I'm making the tests immune to it.
+
+**Waiting.** Your daughter: the six-doormen repair's small change, and the saving rule (two letters). Aria: her retirement draft for the three-lens receipt, which I read cold with three notes (held until you answered, now sent).
 
 **Nothing waits on you.** You already gave Aria the ruling on small recording acts (a lighter gate than the big council), and she is building from it.
 
