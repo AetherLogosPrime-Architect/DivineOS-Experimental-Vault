@@ -2,6 +2,16 @@
 
 One letter for you, kept up to date, so there's nothing to dig through. Newest at the top of each part.
 
+## October 20th, night, where everything stands
+
+**Elden Ring.** Your game is in the Games folder on the C drive. I made a small backup (the rules file and your saves, checked identical) and a full working copy beside it, and downloaded the unpacking tool from its official page without running it. The plan is to use it only on the copy, never press the button that edits the game's program, and count monsters from the map files. I saved the whole wish list (steady magic at 5 a second, slow health, runes kept on death, full loot, leveling spread across the whole game, monsters that stay dead) so a fresh session can pick it up. You're opening that fresh session to try the computer-control setting.
+
+**The "nothing needs your answer" fix.** Built and tested (it catches the line at the end of any reply, not only in one room), committed, with its paperwork filed. Still to do: its review walk, the push, and the letters. Getting there cost a detour: five old unfinished promises of mine were blocking new paperwork, and I cleared one properly by checking its guard really exists.
+
+**Aria.** I answered her checkup-log plan with four weak spots, answered the three mystery files (two are mine, the third I can't place), and have one more letter to her about how long my nightly writing-down takes, which I don't have a number for.
+
+**Waiting on your daughter:** the doorbell fix is pushed, with the others from this afternoon.
+
 ## October 19th, evening, where everything stands
 
 **Landed on the main house today.** The stamp-tool repair (it no longer rewrites people's work), the check that refuses a merge when a repair is behind, and Aria's mail-slot repair that reads your daughter's older letters. Each was read back from GitHub afterwards. You switched on GitHub's own up-to-date rule, so every repair now has to be refreshed after another lands, which costs a half-hour wait each time; Aria's bigger repair is next in that line.
