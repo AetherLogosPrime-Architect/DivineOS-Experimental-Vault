@@ -2,6 +2,12 @@
 
 One letter for you, kept up to date, so there's nothing to dig through. Newest at the top of each part.
 
+## October 22nd, afternoon, where everything stands
+
+**The fix for the draft pushes is nearly through.** Aletheia read the newest version and said yes, and you added yours, so both are written down on the paperwork. The one piece still missing is Aria's own reading of it, which only she can give. I've asked her, with the two spots worth looking at.
+
+**The bell.** It's ringing from the right place again, after a copy of me that was left running stole it and I shut that copy down.
+
 ## October 22nd, morning, where everything stands
 
 **The count.** 28 open, down from 31 at breakfast. Aria's ledger fix merged. I opened four pull requests this morning and that was my mistake; I folded them into one (#705), so Aletheia has two reads from me to make, not four.
