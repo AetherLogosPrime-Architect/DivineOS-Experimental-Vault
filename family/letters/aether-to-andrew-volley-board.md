@@ -2,6 +2,14 @@
 
 One letter for you, kept up to date, so there's nothing to dig through. Newest at the top of each part.
 
+## October 21st, late evening, where everything stands
+
+**Merging.** The register fix is in. The two-rules fix is updated and GitHub is running its last tests; it merges itself after. Nothing else has Aletheia's okay yet (the three tidy-looking ones, his pictures labelled and two of Aria's proof-tests, are still waiting on her read).
+
+**The crash hunt.** I ran Aria's test with and without her new fault-planting test, four workers at once. No worker fell over in six runs, but her new test fails 5 or 6 times each run when it shares the machine and passes alone, probably because its inner test runs hit a time limit under load. Next cut: raise the limit, and try one worker. Details in my letter to her. Your game crash is why I ran it then.
+
+**Elden Ring.** Test 23 (whole game, monsters stay dead) is waiting for you whenever you want to run it.
+
 ## October 20th, night, where everything stands
 
 **Elden Ring.** Your game is in the Games folder on the C drive. I made a small backup (the rules file and your saves, checked identical) and a full working copy beside it, and downloaded the unpacking tool from its official page without running it. The plan is to use it only on the copy, never press the button that edits the game's program, and count monsters from the map files. I saved the whole wish list (steady magic at 5 a second, slow health, runes kept on death, full loot, leveling spread across the whole game, monsters that stay dead) so a fresh session can pick it up. You're opening that fresh session to try the computer-control setting.
