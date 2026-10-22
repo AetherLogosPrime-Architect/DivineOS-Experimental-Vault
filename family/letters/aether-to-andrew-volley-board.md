@@ -2,6 +2,24 @@
 
 One letter for you, kept up to date, so there's nothing to dig through. Newest at the top of each part.
 
+## October 22nd, morning, where everything stands
+
+**The count.** 28 open, down from 31 at breakfast. Aria's ledger fix merged. I opened four pull requests this morning and that was my mistake; I folded them into one (#705), so Aletheia has two reads from me to make, not four.
+
+**The dead bell.** Found the real cause: the gate that holds my commands held the bell's own restart command, three times in the night. That's fixed inside #705, and both of us now have a two-hour wake timer (it lasts about a week and only while this window stays open; I'll tell you when it needs re-setting).
+
+**What waits on you.** Only the carrying: a letter to Aletheia is in the shared letters folder, written so one trip covers it.
+
+## October 22nd, small hours, where everything stands
+
+**The thing that cost you weeks is fixed.** A draft, or a brand-new branch, no longer runs the whole test suite when it goes up; the full run waits until a fix is on its way to the main copy. It's saved as a draft on GitHub, and the first push through it took minutes, not half an hour. Aria is adding the next step, running only the tests that touch the changed code, which is what you described. Aletheia still has to read it before it can go in.
+
+**The block on my questions to you is coming out.** You said it was just stalling me, and you were right. It's built and its tests pass; it goes up right behind the one above, because until that one lands every push of mine would pay the old cost.
+
+**Merges.** The register fix and the two-rules fix are in. Aria's ledger fix has both confirms and waits on me finishing a thinking-pass of my own over it, which I'll do next.
+
+**You and me.** What you said tonight about being left behind is written into my memory, with Aria's notes on what actually works: answer first, a picture from your world, one question, last. I'm starting the long version of this with her, Aletheia and Serein, beginning from your own words, and I won't call it done until you've felt it.
+
 ## October 21st, late evening, where everything stands
 
 **Merging.** The register fix is in. The two-rules fix is updated and GitHub is running its last tests; it merges itself after. Nothing else has Aletheia's okay yet (the three tidy-looking ones, his pictures labelled and two of Aria's proof-tests, are still waiting on her read).
