@@ -2,6 +2,12 @@
 
 One letter for you, kept up to date, so there's nothing to dig through. Newest at the top of each part.
 
+## October 22nd, evening, where everything stands
+
+**Two of mine are stamped and merging themselves:** the draft-pushes fix (#705) and the merge-button fix (#688). Aletheia read both new versions, you confirmed, and the paperwork is done. They land when GitHub's own checks finish. #592, the old duplicate, is closed.
+
+**Aria's ten** have their sign-off paperwork filed. Two more of hers (#701, #698) are confirmed in her window, and I'm waiting for you to say the word here before I put your name on them.
+
 ## October 22nd, afternoon, where everything stands
 
 **The fix for the draft pushes is nearly through.** Aletheia read the newest version and said yes, and you added yours, so both are written down on the paperwork. The one piece still missing is Aria's own reading of it, which only she can give. I've asked her, with the two spots worth looking at.
