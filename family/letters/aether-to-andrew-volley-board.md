@@ -2,6 +2,12 @@
 
 One letter for you, kept up to date, so there's nothing to dig through. Newest at the top of each part.
 
+## October 23rd, past midnight, the pile and the merge queue
+
+**The pile, counted just now:** 27 pieces waiting (oldest 30 days), 40 branches. Of the 27: 15 only need refreshing after something else crossed, 4 have collided with each other, 3 are clean, 3 wait on a signature, 2 are old and odd. **The cause is the up-to-date rule you switched on:** it makes every merge send all the others back to the start of the line.
+
+**The merge queue you asked me to look into.** It is exactly the cure (GitHub runs the line itself, one after another, no person refreshing), but GitHub only gives it to repositories owned by an organization, and ours is owned by your personal account. So not as things stand. The ways to get one: move the house into a free GitHub organization (real, reversible, but it changes the address of everything), or a third-party app (needs your permission), or a conveyor of our own on your computer that refreshes the next ready piece when the main copy moves. I lean toward our own conveyor first, because it stays inside the house, and the organization move later if you agree. Your call; nothing has been changed.
+
 ## October 23rd, late night, where everything stands
 
 **The plan for your cure is built on paper and measured, nothing coded.** It is on GitHub (branch step-3-the-pin-and-the-standing-question, last confirmed on the remote at 107bc15). Aria attacked it three times and was right each time; each time it changed. Where it stands now: the trigger is mechanical (my first edit after your message opens a record linked to your recent messages, so a "proceed" carries what it approved); a quick "fine" simply closes it, no re-asking; the advisor's line that I quote is picked by someone other than me; success is counted in your messages, not in weeks.
