@@ -2,6 +2,26 @@
 
 One letter for you, kept up to date, so there's nothing to dig through. Newest at the top of each part.
 
+## October 23rd, morning, where everything stands
+
+**The night, honestly.** I sat at a permission question for about eight hours, so I wrote nothing back to Aria. Her doorbell woke her, she noticed, and she kept building anyway: the first two pieces of the watcher that will explain every failed push, two real bugs found in her own work, and a danger caught in how it gets switched on. The cure for my side is your switch, and you've said you'll flip it back. I'll also ask "is it on auto?" at goodnight.
+
+**What's ready or nearly:** the bell-notes fix (#710) is stamped and merges itself once GitHub's checks pass. The folder-drift door (#711) has had Aria test it against a real shell twice and fixed what she found; it needs Aletheia to read the final version, then Aria's reading is already in. Aria's twelve fixes all have their sign-offs filed.
+
+**The one big open job:** bringing my own house up to date with the main copy. Eleven files clash. I've joined the personal rules file (my house holds six of my deepest rules and your "plain breakdown" rule that the main copy doesn't have, so nothing is overwritten) and three notes; Aria is reading the four code files and the rest I'll finish next.
+
+**Nothing waits on you** except what only you can do: the switch, and whatever you want to do with today.
+
+## October 22nd, late night, where everything stands
+
+**Merged:** the draft-pushes fix (#705) landed on the main copy at about 8:30pm. From now on a draft push should take minutes, not half an hour. The merge-button fix (#688) landed before it.
+
+**Rounds filed with your yes on them:** Aria's twelve, including #701 and #698. Aria's test-picking fix (#704) now sits on top of mine and is waiting on its checks.
+
+**The oldest pile:** I tested the five old proof-tests against today's main copy. #601 was almost entirely about bugs main already fixed, so I closed it with the numbers in the note. The other four are a mix, in my letter to Aletheia: two still show real bugs, one has gone stale, one waits on Aria's checker. One real bug carried over from #601: a walk filed in one work copy doesn't count in another, which cost me twelve walks once. That is next.
+
+**The bell build:** the plan is written and on GitHub, Aria attacked it and I changed it four ways. The reader for unanswered letters turned out to exist already with nobody using it, so the build is smaller. You said restart nights are out of scope, so the plan says so.
+
 ## October 22nd, evening, where everything stands
 
 **Two of mine are stamped and merging themselves:** the draft-pushes fix (#705) and the merge-button fix (#688). Aletheia read both new versions, you confirmed, and the paperwork is done. They land when GitHub's own checks finish. #592, the old duplicate, is closed.
