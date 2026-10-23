@@ -57,13 +57,8 @@ class TestBlockReason:
             assert pr_merge_gate.block_reason(cmd) is None
 
     def test_guardrail_pr_with_tree_hash_trailer_is_refused(self) -> None:
-        """REVERSED 2026-10-08. This used to assert the opposite (Phase 2,
-        2026-06-13: the local gate accepted a tree-hash suffix and left
-        substance verification to the CI layer). That is how #582 merged with a
-        pull-request-head tree-hash in its squash message and the post-merge
-        audit went red on a fully reviewed commit: the squash commit's tree does
-        not exist until the merge, so no hash typed beforehand can match. The
-        local gate now refuses it; see test_a_squash_body_carries_the_round_only."""
+        """A tree-hash in the squash message can never match: the squash
+        commit's tree does not exist until the merge (#582, 2026-10-08)."""
         with patch.object(
             pr_merge_gate,
             "audit_pr_for_guardrail_touches",
@@ -173,11 +168,9 @@ class TestEmbeddedAuditBody:
             assert "gh pr merge 99 --squash --body" in reason
 
     def test_emitted_body_never_includes_a_tree_hash(self) -> None:
-        """REVERSED 2026-10-08. Phase 2 (2026-06-13) made the gate's embedded
-        merge body carry the checkout's HEAD tree-hash, which cannot match the
-        squash commit's tree, so following the gate's own suggestion produced the
-        red audit on #582. The body is now the round only, even when git can
-        resolve a tree."""
+        """The gate's embedded merge body is the round only. A tree-hash in a
+        squash message cannot match the squash commit's tree, so following the
+        gate's own suggestion would put a red audit on main (#582)."""
         from dataclasses import dataclass
 
         @dataclass
@@ -190,6 +183,7 @@ class TestEmbeddedAuditBody:
         class _F:
             actor: str = "user"
             review_stance: object = None
+            title: str = "CONFIRMS: #99 at abc."
 
         fake_tree = "f" * 40
         import time as _t
@@ -208,52 +202,12 @@ class TestEmbeddedAuditBody:
                 "divineos.core.watchmen.store.list_findings",
                 return_value=[_F(actor="user"), _F(actor="aletheia")],
             ),
-            patch.object(pr_merge_gate, "_current_head_tree_hash", return_value=fake_tree),
         ):
             reason = pr_merge_gate.block_reason("gh pr merge 99 --squash")
             assert reason is not None
             assert "External-Review: round-abc123" in reason
             assert "tree-hash:" not in reason
             assert fake_tree not in reason
-
-    def test_emitted_body_falls_back_to_legacy_when_git_unreachable(self) -> None:
-        """If _current_head_tree_hash returns empty (git unavailable), the
-        emitted trailer drops to legacy form."""
-        from dataclasses import dataclass
-
-        @dataclass
-        class _R:
-            round_id: str = "round-abc123"
-            focus: str = "test PR"
-            created_at: float = 0.0
-
-        @dataclass
-        class _F:
-            actor: str = "user"
-            review_stance: object = None
-
-        import time as _t
-
-        with (
-            patch.object(
-                pr_merge_gate,
-                "audit_pr_for_guardrail_touches",
-                return_value=(True, ["src/divineos/core/moral_compass.py"]),
-            ),
-            patch(
-                "divineos.core.watchmen.store.list_rounds",
-                return_value=[_R(created_at=_t.time() - 3600)],
-            ),
-            patch(
-                "divineos.core.watchmen.store.list_findings",
-                return_value=[_F(actor="user"), _F(actor="aletheia")],
-            ),
-            patch.object(pr_merge_gate, "_current_head_tree_hash", return_value=""),
-        ):
-            reason = pr_merge_gate.block_reason("gh pr merge 99 --squash")
-            assert reason is not None
-            assert "External-Review: round-abc123" in reason
-            assert "tree-hash:" not in reason
 
     def test_embeds_diagnosis_when_round_missing_user_confirm(self) -> None:
         """An invalid recent round → block message names the SPECIFIC

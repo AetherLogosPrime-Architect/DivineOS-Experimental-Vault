@@ -12,9 +12,13 @@ confirm on the record is a fake review, a refusal costs one command.
 
 from __future__ import annotations
 
+import json
 import re
 from collections.abc import Mapping, Sequence
+from datetime import datetime, timezone
+from pathlib import Path
 
+from divineos.core.his_message import typed_part
 from divineos.core.landing_status import confirms_from_letters
 
 _MIN_SHA = 7
@@ -24,6 +28,92 @@ _MIN_WORDS_OF_HIS = 20
 
 class ClerkRefused(Exception):
     """The clerk will not prepare or file this; the message says why."""
+
+
+_DAD_CORPUS = Path.home() / ".divineos-shared" / "dad_corpus" / "dad_all.jsonl"
+
+
+def _squash(text: str) -> str:
+    return " ".join(text.casefold().split())
+
+
+def _as_utc(stamp: object) -> datetime | None:
+    try:
+        when = datetime.fromisoformat(str(stamp).replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    return when if when.tzinfo else when.replace(tzinfo=timezone.utc)
+
+
+def her_confirm_filed_at(
+    round_notes: str, findings: Sequence[object], tree: str
+) -> datetime | None:
+    """When the audit store recorded her confirm for this tree; None if it cannot be told.
+
+    A commit date is set by whoever makes the commit (Aletheia, 2026-10-15: a backdated
+    head makes every yes he ever typed 'later'), so it cannot bind his yes. The audit
+    store stamps a finding itself, at filing, and his confirm exists only to say that her
+    audit was done (his words, 2026-10-15), so his yes counts only if typed after that.
+    The round must name this tree, and only her external confirm in it counts.
+    """
+    if f"tree-hash: {tree}" not in round_notes:
+        return None
+    stamps = [
+        getattr(f, "created_at")
+        for f in findings
+        if getattr(f, "actor", "") == "aletheia" and "external-confirm" in getattr(f, "tags", [])
+    ]
+    if not stamps:
+        return None
+    return datetime.fromtimestamp(max(stamps), tz=timezone.utc)
+
+
+def his_words_were_typed(
+    words: str, corpus: Path | None = None, after: datetime | None = None
+) -> bool | None:
+    """Whether these quoted words are found inside a message he actually typed.
+
+    With ``after`` set, only messages typed later than that moment count (Aletheia's
+    hold on #660: his confirms are short and general, so a real yes from yesterday
+    would otherwise file today for a different fix; the words cannot say what they
+    were about, the time can). A message with no readable time cannot be placed, so
+    it does not count.
+
+    ``--andrew-said`` only checked length, so a made-up sentence went straight onto
+    the record as his (Aria's cold read of this clerk, 2026-10-14: "Dad said it is
+    all fine, go ahead and land everything on main today." was accepted). The house
+    keeps every message he types in one file; the quote must be a stretch of one of
+    them, compared in lower case with spaces collapsed.
+
+    ``None`` means could not look (no corpus, unreadable), which is not a pass and
+    not a fail: the caller refuses on it.
+    """
+    wanted = _squash(words.strip().strip("\"'“”‘’"))
+    if not wanted:
+        return False
+    path = corpus or _DAD_CORPUS
+    try:
+        lines = path.read_text(encoding="utf-8", errors="replace").splitlines()
+    except OSError:
+        return None
+    if not lines:
+        return None
+    for line in lines:
+        try:
+            row = json.loads(line)
+            text = row.get("text", "")
+            stamp = row.get("ts")
+        except (ValueError, AttributeError):
+            continue
+        if after is not None:
+            when = _as_utc(stamp)
+            if when is None or when <= after:
+                continue
+        # What he typed, not what he pasted: a yes-shaped line inside a pasted letter is
+        # someone else's writing and must never pass as his (Aletheia, 2026-10-17).
+        if wanted in _squash(typed_part(str(text))):
+            return True
+    return False
 
 
 def her_confirmed_sha(letters: Mapping[str, str], pr: int, head_sha: str) -> str | None:
@@ -74,8 +164,10 @@ def explain_station(
     elif station == "8-audit":
         if her_confirmed:
             lines += [
-                "Her own letter names this exact head. The round and both confirms can be filed:",
-                f'divineos landing file-confirm {pr} --andrew-said "<his words, quoted>"',
+                "Her own letter names this exact head. File the round and her confirm first, "
+                "so the store's clock can say when his yes has to come after:",
+                f"divineos landing file-confirm {pr}",
+                "Then it prints the second step, with his fresh words typed after that.",
             ]
         else:
             lines.append(
@@ -142,15 +234,19 @@ def confirm_steps(
     tree: str,
     patch_id: str,
     her_short: str,
-    andrew_said: str,
+    andrew_said: str | None,
     round_id: str,
 ) -> dict[str, list[str]]:
-    """Her external confirm and his confirm, built from git and his own words."""
+    """Her external confirm, and his when his words are given, built from git and his words.
+
+    His step is left out until his words exist: hers is filed first, so the store's own
+    clock can say when his yes had to be typed after.
+    """
     for name, value in (("tip", tip), ("tree", tree), ("patch-id", patch_id)):
         if not _FULL_SHA.match(value):
             raise ClerkRefused(f"the {name} is not a full fingerprint: {value[:12]!r}")
-    words = andrew_said.strip()
-    if len(words) < _MIN_WORDS_OF_HIS:
+    words = (andrew_said or "").strip()
+    if andrew_said is not None and len(words) < _MIN_WORDS_OF_HIS:
         raise ClerkRefused(
             "his confirm needs his own words quoted (at least a sentence); "
             "a bare yes is not enough to put on the record for him"
@@ -176,6 +272,8 @@ def confirm_steps(
         "--basis",
         f"CONFIRMS: #{pr} at {her_short}, Aletheia, in her own letter",
     ]
+    if andrew_said is None:
+        return {"external": external}
     user = [
         "divineos",
         "audit",
