@@ -778,6 +778,7 @@ src/divineos/
     suite_slot.py              One full test suite at a time on this machine.
     merge_freshness.py         Refuse a `gh pr merge` of a pull request that is behind main, and hand over the remedy.
     merge_command.py           What a shell command merges: the one reader every gate on a merge asks.
+    cd_drift_check.py          Refuse a top-level `cd` that moves the app's idea of home.
     family_tree.py             Who is who in the family, held as facts so "my" and "your" are computed.
     family_words.py            Family words said to Dad that name nobody he has, read from the family tree.
     his_lessons_shelf.py       His lessons, brought to us: the second shelf of the words door.
