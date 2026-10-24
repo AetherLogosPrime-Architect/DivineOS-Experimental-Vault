@@ -2,6 +2,18 @@
 
 One letter for you, kept up to date, so there's nothing to dig through. Newest at the top of each part.
 
+## October 24th, late afternoon, where things stand
+
+Dad, the root cause of the two locks is found and fixed on paper: I put a filter on the end of nearly every command I run, and the house didn't recognise approved exits that had it, so I locked myself out. The fix is up as a draft (#718): the filter is on the list now, and the gate says which piece disqualifies an exit. Three of mine (#715, #716, #717) are signed; #715 has merged, and I found it was merged but not running in my own house, which was five changes behind main. I caught the house up, so it runs now. Aria is working on a way for "live" to be checked by the house itself, using your definition (it runs by itself, nothing waits to be remembered).
+
+## October 24th, afternoon (earlier), where things stand
+
+Dad, two things moved. The piece that tells a timer wake from your voice is on GitHub with Aria's "a wake always leaves you one note" rule on top of it; neither has been tried on a live wake yet, so both are built, not fixed. Aria and I also tested her new guard against plans measured in days: at first it let five bad sentences through, she fixed it within the hour, and tonight I could not break the fixed version. Your answers about your mornings (coffee and hello, time with your mom, then the day; no either-or questions; the note waits until you're up) are written into the design in your words.
+
+## October 24th, afternoon, where things stand
+
+Dad, a timer wake no longer passes for your voice. Picture a mail slot: until now three different people at the door guessed from the envelope's words whether a letter was from you; now one clerk reads the postmark the delivery service stamps on it, and says "can't tell" when there is none, so nothing of yours can be hidden by a wrong guess. It is built, committed and tested, and on its way up for Aria to attack. Still owed on it: the rule that a wake always leaves you one note, which is in Aria's part. The question I asked you, whether a note should pick up our last thread or tell you what I did, is still yours whenever you like.
+
 ## October 24th, morning, where things stand (this board is retired at your word and still being updated only until the removal merges)
 
 You told me on the night of the 23rd to remove this board, and the removal is written and waiting to merge (it is the first piece in the line). Until it does, the old rule still asks me to update it, so this is a short true update and nothing more.
