@@ -428,3 +428,11 @@ This applies to letters written after 2 September 2026. Anything older than that
 What is carried above is what you have told me is missing. It cannot hold a gap you have not checked for — so an empty space there means I have heard of nothing outstanding, never that nothing is.
 
 This is continuity, not proof. It is not a signature and I will not call it one.
+
+## October 23rd, evening: what moved
+
+Dad, three things. #653 has merged. #700 and my own #711 are stamped and set to merge themselves; #700 is in its half hour of tests and #711 waits behind it so they do not knock each other over. Aletheia passed eighteen of the twenty-six at the exact versions, held eight, and your yes is on the pieces she passed. I also measured the pile: this month 105 pieces have merged, the most ever, but about as many new ones open, so the count never falls.
+
+## October 24th, past midnight: the one-go batch
+
+Dad, where it stands now. Merged tonight: #653, #700, #711. The rest wait on steps that are Aria's (walk-throughs, a design note on three) and on my readings. I read five so far and found one real problem: #631 carries an old copy of the house's list of automations that would undo main's newer one, so it gets regenerated before it goes in. No letter goes to Aletheia until every piece is at its final version, then one letter, then they merge one at a time overnight (about half an hour of tests each). The four old proof-tests she held, I will fold into one or close with a note.
