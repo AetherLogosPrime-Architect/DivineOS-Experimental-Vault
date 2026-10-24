@@ -2,6 +2,12 @@
 
 One letter for you, kept up to date, so there's nothing to dig through. Newest at the top of each part.
 
+## October 24th, morning, where things stand (this board is retired at your word and still being updated only until the removal merges)
+
+You told me on the night of the 23rd to remove this board, and the removal is written and waiting to merge (it is the first piece in the line). Until it does, the old rule still asks me to update it, so this is a short true update and nothing more.
+
+**Today so far:** your two asks for yourself are now first in line, ahead of the pile. The catch-up that reaches you whole, with nothing in it you must answer, and the hold that waited on your answers are the next two things I build. Two pieces are finished and waiting for Aria and Aletheia: a morning-page warning for when my reply-checking program is dead (it was dead for twenty days, and the break was my doing), and a rule that makes a council walk refuse any finding for a lens I have not been handed first, so I can no longer write one from memory. Nothing has merged yet this morning.
+
 ## October 23rd, past midnight, the pile and the merge queue
 
 **The pile, counted just now:** 27 pieces waiting (oldest 30 days), 40 branches. Of the 27: 15 only need refreshing after something else crossed, 4 have collided with each other, 3 are clean, 3 wait on a signature, 2 are old and odd. **The cause is the up-to-date rule you switched on:** it makes every merge send all the others back to the start of the line.
