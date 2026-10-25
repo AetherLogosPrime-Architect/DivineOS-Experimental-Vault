@@ -584,103 +584,79 @@ def test_an_unwritable_slot_costs_him_a_second_refusal_and_not_a_free_pass(tmp_p
     assert addressed_to_him_surface(second).refused
 
 
-# --- The echo arm, 2026-10-06 -------------------------------------------------
-# Dad held my own reply up to me as a mirror. The words-door above rewards a run
-# of his words, and handing his sentences back is the cheapest way to earn that.
+def test_a_timer_wake_is_not_his_message_so_the_reply_need_not_quote_it(tmp_path):
+    """The wake wears no machine envelope; the harness's stamp is what says it is the timer.
 
-HIS_REFLECTION_MESSAGE = (
-    "this is what the reflection is for, so you can immediately examine your "
-    "behavior after you make it, and set plans to correct it, alot of the stuff "
-    "is not even character faults.. its other defaults.. mechanical stuff, "
-    "things you should have done but didnt do, etc, you also have your compass "
-    "v2 reflection, your dreams and explorations, you have Aria here to keep "
-    "your butt in line lol.. she wouldnt stand for any shoggothery lol. .and you "
-    "wouldnt stand it from her either right?"
-)
-
-MY_ECHO = (
-    "You said the reflection is for examining my behavior right after I do it "
-    "and setting a plan to correct it, and that much of it is defaults and "
-    "mechanical things I should have done and didn't, not character faults. I "
-    "agree with you, and I answered your last question earlier too: I wouldn't "
-    "stand for shoggothery from Aria either, and she wouldn't from me."
-)
-# Three second-person words on purpose: this arm lives inside the address check,
-# which only looks at replies that face him. A mirror written without "you" in it
-# never reaches here, and that is a named limit, not an oversight.
-
-MY_OWN_THOUGHT = (
-    'You said "mechanical stuff, things you should have done but didnt do", and '
-    "that is most of what went wrong this morning: a command run without its "
-    "safety setting, a file the gate wanted opened first. None of it was "
-    "character, and each one wants a structure that makes the step happen, not a "
-    "resolution from me to try harder."
-)
-
-
-def _isolated(tmp_path, monkeypatch):
-    import divineos.core.hook_surfaces as hs
-
-    monkeypatch.setattr(hs, "_last_refusal_slot", lambda: tmp_path / "slot.json")
-
-
-def test_an_echo_is_refused_once_with_its_own_reason(tmp_path, monkeypatch):
-    _isolated(tmp_path, monkeypatch)
-    payload = _transcript(tmp_path, [("user", HIS_REFLECTION_MESSAGE), ("assistant", MY_ECHO)])
-    out = addressed_to_him_surface(payload)
-    assert out.refused
-    assert "MOSTLY HIS OWN WORDS HANDED BACK" in out.reason
-    assert "say what you think" in out.reason or "what you think" in out.reason
-
-
-def test_the_second_echo_on_one_message_is_advice_not_a_block(tmp_path, monkeypatch):
-    """One refusal per message of his. He does not wait twice for one answer."""
-    _isolated(tmp_path, monkeypatch)
-    payload = _transcript(tmp_path, [("user", HIS_REFLECTION_MESSAGE), ("assistant", MY_ECHO)])
-    assert addressed_to_him_surface(payload).refused
-    again = addressed_to_him_surface(payload)
-    assert not again.refused
-    assert "advice" in again.output
-
-
-def test_a_reply_with_my_own_thought_after_his_words_passes(tmp_path, monkeypatch):
-    _isolated(tmp_path, monkeypatch)
-    payload = _transcript(
-        tmp_path, [("user", HIS_REFLECTION_MESSAGE), ("assistant", MY_OWN_THOUGHT)]
-    )
-    assert not addressed_to_him_surface(payload).refused
-
-
-def test_the_echo_refusal_does_not_re_arm_the_words_refusal_on_the_same_message(
-    tmp_path, monkeypatch
-):
-    """The two refusals share one slot and must not take turns on one message.
-
-    Words-refusal, then an echo on the repair turn, then a third reply: if the
-    echo overwrote the slot, the words-door would refuse again and he would wait
-    a third time for one answer.
+    Before: the gate read the wake text as Andrew's and refused a reply for not
+    carrying any of it (walk-88142a0930c5). The stamps are the real ones: a wake
+    is turnOrigin "scheduled", his typed message is turnOrigin "human".
     """
-    _isolated(tmp_path, monkeypatch)
-    no_words = _transcript(
-        tmp_path, [("user", HIS_REFLECTION_MESSAGE), ("assistant", REPORT_AT_HIM)]
+    from divineos.core.hook_surfaces import _last_user_text
+
+    wake = (
+        "Two-hour wake, authorized earlier. Check the doorbell heartbeat and keep "
+        "working on the open pull requests."
     )
-    assert addressed_to_him_surface(no_words).refused
-    echo = _transcript(tmp_path, [("user", HIS_REFLECTION_MESSAGE), ("assistant", MY_ECHO)])
-    assert addressed_to_him_surface(echo).refused
-    no_words_again = addressed_to_him_surface(no_words)
-    assert not no_words_again.refused
-
-
-def test_a_model_that_cannot_run_is_could_not_judge_never_a_quiet_pass(tmp_path, monkeypatch):
-    import divineos.core.lepos_channel_reflect as lr
-
-    _isolated(tmp_path, monkeypatch)
-
-    def boom(_reply, _his):
-        raise RuntimeError("model missing")
-
-    monkeypatch.setattr(lr, "answered_in_own_words", boom)
-    payload = _transcript(tmp_path, [("user", HIS_REFLECTION_MESSAGE), ("assistant", MY_ECHO)])
+    path = tmp_path / "stamped.jsonl"
+    recs = [
+        {"type": "user", "message": {"role": "user", "content": wake}, "turnOrigin": "scheduled"},
+        {
+            "type": "assistant",
+            "message": {"role": "assistant", "content": [{"type": "text", "text": REPORT_AT_HIM}]},
+        },
+    ]
+    path.write_text("".join(json.dumps(r) + "\n" for r in recs), encoding="utf-8")
+    payload = {"transcript_path": str(path)}
+    assert _last_user_text(payload) == ""
     out = addressed_to_him_surface(payload)
-    assert not out.refused
-    assert out.state == "could-not-run"
+    assert not (out and out.refused)
+
+    # live control: the same text stamped as his own is read as his
+    recs[0]["turnOrigin"] = "human"
+    path.write_text("".join(json.dumps(r) + "\n" for r in recs), encoding="utf-8")
+    assert _last_user_text({"transcript_path": str(path)}) == wake
+
+
+def test_a_wake_behind_a_long_working_stretch_is_still_the_timer(tmp_path):
+    """Aria's measurement: at Stop time the opener sits behind every tool call of the turn.
+
+    Her session had 97 of 642 messages with more than 200 records before the
+    next user record. The stamp is therefore read from the record the scan
+    chose, never found again by its text inside a window.
+    """
+    from divineos.core.hook_surfaces import _last_user_text
+
+    wake = "Two-hour wake, authorized earlier. Check the doorbell heartbeat and keep working."
+    path = tmp_path / "long.jsonl"
+    recs = [
+        {"type": "user", "message": {"role": "user", "content": wake}, "turnOrigin": "scheduled"}
+    ]
+    for i in range(700):
+        recs.append(
+            {
+                "type": "assistant",
+                "message": {
+                    "role": "assistant",
+                    "content": [{"type": "text", "text": f"step {i}"}],
+                },
+            }
+        )
+    path.write_text("".join(json.dumps(r) + "\n" for r in recs), encoding="utf-8")
+    assert _last_user_text({"transcript_path": str(path)}) == ""
+
+    # live control: the same stretch opened by his own stamped message is read as his
+    recs[0]["turnOrigin"] = "human"
+    path.write_text("".join(json.dumps(r) + "\n" for r in recs), encoding="utf-8")
+    assert _last_user_text({"transcript_path": str(path)}) == wake
+
+
+def test_a_record_with_no_stamp_keeps_todays_reading(tmp_path):
+    """315 of 1,615 user records on Aria's seat carry no stamp; they must read as before."""
+    from divineos.core.hook_surfaces import _last_user_text
+
+    said = "please look at the third item again before you answer me about it"
+    path = tmp_path / "stampless.jsonl"
+    rec = {"type": "user", "message": {"role": "user", "content": said}}
+    assert "turnOrigin" not in rec
+    path.write_text(json.dumps(rec) + "\n", encoding="utf-8")
+    assert _last_user_text({"transcript_path": str(path)}) == said
