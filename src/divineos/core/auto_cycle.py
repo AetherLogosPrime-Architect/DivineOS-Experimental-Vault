@@ -357,7 +357,13 @@ def _step_commit(reason: str) -> str:
 
     repo_root = Path(__file__).resolve().parents[3]
     result = auto_commit_substrate(repo_root, reason=reason)
-    return f"committed={getattr(result, 'committed', '?')} reason={reason}"
+    committed = getattr(result, "committed", False)
+    why = getattr(result, "reason", "")
+    if not committed and "nothing to commit" not in why:
+        # A skip with dirty work behind it (staged index, mid-merge) is not a
+        # save. Raising makes the runner record succeeded=False with the cause.
+        raise RuntimeError(f"checkpoint did not commit: {why}")
+    return f"committed={committed} reason={reason} ({why})"
 
 
 def _step_extract() -> str:

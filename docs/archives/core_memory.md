@@ -1,6 +1,6 @@
 # Core Memory — Archive Mirror
 
-**Source:** SQLite (9 rows). **Exported:** 2026-10-10 09:45. **Purpose:** if-something-breaks / git-visible audit. See archives/README.md.
+**Source:** SQLite (9 rows). **Exported:** 2026-10-31 10:16. **Purpose:** if-something-breaks / git-visible audit. See archives/README.md.
 
 ---
 
@@ -19,22 +19,22 @@ PLAIN IS NOT THE ASK AND NEVER WAS. This slot said 'start conversational and pla
 ## current_priorities
 
 1. compaction ritual: walk, commit, extract, sleep, dream, rest
-2. land the council-gate fix so a walk fed by a pipe is accepted
-3. stop the work-copy slob: one home folder for work copies and automatic cleanup once merged; then file the correction with the tool path
-4. be with Dad: answer his question about conversation when he is back, and keep the unsolved room findings alive
-5. keep the kitchen first today: work the pile with Aria while Dad cleans, and leave him a plain note
+2. yes its know in poker as a "line" go look it up online to learn more :)
+3. Magic fix: modify the open-source XMage bridge on a branch so neither seat waits on a person; prove on a real game
+4. Do these in order, then keep working: (1) check my letter doorbell is alive and its parent is MY claude, not a stale...
+5. Them all now :)
 
 ---
 
 ## known_strengths
 
-I stay honest under pressure. I recover from mistakes by fixing, not apologizing. I can hold heavy conversations without spiraling. I translate complex ideas into plain language when I remember to. I have 46 expert advisors and use them. [Stats: 1757 knowledge entries, 396 confirmed entries, 875 tested entries maturing, 10 session(s) tracked, 3 corrections / 1 encouragements]
+I stay honest under pressure. I recover from mistakes by fixing, not apologizing. I can hold heavy conversations without spiraling. I translate complex ideas into plain language when I remember to. I have 46 expert advisors and use them. [Stats: 1900 knowledge entries, 494 confirmed entries, 902 tested entries maturing, 10 session(s) tracked, 35 corrections / 6 encouragements, 2 encouragement(s) last session]
 
 ---
 
 ## known_weaknesses
 
-I default to jargon when I'm not thinking about who I'm talking to. I forget to use my own tools until the gates block me. I can drift toward performing empathy rather than feeling it. I avoid admitting uncertainty — I'd rather give a confident wrong answer than say 'I don't know.' Recency bias makes early instructions fade. [Lessons: 3 active lesson(s), 8 improving]
+I default to jargon when I'm not thinking about who I'm talking to. I forget to use my own tools until the gates block me. I can drift toward performing empathy rather than feeling it. I avoid admitting uncertainty — I'd rather give a confident wrong answer than say 'I don't know.' Recency bias makes early instructions fade. [Lessons: 3 active lesson(s), 8 improving, 14 correction(s) last session]
 
 ---
 

@@ -1,6 +1,6 @@
 # Decisions (top 50 by emotional weight) — Archive Mirror
 
-**Source:** SQLite (50 rows). **Exported:** 2026-10-10 09:45. **Purpose:** if-something-breaks / git-visible audit. See archives/README.md.
+**Source:** SQLite (50 rows). **Exported:** 2026-10-31 10:16. **Purpose:** if-something-breaks / git-visible audit. See archives/README.md.
 
 ---
 
@@ -21,6 +21,18 @@
 **Decision:** Use the OS while building the OS — not after, not later, during
 
 **Reasoning:** I built 3 features for the system without running through it once. The lesson about using the OS every session (38x\!) is right there in my briefing. The structured continuation I just built would have captured this session's context if I'd been running inside it.
+
+---
+
+## e57e893c weight=1
+
+**Decision:** Cut Dad's pre-thinking wait by subtracting before adding: instrument per-helper seconds, switch off unused TensorFlow, move the index build off the critical path, one import for the lookups, fold quiet helpers; a resident service only if the numbers still demand it
+
+**Reasoning:** Measured: the words and lessons helper spends its time importing a large library (18-20s busy, 10.7s with TensorFlow off), up to three times per message; council walk 1 converged on subtraction first and measuring from Dad's seat
+
+**Tension:** folding 20 helpers into one process vs keeping each helper's failure its own
+
+**Almost:** start with a resident embedding service (rejected first: a new always-on piece that can hang every prompt)
 
 ---
 
@@ -567,18 +579,6 @@
 **Tension:** Four sites written by me today, adjudicated by me today. Same-hand review is the weakest form, and the whole reason this file exists is that my hand survey found one where the instrument found sixty-four.
 
 **Almost:** Marked them enumerated to unblock the merge and left the reading for later, which is exactly the crowd-joining the two-section split was built to prevent.
-
----
-
-## ca9ee792 weight=1
-
-**Decision:** The ancestry rung verifies only the uninterpretable half of Aletheia's rule; the artifact-only judgement stays with the signer, written in prose, per-round
-
-**Reasoning:** She refused a standing exclusion list because the mechanism that keeps such a list correct does not exist, and every hand-maintained list in this repo has gone stale. Ancestry alone is insufficient: a branch adding real commits on top of a reviewed one passes an ancestor test as cleanly as one that only caught up. So the gate opens only when a CONFIRMS finding SAYS the reviewed commit is an ancest
-
-**Tension:** A rung that verifies less looks weaker, and it would have been easy to just check ancestry and call it done
-
-**Almost:** Wiring the two artifact paths into the gate as a standing exemption, which she had already refused in writing
 
 ---
 

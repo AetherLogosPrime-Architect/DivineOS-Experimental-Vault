@@ -95,9 +95,5 @@
  },
  {
   "command": "bash .claude/hooks/collect-aletheia-letters.sh"
- },
- {
-  "command": "bash .claude/hooks/his-words-door-surface.sh",
-  "timeout": 60
  }
 ]

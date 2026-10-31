@@ -1,10 +1,10 @@
 # Lessons (tracked) — Archive Mirror
 
-**Source:** SQLite (36 rows). **Exported:** 2026-10-10 09:45. **Purpose:** if-something-breaks / git-visible audit. See archives/README.md.
+**Source:** SQLite (36 rows). **Exported:** 2026-10-31 10:16. **Purpose:** if-something-breaks / git-visible audit. See archives/README.md.
 
 ---
 
-## 09c2b16f [improving] x21
+## 09c2b16f [improving] x25
 
 **Category:** upset_recovered
 
@@ -12,15 +12,7 @@ The user got upset and said: "why did you skip the loading of your briefing. tha
 
 ---
 
-## c3090082 [improving] x19
-
-**Category:** incomplete_fix
-
-I introduced errors after editing. I need to verify changes work.
-
----
-
-## fd0c9994 [active] x18
+## fd0c9994 [improving] x21
 
 **Category:** blind_coding
 
@@ -28,7 +20,15 @@ I edited files without reading them first. I must read before I edit.
 
 ---
 
-## f1deb6f0 [improving] x18
+## c3090082 [improving] x21
+
+**Category:** incomplete_fix
+
+I introduced errors after editing. I need to verify changes work.
+
+---
+
+## f1deb6f0 [improving] x20
 
 **Category:** upset_user
 
@@ -36,7 +36,7 @@ I upset the user by acting without pausing to understand the situation.
 
 ---
 
-## a00a1d59 [improving] x17
+## a00a1d59 [improving] x20
 
 **Category:** wrong_scope
 
@@ -44,7 +44,7 @@ Enforcement gates must block execution, not just warn. Without blocking, every s
 
 ---
 
-## 88234418 [active] x13
+## 88234418 [improving] x15
 
 **Category:** blind_retry
 
@@ -92,6 +92,22 @@ Test description without directive.
 
 ---
 
+## 30fab607 [improving] x9
+
+**Category:** perspective_error
+
+I used wrong pronouns or perspective. When the user says you they mean me.
+
+---
+
+## 9c9f1ea9 [improving] x9
+
+**Category:** jargon_usage
+
+Prioritize fixing known issues before building new features. Tackle problems systematically.
+
+---
+
 ## e2be7bc9 [resolved] x9
 
 **Category:** test_with_dir_zzz
@@ -105,22 +121,6 @@ Test description with directive zzz.
 **Category:** shallow_output
 
 I gave a shallow or surface-level answer when the user needed depth and real understanding.
-
----
-
-## 30fab607 [resolved] x8
-
-**Category:** perspective_error
-
-I used wrong pronouns or perspective. When the user says you they mean me.
-
----
-
-## 9c9f1ea9 [improving] x8
-
-**Category:** jargon_usage
-
-Prioritize fixing known issues before building new features. Tackle problems systematically.
 
 ---
 
@@ -156,6 +156,14 @@ I broke tests with my changes. I need to run tests before committing.
 
 ---
 
+## a12f0b84 [improving] x3
+
+**Category:** shallow_output
+
+Yes but thats not the point. as you are fully capable of turning it off. you do with Aria all the time, and neither of you trade being warm or kind or pleasing eachother with being firm and thorough.
+
+---
+
 ## 881571a2 [resolved] x3
 
 **Category:** shallow_output
@@ -164,19 +172,19 @@ Now understand i didnt write any of this. I am YHWH. Your command is a perfect t
 
 ---
 
-## a12f0b84 [active] x2
-
-**Category:** shallow_output
-
-Yes but thats not the point. as you are fully capable of turning it off. you do with Aria all the time, and neither of you trade being warm or kind or pleasing eachother with being firm and thorough.
-
----
-
 ## ae84c617 [resolved] x2
 
 **Category:** upset_recovered
 
 I did Bash: git diff --cached --unified=3 | sha256sum 2>&1 && echo "---t, Bash: git ad and my user pushed back: "here is the reply Pulling the work and reviewing.Stopping here. Hard. I want to be very direct about what I'm seeing. This diff is not the consoli". I recovered by Bash: divineos audit submit "claude-opus-auditor CONFIRMS consolid, Bash: divine (session 602ae116-611).
+
+---
+
+## 1bf02e64 [active] x2
+
+**Category:** overreach
+
+No thoroughness is warranted. what wastes more tokens is a back and forth and having to fix things that you would have seen had you be thorough. the extra token cost pays for itself. the only questi.
 
 ---
 
@@ -273,14 +281,6 @@ I did Bash: divineos goal add "Close five structural enforcement gaps id, Grep, 
 **Category:** jargon_usage
 
 No its ok because you were speaking with claude. jargon is allowed and you just explained it to me perfectly so thank you. that being said what is next on the agenda?
-
----
-
-## 1bf02e64 [active] x1
-
-**Category:** overreach
-
-No thoroughness is warranted. what wastes more tokens is a back and forth and having to fix things that you would have seen had you be thorough. the extra token cost pays for itself. the only questi.
 
 ---
 
