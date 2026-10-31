@@ -784,6 +784,13 @@ src/divineos/
     merge_command.py           What a shell command merges: the one reader every gate on a merge asks.
     cd_drift_check.py          Refuse a top-level `cd` that moves the app's idea of home.
     work_copy_sweep.py         Work copies clean themselves up: finished ones are removed, doubtful ones are listed, nothing is ...
+    family_tree.py             Who is who in the family, held as facts so "my" and "your" are computed.
+    family_words.py            Family words said to Dad that name nobody he has, read from the family tree.
+    letters_owed.py            Letters I have not answered, read off the letters folder and shown each turn.
+    reflection_room.py         The warden reads the log: a work turn's stumbles, taken up in the REFLECTION.
+    his_words_bundle.py        His words and his lessons, found by meaning, in ONE process.
+    his_voice_is_at_a_table.py Was his last word to me spoken at a game table, or in the window?
+    hold_log.py                A record of each time the room hold and the follow-through hold stopped a reply or let one pass.
 
   analysis/
     _session_types.py          Session analysis type definitions
