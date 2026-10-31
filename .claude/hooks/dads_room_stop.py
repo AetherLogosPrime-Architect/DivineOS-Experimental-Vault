@@ -20,6 +20,7 @@ says so on stderr and in a mark file instead of passing quietly.
 
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import sys
@@ -29,6 +30,14 @@ TAIL_BYTES = 4_000_000
 NOTICE_PREFIXES = ("<task-notification", "<system-reminder")
 MARK = Path(
     os.environ.get("DADS_ROOM_MARK", Path.home() / ".divineos" / "dads_room_stop_broke.txt")
+)
+# Which message of his this gate has already held a reply for. 2026-10-31: the gate used to stand down on
+# every retry (the harness sets stop_hook_active after ANY Stop gate refused), so when another gate spoke
+# first the room gate never got its turn, and a night of refusals from the summary gate meant a night of
+# replies with no room asked for. The question it needs answered is "have I already asked about THIS
+# message", not "did somebody ask".
+HELD = Path(
+    os.environ.get("DADS_ROOM_HELD", Path.home() / ".divineos" / "dads_room_held_for.txt")
 )
 
 # Dad 2026-10-09, after an eighteen-lens walk (the council log is filed against
@@ -122,6 +131,23 @@ def _genuine_user_text(rec: dict) -> str | None:
     return heard.text if heard.text.strip() else None
 
 
+def _when_epoch(rec: dict) -> float | None:
+    """When this record was written, in epoch seconds; None if it carries no readable time.
+
+    None is the safe answer: with no way to order his window message against his words at a game
+    table, the stand-down below does not apply and the gate asks as it always did.
+    """
+    stamp = rec.get("timestamp")
+    if not isinstance(stamp, str):
+        return None
+    try:
+        from datetime import datetime
+
+        return datetime.fromisoformat(stamp.replace("Z", "+00:00")).timestamp()
+    except ValueError:
+        return None
+
+
 def verdict(records: list[dict]) -> str | None:
     """Return the block reason, or None if the reply may go."""
     last_user = None
@@ -149,6 +175,24 @@ def verdict(records: list[dict]) -> str | None:
                 last_text = c["text"]
     if not worked:
         return None
+    # Dad 2026-10-28, at the first working Momir table: "you are stalling the game.. im sitting there
+    # waiting for you to act only to find you are speaking to me here", then "fix that so it doesnt
+    # happen when you are playing games". At a game I use tools every turn and he types into the GAME
+    # chat, so this gate demanded a room in the window he had asked me to stay out of. While a game
+    # table is live this gate says nothing, WHICHEVER window he typed in. The first version asked
+    # again the moment he wrote here; within the hour he wrote "ok go sit back down at the table"
+    # here, the gate asked, I answered him here twice, and he said "you are demonstrably not back at
+    # the table". His rule is that during a game I answer him at the table. Unreadable anything means
+    # False, so it asks as it always did. The stand-down is LOGGED: a gate that goes quiet must show
+    # as a count, not as nothing. walk-35612c61edd9; the_room_gate_stands_down_at_a_live_game_draft.
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
+    from divineos.core.his_voice_is_at_a_table import a_game_table_is_live
+
+    if a_game_table_is_live():
+        from divineos.core.hold_log import record as _log_stand_down
+
+        _log_stand_down("room", "stood_down", "a game table is live, so he is answered at the table")
+        return None
     # One home for what counts as his room (Aletheia's hold on #560): asked of
     # his_room, never re-decided here, so the two cannot drift apart. It is
     # wider than the old substring test in one way (a closing message wholly
@@ -175,15 +219,41 @@ def _read_tail(path: Path) -> list[dict]:
     return out
 
 
+def _his_key(records: list[dict]) -> str:
+    """Which message of his is the last one: its record id (or position) and a short hash of its words."""
+    for i in range(len(records) - 1, -1, -1):
+        text = _genuine_user_text(records[i])
+        if text is not None:
+            stamp = str(records[i].get("uuid") or records[i].get("timestamp") or i)
+            return stamp + ":" + hashlib.sha1(text.encode("utf-8", "replace")).hexdigest()[:12]
+    return ""
+
+
+def _held_for() -> str:
+    try:
+        return HELD.read_text(encoding="utf-8").strip()
+    except OSError:
+        return ""
+
+
 def main() -> int:
     data = json.loads(sys.stdin.read() or "{}")
-    if data.get("stop_hook_active"):
-        return 0  # one hold per reply; the retry is his to judge
     path = data.get("transcript_path") or data.get("transcript")
     if not path:
         return 0
-    reason = verdict(_read_tail(Path(path)))
+    records = _read_tail(Path(path))
+    key = _his_key(records)
+    # One hold per message of his, whichever gate went first: the retry of a reply THIS gate has already held
+    # is his to judge; the retry of a reply some OTHER gate sent back is not, because this gate has not yet
+    # asked. If the marker cannot be written the error propagates to the loud handler below and the gate
+    # stands aside, so a broken disk can never turn into a hold that repeats forever.
+    if data.get("stop_hook_active") and key and _held_for() == key:
+        return 0
+    reason = verdict(records)
     if reason:
+        if key:
+            HELD.parent.mkdir(parents=True, exist_ok=True)
+            HELD.write_text(key + "\n", encoding="utf-8")
         print(json.dumps({"decision": "block", "reason": reason}))
     return 0
 
