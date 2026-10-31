@@ -318,26 +318,12 @@ try:
 except Exception:
     sys.exit(0)
 cmd = (data.get('tool_input') or {}).get('command', '') or ''
-# The LAST 'cd <path>' before the push is the tree being pushed -- quoted or
-# bare, at the start or after ';', '&&' or '||'. It used to be matched only at
-# the very start, and the pipeline gate requires 'set -o pipefail;' in front of
-# every mutating pipe, so the two gates together made every worktree push
-# measure the ambient tree: 2026-09-30, a branch 0 behind was refused three
-# times as 20 behind, and the only exit was a bypass.
-push_at = cmd.find('git push')
-head = cmd[:push_at] if push_at >= 0 else cmd
-cds = list(re.finditer(r'''(?:^|[;&|]\s*)\s*cd\s+(\"[^\"]+\"|'[^']+'|[^\s;&|]+)''', head))
-if not cds:
-    sys.exit(0)
-path = cds[-1].group(1).strip('\"\'')
-# Git Bash writes C:/x as /c/x, which Windows Python cannot see; unseen, the
-# check silently measured the ambient tree instead (2026-09-28, PR 519).
-dm = re.match(r'^/([a-zA-Z])(/.*)?$', path)
-if dm and os.name == 'nt':
-    path = dm.group(1).upper() + ':' + (dm.group(2) or '/')
-# Only honor it if it is really a git working tree; otherwise stay silent
-# and let the ambient root stand.
-if os.path.isdir(os.path.join(path, '.git')) or os.path.isfile(os.path.join(path, '.git')):
+# A leading 'cd <path> &&' -- quoted or bare, Windows or Git-Bash form -- is
+# how a worktree push is written. The parsing lives in push_detection, tested;
+# it was inline here and read /c/w507 as C:\\c\\w507 (2026-09-24, Aria's find).
+from divineos.core.push_detection import push_cwd
+path = push_cwd(cmd)
+if path:
     print(path)
 " 2>"${PUSH_ERR:-/dev/null}")  # fail-soft: if extraction fails we fall back to the ambient root, which is the pre-2026-08-15 behaviour
 PUSH_NOTE=""
