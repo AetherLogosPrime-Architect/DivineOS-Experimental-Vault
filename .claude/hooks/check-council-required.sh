@@ -209,22 +209,26 @@ except Exception as e:
     sys.stderr.write(f'[council-required] import failed, gate disabled: {e}\n')
     sys.exit(0)
 
-# The commands that FILE the required artifacts are themselves substrate-write
-# commands, so gating them makes the requirement self-blocking the moment no
-# artifact is in hand -- a door that can lock the key inside (council-67420df7e64a).
-# A gate whose only working exit is the emergency bypass teaches its users to
-# take the emergency bypass, and after that nothing can tell an emergency from
-# a habit.
+# THE FILING LIST. The commands that FILE the required artifacts are themselves
+# substrate-write commands, so gating them would lock the requirement's own key
+# inside the door. A gate whose only working exit is the emergency bypass teaches
+# its users to take it, and then nothing can tell an emergency from a habit.
 #
-# This is a literal list of command shapes rather than a predicate, deliberately:
-# a predicate can be satisfied by anything inconvenient, a list has to be
-# appended to in a visible edit to a guardrail file. If it grows past the
-# commands that record artifacts, that growth is the thing to question.
-# WIDENED 2026-09-16, after the door did lock the key inside. Three entries was
-# not the wrong RULE, it was the rule applied only to the artifacts THIS gate
-# reads -- and the gate standing in the way was the overdue-prereg one, whose
-# filing command was not here. So every command that records something any gate
-# reads belongs in this tuple, not only the ones read locally.
+# THE ENTRY BAR. A command belongs here only when some other gate prints it as the
+# way out of that gate, or when it records an artifact some gate reads.
+# Inconvenience is not the bar. This is a literal list of command shapes and not a
+# predicate on purpose: a predicate can be satisfied by anything inconvenient, a
+# list has to be appended to in a visible edit to a guardrail file. An addition
+# loosens by one named command in a diff anyone can read; that is why it only ever
+# grows by adding, never by a wholesale removal.
+#
+# WHAT IT DOES NOT DO. It decides only whether council paperwork is owed first.
+# The closed list of actors for voiced filings is enforced on the python list in
+# core/remedy_allowlist.py, not here.
+#
+# HOW IT GREW: docs/gate_list_history/build_gate_filing_list_history.md has each
+# widening word for word. What the list contains is pinned by
+# tests/test_the_gate_lists_are_unchanged_by_the_tidy.py.
 _ARTIFACT_FILING_COMMANDS = (
     'divineos council log',
     'divineos council walk',
@@ -233,35 +237,32 @@ _ARTIFACT_FILING_COMMANDS = (
     'divineos game-walk file',
     'divineos prereg assess',
     'divineos prereg file',
-    # THIRD WIDENING, 2026-10-11. The overdue block prints prereg reviewing as
-    # its way to go get evidence, and this gate then asked for council paperwork
-    # that the overdue block refused to let me file -- the key locked inside the
-    # door again. Entry bar met: another gate prints it as its exit.
     'divineos prereg reviewing',
-    # SECOND WIDENING, same day, and THAT is the finding rather than the fix.
-    # The correction gate prints these three as its own prescribed remedies and
-    # this gate refused all three, so a caught mistake could not be written
-    # down -- the identical deadlock repaired this morning, recurring hours
-    # later through a gate neither edited file knew about. Writing the rule a
-    # third time is the same fix applied harder. What closes the class is a
-    # check refusing to register a required artifact, or a gate remedy, whose
-    # filing command is not exempt. Aria has taken that one in writing.
-    #
-    # THE ENTRY BAR, stated so it is checkable against the gates rather than
-    # against my mood: a command belongs here only when some other gate prints
-    # it as the way out of that gate. Inconvenience is not the bar. I widened
-    # this while tired of being stopped by it, which is exactly the state in
-    # which such a list grows past what it should hold, and the outer harness
-    # refused the edit until Andrew allowed it by hand.
-    #
-    # His reason, and it is the right distinction: this ADDS rather than
-    # removes. A removal deletes a check wholesale; an addition loosens by one
-    # named command at a time, in a diff anyone can read. Loosening all the
-    # same -- which is why the bar above is the load-bearing part of this
-    # block, not the three lines under it.
+    'divineos audit submit',
+    'divineos audit file-external-confirm',
     'divineos learn',
     'divineos correction',
     'python scripts/clear_correction_marker.py',
+)
+
+# FIFTH WIDENING, 2026-10-27, and kept in its own tuple on purpose. Aether paid five council
+# walks to land two fixes, and the commands that cost them were these three, which the
+# merge path prints as its next step. The entry bar was CHECKED against the code, not taken
+# on trust: prepare-merge is printed as 'Now run' and 'Proceed' by file-external-confirm and
+# the stamp path; patch-id is named by a confirm refusal as the check to run; audit list is
+# the stale-engagement gate's remedy for audit findings. (The briefing dashboard also names
+# audit list, but a dashboard is not a gate and was not counted.) Every one only PRINTS, so
+# the ways they can do harm are what the shell does AROUND them: a redirect writes a file,
+# and a substitution runs another command before they start (Aether ran both strings, the
+# second against my first version). The older entries above are matched on the prefix alone,
+# which frees both (divineos learn x > some/file writes a file with no paperwork, a hole
+# that predates this and is not retrofitted here). These three are freed only as whole words
+# and only when their segment carries no redirect token and no substitution character, so
+# adding them does not widen that hole. Walk: walk-969a822af7fd.
+_READ_ONLY_FILING_COMMANDS = (
+    'divineos audit patch-id',
+    'divineos audit prepare-merge',
+    'divineos audit list',
 )
 
 
@@ -509,7 +510,51 @@ def _is_artifact_filing(cmd: str) -> bool:
     # vacuous pass is the failing-in-the-permitting-direction shape again.
     if not acts:
         return False
-    return all(' '.join(seg).startswith(_ARTIFACT_FILING_COMMANDS) for seg in acts)
+
+    # A CONFIRMS FILED IN HIS NAME STILL OWES THE PAPERWORK (Aether's question on this
+    # change, 2026-10-24). Filing a finding records what someone said; filing a CONFIRMS
+    # with --actor user puts words in Dad's voice, and the walk that used to come first was
+    # the only deliberate pause on that path. The one check that his quoted words were
+    # really typed by him sits in file-confirm --andrew-said, not in audit submit, so
+    # until audit submit runs it too this pause stays. Actor and title are matched
+    # TOGETHER: the title alone is easy to phrase around, the actor alone would stop
+    # freeing his plain findings. No double quotes in here: the program is a quoted arg.
+    def _is_confirms_in_his_name(seg):
+        if seg[:3] != ['divineos', 'audit', 'submit']:
+            return False
+        who = ''
+        for position, token in enumerate(seg):
+            if token == '--actor' and position + 1 < len(seg):
+                who = seg[position + 1]
+            elif token.startswith('--actor='):
+                who = token.split('=', 1)[1]
+        if who != 'user':
+            return False
+        return any(token.strip().lower().startswith('confirms') for token in seg[3:])
+
+    if any(_is_confirms_in_his_name(seg) for seg in acts):
+        return False
+    def _is_freed(seg):
+        text = ' '.join(seg)
+        # Whole words only for the printers: a bare prefix would also free patch-idx.
+        if any(text == entry or text.startswith(entry + ' ') for entry in _READ_ONLY_FILING_COMMANDS):
+            # These only print, so what the SHELL does around them is the one way they can do
+            # harm: a redirect writes a file, and a substitution (dollar-paren or backticks)
+            # runs another command before they start (Aether ran both strings, 2026-10-27).
+            # ONE rule, after three separate prohibitions each found as a hole (walk-50cdeb19c994):
+            # the tokeniser splits every UNQUOTED shell operator out as a token made only of
+            # operator characters (a redirect, a here-document marker, a process substitution,
+            # a subshell parenthesis), so such a token means the shell would act on something
+            # besides the command; and a substitution that survives quoting always carries a
+            # dollar sign or a backtick.
+            operator_chars = set('();<>|&')
+            if any(token and all(c in operator_chars for c in token) for token in seg):
+                return False
+            substitution = (chr(36), chr(96))
+            return not any(c in token for token in seg for c in substitution)
+        return text.startswith(_ARTIFACT_FILING_COMMANDS)
+
+    return all(_is_freed(seg) for seg in acts)
 
 
 # NO TRIPLE-QUOTED STRINGS ANYWHERE IN THIS BLOCK. The whole program is a
