@@ -40,11 +40,22 @@ def closing_text(records: list[dict]) -> str:
     return last
 
 
-def verdict(records: list[dict]) -> str | None:
+def verdict(records: list[dict], transcript_path: str | Path | None = None) -> str | None:
     sys.path.insert(0, str(HERE.parents[1] / "src"))
     from divineos.core.stall_on_promise import reason_for, stated_next_step
 
     from divineos.core.hold_log import record
+
+    # When he has spoken into this turn, the voice door refuses my tool calls until the turn ends, so the step
+    # I named cannot be done in this reply: holding it for not being done is two checks trapping me against each
+    # other (counted 2026-11-01: several of 31 holds in one morning). The next turn carries the work. A transcript
+    # that cannot be read does not stand aside; the check asks as it always did.
+    if transcript_path is not None:
+        from divineos.core.his_voice_ends_the_turn import SPOKE, spoke_mid_turn
+
+        if spoke_mid_turn(transcript_path).state == SPOKE:
+            record("follow_through", "stood_down", "he spoke into this turn, so my hands are held and the step waits")
+            return None
 
     closing = closing_text(records)
     found = stated_next_step(closing)
@@ -63,7 +74,7 @@ def main() -> int:
     path = data.get("transcript_path") or data.get("transcript")
     if not path:
         return 0
-    reason = verdict(_read_tail(Path(path)))
+    reason = verdict(_read_tail(Path(path)), path)
     if reason:
         print(json.dumps({"decision": "block", "reason": reason}))
     return 0
