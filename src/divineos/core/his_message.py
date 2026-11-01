@@ -149,7 +149,11 @@ def _peel_midturn_wrapper(text: str) -> str:
     if not stripped.startswith(_MIDTURN_LEAD):
         return text
     body = stripped[len(_MIDTURN_LEAD) :]
-    if _MIDTURN_TAIL.search(body) is None:
+    # The tail is peeled when present. The lead is peeled when it ends its own line, because the gate
+    # that read the live message on 2026-11-01 was handed the lead with no tail after it, so requiring
+    # both ends left the wrapper in (found by the test flight). A lead that runs on in the same line
+    # ("...working: is what the app printed") is a sentence of his and stays whole.
+    if not body.startswith("\n"):
         return text
     return _MIDTURN_TAIL.sub("", body).strip()
 

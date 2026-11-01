@@ -26,9 +26,13 @@ def test_his_multiline_words_stay_whole():
     assert his_part(LEAD + words + TAIL) == words
 
 
-def test_a_lead_line_with_no_tail_is_left_alone():
-    text = LEAD + "ok go ahead"
-    assert his_part(text) == text
+def test_a_lead_line_with_no_tail_is_peeled_too():
+    # The live gate was handed the lead with no tail after it (2026-11-01, the test flight).
+    assert his_part(LEAD + "ok go ahead") == "ok go ahead"
+
+
+def test_a_lone_tail_after_his_words_is_not_touched():
+    assert his_part("ok go ahead" + TAIL) == "ok go ahead" + TAIL
 
 
 def test_a_sentence_of_his_that_only_starts_like_the_wrapper_is_left_alone():
