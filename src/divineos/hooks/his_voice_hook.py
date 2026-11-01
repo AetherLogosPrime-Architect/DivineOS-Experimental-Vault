@@ -33,13 +33,6 @@ def main() -> int:
         # A helper I started was not spoken to; my own next call is the one
         # that waits (the same line sort_first draws).
         return 0  # both-empty: each 0 means allow; could-not-look also says so on stderr
-    from divineos.core.his_voice_is_at_a_table import a_game_table_is_live
-
-    if a_game_table_is_live():
-        # Dad, 2026-10-29: at a table I answer him in the game chat, whichever window he typed in; ending the
-        # turn to answer him here puts me in stasis, away from the table. Said on stderr, never silent.
-        _say("a game table is live; he is answered at the table, so this turn is not ended")
-        return 0
     tool_name = str(payload.get("tool_name") or "")
     tool_input = payload.get("tool_input") or {}
     path = payload.get("transcript_path")
@@ -51,6 +44,13 @@ def main() -> int:
     verdict = hv.spoke_mid_turn(path)
     if verdict.state == hv.UNREADABLE:
         _say(f"could not read {path}; could not look whether he spoke")
+        return 0
+    if verdict.state == hv.ANSWERED:
+        # His answer has gone out and a Stop hook sent me back: the work he asked for goes on. The lift is
+        # recorded, so a gate that quietly stops lifting shows as a count of zero and not as silence.
+        from divineos.core.hold_log import record
+
+        record("voice", "lifted_after_answer", verdict.his_words)
         return 0
     if verdict.state != hv.SPOKE:
         return 0
