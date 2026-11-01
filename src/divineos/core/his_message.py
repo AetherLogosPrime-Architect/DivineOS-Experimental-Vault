@@ -133,11 +133,33 @@ _ENVELOPE = re.compile(
 )
 
 
+# The harness wraps a message he sends while I am working: a lead line before his words and an
+# explanatory paragraph after them. Neither is his. Counted as his, they drowned the one real sentence in
+# machine text, and the reply that answered him was refused as answering nothing (seen live 2026-11-01).
+# The wrapper is peeled only when BOTH of its known ends are present, so a sentence of his that merely
+# starts with similar words stays whole.
+_MIDTURN_LEAD = "The user sent a new message while you were working:"
+_MIDTURN_TAIL = re.compile(
+    r"\n\s*This is how Claude Code surfaces messages the user sends mid-turn\b.*\Z", re.DOTALL
+)
+
+
+def _peel_midturn_wrapper(text: str) -> str:
+    stripped = text.strip()
+    if not stripped.startswith(_MIDTURN_LEAD):
+        return text
+    body = stripped[len(_MIDTURN_LEAD) :]
+    if _MIDTURN_TAIL.search(body) is None:
+        return text
+    return _MIDTURN_TAIL.sub("", body).strip()
+
+
 def _his_part(text: str) -> str:
     """What is left of ``text`` once any leading harness envelopes are peeled.
 
     Empty when nothing of his is left, or when what is left is itself a notice
     (a Stop-hook message has no closing tag and is never his)."""
+    text = _peel_midturn_wrapper(text)
     if not _is_notice(text):
         return text if text.strip() else ""
     rest = _ENVELOPE.sub(" ", text).strip()
