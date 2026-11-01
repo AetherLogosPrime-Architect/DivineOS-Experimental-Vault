@@ -91,6 +91,17 @@ def test_the_command_prints_the_number_the_age_and_the_matched_words(saved):
     assert "matched:" in result.output
 
 
+def test_a_single_word_match_in_a_description_is_called_weak(saved):
+    from divineos.cli import cli
+
+    result = CliRunner().invoke(cli, ["change-map", "find", "walk", "pins"])
+    assert result.exit_code == 0, result.output
+    strong = CliRunner().invoke(cli, ["change-map", "find", "council", "walk", "pins"])
+    assert "only weak matches" not in strong.output
+    weak = CliRunner().invoke(cli, ["change-map", "find", "replaced"])
+    assert "only weak matches" in weak.output
+
+
 def test_the_command_says_when_a_number_is_not_in_the_map(saved):
     from divineos.cli import cli
 

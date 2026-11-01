@@ -35,6 +35,11 @@ def register(cli: click.Group) -> None:
         if not hits:
             click.echo("no change in the map matches those words (a lexical scan: try other words)")
             return
+        if hits[0][0] < 2:
+            click.echo(
+                "only weak matches below (one word in a description each): "
+                "most likely we do not have it, but read them before building"
+            )
         for score, pr, words in hits:
             click.echo(f"#{pr['n']} [{pr.get('s', '?')}] {pr.get('t', '')}")
             click.echo(f"    what it did: {pr.get('did', '')}")
