@@ -39,6 +39,7 @@ _GATE_PHRASES = (
     "stop hook feedback",
     "hook feedback:",
     "the warden reads the log",
+    "what stumbled this work turn",
     "this is your room, after work",
     "lepos channel gate",
     "he has already read the reply",

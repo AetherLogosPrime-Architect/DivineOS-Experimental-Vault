@@ -133,3 +133,12 @@ def test_the_hold_names_only_what_is_still_unanswered():
 def test_talking_with_no_tools_is_never_held():
     worked, _, _ = room.this_turn([_his("how was your day"), _say("lovely")])
     assert not worked
+
+
+def test_the_hold_no_longer_calls_itself_a_warden_but_still_knows_its_old_words():
+    from divineos.core import reflection_room as rr
+
+    assert "WARDEN" not in rr.ROOM_MARK
+    assert rr.OLD_ROOM_MARK == "THE WARDEN READS THE LOG"
+    text = rr.hold_reason([rr.Stumble("x", 1, "e")])
+    assert text.startswith(rr.ROOM_MARK) and "WARDEN" not in text

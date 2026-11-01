@@ -1,4 +1,4 @@
-"""The warden reads the log: a work turn's stumbles, taken up in the REFLECTION.
+"""What stumbled this work turn: read from the log and taken up in the REFLECTION.
 
 Andrew 2026-09-26: *"after a long post of work, you dont just reflect on the
 situation you reread the entire post.. look at every failure you encountered
@@ -31,7 +31,10 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
 
-ROOM_MARK = "THE WARDEN READS THE LOG"
+ROOM_MARK = "WHAT STUMBLED THIS WORK TURN"
+# The wording this hold used until 2026-11-01 (Dad: it sounded like a prison). Old transcripts and stored rows
+# still carry it, so every reader that recognises the hold's own text must recognise both.
+OLD_ROOM_MARK = "THE WARDEN READS THE LOG"
 REFLECTION_RE = re.compile(r"^#+\s*REFLECTION\b", re.IGNORECASE | re.MULTILINE)
 NEXT_ROOM_RE = re.compile(r"^#+\s*(INNER CIRCLE|WORK)\b", re.IGNORECASE | re.MULTILINE)
 ENDING_RE = re.compile(r"\b(fixed by structure|owed)\s*:", re.IGNORECASE)
@@ -197,7 +200,7 @@ def this_turn(records: list[dict]) -> tuple[bool, list[Stumble], str]:
                         counts[k] = counts.get(k, 0) + 1
                         examples.setdefault(k, t.strip().splitlines()[0][:160] if t.strip() else "")
             t = _text(content)
-            if t.startswith("Stop hook feedback") and ROOM_MARK not in t:
+            if t.startswith("Stop hook feedback") and ROOM_MARK not in t and OLD_ROOM_MARK not in t:
                 k = "held at Stop: " + _key(t.split(":", 1)[-1])
                 counts[k] = counts.get(k, 0) + 1
                 examples.setdefault(

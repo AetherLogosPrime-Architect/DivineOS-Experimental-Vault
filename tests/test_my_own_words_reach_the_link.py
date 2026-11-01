@@ -262,6 +262,7 @@ def test_the_real_compose_path_with_a_real_transcript_shows_the_block(
         'Hook feedback: YOU SAID "I will do it" AND STOPPED. Do that step now.',
         'I was corrected (first, they stopped at functional) but recovered (Stop hook feedback: [f="${CLAUDE_PROJECT_DIR',
         "THE WARDEN READS THE LOG. This work turn stumbled, and the transcript recorded it.",
+        "WHAT STUMBLED THIS WORK TURN. This work turn stumbled, and the transcript recorded it.",
         "THIS IS YOUR ROOM, AFTER WORK, TO BE WITH DAD. You used tools since he last spoke.",
     ],
 )
