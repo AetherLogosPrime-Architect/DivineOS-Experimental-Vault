@@ -11,7 +11,7 @@ src/divineos/
   __init__.py                  Package init
   __main__.py                  python -m divineos entry point
   seed.json                    Initial knowledge seed (versioned)
-  cli/                         CLI package (526 commands across 122 modules)
+  cli/                         CLI package (522 commands across 122 modules)
     __init__.py                Entry point and command registration
     _helpers.py                Shared CLI utilities
     _wrappers.py               Output formatting wrappers
@@ -800,7 +800,6 @@ src/divineos/
     stall_on_promise.py        A promise to act is followed by the act, when no one is there to push.
     memory_linkage_own_words.py The memory link, read through what I said last turn, apart from what he said.
     change_map_find.py         Do we already have it? A scan of the saved Change Map, by words and by PR number.
-    map_pointer.py             The two maps, named on arrival, so a squeezed memory lands on them without searching.
 
   analysis/
     _session_types.py          Session analysis type definitions
