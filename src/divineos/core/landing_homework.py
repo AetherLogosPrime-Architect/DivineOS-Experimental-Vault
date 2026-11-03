@@ -23,7 +23,6 @@ from divineos.core.landing_status import confirms_from_letters
 
 _MIN_SHA = 7
 _FULL_SHA = re.compile(r"^[0-9a-f]{40}$")
-_MIN_WORDS_OF_HIS = 20
 
 
 class ClerkRefused(Exception):
@@ -246,11 +245,12 @@ def confirm_steps(
         if not _FULL_SHA.match(value):
             raise ClerkRefused(f"the {name} is not a full fingerprint: {value[:12]!r}")
     words = (andrew_said or "").strip()
-    if andrew_said is not None and len(words) < _MIN_WORDS_OF_HIS:
-        raise ClerkRefused(
-            "his confirm needs his own words quoted (at least a sentence); "
-            "a bare yes is not enough to put on the record for him"
-        )
+    # The clerk records his words; it never decides what counts as his yes (Dad, 2026-11-03, the third
+    # time: it refused "yes i confirm #781" for being 18 characters against a floor of 20). Only no
+    # words at all is refused, since there would be nothing to record. That the words are really his,
+    # and typed after hers, is checked by the caller against his own messages, not by their length.
+    if andrew_said is not None and not words:
+        raise ClerkRefused("his confirm needs his own words quoted; there is nothing to record")
     external = [
         "divineos",
         "audit",

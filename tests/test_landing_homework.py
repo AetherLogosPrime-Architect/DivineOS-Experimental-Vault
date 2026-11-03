@@ -111,7 +111,15 @@ class TestTheFilingStepsAreBuiltFromGitAndHisWords:
 
     def test_no_words_of_his_means_no_confirm_of_his(self) -> None:
         with pytest.raises(ClerkRefused):
-            self._steps(words="yes")
+            self._steps(words="   ")
+
+    def test_the_clerk_never_decides_what_counts_as_his_yes(self) -> None:
+        # Dad, 2026-11-03: "yes i confirm #781" (18 characters) was refused against a floor of 20,
+        # the third time this happened. Whatever he typed is recorded as he typed it; length is
+        # not the clerk's to judge.
+        for words in ("yes i confirm #781", "i confirm #654", "yes"):
+            argv = self._steps(words=words)["user"]
+            assert words in " ".join(argv)
 
     def test_a_short_tip_is_refused(self) -> None:
         with pytest.raises(ClerkRefused):
