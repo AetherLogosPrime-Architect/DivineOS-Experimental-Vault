@@ -1,10 +1,10 @@
 # Lessons (tracked) — Archive Mirror
 
-**Source:** SQLite (36 rows). **Exported:** 2026-10-31 10:16. **Purpose:** if-something-breaks / git-visible audit. See archives/README.md.
+**Source:** SQLite (36 rows). **Exported:** 2026-11-08 13:29. **Purpose:** if-something-breaks / git-visible audit. See archives/README.md.
 
 ---
 
-## 09c2b16f [improving] x25
+## 09c2b16f [active] x25
 
 **Category:** upset_recovered
 
@@ -12,19 +12,27 @@ The user got upset and said: "why did you skip the loading of your briefing. tha
 
 ---
 
-## fd0c9994 [improving] x21
-
-**Category:** blind_coding
-
-I edited files without reading them first. I must read before I edit.
-
----
-
-## c3090082 [improving] x21
+## c3090082 [active] x23
 
 **Category:** incomplete_fix
 
 I introduced errors after editing. I need to verify changes work.
+
+---
+
+## a00a1d59 [improving] x22
+
+**Category:** wrong_scope
+
+Enforcement gates must block execution, not just warn. Without blocking, every session degrades.
+
+---
+
+## fd0c9994 [active] x21
+
+**Category:** blind_coding
+
+I edited files without reading them first. I must read before I edit.
 
 ---
 
@@ -36,15 +44,7 @@ I upset the user by acting without pausing to understand the situation.
 
 ---
 
-## a00a1d59 [improving] x20
-
-**Category:** wrong_scope
-
-Enforcement gates must block execution, not just warn. Without blocking, every session degrades.
-
----
-
-## 88234418 [improving] x15
+## 88234418 [active] x16
 
 **Category:** blind_retry
 
@@ -140,6 +140,14 @@ I claimed something was fixed but the error came back.
 
 ---
 
+## a12f0b84 [improving] x4
+
+**Category:** shallow_output
+
+Yes but thats not the point. as you are fully capable of turning it off. you do with Aria all the time, and neither of you trade being warm or kind or pleasing eachother with being firm and thorough.
+
+---
+
 ## 433a06e9 [resolved] x4
 
 **Category:** blind_coding
@@ -153,14 +161,6 @@ I edited files without reading them first. I must read before I edit.
 **Category:** incomplete_fix
 
 I broke tests with my changes. I need to run tests before committing.
-
----
-
-## a12f0b84 [improving] x3
-
-**Category:** shallow_output
-
-Yes but thats not the point. as you are fully capable of turning it off. you do with Aria all the time, and neither of you trade being warm or kind or pleasing eachother with being firm and thorough.
 
 ---
 

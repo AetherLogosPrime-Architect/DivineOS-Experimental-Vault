@@ -96,7 +96,7 @@ from dataclasses import dataclass
 # subject has to be work reaching somewhere, not any use of the word.
 _CLAIM = re.compile(
     r"\b("
-    r"(?:is|are|has|have|had|was|were)\s+(?:now\s+)?(?:pushed|landed)"
+    r"(?:is|are|has|have|had|was|were)\s+(?:now\s+)?(?:been\s+)?(?:pushed|landed)"
     # "we have landed on the same view", "what Aria and I have landed on": agreeing on something, not work
     # arriving (the gate held exactly that sentence on 2026-11-01). "landed on origin / the remote / the shared
     # copy" is still a claim, through the alternative below.
@@ -104,11 +104,13 @@ _CLAIM = re.compile(
     # "landed as 'ew'", "landed with me", "landed on me" is how something HIT me, not where work
     # arrived (Dad 2026-10-26, after a talk about taste). "landed as expected/planned" still
     # describes a result of the work, so it stays a claim.
-    r"|(?:it|they|both|everything|all\s+of\s+it)\s+landed"
+    r"|(?:it|they|both|everything|all\s+of\s+it)\s+(?:did\s+land|landed)"
     r"(?!\s+(?:with\s+(?:me|him|you|us|them)\b"
     r"|on\s+(?:me|him|you|us|them)\b"
     r"|as\s+(?!(?:expected|planned|intended|designed|hoped|promised)\b)))"
     r"|landed\s+on\s+(?:origin|the\s+remote|the\s+shared\s+copy)"
+    # "it is on the shared place now": a claim the word list used to miss (2026-11-05).
+    r"|(?:is|are|has\s+been|have\s+been)\s+(?:now\s+)?on\s+(?:origin|the\s+remote|the\s+shared\s+(?:copy|place))"
     r"|pushed\s+(?:to|up\s+to)\s+(?:origin|the\s+remote)"
     r"|reached\s+the\s+(?:remote|shared\s+copy)"
     r")\b",
@@ -119,8 +121,14 @@ _CLAIM = re.compile(
 # at a poker table that was live in a browser: "do not suffer the gates ... false alarms means something
 # is broken". The bare word fired on a table page, and on a sentence that only talked about this door.
 # The other alternatives above name the destination or the act of pushing themselves, so they stay bare.
+#
+# "live in the house" / "live here" / "live only" names where it is live, and where is the answer to the
+# gate's question: it is the working house, not the shared copy (2026-11-05, my own sentence "it's live in
+# the house now and not yet on a branch" was refused because the branch word sat in the other clause).
 _LIVE = re.compile(
-    r"(?:\b(?:is|are|has|have|had|was|were)|'s)\s+(?:now\s+|been\s+)?live\b", re.IGNORECASE
+    r"(?:\b(?:is|are|has|have|had|was|were)|'s)\s+(?:now\s+|been\s+)?live\b"
+    r"(?!\s+(?:in|on)\s+(?:the|my|this|our)\s+(?:live\s+)?house\b|\s+here\b|\s+only\b)",
+    re.IGNORECASE,
 )
 _ABOUT_GIT_WORK = re.compile(
     r"\b(?:PRs?|pull\s+requests?|branch(?:es)?|drafts?|origin|remote|GitHub|main|commits?"
@@ -132,7 +140,14 @@ _ABOUT_GIT_WORK = re.compile(
 # 2026-10-31 after the gate fired on "Nothing is live yet; I will switch it on tomorrow" ("will" is in the
 # list, but the sentence split on the semicolon put the negation in its own clause).
 _NOT_YET = re.compile(
-    r"\b(will|when|once|if|until|still\s+(?:running|going)|not\s+(?:yet\s+)?landed"
+    # A sentence ABOUT the check, a denial, or a future promise is a mention, not a report (2026-11-05, Dad:
+    # "crying wolf"; Aria's breaks): "the check that asks whether I looked before saying it landed",
+    # "I wasnt saying it reached it", "Never say it landed", "I haven't said it landed", "I'll tell you it landed".
+    r"\b(will|'ll|when|once|if|until|whether|before\s+(?:saying|claiming|telling|writing|calling)"
+    r"|(?:wasn'?t|was\s+not|isn'?t|is\s+not|never|not)\s+(?:saying|claiming)"
+    r"|never\s+(?:say|claim|tell|write|call)"
+    r"|(?:haven'?t|have\s+not|hasn'?t|has\s+not|didn'?t|did\s+not|don'?t|do\s+not)\s+(?:said|say|claimed|claim|told|tell)"
+    r"|still\s+(?:running|going)|not\s+(?:yet\s+)?landed"
     r"|has\s+not\s+landed|nothing\s+(?:\w+\s+)?(?:is|was)\s+(?:\w+\s+)?(?:live|up|out|shipped|deployed)"
     r"|none\s+of\s+(?:\w+\s+){1,3}?(?:is|are|was|were)\s+(?:\w+\s+)?(?:live|up|out|shipped|deployed)"
     r"|(?:is|are|was|were|has|have)\s*(?:not|n't)\s+(?:\w+\s+)?(?:live|up|out|shipped|deployed|pushed|landed)"

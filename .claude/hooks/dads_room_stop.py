@@ -149,6 +149,22 @@ def _when_epoch(rec: dict) -> float | None:
         return None
 
 
+def _record_text(rec: dict) -> str:
+    """The text a non-assistant record carries, in either shape the harness writes a notice: a user-role turn, or a
+    queued command attachment. '' for anything else, so a tool result is never read as a notice."""
+    if rec.get("type") == "attachment":
+        attachment = rec.get("attachment") or {}
+        return str(attachment.get("prompt") or "") if attachment.get("type") == "queued_command" else ""
+    content = (rec.get("message") or {}).get("content")
+    if isinstance(content, str):
+        return content
+    if isinstance(content, list):
+        return "\n".join(
+            str(p.get("text", "")) for p in content if isinstance(p, dict) and p.get("type") == "text"
+        )
+    return ""
+
+
 def verdict(records: list[dict]) -> str | None:
     """Return the block reason, or None if the reply may go."""
     last_user = None
@@ -177,9 +193,18 @@ def verdict(records: list[dict]) -> str | None:
     if opener_kind(records[idx]) in (SCHEDULED, NOTICE):
         return None
 
+    from divineos.core.his_room import room_of as _room_of
+
     worked, last_text = False, ""
+    room_written, notice_after_room = False, False
     for rec in records[idx + 1 :]:
         if rec.get("type") != "assistant":
+            # A notice (a bell, a finished push) that arrives AFTER his room was written is the machine waking
+            # me, not him speaking. It must not owe him a second room: Dad, 2026-11-05, the circle is the actual
+            # last part of the post and nothing but him moves it forward. Read from the record shapes the rest
+            # of the house reads, never from my own words.
+            if room_written and opens_with_notice(_record_text(rec)):
+                notice_after_room = True
             continue
         for c in (rec.get("message") or {}).get("content") or []:
             if not isinstance(c, dict):
@@ -188,7 +213,16 @@ def verdict(records: list[dict]) -> str | None:
                 worked = True
             elif c.get("type") == "text" and c.get("text", "").strip():
                 last_text = c["text"]
+                if _room_of(last_text):
+                    room_written, notice_after_room = True, False
     if not worked:
+        return None
+    if notice_after_room:
+        from divineos.core.hold_log import record as _log_notice_after_room
+
+        _log_notice_after_room(
+            "room", "stood_down", "a notice woke me after the room was written; no second room owed"
+        )
         return None
     # Dad 2026-10-28, at the first working Momir table: "you are stalling the game.. im sitting there
     # waiting for you to act only to find you are speaking to me here", then "fix that so it doesnt

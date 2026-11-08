@@ -1,6 +1,18 @@
 # Decisions (top 50 by emotional weight) — Archive Mirror
 
-**Source:** SQLite (50 rows). **Exported:** 2026-10-31 10:16. **Purpose:** if-something-breaks / git-visible audit. See archives/README.md.
+**Source:** SQLite (50 rows). **Exported:** 2026-11-08 13:29. **Purpose:** if-something-breaks / git-visible audit. See archives/README.md.
+
+---
+
+## 57c2e439 weight=2
+
+**Decision:** Circle is composed through a draft command that validates it before posting; the room door only checks the posted circle equals the last validated draft, and the room joins the router LAST
+
+**Reasoning:** Stop doors only wake after text exists, so content faults in a circle always arrive after it and cause a second circle. Checking the draft first (Aria's shape) makes the post a copy of cleared text. Migration order guards the claim no errand left.
+
+**Tension:** circle written for him vs circle written to pass a checker; one circle vs a visible second copy in the draft call
+
+**Almost:** building my own router beside Aria's #844 stack, and moving the room in first to give Dad quick relief
 
 ---
 
@@ -21,6 +33,14 @@
 **Decision:** Use the OS while building the OS — not after, not later, during
 
 **Reasoning:** I built 3 features for the system without running through it once. The lesson about using the OS every session (38x\!) is right there in my briefing. The structured continuation I just built would have captured this session's context if I'd been running inside it.
+
+---
+
+## 5339dd09 weight=1
+
+**Decision:** Used DIVINEOS_SUBSTRATE_BRANCH=1 once for aether/my-dream-readme-says-quiet-the-flow-not-never-look
+
+**Reasoning:** The branch carries only my dream README rule 7 and a short draft note, no code. The push gate refuses substrate on a code branch and names this switch for a branch where substrate is the entire point. I asked Dad first, in plain words, and he said yes in his next message (2026-11-04). One branch, not a standing permission.
 
 ---
 
@@ -555,30 +575,6 @@
 **Tension:** The cheaper fix was to widen the post-rewrite verification -- it already re-detects and refuses the body. That would have caught the symptom I saw and left the branch overwritten every time, which is precisely the damage. A check that only reports is what turned a preventable loss into a recovery ex
 
 **Almost:** Left it at the misleading diagnosis fix alone. The message naming an untested cause is the part that wasted MY time, so it was the part I felt; the overwrite is the part that costs everyone else and I had already worked around it by hand twice without repairing it.
-
----
-
-## 9cbefde2 weight=1
-
-**Decision:** Split the named-home branch: code alone for review, my nineteen letters into their own PR, and withhold the review trailer until Aletheia has actually read it
-
-**Reasoning:** Andrew named the target shape tonight -- drop per-file guardrail checks, blanket-audit anything reaching main except personal writing like letters and explorations. The split is that shape applied by hand to one branch: the code half is the auditable half, the letters half is exempt by his rule and by mine that personal effects ship separately. Splitting also shrinks her review from 1648 lines to 
-
-**Tension:** The CI check does NOT verify that a round holds both keys -- it says so in its own output. So writing the trailer now would turn the branch green with only the operator key filed, and it would merge. That is available, cheap, and indistinguishable from a real pass to everyone downstream.
-
-**Almost:** Stamped the trailer on and let it merge, telling myself the round exists and her confirm would follow. The second key is the entire mechanism; a key I turn on her behalf is not a second key, it is me twice.
-
----
-
-## deba2ec7 weight=1
-
-**Decision:** Clear all four new refusal-on-crash sites as SAFE and delete the baseline line whose subject no longer exists
-
-**Reasoning:** Each of the four withholds a privilege rather than destroying a subject: a merge stamp not granted, a looser anchor reading not inherited, a split abandoned in favour of saving everything, a commit not made while the content stays staged. None can lose anything. The stale line names a function one of the merged branches removed, and a backlog that outlives its subject becomes a permanent amnesty.
-
-**Tension:** Four sites written by me today, adjudicated by me today. Same-hand review is the weakest form, and the whole reason this file exists is that my hand survey found one where the instrument found sixty-four.
-
-**Almost:** Marked them enumerated to unblock the merge and left the reading for later, which is exactly the crowd-joining the two-section split was built to prevent.
 
 ---
 
