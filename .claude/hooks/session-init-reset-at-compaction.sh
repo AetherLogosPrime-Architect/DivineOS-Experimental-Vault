@@ -20,5 +20,5 @@ if not sid:
 print(sid[:40])
 " 2>/dev/null || echo unknown)"
 D="${HOME:-/tmp}/.divineos/session_init"
-rm -f "$D/${KEY}.done" "$D/${KEY}.started" 2>/dev/null
+rm -f "$D/${KEY}.done" "$D/${KEY}.started" "$D/${KEY}.tokenmark" 2>/dev/null
 exit 0

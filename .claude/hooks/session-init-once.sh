@@ -91,6 +91,20 @@ MARK_STARTED="$MARK_DIR/${SESSION_KEY}.started"
 # after every child has run. "Started but not completed" becomes a state that
 # can be SEEN, and the retry is bounded so a permanently-hanging child still
 # cannot produce the loop the original ordering guarded against.
+# TOKEN LINE (Dad 2026-11-10, soft): past 400k tokens of growth since the last load, clear this
+# session's marker so the roster reruns on THIS prompt, after the turn in progress has finished.
+# Never blocks; an unreadable count changes nothing and writes a liveness line.
+_ctx_py="$(find_divineos_python 2>/dev/null || true)"
+_ctx_tp="$(printf '%s' "$INPUT" | python -c "  # bare-python-by-design: standard library only; reads one JSON field
+import json, sys
+try:
+    print((json.load(sys.stdin).get('transcript_path') or '').strip())
+except Exception:
+    print('')
+" 2>/dev/null || true)"
+if [ -n "$_ctx_py" ] && [ -n "$_ctx_tp" ]; then
+    "$_ctx_py" "$REPO_ROOT/.claude/hooks/context_reload_check.py" "$_ctx_tp" "$MARK_DIR" "$SESSION_KEY" "${HOME:-/tmp}/.divineos/hook-liveness.log" 2>/dev/null || true  # fail-soft: a helper that cannot run must not stop the prompt; the roster then behaves as before
+fi
 [ -f "$MARK" ] && exit 0
 
 mkdir -p "$MARK_DIR" 2>/dev/null || true
