@@ -66,6 +66,8 @@ MemoryLinkageSource = Literal[
     # Moments that changed the relationship and notes about who he is (shared_history and
     # relationship_notes). Added 2026-10-25: the table had zero readers.
     "moment",
+    # The two maps (System Map, Change Map): a card per system and per change. Added 2026-11-10.
+    "map",
 ]
 
 # Tier literal — see §Q4 of the workbench spec.
@@ -248,7 +250,7 @@ def compose_block(prompt: str, transcript_path: str | None = None) -> ComposeBlo
     payloads = retrieve_for_context(prompt, recent or None)
     state = retriever.lane_state()
     seconds = time.perf_counter() - started
-    for problem in ("drawer_error", "embedder_error"):
+    for problem in ("drawer_error", "embedder_error", "map_error"):
         if state.get(problem):
             return ComposeBlock(could_not_run=f"{problem}: {state[problem]}", seconds=seconds)
 

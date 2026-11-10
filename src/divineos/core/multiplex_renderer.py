@@ -41,7 +41,11 @@ from divineos.core.multiplex_voice import gate_render
 # thoughts end, and the residue is named as a content problem.
 PANEL_MIN_CHARS = 80
 PANEL_MAX_CHARS = 600
-TOTAL_ALWAYS_ESSENTIAL_BUDGET_CHARS = 2400
+# Raised 2400 -> 3200 on 2026-11-10 by name, not by loophole: the always-essential cohort sat at 2397 and
+# Dad's instruction that day ("both of these maps need linked directly to your memory and to the briefing,
+# never again should you be unaware of the system you inhabit") adds one panel of about 500 characters.
+# The panel ceiling of 600 each is unchanged.
+TOTAL_ALWAYS_ESSENTIAL_BUDGET_CHARS = 3200
 
 # Visual separator. Thin rule between panels.
 SEPARATOR = "-" * 60

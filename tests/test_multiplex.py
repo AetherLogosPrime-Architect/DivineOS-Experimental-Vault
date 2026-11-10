@@ -72,8 +72,9 @@ def test_eight_always_essentials():
     for ctx in KNOWN_CONTEXTS:
         panels = build_panels(ctx)
         always = [p for p in panels if p.tier == Tier.ALWAYS]
-        assert len(always) == 9, (
-            f"Expected 9 always-essential panels in context {ctx!r}, got {len(always)}. "
+        # 10th: system_i_live_in, 2026-11-10 (Dad: the two maps linked into the briefing).
+        assert len(always) == 10, (
+            f"Expected 10 always-essential panels in context {ctx!r}, got {len(always)}. "
             f"If a panel was intentionally added or removed, update this test."
         )
 
@@ -143,8 +144,9 @@ def test_undersize_panel_violation():
 
 
 def test_budget_violation_fires():
+    # Eight of 450 is 3600, over the 3200 ceiling (raised from 2400 on 2026-11-10 for the maps panel).
     six_big = [
-        Panel(name=str(i), tier=Tier.ALWAYS, content="x" * 450, drill_down="d") for i in range(6)
+        Panel(name=str(i), tier=Tier.ALWAYS, content="x" * 450, drill_down="d") for i in range(8)
     ]
     out = render_multiplex(six_big)
     assert "BUDGET-RULE-VIOLATION" in out

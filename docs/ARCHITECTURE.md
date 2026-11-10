@@ -807,6 +807,7 @@ src/divineos/
     dads_bell_register.py      The bell for Dad, second piece: the register of his open asks, and the shadow check that logs and...
     read_only_shell.py         One public home for "a shell command that only looks".
     own_words_stop.py          The memory link listens to MY words, not only his, when a reply ends.
+    map_cards.py               The two maps, as cards for the memory link and a standing block for the briefing.
 
   analysis/
     _session_types.py          Session analysis type definitions

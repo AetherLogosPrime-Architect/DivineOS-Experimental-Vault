@@ -103,6 +103,13 @@ _SOURCE_THRESHOLDS: dict[str, dict[str, Any]] = {
     # never a wall (Dad: noise is pointless). The floor is a starting value; it is set by the
     # hand-written pairs that must match, not by feel, and moved only by them.
     "moment": {"target_k": 1, "floor": 0.35, "steepness": 0.0},
+    # The two maps (System Map, Change Map), one card per system and per change (2026-11-10, Dad: "never
+    # again should you be unaware of the system you inhabit"). One card at most and a high floor: about
+    # 960 cards join about 6,800 items, so a low floor would be noise; raised or dropped by the live
+    # messages, not by feel.
+    # "cap" is a hard ceiling on how many of this lane's items one answer may carry (live use: four of
+    # five slots were map cards on a real sentence).
+    "map": {"target_k": 1, "floor": 0.45, "steepness": 0.0, "cap": 1},
 }
 
 
@@ -463,6 +470,42 @@ def _load_worklist() -> list[_CachedItem]:
                 path="",
                 filed_at_unix=float(row.get("timestamp") or 0.0),
                 importance_score=0.5,
+                embedding=embedding,
+            )
+        )
+    return items
+
+
+def _load_maps() -> list[_CachedItem]:
+    """The two maps as cards: one per system, one per change (2026-11-10).
+
+    The maps lived only inside two artifact pages, so I was unaware of the system I live in until Dad
+    pointed at them. ``scripts/extract_map_data.py`` writes their data to files; ``core/map_cards`` makes
+    the cards. A map file that cannot be read is recorded in the lane state, never read as an empty map.
+    """
+    from divineos.core import map_cards
+
+    cards: list[map_cards.Card] = []
+    try:
+        cards += map_cards.system_cards(map_cards.load_system())
+        cards += map_cards.change_cards(map_cards.load_change())
+    except map_cards.MapUnreadable as exc:
+        _LANE_STATE["map_error"] = str(exc)
+    items: list[_CachedItem] = []
+    for card in cards:
+        embedding = _embed_text_impl(card.text)
+        if embedding is None:
+            continue
+        items.append(
+            _CachedItem(
+                id=card.id,
+                source="map",
+                tier="topic",
+                title=card.title,
+                content=card.text,
+                path="",
+                filed_at_unix=0.0,
+                importance_score=0.3,
                 embedding=embedding,
             )
         )
@@ -1261,13 +1304,14 @@ def _ensure_cache() -> None:
     if _EMBEDDING_CACHE:
         return
     _DRAWER_ALL = None  # every fresh load rereads the drawer, so vectors warm() just wrote are seen
-    _LANE_STATE.update(missing=0, drawer_error=None)
+    _LANE_STATE.update(missing=0, drawer_error=None, map_error=None)
     _EMBEDDING_CACHE["correction"] = _load_corrections()
     _EMBEDDING_CACHE["knowledge"] = _load_knowledge()
     _EMBEDDING_CACHE["wall"] = _load_wall()
     _EMBEDDING_CACHE["exploration"] = _load_exploration()
     _EMBEDDING_CACHE["letter"] = _load_letters()
     _EMBEDDING_CACHE["worklist"] = _load_worklist()
+    _EMBEDDING_CACHE["map"] = _load_maps()
     _EMBEDDING_CACHE["moment"] = _load_moments()
 
 
@@ -1376,6 +1420,7 @@ def warm(progress: Any = None) -> dict[str, int]:
             _load_letters,
             _load_worklist,
             _load_moments,
+            _load_maps,
         ):
             loader()
     finally:
@@ -1439,7 +1484,7 @@ def _shape_content(
     - knowledge: full if ≤300 words, else snippet + path
     - exploration, letter: snippet + path (long by construction)
     """
-    if source in ("correction", "wall", "moment"):
+    if source in ("correction", "wall", "moment", "map"):
         return "full", raw_content, ""
     if source == "knowledge":
         if len(raw_content.split()) <= 300:
@@ -1530,7 +1575,15 @@ def retrieve_v1(
             )
 
     candidates.sort(key=lambda p: p.composite_rank, reverse=True)
-    return candidates[:TOTAL_INJECTION_CAP]
+    taken: dict[str, int] = {}
+    capped: list[MemoryLinkagePayload] = []
+    for p in candidates:  # best first, so a lane's cap keeps its best items
+        cap = _SOURCE_THRESHOLDS.get(p.source, {}).get("cap")
+        if cap is not None and taken.get(p.source, 0) >= cap:
+            continue
+        taken[p.source] = taken.get(p.source, 0) + 1
+        capped.append(p)
+    return capped[:TOTAL_INJECTION_CAP]
 
 
 # --------------------------------------------------------------------

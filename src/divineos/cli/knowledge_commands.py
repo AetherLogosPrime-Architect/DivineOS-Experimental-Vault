@@ -1603,6 +1603,17 @@ def register(cli: click.Group) -> None:
         if modules_block:
             _safe_echo(modules_block)
 
+        # The two maps (Dad 2026-11-10: "never again should you be unaware of the system you inhabit").
+        # Always printed: a map that cannot be read says so, so silence cannot read as "nothing unplugged".
+        try:
+            from divineos.core.map_cards import briefing_block as _maps_block
+
+            _safe_echo(_maps_block())
+        except Exception as exc:  # noqa: BLE001 - the briefing must still print; the failure is said
+            _safe_echo(
+                f"## THE SYSTEM I LIVE IN: the maps block could not run: {type(exc).__name__}: {exc}"
+            )
+
         # Council invocation balance — closes inward-sycophancy from
         # 2026-04-21 (Andrew: "engaging only with what YOU want to
         # hear"). consultation_log already tracks invocation counts
