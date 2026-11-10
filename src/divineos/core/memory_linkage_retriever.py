@@ -1257,8 +1257,10 @@ def _ensure_cache() -> None:
     the cache initializes to empty and retrieve_v1 returns empty
     without doing embedding work.
     """
+    global _DRAWER_ALL
     if _EMBEDDING_CACHE:
         return
+    _DRAWER_ALL = None  # every fresh load rereads the drawer, so vectors warm() just wrote are seen
     _LANE_STATE.update(missing=0, drawer_error=None)
     _EMBEDDING_CACHE["correction"] = _load_corrections()
     _EMBEDDING_CACHE["knowledge"] = _load_knowledge()
@@ -1283,6 +1285,7 @@ _MODE = "drawer"
 _COLLECTED: list[str] = []
 _LANE_STATE: dict[str, Any] = {"missing": 0, "drawer_error": None, "held_unvectored": 0}
 _COLLECT_PLACEHOLDER: Any = None
+_DRAWER_ALL: dict[str, Any] | None = None  # the whole vector drawer, read once per load
 
 
 def _ensure_model() -> bool:
@@ -1314,12 +1317,18 @@ def _embed_text_impl(text: str) -> Any:
 
     from divineos.core import vector_drawer
 
-    try:
-        vec = vector_drawer.get(text)
-    except sqlite3.Error as exc:
-        _LANE_STATE["drawer_error"] = f"{type(exc).__name__}: {exc}"
-        return None
-    if vec is None:
+    global _DRAWER_ALL
+    if _DRAWER_ALL is None:
+        # One query for the whole drawer per load, then lookups in memory. One query per item
+        # cost 1.3 s of a 2.8 s load and is what crossed the hook's cap on a busy machine.
+        try:
+            _DRAWER_ALL = vector_drawer.all_vectors()
+        except sqlite3.Error as exc:
+            _LANE_STATE["drawer_error"] = f"{type(exc).__name__}: {exc}"
+            _DRAWER_ALL = {}
+            return None
+    vec = _DRAWER_ALL.get(vector_drawer.key(text))
+    if vec is None and not _LANE_STATE["drawer_error"]:
         _LANE_STATE["missing"] += 1
     return vec
 
@@ -1353,7 +1362,7 @@ def warm(progress: Any = None) -> dict[str, int]:
     once full. Runs the real loaders in collect mode so the texts embedded are
     exactly the texts the lane will later look up, byte for byte.
     """
-    global _MODE
+    global _MODE, _DRAWER_ALL
     from divineos.core import vector_drawer
 
     _COLLECTED.clear()
@@ -1374,7 +1383,9 @@ def warm(progress: Any = None) -> dict[str, int]:
     texts = list(_COLLECTED)
     _COLLECTED.clear()
     _EMBEDDING_CACHE.clear()
-    return vector_drawer.fill(texts, progress)
+    filled = vector_drawer.fill(texts, progress)
+    _DRAWER_ALL = None  # the drawer just changed; the in-memory copy would be stale
+    return filled
 
 
 def _cosine(a: Any, b: Any) -> float:

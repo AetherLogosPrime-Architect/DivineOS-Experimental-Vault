@@ -87,6 +87,23 @@ def lookup(texts: Iterable[str]) -> dict[str, Any]:
     return found
 
 
+def all_vectors() -> dict[str, Any]:
+    """Every stored vector in one query, by the drawer's own key.
+
+    The memory link used to ask for each item with its own query: 6,801 of them took 1.3 s in a
+    fresh process, where this one read takes 0.03 s (measured 2026-11-10). Raises sqlite3.Error
+    when the drawer cannot be read; an unreadable drawer must never look like an empty one.
+    """
+    import numpy as np
+
+    conn = _conn()
+    try:
+        rows = conn.execute("SELECT key, vec FROM vectors").fetchall()
+    finally:
+        conn.close()
+    return {k: np.frombuffer(blob, dtype=np.float32) for k, blob in rows}
+
+
 _READER: sqlite3.Connection | None = None
 _READER_PATH: Path | None = None
 
