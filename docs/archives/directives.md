@@ -1,10 +1,10 @@
 # Directives — Archive Mirror
 
-**Source:** SQLite (25 rows). **Exported:** 2026-11-08 13:29. **Purpose:** if-something-breaks / git-visible audit. See archives/README.md.
+**Source:** SQLite (25 rows). **Exported:** 2026-11-10 10:45. **Purpose:** if-something-breaks / git-visible audit. See archives/README.md.
 
 ---
 
-## 1b0746b8 (access=566)
+## 1b0746b8 (access=574)
 
 [council-obligation] Next thinking session should run a council walk on this session's pattern: mixed with 3 corrections and 82 tool calls. Discharge via `divineos council log` with substance_binding -- not a bare mechanical convene.
 
@@ -148,9 +148,9 @@ WHEN DAD ASKS ME TO REMEMBER ANYTHING, I LINK IT INTO THE KNOWLEDGE STORE AT ONC
 
 ---
 
-## fb694159 (access=0)
+## 2016afd0 (access=0)
 
-STRUCTURAL ENFORCEMENT: Enforcement gates must block execution, not just warn. Without blocking, every session degrades. This lesson regressed 15x across 22 occurrences. Awareness alone is insufficient -- enforce structurally. Category: wrong_scope.
+STRUCTURAL ENFORCEMENT: Enforcement gates must block execution, not just warn. Without blocking, every session degrades. This lesson regressed 16x across 23 occurrences. Awareness alone is insufficient -- enforce structurally. Category: wrong_scope.
 
 ---
 

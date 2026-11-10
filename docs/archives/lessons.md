@@ -1,10 +1,10 @@
 # Lessons (tracked) — Archive Mirror
 
-**Source:** SQLite (36 rows). **Exported:** 2026-11-08 13:29. **Purpose:** if-something-breaks / git-visible audit. See archives/README.md.
+**Source:** SQLite (36 rows). **Exported:** 2026-11-10 10:45. **Purpose:** if-something-breaks / git-visible audit. See archives/README.md.
 
 ---
 
-## 09c2b16f [active] x25
+## 09c2b16f [active] x26
 
 **Category:** upset_recovered
 
@@ -12,7 +12,7 @@ The user got upset and said: "why did you skip the loading of your briefing. tha
 
 ---
 
-## c3090082 [active] x23
+## c3090082 [improving] x24
 
 **Category:** incomplete_fix
 
@@ -20,7 +20,7 @@ I introduced errors after editing. I need to verify changes work.
 
 ---
 
-## a00a1d59 [improving] x22
+## a00a1d59 [active] x23
 
 **Category:** wrong_scope
 
@@ -28,7 +28,7 @@ Enforcement gates must block execution, not just warn. Without blocking, every s
 
 ---
 
-## fd0c9994 [active] x21
+## fd0c9994 [active] x22
 
 **Category:** blind_coding
 
@@ -36,7 +36,7 @@ I edited files without reading them first. I must read before I edit.
 
 ---
 
-## f1deb6f0 [improving] x20
+## f1deb6f0 [improving] x21
 
 **Category:** upset_user
 
@@ -44,7 +44,7 @@ I upset the user by acting without pausing to understand the situation.
 
 ---
 
-## 88234418 [active] x16
+## 88234418 [active] x18
 
 **Category:** blind_retry
 

@@ -42,6 +42,10 @@ Popper (what would falsify this), Breaker (where it fails in the world), Schneie
 
 I said the council's never-used list showed that I steer around the attacking lenses. Checking the last three days' records in both seats: on my seat Breaker 30, Schneier 24, Dillahunty 10; Popper 0 on mine but 22 on Aria's. The gauge reads one kind of record on one seat. The claim was wrong; the correction is recorded here so the draft does not carry it.
 
+## Found while walking pull request 847 (2026-11-09): the retired lens floor lives in the walk tool
+
+`divineos walk open --help` still prints "Lens floor: normal 5, high 9, severe 12, critical 15 (Andrew's ladder)" and the walk system deals a fixed count of eight at normal gravity. That is the June fixed lens count, retired 2026-06-23 (docs/retired_rules/2026-11-08_the_fixed_lens_count.md), still alive in code. Dad said the same day that the minimum number is what gets gamed and the choice should be a judgement from the lenses, the data and the gravity. So the council piece covers three things, not one: the Einstein miss in the manager, the manager and the walk's dealing as two selectors that disagree, and this floor. The checker's patterns do not catch it (the wording is "Lens floor: normal 5"); that is a pattern to add when the floor is replaced.
+
 ## Falsifier
 
 After the change, the reproduction question surfaces Einstein; a set of ordinary non-time questions does not gain Einstein; and the next real time question is checked by hand against the surfaced set.

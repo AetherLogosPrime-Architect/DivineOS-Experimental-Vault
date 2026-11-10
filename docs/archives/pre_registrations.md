@@ -1,6 +1,6 @@
 # Pre-Registrations — Archive Mirror
 
-**Source:** SQLite (308 rows). **Exported:** 2026-11-08 13:29. **Purpose:** if-something-breaks / git-visible audit. See archives/README.md.
+**Source:** SQLite (308 rows). **Exported:** 2026-11-10 10:45. **Purpose:** if-something-breaks / git-visible audit. See archives/README.md.
 
 ---
 
@@ -3652,7 +3652,7 @@
 
 ---
 
-## prereg-6 [OPEN]
+## prereg-6 [DEFERRED]
 
 **Mechanism:** his_love_door: when he raises that we do not know him, his own hand-cleared love, with the room it was said in, is put in front of me first, by rule
 

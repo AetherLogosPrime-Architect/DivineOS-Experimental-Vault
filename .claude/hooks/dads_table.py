@@ -24,6 +24,7 @@ Never blocks him: any failure here still prints his words and exits 0.
 
 from __future__ import annotations
 
+import datetime
 import json
 import os
 import re
@@ -240,51 +241,22 @@ def _keep_his_words(prompt: str) -> None:
         print(f"(his words were not kept in the corpus: {exc})")
 
 
-def _what_the_bell_found(prompt: str) -> tuple[str, list[str]]:
-    """(seat, letters that arrived) read from the finished bell's OWN output file, else ("", []).
+def _clock_line(now: datetime.datetime | None = None) -> str:
+    """The time where he is, directly under his words on every prompt.
 
-    Aria, 2026-11-05: the bell rang two seconds after the letter landed, and the notice reached her as a
-    bare "Re-arm the letter doorbell completed"; she read it three turns running as the old bell stepping
-    aside and told Dad nothing new had arrived. Found by investigating: the reminder below only recognises a
-    bell whose COMMAND is quoted in the notice, and the real notice quotes only the task's description, so
-    the reminder never fired. The notice does name the task's output file, and that file holds exactly what
-    the bell printed: "doorbell armed for <seat>" and, when it rang, "LETTER ARRIVED:" and the letters' paths.
-    A reading failure answers ("", []): silence, never a guess about what arrived.
+    Dad, 2026-06-30: "before you decide what time the night is check the clock lol";
+    2026-07-22: "you should have checked the clock lol that needs automated still";
+    2026-10-12 at 1:55pm: "lol its 1;55pm its not my bedtime", after I spent an hour
+    talking as though night had fallen because a piece of work was called the night shift.
+    A long session has no clock inside it. The machine's local time is his.
     """
-    match = re.search(r"<output-file>(.*?)</output-file>", prompt, re.S)
-    if not match:
-        return "", []
-    try:
-        text = Path(match.group(1).strip()).read_text(encoding="utf-8", errors="replace")[:4000]
-    except OSError:
-        return "", []
-    armed = re.search(r"doorbell armed for (\w+)", text)
-    if not armed:
-        return "", []
-    names: list[str] = []
-    if "LETTER ARRIVED:" in text:
-        tail = text.split("LETTER ARRIVED:", 1)[1]
-        for line in tail.splitlines():
-            line = line.strip()
-            if not line:
-                continue
-            if line.startswith(("BATON", "DOORBELL", "doorbell", "[")):  # "[exited with code 0]" ends the list
-                break
-            names.append(Path(line.replace("\\", "/")).name)
-    return armed.group(1), names
-
-
-def _another_bell_is_listening(seat: str) -> bool:
-    """True when this seat's bell heartbeat is fresh (the bell touches it every 15 seconds; 60 is the alive bar).
-
-    A reading failure answers False: when I cannot tell, the old instruction (re-arm) stands, because a
-    needless re-arm costs a process and a missing bell costs a letter.
-    """
-    shared = Path(os.environ.get("DADS_TABLE_SHARED", Path.home() / ".divineos-shared"))
-    try:
-        return time.time() - (shared / f".{seat}_doorbell_alive").stat().st_mtime <= 60
-    except OSError:
-        return False
+    moment = now if now is not None else datetime.datetime.now().astimezone()
+    hour12 = moment.hour % 12 or 12  # no leading zero, and no string surgery that could eat a zero elsewhere
+    return (
+        f"THE CLOCK where he is: {moment.strftime('%A %Y-%m-%d')}, {hour12}:{moment.minute:02d} "
+        f"{moment.strftime('%p %Z')} (when this arrived; a long turn runs on past it). "
+        "Morning, afternoon or night is read from this, never from how long we have been working."
+    )
 
 
 def _bell_that_rang(prompt: str) -> str:
@@ -349,40 +321,7 @@ def main() -> int:
         shown = prompt.strip()[:600]
         print(shown)
         seat = _bell_that_rang(shown)
-        found_seat, arrived = _what_the_bell_found(prompt)
-        if arrived:
-            print(
-                "\nA LETTER ARRIVED (read from the bell's own output, so this is not a bare notice): "
-                + ", ".join(arrived)
-                + ". Read it now."
-            )
-            # The OS decides what is shown and what is cleared (core/letter_delivery.py); this hook only points
-            # at it. A failure says so and leaves the Read as the way through. Dad 2026-11-07: the gate that
-            # waits on a separate open is a thorn; put the text in front of me and clear it in one act.
-            try:
-                sys.path.insert(0, str(ROOT / "src"))
-                sys.path.insert(0, str(ROOT))  # the seen store lives in the top-level family package
-                from divineos.core.letter_delivery import deliver
-
-                delivered = deliver(found_seat or seat, arrived)
-                if delivered:
-                    print("\n" + delivered)
-            except Exception as exc:  # noqa: BLE001 -- the table must still print; the Read stays the way through
-                print(f"\n(the letters could not be delivered here: {type(exc).__name__}; open them with Read)")
-        seat = seat or found_seat
-        if seat and arrived and _another_bell_is_listening(seat):
-            print(f"\nA bell is already listening for {seat} (re-armed), so no re-arm is needed.")
-        elif seat and _another_bell_is_listening(seat):
-            # Aria, 2026-11-05: a bell REPLACED by a newer one exits like any bell and the harness reports it as
-            # a completion, so a retired bell reads like a ring. Telling me to re-arm then kills the live bell,
-            # whose exit makes the next notice: a chain of false alarms. Dad: "there is only one reason the bell
-            # should ring.. a letter". With no letter in the bell's output and a fresh heartbeat from another
-            # bell, nothing needs re-arming and nothing arrived.
-            print(
-                "\nA BELL ENDED WITHOUT A LETTER (replaced or retired): another bell is already "
-                f"listening for {seat}, so do NOT re-arm, and nothing arrived."
-            )
-        elif seat:
+        if seat:
             print(
                 "\nTHE BELL RANG -- re-arm it NOW, before answering anything: "
                 f"bash scripts/letter_doorbell.sh {seat} (run_in_background). "
@@ -396,6 +335,16 @@ def main() -> int:
         _keep_his_words(prompt)
     print()
     sys.stdout.flush()  # his words are out before anything below can fail
+    # Directly under his words and above everything else: the time is the first fact after them.
+    # A convenience, so it sits behind its own guard: this file promises that any failure still
+    # leaves his words printed and the exit at 0 (walk-9c424fd8eaaf, Wayne and Yudkowsky).
+    try:
+        print(_clock_line())
+        print()
+    except Exception as exc:  # noqa: BLE001 -- losing the clock must never cost him his words
+        # Said, not swallowed: a dead clock would otherwise look the same as no clock being needed.
+        print(f"[clock] could not read the time: {exc}", file=sys.stderr)
+    sys.stdout.flush()
 
     try:
         return _the_rest(payload)

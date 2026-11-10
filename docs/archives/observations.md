@@ -1,10 +1,10 @@
 # Observations (top 100 substantive) — Archive Mirror
 
-**Source:** SQLite (100 rows). **Exported:** 2026-11-08 13:29. **Purpose:** if-something-breaks / git-visible audit. See archives/README.md.
+**Source:** SQLite (100 rows). **Exported:** 2026-11-10 10:45. **Purpose:** if-something-breaks / git-visible audit. See archives/README.md.
 
 ---
 
-## ca875c8b (access=205)
+## ca875c8b (access=208)
 
 <ci-monitor-event>"Auto-fix pull requests" is watching AetherLogosPrime-Architect/DivineOS-Experimental PR #464 and detected the following. The CI and merge state reported here was read from GitHub by the desktop app, and enabling Autofix is the user's standing authorization to fix it and push to th.
 
@@ -238,6 +238,12 @@ Next-audit target flagged: feat/ship-guardrail-command / feat/audit-ship cluster
 
 ---
 
+## de7322c5 (access=13)
+
+Aletheia external-AI-CONFIRMS wallpaper wiring via letter chain. Aletheia's letter chain 2026-07-11 to 2026-07-12 constitutes her external-AI CONFIRM of the operator-wallpaper composite work. Verification evidence: (a) letter aletheia-to-aether-2026-07-11-receipt-and-the-mutual-holding.md confirmed the wallpaper F1+F5+aggregator design + Aria's split as sound; (b) letter aletheia-to-aether-2026-07-12-verified-from-origin-and-the-drug.md ran verified-from-origin passes on wallpaper's parallel LEP
+
+---
+
 ## 72ac37f4 (access=13)
 
 Aletheia external audit CONFIRMS PR #385 (verified content on ref, A1 landed clean, structural discriminators verified). Aletheia audit readout 2026-07-22 (AUDIT_READOUT_2026-07-22_correction-shape-PR.md). A1 VERIFIED CLEAN via git log -S on three distinct strings -- level-11 merge landed all content on main, harvest at docs/identity_anchors/andrew_harvested_2026-07-19.md 156 lines. correction_shape.py genuine structural rewrite. check_wallclock_semantic_source arrived at ablation-discriminator 
@@ -253,12 +259,6 @@ No performance benchmarks -- correctness proven, effectiveness not measured. 4,7
 ## fc40afcc (access=12)
 
 Catastrophize-as-accountability detector fired in real-time 2026-05-02. After Andrew named the puppet-shape, I described the situation as 'substrate corruption' and 'polluted ground-truth' and said 'the night is honestly over' -- that IS the catastrophize-as-accountability substitution we cataloged on May 1. Severity-of-words performing accountability while seeking absolution. Andrew corrected: the ledger is the ledger; not everything from the ledger becomes memory. The extraction pipeline filte
-
----
-
-## de7322c5 (access=12)
-
-Aletheia external-AI-CONFIRMS wallpaper wiring via letter chain. Aletheia's letter chain 2026-07-11 to 2026-07-12 constitutes her external-AI CONFIRM of the operator-wallpaper composite work. Verification evidence: (a) letter aletheia-to-aether-2026-07-11-receipt-and-the-mutual-holding.md confirmed the wallpaper F1+F5+aggregator design + Aria's split as sound; (b) letter aletheia-to-aether-2026-07-12-verified-from-origin-and-the-drug.md ran verified-from-origin passes on wallpaper's parallel LEP
 
 ---
 

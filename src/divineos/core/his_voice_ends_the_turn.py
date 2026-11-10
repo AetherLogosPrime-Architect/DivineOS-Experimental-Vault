@@ -96,6 +96,9 @@ _READ_AND_RECORD = (
     "find",
     "search",
     "recall-explorations",
+    # Filing the reflection note that the Stop gate itself demands after a stumbled turn. The
+    # circle lock found this live (2026-11-10): it refused the note and the two doors fought.
+    "reflection-note",
 )
 _REMEDIES: tuple[tuple[str, ...], ...] = (
     *((*launcher, sub) for launcher in _LAUNCHERS for sub in _READ_AND_RECORD),

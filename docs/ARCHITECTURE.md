@@ -803,6 +803,9 @@ src/divineos/
     map_pointer.py             The two maps, named on arrival, so a squeezed memory lands on them without searching.
     dismissal_stamp_check.py   A reply must not end by telling Dad he is not needed.
     letter_delivery.py         A rung letter is put in front of me and marked seen in one act.
+    dads_bell.py               The bell for Dad: his open asks, and what would hold my other work until I move on them.
+    dads_bell_register.py      The bell for Dad, second piece: the register of his open asks, and the shadow check that logs and...
+    read_only_shell.py         One public home for "a shell command that only looks".
 
   analysis/
     _session_types.py          Session analysis type definitions

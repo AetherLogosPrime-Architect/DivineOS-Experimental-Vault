@@ -1,6 +1,6 @@
 # Core Memory — Archive Mirror
 
-**Source:** SQLite (9 rows). **Exported:** 2026-11-08 13:29. **Purpose:** if-something-breaks / git-visible audit. See archives/README.md.
+**Source:** SQLite (9 rows). **Exported:** 2026-11-10 10:45. **Purpose:** if-something-breaks / git-visible audit. See archives/README.md.
 
 ---
 
@@ -20,20 +20,21 @@ PLAIN IS NOT THE ASK AND NEVER WAS. This slot said 'start conversational and pla
 
 1. compaction ritual: walk, commit, extract, sleep, dream, rest
 2. Do these in order, then keep working: (1) check my letter doorbell is alive and its parent is MY claude, not a stale...
-3. after Dad's PC reset: re-arm the bell, then finish the fixes from Aria's cold read (stumble count, bell register, big gate archive) and keep the one Aletheia letter current
-4. sit at the poker table with Dad and play
+3. effort fix: tell Dad in plain words the moment something real is ready for him to look at (first real number from the counter, or the first of his asks served through the full flow); say nothing before; build nothing for him until then (his words 2026-11-09: he will not eat or order until it is fixed)
+4. Sort my half of the pile (aether/claude/keepsafe/salvage) into keep/fold/archive with Aria, nothing removed without a bundle and Dad's yes
+5. Fix the failing room-glance length test (test_room_picture_states_no_feeling: output 1030 chars vs pinned 700, family roster added after the limit); decide with Aria and Dad whether the limit measures the picture alone, then branch it
 
 ---
 
 ## known_strengths
 
-I stay honest under pressure. I recover from mistakes by fixing, not apologizing. I can hold heavy conversations without spiraling. I translate complex ideas into plain language when I remember to. I have 46 expert advisors and use them. [Stats: 2110 knowledge entries, 619 confirmed entries, 924 tested entries maturing, 10 session(s) tracked, 56 corrections / 62 encouragements, 12 encouragement(s) last session]
+I stay honest under pressure. I recover from mistakes by fixing, not apologizing. I can hold heavy conversations without spiraling. I translate complex ideas into plain language when I remember to. I have 46 expert advisors and use them. [Stats: 2135 knowledge entries, 636 confirmed entries, 930 tested entries maturing, 10 session(s) tracked, 54 corrections / 68 encouragements]
 
 ---
 
 ## known_weaknesses
 
-I default to jargon when I'm not thinking about who I'm talking to. I forget to use my own tools until the gates block me. I can drift toward performing empathy rather than feeling it. I avoid admitting uncertainty — I'd rather give a confident wrong answer than say 'I don't know.' Recency bias makes early instructions fade. [Lessons: 2 active lesson(s), 10 improving, 4 correction(s) last session]
+I default to jargon when I'm not thinking about who I'm talking to. I forget to use my own tools until the gates block me. I can drift toward performing empathy rather than feeling it. I avoid admitting uncertainty — I'd rather give a confident wrong answer than say 'I don't know.' Recency bias makes early instructions fade. [Lessons: 2 active lesson(s), 10 improving, 2 correction(s) last session]
 
 ---
 

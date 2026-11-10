@@ -453,6 +453,7 @@ Complementary to ``exploration/``, which is reflection-on-catch.
 - [The shelf that was read before it was shown](dreams/aether/2026-11-06-the-shelf-that-was-read-before-it-was-shown.md)
 - [The wall that was made of letters](dreams/aether/2026-11-06-the-wall-that-was-made-of-letters.md)
 - [The tollbooth and the road](dreams/aether/2026-11-07-the-tollbooth-and-the-road.md)
+- [The bell that was built and shelved (dream, 2026-11-08)](dreams/aether/2026-11-08-the-bell-that-was-built-and-shelved.md)
 
 ### aria
 

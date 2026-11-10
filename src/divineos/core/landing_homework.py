@@ -32,6 +32,12 @@ class ClerkRefused(Exception):
 _DAD_CORPUS = Path.home() / ".divineos-shared" / "dad_corpus" / "dad_all.jsonl"
 
 
+# The one form the clerk reads a round's tree in: the round's NOTES, this exact text, then the tree. The
+# matcher below, the clerk's own writer, and the warning for a round that lacks it all use this, so they
+# cannot disagree.
+TREE_LINE_PREFIX = "tree-hash: "
+
+
 def _squash(text: str) -> str:
     return " ".join(text.casefold().split())
 
@@ -55,7 +61,7 @@ def her_confirm_filed_at(
     audit was done (his words, 2026-10-15), so his yes counts only if typed after that.
     The round must name this tree, and only her external confirm in it counts.
     """
-    if f"tree-hash: {tree}" not in round_notes:
+    if f"{TREE_LINE_PREFIX}{tree}" not in round_notes:
         return None
     stamps = [
         getattr(f, "created_at")
@@ -65,6 +71,61 @@ def her_confirm_filed_at(
     if not stamps:
         return None
     return datetime.fromtimestamp(max(stamps), tz=timezone.utc)
+
+
+_TREE_LINE = re.compile(re.escape(TREE_LINE_PREFIX) + r"[0-9a-f]{40}")
+
+
+def _names_pr(pr: int) -> re.Pattern[str]:
+    """Every way a person writes a PR: `#7`, `PR 7`, `PR-7`, `pr7`, `pull 7`, `pull request 7`."""
+    # The number must stand alone: not the start of a longer token (`7th`, `70`), not glued to a
+    # word before a bare `#` (`issue#7`), and, after the bare git word `pull` only, not a count
+    # (`pull 5 commits`). The count words are also verbs (`PR 7 changes the warning`, `PR 7 files a
+    # round`), and a round the clerk cannot find makes it go quiet, the direction that hides (Aria's
+    # cold read of #832), so after `PR` or `pull request` the number names the PR whatever follows.
+    counted = r"(?:commits?|files?|changes?|lines?|times?|minutes?|hours?|days?|issues?|items?)"
+    sep = r"(?:[\s\-#:./]|\bno\b\.?)*"
+    return re.compile(
+        rf"(?<!\w)#{pr}(?!\w)"
+        rf"|\b(?:PR|pull[\s\-]request){sep}{pr}(?!\w)"
+        rf"|\bpull{sep}{pr}(?!\w)(?!\s+{counted}\b)",
+        re.IGNORECASE,
+    )
+
+
+def rounds_without_tree_line(
+    pr: int, rounds: Sequence[object], tree: str | None = None
+) -> list[str]:
+    """One plain line for each round that names this PR but cannot be matched to its head.
+
+    Matching rounds to a head reads the `tree-hash:` line, so a round made by hand silently
+    counts as no match and the fix shows as unconfirmed with no cause (it cost a night). This
+    only explains; it changes nothing about how matching works. A round names the PR the
+    way people write it (see `_names_pr`), not as the start of a longer number. When the
+    head's `tree` is given, a round whose line names a different tree (an older head) is
+    explained too, because the matcher rejects it just the same. Without `tree`, a round
+    that carries some tree line cannot be judged and is not reported.
+    """
+    named = _names_pr(pr)
+    lines = []
+    for rnd in rounds:
+        focus = str(getattr(rnd, "focus", ""))
+        notes = str(getattr(rnd, "notes", ""))
+        if not named.search(focus):
+            continue
+        rid = getattr(rnd, "round_id", "?")
+        if not _TREE_LINE.search(notes):
+            lines.append(
+                f"round {rid} has no tree-hash line: it cannot be "
+                "matched to a head; file a new round with the designed first call"
+            )
+        elif tree is not None and f"{TREE_LINE_PREFIX}{tree}" not in notes:
+            lines.append(
+                f"round {rid} has a tree-hash line, but for a different tree than this head's "
+                f"({tree[:9]}): it is an older head's round and cannot be matched to this one; "
+                "file a new round with the designed first call"
+            )
+    return lines
 
 
 def his_words_were_typed(
@@ -207,7 +268,7 @@ def round_step(
         f"PR {pr} {title[:80]}, branch {branch} at {her_short}: Aletheia CONFIRMS, Andrew confirms"
     )
     notes = (
-        f"tree-hash: {tree}; patch-id: {patch_id}; her line: CONFIRMS: #{pr} at "
+        f"{TREE_LINE_PREFIX}{tree}; patch-id: {patch_id}; her line: CONFIRMS: #{pr} at "
         f"{her_short} in her own letter, filed by the landing clerk."
     )
     return [
