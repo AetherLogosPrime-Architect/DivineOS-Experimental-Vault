@@ -87,8 +87,20 @@ _LIB_REPO_ROOT_CACHE=""
 # run from outside Git Bash proved it). Only /<drive-letter>/... is rewritten; anything else, including
 # every path on Linux or macOS, comes back as it went in.
 _lib_native_path() {
-  if [[ "$1" =~ ^/([a-zA-Z])/(.*)$ ]]; then
-    printf '%s:/%s' "${BASH_REMATCH[1]^^}" "${BASH_REMATCH[2]}"
+  # Only under a Windows shell (Git Bash reports msys, Cygwin reports cygwin; $OSTYPE is a bash builtin, so
+  # it needs no program on the PATH). On Linux or macOS /w/repo is a real folder, not drive W, and rewriting
+  # it would recreate this very bug the other way round (walk-f2c4452033c0, Popper and Dennett).
+  if [[ "$OSTYPE" == msys* || "$OSTYPE" == cygwin* ]] && [[ "$1" =~ ^/([a-zA-Z])/(.*)$ ]]; then
+    # Uppercase the drive letter without ${var^^} (bash 4 only: a syntax error under macOS's bash 3.2, which
+    # would stop this whole file loading) and without tr (not on a hook's PATH, like cygpath): look the
+    # letter up by its position in the alphabet. An already-uppercase letter is not found and is kept.
+    local _drive="${BASH_REMATCH[1]}" _rest="${BASH_REMATCH[2]}"
+    local _lower=abcdefghijklmnopqrstuvwxyz _upper=ABCDEFGHIJKLMNOPQRSTUVWXYZ
+    local _before="${_lower%%"$_drive"*}"
+    if [ "${#_before}" -lt 26 ]; then
+      _drive="${_upper:${#_before}:1}"
+    fi
+    printf '%s:/%s' "$_drive" "$_rest"
   else
     printf '%s' "$1"
   fi
