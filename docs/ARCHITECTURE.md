@@ -808,6 +808,7 @@ src/divineos/
     read_only_shell.py         One public home for "a shell command that only looks".
     own_words_stop.py          The memory link listens to MY words, not only his, when a reply ends.
     map_cards.py               The two maps, as cards for the memory link and a standing block for the briefing.
+    memory_saved_warm.py       A saved memory is made findable by the house, not by me remembering.
 
   analysis/
     _session_types.py          Session analysis type definitions
