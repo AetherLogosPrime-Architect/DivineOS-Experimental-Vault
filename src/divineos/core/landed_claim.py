@@ -148,8 +148,11 @@ _NOT_YET = re.compile(
     r"|never\s+(?:say|claim|tell|write|call)"
     r"|(?:haven'?t|have\s+not|hasn'?t|has\s+not|didn'?t|did\s+not|don'?t|do\s+not)\s+(?:said|say|claimed|claim|told|tell)"
     r"|still\s+(?:running|going)|not\s+(?:yet\s+)?landed"
-    r"|has\s+not\s+landed|nothing\s+(?:\w+\s+)?(?:is|was)\s+(?:\w+\s+)?(?:live|up|out|shipped|deployed)"
-    r"|none\s+of\s+(?:\w+\s+){1,3}?(?:is|are|was|were)\s+(?:\w+\s+)?(?:live|up|out|shipped|deployed)"
+    # "pushed" and "landed" and "has been" added 2026-11-10: "Nothing is pushed" and "Nothing has been pushed"
+    # held my honest replies three times in a day, because these two patterns knew only live/up/out/shipped/
+    # deployed with "is" or "was".
+    r"|has\s+not\s+landed|nothing\s+(?:\w+\s+)?(?:is|was|has\s+been)\s+(?:\w+\s+)?(?:live|up|out|shipped|deployed|pushed|landed)"
+    r"|none\s+of\s+(?:\w+\s+){1,3}?(?:is|are|was|were|has\s+been|have\s+been)\s+(?:\w+\s+)?(?:live|up|out|shipped|deployed|pushed|landed)"
     r"|(?:is|are|was|were|has|have)\s*(?:not|n't)\s+(?:\w+\s+)?(?:live|up|out|shipped|deployed|pushed|landed)"
     r"|isn't\s+(?:\w+\s+)?(?:live|up|out)|aren't\s+(?:\w+\s+)?(?:live|up|out))\b",
     re.IGNORECASE,
