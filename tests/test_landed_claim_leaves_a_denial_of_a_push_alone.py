@@ -25,6 +25,24 @@ STILL_CLAIMS = [
 ]
 
 
+QUOTED_EXAMPLES = [
+    # 2026-11-10: my own walk notes quoted this as an example of a claim the gate must still refuse,
+    # and the gate refused the reply that held the example.
+    'A way to sneak a false claim through is a sentence like "Nothing stopped it, the fix is pushed."',
+    "The control sentence is `The fix is pushed.` and it must stay a claim.",
+    "He asked what I would say if it landed, and I said “It has been pushed to origin” would be false.",
+]
+
+
+@pytest.mark.parametrize("sentence", QUOTED_EXAMPLES)
+def test_a_sentence_quoted_as_an_example_is_a_mention_not_my_claim(sentence: str) -> None:
+    assert claim_spans(sentence) == (), sentence
+
+
+def test_a_claim_outside_the_quotes_is_still_a_claim() -> None:
+    assert claim_spans('The word "pushed" is in it, and the fix is pushed.') != ()
+
+
 @pytest.mark.parametrize("sentence", DENIALS)
 def test_a_denial_of_a_push_is_not_an_arrival_claim(sentence: str) -> None:
     assert claim_spans(sentence) == (), sentence

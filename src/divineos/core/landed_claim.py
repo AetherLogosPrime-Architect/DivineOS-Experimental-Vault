@@ -221,6 +221,7 @@ def _some_clause_claims(sentence: str, claims_in) -> bool:
 
 def push_turn_spans(text: str) -> tuple[str, ...]:
     """Sentences using an arrival word; only meaningful when this turn ran a push (see assess)."""
+    text = _without_quoted(text)
     found: list[str] = []
     for sentence in re.split(r"(?<=[.!?])\s+|\n", text):
         stripped = sentence.strip()
@@ -248,8 +249,22 @@ class Verdict:
         return bool(self.claimed) and not self.read_the_remote and self.could_not_check is None
 
 
+_QUOTED = re.compile(r'"[^"\n]*"|“[^”\n]*”|`[^`\n]*`')
+
+
+def _without_quoted(text: str) -> str:
+    """The reply with what sits inside double quotes or backticks taken out.
+
+    A sentence I quote as an example is held up for inspection, not said. 2026-11-10: my own walk notes
+    quoted "Nothing stopped it, the fix is pushed" to explain a test, and the gate refused the whole reply
+    as if I had claimed it. Only the quoted span goes; a claim outside the quotes is still read as before.
+    """
+    return _QUOTED.sub(" ", text)
+
+
 def claim_spans(text: str) -> tuple[str, ...]:
     """Arrival claims in the reply, as the sentences carrying them."""
+    text = _without_quoted(text)
     found: list[str] = []
     for sentence in re.split(r"(?<=[.!?])\s+|\n", text):
         stripped = sentence.strip()
