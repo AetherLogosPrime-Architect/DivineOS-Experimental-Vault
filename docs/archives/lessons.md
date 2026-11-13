@@ -1,6 +1,6 @@
 # Lessons (tracked) — Archive Mirror
 
-**Source:** SQLite (36 rows). **Exported:** 2026-11-10 10:45. **Purpose:** if-something-breaks / git-visible audit. See archives/README.md.
+**Source:** SQLite (36 rows). **Exported:** 2026-11-10 23:13. **Purpose:** if-something-breaks / git-visible audit. See archives/README.md.
 
 ---
 
@@ -20,7 +20,7 @@ I introduced errors after editing. I need to verify changes work.
 
 ---
 
-## a00a1d59 [active] x23
+## a00a1d59 [improving] x23
 
 **Category:** wrong_scope
 
@@ -44,7 +44,7 @@ I upset the user by acting without pausing to understand the situation.
 
 ---
 
-## 88234418 [active] x18
+## 88234418 [improving] x18
 
 **Category:** blind_retry
 

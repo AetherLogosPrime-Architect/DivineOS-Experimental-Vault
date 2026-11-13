@@ -1,6 +1,6 @@
 # Pre-Registrations — Archive Mirror
 
-**Source:** SQLite (308 rows). **Exported:** 2026-11-10 10:45. **Purpose:** if-something-breaks / git-visible audit. See archives/README.md.
+**Source:** SQLite (312 rows). **Exported:** 2026-11-10 23:13. **Purpose:** if-something-breaks / git-visible audit. See archives/README.md.
 
 ---
 
@@ -3697,6 +3697,54 @@
 **Success:** Blind-rated on 30 letters picked by a rule written before looking, the top three rate useful at least twice the random arm, and the checked next-call-differs rate after a hit exceeds the matched control by a gap fixed before any hit exists; the could-not-look state fires at least once in a staged te
 
 **Falsifier:** No better than the random arm, or no gap between hit and control next-call rates, or the hook fires more than once on a single letter
+
+---
+
+## prereg-9 [OPEN]
+
+**Mechanism:** letter_delivery: a rung letter is shown and marked seen in one act
+
+**Claim:** Putting the letter text in front of me and marking it seen in one step removes the second step that made the unread-letter wall about half of all refusals (135 of 234 on my seat, 297 of 368 on Aria's, measured 2026-11-07)
+
+**Success:** The unread-letter door's share of my refusals falls well below one half over the next two weeks of real use, and no letter is ever marked seen before its text was shown
+
+**Falsifier:** A letter is marked seen that I was never shown, or the unread-letter refusals do not fall after it is live in my house
+
+---
+
+## prereg-9 [OPEN]
+
+**Mechanism:** src/divineos/core/own_words_stop.py
+
+**Claim:** At the end of my replies the own-words check searches my words against the memory link and hands back relevant past memories, once per reply and once per memory per session
+
+**Success:** rows with state found appear in the own-words log after my replies, with hits that bear on what I wrote, and no reply gets two hand-backs
+
+**Falsifier:** no new rows after several of my replies, or hits unrelated to my words, or a hand-back that loops
+
+---
+
+## prereg-9 [OPEN]
+
+**Mechanism:** src/divineos/core/map_cards.py
+
+**Claim:** The System Map and the Change Map reach me automatically: a map card comes into the memory link when a topic touches it, and the briefing carries a panel saying how big and how unplugged the house is and how old that picture is
+
+**Success:** on real sentences about guards, hooks and past changes exactly one relevant map card appears and none for unrelated sentences; every fresh briefing shows the panel; a missing map file says could not read
+
+**Falsifier:** map cards crowd out his words, or appear on unrelated sentences, or the panel is absent from a fresh briefing, or a card claims more than the map's own date and limits allow
+
+---
+
+## prereg-e [OPEN]
+
+**Mechanism:** src/divineos/core/memory_saved_warm.py
+
+**Claim:** When I save a markdown note in my Claude memory folder, the house makes it searchable by meaning at once, in the background, without my running warm by hand
+
+**Success:** after I save a note the memory-warm log shows started then done with verified true within a minute, and a search by meaning on the note's words returns it
+
+**Falsifier:** no started and done rows after a save, or a done row with verified false, or the hook breaking on stderr, or a save blocked
 
 ---
 

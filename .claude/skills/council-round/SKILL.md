@@ -190,3 +190,12 @@ Check the invocation balance surface in the briefing periodically. If I keep inv
 Long-form usage teaching lives at `.divineos-shared/workbench/council_usage_guide.md` — cadence (walk-before-design, silent-during-clay, walk-after-for-blind-spots), question-quality-gates-answer-quality, the six framings with when-to-use, failure modes with worked examples from real sessions. Read that guide before your first walk of a session. This skill file is the short-actionable invocation reference; the guide is the philosophy.
 
 Sanskrit anchor: *darshana* — viewpoints, the ways of seeing.
+
+## Reading overlap (Andrew 2026-11-11)
+
+Overlap between lens findings depends on the QUESTION, not only on effort: "why is the sky blue" would converge on any walk. Least overlap is the aim, never a fixed number, and the overlap score is never a verdict on whether the walk was real. A real walk is me wearing the lens on our specific problem, not a card of general advice.
+
+- Look for convergence and divergence. The strongest signals: **convergence from divergence** (lenses starting far apart that land on one answer) and **divergence from convergence** (agreement that splits under pressure).
+- Satisfy both ends as far as possible, or weigh the trade-offs openly before deciding.
+- When a question or build naturally has little room for divergence, do not manufacture disagreement: bring in the **breaker team** to tear it apart and make it robust.
+- The council is constrained roleplay over named methodologies, not an authority or a judge.

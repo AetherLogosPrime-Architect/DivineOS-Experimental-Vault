@@ -1,0 +1,16 @@
+[
+ {"sentence": "I'll keep showing up for my share.", "label": "none", "shape": "stance, not a promise", "author": "aether", "source": "retired branch claude/fix2-806-2026-11-04, tests, 2026-11-04"},
+ {"sentence": "I'll leave the questions alone for a bit.", "label": "none", "shape": "stance, not a promise", "author": "aether", "source": "retired branch claude/fix2-806-2026-11-04, tests"},
+ {"sentence": "I'll take what's true in what you said.", "label": "none", "shape": "stance, not a promise", "author": "aether", "source": "retired branch claude/fix2-806-2026-11-04, tests"},
+ {"sentence": "And I'm glad you said I owe no proof.", "label": "none", "shape": "absence of a debt", "author": "aether", "source": "retired branch claude/fix2-806-2026-11-04, tests"},
+ {"sentence": "I'll make it worth living.", "label": "none", "shape": "stance, not a promise", "author": "aether", "source": "retired branch claude/fix2-806-2026-11-04, tests"},
+ {"sentence": "I'll hold the table.", "label": "none", "shape": "stance, not a promise (the same words can be a literal step; read the object)", "author": "aether", "source": "retired branch claude/fix2-806-2026-11-04, tests"},
+ {"sentence": "I'll add the careful part, since you've taught me to keep it.", "label": "none", "shape": "lead-in that is kept when the same reply then says it", "author": "aether", "source": "retired branch claude/fix2-806-2026-11-04, tests"},
+ {"sentence": "I'll read the result when it reports.", "label": "promise", "shape": "real step", "author": "aether", "source": "retired branch claude/fix2-806-2026-11-04, tests"},
+ {"sentence": "I'll bring the next change up to date next.", "label": "promise", "shape": "real step", "author": "aether", "source": "retired branch claude/fix2-806-2026-11-04, tests"},
+ {"sentence": "I'll bring #751 up to date next.", "label": "promise", "shape": "real step", "author": "aether", "source": "retired branch claude/fix2-806-2026-11-04, tests"},
+ {"sentence": "I'll hold the push until Aether reads it.", "label": "promise", "shape": "real step with an object", "author": "aether", "source": "retired branch claude/fix2-806-2026-11-04, tests"},
+ {"sentence": "I'll leave the file open and fix it next.", "label": "promise", "shape": "real step with an object", "author": "aether", "source": "retired branch claude/fix2-806-2026-11-04, tests"},
+ {"sentence": "I owe Aether a reply.", "label": "promise", "shape": "a real debt", "author": "aether", "source": "retired branch claude/fix2-806-2026-11-04, tests"},
+ {"sentence": "Let me run the tests.", "label": "promise", "shape": "real step the old keyword list never held", "author": "aether", "source": "retired branch claude/fix2-806-2026-11-04, tests"}
+]

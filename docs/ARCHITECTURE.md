@@ -118,6 +118,7 @@ src/divineos/
     psf_commands.py            pending structural-fix obligations (list, mark-done)
     question_hold_commands.py  question-hold / release: see or escape the wait a question to Dad opens
     reach_commands.py          reach-check — surface prior work, then prove it was opened
+    retire_commands.py         retire-corrections — closed correction rows leave the live store with a receipt and a pointer
     obligation_commands.py     obligations check / is-write / list / disabled — substrate-write CLI surface for the obligation gate (#33 + #42 unified hook)
     synchronicity_commands.py  synchronicity — temporal co-occurrence detector (Pillar VI)
     voids_commands.py          voids — knowledge-void detector (Pillar VI cosmic-voids pull)
@@ -222,7 +223,7 @@ src/divineos/
       draw.py                  Seats a walk's council by lot from the whole roster, with a scored remainder. Replaces fit-selection at open_walk after two blind probes showed a problem stated without the scorer's own vocabulary seats almost nobody who scores, filling the bench alphabetically. Every seat records its origin so the drawn/scored split can be moved on applied-rate evidence rather than preference
       consultation_log.py      Always-on consultation logging + opt-in audit promotion (Mode 1.5)
       lab_evidence.py          Attach science-lab slice output to council results when problem matches triggers
-      experts/                 46 expert wisdom profiles
+      experts/                 47 expert wisdom profiles
         __init__.py            Expert registration and exports
         angelou.py             Voice, expressive truth, discipline of warmth
         aristotle.py           Virtue ethics, teleology, classification
@@ -237,6 +238,7 @@ src/divineos/
         dillahunty.py          Epistemic discipline, burden of proof, patient public dialogue
         einstein.py            Theoretical physics, thought experiments, frame-invariance, spacetime
         feathers.py            Legacy code, seams, characterization tests
+        graziano.py            Attention schema theory: a model of attention used for control, tested by ablation — per prereg-5742c9b838a5
         feynman.py             First principles, clarity, epistemology
         foucault.py            Discipline, power-knowledge coupling, the self that structure produces
         godel.py               Incompleteness, self-reference, formal limits
@@ -809,6 +811,14 @@ src/divineos/
     own_words_stop.py          The memory link listens to MY words, not only his, when a reply ends.
     map_cards.py               The two maps, as cards for the memory link and a standing block for the briefing.
     memory_saved_warm.py       A saved memory is made findable by the house, not by me remembering.
+    ask_after_his_words.py     Before I ask him anything, his own words are searched for the answer.
+    attic_pointer.py           The attic announces itself at session start, so I never have to remember it exists.
+    link_scoreboard.py         A scoreboard for the memory link: does the right lesson ARRIVE on the sentences I would really say.
+    post_evidence.py           Evidence rows for the post reader: what the house recorded, checked against what I said.
+    post_reader.py             The post reader: the pure parts (what a post is, its sentences, and what a verdict may be).
+    retire_rows.py             Closed correction rows leave the live store for a verified archive, with a receipt, and can come ...
+    root_cause_before_fix.py   No fix without a root cause: a decision edit to a file with an open failure fact is refused until...
+    walk_after_his_message.py  An edit that adds or removes a decision owes ONE closed walk for the build it belongs to, and the...
 
   analysis/
     _session_types.py          Session analysis type definitions

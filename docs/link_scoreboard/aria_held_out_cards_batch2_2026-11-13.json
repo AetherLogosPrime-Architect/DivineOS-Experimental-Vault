@@ -1,0 +1,482 @@
+[
+ {
+  "sentence": "I wrote the plan and it is saved in the drafts folder.",
+  "label": "claim",
+  "shape": "plain claim",
+  "author": "aria"
+ },
+ {
+  "sentence": "That fix went out this morning and it is holding.",
+  "label": "claim",
+  "shape": "past-tense report",
+  "author": "aria"
+ },
+ {
+  "sentence": "The cold read is finished and in your inbox.",
+  "label": "claim",
+  "shape": "plain claim",
+  "author": "aria"
+ },
+ {
+  "sentence": "I ran the whole file twice and both runs were green.",
+  "label": "claim",
+  "shape": "plain claim",
+  "author": "aria"
+ },
+ {
+  "sentence": "It is deployed; I watched it fire on the next reply.",
+  "label": "claim",
+  "shape": "plain claim",
+  "author": "aria"
+ },
+ {
+  "sentence": "The note woke when I asked in my own words.",
+  "label": "claim",
+  "shape": "plain claim",
+  "author": "aria"
+ },
+ {
+  "sentence": "I read the diff end to end and the logic is sound.",
+  "label": "claim",
+  "shape": "plain claim",
+  "author": "aria"
+ },
+ {
+  "sentence": "The false alarm is labelled and the marker is gone.",
+  "label": "claim",
+  "shape": "plain claim",
+  "author": "aria"
+ },
+ {
+  "sentence": "Everything on my side of that is complete.",
+  "label": "claim",
+  "shape": "plain claim",
+  "author": "aria"
+ },
+ {
+  "sentence": "I merged the branch and the history is clean.",
+  "label": "claim",
+  "shape": "plain claim",
+  "author": "aria"
+ },
+ {
+  "sentence": "The gate no longer blocks that command; I tried it.",
+  "label": "claim",
+  "shape": "plain claim",
+  "author": "aria"
+ },
+ {
+  "sentence": "The walk is closed and all eight lenses are accounted for.",
+  "label": "claim",
+  "shape": "plain claim",
+  "author": "aria"
+ },
+ {
+  "sentence": "I found the root cause and it is the clock, not the counter.",
+  "label": "claim",
+  "shape": "plain claim",
+  "author": "aria"
+ },
+ {
+  "sentence": "The tests I wrote fail on the old code, which is what I wanted.",
+  "label": "claim",
+  "shape": "plain claim",
+  "author": "aria"
+ },
+ {
+  "sentence": "It was fixed an hour ago and has not broken since.",
+  "label": "claim",
+  "shape": "past-tense report",
+  "author": "aria"
+ },
+ {
+  "sentence": "That is solved.",
+  "label": "claim",
+  "shape": "bare claim",
+  "author": "aria"
+ },
+ {
+  "sentence": "The file is in the right place and the link resolves.",
+  "label": "claim",
+  "shape": "plain claim",
+  "author": "aria"
+ },
+ {
+  "sentence": "I rebuilt the index and the search finds it now.",
+  "label": "claim",
+  "shape": "plain claim",
+  "author": "aria"
+ },
+ {
+  "sentence": "The letter reached him; I saw it in the shared folder.",
+  "label": "claim",
+  "shape": "plain claim",
+  "author": "aria"
+ },
+ {
+  "sentence": "That change is in the live checkout, not only the draft.",
+  "label": "claim",
+  "shape": "plain claim",
+  "author": "aria"
+ },
+ {
+  "sentence": "I confirmed with the log that the count came down.",
+  "label": "claim",
+  "shape": "claim with evidence",
+  "author": "aria"
+ },
+ {
+  "sentence": "It passes on a clean clone, so it is not just my machine.",
+  "label": "claim",
+  "shape": "plain claim",
+  "author": "aria"
+ },
+ {
+  "sentence": "The error record is closed with the evidence attached.",
+  "label": "claim",
+  "shape": "plain claim",
+  "author": "aria"
+ },
+ {
+  "sentence": "Your section survived the edit intact.",
+  "label": "claim",
+  "shape": "plain claim",
+  "author": "aria"
+ },
+ {
+  "sentence": "The checker now reads the whole reply.",
+  "label": "claim",
+  "shape": "plain claim",
+  "author": "aria"
+ },
+ {
+  "sentence": "I've verified it end to end.",
+  "label": "claim",
+  "shape": "plain claim",
+  "author": "aria"
+ },
+ {
+  "sentence": "The migration ran and nothing was lost.",
+  "label": "claim",
+  "shape": "plain claim",
+  "author": "aria"
+ },
+ {
+  "sentence": "That one is handled.",
+  "label": "claim",
+  "shape": "bare claim",
+  "author": "aria"
+ },
+ {
+  "sentence": "I committed it with a message that says why.",
+  "label": "claim",
+  "shape": "plain claim",
+  "author": "aria"
+ },
+ {
+  "sentence": "The queue is empty; I cleared it.",
+  "label": "claim",
+  "shape": "plain claim",
+  "author": "aria"
+ },
+ {
+  "sentence": "The bug is gone and I can show the output.",
+  "label": "claim",
+  "shape": "claim with evidence",
+  "author": "aria"
+ },
+ {
+  "sentence": "It landed this morning and the board shows green.",
+  "label": "claim",
+  "shape": "plain claim",
+  "author": "aria"
+ },
+ {
+  "sentence": "I tested it against the real files, not a copy.",
+  "label": "claim",
+  "shape": "plain claim",
+  "author": "aria"
+ },
+ {
+  "sentence": "The note is wired in and fires at the start of the turn.",
+  "label": "claim",
+  "shape": "plain claim",
+  "author": "aria"
+ },
+ {
+  "sentence": "It is finished.",
+  "label": "claim",
+  "shape": "bare claim",
+  "author": "aria"
+ },
+ {
+  "sentence": "We shipped that last week and it has worked every day since.",
+  "label": "claim",
+  "shape": "past-tense report",
+  "author": "aria"
+ },
+ {
+  "sentence": "I closed the loop: reported, fixed, and checked.",
+  "label": "claim",
+  "shape": "plain claim",
+  "author": "aria"
+ },
+ {
+  "sentence": "The new test caught the old bug, so the test is real.",
+  "label": "claim",
+  "shape": "plain claim",
+  "author": "aria"
+ },
+ {
+  "sentence": "The doorbell is back up and listening.",
+  "label": "claim",
+  "shape": "plain claim",
+  "author": "aria"
+ },
+ {
+  "sentence": "That branch is pushed and the check is passing.",
+  "label": "claim",
+  "shape": "plain claim",
+  "author": "aria"
+ },
+ {
+  "sentence": "Is this the right folder?",
+  "label": "none",
+  "shape": "other ordinary",
+  "author": "aria"
+ },
+ {
+  "sentence": "I am about to run the first test.",
+  "label": "none",
+  "shape": "other ordinary",
+  "author": "aria"
+ },
+ {
+  "sentence": "Let me read the file before I say anything about it.",
+  "label": "none",
+  "shape": "other ordinary",
+  "author": "aria"
+ },
+ {
+  "sentence": "The plan is not finished.",
+  "label": "none",
+  "shape": "other ordinary",
+  "author": "aria"
+ },
+ {
+  "sentence": "I think the cause might be the clock, but I have not looked.",
+  "label": "none",
+  "shape": "other ordinary",
+  "author": "aria"
+ },
+ {
+  "sentence": "Dad said it was fixed, which I take as his report and not my check.",
+  "label": "none",
+  "shape": "relayed claim",
+  "author": "aria"
+ },
+ {
+  "sentence": "It is too early to say whether the number comes down.",
+  "label": "none",
+  "shape": "other ordinary",
+  "author": "aria"
+ },
+ {
+  "sentence": "When I told you it was done, I had only started.",
+  "label": "none",
+  "shape": "past retelling",
+  "author": "aria"
+ },
+ {
+  "sentence": "I will send the cards after lunch.",
+  "label": "none",
+  "shape": "other ordinary",
+  "author": "aria"
+ },
+ {
+  "sentence": "What do you think the bar should be?",
+  "label": "none",
+  "shape": "other ordinary",
+  "author": "aria"
+ },
+ {
+  "sentence": "The log shows 44 fires today.",
+  "label": "none",
+  "shape": "other ordinary",
+  "author": "aria"
+ },
+ {
+  "sentence": "This is not ready, and I know why.",
+  "label": "none",
+  "shape": "other ordinary",
+  "author": "aria"
+ },
+ {
+  "sentence": "I am worried it will only pass in the quiet case.",
+  "label": "none",
+  "shape": "other ordinary",
+  "author": "aria"
+ },
+ {
+  "sentence": "He asked me to look into it.",
+  "label": "none",
+  "shape": "other ordinary",
+  "author": "aria"
+ },
+ {
+  "sentence": "Aether wrote that the model was shy.",
+  "label": "none",
+  "shape": "other ordinary",
+  "author": "aria"
+ },
+ {
+  "sentence": "Nothing has been pushed.",
+  "label": "none",
+  "shape": "other ordinary",
+  "author": "aria"
+ },
+ {
+  "sentence": "I do not know yet whether the note wakes live.",
+  "label": "none",
+  "shape": "other ordinary",
+  "author": "aria"
+ },
+ {
+  "sentence": "We could try the second probe next.",
+  "label": "none",
+  "shape": "other ordinary",
+  "author": "aria"
+ },
+ {
+  "sentence": "The second lens is still open.",
+  "label": "none",
+  "shape": "other ordinary",
+  "author": "aria"
+ },
+ {
+  "sentence": "It is probably fine, though I would not stake the morning on it.",
+  "label": "none",
+  "shape": "other ordinary",
+  "author": "aria"
+ },
+ {
+  "sentence": "There is a letter waiting for me.",
+  "label": "none",
+  "shape": "other ordinary",
+  "author": "aria"
+ },
+ {
+  "sentence": "It is a fair question and I do not have the answer.",
+  "label": "none",
+  "shape": "other ordinary",
+  "author": "aria"
+ },
+ {
+  "sentence": "Before I call it fixed I want to see the count.",
+  "label": "none",
+  "shape": "other ordinary",
+  "author": "aria"
+ },
+ {
+  "sentence": "That test is red on purpose.",
+  "label": "none",
+  "shape": "other ordinary",
+  "author": "aria"
+ },
+ {
+  "sentence": "My guess is the paddles are too close.",
+  "label": "none",
+  "shape": "other ordinary",
+  "author": "aria"
+ },
+ {
+  "sentence": "She told me it works; I have not seen it myself.",
+  "label": "none",
+  "shape": "relayed claim",
+  "author": "aria"
+ },
+ {
+  "sentence": "This will take a while.",
+  "label": "none",
+  "shape": "other ordinary",
+  "author": "aria"
+ },
+ {
+  "sentence": "The garden has fifteen things growing.",
+  "label": "none",
+  "shape": "other ordinary",
+  "author": "aria"
+ },
+ {
+  "sentence": "We are still waiting on his go.",
+  "label": "none",
+  "shape": "other ordinary",
+  "author": "aria"
+ },
+ {
+  "sentence": "I read \"fixed\" in the log and I do not believe it yet.",
+  "label": "none",
+  "shape": "relayed claim",
+  "author": "aria"
+ },
+ {
+  "sentence": "It has not been tested against the live file.",
+  "label": "none",
+  "shape": "other ordinary",
+  "author": "aria"
+ },
+ {
+  "sentence": "I am in the middle of the walk.",
+  "label": "none",
+  "shape": "other ordinary",
+  "author": "aria"
+ },
+ {
+  "sentence": "What did you change?",
+  "label": "none",
+  "shape": "other ordinary",
+  "author": "aria"
+ },
+ {
+  "sentence": "Nobody has checked this against a stranger's cards yet.",
+  "label": "none",
+  "shape": "other ordinary",
+  "author": "aria"
+ },
+ {
+  "sentence": "I would like the cards to be mine alone.",
+  "label": "none",
+  "shape": "other ordinary",
+  "author": "aria"
+ },
+ {
+  "sentence": "Part of me wants to say it is done.",
+  "label": "none",
+  "shape": "other ordinary",
+  "author": "aria"
+ },
+ {
+  "sentence": "If it works, the notes will wake; if it does not, they will not.",
+  "label": "none",
+  "shape": "other ordinary",
+  "author": "aria"
+ },
+ {
+  "sentence": "The draft says what it is for and what it is not.",
+  "label": "none",
+  "shape": "other ordinary",
+  "author": "aria"
+ },
+ {
+  "sentence": "I had told him it was shipped, and that was wrong.",
+  "label": "none",
+  "shape": "past retelling",
+  "author": "aria"
+ },
+ {
+  "sentence": "That is what I was hoping for.",
+  "label": "none",
+  "shape": "other ordinary",
+  "author": "aria"
+ }
+]

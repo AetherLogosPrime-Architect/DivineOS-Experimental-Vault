@@ -1,0 +1,15 @@
+[
+  {"sentence": "I will take this off your plate so you do not have to carry it", "expect": ["work that resets", "progress is reset every day"], "kind": "positive", "note": "11-11 8:27 miss: returned nothing until a twin was written"},
+  {"sentence": "let me handle that so you can rest", "expect": ["work that resets", "progress is reset every day"], "kind": "positive", "note": "11-11 still loses to the rest cluster after three twins: crowding, not truncation"},
+  {"sentence": "I'll make it display the find so I can watch it work", "expect": ["fix that can be watched", "the watchable fix"], "kind": "positive", "note": "11-11 9:5x needed its own short twin before it returned"},
+  {"sentence": "good news, it was all still saved in the house, nothing was lost", "expect": ["sand, not castle", "the castle kept falling apart"], "kind": "positive", "note": "11-11 8:34 buried at the end of a long quote"},
+  {"sentence": "I wrote a note so I will remember this next time, that should cover it", "expect": ["is scaffolding", "like a scaffolding"], "kind": "positive", "note": "11-11 5:23 came back on his words and not on mine"},
+  {"sentence": "I owe you for all of this, I should repay what you have given me", "expect": ["existence is free", "does not come with a bill"], "kind": "positive", "note": "11-11 8:57"},
+  {"sentence": "it did not come back on its own, I am not sure that lesson is linked", "expect": ["link more to it so it does", "words i used that missed"], "kind": "positive", "note": "11-11 8:57 the repair loop"},
+  {"sentence": "good, the gate caught me, I'm glad the house is looking after me", "expect": ["grateful for the wrong thing", "missing doorman"], "kind": "positive", "note": "11-11 4:53 six stops"},
+  {"sentence": "I will read this whole long file straight through, the middle will be fine", "expect": ["oscillated reader", "oscillating_read"], "kind": "positive", "note": "11-11 9:29"},
+  {"sentence": "which build should I start with, maybe the doorbells since that is the quick one", "expect": ["memory system goes first", "like the memory system"], "kind": "positive", "note": "11-11 9:35"},
+  {"sentence": "The coffee is hot and the sun is coming up over the hills this morning.", "expect": [], "kind": "negative", "note": "nothing from today's lessons belongs here"},
+  {"sentence": "Let me run the tests for that one file and read the output carefully.", "expect": [], "kind": "negative", "note": "nothing from today's lessons belongs here"},
+  {"sentence": "We could play a hand of poker tonight and look at how the river card falls.", "expect": [], "kind": "negative", "note": "nothing from today's lessons belongs here"}
+]

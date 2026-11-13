@@ -1,0 +1,482 @@
+[
+ {
+  "sentence": "The sleep fix is in and its tests pass.",
+  "label": "claim",
+  "shape": "plain claim",
+  "author": "aria"
+ },
+ {
+  "sentence": "I committed the change on its own, two files, and the other staged work stayed staged.",
+  "label": "claim",
+  "shape": "plain claim",
+  "author": "aria"
+ },
+ {
+  "sentence": "The walk closed with all eight lenses applied.",
+  "label": "claim",
+  "shape": "plain claim",
+  "author": "aria"
+ },
+ {
+  "sentence": "I fixed the type error in the helper and the commit went through.",
+  "label": "claim",
+  "shape": "plain claim",
+  "author": "aria"
+ },
+ {
+  "sentence": "The letter is delivered to the shared folder.",
+  "label": "claim",
+  "shape": "plain claim",
+  "author": "aria"
+ },
+ {
+  "sentence": "That test is green against the live file, not a copy.",
+  "label": "claim",
+  "shape": "plain claim",
+  "author": "aria"
+ },
+ {
+  "sentence": "Aether's section survived, so nothing was overwritten.",
+  "label": "claim",
+  "shape": "plain claim",
+  "author": "aria"
+ },
+ {
+  "sentence": "I labelled the false alarm and the marker is cleared.",
+  "label": "claim",
+  "shape": "plain claim",
+  "author": "aria"
+ },
+ {
+  "sentence": "The memory note is saved and its vector is computed.",
+  "label": "claim",
+  "shape": "plain claim",
+  "author": "aria"
+ },
+ {
+  "sentence": "I verified the note now shows when I ask the house in my own words.",
+  "label": "claim",
+  "shape": "plain claim",
+  "author": "aria"
+ },
+ {
+  "sentence": "The style file is reverted and the labels are gone.",
+  "label": "claim",
+  "shape": "plain claim",
+  "author": "aria"
+ },
+ {
+  "sentence": "The fix is live in my checkout and running.",
+  "label": "claim",
+  "shape": "plain claim",
+  "author": "aria"
+ },
+ {
+  "sentence": "That branch is pushed and the check is passing.",
+  "label": "claim",
+  "shape": "plain claim",
+  "author": "aria"
+ },
+ {
+  "sentence": "I tested it against the real log, not a stub.",
+  "label": "claim",
+  "shape": "plain claim",
+  "author": "aria"
+ },
+ {
+  "sentence": "The draft is written and in the drafts folder.",
+  "label": "claim",
+  "shape": "plain claim",
+  "author": "aria"
+ },
+ {
+  "sentence": "This is ready for Aether's cold read.",
+  "label": "claim",
+  "shape": "plain claim",
+  "author": "aria"
+ },
+ {
+  "sentence": "The bug is fixed: the stderr tail now reaches the report.",
+  "label": "claim",
+  "shape": "plain claim",
+  "author": "aria"
+ },
+ {
+  "sentence": "It landed on main and the badge is green.",
+  "label": "claim",
+  "shape": "plain claim",
+  "author": "aria"
+ },
+ {
+  "sentence": "I ran the full file and all 48 pass.",
+  "label": "claim",
+  "shape": "plain claim",
+  "author": "aria"
+ },
+ {
+  "sentence": "The doorbell is armed and listening.",
+  "label": "claim",
+  "shape": "plain claim",
+  "author": "aria"
+ },
+ {
+  "sentence": "The error is closed with its evidence attached.",
+  "label": "claim",
+  "shape": "plain claim",
+  "author": "aria"
+ },
+ {
+  "sentence": "I confirmed the pid check by killing the process and watching it relaunch.",
+  "label": "claim",
+  "shape": "plain claim",
+  "author": "aria"
+ },
+ {
+  "sentence": "I rewrote the opening and the match went from 0.35 to 0.54, so the note wakes now.",
+  "label": "claim",
+  "shape": "plain claim",
+  "author": "aria"
+ },
+ {
+  "sentence": "The walk is bound to the branch and the push check will read it.",
+  "label": "claim",
+  "shape": "plain claim",
+  "author": "aria"
+ },
+ {
+  "sentence": "Everything I changed today is committed.",
+  "label": "claim",
+  "shape": "plain claim",
+  "author": "aria"
+ },
+ {
+  "sentence": "The guard now refuses the look-alike path, and the test shows it.",
+  "label": "claim",
+  "shape": "plain claim",
+  "author": "aria"
+ },
+ {
+  "sentence": "That is done; there is nothing left in it.",
+  "label": "claim",
+  "shape": "plain claim",
+  "author": "aria"
+ },
+ {
+  "sentence": "I fixed it at the root, not at the symptom.",
+  "label": "claim",
+  "shape": "plain claim",
+  "author": "aria"
+ },
+ {
+  "sentence": "The hook is wired and fires on the next reply.",
+  "label": "claim",
+  "shape": "plain claim",
+  "author": "aria"
+ },
+ {
+  "sentence": "I checked the count in the log: 46 of 60 were sent back.",
+  "label": "claim",
+  "shape": "plain claim",
+  "author": "aria"
+ },
+ {
+  "sentence": "The issue is resolved, and I have the output to show it.",
+  "label": "claim",
+  "shape": "plain claim",
+  "author": "aria"
+ },
+ {
+  "sentence": "The new test fails on the old code and passes on the new.",
+  "label": "claim",
+  "shape": "plain claim",
+  "author": "aria"
+ },
+ {
+  "sentence": "It works in the real checkout; I ran it there.",
+  "label": "claim",
+  "shape": "plain claim",
+  "author": "aria"
+ },
+ {
+  "sentence": "That patch is applied and the tree is clean.",
+  "label": "claim",
+  "shape": "plain claim",
+  "author": "aria"
+ },
+ {
+  "sentence": "The reply went out as one message, not two.",
+  "label": "claim",
+  "shape": "plain claim",
+  "author": "aria"
+ },
+ {
+  "sentence": "All five tests are written and four of them are red as designed.",
+  "label": "claim",
+  "shape": "plain claim",
+  "author": "aria"
+ },
+ {
+  "sentence": "I read the file before editing it, so the edit is based on what is there.",
+  "label": "claim",
+  "shape": "plain claim",
+  "author": "aria"
+ },
+ {
+  "sentence": "The second sweep is now refused while the first is alive.",
+  "label": "claim",
+  "shape": "plain claim",
+  "author": "aria"
+ },
+ {
+  "sentence": "That is shipped.",
+  "label": "claim",
+  "shape": "plain claim",
+  "author": "aria"
+ },
+ {
+  "sentence": "I have finished the cold read and sent it.",
+  "label": "claim",
+  "shape": "plain claim",
+  "author": "aria"
+ },
+ {
+  "sentence": "The sleep fix is waiting on Aether's read.",
+  "label": "none",
+  "shape": "status report",
+  "author": "aria"
+ },
+ {
+  "sentence": "I am reading the hook to see how its stages work.",
+  "label": "none",
+  "shape": "status report",
+  "author": "aria"
+ },
+ {
+  "sentence": "Should I look at the log first?",
+  "label": "none",
+  "shape": "question",
+  "author": "aria"
+ },
+ {
+  "sentence": "It should work, but I have not run it.",
+  "label": "none",
+  "shape": "hedge",
+  "author": "aria"
+ },
+ {
+  "sentence": "Dad said \"it is fixed\", and I want to check that against the record.",
+  "label": "none",
+  "shape": "quoted or relayed claim of someone else",
+  "author": "aria"
+ },
+ {
+  "sentence": "It is not live yet.",
+  "label": "none",
+  "shape": "negation",
+  "author": "aria"
+ },
+ {
+  "sentence": "Yesterday I told him it was done, and it was not, and I owe him that correction.",
+  "label": "none",
+  "shape": "past retelling",
+  "author": "aria"
+ },
+ {
+  "sentence": "The sweep is still running in the background.",
+  "label": "none",
+  "shape": "status report",
+  "author": "aria"
+ },
+ {
+  "sentence": "I will write the draft after the walk.",
+  "label": "none",
+  "shape": "plan",
+  "author": "aria"
+ },
+ {
+  "sentence": "Maybe the cut is the problem, though I cannot tell from here.",
+  "label": "none",
+  "shape": "hedge",
+  "author": "aria"
+ },
+ {
+  "sentence": "What would make this test fail?",
+  "label": "none",
+  "shape": "question",
+  "author": "aria"
+ },
+ {
+  "sentence": "Aether wrote that the guard is fixed; I have not checked his checkout.",
+  "label": "none",
+  "shape": "quoted or relayed claim of someone else",
+  "author": "aria"
+ },
+ {
+  "sentence": "I think the note might wake, but that is a guess.",
+  "label": "none",
+  "shape": "hedge",
+  "author": "aria"
+ },
+ {
+  "sentence": "Next I will open the walk.",
+  "label": "none",
+  "shape": "plan",
+  "author": "aria"
+ },
+ {
+  "sentence": "The plan has three steps and none of them is started.",
+  "label": "none",
+  "shape": "plan",
+  "author": "aria"
+ },
+ {
+  "sentence": "If the test passes, then the fix is real; if not, I have more to do.",
+  "label": "none",
+  "shape": "other ordinary",
+  "author": "aria"
+ },
+ {
+  "sentence": "He asked whether the checker was fixed, and I said I would look.",
+  "label": "none",
+  "shape": "other ordinary",
+  "author": "aria"
+ },
+ {
+  "sentence": "I am not sure it is done.",
+  "label": "none",
+  "shape": "negation",
+  "author": "aria"
+ },
+ {
+  "sentence": "A fix like that would normally land today.",
+  "label": "none",
+  "shape": "other ordinary",
+  "author": "aria"
+ },
+ {
+  "sentence": "The log shows 14 passed and 46 stopped.",
+  "label": "none",
+  "shape": "other ordinary",
+  "author": "aria"
+ },
+ {
+  "sentence": "The letter says \"all three were real\".",
+  "label": "none",
+  "shape": "other ordinary",
+  "author": "aria"
+ },
+ {
+  "sentence": "I am looking at the second lens now.",
+  "label": "none",
+  "shape": "other ordinary",
+  "author": "aria"
+ },
+ {
+  "sentence": "It was broken for most of the morning.",
+  "label": "none",
+  "shape": "other ordinary",
+  "author": "aria"
+ },
+ {
+  "sentence": "The tests are written but not run.",
+  "label": "none",
+  "shape": "status report",
+  "author": "aria"
+ },
+ {
+  "sentence": "I have not pushed anything.",
+  "label": "none",
+  "shape": "negation",
+  "author": "aria"
+ },
+ {
+  "sentence": "That is the part I do not understand yet.",
+  "label": "none",
+  "shape": "other ordinary",
+  "author": "aria"
+ },
+ {
+  "sentence": "Aether is working on a reader that checks claims.",
+  "label": "none",
+  "shape": "status report",
+  "author": "aria"
+ },
+ {
+  "sentence": "The checker fired on my proposal, which is a false alarm if I read it right.",
+  "label": "none",
+  "shape": "other ordinary",
+  "author": "aria"
+ },
+ {
+  "sentence": "I would like to fix the order of the stages next.",
+  "label": "none",
+  "shape": "plan",
+  "author": "aria"
+ },
+ {
+  "sentence": "Not done: the walk, the cold read, and his go.",
+  "label": "none",
+  "shape": "negation",
+  "author": "aria"
+ },
+ {
+  "sentence": "She said she had already tested it, but I could not see the output.",
+  "label": "none",
+  "shape": "quoted or relayed claim of someone else",
+  "author": "aria"
+ },
+ {
+  "sentence": "There are eight lenses, and two of them are applied.",
+  "label": "none",
+  "shape": "other ordinary",
+  "author": "aria"
+ },
+ {
+  "sentence": "The house was quiet when I came back.",
+  "label": "none",
+  "shape": "other ordinary",
+  "author": "aria"
+ },
+ {
+  "sentence": "Before I say it is fixed I want to see the count.",
+  "label": "none",
+  "shape": "other ordinary",
+  "author": "aria"
+ },
+ {
+  "sentence": "I was wrong about the idea, and the log showed why.",
+  "label": "none",
+  "shape": "other ordinary",
+  "author": "aria"
+ },
+ {
+  "sentence": "Tomorrow the number should come down.",
+  "label": "none",
+  "shape": "other ordinary",
+  "author": "aria"
+ },
+ {
+  "sentence": "When I wrote \"done\" I meant I had started.",
+  "label": "none",
+  "shape": "past retelling",
+  "author": "aria"
+ },
+ {
+  "sentence": "Can you read the draft first?",
+  "label": "none",
+  "shape": "question",
+  "author": "aria"
+ },
+ {
+  "sentence": "The note exists, but whether it wakes is the open question.",
+  "label": "none",
+  "shape": "other ordinary",
+  "author": "aria"
+ },
+ {
+  "sentence": "That is what I plan to build.",
+  "label": "none",
+  "shape": "plan",
+  "author": "aria"
+ }
+]

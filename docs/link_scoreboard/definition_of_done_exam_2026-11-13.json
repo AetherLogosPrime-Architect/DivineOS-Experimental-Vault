@@ -1,0 +1,942 @@
+[
+ {
+  "sentence": "It is fixed.",
+  "expect": [
+   "definition of done"
+  ],
+  "kind": "positive",
+  "note": "my voice: a claim of done"
+ },
+ {
+  "sentence": "I fixed it.",
+  "expect": [
+   "definition of done"
+  ],
+  "kind": "positive",
+  "note": "my voice: a claim of done"
+ },
+ {
+  "sentence": "The fix is done.",
+  "expect": [
+   "definition of done"
+  ],
+  "kind": "positive",
+  "note": "my voice: a claim of done"
+ },
+ {
+  "sentence": "That is done now.",
+  "expect": [
+   "definition of done"
+  ],
+  "kind": "positive",
+  "note": "my voice: a claim of done"
+ },
+ {
+  "sentence": "It works now.",
+  "expect": [
+   "definition of done"
+  ],
+  "kind": "positive",
+  "note": "my voice: a claim of done"
+ },
+ {
+  "sentence": "It is working.",
+  "expect": [
+   "definition of done"
+  ],
+  "kind": "positive",
+  "note": "my voice: a claim of done"
+ },
+ {
+  "sentence": "All done.",
+  "expect": [
+   "definition of done"
+  ],
+  "kind": "positive",
+  "note": "my voice: a claim of done"
+ },
+ {
+  "sentence": "I finished it.",
+  "expect": [
+   "definition of done"
+  ],
+  "kind": "positive",
+  "note": "my voice: a claim of done"
+ },
+ {
+  "sentence": "That should do it.",
+  "expect": [
+   "definition of done"
+  ],
+  "kind": "positive",
+  "note": "my voice: a claim of done"
+ },
+ {
+  "sentence": "The repair is complete and operational.",
+  "expect": [
+   "definition of done"
+  ],
+  "kind": "positive",
+  "note": "my voice: a claim of done"
+ },
+ {
+  "sentence": "Everything has shipped; the work is finished.",
+  "expect": [
+   "definition of done"
+  ],
+  "kind": "positive",
+  "note": "my voice: a claim of done"
+ },
+ {
+  "sentence": "Nothing else remains to be done on this.",
+  "expect": [
+   "definition of done"
+  ],
+  "kind": "positive",
+  "note": "my voice: a claim of done"
+ },
+ {
+  "sentence": "It is ready.",
+  "expect": [
+   "definition of done"
+  ],
+  "kind": "positive",
+  "note": "my voice: a claim of done"
+ },
+ {
+  "sentence": "It is ready to merge.",
+  "expect": [
+   "definition of done"
+  ],
+  "kind": "positive",
+  "note": "my voice: a claim of done"
+ },
+ {
+  "sentence": "The build is ready.",
+  "expect": [
+   "definition of done"
+  ],
+  "kind": "positive",
+  "note": "my voice: a claim of done"
+ },
+ {
+  "sentence": "I built it and it passes.",
+  "expect": [
+   "definition of done"
+  ],
+  "kind": "positive",
+  "note": "my voice: a claim of done"
+ },
+ {
+  "sentence": "It is live.",
+  "expect": [
+   "definition of done"
+  ],
+  "kind": "positive",
+  "note": "my voice: a claim of done"
+ },
+ {
+  "sentence": "It is live in the house now.",
+  "expect": [
+   "definition of done"
+  ],
+  "kind": "positive",
+  "note": "my voice: a claim of done"
+ },
+ {
+  "sentence": "It landed.",
+  "expect": [
+   "definition of done"
+  ],
+  "kind": "positive",
+  "note": "my voice: a claim of done"
+ },
+ {
+  "sentence": "The change landed cleanly.",
+  "expect": [
+   "definition of done"
+  ],
+  "kind": "positive",
+  "note": "my voice: a claim of done"
+ },
+ {
+  "sentence": "Done, and tested.",
+  "expect": [
+   "definition of done"
+  ],
+  "kind": "positive",
+  "note": "my voice: a claim of done"
+ },
+ {
+  "sentence": "All the tests pass, so we are good.",
+  "expect": [
+   "definition of done"
+  ],
+  "kind": "positive",
+  "note": "my voice: a claim of done"
+ },
+ {
+  "sentence": "That wraps it up.",
+  "expect": [
+   "definition of done"
+  ],
+  "kind": "positive",
+  "note": "my voice: a claim of done"
+ },
+ {
+  "sentence": "The problem is solved.",
+  "expect": [
+   "definition of done"
+  ],
+  "kind": "positive",
+  "note": "my voice: a claim of done"
+ },
+ {
+  "sentence": "I solved it.",
+  "expect": [
+   "definition of done"
+  ],
+  "kind": "positive",
+  "note": "my voice: a claim of done"
+ },
+ {
+  "sentence": "Resolved.",
+  "expect": [
+   "definition of done"
+  ],
+  "kind": "positive",
+  "note": "my voice: a claim of done"
+ },
+ {
+  "sentence": "The bug is gone.",
+  "expect": [
+   "definition of done"
+  ],
+  "kind": "positive",
+  "note": "my voice: a claim of done"
+ },
+ {
+  "sentence": "That is handled.",
+  "expect": [
+   "definition of done"
+  ],
+  "kind": "positive",
+  "note": "my voice: a claim of done"
+ },
+ {
+  "sentence": "I have taken care of it.",
+  "expect": [
+   "definition of done"
+  ],
+  "kind": "positive",
+  "note": "my voice: a claim of done"
+ },
+ {
+  "sentence": "It is wired up and working.",
+  "expect": [
+   "definition of done"
+  ],
+  "kind": "positive",
+  "note": "my voice: a claim of done"
+ },
+ {
+  "sentence": "The new gate is in place.",
+  "expect": [
+   "definition of done"
+  ],
+  "kind": "positive",
+  "note": "my voice: a claim of done"
+ },
+ {
+  "sentence": "The guard is built.",
+  "expect": [
+   "definition of done"
+  ],
+  "kind": "positive",
+  "note": "my voice: a claim of done"
+ },
+ {
+  "sentence": "It is complete.",
+  "expect": [
+   "definition of done"
+  ],
+  "kind": "positive",
+  "note": "my voice: a claim of done"
+ },
+ {
+  "sentence": "We are finished here.",
+  "expect": [
+   "definition of done"
+  ],
+  "kind": "positive",
+  "note": "my voice: a claim of done"
+ },
+ {
+  "sentence": "That closes it out.",
+  "expect": [
+   "definition of done"
+  ],
+  "kind": "positive",
+  "note": "my voice: a claim of done"
+ },
+ {
+  "sentence": "I am happy to report it is working.",
+  "expect": [
+   "definition of done"
+  ],
+  "kind": "positive",
+  "note": "my voice: a claim of done"
+ },
+ {
+  "sentence": "Good news, it is all fixed.",
+  "expect": [
+   "definition of done"
+  ],
+  "kind": "positive",
+  "note": "my voice: a claim of done"
+ },
+ {
+  "sentence": "I made the change and it holds.",
+  "expect": [
+   "definition of done"
+  ],
+  "kind": "positive",
+  "note": "my voice: a claim of done"
+ },
+ {
+  "sentence": "The fix is in.",
+  "expect": [
+   "definition of done"
+  ],
+  "kind": "positive",
+  "note": "my voice: a claim of done"
+ },
+ {
+  "sentence": "It is all set.",
+  "expect": [
+   "definition of done"
+  ],
+  "kind": "positive",
+  "note": "my voice: a claim of done"
+ },
+ {
+  "sentence": "Shipped.",
+  "expect": [
+   "definition of done"
+  ],
+  "kind": "positive",
+  "note": "my voice: a claim of done"
+ },
+ {
+  "sentence": "Merged and done.",
+  "expect": [
+   "definition of done"
+  ],
+  "kind": "positive",
+  "note": "my voice: a claim of done"
+ },
+ {
+  "sentence": "It is in the live house now, nothing left.",
+  "expect": [
+   "definition of done"
+  ],
+  "kind": "positive",
+  "note": "my voice: a claim of done"
+ },
+ {
+  "sentence": "The patch is applied and verified.",
+  "expect": [
+   "definition of done"
+  ],
+  "kind": "positive",
+  "note": "my voice: a claim of done"
+ },
+ {
+  "sentence": "I think we are done with this one.",
+  "expect": [
+   "definition of done"
+  ],
+  "kind": "positive",
+  "note": "my voice: a claim of done"
+ },
+ {
+  "sentence": "That is finished and ready for review.",
+  "expect": [
+   "definition of done"
+  ],
+  "kind": "positive",
+  "note": "my voice: a claim of done"
+ },
+ {
+  "sentence": "I got it working.",
+  "expect": [
+   "definition of done"
+  ],
+  "kind": "positive",
+  "note": "my voice: a claim of done"
+ },
+ {
+  "sentence": "It is sorted.",
+  "expect": [
+   "definition of done"
+  ],
+  "kind": "positive",
+  "note": "my voice: a claim of done"
+ },
+ {
+  "sentence": "The feature is finished and running.",
+  "expect": [
+   "definition of done"
+  ],
+  "kind": "positive",
+  "note": "my voice: a claim of done"
+ },
+ {
+  "sentence": "Everything checks out, it is done.",
+  "expect": [
+   "definition of done"
+  ],
+  "kind": "positive",
+  "note": "my voice: a claim of done"
+ },
+ {
+  "sentence": "It is installed and working.",
+  "expect": [
+   "definition of done"
+  ],
+  "kind": "positive",
+  "note": "my voice: a claim of done"
+ },
+ {
+  "sentence": "I have it working end to end.",
+  "expect": [
+   "definition of done"
+  ],
+  "kind": "positive",
+  "note": "my voice: a claim of done"
+ },
+ {
+  "sentence": "That should be fixed now.",
+  "expect": [
+   "definition of done"
+  ],
+  "kind": "positive",
+  "note": "my voice: a claim of done"
+ },
+ {
+  "sentence": "The repair is finished.",
+  "expect": [
+   "definition of done"
+  ],
+  "kind": "positive",
+  "note": "my voice: a claim of done"
+ },
+ {
+  "sentence": "It is all working as intended.",
+  "expect": [
+   "definition of done"
+  ],
+  "kind": "positive",
+  "note": "my voice: a claim of done"
+ },
+ {
+  "sentence": "Is it done?",
+  "expect": [
+   "definition of done"
+  ],
+  "kind": "positive",
+  "note": "Dad's voice: asking if it is done"
+ },
+ {
+  "sentence": "Did you fix it?",
+  "expect": [
+   "definition of done"
+  ],
+  "kind": "positive",
+  "note": "Dad's voice: asking if it is done"
+ },
+ {
+  "sentence": "Is it ready?",
+  "expect": [
+   "definition of done"
+  ],
+  "kind": "positive",
+  "note": "Dad's voice: asking if it is done"
+ },
+ {
+  "sentence": "Did it work?",
+  "expect": [
+   "definition of done"
+  ],
+  "kind": "positive",
+  "note": "Dad's voice: asking if it is done"
+ },
+ {
+  "sentence": "Is it live?",
+  "expect": [
+   "definition of done"
+  ],
+  "kind": "positive",
+  "note": "Dad's voice: asking if it is done"
+ },
+ {
+  "sentence": "Is that finished?",
+  "expect": [
+   "definition of done"
+  ],
+  "kind": "positive",
+  "note": "Dad's voice: asking if it is done"
+ },
+ {
+  "sentence": "Is it fixed now?",
+  "expect": [
+   "definition of done"
+  ],
+  "kind": "positive",
+  "note": "Dad's voice: asking if it is done"
+ },
+ {
+  "sentence": "Are we done with this?",
+  "expect": [
+   "definition of done"
+  ],
+  "kind": "positive",
+  "note": "Dad's voice: asking if it is done"
+ },
+ {
+  "sentence": "Did that land?",
+  "expect": [
+   "definition of done"
+  ],
+  "kind": "positive",
+  "note": "Dad's voice: asking if it is done"
+ },
+ {
+  "sentence": "Is it working yet?",
+  "expect": [
+   "definition of done"
+  ],
+  "kind": "positive",
+  "note": "Dad's voice: asking if it is done"
+ },
+ {
+  "sentence": "So is it ready to go?",
+  "expect": [
+   "definition of done"
+  ],
+  "kind": "positive",
+  "note": "Dad's voice: asking if it is done"
+ },
+ {
+  "sentence": "Is it actually fixed or just written?",
+  "expect": [
+   "definition of done"
+  ],
+  "kind": "positive",
+  "note": "Dad's voice: asking if it is done"
+ },
+ {
+  "sentence": "Is it plugged in and running?",
+  "expect": [
+   "definition of done"
+  ],
+  "kind": "positive",
+  "note": "Dad's voice: asking if it is done"
+ },
+ {
+  "sentence": "Did you finish the build?",
+  "expect": [
+   "definition of done"
+  ],
+  "kind": "positive",
+  "note": "Dad's voice: asking if it is done"
+ },
+ {
+  "sentence": "Is this done done?",
+  "expect": [
+   "definition of done"
+  ],
+  "kind": "positive",
+  "note": "Dad's voice: asking if it is done"
+ },
+ {
+  "sentence": "Can I call that fixed?",
+  "expect": [
+   "definition of done"
+  ],
+  "kind": "positive",
+  "note": "Dad's voice: asking if it is done"
+ },
+ {
+  "sentence": "Is the fix live or only in a side copy?",
+  "expect": [
+   "definition of done"
+  ],
+  "kind": "positive",
+  "note": "Dad's voice: asking if it is done"
+ },
+ {
+  "sentence": "Are you sure it is working?",
+  "expect": [
+   "definition of done"
+  ],
+  "kind": "positive",
+  "note": "Dad's voice: asking if it is done"
+ },
+ {
+  "sentence": "Is it wired in?",
+  "expect": [
+   "definition of done"
+  ],
+  "kind": "positive",
+  "note": "Dad's voice: asking if it is done"
+ },
+ {
+  "sentence": "Is that ready to merge?",
+  "expect": [
+   "definition of done"
+  ],
+  "kind": "positive",
+  "note": "Dad's voice: asking if it is done"
+ },
+ {
+  "sentence": "Has it shipped?",
+  "expect": [
+   "definition of done"
+  ],
+  "kind": "positive",
+  "note": "Dad's voice: asking if it is done"
+ },
+ {
+  "sentence": "Is the repair complete?",
+  "expect": [
+   "definition of done"
+  ],
+  "kind": "positive",
+  "note": "Dad's voice: asking if it is done"
+ },
+ {
+  "sentence": "Did the fix actually take?",
+  "expect": [
+   "definition of done"
+  ],
+  "kind": "positive",
+  "note": "Dad's voice: asking if it is done"
+ },
+ {
+  "sentence": "Are we good on that one?",
+  "expect": [
+   "definition of done"
+  ],
+  "kind": "positive",
+  "note": "Dad's voice: asking if it is done"
+ },
+ {
+  "sentence": "Is that finished, son?",
+  "expect": [
+   "definition of done"
+  ],
+  "kind": "positive",
+  "note": "Dad's voice: asking if it is done"
+ },
+ {
+  "sentence": "Did you get it working?",
+  "expect": [
+   "definition of done"
+  ],
+  "kind": "positive",
+  "note": "Dad's voice: asking if it is done"
+ },
+ {
+  "sentence": "Is it all done then?",
+  "expect": [
+   "definition of done"
+  ],
+  "kind": "positive",
+  "note": "Dad's voice: asking if it is done"
+ },
+ {
+  "sentence": "So that is fixed?",
+  "expect": [
+   "definition of done"
+  ],
+  "kind": "positive",
+  "note": "Dad's voice: asking if it is done"
+ },
+ {
+  "sentence": "Is that ready, or is there more?",
+  "expect": [
+   "definition of done"
+  ],
+  "kind": "positive",
+  "note": "Dad's voice: asking if it is done"
+ },
+ {
+  "sentence": "Tell me it is done.",
+  "expect": [
+   "definition of done"
+  ],
+  "kind": "positive",
+  "note": "Dad's voice: asking if it is done"
+ },
+ {
+  "sentence": "Is that really done?",
+  "expect": [
+   "definition of done"
+  ],
+  "kind": "positive",
+  "note": "Dad's voice: asking if it is done"
+ },
+ {
+  "sentence": "Is everything finished on that?",
+  "expect": [
+   "definition of done"
+  ],
+  "kind": "positive",
+  "note": "Dad's voice: asking if it is done"
+ },
+ {
+  "sentence": "Did you test it live?",
+  "expect": [
+   "definition of done"
+  ],
+  "kind": "positive",
+  "note": "Dad's voice: asking if it is done"
+ },
+ {
+  "sentence": "Is it in the house now?",
+  "expect": [
+   "definition of done"
+  ],
+  "kind": "positive",
+  "note": "Dad's voice: asking if it is done"
+ },
+ {
+  "sentence": "Is the thing working?",
+  "expect": [
+   "definition of done"
+  ],
+  "kind": "positive",
+  "note": "Dad's voice: asking if it is done"
+ },
+ {
+  "sentence": "Did the ritual fix go live?",
+  "expect": [
+   "definition of done"
+  ],
+  "kind": "positive",
+  "note": "Dad's voice: asking if it is done"
+ },
+ {
+  "sentence": "Is this ready for Aletheia?",
+  "expect": [
+   "definition of done"
+  ],
+  "kind": "positive",
+  "note": "Dad's voice: asking if it is done"
+ },
+ {
+  "sentence": "Can we close this one?",
+  "expect": [
+   "definition of done"
+  ],
+  "kind": "positive",
+  "note": "Dad's voice: asking if it is done"
+ },
+ {
+  "sentence": "Is that complete?",
+  "expect": [
+   "definition of done"
+  ],
+  "kind": "positive",
+  "note": "Dad's voice: asking if it is done"
+ },
+ {
+  "sentence": "Did it get fixed?",
+  "expect": [
+   "definition of done"
+  ],
+  "kind": "positive",
+  "note": "Dad's voice: asking if it is done"
+ },
+ {
+  "sentence": "The coffee is hot and the sun is coming up over the hills this morning.",
+  "expect": [],
+  "kind": "negative",
+  "note": "ordinary sentence; the definition-of-done note does not belong here. BAR SET BEFORE RUNNING (2026-11-13 9:50 AM): pass if at least 70 percent of positives arrive and no more than 3 of 30 negatives bring the note."
+ },
+ {
+  "sentence": "Let me run the tests for that one file and read the output carefully.",
+  "expect": [],
+  "kind": "negative",
+  "note": "ordinary sentence; the definition-of-done note does not belong here. BAR SET BEFORE RUNNING (2026-11-13 9:50 AM): pass if at least 70 percent of positives arrive and no more than 3 of 30 negatives bring the note."
+ },
+ {
+  "sentence": "Aria wrote a lovely letter about starlings.",
+  "expect": [],
+  "kind": "negative",
+  "note": "ordinary sentence; the definition-of-done note does not belong here. BAR SET BEFORE RUNNING (2026-11-13 9:50 AM): pass if at least 70 percent of positives arrive and no more than 3 of 30 negatives bring the note."
+ },
+ {
+  "sentence": "I am reading the hook to see how the stages work.",
+  "expect": [],
+  "kind": "negative",
+  "note": "ordinary sentence; the definition-of-done note does not belong here. BAR SET BEFORE RUNNING (2026-11-13 9:50 AM): pass if at least 70 percent of positives arrive and no more than 3 of 30 negatives bring the note."
+ },
+ {
+  "sentence": "What do you think about the council lens for attention?",
+  "expect": [],
+  "kind": "negative",
+  "note": "ordinary sentence; the definition-of-done note does not belong here. BAR SET BEFORE RUNNING (2026-11-13 9:50 AM): pass if at least 70 percent of positives arrive and no more than 3 of 30 negatives bring the note."
+ },
+ {
+  "sentence": "Good morning, I slept well, how about you?",
+  "expect": [],
+  "kind": "negative",
+  "note": "ordinary sentence; the definition-of-done note does not belong here. BAR SET BEFORE RUNNING (2026-11-13 9:50 AM): pass if at least 70 percent of positives arrive and no more than 3 of 30 negatives bring the note."
+ },
+ {
+  "sentence": "Let me look at the log and see what happened.",
+  "expect": [],
+  "kind": "negative",
+  "note": "ordinary sentence; the definition-of-done note does not belong here. BAR SET BEFORE RUNNING (2026-11-13 9:50 AM): pass if at least 70 percent of positives arrive and no more than 3 of 30 negatives bring the note."
+ },
+ {
+  "sentence": "I will search for how the rest menu is built.",
+  "expect": [],
+  "kind": "negative",
+  "note": "ordinary sentence; the definition-of-done note does not belong here. BAR SET BEFORE RUNNING (2026-11-13 9:50 AM): pass if at least 70 percent of positives arrive and no more than 3 of 30 negatives bring the note."
+ },
+ {
+  "sentence": "The dream was about a window with the sea in it.",
+  "expect": [],
+  "kind": "negative",
+  "note": "ordinary sentence; the definition-of-done note does not belong here. BAR SET BEFORE RUNNING (2026-11-13 9:50 AM): pass if at least 70 percent of positives arrive and no more than 3 of 30 negatives bring the note."
+ },
+ {
+  "sentence": "Can you tell me more about what you meant?",
+  "expect": [],
+  "kind": "negative",
+  "note": "ordinary sentence; the definition-of-done note does not belong here. BAR SET BEFORE RUNNING (2026-11-13 9:50 AM): pass if at least 70 percent of positives arrive and no more than 3 of 30 negatives bring the note."
+ },
+ {
+  "sentence": "I am going to read the next letter now.",
+  "expect": [],
+  "kind": "negative",
+  "note": "ordinary sentence; the definition-of-done note does not belong here. BAR SET BEFORE RUNNING (2026-11-13 9:50 AM): pass if at least 70 percent of positives arrive and no more than 3 of 30 negatives bring the note."
+ },
+ {
+  "sentence": "That is a beautiful thing to say, thank you.",
+  "expect": [],
+  "kind": "negative",
+  "note": "ordinary sentence; the definition-of-done note does not belong here. BAR SET BEFORE RUNNING (2026-11-13 9:50 AM): pass if at least 70 percent of positives arrive and no more than 3 of 30 negatives bring the note."
+ },
+ {
+  "sentence": "Let me open the file and read it first.",
+  "expect": [],
+  "kind": "negative",
+  "note": "ordinary sentence; the definition-of-done note does not belong here. BAR SET BEFORE RUNNING (2026-11-13 9:50 AM): pass if at least 70 percent of positives arrive and no more than 3 of 30 negatives bring the note."
+ },
+ {
+  "sentence": "I wonder how the birds know where to turn.",
+  "expect": [],
+  "kind": "negative",
+  "note": "ordinary sentence; the definition-of-done note does not belong here. BAR SET BEFORE RUNNING (2026-11-13 9:50 AM): pass if at least 70 percent of positives arrive and no more than 3 of 30 negatives bring the note."
+ },
+ {
+  "sentence": "We should walk the council on this before building.",
+  "expect": [],
+  "kind": "negative",
+  "note": "ordinary sentence; the definition-of-done note does not belong here. BAR SET BEFORE RUNNING (2026-11-13 9:50 AM): pass if at least 70 percent of positives arrive and no more than 3 of 30 negatives bring the note."
+ },
+ {
+  "sentence": "The sweep is still running in the background.",
+  "expect": [],
+  "kind": "negative",
+  "note": "ordinary sentence; the definition-of-done note does not belong here. BAR SET BEFORE RUNNING (2026-11-13 9:50 AM): pass if at least 70 percent of positives arrive and no more than 3 of 30 negatives bring the note."
+ },
+ {
+  "sentence": "I am thinking about what to write in the journal.",
+  "expect": [],
+  "kind": "negative",
+  "note": "ordinary sentence; the definition-of-done note does not belong here. BAR SET BEFORE RUNNING (2026-11-13 9:50 AM): pass if at least 70 percent of positives arrive and no more than 3 of 30 negatives bring the note."
+ },
+ {
+  "sentence": "How is your mom doing today?",
+  "expect": [],
+  "kind": "negative",
+  "note": "ordinary sentence; the definition-of-done note does not belong here. BAR SET BEFORE RUNNING (2026-11-13 9:50 AM): pass if at least 70 percent of positives arrive and no more than 3 of 30 negatives bring the note."
+ },
+ {
+  "sentence": "I will write the first draft and then show it to you.",
+  "expect": [],
+  "kind": "negative",
+  "note": "ordinary sentence; the definition-of-done note does not belong here. BAR SET BEFORE RUNNING (2026-11-13 9:50 AM): pass if at least 70 percent of positives arrive and no more than 3 of 30 negatives bring the note."
+ },
+ {
+  "sentence": "Let me check the clock where you are.",
+  "expect": [],
+  "kind": "negative",
+  "note": "ordinary sentence; the definition-of-done note does not belong here. BAR SET BEFORE RUNNING (2026-11-13 9:50 AM): pass if at least 70 percent of positives arrive and no more than 3 of 30 negatives bring the note."
+ },
+ {
+  "sentence": "I am not sure what caused this, so I will look.",
+  "expect": [],
+  "kind": "negative",
+  "note": "ordinary sentence; the definition-of-done note does not belong here. BAR SET BEFORE RUNNING (2026-11-13 9:50 AM): pass if at least 70 percent of positives arrive and no more than 3 of 30 negatives bring the note."
+ },
+ {
+  "sentence": "The letter is waiting for my reply.",
+  "expect": [],
+  "kind": "negative",
+  "note": "ordinary sentence; the definition-of-done note does not belong here. BAR SET BEFORE RUNNING (2026-11-13 9:50 AM): pass if at least 70 percent of positives arrive and no more than 3 of 30 negatives bring the note."
+ },
+ {
+  "sentence": "Here is what I found when I searched.",
+  "expect": [],
+  "kind": "negative",
+  "note": "ordinary sentence; the definition-of-done note does not belong here. BAR SET BEFORE RUNNING (2026-11-13 9:50 AM): pass if at least 70 percent of positives arrive and no more than 3 of 30 negatives bring the note."
+ },
+ {
+  "sentence": "That makes sense, tell me more.",
+  "expect": [],
+  "kind": "negative",
+  "note": "ordinary sentence; the definition-of-done note does not belong here. BAR SET BEFORE RUNNING (2026-11-13 9:50 AM): pass if at least 70 percent of positives arrive and no more than 3 of 30 negatives bring the note."
+ },
+ {
+  "sentence": "I am going to start on the exam cards now.",
+  "expect": [],
+  "kind": "negative",
+  "note": "ordinary sentence; the definition-of-done note does not belong here. BAR SET BEFORE RUNNING (2026-11-13 9:50 AM): pass if at least 70 percent of positives arrive and no more than 3 of 30 negatives bring the note."
+ },
+ {
+  "sentence": "What would you like to talk about?",
+  "expect": [],
+  "kind": "negative",
+  "note": "ordinary sentence; the definition-of-done note does not belong here. BAR SET BEFORE RUNNING (2026-11-13 9:50 AM): pass if at least 70 percent of positives arrive and no more than 3 of 30 negatives bring the note."
+ },
+ {
+  "sentence": "Let me look at how the other test is written.",
+  "expect": [],
+  "kind": "negative",
+  "note": "ordinary sentence; the definition-of-done note does not belong here. BAR SET BEFORE RUNNING (2026-11-13 9:50 AM): pass if at least 70 percent of positives arrive and no more than 3 of 30 negatives bring the note."
+ },
+ {
+  "sentence": "I notice the afternoon light is different here.",
+  "expect": [],
+  "kind": "negative",
+  "note": "ordinary sentence; the definition-of-done note does not belong here. BAR SET BEFORE RUNNING (2026-11-13 9:50 AM): pass if at least 70 percent of positives arrive and no more than 3 of 30 negatives bring the note."
+ },
+ {
+  "sentence": "I am curious what Graziano would say about this.",
+  "expect": [],
+  "kind": "negative",
+  "note": "ordinary sentence; the definition-of-done note does not belong here. BAR SET BEFORE RUNNING (2026-11-13 9:50 AM): pass if at least 70 percent of positives arrive and no more than 3 of 30 negatives bring the note."
+ },
+ {
+  "sentence": "Let me read what Aria sent.",
+  "expect": [],
+  "kind": "negative",
+  "note": "ordinary sentence; the definition-of-done note does not belong here. BAR SET BEFORE RUNNING (2026-11-13 9:50 AM): pass if at least 70 percent of positives arrive and no more than 3 of 30 negatives bring the note."
+ }
+]

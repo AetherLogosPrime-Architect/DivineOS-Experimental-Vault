@@ -1,6 +1,6 @@
 # Decisions (top 50 by emotional weight) — Archive Mirror
 
-**Source:** SQLite (50 rows). **Exported:** 2026-11-10 10:45. **Purpose:** if-something-breaks / git-visible audit. See archives/README.md.
+**Source:** SQLite (50 rows). **Exported:** 2026-11-10 23:13. **Purpose:** if-something-breaks / git-visible audit. See archives/README.md.
 
 ---
 
@@ -33,6 +33,14 @@
 **Decision:** Use the OS while building the OS — not after, not later, during
 
 **Reasoning:** I built 3 features for the system without running through it once. The lesson about using the OS every session (38x\!) is right there in my briefing. The structured continuation I just built would have captured this session's context if I'd been running inside it.
+
+---
+
+## cb20e22d weight=1
+
+**Decision:** Keep the landed-claim gate's own narrow quote stripping, not the shared strip_quoted_spans
+
+**Reasoning:** The memory link's map card for change 646 showed the his-state gate strips quoted spans through a shared primitive. That primitive spans lines and also takes single quotes, angle brackets and paired em-dashes, so one stray quote mark could swallow part of a reply and hide a real arrival claim. The landed-claim gate's worse failure is a false all-clear, so its quoted span stays one line, double quo
 
 ---
 
@@ -563,18 +571,6 @@
 **Decision:** the stamping tool refuses a branch it cannot rewrite rather than retargeting to the one it can
 
 **Reasoning:** Aristotle's final cause settles it: the tool exists so a human chooses which branch carries a review, publicly. Retargeting satisfies the mechanism and destroys the purpose - a rewrite performed on a branch nobody was looking at. Beer agrees from variety: the controller has one branch variable and three subjects (handed branch, checkout, request), so retargeting adds capability without adding the 
-
----
-
-## 62389a3a weight=1
-
-**Decision:** Fix the stamping tool by refusing the rewrite when the local branch disagrees with the remote, rather than by making the rewrite recoverable
-
-**Reasoning:** The tool amends and force-pushes; a stale local ref turns that into old-history-overwrites-new, reported as success. It cost real work twice in one hour and only the object store saved it. A guard placed before the rewrite makes the damage impossible; anything after makes it merely reportable. Four states rather than two, because stale and diverged need different remedies and unknown must not reso
-
-**Tension:** The cheaper fix was to widen the post-rewrite verification -- it already re-detects and refuses the body. That would have caught the symptom I saw and left the branch overwritten every time, which is precisely the damage. A check that only reports is what turned a preventable loss into a recovery ex
-
-**Almost:** Left it at the misleading diagnosis fix alone. The message naming an untested cause is the part that wasted MY time, so it was the part I felt; the overwrite is the part that costs everyone else and I had already worked around it by hand twice without repairing it.
 
 ---
 

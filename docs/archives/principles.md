@@ -2,7 +2,7 @@
 
 Active PRINCIPLE entries from the SQLite knowledge store. Survived deepest-decision-filter test (see docs/principle_categories.md).
 
-**Exported:** 2026-11-10 10:45. Curated: 180. Auto-extracted (source=CORRECTED, lower epistemic standing): 123.
+**Exported:** 2026-11-10 23:13. Curated: 180. Auto-extracted (source=CORRECTED, lower epistemic standing): 123.
 
 ---
 
