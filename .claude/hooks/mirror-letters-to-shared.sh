@@ -42,7 +42,12 @@ SHARED_DIR="$SHARED_ROOT/letters"
 # by a check that only applies to divineos-importing hooks: my change moved this
 # file into a stricter class and its oldest line was the first thing to fail.
 # shellcheck disable=SC1091
-. "$(dirname "$0")/_lib.sh" 2>/dev/null || true  # fail-soft: an unloadable toolbox leaves the resolver undefined and the empty-check below reports it out loud
+# Sourced only when line 10 did not already define the resolver. Sourcing _lib.sh
+# a second time wrote a SECOND timing "start" row with the same pid and no end
+# row for it (2026-11-14: 93 of 186 starts unclosed, exactly half, in one
+# session), which the hang counter read as hangs. The hook was not hanging; it was
+# counting itself twice.
+type find_divineos_python >/dev/null 2>&1 || . "$(dirname "$0")/_lib.sh" 2>/dev/null || true  # fail-soft: an unloadable toolbox leaves the resolver undefined and the empty-check below reports it out loud
 PYTHON_BIN="$(find_divineos_python 2>/dev/null)" || PYTHON_BIN=""  # fail-soft: resolution failure lands as an empty value the checks below can see, never as an aborted hook that drops a letter
 if [ -z "$PYTHON_BIN" ]; then
     echo "  [mirror-letters] NOT RUNNING: no resolvable python, so no letter is mirrored or recorded this turn." >&2

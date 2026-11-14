@@ -99,7 +99,8 @@ divineos goal auto-close 2>/dev/null || true  # fail-soft: this fires on the Bas
 #
 # Fail-open: any error prints nothing.
 # shellcheck disable=SC1091
-source "$REPO_ROOT/.claude/hooks/_lib.sh" 2>/dev/null || exit 0  # fail-soft: without the helper lib there is no way to find the interpreter, and a missing optional notice must never fail a commit that already succeeded
+# Skipped when line 10 already loaded it: a second source writes a second timing "start" with no "end", which the hang counter reads as a hang.
+type find_divineos_python >/dev/null 2>&1 || source "$REPO_ROOT/.claude/hooks/_lib.sh" 2>/dev/null || exit 0  # fail-soft: without the helper lib there is no way to find the interpreter, and a missing optional notice must never fail a commit that already succeeded
 PYTHON_BIN="$(find_divineos_python)" || exit 0  # fail-soft: no usable interpreter means the predicate cannot be evaluated, and guessing would nag wrongly
 
 _GOAL_CHECK=$("$PYTHON_BIN" -c "
