@@ -26,14 +26,23 @@ from pathlib import Path
 from typing import Any
 
 from divineos.core.his_words_door import MIN_SIGNAL_WORDS
+from divineos.core.paths import divineos_home
 
 # The embedder keeps its first 256 tokens, about this many characters. A long reply is searched in two
 # windows (its start and its end) so a reply that turns halfway still gets heard.
 MIN_REPLY_WORDS = max(MIN_SIGNAL_WORDS, 25)
 WINDOW_CHARS = 1000
 MAX_ITEMS = 3
-STATE_FILE = Path.home() / ".divineos" / "own_words_shown.json"
-LOG_FILE = Path.home() / ".divineos" / "own_words_log.jsonl"
+
+
+# The seat's OWN data home, not the shared ~/.divineos: both seats run as one Windows user, so a hardcoded
+# Path.home() put both in one file (Aria 2026-11-14: divineos_home() resolves each seat to its own folder).
+def default_state_file() -> Path:
+    return divineos_home() / "own_words_shown.json"
+
+
+def default_log_file() -> Path:
+    return divineos_home() / "own_words_log.jsonl"
 
 
 def my_words(records: list[dict]) -> str:
@@ -134,11 +143,13 @@ def _log(entry: dict, log_file: Path) -> None:
 def hand_back(
     text: str,
     session_id: str,
-    state_file: Path = STATE_FILE,
-    log_file: Path = LOG_FILE,
+    state_file: Path | None = None,
+    log_file: Path | None = None,
     retrieve=None,
 ) -> tuple[str, str | None]:
     """Return (state, message). state is 'found', 'nothing', 'skipped' or 'could-not-look'."""
+    state_file = state_file or default_state_file()
+    log_file = log_file or default_log_file()
     from divineos.core.his_words_door import NOTICE_PREFIXES
 
     # A line or two of status carries too little meaning to search on (a one-line bell reply brought back

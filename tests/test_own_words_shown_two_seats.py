@@ -45,6 +45,17 @@ def test_a_session_idle_over_a_day_is_dropped_but_a_quiet_one_inside_a_day_is_ke
     assert ow._load_shown("live", state) == {"k3"}
 
 
+def test_the_three_files_live_in_the_seats_own_home_not_the_shared_one() -> None:
+    """Aria 2026-11-14: Path.home()/.divineos put both seats in one file; divineos_home() splits them."""
+    from divineos.core import ask_after_his_words as ask
+    from divineos.core.paths import divineos_home
+
+    home = divineos_home()
+    assert ow.default_state_file().parent == home
+    assert ow.default_log_file().parent == home
+    assert ask.default_log_file().parent == home
+
+
 def test_an_old_format_file_with_plain_lists_still_loads(tmp_path) -> None:
     state = tmp_path / "shown.json"
     state.write_text(json.dumps({"legacy": ["k1", "k2"]}), encoding="utf-8")
