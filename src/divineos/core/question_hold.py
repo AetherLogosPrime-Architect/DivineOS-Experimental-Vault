@@ -169,7 +169,7 @@ def recites_other_seat(reply: str) -> str:
         cards = sorted(BOARD.glob("*.json"))
     except OSError:
         return ""
-    have = {w for w in _flat(reply).split() if len(w) > 3}
+    stretches = _stretches(reply)
     for card in cards:
         if card.name == CARD.name or card.name.endswith(_ANSWERED):
             continue
@@ -178,16 +178,55 @@ def recites_other_seat(reply: str) -> str:
         except (OSError, ValueError):
             continue
         question = state.get("question") if isinstance(state, dict) else None
-        words = {w for w in _flat(str(question or "")).split() if len(w) > 3}
-        if len(words) >= 5 and len(words & have) / len(words) >= 0.6:
-            return (
-                f"THIS REPLY REPEATS {_seat_name(card.stem)}'S QUESTION TO HIM.\n\n"
-                'Dad, 2026-10-08: "i dont need you to repeat Arias questions to me.. i can read '
-                'them when she literally asks me them in her window".\n\n'
-                "Leave it out. His answer will reach both of us on the shared board. Append only "
-                "what was missing; do not re-post the reply."
-            )
+        words = _content_words(str(question or ""))
+        if len(words) < 5:
+            continue
+        # Repeating a question is a property of one stretch of text, never of words that happen
+        # to appear somewhere in a long reply. Measured 2026-11-11: the old whole-reply count
+        # refused a reply because 'that', 'should' and 'there' turned up in different sentences.
+        asked = _tokens(str(question or ""))
+        for stretch in stretches:
+            # The shared words must also run in her order for four words or more. Without that,
+            # one sentence that happens to share 'that', 'the picture' and 'should' with her
+            # question was refused; a copy, even a lightly edited one, always carries a run.
+            if len(words & _content_words(stretch)) / len(words) >= 0.6 and _shares_a_run(
+                asked, _tokens(stretch), 4
+            ):
+                return (
+                    f"THIS REPLY REPEATS {_seat_name(card.stem)}'S QUESTION TO HIM.\n\n"
+                    'Dad, 2026-10-08: "i dont need you to repeat Arias questions to me.. i can '
+                    'read them when she literally asks me them in her window".\n\n'
+                    f'The stretch that matched: "{stretch.strip()[:200]}"\n\n'
+                    "Leave it out. His answer will reach both of us on the shared board. Append "
+                    "only what was missing; do not re-post the reply. If that stretch is not her "
+                    "question, the gate is wrong: say so and file it with reflection-note."
+                )
     return ""
+
+
+def _tokens(text: str) -> list[str]:
+    return re.findall(r"[a-z']+", (text or "").lower())
+
+
+def _shares_a_run(a: list[str], b: list[str], n: int) -> bool:
+    """Do the two token lists share ``n`` consecutive tokens, in the same order."""
+    runs = {tuple(a[i : i + n]) for i in range(len(a) - n + 1)}
+    return any(tuple(b[i : i + n]) in runs for i in range(len(b) - n + 1))
+
+
+def _content_words(text: str) -> set[str]:
+    """Words longer than three letters, lowercased, with punctuation stripped."""
+    return {w for w in re.findall(r"[a-z']+", (text or "").lower()) if len(w) > 3}
+
+
+def _stretches(reply: str) -> list[str]:
+    """Every sentence of the reply, and every pair of adjacent sentences.
+
+    Pairs are there so a copied question broken at a full stop still reads as one stretch.
+    """
+    sentences = [s for s in re.split(r"(?<=[.!?])\s+|\n+", reply or "") if s.strip()]
+    pairs = [f"{a} {b}" for a, b in zip(sentences, sentences[1:])]
+    return sentences + pairs
 
 
 def others_waiting() -> list[str]:
@@ -698,6 +737,10 @@ def release(how: str, reason: str = "", his_words: str = "") -> bool:
     words = " ".join((his_words or "").split())
     if len(words) > 500:
         words = words[:500] + " ..."
+    # The line that puts his answer on the shared board for the other seat. It was in the original
+    # build (ad5844dee) and was lost in a later merge, leaving _post_answered defined and called by
+    # nothing; tests/test_the_fridge_carries_his_answer.py had been red since. Found 2026-11-11.
+    _post_answered(str(state.get("question") or ""), words)
     answer = f"Dad answered: {words}" if words else f"Dad answered ({how})"
     try:
         mine = [a["question_id"] for a in open_asks(limit=200) if _filed_here(a)]

@@ -1187,7 +1187,7 @@ def _last_user_text(payload: dict) -> str:
     nothing to read, which callers must treat as could-not-look rather than as
     he-said-nothing.
     """
-    from divineos.core.his_message import NOTICE, SCHEDULED, opener_kind
+    from divineos.core.his_message import NOTICE, SCHEDULED, continues_a_turn, opener_kind
 
     path = _transcript_file(payload)
     if path is None:
@@ -1199,6 +1199,14 @@ def _last_user_text(payload: dict) -> str:
             for rec in _records(lines):
                 msg = rec.get("message")
                 if not isinstance(msg, dict) or msg.get("role") != "user":
+                    continue
+                # A compaction summary and hook feedback sit in the user role without being him.
+                # The house's one reader of what he said refuses them by the harness's own record
+                # flags (his_message.continues_a_turn), and this second reader never asked. After a
+                # compaction it printed the whole continuation block as "He said:" and refused a
+                # reply for mirroring it (found 2026-11-11, walk-cc28ffd68b62). Asked by the flag on
+                # the record, never by a phrase inside the text.
+                if continues_a_turn(rec):
                     continue
                 content = msg.get("content", [])
                 if isinstance(content, list):

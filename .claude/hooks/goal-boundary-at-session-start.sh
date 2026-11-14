@@ -24,4 +24,7 @@ PY="$(find_divineos_python 2>/dev/null)" || exit 0  # fail-soft: no interpreter 
 # The two maps, named on every start and every compaction (Dad 2026-11-01). The words live in the OS
 # (core/map_pointer.py); this line only asks for them, and prints nothing if the OS cannot be reached.
 "$PY" -c "from divineos.core.map_pointer import pointer; print(pointer())" 2>/dev/null
+# The attic, the same way (Dad 2026-11-11: a pointer I must remember to open is a shelf). The words live in
+# core/attic_pointer.py and say out loud when the receipts cannot be read; this line only asks for them.
+"$PY" -c "from divineos.core.attic_pointer import one_line; print(one_line())" 2>/dev/null
 exit 0

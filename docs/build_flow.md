@@ -44,6 +44,41 @@ Laid out as stations:
 | 8 | **Aletheia audits** | External vantage. Judgment, by a person, not a checker. |
 | 9 | **Merge — or back to work** | Confirmed → main. Not confirmed → return to the loop. |
 
+## Station 5 in three parts, and Aletheia is the VERY LAST step
+
+Added 2026-11-11, from Andrew, after I sent a batch of twelve PRs to Aletheia with stations 4 and 5 unproven.
+At 11:38 PM: *"Aletheia is to be the VERY LAST step before merging, if Aria needs to review stuff that means the
+proper build flow is not being followed"*. At 11:41 PM: *"are any of these wired up? Plugged in? Have been tested
+live and are working in your system? If not they have no business going to Alethiea, so this is something that
+needs fixed and added to the rules"*.
+
+A PR goes to Aletheia only when every station before hers is met. Station 5 is three things, each with its own
+artifact, and **none of them is CI**:
+
+| Part | What it means | The artifact |
+|---|---|---|
+| **Wired** | something that actually runs reaches the new code | a named caller on the PR's own branch (file and line) |
+| **Plugged in** | it is registered where the real loop reaches it | the hook registration, surface or command registration, on the PR's own branch |
+| **Used live** | it ran in the real house, not only in a test file | a `Live:` line in the PR body naming a row the board can FIND (a ledger event id or a log path), strictly newer than the branch's last commit, and the PR's code files content-identical to the live house's at the time of the row |
+
+Read this as "ran in the real loop **at least once**": one invocation is the most the machine can read, and a
+second column counts rows over time so "ran once" and "fires every turn" are not mistaken for each other.
+
+**The substitution to refuse.** A green check, or an audit, answers a smaller question than the one the stations
+ask. The question is: did this run in the real loop, in the system we live in?
+
+**One authority.** The board decides which stations are met. The clerk and any letter to Aletheia READ the board
+and never re-decide. A letter to her that names a PR whose stations are unmet is refused at write time; the way
+past is a recorded bypass with a stated reason, which opens its own root-cause item, never silence.
+
+**Named exceptions.** A docs-only or register-only PR has no live behaviour by nature; it carries a stated
+exception kind, not silence. Zero rows, an unreadable row and a found row are three different answers.
+
+*Status: this section is the rule as words. The enforcement (the board reading the PR's branch, the write-time
+check on letters to Aletheia, the PR template) is designed in
+`docs/drafts/nothing_goes_to_aletheia_until_it_is_wired_plugged_in_and_used_live_draft_2026-11-11.md` and is
+being built; until it lands, this is the rule I hold and not yet one the house holds for me.*
+
 ## The trapped-key rule — nothing that can refuse ships until its key is tried
 
 Added 2026-09-07, after four separate gates refused their own repair in one
@@ -263,3 +298,15 @@ The flow's early stations are the ones with no mechanism, and they are the ones
 that were lost. Building the supplier-side automation for stations 1–6 — the
 rooms opening on their own — is the natural next work, and it is the ID-in-hand
 principle applied at the level of a whole process rather than a single gate.
+
+## When a plan is good enough to start (Dad 2026-11-12: "a standard should be set to be met first before you can declare a plan good enough to start")
+
+Dad's balance: more time planning is better than going back to fix what was not planned for, and you cannot plan for everything, so the plan needs a bar. The bar separates two kinds of unknown: those thinking can settle, and those only contact with the real thing can. Plan to the first kind, then build to learn the second.
+
+A plan is good enough to start when all four are true:
+1. Every question thinking can answer has a written answer (what the data actually holds, read from the real file, not remembered).
+2. Every caller is named with a file and line, or the plan says it does not ship until one exists.
+3. The first test is written and fails for the right reason.
+4. The failure sentence Dad would say if it broke is written in advance, in his words.
+
+Whatever is still unknown is named "only building will tell", and the first small build is aimed at exactly that. If any of the four is missing I am rushing; if all four are done and I am still planning, I am hiding. Status: rule as words until a check enforces it (Dad's own rule: not remembered, structural).

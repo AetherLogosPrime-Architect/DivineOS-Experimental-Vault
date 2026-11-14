@@ -33,10 +33,27 @@ def main() -> int:
     if not text:
         return 0
     state, message = hand_back(text, str(data.get("session_id") or "no-session"))
+    parts = []
     if state == "could-not-look":
         print(f"  [own-words link] COULD NOT LOOK: {message}", file=sys.stderr)
     elif message:
-        print(json.dumps({"decision": "block", "reason": message}))
+        parts.append(message)
+    # The question already reached him (Stop fires after streaming), so a find is said aloud in the same
+    # block: I take the question back with his answer and he never answers it twice. Before 2026-11-11 the
+    # find went only to a log nothing read (a shelf). Guarded on its own so a crash here cannot silence
+    # the link above (walk-719cf0a87a36, Taleb).
+    try:
+        from divineos.core.ask_after_his_words import check as ask_after_his_words
+
+        q_state, q_message = ask_after_his_words(text)
+    except Exception as exc:  # loud, and the link above still speaks
+        q_state, q_message = "could-not-look", f"{type(exc).__name__}: {exc}"
+    if q_state == "could-not-look":
+        print(f"  [ask-after-his-words] COULD NOT LOOK: {q_message}", file=sys.stderr)
+    elif q_state == "found" and q_message:
+        parts.append(q_message)
+    if parts:
+        print(json.dumps({"decision": "block", "reason": "\n\n".join(parts)}))
     return 0
 
 

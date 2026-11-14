@@ -176,6 +176,25 @@ def _liveness_is_signal(row: dict[str, Any]) -> bool:
     return str(row.get("reason") or "") not in _HEARTBEAT_REASONS
 
 
+# The router's firing log writes one row per door per dispatch, and three quarters of them say nothing-to-say. Those
+# fold to a tally; every other state is signal and is never dropped, because the root-cause check finds an open
+# refusal by reading this log (walk-4d4e6d6a08b9).
+_QUIET_STATES: frozenset[str] = frozenset({"nothing-to-say", "none"})
+
+
+def _fold_fires(row: dict[str, Any], roster: dict[str, Any]) -> None:
+    """Per-door, per-state tallies. Every row is counted, signal rows included, so the tally is the whole story."""
+    name = str(row.get("surface") or "unknown")
+    state = str(row.get("state") or "unknown")
+    entry = roster.setdefault(name, {})
+    entry[state] = int(entry.get(state, 0)) + 1
+
+
+def _fires_is_signal(row: dict[str, Any]) -> bool:
+    """Keep every row unless it says nothing happened. A row with no state is kept: unclassified is signal."""
+    return str(row.get("state") or "") not in _QUIET_STATES
+
+
 @dataclass(frozen=True)
 class LogPolicy:
     """How one named log is bounded, and what its rows fold into."""
@@ -216,6 +235,12 @@ POLICIES: tuple[LogPolicy, ...] = (
             "this surface ran four hundred times and emitted twice, which is the question "
             "that was unanswerable before it existed"
         ),
+    ),
+    LogPolicy(
+        filename="hook_fires.jsonl",
+        fold=_fold_fires,
+        keep_if=_fires_is_signal,
+        note="quiet doors fold to a tally; a refusal or error row is never dropped, the root-cause check reads them",
     ),
     LogPolicy(
         filename="retrieval_tally.jsonl",

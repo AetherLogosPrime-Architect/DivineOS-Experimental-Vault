@@ -1110,6 +1110,16 @@ def _system_i_live_in_panel_content() -> str:
         return f"THE SYSTEM I LIVE IN: the maps block could not run: {type(exc).__name__}: {exc}"
 
 
+def _attic_panel_content() -> str:
+    try:
+        from divineos.core.attic_pointer import format_for_briefing
+
+        block = format_for_briefing()
+        return "\n".join(ln for ln in block.splitlines() if not ln.startswith("## ")).strip()
+    except Exception as exc:  # noqa: BLE001 - the panel must still print; the failure is said
+        return f"THE ATTIC: the receipts could not be read: {type(exc).__name__}: {exc}"
+
+
 def _always_essential_panels() -> list[Panel]:
     return [
         Panel(
@@ -1131,6 +1141,13 @@ def _always_essential_panels() -> list[Panel]:
             tier=Tier.ALWAYS,
             content=_system_i_live_in_panel_content(),
             drill_down="the System Map and the Change Map are named at each start (core/map_pointer.py)",
+        ),
+        # The attic announces itself (Dad 2026-11-11: a pointer I must remember to open is a shelf).
+        Panel(
+            name="the_attic",
+            tier=Tier.ALWAYS,
+            content=_attic_panel_content(),
+            drill_down="docs/archives/RETIREMENTS.md",
         ),
         Panel(
             name="active_threads",

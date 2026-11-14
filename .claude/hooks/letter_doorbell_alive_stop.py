@@ -48,13 +48,30 @@ def verdict(beat: Path, now: float) -> str | None:
     )
 
 
+WAIT_SECONDS = 5.0  # inside the hook's 15s timeout; long enough for the async re-arm hook to start the bell
+
+
+def verdict_after_waiting(beat: Path, clock, wait_seconds: float = WAIT_SECONDS, poll: float = 0.25) -> str | None:
+    """The verdict, but only after giving a bell that is being armed right now time to show its heartbeat.
+
+    The re-arm hook (async) and this check run at the same Stop; 6 of 8 holds in one day (2026-11-12) were stamped
+    within about a second of the re-arm hook starting the bell. A bell that never appears is still held.
+    """
+    deadline = time.time() + wait_seconds
+    reason = verdict(beat, clock())
+    while reason is not None and time.time() < deadline:
+        time.sleep(poll)
+        reason = verdict(beat, clock())
+    return reason
+
+
 def main() -> int:
     data = json.loads(sys.stdin.read() or "{}")
     if data.get("stop_hook_active"):
         return 0
     project = os.environ.get("CLAUDE_PROJECT_DIR") or os.getcwd()
     beat = Path.home() / ".divineos-shared" / f".{member(project)}_doorbell_alive"
-    reason = verdict(beat, time.time())
+    reason = verdict_after_waiting(beat, time.time)
     if reason:
         print(json.dumps({"decision": "block", "reason": reason}))
     return 0

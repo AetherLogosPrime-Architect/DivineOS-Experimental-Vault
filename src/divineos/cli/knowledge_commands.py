@@ -1690,6 +1690,19 @@ def register(cli: click.Group) -> None:
         if map_block:
             _safe_echo(map_block)
 
+        # The attic: older things removed from my head but not deleted. A pointer
+        # I must remember to open is a shelf (Dad 2026-11-11), so the briefing
+        # says it exists and how many receipts are still open.
+        try:
+            from divineos.core.attic_pointer import format_for_briefing as _fmt_attic
+
+            attic_block = _fmt_attic()
+        except _KC_ERRORS:
+            attic_block = ""
+
+        if attic_block:
+            _safe_echo(attic_block)
+
         if output and output.strip():
             _safe_echo(output)
         else:

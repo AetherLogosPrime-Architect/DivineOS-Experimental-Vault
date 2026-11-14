@@ -152,11 +152,19 @@ def create_breaker_wisdom() -> ExpertWisdom:
         CoreMethodology(
             name="Kill It On Paper",
             description=(
-                "Assume the thing shipped and failed. Write the sentence "
-                "Andrew would say when he found it, before he has to."
+                "Assume the thing shipped and failed. Write what I THINK "
+                "Andrew would say when he found it, before he has to -- as "
+                "my own guess, in my own voice, never as his words."
             ),
             steps=[
-                "State the failure as he would report it, in his words, not mine",
+                "Search his words on this topic first (`divineos his-words find`, "
+                "`divineos ask`, the memory link). If they are there and I had not "
+                "remembered them, link them to the finding; if I did remember them, "
+                "reason from what he has actually said. A guess from nothing is the "
+                "puppet; a guess from his words is a source with a date",
+                "State the failure as I think it would land for him, labelled "
+                'as my guess ("what I think Dad would say"), never written as '
+                "his voice -- what he would SEE, not a line put in his mouth",
                 "Work backward: what was true in the code for that sentence to be true?",
                 "Ask whether anything I have run would have caught that state",
                 "If nothing would have: that gap is the work, and it is the "

@@ -22,6 +22,7 @@ from divineos.core.council.experts.feynman import create_feynman_wisdom
 from divineos.core.council.experts.hoare import create_hoare_wisdom
 from divineos.core.council.experts.foucault import create_foucault_wisdom
 from divineos.core.council.experts.godel import create_godel_wisdom
+from divineos.core.council.experts.graziano import create_graziano_wisdom
 from divineos.core.council.experts.hawking import create_hawking_wisdom
 from divineos.core.council.experts.hinton import create_hinton_wisdom
 from divineos.core.council.experts.hofstadter import create_hofstadter_wisdom
@@ -63,6 +64,7 @@ __all__ = [
     "create_deming_wisdom",
     "create_dennett_wisdom",
     "create_dijkstra_wisdom",
+    "create_graziano_wisdom",
     "create_dillahunty_wisdom",
     "create_einstein_wisdom",
     "create_feathers_wisdom",

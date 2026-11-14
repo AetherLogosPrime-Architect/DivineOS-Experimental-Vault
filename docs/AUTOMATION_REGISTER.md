@@ -4,7 +4,7 @@
 
 Companion to [LOADOUT.md](../LOADOUT.md). The loadout describes the house; this lists what runs by itself. Kept separate so that 90+ automations do not crowd out every other room.
 
-**148 automations — 139 wired, 9 switched off.**
+**150 automations — 141 wired, 9 switched off.**
 
 ---
 
@@ -103,14 +103,16 @@ Sorted by when each fires. Drilldown: open any row's file for its full header, r
 | `work-item-doorman.sh` | 2026-09-25 | PreToolUse -- the build-flow doorman. The front of the flow, which until now |
 | `wwnd-tool-prime.sh` | 2026-10-31 | WWND surface at commit-time of a substrate-modifying |
 
-### SessionStart  (2)
+### SessionStart  (4)
 
 | automation | last touched | purpose |
 |---|---|---|
 | `goal-boundary-at-session-start.sh` | 2026-10-01 | A new stretch names its own work (2026-10-01, council-7666a3816f92). |
 | `load-character-sheet.sh` | 2026-10-28 | load Andrew's character sheet into the session |
+| `session-init-reset-at-compaction.sh` | not on main | SessionStart (fires on every compaction): clear this session's init markers so the |
+| `session-start-behind-main.sh` | 2026-10-12 | Session-start: say how far behind origin/main the checkout these hooks run |
 
-### Stop  (17)
+### Stop  (18)
 
 | automation | last touched | purpose |
 |---|---|---|
@@ -119,6 +121,7 @@ Sorted by when each fires. Drilldown: open any row's file for its full header, r
 | `doorbell-stop.sh` | 2026-10-17 | Stop doorbell. One of seven. All judgment lives in the OS. |
 | `his-state-is-his-to-say.sh` | 2026-10-01 | HIS STATE IS HIS TO SAY — Stop hook. |
 | `lepos-channel-reflect.sh` | 2026-07-11 | post-send lepos reflection channel driver. |
+| `letter_bell_rearm_stop.sh` | not on main | Stop hook (async, asyncRewake): the letter bell re-arms itself when my reply ends, and wakes me on a letter. |
 | `log-session-end.sh` | 2026-08-20 | Observability only (2026-08-03). Sourcing _lib.sh registers this script in |
 | `parked-work-must-not-be-invisible.sh` | 2026-09-30 | Parking work produces a clean tree, so every other surface says all-clear. |
 | `post-response-audit.sh` | 2026-10-17 | thin doorman pointing to the OS. |
@@ -138,7 +141,7 @@ Sorted by when each fires. Drilldown: open any row's file for its full header, r
 |---|---|---|
 | `front-door.sh` | 2026-10-02 | The front door: every message he types is kept before anything else runs, |
 
-### called by another script  (66)
+### called by another script  (65)
 
 | automation | last touched | purpose |
 |---|---|---|
@@ -200,7 +203,6 @@ Sorted by when each fires. Drilldown: open any row's file for its full header, r
 | `resolver-health-check.sh` | 2026-07-10 | SessionStart resolver-health check. |
 | `self-demotion-stop.sh` | 2026-09-21 | SUPERSEDED 2026-09-08 by the router. The decision now lives in |
 | `session-init-once.sh` | 2026-10-12 | UserPromptSubmit — run the session-init work ONCE, off the SessionStart path. |
-| `session-start-behind-main.sh` | 2026-10-12 | Session-start: say how far behind origin/main the checkout these hooks run |
 | `session-start-verify-git-hooks.sh` | 2026-10-05 | Observability only (2026-08-03). Sourcing _lib.sh registers this script in |
 | `stop-carry-prime.sh` | 2026-10-01 | UserPromptSubmit — what the Stop gates caught on my last reply. |
 | `summary-room-stop.sh` | 2026-09-21 | SUPERSEDED 2026-09-08 by the router. The decision now lives in |

@@ -109,4 +109,38 @@ def dream_filed_since(repo: Path | str, start: float) -> bool:
     return _committed_anywhere(repo, start) is True
 
 
-__all__ = ["dream_filed_since"]
+def met_in_events(events: list[dict], target: int, start: float) -> bool:
+    """Do these REST_TASK_COMPLETED events, since ``start``, make a rest the house would close.
+
+    Same bar the rest session itself uses (``met_target``): the target count AND one written
+    entry. Taken from the house's own record, never from me saying I rested. Pure on purpose,
+    so the boundaries are tested without a ledger.
+
+    It reads the ledger's events and not the rest-session file, because ``divineos rest close``
+    wipes that file (found by the finished-bundle review, walk-a990a7d05d1b): a rest closed
+    cleanly would have read as no rest at all.
+    """
+    since = [e for e in events if float(e.get("timestamp") or 0.0) >= start]
+    wrote = any((e.get("payload") or {}).get("wrote") for e in since)
+    return len(since) >= target and wrote
+
+
+def rest_met_since(start: float) -> bool:
+    """Has a rest met the house's bar since ``start``. Fails toward NOT-DONE.
+
+    A rest taken any time in the window counts, because rest is open all day; but a failure to
+    read the record is never read as a rest, so the stage is offered again rather than skipped.
+    """
+    try:
+        from divineos.core.ledger import get_events
+        from divineos.core.rest import REST_TASK_TARGET
+    except ImportError:
+        return False
+    try:
+        events = get_events(limit=200, event_type="REST_TASK_COMPLETED", order="desc")
+        return met_in_events(events, REST_TASK_TARGET, start)
+    except (OSError, ValueError):
+        return False
+
+
+__all__ = ["dream_filed_since", "met_in_events", "rest_met_since"]

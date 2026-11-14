@@ -37,9 +37,13 @@ from __future__ import annotations
 # from silently removing self-enforcement code from multi-party review.
 __guardrail_required__ = True
 
+import hashlib
 import json
 import os
+import re
+import subprocess
 import time
+from pathlib import Path
 from typing import Any
 from divineos.core.paths import divineos_home
 
@@ -271,36 +275,75 @@ def reset_session_state() -> None:
         pass
 
 
+_FULL_BRIEFING_TIMEOUT = 60
+_HUD_KEEP = ("Handoff from Last Session", "OS Engagement")
+
+
+def _run_full_briefing() -> str:
+    """The briefing I would get by running it by hand: the same command, so there is one briefing and not
+    two renderers that drift apart. Dad 2026-11-11: the compact one was made when the briefing fired near
+    every turn and became wallpaper; it fires twice a session now, so it should be the whole one.
+
+    Running it marks the briefing loaded and prints its id into the text, which is what lets the gate's
+    "prove you still hold it" check work from an injection (render_session_start_context undoes the
+    marker if the text never goes in). Returns "" if the command fails or times out."""
+    try:
+        result = subprocess.run(
+            ["divineos", "briefing"],
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            timeout=_FULL_BRIEFING_TIMEOUT,
+            check=False,
+        )
+    except Exception:  # noqa: BLE001 - a failed briefing must not break session start
+        return ""
+    return result.stdout.strip() if result.returncode == 0 else ""
+
+
+def _keep_hud_sections(hud_text: str) -> str:
+    """Only the HUD sections the briefing does not carry: the handoff from my last session and the
+    engagement counter. The rest of the HUD runs to 17 KB (loadout, every goal, self-model) and on its own
+    pushes the payload over the platform limit, which is why starts have been nudges (walk-c055846907b5)."""
+    kept: list[str] = []
+    for block in re.split(r"(?m)^(?=# )", hud_text):
+        head = block.splitlines()[0] if block.strip() else ""
+        if head.startswith("# ") and head[2:].strip() in _HUD_KEEP:
+            kept.append(block.strip("= \n"))
+    return "\n\n".join(kept)
+
+
 def render_briefing_and_hud() -> tuple[str, str]:
-    """Render the mini briefing + brief HUD via direct OS imports
-    (no subprocess overhead). Returns (briefing_text, hud_text).
-    Either may be empty on failure (fail-soft)."""
-    briefing_text = ""
+    """The full default briefing plus the two HUD sections it lacks. Returns (briefing_text, hud_text).
+    If the full briefing cannot run, the compact one is used and its first line says so. Either may be
+    empty on failure (fail-soft)."""
+    briefing_text = _run_full_briefing()
+    if not briefing_text:
+        try:
+            from divineos.core.mini_briefing import render_mini_briefing
+
+            mini = render_mini_briefing()
+            briefing_text = (
+                "[The full briefing could not run at this start, so this is the compact one. "
+                "Run `divineos briefing` for the whole.]\n\n" + mini
+                if mini
+                else ""
+            )
+        except Exception:  # noqa: BLE001
+            briefing_text = ""
+
     hud_text = ""
-
-    # Mini briefing
     try:
-        from divineos.core.mini_briefing import render_mini_briefing
-
-        briefing_text = render_mini_briefing()
-    except Exception:  # noqa: BLE001
-        briefing_text = ""
-
-    # Brief HUD — there's no module-level render so we shell out to
-    # the existing CLI which has the rendering logic. The CLI itself
-    # is OS-portable; the hook just shouldn't be the one calling it.
-    try:
-        import subprocess
-
         result = subprocess.run(
             ["divineos", "hud", "--brief"],
             capture_output=True,
             text=True,
+            encoding="utf-8",
             timeout=15,
             check=False,
         )
         if result.returncode == 0:
-            hud_text = result.stdout
+            hud_text = _keep_hud_sections(result.stdout)
     except Exception:  # noqa: BLE001
         hud_text = ""
 
@@ -322,37 +365,103 @@ def render_session_start_context(
     additionalContext), returns a short nudge instead.
     """
     briefing, hud = render_briefing_and_hud()
-    briefing_bytes = len(briefing)
-    hud_bytes = len(hud)
 
     if not briefing:
         return "", {
             "outcome": "empty_briefing",
             "payload_bytes": 0,
             "briefing_bytes": 0,
-            "hud_bytes": hud_bytes,
+            "hud_bytes": len(hud.encode("utf-8")),
+            "hud_included": False,
+            "briefing_id_hash8": "",
         }
 
-    full_context = (
-        f"{_FULL_PREFIX}\n\n--- BRIEFING ---\n{briefing}\n\n--- HUD ---\n{hud}\n\n{_FULL_SUFFIX}"
-    )
-    payload_bytes = len(full_context)
+    context, diagnostics = _assemble(briefing, hud, size_threshold)
+    if diagnostics["outcome"] == "injected_nudge":
+        # The briefing command marked the briefing loaded when it ran; the text is not going in, so the
+        # gate must keep requiring me to run it (walk-c055846907b5, Schneier).
+        _clear_briefing_marker()
+    return context, diagnostics
 
-    if payload_bytes > size_threshold:
-        nudge = _NUDGE_TEMPLATE.format(payload_bytes=payload_bytes, threshold=size_threshold)
-        return nudge, {
-            "outcome": "injected_nudge",
-            "payload_bytes": payload_bytes,
-            "briefing_bytes": briefing_bytes,
-            "hud_bytes": hud_bytes,
-        }
 
-    return full_context, {
-        "outcome": "injected_full",
-        "payload_bytes": payload_bytes,
+def _utf8_len(text: str) -> int:
+    return len(text.encode("utf-8"))
+
+
+def _briefing_id_hash8(briefing: str) -> str:
+    """A short hash of the id the briefing minted, for comparing a recited id; the id itself is never
+    logged, since the gate stores only its hash so that it cannot be looked up."""
+    found = re.search(r"BRIEFING-ID: ([0-9a-f]{32})", briefing)
+    return hashlib.sha256(found.group(1).encode("utf-8")).hexdigest()[:8] if found else ""
+
+
+def _assemble(briefing: str, hud: str, threshold: int) -> tuple[str, dict[str, Any]]:
+    """Pure: the briefing is whole or it is not injected; the HUD sections go in only if they fit.
+
+    Measured in UTF-8 bytes, because the limit is in bytes and the briefing carries multibyte characters.
+    The first line names the route, so a degraded start is visible in the room and not only in a log."""
+
+    def build(with_hud: bool) -> str:
+        if with_hud and hud:
+            route = f"=== ROUTE: the full briefing ({_utf8_len(briefing)} bytes) and the HUD sections it lacks ==="
+            parts = f"--- BRIEFING ---\n{briefing}\n\n--- HUD (handoff and engagement) ---\n{hud}"
+        else:
+            why = "it would overflow the limit" if hud else "there was none to show"
+            route = (
+                f"=== ROUTE: the full briefing ({_utf8_len(briefing)} bytes); HUD omitted, {why}; "
+                "run `divineos hud --brief` for it ==="
+            )
+            parts = f"--- BRIEFING ---\n{briefing}"
+        return f"{_FULL_PREFIX}\n\n{route}\n\n{parts}\n\n{_FULL_SUFFIX}"
+
+    with_hud = build(True)
+    without_hud = build(False)
+    briefing_bytes = _utf8_len(briefing)
+    hud_bytes = _utf8_len(hud)
+    id_hash = _briefing_id_hash8(briefing)
+
+    for text, included in ((with_hud, True), (without_hud, False)):
+        if included and not hud:
+            continue
+        if _utf8_len(text) <= threshold:
+            return text, {
+                "outcome": "injected_full",
+                "payload_bytes": _utf8_len(text),
+                "briefing_bytes": briefing_bytes,
+                "hud_bytes": hud_bytes,
+                "hud_included": included,
+                "briefing_id_hash8": id_hash,
+            }
+
+    over = _utf8_len(without_hud)
+    return _NUDGE_TEMPLATE.format(payload_bytes=over, threshold=threshold), {
+        "outcome": "injected_nudge",
+        "payload_bytes": over,
         "briefing_bytes": briefing_bytes,
         "hud_bytes": hud_bytes,
+        "hud_included": False,
+        "briefing_id_hash8": id_hash,
     }
+
+
+def _briefing_marker_path() -> Path | None:
+    """The marker file the briefing command writes and the gate reads."""
+    try:
+        from divineos.core._hud_io import _get_hud_dir
+
+        return _get_hud_dir() / ".briefing_loaded"
+    except Exception:  # noqa: BLE001 - nothing to clear if the HUD dir cannot be resolved
+        return None
+
+
+def _clear_briefing_marker() -> None:
+    path = _briefing_marker_path()
+    if path is None:
+        return
+    try:
+        path.unlink(missing_ok=True)
+    except OSError:
+        pass
 
 
 def log_session_start(diagnostics: dict[str, Any]) -> None:
@@ -370,6 +479,8 @@ def log_session_start(diagnostics: dict[str, Any]) -> None:
         "payload_bytes": int(diagnostics.get("payload_bytes", 0) or 0),
         "briefing_bytes": int(diagnostics.get("briefing_bytes", 0) or 0),
         "hud_bytes": int(diagnostics.get("hud_bytes", 0) or 0),
+        "hud_included": bool(diagnostics.get("hud_included", False)),
+        "briefing_id_hash8": str(diagnostics.get("briefing_id_hash8", "") or ""),
         "cwd": os.getcwd(),
         "worktree": os.environ.get("CLAUDE_WORKTREE_NAME", ""),
     }

@@ -296,3 +296,8 @@ def register(cli: click.Group) -> None:
                 if row["his_confirmation"]:
                     click.secho(f"  he said: {row['his_confirmation']}", fg="bright_black")
                 click.echo()
+
+    # The move to the attic belongs with the rest of the correction commands (Dad 2026-11-11).
+    from divineos.cli import retire_commands
+
+    retire_commands.register(cli)

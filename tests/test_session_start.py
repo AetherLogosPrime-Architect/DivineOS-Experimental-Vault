@@ -110,3 +110,134 @@ def test_log_session_start_writes_jsonl(tmp_path: Path) -> None:
         entry = json.loads(lines[0])
         assert entry["outcome"] == "injected_full"
         assert entry["payload_bytes"] == 1000
+
+
+# --- the full briefing, the HUD only if it fits (Dad 2026-11-11; walk-c055846907b5) ---
+
+from divineos.core.session_start import _assemble, _keep_hud_sections  # noqa: E402
+
+HUD = (
+    "============================================================\n"
+    "# Handoff from Last Session\n\n"
+    "Last session: 1 exchange. Intent: finish the attic.\n\n"
+    "# Self-Model\n\nlots of self-model text\n\n"
+    "# My Loadout\n\n" + ("loadout line\n" * 50) + "\n"
+    "# OS Engagement\n\n- **Thinking queries:** 1 (briefing)\n"
+    "============================================================"
+)
+
+
+def test_keep_hud_sections_keeps_only_the_handoff_and_engagement() -> None:
+    kept = _keep_hud_sections(HUD)
+    assert "Handoff from Last Session" in kept
+    assert "Intent: finish the attic" in kept
+    assert "OS Engagement" in kept
+    assert "Thinking queries" in kept
+    assert "loadout line" not in kept
+    assert "lots of self-model text" not in kept
+
+
+def test_keep_hud_sections_of_nothing_is_nothing() -> None:
+    assert _keep_hud_sections("") == ""
+    assert _keep_hud_sections("no headings here at all") == ""
+
+
+def test_assemble_full_with_hud_when_everything_fits() -> None:
+    context, diag = _assemble("BRIEFING", "HUDPART", threshold=5000)
+    assert diag["outcome"] == "injected_full"
+    assert diag["hud_included"] is True
+    assert "BRIEFING" in context and "HUDPART" in context
+
+
+def test_assemble_drops_the_hud_not_the_briefing_when_the_hud_would_overflow() -> None:
+    context, diag = _assemble("B" * 6000, "H" * 5000, threshold=8000)
+    assert diag["outcome"] == "injected_full"
+    assert diag["hud_included"] is False
+    assert "B" * 6000 in context and "H" * 100 not in context
+    assert "HUD omitted" in context  # the route is visible in the room, not only in a log
+    assert "divineos hud --brief" in context
+
+
+def test_assemble_nudges_when_the_briefing_alone_is_too_big() -> None:
+    context, diag = _assemble("B" * 9000, "", threshold=8000)
+    assert diag["outcome"] == "injected_nudge"
+    assert "too large to auto-inject" in context
+
+
+def test_assemble_measures_utf8_bytes_not_characters() -> None:
+    # 3,000 em dashes are 3,000 characters and 9,000 bytes: over an 8,000-byte limit by bytes only.
+    briefing = "—" * 3000
+    context, diag = _assemble(briefing, "", threshold=8000)
+    assert diag["outcome"] == "injected_nudge"
+    assert diag["payload_bytes"] > 8000
+
+
+def test_assemble_boundary_equal_passes_and_one_over_nudges() -> None:
+    from divineos.core import session_start as ss
+
+    # The exact size the code reports for this briefing (the route line carries the briefing's own byte
+    # count, so overhead is not a constant and cannot be guessed): a limit equal to it passes, one under nudges.
+    context, diag = _assemble("x" * 100, "", threshold=10**9)
+    exact = diag["payload_bytes"]
+    assert exact == len(context.encode("utf-8"))
+    _, ok = _assemble("x" * 100, "", threshold=exact)
+    _, over = _assemble("x" * 100, "", threshold=exact - 1)
+    assert ok["outcome"] == "injected_full"
+    assert over["outcome"] == "injected_nudge"
+    assert (
+        ss._SIZE_THRESHOLD == 15000
+    )  # a guarded number: observed platform limit, never moved on a guess
+
+
+def test_assemble_records_a_short_hash_of_the_briefing_id_never_the_id() -> None:
+    bid = "a1" * 16
+    _, diag = _assemble(f"text\n=== BRIEFING-ID: {bid} ===\nmore", "", threshold=5000)
+    assert diag["briefing_id_hash8"] and len(diag["briefing_id_hash8"]) == 8
+    assert bid not in json.dumps(diag)
+
+
+def test_a_nudge_clears_the_loaded_marker_and_a_full_injection_leaves_it(tmp_path: Path) -> None:
+    marker = tmp_path / ".briefing_loaded"
+    marker.write_text("{}", encoding="utf-8")
+
+    def _big():
+        return ("X" * 20000, "")
+
+    with (
+        patch("divineos.core.session_start.render_briefing_and_hud", _big),
+        patch("divineos.core.session_start._briefing_marker_path", lambda: marker),
+    ):
+        _, diag = render_session_start_context(size_threshold=15000)
+    assert diag["outcome"] == "injected_nudge"
+    assert not marker.exists()
+
+    marker.write_text("{}", encoding="utf-8")
+
+    def _small():
+        return ("small briefing", "")
+
+    with (
+        patch("divineos.core.session_start.render_briefing_and_hud", _small),
+        patch("divineos.core.session_start._briefing_marker_path", lambda: marker),
+    ):
+        _, diag = render_session_start_context(size_threshold=15000)
+    assert diag["outcome"] == "injected_full"
+    assert marker.exists()
+
+
+def test_log_session_start_records_hud_included_and_the_id_hash(tmp_path: Path) -> None:
+    log_file = tmp_path / "session_start_log.jsonl"
+    with patch("divineos.core.session_start._SESSION_START_LOG", log_file):
+        log_session_start(
+            {
+                "outcome": "injected_full",
+                "payload_bytes": 9000,
+                "briefing_bytes": 7500,
+                "hud_bytes": 0,
+                "hud_included": False,
+                "briefing_id_hash8": "deadbeef",
+            }
+        )
+    entry = json.loads(log_file.read_text(encoding="utf-8").strip())
+    assert entry["hud_included"] is False
+    assert entry["briefing_id_hash8"] == "deadbeef"

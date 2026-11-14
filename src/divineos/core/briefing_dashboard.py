@@ -900,6 +900,45 @@ def _row_holding() -> DashboardRow | None:
         return None
 
 
+def _row_attic() -> DashboardRow | None:
+    """The attic says it exists, so I never have to remember it does (Dad 2026-11-11).
+
+    A receipts file that cannot be read is a row saying so, never silence: an unreadable attic is not an
+    empty one.
+    """
+    try:
+        from divineos.core.attic_pointer import RECEIPTS, read_receipts
+
+        rows = read_receipts()
+        if rows is None:
+            return DashboardRow(
+                area="The attic",
+                count=0,
+                stale_count=0,
+                drill_down="docs/archives/RETIREMENTS.md",
+                detail="receipts could not be read; that is not the same as an empty attic",
+            )
+        if not rows:
+            return DashboardRow(
+                area="The attic",
+                count=0,
+                stale_count=0,
+                drill_down=str(RECEIPTS.name),
+                detail="receipts file read but no receipt rows parsed; the format may have changed",
+            )
+        open_rows = [r for r in rows if r["state"] == "open"]
+        return DashboardRow(
+            area="The attic (older things removed from my head, nothing deleted)",
+            count=len(open_rows),
+            stale_count=0,
+            drill_down="docs/archives/RETIREMENTS.md",
+            detail=f"{len(rows)} retirements on record; each stays open until integrated or removed with its reason",
+            preview=[f"{r['date']}: {r['what'][:90]}" for r in rows[:2]],
+        )
+    except _ERRORS:
+        return None
+
+
 def _row_questions() -> DashboardRow | None:
     try:
         from divineos.core.questions import get_questions
@@ -1484,6 +1523,7 @@ _ROW_FNS = [
     _row_anti_slop_staleness,
     _row_maintenance_staleness,
     _row_holding,
+    _row_attic,
     _row_questions,
     _row_explorations,
     _row_family_letters,
