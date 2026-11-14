@@ -965,11 +965,17 @@ def _last_assistant_text(payload: dict) -> str:
     return "\n".join(_last_assistant_blocks(payload))
 
 
-def _last_assistant_blocks(payload: dict) -> list[str]:
+def _last_assistant_blocks(payload: dict, since_refusal: str | None = None) -> list[str]:
     """The pieces ``_last_assistant_text`` joins, in the order said: one per stretch of text between tool calls.
 
     Kept apart so a surface that must not measure across pieces (the summary room: a summary ends where the
     piece it was written in ends) can know where each one stops. Empty when there is nothing to read.
+
+    ``since_refusal`` bounds the walk at the last user-role record carrying that marker, the way his own
+    message does (``_assistant_text_since_refusal``, 2026-10-18). Real Stop feedback is recorded with isMeta
+    and is not his message, so without it a notification-driven post judged the whole pile since his last
+    words again, and the same gate fired on every post (2026-11-14: SUMMARY ROOM MISSING, 3023 characters,
+    on two different replies). Only user-role records bound it, so my own text quoting the marker does not.
     """
     path = _transcript_file(payload)
     if path is None:
@@ -985,6 +991,15 @@ def _last_assistant_blocks(payload: dict) -> list[str]:
                 if _is_his_record(rec):
                     reached_his_turn = True
                     break
+                if since_refusal:
+                    msg = rec.get("message")
+                    if (
+                        isinstance(msg, dict)
+                        and msg.get("role") == "user"
+                        and since_refusal in _text_of_content(msg.get("content"))
+                    ):
+                        reached_his_turn = True
+                        break
                 text = _assistant_text_of(rec)
                 if text.strip():
                     blocks.append(text)
@@ -992,7 +1007,7 @@ def _last_assistant_blocks(payload: dict) -> list[str]:
                 return list(reversed(blocks))
         return []
 
-    return _memo(path, "last_assistant_blocks", scan)
+    return _memo(path, f"last_assistant_blocks:{since_refusal or ''}", scan)
 
 
 def _assistant_text_since_refusal(payload: dict, marker: str) -> str:
@@ -2250,7 +2265,11 @@ def summary_room_surface(payload: dict) -> SurfaceOutcome | None:
     as exit 2 exactly as the shell hook did. The wire protocol is part of the
     behaviour a migration promises to preserve.
     """
-    blocks = _last_assistant_blocks(payload)
+    from divineos.core.summary_room import MARKER
+
+    # Judged only from this gate's own last refusal on, so a notification-driven post does not re-judge the
+    # same pile and refuse it again after the summary and circle were appended (2026-11-14).
+    blocks = _last_assistant_blocks(payload, since_refusal=MARKER)
     if not any(b.strip() for b in blocks):
         return SurfaceOutcome(name="summary_room", state="nothing-to-say")
     try:

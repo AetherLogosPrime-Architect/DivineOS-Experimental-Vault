@@ -54,6 +54,10 @@ from dataclasses import dataclass
 # that produced the complaint ran several times over.
 _LONG_REPLY_CHARS = 2500
 
+# The words the refusal opens with. One constant, used by the message below AND by the Stop surface that
+# bounds what it judges at its own last refusal, so the wording and the bound cannot drift apart.
+MARKER = "SUMMARY ROOM MISSING"
+
 # IGNORECASE is load-bearing, not tidiness. Without it these matched only
 # literal uppercase, and I write "## Summary" and "## Reflection" in title
 # case — which is what Andrew was reading when he said "this is too much
@@ -219,7 +223,7 @@ def render_block(v: SummaryVerdict) -> str:
     """Stop-gate text. Empty when nothing is owed."""
     if v.missing:
         return (
-            "SUMMARY ROOM MISSING — this reply's work section runs "
+            f"{MARKER} — this reply's work section runs "
             f"{v.work_chars} characters and opens with no way in.\n"
             "\n"
             "Andrew 2026-08-06: 'i just need more of a summary section as well "
