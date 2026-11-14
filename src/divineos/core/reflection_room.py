@@ -82,7 +82,12 @@ class Stumble:
         for word in words:
             if word.lower() not in GENERIC_WORDS:
                 return word.lower()
-        return self.key.lower()[:20]
+        # The key is digit-normalised, so an error that is only "Exit code 2" is "Exit code #". Keeping the
+        # placeholder made the token "exit code #", which no note contains, so that stumble could never be
+        # named and the hold re-listed it on every post until he spoke (2026-11-14). Without the # a note
+        # that says "exit code" names it, as the floor intends.
+        plain = re.sub(r"[\s#]+", " ", self.key).strip().lower()
+        return (plain or self.key.lower())[:20]
 
 
 def _text(content) -> str:
@@ -288,7 +293,10 @@ def taken_up(reply: str, stumbles: list[Stumble]) -> bool:
     """
     all_rooms = "\n".join(_rooms(reply))
     named = all(s.token in all_rooms.lower() for s in stumbles)
-    return named and len(ENDING_RE.findall(all_rooms)) >= len(stumbles)
+    # One ending per DISTINCT stumble kind, not per entry: four refusals that share the name "command" are
+    # one thing to take up, and counting entries made a long list impossible to clear with a sensible note
+    # (2026-11-14: the same hold repeated on every post of a stretch).
+    return named and len(ENDING_RE.findall(all_rooms)) >= len({s.token for s in stumbles})
 
 
 def still_open(reply: str, stumbles: list[Stumble]) -> list[Stumble]:
