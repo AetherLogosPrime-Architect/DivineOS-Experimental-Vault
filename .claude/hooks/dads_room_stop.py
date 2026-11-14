@@ -196,7 +196,7 @@ def verdict(records: list[dict]) -> str | None:
     from divineos.core.his_room import room_of as _room_of
 
     worked, last_text = False, ""
-    room_written, notice_after_room = False, False
+    room_written, notice_after_room, machine_kind = False, False, "a notice"
     for rec in records[idx + 1 :]:
         if rec.get("type") != "assistant":
             # A notice (a bell, a finished push) that arrives AFTER his room was written is the machine waking
@@ -204,7 +204,14 @@ def verdict(records: list[dict]) -> str | None:
             # last part of the post and nothing but him moves it forward. Read from the record shapes the rest
             # of the house reads, never from my own words.
             if room_written and opens_with_notice(_record_text(rec)):
-                notice_after_room = True
+                notice_after_room, machine_kind = True, "a notice"
+            # The harness's own hook feedback after the room is the same thing: a machine record, not him.
+            # A Stop hold that follows a whole circle makes me do a repair turn, and this door read the last
+            # text, found no room, and held for another circle (about a dozen in one stretch on 2026-11-14,
+            # "im not being waited for"). Read by the stamp on the record (isMeta / compact summary, through
+            # his_message.continues_a_turn), never by the wording.
+            elif room_written and continues_a_turn(rec):
+                notice_after_room, machine_kind = True, "hook feedback"
             continue
         for c in (rec.get("message") or {}).get("content") or []:
             if not isinstance(c, dict):
@@ -221,7 +228,9 @@ def verdict(records: list[dict]) -> str | None:
         from divineos.core.hold_log import record as _log_notice_after_room
 
         _log_notice_after_room(
-            "room", "stood_down", "a notice woke me after the room was written; no second room owed"
+            "room",
+            "stood_down",
+            f"{machine_kind} woke me after the room was written; no second room owed",
         )
         return None
     # Dad 2026-10-28, at the first working Momir table: "you are stalling the game.. im sitting there
