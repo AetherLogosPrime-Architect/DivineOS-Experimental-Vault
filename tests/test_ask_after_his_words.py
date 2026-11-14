@@ -77,9 +77,11 @@ def test_hook_runs_both_searches_in_the_one_door() -> None:
     text = (ROOT / ".claude" / "hooks" / "own_words_link_stop.py").read_text(encoding="utf-8")
     assert "ask_after_his_words" in text and "hand_back" in text
     # A find is said aloud, not only logged (Dad 2026-11-11: a log nobody reads is a shelf), and both
-    # searches feed one block so neither silences the other.
+    # searches feed one list so neither silences the other. Since 2026-11-14 the list is LEFT for the
+    # next message (the Stop block was 43 percent of my stops) and the door never blocks.
     assert 'q_state == "found"' in text and "parts.append(q_message)" in text
-    assert text.count('"decision": "block"') == 1
+    assert "leave_for_next_message(session, part)" in text
+    assert text.count('"decision": "block"') == 0
     assert "own_words_link_stop" in (ROOT / ".claude" / "settings.json").read_text(encoding="utf-8")
 
 

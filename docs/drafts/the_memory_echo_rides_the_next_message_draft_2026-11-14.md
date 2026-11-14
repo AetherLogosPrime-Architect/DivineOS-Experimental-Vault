@@ -8,10 +8,11 @@ Rough draft only. Not walked, not built. Dad, 11-12: the trouble is the line of 
 - `memory_link_surface` in `hook_surfaces.py` (UserPromptSubmit, run by `memory-link-surface.sh`) searches HIS prompt and prints "THE PAST ON THIS". It does not read the own-words log.
 - Searched all `.py` and `.sh` for `own_words_log`: only the two writers, one test and a map script. NOTHING reads the rows. So the log-only door, as Aria carries it, would speak to nobody on a seat that has no reader.
 
-## The change
-1. The door stops blocking and instead leaves the composed message in a small pending store keyed by session (not the log: the log has no text).
-2. `memory_link_surface` appends and clears that pending message at the next prompt, under its own heading "WHAT MY LAST REPLY BROUGHT UP". No new process: that surface already runs at every prompt.
-3. A message is shown once, and a stale one from an earlier session is dropped.
+## The change (revised after Aria's three-paths fix: each seat now has its own folder, so no seat field or seat filter is needed)
+1. The door stops blocking and instead leaves the composed message (the memory hand-back, and the ask-after-his-words find if there is one) in a small pending store in the seat's own home, keyed by session id: `own_words_pending.json`, `{session_id: {"t": time, "items": [text, ...]}}`. Not the log: the log has no text. At most the last three items per session are kept; a session idle over a day is dropped; the write goes to a temp file and is swapped in.
+2. `memory_link_surface` takes and clears that session's pending items at the next prompt and prints them under its own heading, "## WHAT MY LAST REPLY BROUGHT UP (memory link)", after the block it already prints for his words. No new process: that surface already runs at every prompt. If the store cannot be read it says so under the same heading; silence only when nothing is pending.
+3. An item is shown once (take clears it). A stale session is dropped by the one-day rule. A pending item that arrives while the surface times out is kept for the next prompt, because take clears only after the print is composed.
+4. The block no longer carries the instruction that made each Stop hold cost another reply ("open its source and act on it now"). The text keeps "for me to think with, never to quote to him".
 
 ## Break it on paper
 - It could print twice: the store is cleared as it is read, and a test asserts the second prompt prints nothing.

@@ -21,7 +21,7 @@ def main() -> int:
     sys.path.insert(0, str(HERE.parents[1] / "src"))
     from dads_room_stop import _read_tail
 
-    from divineos.core.own_words_stop import hand_back, my_words
+    from divineos.core.own_words_stop import hand_back, leave_for_next_message, my_words
 
     data = json.loads(sys.stdin.read() or "{}")
     if data.get("stop_hook_active") or data.get("agent_id"):
@@ -52,8 +52,18 @@ def main() -> int:
         print(f"  [ask-after-his-words] COULD NOT LOOK: {q_message}", file=sys.stderr)
     elif q_state == "found" and q_message:
         parts.append(q_message)
-    if parts:
-        print(json.dumps({"decision": "block", "reason": "\n\n".join(parts)}))
+    # NOT a block any more. The memory echo was 43 percent of my Stop deliveries on 2026-11-14, each one
+    # making me answer again after the reply had already streamed. It is left for the NEXT prompt, where
+    # the memory-link surface prints it once with his message. A failure to leave it is said on stderr.
+    session = str(data.get("session_id") or "no-session")
+    for part in parts:
+        try:
+            leave_for_next_message(session, part)
+        except Exception as exc:  # loud, and it never blocks the reply
+            print(
+                f"  [own-words link] COULD NOT LEAVE FOR NEXT MESSAGE: {type(exc).__name__}: {exc}",
+                file=sys.stderr,
+            )
     return 0
 
 
