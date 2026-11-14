@@ -2855,6 +2855,13 @@ def memory_link_surface(payload: dict) -> SurfaceOutcome | None:
     return SurfaceOutcome(name="memory_link", output=text, state="spoke")
 
 
+# The heading the echo is printed under. dads_table.py files every section NOT on its RELEVANT_SECTIONS
+# list into the drawer, which I open only by choice, so this exact text must be on that list or the echo is
+# taken, printed and never seen (2026-11-14, Aria's first live echo). The table cannot import this at load
+# time, so it keeps a copy and tests/test_the_echo_heading_is_on_the_table.py fails the day they differ.
+ECHO_HEADING = "## WHAT MY LAST REPLY BROUGHT UP (memory link)"
+
+
 def _take_my_last_reply_echo(payload: dict) -> str:
     """The memory hand-back my last reply left for this prompt, under its own heading, or ''."""
     from divineos.core.own_words_stop import take_for_next_message
@@ -2867,7 +2874,8 @@ def _take_my_last_reply_echo(payload: dict) -> str:
     # another reply. Here the memory is for me to think with, so that instruction is left off.
     kept = [item.split("\nIf it bears")[0].strip() for item in items]
     return (
-        "## WHAT MY LAST REPLY BROUGHT UP (memory link)\n"
+        ECHO_HEADING
+        + "\n"
         + "\n\n".join(kept)
         + ("\nIt is for me to think with; I never quote it back to him.")
     )
