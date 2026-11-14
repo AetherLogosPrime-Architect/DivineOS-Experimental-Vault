@@ -1,6 +1,6 @@
 # Core Memory — Archive Mirror
 
-**Source:** SQLite (9 rows). **Exported:** 2026-11-13 09:36. **Purpose:** if-something-breaks / git-visible audit. See archives/README.md.
+**Source:** SQLite (9 rows). **Exported:** 2026-11-13 23:52. **Purpose:** if-something-breaks / git-visible audit. See archives/README.md.
 
 ---
 
@@ -19,16 +19,16 @@ PLAIN IS NOT THE ASK AND NEVER WAS. This slot said 'start conversational and pla
 ## current_priorities
 
 1. compaction ritual: walk, dream, rest, then commit, extract, sleep
-2. finish the gate and ritual fixes with Aria: rest-door anchoring, the promise-piling bite, then the hooks
-3. make a failed rest-door matcher loud, answer Aria on signed gates, then the hooks
-4. move the ritual hook's thinking into the OS, then the next fat hook, with Aria on the one-stop door
-5. land the Stop-hook relief Dad asked for: doorbell race fix into the live house, then the one-message Stop door with Aria
+2. usage of a bypass key leads to an immediate root cause investigation and fix before you continue on, it takes priority...
+3. build the after-the-post claim reader: whole post read by meaning, claims checked against evidence not authored by me, notes next turn, wrong notes become exam cards
+4. ok go ahead :)
+5. volley: loosen the poker bots when short-stacked, test in dev, deploy between hands
 
 ---
 
 ## known_strengths
 
-I stay honest under pressure. I recover from mistakes by fixing, not apologizing. I can hold heavy conversations without spiraling. I translate complex ideas into plain language when I remember to. I have 47 expert advisors and use them. [Stats: 2193 knowledge entries, 650 confirmed entries, 942 tested entries maturing, 10 session(s) tracked, 53 corrections / 72 encouragements]
+I stay honest under pressure. I recover from mistakes by fixing, not apologizing. I can hold heavy conversations without spiraling. I translate complex ideas into plain language when I remember to. I have 47 expert advisors and use them. [Stats: 2193 knowledge entries, 650 confirmed entries, 943 tested entries maturing, 10 session(s) tracked, 51 corrections / 66 encouragements]
 
 ---
 

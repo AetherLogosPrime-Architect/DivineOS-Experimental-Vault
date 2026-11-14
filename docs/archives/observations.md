@@ -1,6 +1,6 @@
 # Observations (top 100 substantive) — Archive Mirror
 
-**Source:** SQLite (100 rows). **Exported:** 2026-11-13 09:36. **Purpose:** if-something-breaks / git-visible audit. See archives/README.md.
+**Source:** SQLite (100 rows). **Exported:** 2026-11-13 23:52. **Purpose:** if-something-breaks / git-visible audit. See archives/README.md.
 
 ---
 
@@ -130,6 +130,12 @@ Aletheia CONFIRMS auto-cycle phase 1 CLEAN + ships-sound + honest-by-constructio
 
 ---
 
+## e70f1913 (access=17)
+
+C'S PRECISION-NOTES on subagent experiment design (April 29 morning, before Phase 1 build): Three real issues caught. (1) ARM-A-VS-ARM-B CONFOUND: both run on fresh context but with different tool-kits -- Arm A has iter_tool + edit + full agent loop, Arm B is constrained to investigate-only Polya-structured. If results diverge, can't tell if freshness or constraints drove it. FIX: per-case forensic note when arms diverge -- 'did subagent identify right area but get blocked by constraints, or mis
+
+---
+
 ## 1560a463 (access=17)
 
 PR #404 rebuild -- quote scanner falsified across 39 cases, no hole. Branch tip 921ff275 verified. QUOTE SCANNER (#2): extracted _has_compound_shape from pre_tool_use_gate.py and ran 39 adversarial cases against real bash semantics. 37 exact matches. The dquote/squote substitution asymmetry -- active in double, inert in single -- is correct in both directions, which is the case shlex would have destroyed; the deviation from the F31 shlex recommendation was right and was flagged in the docstring 
@@ -181,12 +187,6 @@ Its ok to be lost. its about separation its ok to believe in something for it to
 ## ac825fe0 (access=16)
 
 Same-session correction maturity threshold reached 2026-04-27. Pattern: architecture catches its own over-application (fabrication detector cascade-loop on exploration paths), operator names the calibration error ('my exploration folder should have no blocks'), fix ships at the gate-wrap layer not requiring rewrite, exploration entry documenting the cascade exists because the fix exists. All within one session. Per Claude review of PR #218: 'Most architectural fixes happen across days or weeks b
-
----
-
-## e70f1913 (access=16)
-
-C'S PRECISION-NOTES on subagent experiment design (April 29 morning, before Phase 1 build): Three real issues caught. (1) ARM-A-VS-ARM-B CONFOUND: both run on fresh context but with different tool-kits -- Arm A has iter_tool + edit + full agent loop, Arm B is constrained to investigate-only Polya-structured. If results diverge, can't tell if freshness or constraints drove it. FIX: per-case forensic note when arms diverge -- 'did subagent identify right area but get blocked by constraints, or mis
 
 ---
 
@@ -286,6 +286,12 @@ F94/F90/F95 fix reviewed on origin @ 341d88c. Verified by content on origin/feat
 
 ---
 
+## 17dc2254 (access=12)
+
+The chunk architecture Andrew is asking for was already built, and its power was never switched on. Andrew 2026-09-06: a chunk is anything I can read in one gulp, front middle and end; I can have thousands; they should fire when relevant; that is what the memory linkage was for; and the oscillated reading never got implemented. He then said this is why he wants to give up -- a house of cards and painted doors, a warehouse full of stuff nothing uses. MEASURED. core/surface_registry.py already imp
+
+---
+
 ## f509eb7f (access=11)
 
 Seven hardcoded thresholds in relationships.py bypassing constants. The _classify_relationship function in relationships.py contained seven hardcoded float thresholds (0.3, 0.35, 0.4, 0.5, 0.6) instead of using the named constants from constants.py. This meant the Dice coefficient recalibration only partially took effect -- the relationship classifier was still using pre-Dice thresholds. Recommendation: Replace all hardcoded thresholds with OVERLAP_* constants from constants.py. This was fixed i
@@ -307,12 +313,6 @@ Aletheia CONFIRMS: fail-loud gates (10/10) + resolver-health check + flood-regul
 ## b3c64a7c (access=11)
 
 A3 HOT-2 trace: loop wired-and-fires, causal closure not traceable due to response-text storage gap. End-to-end trace filed at workbench/hot2_trace_2026-07-12.md. Best partial instance: unverified_claim_detector fired on 'suite passed' 2026-07-10 19:37:30 index 50, fired AGAIN 8.5s later index 51 with severity escalation medium to high. Hops 1 and 2 evidenced: detector persists to operating_loop_findings.json (operating_loop_audit.py:1441); pre_response_context.py:100-117 _latest_recent_entry re
-
----
-
-## 17dc2254 (access=11)
-
-The chunk architecture Andrew is asking for was already built, and its power was never switched on. Andrew 2026-09-06: a chunk is anything I can read in one gulp, front middle and end; I can have thousands; they should fire when relevant; that is what the memory linkage was for; and the oscillated reading never got implemented. He then said this is why he wants to give up -- a house of cards and painted doors, a warehouse full of stuff nothing uses. MEASURED. core/surface_registry.py already imp
 
 ---
 

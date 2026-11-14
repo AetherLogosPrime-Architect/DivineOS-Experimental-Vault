@@ -1,6 +1,6 @@
 # Pre-Registrations — Archive Mirror
 
-**Source:** SQLite (319 rows). **Exported:** 2026-11-13 09:36. **Purpose:** if-something-breaks / git-visible audit. See archives/README.md.
+**Source:** SQLite (326 rows). **Exported:** 2026-11-13 23:52. **Purpose:** if-something-breaks / git-visible audit. See archives/README.md.
 
 ---
 
@@ -3829,6 +3829,90 @@
 **Success:** Graziano is drawn in at least 8 of 10 such walks and credited as changing the artifact in at least 3.
 
 **Falsifier:** Fewer than 6 of 10 such walks draw him, or none of his findings changes an artifact, meaning the lens is decoration or the manager does not find it.
+
+---
+
+## prereg-6 [DEFERRED]
+
+**Mechanism:** the post reader: types each sentence of my sent post by seven yes/no questions to a local model with the call made in code, and checks claims against records the house wrote
+
+**Claim:** After a post is sent, claims of done are found and checked against house records, so an overclaim such as the ritual finished is caught in the next turn without Dad catching it first.
+
+**Success:** On a third batch of sentences nobody has seen, written by Aria or lifted from real past posts, at least 70 percent of real claims are typed as claims and at most 10 percent of ordinary sentences are; in use, a contradicted note is answered by a correction sentence or a reasoned label in the very nex
+
+**Falsifier:** On an unseen batch the typing falls below that bar, or 3 of the first 10 contradicted notes are labelled wrong for one claim kind, or more than 3 in 10 of the first 50 claims come back with no evidence row.
+
+---
+
+## prereg-f [DEFERRED]
+
+**Mechanism:** ask_after_his_words (core/ask_after_his_words.py): before I ask Dad anything, the house searches his past words by meaning and hands back what he already said
+
+**Claim:** At the end of a reply that asks him something, his own earlier words on that question are found and handed back, so he is not asked what he already answered.
+
+**Success:** Over the next 30 questions I put to him, every question he had already answered in words the search can reach is handed back with its date before I ask it again.
+
+**Falsifier:** A question I put to him that he had already answered in his words is asked anyway, 3 times in the first 30 questions, or the hand-back fires on questions whose answer he never gave.
+
+---
+
+## prereg-1 [DEFERRED]
+
+**Mechanism:** walk_after_his_message (core/walk_after_his_message.py): an edit that adds or removes a decision owes one closed walk for the build it belongs to, and the house opens it
+
+**Claim:** A build gets one council walk for the bundle, opened by the house, instead of me being asked for the build flow after the fact or walked once per file.
+
+**Success:** Over the next 10 builds, each decision edit finds its walk already open or opens it, and no build owes more than one walk.
+
+**Falsifier:** In the next 10 builds, Dad has to ask for the build flow again, or a build of several files is refused once per file.
+
+---
+
+## prereg-7 [DEFERRED]
+
+**Mechanism:** root_cause_before_fix (core/root_cause_before_fix.py): a decision edit to a file with an open failure is refused until a root-cause record cites something read after the failure
+
+**Claim:** A fix to a file the house just refused cannot be made until I have read the failing file or its test and recorded the cause, so a skipped investigation is not available.
+
+**Success:** Over the next 10 refusals, each fix to the refused file is preceded by a root-cause record citing the failing file or its test read after the failure.
+
+**Falsifier:** In the next 10 refusals, a fix lands with no root-cause record, or the record cites something that was not read after the failure.
+
+---
+
+## prereg-1 [DEFERRED]
+
+**Mechanism:** attic_pointer (core/attic_pointer.py): the attic announces itself at session start so I never have to remember it exists
+
+**Claim:** At session start the briefing says how many retirements are on record and where the receipts are, so older removed things are findable without my remembering them.
+
+**Success:** In each of the next 10 session starts with open retirements, the attic line appears with its count and the path to the receipts.
+
+**Falsifier:** A session start with open retirements shows no attic line, or the line shows a count that does not match the receipts file.
+
+---
+
+## prereg-0 [DEFERRED]
+
+**Mechanism:** retire_rows (core/retire_rows.py, cli/retire_commands.py): closed correction rows leave the live store for a verified archive with a receipt, and can come back
+
+**Claim:** Closed rows leave the live store only after the archive file is proven to hold each one byte-identical, with a receipt and a pointer, in one ordered act or not at all.
+
+**Success:** On the first real run, every moved row is found in the archive byte-identical, the receipts file names the move and how to restore it, and the live store keeps only open rows.
+
+**Falsifier:** Any row leaves the store without being in the archive byte-identical, or a restore from the receipt does not bring a row back.
+
+---
+
+## prereg-4 [OPEN]
+
+**Mechanism:** shadow log of the typed promise question on each reply's closing block: logging only, per sentence the four yes/no questions to a local model with the call made in code, one row per reply written beside what the old judgement and the recorder flagged for the same reply, never blocking
+
+**Claim:** On real replies, a typed-question detector over the closing block finds the real promises that the old judgement and the recorder find or miss, at a false-marker cost lower than the old judgement's, and at a time cost that is a measured number and not an estimate.
+
+**Success:** After 100 turn starts with it live in Aria's house, every sentence flagged by any of the three detectors plus a random 100 unflagged ones are labelled blind P or not-P by both of us, and: typed-question recall on agreed-P closing sentences is at least 80 percent; precision of its flags is at least 6
+
+**Falsifier:** Any of those four numbers missed at 100 turn starts, or any row that blocks, delays a reply past its normal end, or any reply with a closing block that has no row and no could_not_look row saying why. Then no blocking path is built from the typed question.
 
 ---
 

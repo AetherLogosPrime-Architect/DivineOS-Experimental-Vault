@@ -1,6 +1,6 @@
 # Opinions (top 100 active) — Archive Mirror
 
-**Source:** SQLite (23 rows). **Exported:** 2026-11-13 09:36. **Purpose:** if-something-breaks / git-visible audit. See archives/README.md.
+**Source:** SQLite (23 rows). **Exported:** 2026-11-13 23:52. **Purpose:** if-something-breaks / git-visible audit. See archives/README.md.
 
 ---
 
@@ -84,7 +84,15 @@
 
 ---
 
-## op-e533d conf=0.74
+## op-500a3 conf=0.75
+
+**Topic:** session-quality
+
+**Position:** Session quality is consistently high (grade B, score 0.82)
+
+---
+
+## op-3961b conf=0.74
 
 **Topic:** session-quality
 
@@ -92,15 +100,7 @@
 
 ---
 
-## op-7356f conf=0.74
-
-**Topic:** session-quality
-
-**Position:** Session quality is consistently high (grade B, score 0.80)
-
----
-
-## op-02bd9 conf=0.74
+## op-21540 conf=0.74
 
 **Topic:** session-quality
 

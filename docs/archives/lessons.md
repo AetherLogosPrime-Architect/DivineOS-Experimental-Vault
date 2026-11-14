@@ -1,6 +1,6 @@
 # Lessons (tracked) — Archive Mirror
 
-**Source:** SQLite (37 rows). **Exported:** 2026-11-13 09:36. **Purpose:** if-something-breaks / git-visible audit. See archives/README.md.
+**Source:** SQLite (37 rows). **Exported:** 2026-11-13 23:52. **Purpose:** if-something-breaks / git-visible audit. See archives/README.md.
 
 ---
 
@@ -44,7 +44,7 @@ I upset the user by acting without pausing to understand the situation.
 
 ---
 
-## 88234418 [improving] x18
+## 88234418 [active] x18
 
 **Category:** blind_retry
 
@@ -52,7 +52,7 @@ I retried a failed action 1x without investigating the cause. I need to investig
 
 ---
 
-## 838e6420 [improving] x13
+## 838e6420 [active] x13
 
 **Category:** false_claim
 
