@@ -1,10 +1,10 @@
 # Lessons (tracked) — Archive Mirror
 
-**Source:** SQLite (36 rows). **Exported:** 2026-11-10 23:13. **Purpose:** if-something-breaks / git-visible audit. See archives/README.md.
+**Source:** SQLite (37 rows). **Exported:** 2026-11-13 09:36. **Purpose:** if-something-breaks / git-visible audit. See archives/README.md.
 
 ---
 
-## 09c2b16f [active] x26
+## 09c2b16f [improving] x26
 
 **Category:** upset_recovered
 
@@ -20,7 +20,7 @@ I introduced errors after editing. I need to verify changes work.
 
 ---
 
-## a00a1d59 [improving] x23
+## a00a1d59 [improving] x24
 
 **Category:** wrong_scope
 
@@ -36,7 +36,7 @@ I edited files without reading them first. I must read before I edit.
 
 ---
 
-## f1deb6f0 [improving] x21
+## f1deb6f0 [improving] x22
 
 **Category:** upset_user
 
@@ -185,6 +185,14 @@ I did Bash: git diff --cached --unified=3 | sha256sum 2>&1 && echo "---t, Bash: 
 **Category:** overreach
 
 No thoroughness is warranted. what wastes more tokens is a back and forth and having to fix things that you would have seen had you be thorough. the extra token cost pays for itself. the only questi.
+
+---
+
+## f8af6276 [active] x2
+
+**Category:** ignored_instruction
+
+Stop hook feedback: WHAT I JUST SAID BROUGHT THIS UP. The memory link searched my own words, not his, and this is what it holds that bears on them: - [knowledge, 0.67] Yes its been yours to do all alo.
 
 ---
 

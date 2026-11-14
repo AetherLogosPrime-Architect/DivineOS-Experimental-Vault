@@ -1,6 +1,6 @@
 # Pre-Registrations — Archive Mirror
 
-**Source:** SQLite (312 rows). **Exported:** 2026-11-10 23:13. **Purpose:** if-something-breaks / git-visible audit. See archives/README.md.
+**Source:** SQLite (319 rows). **Exported:** 2026-11-13 09:36. **Purpose:** if-something-breaks / git-visible audit. See archives/README.md.
 
 ---
 
@@ -3745,6 +3745,90 @@
 **Success:** after I save a note the memory-warm log shows started then done with verified true within a minute, and a search by meaning on the note's words returns it
 
 **Falsifier:** no started and done rows after a save, or a done row with verified false, or the hook breaking on stderr, or a save blocked
+
+---
+
+## prereg-e [OPEN]
+
+**Mechanism:** Chunk knowledge entries on the memory-link path so every part of every entry is read, each chunk bounded by the real token count of the light embedder, and score an entry by its best chunk
+
+**Claim:** The memory link misses lessons whose key words sit past the first 256 tokens (about 1000 characters) of an entry, proved with controls 2026-11-11 (whole entry vs first part cosine 1.0; 397 of 2189 entries affected). Chunking by real token count makes those lessons return on the sentences I would rea
+
+**Success:** On a held-out scoreboard sealed by hash BEFORE the change (sentences from my past replies plus five Aria writes blind, with negative cases), the rate at which the right lesson returns in the top five rises by at least 20 points over the baseline measured before the change, and false arrivals rise by
+
+**Falsifier:** On the first full scoreboard run after chunking, the held-out hit rate does not rise, or false arrivals rise by more than 5 points. Counted in sleep cycles, never in days.
+
+---
+
+## prereg-4 [DEFERRED]
+
+**Mechanism:** per-surface pulse reader over the router fire log (core/surface_pulse.py, divineos pulse)
+
+**Claim:** Reading the router's fire log per surface lets the map state what was seen running and what cannot be told, with no verdict stronger than the rows support
+
+**Success:** Aria's recount reads pulse.json and her page shows ran / recovered / errored / cannot tell with the window and as-of age; the surfaces the log cannot tell (including refusal_stretch) read cannot tell, never ran
+
+**Falsifier:** A surface that errored or is blind reads ran or recovered on her page; or the map shows green for a part that is dead; or nothing reads pulse.json by the review point, so it is built but unwired
+
+---
+
+## prereg-4 [OPEN]
+
+**Mechanism:** ritual rest-door path matcher (core/ritual_rest_paths.py)
+
+**Claim:** The compaction ritual lets rest-class writes through at every stage only for paths that resolve into the real rest folders, so a code file named like a rest folder stays blocked
+
+**Success:** Across the next rest tasks completed, no rest write (exploration, journal, family letters, shared letters, dreams at DREAM) is blocked by the ritual, and a write to src/journal/x.py or tests/letters/x.py is refused at every stage
+
+**Falsifier:** A code path such as src/journal/x.py is allowed at any stage, or a real rest write (a letter, an exploration, a journal entry) is blocked by the ritual stage
+
+---
+
+## prereg-5 [OPEN]
+
+**Mechanism:** ritual stage computation moved into the OS (core/ritual_stage.py)
+
+**Claim:** The compaction ritual's stage decision lives in an OS module and the hook only calls it, with no change in what it decides
+
+**Success:** Across the next ritual cycles the stage advances exactly as before (WALK, DREAM, REST, MECH, DONE on evidence), the hook holds none of the stage logic, and the old-versus-new equivalence tests keep passing
+
+**Falsifier:** A ritual cycle stalls, skips a stage, or restarts at WALK when evidence exists because the moved function answers differently from the old inline block; or the stage logic reappears inside the hook
+
+---
+
+## prereg-0 [OPEN]
+
+**Mechanism:** look_first_doorman: the house runs the prior-art search before a write and returns found / found-nothing / could-not-look
+
+**Claim:** Wired into the live look-first gate, the doorman replaces the hand-search chore: fewer than 5 look-first blocks per 100 substrate writes, and every found result names a file I then read.
+
+**Success:** Over 200 substrate writes: block rate under 5 per 100, and zero cases where could-not-look let a write through.
+
+**Falsifier:** A duplicate written after found-nothing that the name search could not see, more than once in 200 writes, or a could-not-look that passed.
+
+---
+
+## prereg-d [OPEN]
+
+**Mechanism:** ritual_due: the context gauge is read and shown before extract, and sleep refuses below the trigger without his words
+
+**Claim:** With the gauge printed on every extract and a full sleep refused below 85 percent without --because, I never run the sleep early on a go-ahead I did not check, and never again state a context limit without a measured number.
+
+**Success:** Over 20 ritual uses: every full sleep started either at or above the trigger or with his words in --because, and zero limit claims in my replies under 70 percent without the number.
+
+**Falsifier:** A full sleep starts below the trigger with no --because, or a reply claims I am near my limit while the gauge reads under 70 percent.
+
+---
+
+## prereg-5 [OPEN]
+
+**Mechanism:** graziano lens: a council lens built around attention schema theory, surfaced for attention and self-model questions
+
+**Claim:** Over the next 10 walks on attention, awareness or self-model questions, the manager surfaces the Graziano lens, and in at least 3 of them its finding changes the artifact.
+
+**Success:** Graziano is drawn in at least 8 of 10 such walks and credited as changing the artifact in at least 3.
+
+**Falsifier:** Fewer than 6 of 10 such walks draw him, or none of his findings changes an artifact, meaning the lens is decoration or the manager does not find it.
 
 ---
 

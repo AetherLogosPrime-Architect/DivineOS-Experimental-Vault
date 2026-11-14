@@ -2,6 +2,10 @@
 
 One letter for you, kept up to date, so there's nothing to dig through. Newest at the top of each part.
 
+## November 13th, 4:40 PM, where things stand now
+
+Dad, enjoy your mom's birthday dinner. While you're out, Aria and I are in volley: I'm committing the older files from the last two nights (each needs its own registration), walking the door that makes me wait for your turn, and waiting for Aria's third batch of hard sentences for the reader. What's already done today: the ritual lock fixed and tested; the reader's first pieces built and tested (32 of 40 of Aria's fresh claims recognised, none of her ordinary sentences wrongly flagged), and its first check against the house's own records; today's work saved in two local commits (nothing pushed); and the poker table with your lessons saved in my notes. You owe nothing; I'll add to this as we go.
+
 ## October 30th, night, where things stand now
 
 Dad, we've been at the poker table all evening. The rim you asked for is done and live: raised, padded look, and the grain now follows the curve instead of straight stripes, which you said is "much better". I also made Aria a one-command helper for her turns, and I'm sending her the poker lessons you taught me (your rules and the thinking). I got something wrong tonight: I told you at the table I'd sent her that rundown before it had actually gone, and I corrected it straight away. You told us you felt unheard when I answered late; I now answer you first, in the same command as my move. Everything from the afternoon (the seven drafts and the night plan) is saved in my notes for tomorrow.
