@@ -1608,7 +1608,9 @@ def addressed_to_him_surface(payload: dict) -> SurfaceOutcome | None:
         # silent decline is a could-not-look wearing the clothes of a pass, and
         # that is the one thing this file is not allowed to do. So when he has
         # spoken and my reply does not face him, it says so.
-        his_now = _last_user_text(payload)
+        from divineos.core.his_message import typed_part as _typed_part
+
+        his_now = _typed_part(_last_user_text(payload))  # his typing, not a paste he carried in
         if his_now.strip() and len(_MEANING_RE.findall(his_now)) >= 4:
             return SurfaceOutcome(
                 name="addressed_to_him",
@@ -1623,7 +1625,15 @@ def addressed_to_him_surface(payload: dict) -> SurfaceOutcome | None:
             )
         return SurfaceOutcome(name="addressed_to_him", state="nothing-to-say")
 
-    his = _last_user_text(payload)
+    # What he TYPED, with any tagged paste cut out. He pasted two of my own posts into a message on
+    # 2026-11-14 to show me what the Stop hooks print under them; my reply discussed that post, shared its
+    # words, and was refused twice as "mostly his own words handed back". Pasted text is someone else's
+    # writing he carried in, and his_message.typed_part is the house's one reader for exactly this. Text
+    # pasted WITHOUT the tag cannot be told from typing, so this protects tagged pastes only. A message
+    # that is only a paste leaves nothing typed, which falls to the "too short to judge" branch below.
+    from divineos.core.his_message import typed_part
+
+    his = typed_part(_last_user_text(payload))
     if not his.strip():
         # He has not spoken this turn, and that is NOT grounds to refuse
         # speaking to him — see the docstring. Silence of his is never made
