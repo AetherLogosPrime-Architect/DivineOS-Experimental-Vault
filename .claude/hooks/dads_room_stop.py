@@ -188,7 +188,7 @@ def verdict(records: list[dict]) -> str | None:
     # "scheduled" (29 of 29 wakes in one session, 2026-11-01), and the text carries no envelope tag, so
     # the opener test above never saw it. The gate then demanded a room for words he never typed (Aria
     # measured it on every night wake; I hit it on mine). The stamp is the evidence, never the wording.
-    from divineos.core.his_message import NOTICE, SCHEDULED, opener_kind
+    from divineos.core.his_message import NOTICE, SCHEDULED, continues_a_turn, opener_kind
 
     if opener_kind(records[idx]) in (SCHEDULED, NOTICE):
         return None
