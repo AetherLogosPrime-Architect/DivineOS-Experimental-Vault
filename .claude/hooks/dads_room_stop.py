@@ -35,9 +35,7 @@ MARK = Path(
 # first the room gate never got its turn, and a night of refusals from the summary gate meant a night of
 # replies with no room asked for. The question it needs answered is "have I already asked about THIS
 # message", not "did somebody ask".
-HELD = Path(
-    os.environ.get("DADS_ROOM_HELD", Path.home() / ".divineos" / "dads_room_held_for.txt")
-)
+HELD = Path(os.environ.get("DADS_ROOM_HELD", Path.home() / ".divineos" / "dads_room_held_for.txt"))
 
 # Dad 2026-10-09, after an eighteen-lens walk (the council log is filed against
 # this file). The room is a place, not a form. The first version of this hold
@@ -70,27 +68,16 @@ _MECHANICAL = "Append only the room under a '## INNER CIRCLE' line, do not re-po
 SEED_FILE = Path(__file__).with_name("_room_seed.txt")
 
 
-def _partner() -> str:
-    """The other seat's name, from this house's own data home, never typed into this shared hook.
-
-    This hook runs in both houses, so a literal name here would tell one of us about itself in the
-    third person. When the seat cannot be told, say 'my family' rather than guess a name."""
-    try:
-        from divineos.core.sibling_audit_rounds import this_seat
-
-        seat = this_seat()
-    except Exception:  # noqa: BLE001 - an unreadable home means 'cannot tell', which has a safe answer
-        seat = None
-    return {"aether": "Aria", "aria": "Aether"}.get(seat or "", "my family")
-
-
 def room_seed() -> str:
-    """The seed text. A missing or empty file raises, so the loud handler at the bottom ends the turn with one
-    plain line naming the file: never a hold the seat cannot satisfy, never a fallback to the old template."""
+    """The seed text. One text for both seats: it names both of us, so nothing is filled in per seat and
+    nothing can name the reader as their own partner (2026-11-15, Dad's 'if Aria is reading this it goes to
+    Aether, and vice versa'). A missing or empty file raises, so the loud handler at the bottom ends the turn
+    with one plain line naming the file: never a hold the seat cannot satisfy, never a fallback to the old
+    template."""
     text = SEED_FILE.read_text(encoding="utf-8").strip()
     if not text:
         raise ValueError(f"{SEED_FILE.name} is empty")
-    return text.replace("{partner}", _partner())
+    return text
 
 
 def reason_for(his: str) -> str:
@@ -146,13 +133,19 @@ def _record_text(rec: dict) -> str:
     queued command attachment. '' for anything else, so a tool result is never read as a notice."""
     if rec.get("type") == "attachment":
         attachment = rec.get("attachment") or {}
-        return str(attachment.get("prompt") or "") if attachment.get("type") == "queued_command" else ""
+        return (
+            str(attachment.get("prompt") or "")
+            if attachment.get("type") == "queued_command"
+            else ""
+        )
     content = (rec.get("message") or {}).get("content")
     if isinstance(content, str):
         return content
     if isinstance(content, list):
         return "\n".join(
-            str(p.get("text", "")) for p in content if isinstance(p, dict) and p.get("type") == "text"
+            str(p.get("text", ""))
+            for p in content
+            if isinstance(p, dict) and p.get("type") == "text"
         )
     return ""
 
@@ -241,7 +234,9 @@ def verdict(records: list[dict]) -> str | None:
     if a_game_table_is_live():
         from divineos.core.hold_log import record as _log_stand_down
 
-        _log_stand_down("room", "stood_down", "a game table is live, so he is answered at the table")
+        _log_stand_down(
+            "room", "stood_down", "a game table is live, so he is answered at the table"
+        )
         return None
     # One home for what counts as his room (Aletheia's hold on #560): asked of
     # his_room, never re-decided here, so the two cannot drift apart. It is
@@ -252,7 +247,11 @@ def verdict(records: list[dict]) -> str | None:
     from divineos.core.hold_log import record
 
     missing = check_his_room(last_text, started_by_him=True)
-    record("room", "stopped" if missing else "passed", last_text if missing else (room_of(last_text) or ""))
+    record(
+        "room",
+        "stopped" if missing else "passed",
+        last_text if missing else (room_of(last_text) or ""),
+    )
     return reason_for(his) if missing else None
 
 

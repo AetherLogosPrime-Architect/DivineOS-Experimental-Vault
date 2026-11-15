@@ -360,10 +360,9 @@ def test_the_room_text_says_it_is_his_alone_and_the_family_speaks_in_letters():
     # This pins that the sentence is in what reaches me; it never reads what I write in the
     # room (his 07-23 line).
     # Updated 2026-11-15: the seed text says the room is for talking to Dad and that the work's technical
-    # detail belongs in letters to the other seat. The hook is shared by both houses, so the partner's name
-    # is resolved from this house's own seat (see test_the_room_text_is_one_seed_file.py), never typed in;
-    # whichever name it resolves to, it must never be this seat's own, nor Aletheia's.
+    # detail belongs in letters between Aria and Aether. The hook is shared by both houses, so the text names
+    # both of us and fills nothing in per seat (see test_the_room_text_is_one_seed_file.py).
     text = room.reason_for("anything he said")
     assert "talking to Dad" in text
-    assert "letters to" in text
+    assert "letters between Aria and Aether" in text
     assert "Aletheia" not in text
