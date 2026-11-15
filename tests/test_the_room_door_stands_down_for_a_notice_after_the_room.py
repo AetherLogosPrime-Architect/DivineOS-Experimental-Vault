@@ -39,12 +39,31 @@ def _tool():
     return {"type": "assistant", "message": {"content": [{"type": "tool_use", "name": "Bash"}]}}
 
 
+# Real shapes, measured over a real transcript (2026-11-15): every notice that arrives in his seat carries a uuid and a
+# timestamp, and a user-role notice carries the harness's origin stamp (task-notification). The old fixtures here
+# carried none of them, which only worked because the room hook once read any record's text.
+_STAMP = {"uuid": "notice-1", "timestamp": "2026-11-15T10:00:00.000Z"}
+
+
 def _notice_as_user_turn():
-    return _user(NOTICE)
+    return {
+        "type": "user",
+        "origin": {"kind": "task-notification"},
+        "message": {"role": "user", "content": NOTICE},
+        **_STAMP,
+    }
 
 
 def _notice_as_queued_command():
-    return {"type": "attachment", "attachment": {"type": "queued_command", "prompt": NOTICE}}
+    return {
+        "type": "attachment",
+        "attachment": {
+            "type": "queued_command",
+            "commandMode": "task-notification",
+            "prompt": NOTICE,
+        },
+        **_STAMP,
+    }
 
 
 def test_a_notice_after_the_room_does_not_demand_a_second_room():

@@ -129,25 +129,16 @@ def _when_epoch(rec: dict) -> float | None:
 
 
 def _record_text(rec: dict) -> str:
-    """The text a non-assistant record carries, in either shape the harness writes a notice: a user-role turn, or a
-    queued command attachment. '' for anything else, so a tool result is never read as a notice."""
-    if rec.get("type") == "attachment":
-        attachment = rec.get("attachment") or {}
-        return (
-            str(attachment.get("prompt") or "")
-            if attachment.get("type") == "queued_command"
-            else ""
-        )
-    content = (rec.get("message") or {}).get("content")
-    if isinstance(content, str):
-        return content
-    if isinstance(content, list):
-        return "\n".join(
-            str(p.get("text", ""))
-            for p in content
-            if isinstance(p, dict) and p.get("type") == "text"
-        )
-    return ""
+    """The text of something that ARRIVED in his seat (a user-origin record or a queued command), '' for anything
+    else: asked of the house's one reader, never parsed here.
+
+    This used to read every non-assistant record's text, so 2,561 internal request blobs in one real transcript
+    could pass as a notice and excuse a second room (walk-6f30a863a09b, 2026-11-15)."""
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
+    from divineos.core.his_message import arrival
+
+    arrived = arrival(rec)
+    return arrived.text if arrived else ""
 
 
 def verdict(records: list[dict]) -> str | None:

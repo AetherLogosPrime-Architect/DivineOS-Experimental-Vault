@@ -139,7 +139,7 @@ def _key(text: str) -> str:
 
 def _turn_start(records: list[dict]) -> int | None:
     # The latest thing he said -- then the FIRST record carrying it. The harness
-    # re-writes a queued message as 'last-prompt' again and again through the
+    # re-writes a queued message as a bookmark copy again and again through the
     # turn; taking the last copy moved the turn's start forward and dropped the
     # stumbles before it (replay 2026-09-26: 1 of 23 turns held, measured wrong).
     start, his = None, ""

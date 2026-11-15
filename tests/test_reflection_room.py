@@ -9,7 +9,8 @@ REFUSAL = (
 
 
 def _his(text):
-    return {"type": "user", "message": {"content": text}}
+    # The real shape (measured over a real transcript, 2026-11-15): a message of his carries role "user".
+    return {"type": "user", "message": {"role": "user", "content": text}}
 
 
 def _queued(text):
