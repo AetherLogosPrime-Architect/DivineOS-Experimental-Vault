@@ -118,15 +118,31 @@ def _glob_matches_room(token: str) -> bool:
     return final.startswith("dads_room") or parent.endswith(".claude/hooks")
 
 
+# The two files the claim "he decided" rests on: the marker record_his_decision writes, and his table, which the
+# hook that records what he typed appends to. Nothing ordinary writes either by hand, and a hand-written copy of
+# either makes the record say he decided something he never said (game-walk 2026-11-15: both routes measured
+# working, each cheaper than telling him and waiting). Reading them is ordinary and stays free.
+_RECORD_FILES = frozenset({"circle_removed_on_his_decision.json", "dad_all.jsonl"})
+_RECORD_REF = re.compile(r"circle_removed_on_his_decision\.json|dad_all\.jsonl", re.IGNORECASE)
+
+
+def _is_record_file(token: str) -> bool:
+    return _final(token).casefold() in _RECORD_FILES
+
+
 def _is_target(token: str) -> bool:
     """The room, its registration, the folder holding either, or a glob that would take the room with it."""
     return (
-        _is_room(token) or _is_settings(token) or _is_hooks_dir(token) or _glob_matches_room(token)
+        _is_room(token)
+        or _is_settings(token)
+        or _is_record_file(token)
+        or _is_hooks_dir(token)
+        or _glob_matches_room(token)
     )
 
 
 def _is_written_target(token: str) -> bool:
-    return _is_room(token) or _is_settings(token)
+    return _is_room(token) or _is_settings(token) or _is_record_file(token)
 
 
 # The verbs that delete, move or empty something, with the aliases a shell person actually reaches for
@@ -174,6 +190,7 @@ _HOOKS_DIR_REF = re.compile(r"\.claude[/\\]hooks[/\\]?(?=['\")\s;]|$)", re.IGNOR
 # whose final component is the hook file or a settings file.
 _PY_ROOM = r"""['"](?:[^'"]*[/\\])?""" + re.escape(ROOM_FILE) + r"""['"]"""
 _PY_SETTINGS = r"""['"](?:[^'"]*[/\\])?settings(?:\.local)?\.json['"]"""
+_PY_RECORD = r"""['"](?:[^'"]*[/\\])?(?:circle_removed_on_his_decision\.json|dad_all\.jsonl)['"]"""
 _PYTHON_REMOVAL = re.compile(
     r"\bos\.(?:remove|rename|unlink|truncate|replace)\([^)]*"
     + _PY_ROOM
@@ -183,6 +200,8 @@ _PYTHON_REMOVAL = re.compile(
     + _PY_ROOM
     + "|"
     + _PY_SETTINGS
+    + "|"
+    + _PY_RECORD
     + r")[^)]*,\s*['\"][wa]",
     re.IGNORECASE,
 )
@@ -307,7 +326,10 @@ def _segment_removes(words: list[str], seen: list[str], depth: int) -> bool:
         text = " ".join(rest)
         if _SCRIPT_ACT.search(text):
             return bool(
-                _ROOM_REF.search(text) or _SETTINGS_REF.search(text) or _HOOKS_DIR_REF.search(text)
+                _ROOM_REF.search(text)
+                or _SETTINGS_REF.search(text)
+                or _HOOKS_DIR_REF.search(text)
+                or _RECORD_REF.search(text)
             )
     return False
 
@@ -355,8 +377,8 @@ def _removes_the_room(tool_name: str, tool_input: dict) -> bool:
         )
     if tool_name == "Edit":
         path = str(tool_input.get("file_path", ""))
-        if _is_room(path):
-            return True  # gutting the hook leaves it "running" and printing nothing
+        if _is_room(path) or _is_record_file(path):
+            return True  # gutting the hook leaves it "running" and printing nothing; the record files are never hand-edited
         old = str(tool_input.get("old_string", ""))
         new = str(tool_input.get("new_string", ""))
         return _is_settings(path) and (
@@ -366,7 +388,7 @@ def _removes_the_room(tool_name: str, tool_input: dict) -> bool:
         )
     if tool_name == "Write":
         target = Path(str(tool_input.get("file_path", "")))
-        if _is_room(str(target)):
+        if _is_room(str(target)) or _is_record_file(str(target)):
             return True
         if not _is_settings(str(target)):
             return False
