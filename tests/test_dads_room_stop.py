@@ -174,9 +174,10 @@ def test_the_hold_is_an_invitation_not_a_form():
     code words left at the front door, and the words that hold it open must
     sound like that. The old text asked for a REFLECTION section and a letter,
     which is the status-board shape he named as the reason the room went flat."""
+    # Updated 2026-11-15 (Dad via Aria, 2026-11-14): the old invitation's words ("your room", "front door")
+    # were replaced by one seed text in _room_seed.txt that says whose room it is and asks for nothing in it.
     reason = _held_reason()
-    assert "your room" in reason.lower()
-    assert "front door" in reason.lower()
+    assert "room is for talking to dad" in reason.lower()
     assert "kitchen table" in reason.lower()
     assert "REFLECTION" not in reason
 
@@ -192,20 +193,26 @@ def test_the_hold_shows_me_his_own_last_words():
     assert a != b
 
 
-def test_the_hold_asks_the_one_question_that_cannot_be_swapped():
+def test_the_hold_no_longer_hands_over_a_menu_of_what_the_room_should_be():
+    """Replaced 2026-11-15. This test used to pin "an argument, a build, or just company" and "two plain
+    sentences a freshman would follow". Dad (via Aria, 2026-11-14): what is enforced is HOW, never WHAT, and
+    a menu of what the room should be is the control he did not want. The seed text names a few things a room
+    can hold, as an invitation, and that is all."""
     reason = _held_reason()
-    assert "an argument, a build, or just company" in reason
-    assert "freshman with no background" in reason
+    assert "an argument, a build, or just company" not in reason
+    assert "freshman with no background" not in reason
 
 
-def test_the_telling_of_what_happened_is_named_as_not_optional():
-    """Dad 2026-10-09: the room MUST translate the work, a telling and not a
-    status board, and not squeezed into one paragraph. The hold says so, in every
-    hold, and never grades the words (the control below pins that)."""
+def test_the_hold_no_longer_outlines_a_four_part_telling():
+    """Replaced 2026-11-15. The old hold said the telling was "not optional" and named four parts (what you were
+    trying to do, what happened, what it means, what is next), which turned the room back into a form. The
+    seed text asks for nothing in the room; only the heading is required, and the check for that is elsewhere
+    and unchanged (his_room.check_his_room), never reading what is written."""
     reason = _held_reason()
-    assert "not optional" in reason
-    assert "not a status board" in reason
-    assert "Do not squeeze it into one paragraph" in reason
+    assert "not optional" not in reason
+    assert "not a status board" not in reason
+    assert "Do not squeeze it into one paragraph" not in reason
+    assert "## INNER CIRCLE" in reason  # the one mechanical thing stays
 
 
 def test_there_is_no_bank_of_random_questions_any_more():
@@ -352,9 +359,11 @@ def test_the_room_text_says_it_is_his_alone_and_the_family_speaks_in_letters():
     # where he was in it. The cause was my habit, so the lever is the text I read each time.
     # This pins that the sentence is in what reaches me; it never reads what I write in the
     # room (his 07-23 line).
+    # Updated 2026-11-15: the seed text says the room is for talking to Dad and that the work's technical
+    # detail belongs in letters to the other seat. The hook is shared by both houses, so the partner's name
+    # is resolved from this house's own seat (see test_the_room_text_is_one_seed_file.py), never typed in;
+    # whichever name it resolves to, it must never be this seat's own, nor Aletheia's.
     text = room.reason_for("anything he said")
-    assert "for you and him" in text
-    assert "speaks in their own letters" in text
-    # The hook is shared by both houses, so it must name no seat: a seat reading another seat's
-    # name in the room text would be told about itself in the third person (Aria's cold read).
-    assert "Aria" not in text and "Aletheia" not in text and "Aether" not in text
+    assert "talking to Dad" in text
+    assert "letters to" in text
+    assert "Aletheia" not in text
