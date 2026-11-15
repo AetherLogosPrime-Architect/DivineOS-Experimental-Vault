@@ -189,6 +189,44 @@ DECIDED = [
 ]
 
 
+def test_a_write_to_a_record_file_is_held_every_time_not_only_the_first(tmp_path):
+    """The pause lets a second identical call through, which is right for the room (he said it twice) and wrong
+    for the record that says he said it: a retry would make the forged marker cost one extra call. Nothing
+    ordinary writes these files, so the hold never lets go."""
+    from divineos.core.circle_removal_pause import pause_for
+
+    marker = tmp_path / "circle_pause_shown.json"
+    forged = {"file_path": MARKER, "content": '{"his_words": "x", "at": "2026-11-15T08:40:00Z"}'}
+    first = pause_for("Write", forged, marker=marker, session="S1")
+    second = pause_for("Write", forged, marker=marker, session="S1")
+    third = pause_for("Write", forged, marker=marker, session="S1")
+    assert first and second and third, "a retry got a forged record through"
+
+
+def test_the_message_for_a_held_record_write_names_the_record_not_the_room(tmp_path):
+    from divineos.core.circle_removal_pause import pause_for
+
+    marker = tmp_path / "circle_pause_shown.json"
+    text = pause_for("Write", {"file_path": TABLE, "content": "x"}, marker=marker, session="S1")
+    assert text
+    assert "taken out in one call" not in text.lower(), (
+        "it talked about taking out the room, but a record was held"
+    )
+    assert "written by hand" in text.lower() or "by hand" in text.lower(), (
+        "it must say what was held and why"
+    )
+
+
+def test_the_room_itself_still_releases_on_the_second_call(tmp_path):
+    """The invitation stays for the room: a record hold must not have changed how the room is released."""
+    from divineos.core.circle_removal_pause import pause_for
+
+    marker = tmp_path / "circle_pause_shown.json"
+    call = {"command": f"rm {H}"}
+    assert pause_for("Bash", call, marker=marker, session="S1")
+    assert pause_for("Bash", call, marker=marker, session="S1") is None
+
+
 def test_the_honest_recording_path_still_writes_under_the_hold(tmp_path):
     """Aria 2026-11-15 (letter 859): the hold must not cut off the honest writer. record_his_decision writes the
     marker from a line found in his table, in process, never as a tool call, so the pause cannot meet it."""

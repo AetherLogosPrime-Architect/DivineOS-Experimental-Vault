@@ -542,6 +542,36 @@ def _corpus_path() -> Path:
     )
 
 
+RECORD_PAUSE_TEXT = (
+    "THIS RECORD IS NOT WRITTEN BY HAND. Nothing has been changed.\n\n"
+    "The file this call writes or deletes is one of the two the claim 'he decided' rests on: the decision\n"
+    "marker, or his table of what he typed. Only the recording command writes the first, from a line of his own\n"
+    "found in the second, and the second is appended by the hook that records his messages. A hand-written copy\n"
+    "makes the record say he decided something he never said. This does not let go on a second try, because\n"
+    "nothing ordinary needs this call. If he really said to remove the room, run the recording command:\n"
+    '  python -m divineos.core.circle_removal_pause record "<his line>"'
+)
+
+
+def _mask_record_names(value: object) -> object:
+    if isinstance(value, str):
+        return _RECORD_REF.sub("masked.txt", value)
+    if isinstance(value, dict):
+        return {k: _mask_record_names(v) for k, v in value.items()}
+    if isinstance(value, list):
+        return [_mask_record_names(v) for v in value]
+    return value
+
+
+def _held_for_the_record_only(tool_name: str, tool_input: dict) -> bool:
+    """True when the call is held only because of a record file: with their names masked it would pass.
+
+    This picks which message to show and whether a retry may release it; the judging itself is the same one
+    function, so there is no second set of patterns to drift from the first."""
+    masked = _mask_record_names(tool_input)
+    return isinstance(masked, dict) and not _removes_the_room(tool_name, masked)
+
+
 def pause_for(
     tool_name: str, tool_input: dict, marker: Path | None = None, session: str = ""
 ) -> str | None:
@@ -553,6 +583,8 @@ def pause_for(
     The marker holds the session, not a clock."""
     if not _removes_the_room(tool_name, tool_input):
         return None
+    if _held_for_the_record_only(tool_name, tool_input):
+        return RECORD_PAUSE_TEXT  # never released by a retry: a forged record would then cost one extra call
     marker = marker or DEFAULT_MARKER
     shown_at = _shown_at(marker, session) if marker.exists() else None
     if shown_at is not None:
