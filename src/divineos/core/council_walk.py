@@ -499,6 +499,43 @@ def deliver_lens(lens: str, walk_id: str | None = None) -> str:
     return lens_plain(wisdom)
 
 
+def deliver_open_lenses(walk_id: str, lenses: list[str] | None = None) -> list[tuple[str, str]]:
+    """Hand me the OPEN lenses of an OPEN walk in full, the honest door to what a first apply delivers by refusing.
+
+    Dad, 2026-11-15: laziness is a tool when the right path is also the cheap one. The right path to a lens was an
+    apply with a finding I did not mean, refused so the door would deliver; this is the same delivery (the same
+    ``deliver_lens``, the same receipt, carrying the walk id) with no placeholder. Read-only apart from the receipts.
+    Everything is checked before anything is delivered, so a refusal never leaves a half-delivered walk: an unknown
+    or closed walk, and a named lens that is not an OPEN lens of this walk, write nothing. The receipt says
+    DELIVERED, never read (see deliver_lens); a finding applied seconds after delivery still carries those seconds.
+    """
+    st = status(walk_id)
+    if st["closed"]:
+        raise WalkRefused(f"{walk_id} is closed, so nothing is delivered for it")
+    open_now = list(st["open_lenses"])
+    if lenses:
+        wanted = {name.strip().lower(): name for name in lenses}
+        by_lower = {name.lower(): name for name in open_now}
+        missing = [orig for low, orig in wanted.items() if low not in by_lower]
+        if missing:
+            raise WalkRefused(
+                f"not an open lens of {walk_id}: {', '.join(missing)} (open: {', '.join(open_now) or 'none'})"
+            )
+        open_now = [by_lower[low] for low in wanted]
+    for name in open_now:
+        _expert_for(name)  # every lens must load before any is delivered
+    return [(name, deliver_lens(name, walk_id)) for name in open_now]
+
+
+def write_delivery_copy(walk_id: str, delivered: list[tuple[str, str]]) -> Path:
+    """The whole delivery as one file under the data home, named by walk, so a cut terminal never loses a lens."""
+    folder = divineos_home() / "walk_deliveries"
+    folder.mkdir(parents=True, exist_ok=True)
+    path = folder / f"{walk_id}.txt"
+    path.write_text("\n\n".join(text for _, text in delivered) + "\n", encoding="utf-8")
+    return path
+
+
 def _delivery_time(lens: str, opened_at: float, walk_id: str) -> float | None:
     """When this lens was last delivered FOR THIS WALK at or after it opened, else None."""
     import json
@@ -569,7 +606,9 @@ def _delivered_and_questioned(
         raise WalkRefused(
             f"{lens} had not been delivered to you in this walk. It is delivered now, below, and recorded. "
             f"Read it, then try again with --question N naming the question you are "
-            f"{'answering' if verb == 'answers' else 'checking'}.\n\n{delivered}"
+            f"{'answering' if verb == 'answers' else 'checking'}. "
+            f"Next time, `divineos walk deliver {walk_id}` hands you every open lens with no first apply."
+            f"\n\n{delivered}"
         )
     from divineos.core.council.lens_text import lens_questions
 

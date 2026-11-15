@@ -21,6 +21,7 @@ from divineos.core.council_walk import (
     add_lens,
     apply_lens,
     close_walk,
+    deliver_open_lenses,
     exclude_lens,
     finding_distinctness,
     credit_seat,
@@ -28,6 +29,7 @@ from divineos.core.council_walk import (
     open_walk,
     seat_evidence,
     status,
+    write_delivery_copy,
 )
 
 
@@ -95,6 +97,37 @@ def register(cli: click.Group) -> None:
         except WalkRefused as exc:
             raise click.ClickException(str(exc)) from exc
         click.secho(f"[+] {lens} applied.", fg="green")
+
+    @walk_group.command("deliver")
+    @click.argument("walk_id")
+    @click.argument("lenses", nargs=-1)
+    def deliver_cmd(walk_id: str, lenses: tuple[str, ...]) -> None:
+        """Hand me the open lenses of a walk in full, with no first apply needed to get them.
+
+        Every OPEN lens when none is named, each as its own block with its questions numbered, and the whole
+        delivery also written to a file so a cut terminal never loses one. The receipt is the same one a first
+        apply writes. Delivered is not read: answer each lens with `walk apply <walk_id> <Lens> --finding ...
+        --question N`.
+        """
+        try:
+            delivered = deliver_open_lenses(walk_id, list(lenses) or None)
+        except WalkRefused as exc:
+            raise click.ClickException(str(exc)) from exc
+        if not delivered:
+            click.echo("Every lens of this walk is already settled; nothing is open to deliver.")
+            return
+        path = write_delivery_copy(walk_id, delivered)
+        for lens, text in delivered:
+            click.echo(text)
+            click.echo("")
+        click.secho(
+            f"[+] Delivered {len(delivered)} lens(es) for {walk_id}. The full text is also in {path}.",
+            fg="green",
+        )
+        click.echo(
+            f"Delivered is not read: answer each lens with "
+            f'`divineos walk apply {walk_id} <Lens> --finding "..." --question N`.'
+        )
 
     @walk_group.command("add")
     @click.argument("walk_id")
