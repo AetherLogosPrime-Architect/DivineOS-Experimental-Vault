@@ -98,29 +98,14 @@ def _text(content) -> str:
 
 
 def _his_message(rec: dict) -> str | None:
-    """His genuine message, including one he typed while I was busy."""
-    if rec.get("type") == "last-prompt":
-        t = rec.get("lastPrompt")
-        return t if isinstance(t, str) and t.strip() and not t.lstrip().startswith("<") else None
-    att = rec.get("attachment") or {}
-    if att.get("type") == "queued_command":
-        t = att.get("prompt")
-        return t if isinstance(t, str) and t.strip() and not t.lstrip().startswith("<") else None
-    if rec.get("type") != "user" or rec.get("isMeta"):
-        return None
-    content = (rec.get("message") or {}).get("content")
-    if isinstance(content, list) and any(
-        isinstance(c, dict) and c.get("type") == "tool_result" for c in content
-    ):
-        return None
-    t = _text(content)
-    if (
-        not t.strip()
-        or t.lstrip().startswith(NOTICE_PREFIXES)
-        or t.startswith("Stop hook feedback")
-    ):
-        return None
-    return t
+    """His genuine message, including one he typed while I was busy: asked of the house's one reader of him.
+
+    This used to be a private reader here, and measured against 76,225 real records it took an interrupt marker for
+    his words and missed 351 messages he typed while I was busy (walk-6f30a863a09b, 2026-11-15)."""
+    from divineos.core.his_message import Heard, hear
+
+    heard = hear(rec)
+    return heard.text if isinstance(heard, Heard) and heard.text.strip() else None
 
 
 def _key(text: str) -> str:
