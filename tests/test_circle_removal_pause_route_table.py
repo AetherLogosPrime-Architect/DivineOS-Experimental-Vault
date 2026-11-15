@@ -230,8 +230,14 @@ def test_the_message_for_a_held_record_write_names_the_record_not_the_room(tmp_p
     assert "taken out in one call" not in text.lower(), (
         "it talked about taking out the room, but a record was held"
     )
-    assert "written by hand" in text.lower() or "by hand" in text.lower(), (
-        "it must say what was held and why"
+    # Seeded, not banned (Dad 2026-11-01 via Aria letter 872): it says what these files are FOR and the one way
+    # his decision is recorded, instead of listing what must not be done.
+    assert "circle_removal_pause record" in text, (
+        "it must hand over the one way to record his decision"
+    )
+    assert "what he said" in text.lower(), "it must say what these files are for"
+    assert not text.lstrip().upper().startswith("THIS RECORD IS NOT"), (
+        "the heading must not open with a ban"
     )
 
 
