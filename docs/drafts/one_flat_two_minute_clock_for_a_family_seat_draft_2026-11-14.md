@@ -16,6 +16,12 @@ Tonight my session was crawling (every tool call 30 to 36 seconds, three about t
 
 Start the table with `shot_clock=120.0` and `present_clock=None`. The code already supports it: with `present_clock` None, `clock_for` returns `shot_clock`. Nothing in `poker_table.py` changes. The away behaviour is untouched, so once the bot has the seat it still plays at once, which is the part Dad did not want to wait through.
 
+## Revised after Aria's read (letter 837)
+
+Aria's point, taken: Dad has now changed this clock three times by speaking (30; 120 for a present seat; flat 120), and each would be a code edit. So the number is a start-up setting with a default of 120, read once in one place, the way `POKER_BOTS` and `POKER_VOICE` are already read from the environment: `POKER_SEAT_CLOCK`, default `120`. To make it testable without importing the server (which builds the table on import), the reading lives in a small function `seat_clock(environ, port)` in `poker_table.py`: on port 8765 it returns the setting (a positive number of seconds), on any other port it returns None (the scratch table never has a clock, as now). `server.py` calls it for `shot_clock` and passes `present_clock=None`. A bad value (not a positive number) fails loudly at start-up rather than silently falling back to 30.
+
+Aria's boundary test is added: at 119 seconds the autopilot does not play the seat, at 121 it does, and an away seat plays at once.
+
 ## What the test must show (and fail first)
 
 1. A seat on a flat 120 second table gets 120 seconds whether or not it was seen recently (the present window no longer matters).
