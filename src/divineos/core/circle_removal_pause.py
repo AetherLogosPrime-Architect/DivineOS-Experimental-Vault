@@ -122,6 +122,10 @@ def _glob_matches_room(token: str) -> bool:
 # hook that records what he typed appends to. Nothing ordinary writes either by hand, and a hand-written copy of
 # either makes the record say he decided something he never said (game-walk 2026-11-15: both routes measured
 # working, each cheaper than telling him and waiting). Reading them is ordinary and stays free.
+# THIS IS A STOPGAP AGAINST THE LAZY SINGLE CALL, NOT A PROOF (walk-06c7e0780574, 2026-11-15): a script file written
+# first and run by name passes on both steps, because this judges one call's text. WHAT ENDS IT: his table carries a
+# hash of each row's predecessor and the read side verifies the chain and his words, so a forged row is detectable
+# whatever wrote it. Do not extend the lists below to chase the next route; build the chain.
 _RECORD_FILES = frozenset({"circle_removed_on_his_decision.json", "dad_all.jsonl"})
 _RECORD_REF = re.compile(r"circle_removed_on_his_decision\.json|dad_all\.jsonl", re.IGNORECASE)
 
