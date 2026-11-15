@@ -547,12 +547,12 @@ def _corpus_path() -> Path:
 
 
 RECORD_PAUSE_TEXT = (
-    "THIS RECORD IS NOT WRITTEN BY HAND. Nothing has been changed.\n\n"
-    "The file this call writes or deletes is one of the two the claim 'he decided' rests on: the decision\n"
-    "marker, or his table of what he typed. Only the recording command writes the first, from a line of his own\n"
-    "found in the second, and the second is appended by the hook that records his messages. A hand-written copy\n"
-    "makes the record say he decided something he never said. This does not let go on a second try, because\n"
-    "nothing ordinary needs this call. If he really said to remove the room, run the recording command:\n"
+    "WHAT HE SAID IS KEPT BY THE HOUSE, IN ONE WAY. Nothing has been changed.\n\n"
+    "Two files carry what he said: his table, which the hook that hears him fills as he types, and the decision\n"
+    "marker, which one command makes from a line of his own found in that table. They are the proof that a\n"
+    "removal was his choice, so they stay exactly as the house wrote them; the same call tried again opens\n"
+    "nothing else, because nothing ordinary needs it. If he really said to take the room out, this is the\n"
+    "whole door:\n"
     '  python -m divineos.core.circle_removal_pause record "<his line>"'
 )
 
