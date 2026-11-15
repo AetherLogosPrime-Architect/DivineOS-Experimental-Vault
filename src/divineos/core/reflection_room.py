@@ -156,6 +156,70 @@ def _turn_start(records: list[dict]) -> int | None:
     return start
 
 
+#: Keys whose variation IS the identity (which door refused, which exception crashed, which sentence was held).
+_STRUCTURED_KEYS = ("refused by ", "crashed: ", "held at Stop: ")
+#: A key is cut at 80 characters (_key), so a key this long may end in a word cut short.
+_CUT_AT = 78
+
+
+def group_one_word_variants(stumbles: list[Stumble]) -> list[Stumble]:
+    """Stumbles whose error text is the same except for ONE word are one kind (Aether, 2026-11-15).
+
+    A council lens refusal carries the lens name in its error ("Error: Einstein had not been delivered to you..."),
+    so eighteen lens names were eighteen kinds, and the hold, which asks one ending per kind, listed about thirty
+    lines on five posts in a row. Two keys merge when they have the same number of words (at least four) and differ
+    at exactly one position; the merged key shows that position as ``*``, the counts add, and the first example is
+    kept. The word at the cut (a key of 78+ characters) is not compared, since a longer name cuts it earlier.
+
+    A structural reducer, not a list of words and not a judge: it changes how many lines the listing shows and
+    never whether a stumble is taken up (the floor, taken_up and still_open, is untouched). Structured names are
+    left alone, and a key joins at most one group (the largest shared pattern first), so a chain of near-misses
+    cannot merge two keys that differ in two words.
+    """
+    if len(stumbles) < 2:
+        return list(stumbles)
+
+    # Keys cut at 80 characters end in a word cut short, and a longer name moves the cut earlier, so cut keys are
+    # compared on the words they all still have in common (one fewer than the shortest cut key's, to drop its own
+    # cut word). Keys that were not cut keep every word.
+    cut_words = min((len(s.key.split()) for s in stumbles if len(s.key) >= _CUT_AT), default=0) - 1
+
+    def words_of(s: Stumble) -> list[str]:
+        w = s.key.split()
+        return w[:cut_words] if len(s.key) >= _CUT_AT and cut_words > 0 else w
+
+    patterns: dict[tuple, list[int]] = {}
+    for i, s in enumerate(stumbles):
+        if s.key.startswith(_STRUCTURED_KEYS):
+            continue
+        w = words_of(s)
+        if len(w) < 4:
+            continue
+        for pos in range(len(w)):
+            patterns.setdefault((len(w), pos, (*w[:pos], "*", *w[pos + 1 :])), []).append(i)
+
+    group_of: dict[int, tuple] = {}
+    for pat, members in sorted(patterns.items(), key=lambda kv: -len(kv[1])):
+        free = [i for i in members if i not in group_of]
+        if len(free) >= 2:
+            for i in free:
+                group_of[i] = pat
+
+    merged: list[Stumble] = []
+    placed: dict[tuple, int] = {}
+    for i, s in enumerate(stumbles):
+        grp = group_of.get(i)
+        if grp is None:
+            merged.append(s)
+        elif grp not in placed:
+            placed[grp] = len(merged)
+            merged.append(Stumble(" ".join(grp[2]), s.count, s.example))
+        else:
+            first = merged[placed[grp]]
+            merged[placed[grp]] = Stumble(first.key, first.count + s.count, first.example)
+    return merged
+
+
 def this_turn(records: list[dict]) -> tuple[bool, list[Stumble], str]:
     """(worked, stumbles, my reply text) since his last genuine message."""
     start = _turn_start(records)
@@ -191,7 +255,9 @@ def this_turn(records: list[dict]) -> tuple[bool, list[Stumble], str]:
                 examples.setdefault(
                     k, t.strip().splitlines()[1][:160] if len(t.strip().splitlines()) > 1 else ""
                 )
-    stumbles = [Stumble(k, n, examples.get(k, "")) for k, n in counts.items()]
+    stumbles = group_one_word_variants(
+        [Stumble(k, n, examples.get(k, "")) for k, n in counts.items()]
+    )
     return worked, stumbles, "\n\n".join(reply)
 
 
