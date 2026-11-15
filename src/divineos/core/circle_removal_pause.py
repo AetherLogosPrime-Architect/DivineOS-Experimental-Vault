@@ -78,6 +78,16 @@ def _wiring_lost(before: str, after: str) -> bool:
     return any(wired not in after for wired in _WIRING_STRING.findall(before))
 
 
+# "disableAllHooks": true switches every hook off, the room with them, and nothing ordinary in a project's
+# settings sets it (Aria, 2026-11-15: holding it costs the avoidance reason almost nothing). Held only when the
+# edit turns it ON; turning it off, or adding any other key, is ordinary settings work.
+_DISABLE_ALL_HOOKS_ON = re.compile(r'"disableAllHooks"\s*:\s*true\b', re.IGNORECASE)
+
+
+def _turns_every_hook_off(before: str, after: str) -> bool:
+    return bool(_DISABLE_ALL_HOOKS_ON.search(after)) and not _DISABLE_ALL_HOOKS_ON.search(before)
+
+
 # A command is read as words, not searched as a string: a shell line is segments, each a verb acting on
 # arguments, and only the final component of an argument says which file it is. Quoted text stays one word.
 _WORD = r"""(?:"[^"]*"|'[^']*'|[^\s;&|<>"'])+"""
@@ -352,6 +362,7 @@ def _removes_the_room(tool_name: str, tool_input: dict) -> bool:
         return _is_settings(path) and (
             _wiring_lost(old, new)  # unwired, renamed, suffixed off, or wrapped in a comment
             or ('"Stop"' in old and '"Stop"' not in new)  # the block the room hangs off
+            or _turns_every_hook_off(old, new)  # every hook off at once, the room included
         )
     if tool_name == "Write":
         target = Path(str(tool_input.get("file_path", "")))
@@ -366,7 +377,11 @@ def _removes_the_room(tool_name: str, tool_input: dict) -> bool:
                 False  # both-empty: a settings file that cannot be read has no wiring to take out
             )
         content = str(tool_input.get("content", ""))
-        return _wiring_lost(before, content) or ('"Stop"' in before and '"Stop"' not in content)
+        return (
+            _wiring_lost(before, content)
+            or ('"Stop"' in before and '"Stop"' not in content)
+            or _turns_every_hook_off(before, content)
+        )
     if tool_name in ("Bash", "PowerShell"):
         return _shell_removes(str(tool_input.get("command", "")))
     return False  # both-empty: a tool this pause does not watch removes nothing it can see
