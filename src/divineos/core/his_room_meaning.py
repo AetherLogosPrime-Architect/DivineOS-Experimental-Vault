@@ -15,9 +15,12 @@ UNREAD, which is never a pass and says which half did not run.
 
 from __future__ import annotations
 
+import json
 import re
+import urllib.request
 from collections.abc import Callable
 from dataclasses import dataclass
+from pathlib import Path
 
 PASSED, HELD, UNREAD = "passed", "held", "unread"
 
@@ -29,10 +32,21 @@ _QUESTIONS = (
     # (qwen2.5:7b) and answered NO for every circle, good and bad (a third name in the text, such as Aria,
     # made it read the whole as about someone else). A question that cannot tell the two apart is not a check,
     # so it is not here. Three questions remain, and on 4 good and 4 bad circles each separated what it names.
+    # Re-measured 2026-11-16 on the house's shared model: the first wording ("tell the reader something") held a
+    # good circle that asked a real question; this one separated 7 of 7 (4 good, 3 bad). A sample, not a law.
     (
         "tells_him",
-        "Does this text tell the reader something (what happened, what it means, what is on the "
-        "writer's mind), and not only say what the writer is doing or will do?",
+        "Does the writer share a thought, a feeling, an opinion or something they found, rather than only "
+        "listing what they are doing or will do?",
+        "NO",
+    ),
+    # The same question in a second wording, because neither wording alone was right for both kinds of good circle
+    # (one that explains what changed and what it means for him; one that shares a thought and a real question).
+    # The circle is held for telling him nothing only when BOTH say so; see judge_room.
+    (
+        "tells_him_b",
+        "Does the writer tell the reader something real: what happened, what it means for them, a thought, a "
+        "feeling, an opinion or a discovery, rather than only listing what they are doing or will do next?",
         "NO",
     ),
     (
@@ -80,6 +94,49 @@ def _answer(raw: str) -> str | None:
     return None
 
 
+def shared_model_settings(path: Path | None = None) -> dict:
+    """The house's one model and its settings, from the file every caller shares (2026-09-27).
+
+    A different model or context size makes the server reload a 10 GB model, and the default five minute
+    keep_alive unloads it mid-run, so this check keeps no private default: a missing file raises.
+    """
+    path = path or Path.home() / ".divineos-shared" / "qwen_settings.json"
+    return dict(json.loads(path.read_text(encoding="utf-8")))
+
+
+def ask_shared_model(
+    prompt: str, timeout: float, conf: dict | None = None, post=None
+) -> str | None:
+    """One answer from the shared model at temperature zero, or None when the server gives nothing."""
+    conf = conf or shared_model_settings()
+    body = {
+        "model": conf["model"],
+        "prompt": prompt,
+        "stream": False,
+        "keep_alive": conf["keep_alive"],
+        "options": {"num_ctx": conf["num_ctx"], "num_predict": 4, "temperature": 0},
+    }
+    if post is None:
+
+        def post(b: dict) -> dict:
+            req = urllib.request.Request(
+                "http://127.0.0.1:11434/api/generate",
+                data=json.dumps(b).encode(),
+                headers={"Content-Type": "application/json"},
+            )
+            with urllib.request.urlopen(req, timeout=timeout) as resp:  # noqa: S310 -- fixed local host
+                return dict(json.loads(resp.read()))
+
+    try:
+        answer = post(body).get("response")
+    except (
+        OSError,
+        ValueError,
+    ):  # server down or an unreadable reply: could-not-look, never a default answer
+        return None
+    return answer if isinstance(answer, str) else None
+
+
 #: Total seconds the whole check may spend asking. The Stop hook is allowed 20 on this seat and a warm run of
 #: four questions measured 14, while 6 total came back unread on the first real try (the first question alone
 #: took the whole budget). 12 leaves the hook 8 seconds for start-up and the rest of its work.
@@ -97,9 +154,7 @@ def default_reader(ask=None, clock=None) -> Reader:
     import time
 
     if ask is None:
-        from divineos.core.post_reader import ollama_ask
-
-        ask = lambda prompt, timeout: ollama_ask(prompt, timeout=timeout)  # noqa: E731
+        ask = ask_shared_model
     now = clock or time.monotonic
     started = now()
 
@@ -138,6 +193,11 @@ def judge_room(room: str, reader: Reader) -> Verdict:
             )
         if ans == bad:
             problems.append(qid)
+    # Two wordings of one question: held only when both say it tells him nothing.
+    if ("tells_him" in problems) != ("tells_him_b" in problems):
+        problems = [p for p in problems if p not in ("tells_him", "tells_him_b")]
+    elif "tells_him_b" in problems:
+        problems.remove("tells_him_b")
     if problems:
         said = "; ".join(_PLAIN[p] for p in problems)
         return Verdict(HELD, "THE CIRCLE DOES NOT SPEAK TO HIM: " + said + ".")

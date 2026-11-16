@@ -131,6 +131,56 @@ def test_each_question_is_given_only_what_is_left_of_the_budget():
     assert seen == [6.0, 6.0, 2.0]
 
 
+def test_a_circle_that_tells_him_by_either_wording_is_not_held():
+    """Measured on the shared model: one wording ('a thought, a feeling, a discovery') held a circle that explained
+    what changed and what it means for him; the other ('what happened, what it means') held a circle whose point was
+    a real question. Each separated bad from good except for those two. A circle is held for telling him nothing
+    only when BOTH wordings say it tells him nothing."""
+
+    def only_wording(which):
+        def reader(prompt, n):
+            if "QUESTION:tells_him_b" in prompt:
+                return "YES" if which == "b" else "NO"
+            if "QUESTION:tells_him" in prompt:
+                return "YES" if which == "a" else "NO"
+            return "NO"
+
+        return reader
+
+    assert judge_room(REAL, only_wording("a")).state == PASSED
+    assert judge_room(REAL, only_wording("b")).state == PASSED
+    both_no = only_wording("neither")
+    v = judge_room(REAL, both_no)
+    assert v.state == HELD and "tells him nothing" in v.reason
+
+
+def test_the_question_goes_to_the_one_shared_model_with_the_shared_settings():
+    """The house keeps ONE model for every caller (qwen_settings.json, 2026-09-27): a different size or the default
+    five minute keep_alive reloads or evicts the 10 GB model. This afternoon the check asked its own 7b and came back
+    unread. The request must carry the shared file's model, context and keep_alive, nothing private."""
+    sent = []
+    conf = {"model": "the-shared-model", "num_ctx": 8192, "keep_alive": "30m"}
+
+    def post(body):
+        sent.append(body)
+        return {"response": "YES"}
+
+    answer = his_room_meaning.ask_shared_model("a question", 5.0, conf=conf, post=post)
+    assert answer == "YES"
+    body = sent[0]
+    assert body["model"] == "the-shared-model"
+    assert body["keep_alive"] == "30m"
+    assert body["options"]["num_ctx"] == 8192
+    assert body["options"]["temperature"] == 0
+
+
+def test_a_missing_shared_settings_file_raises_and_has_no_private_default(tmp_path):
+    import pytest
+
+    with pytest.raises(FileNotFoundError):
+        his_room_meaning.shared_model_settings(tmp_path / "no_such_qwen_settings.json")
+
+
 def test_an_unreachable_reader_is_said_out_loud_and_never_looks_like_a_pass():
     def reader(prompt, n):
         raise ConnectionError("model server is down")
