@@ -245,6 +245,36 @@ def test_a_very_long_message_of_his_is_cut_not_dumped():
     assert len(_held_reason(long)) < room.HIS_WORDS_SHOWN + 1500
 
 
+def test_the_harness_final_message_wins_over_a_transcript_that_lags(telling_reader):
+    """The docs say the transcript file is written asynchronously and may not hold the final message when Stop
+    fires; the payload's last_assistant_message is the harness's own account of it. Aria measured one stale read
+    in eleven. The text judged is the payload field when it is a non-empty string."""
+    lagging = [_user("go"), _tool(), _tool_result(), _said("Good, that settles the diff.")]
+    real_final = f"Done.\n\n## INNER CIRCLE\n{TWO_PARAGRAPHS}"
+    assert room.verdict(lagging, last_message=real_final) is None
+
+
+def test_a_payload_message_without_a_circle_is_held_even_if_the_transcript_has_one(telling_reader):
+    with_circle = [
+        _user("go"),
+        _tool(),
+        _tool_result(),
+        _said(f"Done.\n\n## INNER CIRCLE\n{TWO_PARAGRAPHS}"),
+    ]
+    assert room.verdict(with_circle, last_message="Done, tests pass.")
+
+
+def test_an_empty_payload_message_falls_back_to_the_transcript(telling_reader):
+    with_circle = [
+        _user("go"),
+        _tool(),
+        _tool_result(),
+        _said(f"Done.\n\n## INNER CIRCLE\n{TWO_PARAGRAPHS}"),
+    ]
+    assert room.verdict(with_circle, last_message="") is None
+    assert room.verdict(with_circle, last_message=None) is None
+
+
 def test_a_one_word_circle_is_held_now(telling_reader):
     """Dad 2026-11-16 superseded his 07-23 line ('not enforcing what you say in it'): *either find a way to
     enforce it.. or remove it*. A room of one line is a line, not a telling, so it is held; what is said in
