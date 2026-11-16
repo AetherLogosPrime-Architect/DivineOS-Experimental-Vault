@@ -268,6 +268,25 @@ def _bell_that_rang(prompt: str) -> str:
     return match.group(1) if match else ""
 
 
+def _bell_is_listening(seat: str) -> bool:
+    """True when a bell for this seat has a fresh heartbeat. Any doubt answers False, so the order to re-arm
+    still prints: a missed re-arm costs a day, a needless one costs a line. The test of "fresh" is the
+    dashboard's own (the same limit the Stop guard holds a reply on), asked for this seat's file."""
+    try:
+        sys.path.insert(0, str(ROOT / "src"))
+        from divineos.core.dashboard_checks import OK, letter_doorbell_listening
+
+        shared = Path(os.environ.get("DADS_TABLE_SHARED") or Path.home() / ".divineos-shared")
+        listening = letter_doorbell_listening(shared / f".{seat}_doorbell_alive").state == OK
+        if listening:
+            from divineos.core.hold_log import record
+
+            record("bell", "stood_down", f"a live {seat} bell is listening; the notice was a replaced bell")
+        return listening
+    except Exception:  # noqa: BLE001 -- fail toward printing the order, never toward silence
+        return False
+
+
 def main() -> int:
     # Windows defaults stdout to cp1252, which garbles his words and the dash in
     # the heading. Caught by the first test run.
@@ -312,6 +331,12 @@ def main() -> int:
         shown = prompt.strip()[:600]
         print(shown)
         seat = _bell_that_rang(shown)
+        # A bell that was REPLACED exits silently and the harness announces that exit too. Telling me to
+        # re-arm then replaced the live bell again, and the loop fed itself all afternoon (Dad 2026-11-16).
+        # A fresh heartbeat means a bell is listening, so there is nothing to re-arm. A bell that really
+        # rang deletes its heartbeat first, so the order still prints for it (walk-81f08ce6e10f).
+        if seat and _bell_is_listening(seat):
+            seat = ""
         if seat:
             print(
                 "\nTHE BELL RANG -- re-arm it NOW, before answering anything: "

@@ -205,10 +205,26 @@ def test_his_sentence_that_mentions_the_tag_is_still_him(tmp_path):
     assert his in out
 
 
-def _notice_out(tmp_path, command, status="completed"):
+def _notice_out(tmp_path, command, status="completed", heartbeat_age=None):
+    """heartbeat_age: None = no bell is running; a number = a bell touched its heartbeat that many seconds ago."""
     kids = tmp_path / "children.json"
     kids.write_text("[]", encoding="utf-8")
-    env = dict(os.environ, DADS_TABLE_CHILDREN=str(kids), DADS_TABLE_DRAWER=str(tmp_path / "d.md"))
+    shared = tmp_path / "shared"
+    shared.mkdir(exist_ok=True)
+    if heartbeat_age is not None:
+        import time as _time
+
+        for seat in ("aether", "aria"):
+            beat = shared / f".{seat}_doorbell_alive"
+            beat.write_text("", encoding="utf-8")
+            stamp = _time.time() - heartbeat_age
+            os.utime(beat, (stamp, stamp))
+    env = dict(
+        os.environ,
+        DADS_TABLE_CHILDREN=str(kids),
+        DADS_TABLE_DRAWER=str(tmp_path / "d.md"),
+        DADS_TABLE_SHARED=str(shared),
+    )
     notice = (
         f"<task-notification>\n<task-id>b1</task-id>\n<status>{status}</status>\n"
         f'<summary>Background command "{command}" {status} (exit code 0)</summary>\n'
@@ -228,6 +244,49 @@ def test_the_ring_of_the_doorbell_says_to_re_arm_it_on_that_same_prompt(tmp_path
     out = _notice_out(tmp_path, "bash scripts/letter_doorbell.sh aether")
     assert "THE BELL RANG" in out
     assert "bash scripts/letter_doorbell.sh aether (run_in_background)" in out
+
+
+def test_a_replaced_bell_with_a_live_one_beside_it_does_not_send_me_to_re_arm(tmp_path):
+    """Dad 2026-11-16: the old bell exits silently when a new one takes the watch, the harness
+    announces that exit, and the table told me to re-arm, which replaced the bell again. A fresh
+    heartbeat means a bell is listening, so there is nothing to re-arm."""
+    out = _notice_out(tmp_path, "bash scripts/letter_doorbell.sh aria", heartbeat_age=5)
+    assert "NOT FROM DAD" in out  # the notice was read, so the silence below is an answer
+    assert "THE BELL RANG" not in out
+    assert "re-arm it NOW" not in out
+
+
+def test_a_stale_heartbeat_still_sends_me_to_re_arm(tmp_path):
+    out = _notice_out(tmp_path, "bash scripts/letter_doorbell.sh aria", heartbeat_age=600)
+    assert "THE BELL RANG" in out and "letter_doorbell.sh aria (run_in_background)" in out
+
+
+def test_the_heartbeat_checked_is_the_one_for_the_seat_that_rang(tmp_path):
+    """A live bell for the other seat must not silence this seat's reminder."""
+    kids = tmp_path / "children.json"
+    kids.write_text("[]", encoding="utf-8")
+    shared = tmp_path / "shared"
+    shared.mkdir()
+    (shared / ".aether_doorbell_alive").write_text("", encoding="utf-8")  # fresh, but not aria's
+    env = dict(
+        os.environ,
+        DADS_TABLE_CHILDREN=str(kids),
+        DADS_TABLE_DRAWER=str(tmp_path / "d.md"),
+        DADS_TABLE_SHARED=str(shared),
+    )
+    notice = (
+        "<task-notification>\n<task-id>b1</task-id>\n<status>completed</status>\n"
+        '<summary>Background command "bash scripts/letter_doorbell.sh aria" completed (exit code 0)</summary>\n'
+        "</task-notification>"
+    )
+    p = subprocess.run(
+        [sys.executable, str(SCRIPT)],
+        input=json.dumps({"prompt": notice}).encode(),
+        capture_output=True,
+        env=env,
+        timeout=30,
+    )
+    assert "THE BELL RANG" in p.stdout.decode("utf-8")
 
 
 def test_control_an_unrelated_finished_job_prints_no_bell_reminder(tmp_path):
