@@ -164,23 +164,56 @@ def test_the_stop_gate_lets_a_real_circle_through_when_the_reader_is_down_but_sa
     assert any("unread" in str(a).lower() for a in logged)
 
 
-def test_the_reader_stops_asking_when_its_time_budget_is_spent():
-    """Carmack, walk-eefda01335b3: four questions at six seconds each can run 24 seconds, and this hook is
-    allowed 15. A reader that has used its budget says unread instead of asking again, so the hook is never
-    killed by the harness mid-question (a silent skip, which is the timeout Dad keeps hitting)."""
+def test_a_cold_first_answer_gets_enough_time_and_the_rest_still_run():
+    """Measured live 2026-11-16 on this seat: the first answer after the model was unloaded took the whole
+    old 6 second cap and came back unread; warm answers took 0.3 seconds. A cold first answer must be allowed
+    to finish, and then the remaining questions still run inside the same total."""
     now = [0.0]
-    asked = []
+    timeouts = []
 
-    def slow_model(prompt, timeout):
-        asked.append(prompt)
-        now[0] += 6.0  # each answer takes the full six seconds
+    def cold_then_quick(prompt, timeout):
+        timeouts.append(timeout)
+        now[0] += 8.0 if len(timeouts) == 1 else 0.3
+        return "YES" if "QUESTION:tells_him" in prompt else "NO"
+
+    reader = his_room_meaning.default_reader(ask=cold_then_quick, clock=lambda: now[0])
+    assert judge_room(REAL, reader).state == PASSED
+    assert timeouts[0] >= 8.0  # the first question was allowed long enough
+    assert len(timeouts) == len(his_room_meaning._QUESTIONS)
+
+
+def test_the_reader_never_outlasts_its_total_even_when_every_answer_takes_its_full_timeout():
+    """Carmack, walk-eefda01335b3: the hook is allowed 15 seconds, and a hook the harness kills is a silent
+    skip, the timeout Dad keeps hitting. Each question gets only the time still left in the total."""
+    now = [0.0]
+
+    def worst_case(prompt, timeout):
+        now[0] += timeout  # the model uses every second it is given
         return "NO"
 
-    reader = his_room_meaning.default_reader(ask=slow_model, clock=lambda: now[0])
+    reader = his_room_meaning.default_reader(ask=worst_case, clock=lambda: now[0])
     verdict = judge_room(REAL, reader)
+    assert now[0] <= his_room_meaning.TOTAL_SECONDS + 1e-9
     assert verdict.state == UNREAD
-    assert len(asked) == 1  # the second question was never started
-    assert "time" in verdict.reason.lower()
+    assert "seconds" in verdict.reason.lower()  # the measurement is kept, not thrown away
+
+
+def test_the_total_stays_two_seconds_under_the_hooks_own_limit():
+    """Read from settings, so the two numbers cannot drift apart if either moves."""
+    import json
+
+    settings = json.loads(
+        (Path(__file__).resolve().parents[1] / ".claude" / "settings.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    limits = [
+        h["timeout"]
+        for g in settings["hooks"]["Stop"]
+        for h in g["hooks"]
+        if "dads_room_stop.py" in h.get("command", "")
+    ]
+    assert limits and his_room_meaning.TOTAL_SECONDS <= min(limits) - 2
 
 
 def test_a_quick_model_gets_all_its_questions():

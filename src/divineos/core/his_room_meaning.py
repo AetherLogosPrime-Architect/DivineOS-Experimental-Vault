@@ -80,12 +80,16 @@ def _answer(raw: str) -> str | None:
     return None
 
 
-#: Seconds a single answer may take, and the point after which no NEW question is started. The circle
-#: hook is allowed 15 seconds in settings; four questions at six seconds each could run 24, and a hook
-#: the harness kills is a silent skip (the timeout Dad keeps hitting). A question begun just under the
-#: budget can finish inside the limit: 6 + 6 = 12, with three seconds to spare (walk-eefda01335b3).
-ANSWER_SECONDS = 6.0
-BUDGET_SECONDS = 6.0
+#: The circle hook is allowed 15 seconds in settings (a test reads the real number). Four questions each
+#: allowed their own six seconds could run 24, and a hook the harness kills is a silent skip, the timeout
+#: Dad keeps hitting. So the whole reader shares ONE total, and every question gets only the time still
+#: left in it, capped at what a cold model needs for its first answer. Measured live on this seat
+#: 2026-11-16 (walk-eefda01335b3 and walk-fed881a6aead): the first answer after the model was unloaded took
+#: more than six seconds and came back unread; warm answers took 0.3 seconds each. Worst case is the total,
+#: 12 seconds, which leaves three of the fifteen for the hook's own start-up.
+TOTAL_SECONDS = 12.0
+FIRST_ANSWER_CAP_SECONDS = 9.0
+_OUT_OF_TIME = 0.5  # under this much time left, a new question could not finish: say unread instead
 
 Ask = Callable[[str, float], "str | None"]
 
@@ -116,11 +120,15 @@ def default_reader(ask: Ask | None = None, clock: Callable[[], float] | None = N
     started = now()
 
     def read(prompt: str, _num_predict: int) -> str:
-        if now() - started >= BUDGET_SECONDS:
-            raise TimeoutError("the reader's time budget was spent")
-        answer = asker(prompt, ANSWER_SECONDS)
+        spent = now() - started
+        left = TOTAL_SECONDS - spent
+        if left < _OUT_OF_TIME:
+            raise TimeoutError(f"the reader's time was spent after {spent:.1f} seconds")
+        answer = asker(prompt, min(FIRST_ANSWER_CAP_SECONDS, left))
         if answer is None:
-            raise ConnectionError("the local model gave no answer")
+            raise ConnectionError(
+                f"the local model gave no answer after {now() - started:.1f} seconds"
+            )
         return answer
 
     return read
@@ -140,7 +148,7 @@ def judge_room(room: str, reader: Reader) -> Verdict:
         except Exception as exc:  # noqa: BLE001 -- unreadable must be said, never passed
             return Verdict(
                 UNREAD,
-                f"The meaning reader did not run ({type(exc).__name__}); only the paragraph count was checked.",
+                f"The meaning reader did not run ({type(exc).__name__}: {exc}); only the paragraph count was checked.",
             )
         if ans is None:
             return Verdict(
