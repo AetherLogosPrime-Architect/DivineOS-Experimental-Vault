@@ -144,8 +144,9 @@ def verdict(records: list[dict]) -> str | None:
         return None
 
     from divineos.core.his_room import room_of as _room_of
+    from divineos.core.remedy_allowlist import closes_a_hold
 
-    worked, last_text = False, ""
+    worked, last_text, closed_a_hold = False, "", False
     room_written, notice_after_room, machine_kind = False, False, "a notice"
     for rec in records[idx + 1 :]:
         if rec.get("type") != "assistant":
@@ -171,12 +172,28 @@ def verdict(records: list[dict]) -> str | None:
             if not isinstance(c, dict):
                 continue
             if c.get("type") == "tool_use":
-                worked = True
+                # Closing a hold the house put on me is not work done for him: the promise reminder
+                # prescribes this one command as its exit, and counting it as work forced a hollow
+                # circle between the two gates (Dad 2026-11-16, "without structure your words are
+                # hollow"). Only that exit, alone on its line; anything else, or a block I cannot
+                # read, still counts. walk-983d6f1d93d4.
+                call = c.get("input")
+                if isinstance(call, dict) and closes_a_hold(str(call.get("command") or "")):
+                    closed_a_hold = True
+                else:
+                    worked = True
             elif c.get("type") == "text" and c.get("text", "").strip():
                 last_text = c["text"]
                 if _room_of(last_text):
                     room_written, notice_after_room = True, False
     if not worked:
+        if closed_a_hold:
+            # A gate that goes quiet must show as a count, not as nothing.
+            from divineos.core.hold_log import record as _log_closed_a_hold
+
+            _log_closed_a_hold(
+                "room", "stood_down", "the only tool call was closing a hold; no room owed for it"
+            )
         return None
     if notice_after_room:
         from divineos.core.hold_log import record as _log_notice_after_room

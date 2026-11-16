@@ -217,6 +217,32 @@ def is_doorbell(command: str) -> bool:
         return False
 
 
+#: The promise reminder's own prescribed exit. The room rule asks ``closes_a_hold``
+#: so a turn that only closed a hold the house put on me is not counted as work done
+#: for Dad (2026-11-16: the two gates forced a hollow circle between them). Kept off
+#: the remedies list on purpose, as the doorbell is: `correction` and `journal save`
+#: are real work he should hear about, so the exemption is this one exit only. The
+#: looped form (a `for` over several markers) is intentionally not covered: it fails
+#: toward work.
+HOLD_CLOSERS: tuple[tuple[str, ...], ...] = (("divineos", "promise", "close"),)
+
+
+def closes_a_hold(command: str) -> bool:
+    """True only when every acting segment is a hold-closing exit.
+
+    This exempts the room demand and nothing else: the close itself stays on the
+    record, and this does not make a circle honest. Fails toward FALSE on anything
+    it cannot read, so a doubt leaves the room owed."""
+    if not command or not command.strip():
+        return False
+    try:
+        from divineos.core.command_parsing import runs_only
+
+        return runs_only(command, HOLD_CLOSERS)
+    except Exception:  # noqa: BLE001 — fail toward work, never toward waving it through
+        return False
+
+
 def _no_voiced_filing_lacks_a_closed_actor(command: str) -> bool:
     """False when some link is a filing in somebody's voice that does not name exactly
     one actor from the closed list; True otherwise, including for a line with no such

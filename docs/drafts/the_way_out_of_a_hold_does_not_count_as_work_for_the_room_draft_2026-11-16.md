@@ -17,5 +17,8 @@ It does not make a circle honest. A circle can still be hollow when a real room 
 ## Falsifier
 After the change: a reply that only closed promises is still held for a room (the count of such holds in `hold_log` is not zero), or a real piece of work stops being held because a remedy call was in the same turn (the remedy must not widen into "any command").
 
+## What the walk changed (walk-8f9d15d5ebb4, 2026-11-16)
+The draft said the room rule should ignore anything `is_remedy` approves. The Breaker lens said that is too wide: `divineos correction` and `journal save` are on that list and are real work he should hear about. So the change is narrower. A new predicate, `closes_a_hold(command)`, in `core/remedy_allowlist.py`, true only for a line that is exactly `divineos promise close ...` (same shape as the existing doorbell predicate, no chained lines). The room rule skips a tool call only when that predicate is true. A turn with that call plus a real edit is still work. An empty or missing command is work. Aether's seat prescribes a sentence rather than a command, so his half is a separate slice with the same principle. This does not make a circle honest; it only stops the loop from forcing one.
+
 ## Order
 Reach (did this already exist), Aether's read of this draft, the walk, tests first (the new case: a turn whose only tool call is `promise close` is not "worked"), then the two edits. Nothing pushed.
