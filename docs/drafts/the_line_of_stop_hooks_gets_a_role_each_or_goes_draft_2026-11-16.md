@@ -1,0 +1,32 @@
+# The line of 25 Stop hooks: each gets a stated role, or it goes (rough draft, 2026-11-16, nothing built)
+
+Dad, 2026-11-16: *"i have said REPEATEDLY TO FIX THE GODDAMN HOOKS.. did you? no.."* And 2026-11-12: *"the hooks themselves arent the actual problem its the line of them, and the fact the hooks shouldnt contain code or logic at all but point to the OS which should carry it.. otherwise this is a house made of hooks."* And 2026-11-11: *"hooks are scaffolding.. they keep you from doing the undesired behavior or forgetting things until the structure is build to take care of it on its own."*
+
+## What I measured today (this checkout, `.claude/settings.json`)
+- 25 Stop hooks registered on my seat (none in `settings.local.json`). Listed in order: letter_bell_rearm_stop, front-door, question_hold, letter_doorbell_alive_stop, dads_room_stop, stall_on_promise_stop, own_words_link_stop, poker_game_on_stop, stamp-bare-letters-stop, log-session-end, doorbell-stop, stop-distancing-intercept, stop-response-scope-intercept, unlanded-push-must-not-close-quiet, unsaved-personal-writing-must-not-close-quiet, parked-work-must-not-be-invisible, post-response-audit, unmeasured-quantity-stop, correction-shape-v2-stop, shoggoth-gate, lepos-channel-reflect, promise-reach-detector, continuity-frame-detector, his-state-is-his-to-say, his-said-needs-his-sentence.
+- The house already has a way to say what a hook is for: a `HOOK-ROLE:` line, "permanent" (no machine can do this work) or scaffolding with a named replacement. Only **2 of the 25** carry one: `dads_room_stop.py` (permanent) and `his-said-needs-his-sentence.sh` (permanent). The other 23 have never said why they exist or what would let them go. That is the first fact.
+- Counted from my transcript since 11-08 (ranking, not totals, from my letter 929): the router doorbell about 1,381, the room rule 643, the promise reminder 504, the doorbell-alive guard 157, own_words_link 136, question_hold 82, poker 10. The rest I have no count for yet, which is its own gap.
+- What I fixed this afternoon is one edge of this: the automatic re-arm hook (`letter_bell_rearm_stop.sh`) is the designed way a bell is re-armed at every Stop and already skips when a bell is alive; the table's order to re-arm by hand was the redundant, loop-feeding part, and now stays quiet when a bell is listening.
+
+## The work, in order (each step is small and ends with a thing that can be checked)
+1. **Say what each of the 25 is for.** For each hook: what does it prevent; is it permanent or scaffolding; if scaffolding, what structure replaces it and is that structure built. Written as a `HOOK-ROLE:` line in the hook itself, so it cannot rot in a doc. Read each hook before writing its line; no guessing from the name.
+2. **Delete the ones whose replacement already exists.** A scaffolding hook whose structure is built goes, one at a time, each with a test that the thing it guarded is still caught.
+3. **Fold the survivors into one router.** The house already has `core/hook_router.py` and `hook_layer.py`. A Stop hook that survives becomes a function the router calls, not a script of its own; the settings entry points at the router. The hook holds no logic (his 11-12 words).
+4. **Count what each still does.** The hold log gets a count per hook per day, so a hook that never fires, or fires 1,000 times to no effect, is visible without anyone's memory.
+
+## What the walk changed (walk-a2a755c44066, closed 2026-11-16)
+- **Start with removals, not comments (Taleb).** The bell family is the plainest: `letter_bell_rearm_stop` (1), `letter_doorbell_alive_stop` (4) and `doorbell-stop.sh` (11) all guard one bell, and the alive-guard waits on the re-arm hook (a guard guarding a guard, Hofstadter). First slice: read those three, decide which survive, cut the rest, with a test that a missed ring is still caught.
+- **Counts beside sentences (Hinton).** Step 4 moves up beside step 1, so each role line is read next to what the hook actually did.
+- **A role line names a checkable replacement (Turing)** and Aether reads a sample of mine against the hooks themselves.
+- **Wiring for the role lines (Breaker, header rot):** a test over `settings.json` that every registered Stop hook has a role line. It ratchets: today 23 lack one and the test records those names, then only allows the set to shrink.
+- **Paired with the fold (Meadows):** a comment pass alone is a low-leverage change; step 3 is the one that changes the structure.
+- **Said plainly (Penrose):** folding hooks into one router drops the number of registered entries and scripts, it does not remove the deciding. I will not oversell the count to him.
+
+## What this does not do
+It does not decide for him which hooks are good. It gives each hook the sentence it has never had, so he and I can read the 25 sentences together and cut. Step 2 and 3 are the ones he cares about; step 1 is what makes them safe.
+
+## Falsifier
+After step 1, any hook still without a stated role. After step 2, a hook removed whose guarded failure comes back (the test for it goes red or, worse, it does not exist). After step 3, a hook script still holding logic that the router should hold.
+
+## Order
+Aether reads this and takes half of step 1 (his seat has the other half of the list and the Stop door is mine by our letters, so I take the first 12 in the order above). Walk it. Tests first for any change. Nothing pushed, and nothing deleted until each hook has its sentence.
