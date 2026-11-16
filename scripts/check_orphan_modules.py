@@ -364,6 +364,14 @@ def _has_caller_in_shell(needle: str) -> bool:
     .claude/hooks and scripts/, in .py under scripts/, and in the git hooks.
     """
     pat = re.compile(rf"\bdivineos\.{re.escape(needle)}\b")
+    # `from divineos.core import his_room_meaning` names the module without the dotted whole (2026-11-16: a live
+    # hook's import read as no caller). Only for a dotted needle; a lone name has no parent package to match.
+    parent, _, leaf = needle.rpartition(".")
+    from_pat = (
+        re.compile(rf"from\s+divineos\.{re.escape(parent)}\s+import\s+[^\n]*\b{re.escape(leaf)}\b")
+        if parent
+        else None
+    )
     for root in _INVOCATION_ROOTS:
         if not root.exists():
             continue
@@ -374,7 +382,7 @@ def _has_caller_in_shell(needle: str) -> bool:
                 text = p.read_text(encoding="utf-8", errors="replace")
             except OSError:
                 continue
-            if pat.search(text):
+            if pat.search(text) or (from_pat is not None and from_pat.search(text)):
                 return True
     return False
 
@@ -390,29 +398,35 @@ def find_orphans() -> list[tuple[Path, str]]:
          not an orphan — covered by vulture/dead-code scan)
       4. It is NOT marked ``AGENT_RUNTIME``
     """
-    orphans: list[tuple[Path, str]] = []
-    for path in _collect_module_paths():
-        if _is_intentionally_unwired(path):
-            continue
-        dotted = _module_dotted_name(path)
+    return [
+        (path, "no production callers, has tests")
+        for path in _collect_module_paths()
+        if is_orphan(path)
+    ]
 
-        # Check production callers in src/
-        if _has_caller_in(dotted, SRC, exclude=path):
-            continue
-        # Check hook callers
-        if _has_caller_in_shell(dotted.removeprefix("divineos.")):
-            continue
-        # Check re-export through parent __init__.py (round-2 audit fix).
-        if _is_reexported_through_parent_init(path):
-            continue
-        # Confirm there IS a test importer (otherwise it's not an
-        # "orphan-with-tests" but plain dead code).
-        if not _has_caller_in(dotted, TESTS):
-            continue
 
-        orphans.append((path, "no production callers, has tests"))
+def is_orphan(path: Path) -> bool:
+    """The orphan test for ONE module (the list above is this, run over every module).
 
-    return orphans
+    Split out 2026-11-16 so closing one of Dad's asks can ask about the single module it names: the full
+    scan measured 38.6 seconds, far too slow to run inside every integrate().
+    """
+    if _is_intentionally_unwired(path):
+        return False
+    dotted = _module_dotted_name(path)
+
+    # Check production callers in src/
+    if _has_caller_in(dotted, SRC, exclude=path):
+        return False
+    # Check hook callers
+    if _has_caller_in_shell(dotted.removeprefix("divineos.")):
+        return False
+    # Check re-export through parent __init__.py (round-2 audit fix).
+    if _is_reexported_through_parent_init(path):
+        return False
+    # Confirm there IS a test importer (otherwise it's not an
+    # "orphan-with-tests" but plain dead code).
+    return _has_caller_in(dotted, TESTS)
 
 
 def find_dark_surfaces() -> list[str]:

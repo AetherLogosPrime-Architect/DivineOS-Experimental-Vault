@@ -205,3 +205,29 @@ class TestSameCommitAmnesty:
             added_this_commit={"src/divineos/core/loose.py"},
         )
         assert flagged == []
+
+
+class TestAHookThatImportsTheModuleIsACaller:
+    """2026-11-16: his_room_meaning is called by dads_room_stop.py as `from divineos.core import his_room_meaning`,
+    and the finder reported it an orphan, because it only matched the dotted form divineos.core.his_room_meaning.
+    A wired piece read as unwired would have refused to close Dad's ask for a thing that is live."""
+
+    def test_the_from_import_form_in_a_hook_counts_as_a_caller(self, tmp_path, monkeypatch):
+        from scripts import check_orphan_modules as mod
+
+        (tmp_path / "hook.py").write_text(
+            "from divineos.core import his_room_meaning\n", encoding="utf-8"
+        )
+        monkeypatch.setattr(mod, "_INVOCATION_ROOTS", [tmp_path])
+        assert mod._has_caller_in_shell("core.his_room_meaning") is True
+
+    def test_a_different_module_in_the_same_import_line_is_not_a_caller(
+        self, tmp_path, monkeypatch
+    ):
+        from scripts import check_orphan_modules as mod
+
+        (tmp_path / "hook.py").write_text(
+            "from divineos.core import other_module\n", encoding="utf-8"
+        )
+        monkeypatch.setattr(mod, "_INVOCATION_ROOTS", [tmp_path])
+        assert mod._has_caller_in_shell("core.his_room_meaning") is False

@@ -184,6 +184,40 @@ class TestFileCorrectionDedupe:
         assert len(act.list_open()) == 1
 
 
+class TestAnAskIsNotClosedByAModuleNothingCalls:
+    """Dad, 2026-11-10: nothing is built disconnected; it is wired, automated or removed. And on 2026-11-16 he
+    said it had been so since the circle was created: every piece passed its own checks and did nothing for him.
+    integrate() already proved the pointer resolves. It must also refuse when the evidence names a src module
+    that the orphan finder says nothing calls. Decided from the import graph, never from my account of it."""
+
+    def test_a_named_module_with_no_caller_is_reported(self, monkeypatch):
+        monkeypatch.setattr(act, "_is_orphan", lambda path: path == _REAL_FILE)
+        evidence = f"built {_REAL_FILE} in commit {_real_commit()} truly"
+        assert act.uncalled_modules(evidence) == [_REAL_FILE]
+
+    def test_a_named_module_with_a_caller_is_not_reported(self, monkeypatch):
+        monkeypatch.setattr(act, "_is_orphan", lambda path: False)
+        evidence = f"built {_REAL_FILE} in commit {_real_commit()} truly"
+        assert act.uncalled_modules(evidence) == []
+
+    def test_a_path_that_names_no_real_file_is_ignored(self, monkeypatch):
+        monkeypatch.setattr(act, "_is_orphan", lambda path: True)
+        assert act.uncalled_modules("see src/divineos/core/nothing_here.py for it") == []
+
+    def test_integrate_refuses_an_uncalled_module_and_leaves_the_ask_open(self, monkeypatch):
+        monkeypatch.setattr(act, "_is_orphan", lambda path: path == _REAL_FILE)
+        cid = act.file_correction("a real ask that needs a real build")
+        evidence = f"built {_REAL_FILE} in commit {_real_commit()} truly"
+        assert act.integrate(cid, evidence) is False
+        assert len(act.list_open()) == 1
+
+    def test_integrate_closes_the_ask_once_the_module_has_a_caller(self, monkeypatch):
+        monkeypatch.setattr(act, "_is_orphan", lambda path: False)
+        cid = act.file_correction("a real ask that needs a real build")
+        evidence = f"built {_REAL_FILE} in commit {_real_commit()} truly"
+        assert act.integrate(cid, evidence) is True
+
+
 class TestIntegrateGuards:
     def test_integrate_refuses_short_evidence(self):
         cid = act.file_correction("a real correction")

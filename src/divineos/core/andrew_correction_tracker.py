@@ -595,6 +595,39 @@ def explain_integrate_refusal(correction_id: int, evidence: str) -> str:
     return ""
 
 
+_SRC_PATH = re.compile(r"src/divineos/[\w/]+\.py")
+
+
+def _is_orphan(rel_path: str) -> bool:
+    """Does the house's orphan finder say nothing calls this one module?
+
+    The finder is scripts/check_orphan_modules.py, read from the import graph and never from anyone's account of
+    it. Asked about ONE module, because the full scan measured 38.6 seconds. If the script cannot be loaded this
+    raises: a closing check that quietly could not look must not read as one that found nothing.
+    """
+    import importlib.util
+
+    root = Path(__file__).resolve().parents[3]
+    spec = importlib.util.spec_from_file_location(
+        "check_orphan_modules", root / "scripts" / "check_orphan_modules.py"
+    )
+    assert spec is not None and spec.loader is not None
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return bool(mod.is_orphan(root / rel_path))
+
+
+def uncalled_modules(evidence: str) -> list[str]:
+    """The src modules the evidence names that exist on disk and that nothing calls.
+
+    A path shape only LOCATES candidates in the text; whether one is called is the import graph's answer.
+    Wired is not exercised: this proves a caller exists, not that the caller runs.
+    """
+    root = Path(__file__).resolve().parents[3]
+    named = {m for m in _SRC_PATH.findall(evidence or "") if (root / m).is_file()}
+    return sorted(m for m in named if _is_orphan(m))
+
+
 def integrate(correction_id: int, evidence: str) -> bool:
     """Mark a correction INTEGRATED with evidence pointer.
 
@@ -621,6 +654,10 @@ def integrate(correction_id: int, evidence: str) -> bool:
     # for the other.
     reality, detail = artifact_reality(evidence)
     if reality == "not-found":
+        return False
+    # Dad, 2026-11-10 and again 2026-11-16: nothing is built disconnected. A pointer that resolves to a module
+    # nothing calls is a built-and-shelved piece, and it does not close his ask.
+    if uncalled_modules(evidence):
         return False
     conn = _conn()
     try:

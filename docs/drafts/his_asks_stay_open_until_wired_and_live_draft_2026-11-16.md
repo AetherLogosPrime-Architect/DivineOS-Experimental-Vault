@@ -9,7 +9,10 @@ Dad, 2026-11-16: *"when its for me.. i get the scraps.. minimal effort.. placati
 ## The gap
 Nothing carries "he asked for this" forward until the thing is live. An ask is spoken, a piece is built, the gates pass, the ask silently stops being anyone's.
 
-## The change (small)
+## CORRECTION after reading the code (2026-11-16 2:40 PM, before building)
+Most of this already exists, and I would have built a duplicate of it: `andrew_correction_tracker` already is the ask-item (OPEN until `integrate`), and `integrate` already refuses evidence with no resolvable pointer (`artifact_reality`, 2026-06-13). `scripts/check_orphan_modules.py` already knows how to say a module has no caller. What is missing is only the join: `integrate` accepts a pointer to a module nothing calls, so an uncalled piece can close his ask. The build is that join and nothing else: `integrate` refuses when its evidence names a src module that `find_orphans` lists. Items 1 and 3 below are NOT built; the store and the surfacing exist.
+
+## The change (original, superseded by the correction above)
 1. An ask-item: a row per build ask of his (id, his words verbatim, the files the build touches, state OPEN).
 2. It closes only when a wiring check passes: every new module the build created is imported by another house file (counted with `ast`/import graph, never his words) and a test exercises it through that caller.
 3. Open ask-items ride at the top of every turn by themselves (the doorbell), with the file that is not yet called. Never a hold on speaking; nothing is blocked. It is a reminder that does not go away.
