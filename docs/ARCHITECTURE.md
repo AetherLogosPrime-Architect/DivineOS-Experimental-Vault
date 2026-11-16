@@ -816,6 +816,9 @@ src/divineos/
     promise_markers.py         Promise markers: counted in turns, closed by one explicit line, read in honest states.
     promise_reminder.py        The reminder for promises that stayed open: it reads markers and the turn count, never my sentences.
     promise_transcript.py      The promise recorder reads only what was appended to the transcript since its last Stop.
+    hook_lock.py               The lock on new hooks: a registration added to the harness settings needs a reason.
+    bell_net.py                When the bell's safety net may retire itself, decided from the re-arm log and nothing else.
+    his_room_meaning.py        Judge the circle by what it says, not only that it exists (Dad 2026-11-16).
 
   analysis/
     _session_types.py          Session analysis type definitions

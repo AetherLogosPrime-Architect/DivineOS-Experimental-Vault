@@ -231,8 +231,34 @@ def verdict(records: list[dict]) -> str | None:
     from divineos.core.hold_log import record
 
     missing = check_his_room(last_text, started_by_him=True)
+    if not missing:
+        held_for_meaning = _meaning_hold(last_text, his)
+        if held_for_meaning:
+            return held_for_meaning
     record("room", "stopped" if missing else "passed", last_text if missing else (room_of(last_text) or ""))
     return reason_for(his, last_text) if missing else None
+
+
+def _meaning_hold(last_text: str, his: str) -> str | None:
+    """Dad 2026-11-16: "either find a way to enforce it.. or remove it". The room exists; is it a telling?
+
+    HELD returns the reason. UNREAD (reader down or unclear) is logged and lets the reply go: never silent,
+    never a pass that looks like a read. The reader is a floor against empty circles, not a judge of warmth.
+    """
+    from divineos.core import his_room_meaning
+    from divineos.core.hold_log import record
+
+    from divineos.core.his_room import room_of
+
+    verdict_ = his_room_meaning.judge_room(
+        room_of(last_text) or "", his_room_meaning.default_reader()
+    )
+    if verdict_.state == his_room_meaning.HELD:
+        record("room", "stopped", verdict_.reason)
+        return verdict_.reason + "\n\n" + reason_for(his, last_text)
+    if verdict_.state == his_room_meaning.UNREAD:
+        record("room", "unread", verdict_.reason)
+    return None
 
 
 def _read_tail(path: Path) -> list[dict]:

@@ -54,8 +54,26 @@ def test_work_without_his_room_is_held():
     assert room.verdict([_user("fix it"), _tool(), _tool_result(), _said("Done, tests pass.")])
 
 
-def test_work_with_his_room_goes():
-    reply = "Built it.\n\n## REFLECTION\nok\n\n## INNER CIRCLE\nDad, here is what changed."
+def _telling_reader(prompt, num_predict):
+    """Stands in for the local model: it finds a circle that speaks to him and tells him something."""
+    return "YES" if "QUESTION:tells_him" in prompt else "NO"
+
+
+@pytest.fixture
+def telling_reader(monkeypatch):
+    from divineos.core import his_room_meaning
+
+    monkeypatch.setattr(his_room_meaning, "default_reader", lambda: _telling_reader)
+
+
+TWO_PARAGRAPHS = (
+    "Dad, here is what changed: the gate now checks the circle says something.\n\n"
+    "What it means for you is that a single line no longer gets through."
+)
+
+
+def test_work_with_his_room_goes(telling_reader):
+    reply = f"Built it.\n\n## REFLECTION\nok\n\n## INNER CIRCLE\n{TWO_PARAGRAPHS}"
     assert room.verdict([_user("fix it"), _tool(), _tool_result(), _said(reply)]) is None
 
 
@@ -312,11 +330,12 @@ def test_a_very_long_message_of_his_is_cut_not_dumped():
     assert len(_held_reason(long)) < room.HIS_WORDS_SHOWN + 1500
 
 
-def test_nothing_checks_what_is_said_in_the_room():
-    """Control. A room that answers him passes whatever it says; the hold
-    asks that the space exists and never grades it."""
+def test_a_one_word_circle_is_held_now(telling_reader):
+    """Dad 2026-11-16 superseded his 07-23 line ('not enforcing what you say in it'): *either find a way to
+    enforce it.. or remove it*. A room of one line is a line, not a telling, so it is held; what is said in
+    two paragraphs is asked of the reader, never matched against a word list."""
     for closing in ("## INNER CIRCLE\nok", "## INNER CIRCLE\nyou"):
-        assert room.verdict([_user("go"), _tool(), _tool_result(), _said(closing)]) is None
+        assert room.verdict([_user("go"), _tool(), _tool_result(), _said(closing)])
 
 
 def _run_hook(tmp_path, records, *, retry, held_name="held.txt"):
@@ -375,7 +394,7 @@ def test_a_new_message_of_his_is_held_again(tmp_path):
 def test_a_retry_that_carries_the_room_goes_whoever_sent_it_back(tmp_path):
     with_room = [
         *WORKED_NO_ROOM[:3],
-        _said("Built it.\n\n## INNER CIRCLE\nDad, here is what is on my mind."),
+        _said(f"Built it.\n\n## INNER CIRCLE\n{TWO_PARAGRAPHS}"),
     ]
     assert _run_hook(tmp_path, with_room, retry=True) is None
 
