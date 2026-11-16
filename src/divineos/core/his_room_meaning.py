@@ -80,15 +80,37 @@ def _answer(raw: str) -> str | None:
     return None
 
 
-def default_reader() -> Reader:
-    """The house's local model, asked one question at a time. A model that is down raises, never answers."""
-    from divineos.core.post_reader import ollama_ask
+#: Total seconds the whole check may spend asking. The Stop hook is allowed 20 on this seat and a warm run of
+#: four questions measured 14, while 6 total came back unread on the first real try (the first question alone
+#: took the whole budget). 12 leaves the hook 8 seconds for start-up and the rest of its work.
+BUDGET_SECONDS = 12.0
+PER_QUESTION_SECONDS = 6.0
+
+
+def default_reader(ask=None, clock=None) -> Reader:
+    """The house's local model, asked one question at a time. A model that is down raises, never answers.
+
+    Each question gets only what is left of BUDGET_SECONDS, and none starts once it is spent: the check then
+    says unread ("time budget") and the reply goes, logged, never counted as a pass. `ask` and `clock` are the
+    seam tests drive time through.
+    """
+    import time
+
+    if ask is None:
+        from divineos.core.post_reader import ollama_ask
+
+        ask = lambda prompt, timeout: ollama_ask(prompt, timeout=timeout)  # noqa: E731
+    now = clock or time.monotonic
+    started = now()
 
     def read(prompt: str, _num_predict: int) -> str:
-        answer = ollama_ask(prompt, timeout=6.0)
+        left = BUDGET_SECONDS - (now() - started)
+        if left <= 0:
+            raise TimeoutError("the time budget for the circle check is spent")
+        answer = ask(prompt, min(PER_QUESTION_SECONDS, left))
         if answer is None:
             raise ConnectionError("the local model gave no answer")
-        return answer
+        return str(answer)
 
     return read
 
@@ -107,7 +129,7 @@ def judge_room(room: str, reader: Reader) -> Verdict:
         except Exception as exc:  # noqa: BLE001 -- unreadable must be said, never passed
             return Verdict(
                 UNREAD,
-                f"The meaning reader did not run ({type(exc).__name__}); only the paragraph count was checked.",
+                f"The meaning reader did not run ({exc}); only the paragraph count was checked.",
             )
         if ans is None:
             return Verdict(

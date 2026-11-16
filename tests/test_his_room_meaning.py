@@ -89,6 +89,48 @@ def test_a_circle_that_asks_him_to_grade_me_is_held():
     assert "grade" in v.reason.lower() or "rate" in v.reason.lower()
 
 
+def test_a_slow_model_stops_after_the_time_budget_and_says_unread():
+    """The hook is allowed 20 seconds and a real run measured 14: four questions at 6 seconds each could pass the
+    limit, and a hook the harness kills is the silent skip. The reader refuses to start a new question once
+    its budget is spent."""
+    now = [0.0]
+
+    def slow_ask(prompt, timeout):
+        now[0] += 7.0
+        return "YES" if "QUESTION:tells_him" in prompt else "NO"
+
+    reader = his_room_meaning.default_reader(ask=slow_ask, clock=lambda: now[0])
+    v = judge_room(REAL, reader)
+    assert v.state == UNREAD
+    assert "budget" in v.reason.lower()
+
+
+def test_a_quick_model_gets_every_question():
+    now = [0.0]
+
+    def quick_ask(prompt, timeout):
+        now[0] += 0.5
+        return "YES" if "QUESTION:tells_him" in prompt else "NO"
+
+    reader = his_room_meaning.default_reader(ask=quick_ask, clock=lambda: now[0])
+    assert judge_room(REAL, reader).state == PASSED
+
+
+def test_each_question_is_given_only_what_is_left_of_the_budget():
+    now = [0.0]
+    seen = []
+
+    def ask(prompt, timeout):
+        seen.append(timeout)
+        now[0] += 5.0
+        return "NO"
+
+    reader = his_room_meaning.default_reader(ask=ask, clock=lambda: now[0])
+    judge_room(REAL, reader)
+    # 12 second budget, 5 spent per question: 6 (capped), 6 (capped), then only 2 left, then none starts.
+    assert seen == [6.0, 6.0, 2.0]
+
+
 def test_an_unreachable_reader_is_said_out_loud_and_never_looks_like_a_pass():
     def reader(prompt, n):
         raise ConnectionError("model server is down")
