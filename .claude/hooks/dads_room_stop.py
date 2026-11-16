@@ -43,6 +43,17 @@ _sleep = time.sleep
 #: thin), or "" (not held). Only a missing circle gets a second look; a thin one would run the 12 second
 #: meaning check twice and outlast the hook.
 _LAST_HOLD_KIND = ""
+
+#: The Stop payload's `last_assistant_message`, the harness's own account of my final reply, set once per run by
+#: main() and read by verdict(). The hooks docs say the transcript file "isn't guaranteed to include the final
+#: message at Stop time" (Aether read them, 2026-11-16, his commit e789ac217), which is the race measured here.
+#: A one-slot list so a test can set it. Judged only when it is a non-empty string; anything else is the same as
+#: absent and the transcript is judged as before, with the one second re-read.
+_STOP_MESSAGE: list[object] = [None]
+
+#: Which of "used" / "differs" / "absent" the last verdict() saw, written to the room log on a hold so the claim
+#: "the field exists on this seat" is counted and not believed (walk-2ec8bb3cfd9f).
+_PAYLOAD_STATE: list[str] = [""]
 MARK = Path(
     os.environ.get("DADS_ROOM_MARK", Path.home() / ".divineos" / "dads_room_stop_broke.txt")
 )
@@ -133,6 +144,7 @@ def verdict(records: list[dict]) -> str | None:
     """Return the block reason, or None if the reply may go."""
     global _LAST_HOLD_KIND
     _LAST_HOLD_KIND = ""
+    _PAYLOAD_STATE[0] = ""
     last_user = None
     for i in range(len(records) - 1, -1, -1):
         text = _genuine_user_text(records[i])
@@ -246,6 +258,12 @@ def verdict(records: list[dict]) -> str | None:
     from divineos.core.his_room import check_his_room, room_of
     from divineos.core.hold_log import record
 
+    stop_message = _STOP_MESSAGE[0]
+    if isinstance(stop_message, str) and stop_message.strip():
+        _PAYLOAD_STATE[0] = "differs" if stop_message.strip() != last_text.strip() else "used"
+        last_text = stop_message
+    else:
+        _PAYLOAD_STATE[0] = "absent"
     missing = check_his_room(last_text, started_by_him=True)
     if not missing:
         held_for_meaning = _meaning_hold(last_text, his)
@@ -349,6 +367,7 @@ def _look_once_more(path: str, records: list[dict], reason: str) -> str | None:
 
 def main() -> int:
     data = json.loads(sys.stdin.read() or "{}")
+    _STOP_MESSAGE[0] = data.get("last_assistant_message")
     path = data.get("transcript_path") or data.get("transcript")
     if not path:
         return 0
@@ -361,9 +380,13 @@ def main() -> int:
     if data.get("stop_hook_active") and key and _held_for(path) == key:
         return 0
     reason = verdict(records)
-    if reason and _LAST_HOLD_KIND == "missing":
+    if reason and _LAST_HOLD_KIND == "missing" and _PAYLOAD_STATE[0] == "absent":
         reason = _look_once_more(path, records, reason)
     if reason:
+        if _PAYLOAD_STATE[0]:
+            from divineos.core.hold_log import record as _log_payload
+
+            _log_payload("room", "payload", f"on a hold the Stop payload's final message was {_PAYLOAD_STATE[0]}")
         if key:
             held = _held_file(path)
             held.parent.mkdir(parents=True, exist_ok=True)

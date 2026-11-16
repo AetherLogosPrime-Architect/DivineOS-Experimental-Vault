@@ -156,6 +156,78 @@ def test_a_dropped_hold_leaves_no_marker_so_a_later_real_hold_still_fires(
     assert not (tmp_path / "held.txt").exists()
 
 
+# --- the harness's own final message (Stop payload last_assistant_message), walk-2ec8bb3cfd9f ---------------
+
+
+def _run_with_payload(path: Path, monkeypatch, capsys, message) -> str:
+    payload = json.dumps({"transcript_path": str(path), "last_assistant_message": message})
+    monkeypatch.setattr(sys, "stdin", io.StringIO(payload))
+    room.main()
+    return capsys.readouterr().out
+
+
+def test_a_payload_with_the_real_circle_passes_though_the_transcript_lags(
+    tmp_path, monkeypatch, capsys
+):
+    transcript = tmp_path / "t.jsonl"
+    _write(transcript, BEFORE_FINAL)  # the transcript has not got the final message yet
+    waited = []
+    monkeypatch.setattr(room, "_sleep", lambda seconds: waited.append(seconds))
+    assert _run_with_payload(transcript, monkeypatch, capsys, FINAL).strip() == ""
+    assert waited == []  # the re-read exists for a lagging transcript, so a payload skips it
+
+
+def test_a_payload_with_no_circle_is_held_even_when_the_transcript_has_one(
+    tmp_path, monkeypatch, capsys
+):
+    transcript = tmp_path / "t.jsonl"
+    _write(transcript, [*BEFORE_FINAL, _said(FINAL)])
+    out = _run_with_payload(transcript, monkeypatch, capsys, MID_WORK)
+    assert json.loads(out)["decision"] == "block"
+
+
+@pytest.mark.parametrize("message", [None, "", "   \n", 42, ["a circle"], {"text": FINAL}])
+def test_anything_but_a_non_empty_string_is_the_same_as_no_payload(
+    tmp_path, monkeypatch, capsys, message
+):
+    transcript = tmp_path / "t.jsonl"
+    _write(transcript, BEFORE_FINAL)
+    out = _run_with_payload(transcript, monkeypatch, capsys, message)
+    assert json.loads(out)["decision"] == "block"  # the transcript is judged, as before
+
+
+def _rows(monkeypatch):
+    import divineos.core.hold_log as hold_log
+
+    rows: list[tuple] = []
+    monkeypatch.setattr(hold_log, "record", lambda *a, **k: rows.append(a))
+    return rows
+
+
+def test_a_hold_says_whether_the_payload_was_used_absent_or_different(
+    tmp_path, monkeypatch, capsys
+):
+    """Dillahunty, walk-2ec8bb3cfd9f: the field is claimed from a docs reading, not seen on this seat. These
+    rows are how the claim gets counted instead of believed."""
+    transcript = tmp_path / "t.jsonl"
+    _write(transcript, BEFORE_FINAL)
+    rows = _rows(monkeypatch)
+    _run_with_payload(transcript, monkeypatch, capsys, None)
+    assert any(r[:2] == ("room", "payload") and "absent" in r[2] for r in rows)
+
+    rows.clear()
+    _run_with_payload(
+        transcript, monkeypatch, capsys, MID_WORK
+    )  # same text as the transcript's last: used
+    assert any(
+        r[:2] == ("room", "payload") and "used" in r[2] and "differs" not in r[2] for r in rows
+    )
+
+    rows.clear()
+    _run_with_payload(transcript, monkeypatch, capsys, "Something else, with no circle.")
+    assert any(r[:2] == ("room", "payload") and "differs" in r[2] for r in rows)
+
+
 def test_the_wait_and_the_meaning_total_stay_two_seconds_under_the_hooks_limit():
     from divineos.core import his_room_meaning
 
