@@ -364,7 +364,12 @@ def test_the_build_gate_control_still_refuses_ordinary_work(build_gate_exempts):
 # question this test asks was answered: its only exit is "make the same call again", which is the call the
 # other gates already judge, so there is no new command for the shared remedy list to carry. It blocks only
 # the act of removing the room; nothing else it sees is held.
-_PRE_TOOL_USE_HOOKS_WHEN_WRITTEN = 33
+# 33 -> 32 on 2026-11-15: andrew-correction-attestation.sh retired (it never blocked: its deny JSON did not parse,
+# so every run was filed as an error; walk-2debeb2599fd). A hook was REMOVED, so there is no new gate to ask about.
+# 32 -> 31 on 2026-11-15: wwnd-tool-prime.sh moved behind the router as a surface (walk-a431c227d471); a hook was
+# REMOVED, nothing new gates.
+# 31 -> 30 on 2026-11-15: pre-tool-context.sh moved behind the router (it never gated; walk-7f6bc0175c58).
+_PRE_TOOL_USE_HOOKS_WHEN_WRITTEN = 30
 
 
 def _pre_tool_use_hook_count() -> int:

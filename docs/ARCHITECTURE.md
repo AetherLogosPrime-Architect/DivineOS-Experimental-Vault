@@ -820,6 +820,9 @@ src/divineos/
     root_cause_before_fix.py   No fix without a root cause: a decision edit to a file with an open failure fact is refused until...
     walk_after_his_message.py  An edit that adds or removes a decision owes ONE closed walk for the build it belongs to, and the...
     circle_removal_pause.py    The inner circle is not unplugged in one call.
+    hook_label_map.py          Turn a harness hook label ("command hook 13") into the hook's file, from a seat's own settings.
+    hook_record_counts.py      Count what the harness itself recorded about each hook, from a session transcript.
+    wwnd_tool_prime.py         The commit-time WWND prime: when it fires, what it says, and the row it leaves.
 
   analysis/
     _session_types.py          Session analysis type definitions

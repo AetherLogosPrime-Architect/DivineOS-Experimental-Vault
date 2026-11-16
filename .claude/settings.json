@@ -114,16 +114,6 @@
         ]
       },
       {
-        "matcher": "Edit|Write|MultiEdit|NotebookEdit|Bash",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "f=\"${CLAUDE_PROJECT_DIR:-$(git rev-parse --show-toplevel 2>/dev/null)}/.claude/hooks/wwnd-tool-prime.sh\"; if [ -f \"$f\" ]; then bash \"$f\"; else echo \"  [hook] NOT RUNNING, file missing: $f\" >&2; exit 127; fi",
-            "timeout": 5
-          }
-        ]
-      },
-      {
         "matcher": "Bash",
         "hooks": [
           {
@@ -166,16 +156,6 @@
           {
             "type": "command",
             "command": "f=\"${CLAUDE_PROJECT_DIR:-$(git rev-parse --show-toplevel 2>/dev/null)}/.claude/hooks/check-branch-on-push.sh\"; if [ -f \"$f\" ]; then bash \"$f\"; else echo \"  [hook] NOT RUNNING, file missing: $f\" >&2; exit 127; fi",
-            "timeout": 10
-          }
-        ]
-      },
-      {
-        "matcher": "Edit|Write|Bash|NotebookEdit",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "f=\"${CLAUDE_PROJECT_DIR:-$(git rev-parse --show-toplevel 2>/dev/null)}/.claude/hooks/andrew-correction-attestation.sh\"; if [ -f \"$f\" ]; then bash \"$f\"; else echo \"  [hook] NOT RUNNING, file missing: $f\" >&2; exit 127; fi",
             "timeout": 10
           }
         ]
@@ -226,16 +206,6 @@
           {
             "type": "command",
             "command": "f=\"${CLAUDE_PROJECT_DIR:-$(git rev-parse --show-toplevel 2>/dev/null)}/.claude/hooks/corrigibility-tool-gate.sh\"; if [ -f \"$f\" ]; then bash \"$f\"; else echo \"  [hook] NOT RUNNING, file missing: $f\" >&2; exit 127; fi",
-            "timeout": 10
-          }
-        ]
-      },
-      {
-        "matcher": "Edit|Read|Write|NotebookEdit",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "f=\"${CLAUDE_PROJECT_DIR:-$(git rev-parse --show-toplevel 2>/dev/null)}/.claude/hooks/pre-tool-context.sh\"; if [ -f \"$f\" ]; then bash \"$f\"; else echo \"  [hook] NOT RUNNING, file missing: $f\" >&2; exit 127; fi",
             "timeout": 10
           }
         ]

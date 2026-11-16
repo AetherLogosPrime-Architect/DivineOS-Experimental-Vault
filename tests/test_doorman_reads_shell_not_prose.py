@@ -24,7 +24,8 @@ from __future__ import annotations
 
 import pytest
 
-from divineos.core.work_item_doorman import paths_from_tool_call, shell_code_only
+from divineos.core.command_parsing import strip_quoted_heredocs
+from divineos.core.work_item_doorman import paths_from_tool_call
 
 NL = chr(10)
 SQ = chr(39)
@@ -146,6 +147,11 @@ def test_a_fully_quoted_copy_does_not_swallow_the_next_command():
 
     A quoted argument now leaves a mark rather than a hole, and the mark is an
     unresolvable token the existing filter discards.
+
+    Updated 2026-11-15: the doorman has since moved to command_parsing, which
+    reads quotes as the shell does (they group, they do not hide). So the real
+    destination of the copy IS reported, and `echo` is still not. The point of
+    this test, that the next command is not swallowed as a destination, is kept.
     """
     cmd = (
         "cp "
@@ -158,7 +164,9 @@ def test_a_fully_quoted_copy_does_not_swallow_the_next_command():
         + DQ
         + " && echo delivered"
     )
-    assert _bash(cmd) == []
+    found = _bash(cmd)
+    assert found == ["/somewhere/else/"]
+    assert "echo" not in found
 
 
 def test_a_quoted_source_still_finds_an_unquoted_destination():
@@ -169,20 +177,20 @@ def test_a_quoted_source_still_finds_an_unquoted_destination():
 # --- the stripper itself ----------------------------------------------------
 
 
-def test_stripping_leaves_the_runnable_part():
-    kept = shell_code_only("echo " + DQ + "a " + GT + " b" + DQ + " " + GT + " out.txt")
-    assert GT + " out.txt" in kept
-    assert "a " + GT + " b" not in kept
+def test_the_runnable_part_is_read_and_the_quoted_prose_is_not():
+    # The old shell_code_only was replaced on 2026-09-23 by command_parsing, which
+    # reads the command the way the shell does; the intent of this test is the same.
+    assert _bash("echo " + DQ + "a " + GT + " b" + DQ + " " + GT + " out.txt") == ["out.txt"]
 
 
-def test_stripping_a_command_with_no_data_changes_nothing():
+def test_stripping_a_command_with_no_heredoc_changes_nothing():
     plain = "git status --short"
-    assert shell_code_only(plain) == plain
+    assert strip_quoted_heredocs(plain) == plain
 
 
 def test_an_empty_command_is_empty_not_a_path():
     assert _bash("") == []
-    assert shell_code_only("") == ""
+    assert strip_quoted_heredocs("") == ""
 
 
 def test_write_and_edit_tools_are_untouched_by_this():

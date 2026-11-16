@@ -60,6 +60,9 @@ _HOOKS_DIR = _PROJECT_ROOT / ".claude" / "hooks"
 _NON_GATING_HOOKS: frozenset[str] = frozenset(
     {
         "_lib.sh",
+        # Deletes two small files at compaction and never blocks a start (its own header says fail-open; the
+        # only exit in the script is `exit 0`). Read 2026-11-15; it was neither declared nor detected.
+        "session-init-reset-at-compaction.sh",
         # Shows Andrew's own past words and lessons at the table. Every exit is
         # `exit 0`; a failed search is spoken on stdout as could-not-be-searched,
         # never a refusal. Read exit-by-exit before declaring (walk
@@ -116,7 +119,6 @@ _NON_GATING_HOOKS: frozenset[str] = frozenset(
         "goal-boundary-at-session-start.sh",
         "load-briefing.sh",
         "pre-response-context.sh",
-        "pre-tool-context.sh",
         "post-response-audit.sh",
         "post-commit-audit-visibility.sh",
         "post-commit-auto-close.sh",
@@ -483,7 +485,6 @@ _UNCLASSIFIED_BASELINE: frozenset[str] = frozenset(
         "visrama-anchor-surface.sh",
         "wallclock-source-prime.sh",
         "wwnd-choice-prime.sh",
-        "wwnd-tool-prime.sh",
         # NON-GATING BY DESIGN, which is a different thing from the names
         # above it. Those are unexamined: nobody has established whether they
         # refuse. This one cannot refuse -- it reports whether a recorded push
@@ -533,7 +534,6 @@ def test_meta_check_finds_known_gates():
         # one reason it is NOT meant to detect.
         "require-briefing.sh",
         "check-pending-obligations.sh",
-        "andrew-correction-attestation.sh",
     }
     missing = expected_present - inspected
     assert not missing, (

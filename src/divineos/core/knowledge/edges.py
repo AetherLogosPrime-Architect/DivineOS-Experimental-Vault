@@ -433,6 +433,55 @@ def strengthen_edge(edge_id: str, delta: float = HEBBIAN_STRENGTHEN_DELTA) -> fl
         conn.close()
 
 
+def active_edge_index(edge_type: str) -> dict[tuple[str, str], tuple[str, float]]:
+    """Every active edge of one type, read in one connection: (source, target) -> (edge_id, confidence).
+
+    Sleep recombination asks "is this pair already linked?" for tens of thousands
+    of pairs. Through ``find_edge`` that is one connection each, about 13 ms
+    apiece (measured 2026-11-15, 719 s of a 770 s sleep). One read answers all of
+    them. A failed read raises: an empty index would read as "no pair is known".
+    """
+    conn = get_connection()
+    try:
+        rows = conn.execute(
+            f"SELECT source_id, target_id, edge_id, confidence FROM {_TABLE} WHERE edge_type = ? AND status = 'ACTIVE'",  # nosec B608: table name from module constant; value parameterized
+            (edge_type,),
+        ).fetchall()
+    finally:
+        conn.close()
+    return {(r[0], r[1]): (r[2], float(r[3] or 0.0)) for r in rows}
+
+
+def strengthen_edges(
+    edge_ids: list[str], delta: float = HEBBIAN_STRENGTHEN_DELTA
+) -> dict[str, float]:
+    """``strengthen_edge`` for many edges in one connection and one commit.
+
+    Same rule per edge: add ``delta``, cap at 1.0. An id with no row is left out
+    of the result, as ``strengthen_edge`` returns None for it.
+    """
+    result: dict[str, float] = {}
+    conn = get_connection()
+    try:
+        for edge_id in edge_ids:
+            row = conn.execute(
+                f"SELECT confidence FROM {_TABLE} WHERE edge_id = ?",  # nosec B608: table name from module constant
+                (edge_id,),
+            ).fetchone()
+            if row is None:
+                continue
+            new_confidence = min(1.0, float(row[0] or 0.0) + delta)
+            conn.execute(
+                f"UPDATE {_TABLE} SET confidence = ? WHERE edge_id = ?",  # nosec B608: table name from module constant
+                (new_confidence, edge_id),
+            )
+            result[edge_id] = new_confidence
+        conn.commit()
+    finally:
+        conn.close()
+    return result
+
+
 def deactivate_edge(edge_id: str) -> bool:
     """Soft-delete an edge by setting status to INACTIVE."""
     conn = get_connection()

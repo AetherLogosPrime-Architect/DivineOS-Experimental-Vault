@@ -4,7 +4,7 @@
 
 Companion to [LOADOUT.md](../LOADOUT.md). The loadout describes the house; this lists what runs by itself. Kept separate so that 90+ automations do not crowd out every other room.
 
-**150 automations — 141 wired, 9 switched off.**
+**147 automations — 138 wired, 9 switched off.**
 
 ---
 
@@ -66,12 +66,11 @@ Sorted by when each fires. Drilldown: open any row's file for its full header, r
 |---|---|---|
 | `pre-compact.sh` | 2026-07-03 | Save state BEFORE context compression |
 
-### PreToolUse  (32)
+### PreToolUse  (29)
 
 | automation | last touched | purpose |
 |---|---|---|
 | `aletheia-boot-gate-preflight.sh` | 2026-08-31 | Observability only (2026-08-03). Sourcing _lib.sh registers this script in |
-| `andrew-correction-attestation.sh` | 2026-09-15 | PreToolUse gate — integration-attestation for Andrew-corrections. |
 | `auto-cycle-token-trigger.sh` | 2026-11-04 | Compaction ritual driver — deterministic, in-process, no external monitor. |
 | `blanket-staging-doorman.sh` | 2026-09-23 | refuse a blanket `git add` in a tree where substrate is |
 | `check-branch-on-push.sh` | 2026-10-29 | PreToolUse(Bash) — fire `divineos check-branch --strict` automatically |
@@ -88,7 +87,6 @@ Sorted by when each fires. Drilldown: open any row's file for its full header, r
 | `merge-question-wrong-instrument.sh` | 2026-09-22 | PreToolUse(Bash) — refuse the two-dot diff when it is being used to ask what |
 | `pipeline-exit-ambiguity.sh` | 2026-10-13 | PostToolUse(Bash) — say so when a result cannot distinguish |
 | `pre-tool-bypass-rate-scan.sh` | 2026-09-02 | PreToolUse — fire bypass_rate_scan on substrate-modifying tool calls. |
-| `pre-tool-context.sh` | 2026-08-22 | thin doorman pointing to the OS. |
 | `push-message-carries-the-destination.sh` | 2026-09-23 | PreToolUse(Bash) — a background push must use the wrapper, because the |
 | `reach-check-doorman.sh` | 2026-09-22 | reach-check doorman on substrate-store and research writes. |
 | `read-gate-doorman.sh` | 2026-10-23 | the read-gate. A prime that is a gate, not just loud. |
@@ -101,7 +99,6 @@ Sorted by when each fires. Drilldown: open any row's file for its full header, r
 | `venv-python-gate.sh` | 2026-08-31 | PreToolUse gate (Bash) — bare `python` importing divineos reads the WRONG TREE. |
 | `verify-before-build-signal.sh` | 2026-09-22 | signal-based verify-before-build check. |
 | `work-item-doorman.sh` | 2026-09-25 | PreToolUse -- the build-flow doorman. The front of the flow, which until now |
-| `wwnd-tool-prime.sh` | 2026-10-31 | WWND surface at commit-time of a substrate-modifying |
 
 ### SessionStart  (4)
 

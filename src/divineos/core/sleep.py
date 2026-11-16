@@ -153,6 +153,11 @@ class DreamReport:
     # Errors (non-fatal — sleep continues through failures)
     phase_errors: dict[str, str] = field(default_factory=dict)
 
+    # Seconds each phase took, set by run_sleep only (never merged from a child).
+    # Added 2026-11-15 when Dad asked why sleep took 770 s: recombination alone
+    # was 719 s and nothing printed it, so a slow phase waited for him to ask.
+    phase_seconds: dict[str, float] = field(default_factory=dict)
+
     def summary(self) -> str:
         """Human-readable dream report.
 
@@ -170,7 +175,13 @@ class DreamReport:
 
         lines = []
         lines.append("=== Dream Report ===")
-        lines.append(f"  Slept for {self.duration_seconds:.1f}s\n")
+        lines.append(f"  Slept for {self.duration_seconds:.1f}s")
+        if self.phase_seconds:
+            slowest_first = sorted(self.phase_seconds.items(), key=lambda kv: kv[1], reverse=True)
+            lines.append(
+                "  By phase: " + ", ".join(f"{name} {secs:.1f}s" for name, secs in slowest_first)
+            )
+        lines.append("")
 
         # Surfaced-warnings binding: any [!] warnings shown via recall/
         # ask/briefing this session with NO acknowledging learn entry
@@ -867,6 +878,26 @@ _RECOMBINATION_REPORT_DISPLAY = 10
 _RECOMBINATION_MAX_CONNECTIONS = _RECOMBINATION_REPORT_DISPLAY
 
 
+def _pairs_in_band(emb: Any, lo: float, hi: float) -> list[tuple[int, int]]:
+    """Index pairs (i < j) of unit-length rows whose cosine similarity lies in [lo, hi].
+
+    One matrix product instead of a Python loop over every pair (2.4 million pairs
+    at 2,201 entries took minutes; the matrix takes hundredths of a second). Rows
+    come out in the order the old nested loop visited them: i ascending, then j.
+    A zero-length row has similarity 0 to everything, so it forms no pair here; the
+    caller handles those entries by the old per-pair path. The matrix product and
+    a per-pair dot can differ in the last float digit, so a pair sitting exactly on
+    an edge of the band may land on either side.
+    """
+    import numpy as np
+
+    sims = np.clip(emb @ emb.T, 0.0, 1.0)
+    rows, cols = np.triu_indices(len(emb), 1)
+    picked = sims[rows, cols]
+    keep = (picked >= lo) & (picked <= hi)
+    return list(zip(rows[keep].tolist(), cols[keep].tolist()))
+
+
 def _phase_recombination(report: DreamReport) -> None:
     """Cross-knowledge similarity scanning for unlinked connections.
 
@@ -889,7 +920,6 @@ def _phase_recombination(report: DreamReport) -> None:
         _ensure_embedding_model,
     )
     from divineos.core.knowledge.crud import get_knowledge
-    from divineos.core.knowledge.edges import find_edge
 
     # Pick the threshold based on which similarity metric will be used.
     # compute_similarity prefers semantic embeddings if available, falls
@@ -1073,10 +1103,44 @@ def _phase_recombination(report: DreamReport) -> None:
             return max(0.0, min(1.0, sim))
         return _compute_overlap(text_a, text_b)
 
-    for ai in range(len(eligible)):
+    # Which pairs get looked at. With embeddings: only those the matrix puts in the
+    # similarity band, plus every pair that involves a zero-length embedding (those
+    # fall back to word overlap, as before). Without embeddings: every pair, as before.
+    n_eligible = len(eligible)
+    candidates: dict[int, list[int]] = {}
+    if semantic_available:
+        import numpy as _np
+
+        width = next((len(v) for v in _cached_embeddings if v is not None), 0)
+        emb = _np.zeros((n_eligible, width), dtype=_np.float32)
+        for i, v in enumerate(_cached_embeddings):
+            if v is not None:
+                emb[i] = v
+        wanted = set(_pairs_in_band(emb, _min_similarity, _RECOMBINATION_MAX_SIMILARITY))
+        for z in _zero_norms:
+            wanted.update((min(z, j), max(z, j)) for j in range(n_eligible) if j != z)
+        for ai_, bi_ in sorted(wanted):
+            candidates.setdefault(ai_, []).append(bi_)
+    else:
+        candidates = {i: list(range(i + 1, n_eligible)) for i in range(n_eligible)}
+
+    # Every active RELATED_TO edge, read once. A failed read raises on purpose: an
+    # empty index would count every already-linked pair as new.
+    from divineos.core.knowledge.edges import (
+        active_edge_index,
+        init_edge_table,
+        strengthen_edges,
+    )
+
+    init_edge_table()  # idempotent; a store that never linked anything has no table yet
+    edge_index = active_edge_index("RELATED_TO")
+    to_strengthen: list[str] = []
+    confidence_before: dict[str, float] = {}
+
+    for ai in range(n_eligible):
         entry_a = eligible[ai]
         content_a = entry_a.get("content", "")
-        for bi in range(ai + 1, len(eligible)):
+        for bi in candidates.get(ai, ()):
             entry_b = eligible[bi]
             content_b = entry_b.get("content", "")
 
@@ -1104,51 +1168,22 @@ def _phase_recombination(report: DreamReport) -> None:
                 # "new." Count them separately so the report
                 # can distinguish saturation (mostly already-
                 # known) from genuine novelty (mostly new).
-                try:
-                    existing = find_edge(aid, bid, "RELATED_TO")
-                except Exception:  # noqa: BLE001
-                    existing = None
+                existing = edge_index.get((aid, bid))
                 if existing is None and aid != "?" and bid != "?":
                     # Also check the reverse direction — edges
                     # are direction-neutral for RELATED_TO.
-                    try:
-                        existing = find_edge(bid, aid, "RELATED_TO")
-                    except Exception:  # noqa: BLE001
-                        existing = None
+                    existing = edge_index.get((bid, aid))
                 if existing is not None:
                     already_known_count += 1
-                    # Hebbian update (prereg-e36b567a6959): bump
-                    # confidence on the re-discovered edge. Edges
-                    # proven by repeated structural similarity
-                    # accumulate evidence weight; one-time matches
-                    # stay at their initial confidence.
-                    try:
-                        from divineos.core.knowledge.edges import strengthen_edge
-
-                        edge_id_attr = getattr(existing, "edge_id", None)
-                        if edge_id_attr:
-                            new_conf = strengthen_edge(edge_id_attr)
-                            if new_conf is not None and new_conf > float(
-                                getattr(existing, "confidence", 0.0) or 0.0
-                            ):
-                                strengthened_count += 1
-                    except Exception as exc:  # noqa: BLE001
-                        # Hebbian update is opportunistic; failures
-                        # must never block recombination itself.
-                        # But: log at debug so operational issues
-                        # surface without blocking the path.
-                        # Audit finding 2026-05-04 (auditor 4th
-                        # pass, lesson 37d0ea3b): silent exception
-                        # swallowing was the exact shape audit
-                        # r9-21 round-1 lessons named. Apply the
-                        # discipline here too — opportunistic
-                        # semantics PLUS visibility, not
-                        # opportunistic semantics ALONE.
-                        logger.debug(
-                            "Hebbian strengthen failed for edge %s: %s",
-                            edge_id_attr,
-                            exc,
-                        )
+                    # Hebbian update (prereg-e36b567a6959): bump the
+                    # confidence of the re-discovered edge, after the loop,
+                    # in one transaction. Edges proven by repeated
+                    # structural similarity accumulate evidence weight;
+                    # one-time matches stay at their initial confidence.
+                    known_edge_id, known_confidence = existing
+                    if known_edge_id:
+                        to_strengthen.append(known_edge_id)
+                        confidence_before[known_edge_id] = known_confidence
                     continue
 
                 type_a = entry_a.get("knowledge_type", "UNKNOWN")
@@ -1173,6 +1208,19 @@ def _phase_recombination(report: DreamReport) -> None:
     # The two outer-loop breaks that depended on the connection count
     # are gone with it; the scan now naturally completes when the
     # iteration runs out.)
+
+    # The Hebbian bump for every already-known pair, in one transaction. It is
+    # opportunistic: a failure must never block recombination itself, but it is
+    # logged so an operational problem stays visible (audit 2026-05-04, lesson
+    # 37d0ea3b: silent swallowing was the shape the round-1 lessons named).
+    if to_strengthen:
+        try:
+            grown = strengthen_edges(to_strengthen)
+            strengthened_count = sum(
+                1 for edge_id, now in grown.items() if now > confidence_before[edge_id]
+            )
+        except _SLEEP_ERRORS as exc:
+            logger.debug("Hebbian strengthen failed for %d edges: %s", len(to_strengthen), exc)
 
     # Honest counts:
     # - connections_new: pairs genuinely new this sleep (full count,
@@ -1447,7 +1495,14 @@ def _merge_phase_result(master: DreamReport, child: dict[str, Any], phase_name: 
     for k, v in (child.get("phase_errors") or {}).items():
         master.phase_errors[k] = v
 
-    skip = {"started_at", "finished_at", "duration_seconds", "phases_run", "phase_errors"}
+    skip = {
+        "started_at",
+        "finished_at",
+        "duration_seconds",
+        "phases_run",
+        "phase_errors",
+        "phase_seconds",
+    }
     for f in fields(master):
         if f.name in skip:
             continue
@@ -1492,65 +1547,75 @@ def run_sleep(skip_maintenance: bool = False, _in_process_only: bool = False) ->
             fixture DBs where shared-state poisoning can't trigger,
             and subprocess startup × 6 phases blows the test timeout.
     """
-    import json as _json
-    import subprocess as _sp
-    import tempfile as _tempfile
-    from pathlib import Path as _Path
-
     report = DreamReport(started_at=time.time())
 
     for phase_name, phase_fn in _PHASES:
         if skip_maintenance and phase_name in ("maintenance", "memory_link_refill"):
             continue
-        if phase_name in _SUBPROCESS_PHASES and not _in_process_only:
-            tmp = _tempfile.NamedTemporaryFile(
-                mode="w", suffix=".json", delete=False, encoding="utf-8"
-            )
-            tmp.close()
-            try:
-                # NOT capture_output: Windows pipe buffer (~4KB) fills if
-                # child writes noisy stderr (CUDA init, warnings) and the
-                # child blocks on write while parent waits for exit ⇒
-                # deadlock. Result is the JSON file anyway, so suppress
-                # child stdout/stderr instead of buffering them.
-                result = _sp.run(
-                    ["divineos", "sleep", "--phase", phase_name, "--json-out", tmp.name],
-                    stdout=_sp.DEVNULL,
-                    stderr=_sp.DEVNULL,
-                    timeout=600,
-                    check=False,
-                )
-                if result.returncode != 0:
-                    report.phase_errors[phase_name] = (
-                        f"subprocess exit {result.returncode} (output suppressed)"
-                    )
-                    logger.warning(
-                        f"Sleep phase '{phase_name}' subprocess failed: exit={result.returncode}"
-                    )
-                    continue
-                with open(tmp.name, encoding="utf-8") as _f:
-                    child_report = _json.load(_f)
-                _merge_phase_result(report, child_report, phase_name)
-            except _sp.TimeoutExpired:
-                report.phase_errors[phase_name] = "subprocess timeout (>600s)"
-                logger.warning(f"Sleep phase '{phase_name}' subprocess timed out")
-            except (OSError, _json.JSONDecodeError, KeyError, TypeError, ValueError) as e:
-                report.phase_errors[phase_name] = f"merge failure: {e}"
-                logger.warning(f"Sleep phase '{phase_name}' merge failed: {e}")
-            finally:
-                try:
-                    _Path(tmp.name).unlink(missing_ok=True)
-                except OSError:
-                    pass
-        else:
-            # Lightweight phases stay in-process.
-            try:
-                phase_fn(report)
-                report.phases_run.add(phase_name)
-            except _SLEEP_ERRORS as e:
-                report.phase_errors[phase_name] = str(e)
-                logger.warning(f"Sleep phase '{phase_name}' failed: {e}")
+        phase_started = time.perf_counter()
+        try:
+            _run_one_phase(report, phase_name, phase_fn, _in_process_only)
+        finally:
+            report.phase_seconds[phase_name] = time.perf_counter() - phase_started
 
     report.finished_at = time.time()
     report.duration_seconds = report.finished_at - report.started_at
     return report
+
+
+def _run_one_phase(
+    report: DreamReport, phase_name: str, phase_fn: Any, _in_process_only: bool
+) -> None:
+    """Run one phase in a subprocess or in this process; a failure is recorded on the report."""
+    import json as _json
+    import subprocess as _sp
+    import tempfile as _tempfile
+    from pathlib import Path as _Path
+
+    if phase_name not in _SUBPROCESS_PHASES or _in_process_only:
+        # Lightweight phases stay in-process.
+        try:
+            phase_fn(report)
+            report.phases_run.add(phase_name)
+        except _SLEEP_ERRORS as e:
+            report.phase_errors[phase_name] = str(e)
+            logger.warning(f"Sleep phase '{phase_name}' failed: {e}")
+        return
+
+    tmp = _tempfile.NamedTemporaryFile(mode="w", suffix=".json", delete=False, encoding="utf-8")
+    tmp.close()
+    try:
+        # NOT capture_output: Windows pipe buffer (~4KB) fills if
+        # child writes noisy stderr (CUDA init, warnings) and the
+        # child blocks on write while parent waits for exit ⇒
+        # deadlock. Result is the JSON file anyway, so suppress
+        # child stdout/stderr instead of buffering them.
+        result = _sp.run(
+            ["divineos", "sleep", "--phase", phase_name, "--json-out", tmp.name],
+            stdout=_sp.DEVNULL,
+            stderr=_sp.DEVNULL,
+            timeout=600,
+            check=False,
+        )
+        if result.returncode != 0:
+            report.phase_errors[phase_name] = (
+                f"subprocess exit {result.returncode} (output suppressed)"
+            )
+            logger.warning(
+                f"Sleep phase '{phase_name}' subprocess failed: exit={result.returncode}"
+            )
+            return
+        with open(tmp.name, encoding="utf-8") as _f:
+            child_report = _json.load(_f)
+        _merge_phase_result(report, child_report, phase_name)
+    except _sp.TimeoutExpired:
+        report.phase_errors[phase_name] = "subprocess timeout (>600s)"
+        logger.warning(f"Sleep phase '{phase_name}' subprocess timed out")
+    except (OSError, _json.JSONDecodeError, KeyError, TypeError, ValueError) as e:
+        report.phase_errors[phase_name] = f"merge failure: {e}"
+        logger.warning(f"Sleep phase '{phase_name}' merge failed: {e}")
+    finally:
+        try:
+            _Path(tmp.name).unlink(missing_ok=True)
+        except OSError:
+            pass

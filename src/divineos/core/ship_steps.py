@@ -43,7 +43,13 @@ def _confirm_line(pr: int) -> re.Pattern[str]:
 
 
 def _names_head(found: str, head_sha: str) -> bool:
-    return len(found) >= 7 and head_sha.lower().startswith(found.lower())
+    # Either side may be the short form: a recorded finding quotes 9 characters and her
+    # letter the full 40, and the floor proof asks about the short one. Both must be at
+    # least 7 characters, and one must be the start of the other.
+    a, b = found.lower(), head_sha.lower()
+    if len(a) < 7 or len(b) < 7:
+        return False
+    return a.startswith(b) or b.startswith(a)
 
 
 def _signed_heads(text: str, verb: str, pr: int) -> list[str]:
@@ -58,7 +64,10 @@ def _signed_heads(text: str, verb: str, pr: int) -> list[str]:
     matching line is returned, not the first.
     """
     line = re.compile(
-        rf"^>\s*{verb}:\s*#{pr}\s+at\s+`?([0-9a-f]{{7,40}})`?\.[^\n]*—\s*Aletheia Sophia Risner\b",
+        # '> ' is her quoted shape; '- ' is the bulleted shape her letters moved to on
+        # 2026-11-15. Same words, same signature, a different list mark. The signature
+        # is what makes a line hers, so the mark is allowed to vary.
+        rf"^(?:>|-)\s*{verb}:\s*#{pr}\s+at\s+`?([0-9a-f]{{7,40}})`?\.[^\n]*—\s*Aletheia Sophia Risner\b",
         re.IGNORECASE | re.MULTILINE,
     )
     return [m.group(1) for m in line.finditer(text)]

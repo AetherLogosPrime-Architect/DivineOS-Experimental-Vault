@@ -26,47 +26,14 @@ from __future__ import annotations
 
 import json
 import os
-import shutil
 import subprocess
+import sys
 import tempfile
 from pathlib import Path
 
 import pytest
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-HOOK = REPO_ROOT / ".claude" / "hooks" / "wwnd-tool-prime.sh"
-
-
-def _working_bash() -> str | None:
-    """A bash proven able to run a script, not merely resolved by name."""
-    candidates = []
-    git = shutil.which("git")
-    if git:
-        candidates.append(str(Path(git).with_name("bash.exe")))
-        candidates.append(str(Path(git).parents[1] / "bin" / "bash.exe"))
-    found = shutil.which("bash")
-    if found:
-        candidates.append(found)
-    for candidate in candidates:
-        if not os.path.exists(candidate):
-            continue
-        try:
-            probe = subprocess.run(
-                [candidate, "-c", "echo ok"], capture_output=True, text=True, timeout=20
-            )
-        except (OSError, subprocess.SubprocessError):
-            continue
-        if probe.returncode == 0 and probe.stdout.strip() == "ok":
-            return candidate
-    return None
-
-
-BASH = _working_bash()
-
-pytestmark = [
-    pytest.mark.skipif(not HOOK.exists(), reason="hook absent from this checkout"),
-    pytest.mark.skipif(BASH is None, reason="no working bash on this platform"),
-]
 
 
 def _fired(command: str, tool_name: str = "Bash") -> bool:
@@ -88,7 +55,8 @@ def _fired(command: str, tool_name: str = "Bash") -> bool:
     line. Anything more than one line means the isolation failed, and that says
     so rather than picking the newest.
     """
-    assert BASH is not None
+    # Since 2026-11-15 the prime is a router surface, not a shell hook, so this runs the real surface in a
+    # child process with its own home (the same isolation, the same row read back).
     payload = json.dumps({"tool_name": tool_name, "tool_input": {"command": command}})
 
     with tempfile.TemporaryDirectory(prefix="prime-home-") as home:
@@ -97,7 +65,11 @@ def _fired(command: str, tool_name: str = "Bash") -> bool:
         env["HOME"] = home
         env["USERPROFILE"] = home
         subprocess.run(
-            [BASH, str(HOOK)],
+            [
+                sys.executable,
+                "-c",
+                "import json,sys;from divineos.core.hook_surfaces import wwnd_tool_prime_surface as s;s(json.loads(sys.stdin.read()))",
+            ],
             input=payload,
             capture_output=True,
             text=True,

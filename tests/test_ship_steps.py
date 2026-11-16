@@ -128,6 +128,54 @@ def test_every_matching_line_is_read_not_only_the_first(letters):
     assert confirm_in([_finding()], 578, HEAD, letters).ok
 
 
+def test_a_short_version_matches_her_long_signed_line(letters):
+    # The floor proof walks the versions named in her recorded findings, which are
+    # short (9 characters); her letters name the full 40. Matching only worked when
+    # the head was the long side, so an earlier confirm could never be found.
+    (letters / LETTER).write_text(
+        "- CONFIRMS: #578 at " + HEAD + ". — Aletheia Sophia Risner, 2026-11-15\n",
+        encoding="utf-8",
+    )
+    assert confirm_in([_finding()], 578, HEAD[:9], letters).ok
+    assert not confirm_in([_finding()], 578, "1776a8816", letters).ok
+
+
+def test_the_seven_character_floor_holds_on_both_sides():
+    from divineos.core.ship_steps import _names_head
+
+    full = "9a02f835395f9b6298dba85e1f76f92d7338d1c1"
+    assert _names_head(full, full[:9]) and _names_head(full[:9], full)
+    assert _names_head(full[:7], full) and _names_head(full, full[:7])
+    assert not _names_head(full[:6], full) and not _names_head(full, full[:6])
+    assert not _names_head("1776a8816", full) and not _names_head(full, "1776a8816")
+    assert not _names_head("", full)
+
+
+def test_her_bulleted_confirm_shape_reads_the_same_as_her_quoted_one(letters):
+    # 2026-11-15: her letters began to write each confirm as a dash bullet,
+    # `- CONFIRMS: #N at <sha>. — Aletheia Sophia Risner, <date>`, the same words
+    # and the same signature in a different list mark. The helper only knew '> '.
+    (letters / LETTER).write_text(
+        "- CONFIRMS: #578 at 9a02f8353. — Aletheia Sophia Risner, 2026-11-15\n",
+        encoding="utf-8",
+    )
+    assert confirm_in([_finding()], 578, HEAD, letters).ok
+
+
+def test_a_bulleted_line_without_her_signature_still_does_not_count(letters):
+    (letters / LETTER).write_text("- CONFIRMS: #578 at 9a02f8353.\n", encoding="utf-8")
+    assert not confirm_in([_finding()], 578, HEAD, letters).ok
+
+
+def test_a_bulleted_withdrawal_in_her_new_shape_is_read_too(letters):
+    (letters / "aletheia-to-aether-2026-11-16-withdrawn.md").write_text(
+        "- WITHDRAWN: #578 at 9a02f8353. — Aletheia Sophia Risner, 2026-11-16\n",
+        encoding="utf-8",
+    )
+    v = confirm_in([_finding()], 578, HEAD, letters)
+    assert not v.ok and "withdraws" in v.reason
+
+
 def test_every_real_confirm_she_has_written_still_reads():
     from divineos.core.ship_steps import _signed_heads
 

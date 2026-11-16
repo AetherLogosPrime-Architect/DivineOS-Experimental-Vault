@@ -75,8 +75,8 @@ from divineos.core.paths import divineos_home
 # 0.82 sits deliberately BELOW the hook's 920k start so the margin can only
 # fail in the safe direction: the pipeline never refuses a ritual the driver
 # has already begun. Adjust from evidence.
-# START THE RITUAL AT 920k, FINISH BEFORE THE WINDOW FILLS AT 1M.
-# Andrew 2026-08-17: "compaction happens at 1m tokens now.. we start the
+# START THE RITUAL AT 920k, FINISH BEFORE THE WINDOW FILLS AT 1M.  (history, 2026-08; now 850k. RETIRED-RULE-OK)
+# Andrew 2026-08-17: "compaction happens at 1m tokens now.. we start the  # RETIRED-RULE-OK
 # ritual at 920k that way you have plenty of room to complete it before
 # compaction hits, so 920k should be the trigger that starts the ritual".
 #

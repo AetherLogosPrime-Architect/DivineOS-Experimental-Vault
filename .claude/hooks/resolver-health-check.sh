@@ -30,7 +30,7 @@ if [ -z "$PYTHON_BIN" ]; then
     echo "" >&2
     echo "  [resolver-health] !!! RESOLVER DARK: find_divineos_python returned nothing." >&2
     echo "  [resolver-health]   The following gate hooks will silently no-op this session:" >&2
-    echo "  [resolver-health]     andrew-correction-attestation, check-branch-on-push," >&2
+    echo "  [resolver-health]     check-branch-on-push," >&2
     echo "  [resolver-health]     check-pending-obligations, compass-check," >&2
     echo "  [resolver-health]     deletion-discipline, gh-pr-create-draft-gate," >&2
     echo "  [resolver-health]     gh-pr-merge-gate, no-verify-cost-escalation," >&2

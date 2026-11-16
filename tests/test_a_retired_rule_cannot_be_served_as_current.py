@@ -217,6 +217,26 @@ def test_the_lens_count_entry_catches_a_count_in_a_table_and_not_the_current_rul
     assert not hit("COUNCIL WALK -- every lens the council manager surfaces")
 
 
+def test_the_old_ritual_starts_are_caught_as_current_and_the_live_ones_are_left_alone(checker):
+    """Dad 2026-11-15: the platform's compaction point and our ritual start are
+    two numbers that moved for different reasons. The old starts, stated as
+    current, must be caught; the live constants (850k start, 890k hard line)
+    must not, or the guard flags the very numbers it protects."""
+    rules = {r.rule_id: r for r in checker.load_register()}
+    rule = rules["older-ritual-start-numbers"]
+
+    def hit(line):
+        return any(p.search(line) for p in rule.patterns)
+
+    assert hit("The ritual starts at 920k tokens, and compaction follows.")
+    assert hit("so we start the ritual at 950k")
+    assert hit("compaction happens at 999k now")
+    assert not hit('FIRE_TOKENS="${AUTO_CYCLE_FIRE_TOKENS:-850000}"')
+    assert not hit('HARD_TOKENS="${AUTO_CYCLE_HARD_TOKENS:-890000}"')
+    assert not hit("TRIGGER_THRESHOLD = 0.85")
+    assert not hit("the ritual starts at 850k tokens")
+
+
 def test_the_real_register_parses_and_carries_a_successor(checker):
     """The shipped archive is loadable and each entry says what replaced it.
 

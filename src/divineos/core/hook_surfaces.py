@@ -2534,6 +2534,53 @@ def degraded_detectors_surface(payload: dict) -> SurfaceOutcome | None:
     )
 
 
+def pre_tool_context_surface(payload: dict) -> SurfaceOutcome | None:
+    """Mid-turn context surfacing before an Edit, Read, Write or NotebookEdit, moved from pre-tool-context.sh.
+
+    The shell hook ran a shell, a Python process to ask whether the command was somebody's way out (it never
+    matters for these tools: surface_mid_turn ignores Bash), and a second Python process to call
+    surface_mid_turn. It spoke nothing; its work is the throttle row and the context file. The doorbell calls
+    surface_mid_turn directly (2026-11-15, walk-7f6bc0175c58).
+    """
+    tool_input = payload.get("tool_input") or {}
+    try:
+        from divineos.core.mid_turn_surfacer import surface_mid_turn
+
+        surface_mid_turn(
+            str(payload.get("tool_name") or ""),
+            str(tool_input.get("file_path") or tool_input.get("notebook_path") or ""),
+        )
+    except Exception as exc:  # noqa: BLE001 -- an advisory surface never crashes the tool call
+        return SurfaceOutcome(
+            name="pre_tool_context",
+            error=f"{type(exc).__name__}: {exc} -- mid-turn context was not surfaced",
+            state="could-not-run",
+        )
+    return SurfaceOutcome(name="pre_tool_context", state="nothing-to-say")
+
+
+def wwnd_tool_prime_surface(payload: dict) -> SurfaceOutcome | None:
+    """The commit-time WWND prime, moved from wwnd-tool-prime.sh (2026-11-15, walk-a431c227d471).
+
+    Same trigger, same words, same event row; one process instead of three starts per tool call. It never
+    refuses. See core/wwnd_tool_prime.py.
+    """
+    try:
+        from divineos.core import wwnd_tool_prime as prime
+
+        fired = prime.should_fire(payload)
+        prime.record_event(fired)
+    except Exception as exc:  # noqa: BLE001 — an advisory prime never crashes the tool call
+        return SurfaceOutcome(
+            name="wwnd_tool_prime",
+            error=f"{type(exc).__name__}: {exc} -- the commit-time prime did not speak",
+            state="could-not-run",
+        )
+    if not fired:
+        return SurfaceOutcome(name="wwnd_tool_prime", state="nothing-to-say")
+    return SurfaceOutcome(name="wwnd_tool_prime", output=prime.PRIME_TEXT, state="spoke")
+
+
 def cd_drift_surface(payload: dict) -> SurfaceOutcome | None:
     """Refuse a top-level `cd` that would move the app's idea of home.
 
@@ -3184,6 +3231,12 @@ def install() -> None:
     # alarm with the cable coiled beside it): Dad's fourth statement that trials are counted in uses.
     if "trial_in_days" not in registered("PreToolUse"):
         register("PreToolUse", "trial_in_days", trial_in_days_surface)
+    # 2026-11-15: moved from wwnd-tool-prime.sh (3 process starts per call, 558 cancelled in one session).
+    if "wwnd_tool_prime" not in registered("PreToolUse"):
+        register("PreToolUse", "wwnd_tool_prime", wwnd_tool_prime_surface)
+    # 2026-11-15: moved from pre-tool-context.sh (three process starts per Edit, Read or Write for a throttle row).
+    if "pre_tool_context" not in registered("PreToolUse"):
+        register("PreToolUse", "pre_tool_context", pre_tool_context_surface)
 
     # Third PreToolUse batch. Two pull-request gates, and they deliberately
     # keep DIFFERENT wire protocols -- one denies through the permission

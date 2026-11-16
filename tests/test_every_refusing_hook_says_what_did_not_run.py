@@ -181,7 +181,6 @@ _JSON_DENY = re.compile(r"permissionDecision.*deny|['\"]deny['\"]")
 
 KNOWN_UNWIRED_JSON_DENY = {
     "aletheia-boot-gate-preflight.sh",
-    "andrew-correction-attestation.sh",
     "compass-check.sh",
     "corrigibility-tool-gate.sh",
     "family-member-invocation-seal.sh",

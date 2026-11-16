@@ -18,11 +18,6 @@ Built 2026-05-14 in the coverage-gap-close batch.
 
 from __future__ import annotations
 
-import subprocess
-from pathlib import Path
-
-import pytest
-
 
 # --- skill_index ------------------------------------------------------
 
@@ -84,30 +79,5 @@ def test_resonant_truth_load_protocol_returns_str() -> None:
     assert isinstance(out, str)
 
 
-# --- pre-tool-context.sh ----------------------------------------------
-
-
-def test_pre_tool_context_hook_syntax_valid(tmp_path: Path) -> None:
-    """The pre-tool-context.sh hook must pass `bash -n` syntax check.
-    Catches quoting/grammar errors that would silently break the hook
-    at runtime. Skipped on systems without bash (Windows native python
-    where the WSL bash bridge isn't available)."""
-    import shutil
-
-    bash = shutil.which("bash")
-    if bash is None:
-        pytest.skip("bash not available on this system")
-    repo_root = Path(__file__).parent.parent
-    hook_path = repo_root / ".claude" / "hooks" / "pre-tool-context.sh"
-    if not hook_path.exists():
-        pytest.skip(f"hook not present: {hook_path}")
-    try:
-        result = subprocess.run(
-            [bash, "-n", str(hook_path)],
-            capture_output=True,
-            text=True,
-            timeout=10,
-        )
-    except (OSError, subprocess.TimeoutExpired):
-        pytest.skip("bash invocation failed in this environment")
-    assert result.returncode == 0, f"bash -n failed: {result.stderr}"
+# (pre-tool-context.sh's syntax test was removed 2026-11-15: the hook moved behind the router, see
+# test_pre_tool_context_is_one_router_surface.py.)
