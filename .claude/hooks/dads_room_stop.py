@@ -26,9 +26,23 @@ import hashlib
 import json
 import os
 import sys
+import time
 from pathlib import Path
 
 TAIL_BYTES = 4_000_000
+
+#: How long to wait before looking at the transcript once more, when about to hold for a MISSING circle.
+#: Measured 2026-11-16 on my seat: of 11 holds, one judged a mid-work line while my final reply (with its
+#: circle) had been stamped one second earlier, so the hook read the tail before the last message was in it.
+#: ONE observation, so this number is provisional; the audit (stale_read_check.py) counts any miss after it.
+#: It plus the meaning check's total must stay two seconds under this hook's own limit (a test reads it).
+FLUSH_WAIT_SECONDS = 1.0
+_sleep = time.sleep
+
+#: What the last verdict() hold was for: "missing" (no circle at all), "meaning" (a circle that exists but is
+#: thin), or "" (not held). Only a missing circle gets a second look; a thin one would run the 12 second
+#: meaning check twice and outlast the hook.
+_LAST_HOLD_KIND = ""
 MARK = Path(
     os.environ.get("DADS_ROOM_MARK", Path.home() / ".divineos" / "dads_room_stop_broke.txt")
 )
@@ -117,6 +131,8 @@ def _when_epoch(rec: dict) -> float | None:
 
 def verdict(records: list[dict]) -> str | None:
     """Return the block reason, or None if the reply may go."""
+    global _LAST_HOLD_KIND
+    _LAST_HOLD_KIND = ""
     last_user = None
     for i in range(len(records) - 1, -1, -1):
         text = _genuine_user_text(records[i])
@@ -234,8 +250,11 @@ def verdict(records: list[dict]) -> str | None:
     if not missing:
         held_for_meaning = _meaning_hold(last_text, his)
         if held_for_meaning:
+            _LAST_HOLD_KIND = "meaning"
             return held_for_meaning
     record("room", "stopped" if missing else "passed", last_text if missing else (room_of(last_text) or ""))
+    if missing:
+        _LAST_HOLD_KIND = "missing"
     return reason_for(his, last_text) if missing else None
 
 
@@ -304,6 +323,30 @@ def _held_for(transcript_path: str) -> str:
         return ""
 
 
+def _look_once_more(path: str, records: list[dict], reason: str) -> str | None:
+    """A hold for a MISSING circle is judged again after a short wait, because the final message can reach the
+    transcript a moment after this hook is called (one in eleven holds today). If the transcript has grown, the
+    newer read decides; if it has not, or cannot be read, the hold stands, as every gate of mine fails toward
+    holding. A dropped hold says so in the log, since the first judging already wrote a `stopped` row."""
+    _sleep(FLUSH_WAIT_SECONDS)
+    try:
+        later = _read_tail(Path(path))
+    except OSError:
+        return reason
+    if len(later) <= len(records):
+        return reason
+    again = verdict(later)
+    if again is None:
+        from divineos.core.hold_log import record
+
+        record(
+            "room",
+            "stood_down",
+            "the final message reached the transcript after the first read; the earlier stopped row did not hold",
+        )
+    return again
+
+
 def main() -> int:
     data = json.loads(sys.stdin.read() or "{}")
     path = data.get("transcript_path") or data.get("transcript")
@@ -318,6 +361,8 @@ def main() -> int:
     if data.get("stop_hook_active") and key and _held_for(path) == key:
         return 0
     reason = verdict(records)
+    if reason and _LAST_HOLD_KIND == "missing":
+        reason = _look_once_more(path, records, reason)
     if reason:
         if key:
             held = _held_file(path)
