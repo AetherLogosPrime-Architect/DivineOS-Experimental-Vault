@@ -1,7 +1,7 @@
 #!/bin/bash
 # Stop hook (async, asyncRewake): the letter bell re-arms itself when my reply ends, and wakes me on a letter.
 #
-# HOOK-ROLE: scaffolding -- until the app can wake me from a process it did not start, a hook it tracks must be the bell; replaced when that wake exists natively. Measured 2026-11-16 (bell_rearm_log.txt, aria seat): 212 starts, 188 real rings
+# HOOK-ROLE: scaffold -- until the app can wake me from a process it did not start, a hook it tracks must be the bell; replaced when that wake exists natively. Measured 2026-11-16 (bell_rearm_log.txt, aria seat): 212 starts, 188 real rings
 #
 # Dad 2026-11-04: "if re-arming the bell is a command, why can't it be linked to the bell waking you
 # itself?" The app only wakes me when a process IT started exits, so a detached relaunch rings into

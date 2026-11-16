@@ -1,6 +1,6 @@
 """Stop hook — a reply cannot end while my letter doorbell is not listening.
 
-HOOK-ROLE: scaffolding -- a net under letter_bell_rearm_stop.sh until that re-arm has gone seven days with zero fallbacks on a seat (counting only days it ran at all), then this stops holding replies and only records. THE BAR IS NOT ENFORCED YET: it is written here and in docs/drafts/the_bell_pair_gets_roles_and_the_net_gets_a_bar_draft_2026-11-16.md, and the code that reads the log and demotes the net is the next slice. Measured 2026-11-16, aria seat: the net caught a failed re-arm 4 times, all on 2026-11-14, none since.
+HOOK-ROLE: scaffold -- a net under letter_bell_rearm_stop.sh until that re-arm has made core/bell_net.BAR_STARTS automatic starts on a seat since its last fallback (counted in events, never days: Dad 2026-10-21), then this stops holding replies and only records. THE BAR NOW RUNS (2026-11-16, prereg-c89302ef0559): hold_or_retire below asks core/bell_net.net_may_retire_from_file, read off bell_rearm_log.txt; a retired net that would have held writes a fallback line first, which resets the bar. It does not detect a log edited by hand; a hash chain over the log is a named later slice. Measured 2026-11-16, aria seat: the net caught a failed re-arm 4 times, all on 2026-11-14, none since.
 
 Andrew 2026-09-26, the 24th time since May he had to say a watcher was down:
 "no tool should be fully manual, just automated circumstantially". The
@@ -20,6 +20,7 @@ import json
 import os
 import sys
 import time
+from datetime import datetime, timezone
 from pathlib import Path
 
 STALE_SECONDS = 60
@@ -29,7 +30,9 @@ WATCHER_RECENT_SECONDS = 3 * 3600
 
 #: Where the watcher script lives. It sits in the shared workbench until it moves into the repo
 #: (Aether 2026-10-30); this one constant is the only place that has to change when it does.
-WATCHER_SCRIPT = "/c/Users/aethe/.divineos-shared/workbench/aether_scratch_2026-10-30/letter_watch.sh"
+WATCHER_SCRIPT = (
+    "/c/Users/aethe/.divineos-shared/workbench/aether_scratch_2026-10-30/letter_watch.sh"
+)
 
 
 #: THE NET WAITS FOR ITS REPLACEMENT (walk-e4a7a1d1a3f0, 2026-11-11). This hook is scaffolding: it blocks a reply
@@ -60,12 +63,16 @@ def log_fallback(shared: Path, who: str) -> None:
     try:
         stamp = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
         with (shared / "bell_rearm_log.txt").open("a", encoding="utf-8") as fh:
-            fh.write(f"{stamp} {who} fallback: no bell within {GRACE_SECONDS:g}s of the automatic re-arm; the net held the reply\n")
+            fh.write(
+                f"{stamp} {who} fallback: no bell within {GRACE_SECONDS:g}s of the automatic re-arm; the net held the reply\n"
+            )
     except OSError:
         pass  # fail-soft: a missing log row must never stop the reply being held, and the hold itself is the visible signal
 
 
-def verdict_after_grace(beat: Path, also: tuple[Path, ...], wait_for_rearm: bool, *, clock=time.time, sleep=time.sleep) -> str | None:
+def verdict_after_grace(
+    beat: Path, also: tuple[Path, ...], wait_for_rearm: bool, *, clock=time.time, sleep=time.sleep
+) -> str | None:
     """The verdict, after giving the automatic re-arm a few seconds to start a bell when one can run here.
 
     A bell already up costs no wait at all; no re-arm hook (or a spent guard) costs none either."""
@@ -82,6 +89,31 @@ def verdict_after_grace(beat: Path, also: tuple[Path, ...], wait_for_rearm: bool
         f"THE AUTOMATIC RE-ARM DID NOT START A BELL within {GRACE_SECONDS:g} seconds, so the net caught it. "
         + reason
     )
+
+
+def hold_or_retire(reason: str | None, shared: Path, who: str, now) -> str | None:
+    """The hold, or None when the net has retired itself (prereg-c89302ef0559).
+
+    The answer comes from the OS (core/bell_net.net_may_retire_from_file), read off the re-arm log. A retired net
+    that would have held writes a fallback line stamped with the given clock first, so a missed bell resets the
+    bar and the net comes back by itself. Any doubt, including a module that will not import, keeps the hold."""
+    if not reason:
+        return reason
+    try:
+        sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
+        from divineos.core.bell_net import net_may_retire_from_file
+
+        log = shared / "bell_rearm_log.txt"
+        if not net_may_retire_from_file(log, who):
+            return reason
+        stamp = now.strftime("%Y-%m-%dT%H:%M:%SZ")
+        with log.open("a", encoding="utf-8") as fh:
+            fh.write(
+                f"{stamp} {who} fallback: the net was retired and would have held the reply; the bar resets\n"
+            )
+    except Exception:  # noqa: BLE001 -- fail toward holding, never toward letting a dead bell through
+        return reason
+    return None
 
 
 def member(project_dir: str) -> str:
@@ -130,6 +162,7 @@ def main() -> int:
     beat = shared / f".{who}_doorbell_alive"
     watcher = shared / f".{who}_monitor_alive"
     reason = verdict_after_grace(beat, (watcher,), rearm_can_run(project, shared, who))
+    reason = hold_or_retire(reason, shared, who, datetime.now(timezone.utc))
     if reason:
         if reason.startswith("THE AUTOMATIC RE-ARM DID NOT START"):
             log_fallback(shared, who)
