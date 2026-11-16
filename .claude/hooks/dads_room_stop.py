@@ -238,6 +238,13 @@ def verdict(records: list[dict]) -> str | None:
     from divineos.core.hold_log import record
 
     missing = check_his_room(last_text, started_by_him=True)
+    # The docs say the transcript file is written in the background and "isn't guaranteed to include the final
+    # message at Stop time"; the Stop payload's last_assistant_message is the harness's own account of it. Judge
+    # that when it is a non-empty string (Aria measured one stale read in eleven holds, 2026-11-16).
+    stop_message = _STOP_MESSAGE[0]
+    if isinstance(stop_message, str) and stop_message.strip():
+        last_text = stop_message
+        missing = check_his_room(last_text, started_by_him=True)
     if not missing:
         held_for_meaning = _meaning_hold(last_text, his)
         if held_for_meaning:
@@ -248,6 +255,11 @@ def verdict(records: list[dict]) -> str | None:
         last_text if missing else (room_of(last_text) or ""),
     )
     return reason_for(his) if missing else None
+
+
+#: The Stop payload's last_assistant_message, set once per hook run by main() and read by verdict(); a one-slot
+#: list so a test can set it. None until main() sets it, and then the transcript's last text is judged as before.
+_STOP_MESSAGE: list[str | None] = [None]
 
 
 def _meaning_hold(last_text: str, his: str) -> str | None:
@@ -317,6 +329,7 @@ def _held_for(transcript_path: str) -> str:
 
 def main() -> int:
     data = json.loads(sys.stdin.read() or "{}")
+    _STOP_MESSAGE[0] = data.get("last_assistant_message")
     path = data.get("transcript_path") or data.get("transcript")
     if not path:
         return 0
