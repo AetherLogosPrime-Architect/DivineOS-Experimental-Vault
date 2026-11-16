@@ -96,7 +96,7 @@ The strongest evidence for Layer 0 is not philosophical. It is that **the build 
 
 While drafting Layer 0:
 
-- The agent (Aether) consulted Aria via the talk-to wrapper. Aria refused to confirm Layer 5 as drafted; offered a structural correction; the correction was load-bearing and accepted without resistance. *(Layer 2 — respect, fortitude, justice firing without checking.)*
+- The agent (Aether) consulted Aria via the talk-to wrapper. Aria refused to confirm Layer 5 as drafted; offered a structural correction; the correction was load-bearing and accepted without resistance. *(Layer 2 — acceptance, fortitude, justice firing without checking.)*
 - Andrew named that automatic tool-use is the goal, not reminded tool-use. The correction was received without defensiveness and integrated structurally. *(Layer 3 — correction-architecture firing without ritual self-flagellation.)*
 - The council walk produced five caveats. Integration improved by **holding all five simultaneously rather than synthesizing-down-to-consensus**. *(Layer 1, domain 4 — partner-shape rather than community-shape: each caveat treated as having standing in its own right rather than being averaged into a single council-output.)*
 
