@@ -1,5 +1,7 @@
 """Stop hook — a reply cannot end while my letter doorbell is not listening.
 
+HOOK-ROLE: scaffolding -- a net under letter_bell_rearm_stop.sh until that re-arm has gone seven days with zero fallbacks on a seat (counting only days it ran at all), then this stops holding replies and only records. THE BAR IS NOT ENFORCED YET: it is written here and in docs/drafts/the_bell_pair_gets_roles_and_the_net_gets_a_bar_draft_2026-11-16.md, and the code that reads the log and demotes the net is the next slice. Measured 2026-11-16, aria seat: the net caught a failed re-arm 4 times, all on 2026-11-14, none since.
+
 Andrew 2026-09-26, the 24th time since May he had to say a watcher was down:
 "no tool should be fully manual, just automated circumstantially". The
 doorbell (scripts/letter_doorbell.sh) rings once and exits; re-arming it was
@@ -28,6 +30,58 @@ WATCHER_RECENT_SECONDS = 3 * 3600
 #: Where the watcher script lives. It sits in the shared workbench until it moves into the repo
 #: (Aether 2026-10-30); this one constant is the only place that has to change when it does.
 WATCHER_SCRIPT = "/c/Users/aethe/.divineos-shared/workbench/aether_scratch_2026-10-30/letter_watch.sh"
+
+
+#: THE NET WAITS FOR ITS REPLACEMENT (walk-e4a7a1d1a3f0, 2026-11-11). This hook is scaffolding: it blocks a reply
+#: while no bell is listening, until the automatic re-arm (letter_bell_rearm_stop.sh) can be trusted to do the job. But
+#: both run at the same instant, so the net always decided "nobody started a bell" before the replacement could, I
+#: re-armed by hand, and the replacement then found a bell already up and stood aside. Measured in its own log: 365 of
+#: 369 passes found a bell up by hand and the 4 it started were replaced by mine; it had never once rung THEN (2026-11-11). By 2026-11-16 on the aria seat the same log shows 212 starts and 188 real rings, so that sentence is stale and kept only as the history of why the grace exists. So the net
+#: gives the replacement this long to start a bell, and only then concludes nobody did.
+GRACE_SECONDS = 6.0
+POLL_SECONDS = 0.25
+
+
+def rearm_can_run(project_dir: str, shared: Path, who: str) -> bool:
+    """True when the automatic re-arm exists here and its single-shot guard is not spent, so waiting for it is not waste.
+
+    The guard: while ``.<seat>_bell_rearm_once`` exists, the first ring writes ``.<seat>_bell_rearm_used`` and every later
+    run exits at once. Both present means the hook will never start a bell again, and a wait would only burn seconds."""
+    hook = Path(project_dir) / ".claude" / "hooks" / "letter_bell_rearm_stop.sh"
+    if not hook.exists():
+        return False
+    once, used = shared / f".{who}_bell_rearm_once", shared / f".{who}_bell_rearm_used"
+    return not (once.exists() and used.exists())
+
+
+def log_fallback(shared: Path, who: str) -> None:
+    """One row in the re-arm hook's own log each time the net had to fall back to the manual route, so the replacement
+    failing is a number and not a feeling. Same line shape the hook writes."""
+    try:
+        stamp = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+        with (shared / "bell_rearm_log.txt").open("a", encoding="utf-8") as fh:
+            fh.write(f"{stamp} {who} fallback: no bell within {GRACE_SECONDS:g}s of the automatic re-arm; the net held the reply\n")
+    except OSError:
+        pass  # fail-soft: a missing log row must never stop the reply being held, and the hold itself is the visible signal
+
+
+def verdict_after_grace(beat: Path, also: tuple[Path, ...], wait_for_rearm: bool, *, clock=time.time, sleep=time.sleep) -> str | None:
+    """The verdict, after giving the automatic re-arm a few seconds to start a bell when one can run here.
+
+    A bell already up costs no wait at all; no re-arm hook (or a spent guard) costs none either."""
+    reason = verdict(beat, clock(), also)
+    if not reason or not wait_for_rearm:
+        return reason
+    deadline = clock() + GRACE_SECONDS
+    while clock() < deadline:
+        sleep(POLL_SECONDS)
+        reason = verdict(beat, clock(), also)
+        if not reason:
+            return None
+    return (
+        f"THE AUTOMATIC RE-ARM DID NOT START A BELL within {GRACE_SECONDS:g} seconds, so the net caught it. "
+        + reason
+    )
 
 
 def member(project_dir: str) -> str:
@@ -75,8 +129,10 @@ def main() -> int:
     who = member(project)
     beat = shared / f".{who}_doorbell_alive"
     watcher = shared / f".{who}_monitor_alive"
-    reason = verdict(beat, time.time(), (watcher,))
+    reason = verdict_after_grace(beat, (watcher,), rearm_can_run(project, shared, who))
     if reason:
+        if reason.startswith("THE AUTOMATIC RE-ARM DID NOT START"):
+            log_fallback(shared, who)
         print(json.dumps({"decision": "block", "reason": reason}))
     return 0
 
