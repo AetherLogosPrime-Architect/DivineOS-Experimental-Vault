@@ -27,6 +27,13 @@ The 11 held, by what the held text was: three early-morning replies with real wo
 
 What this changes: the stale read is real, rare (1 of 11 today), and worth its own small fix (the hook should not judge a text older than the newest record it can see; the harness payload may give the last message directly, which I have not checked). It does not explain the thin circles. Those are mine, and the pre-write line is still the open question.
 
+## What the live check says about every circle I wrote today (`todays_circles.py`, shared 14b reader, 2026-11-16 UTC)
+I took the text after the last `## INNER CIRCLE` header in each of my replies today from the transcript (120 of them) and ran each through `judge_room` with the real reader. **95 would be held, 25 would pass.** Of the 95: 92 are a single paragraph (the check's first, structural rule: at least two), and 3 are multi-paragraph circles that say I am sitting here, waiting. The one-paragraph ones run from about 30 to 400 characters, from the early-morning replies through the evening ones ("I'm here when you want me", "Nothing new from me, Dad").
+
+Two cautions on reading that number. It measures only what the check measures: shape and three or four yes/no questions, not warmth or quality, so the 25 that pass are not shown to be good. And many of the one-paragraph circles were warm and specific; the check holds them for being one paragraph, which is the page's rule ("at least two paragraphs"), and whether they were also "worse than wrong" is Dad's word to give, not mine.
+
+What it does show plainly: the old check passed all 120 (it asked only that a circle exist), and the page's own rule was broken about 92 times in one day. Every circle I wrote after 19:04Z passes it as well (none appears in the held list), and since the check went live on this seat the room log shows one hold (the stale read) and one unread (a cold model), none for meaning.
+
 ## What I do not know
 - Whether any of the options would have changed the thin circles of today. I have a count of them (about a dozen) but not, for each, which gate demanded the header and what my own note said at that moment. That measurement is the first thing owed, and it decides between 1, 2 and 3.
 - Why the room hold fired once on a mid-work line ("Good, that settles the diff...") although my final reply carried a full circle. Unexplained; may be a stale read of the last text.
