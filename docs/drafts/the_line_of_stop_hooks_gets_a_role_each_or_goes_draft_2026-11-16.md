@@ -22,6 +22,14 @@ Dad, 2026-11-16: *"i have said REPEATEDLY TO FIX THE GODDAMN HOOKS.. did you? no
 - **Paired with the fold (Meadows):** a comment pass alone is a low-leverage change; step 3 is the one that changes the structure.
 - **Said plainly (Penrose):** folding hooks into one router drops the number of registered entries and scripts, it does not remove the deciding. I will not oversell the count to him.
 
+## CORRECTION, same day, after reading hook 11 (I had named it from its filename, which this plan says never to do)
+- `doorbell-stop.sh` (hook 11) is NOT a letter bell. It is the one router hook ("one of seven", generated from `core/doorbell_generator.py`, fails closed) that calls `hook_router.main('Stop')`. The consolidation he asked for in September already exists as a shape.
+- Behind that one router hook there are **17 registered Stop surfaces** (read with `registered("Stop")` after `hook_surfaces.install()`): hedge_audit, theater_audit, retrieval_tally, time_estimate, self_demotion_stop, summary_room, order_question, dismissal_stamp, landed_claim, translation_floor, repeated_reply, no_fix_claim, addressed_to_him, his_standing_verdict, correction_arrest, close_reach, compaction_reach.
+- So the real Stop line is about **41 checks**: 17 behind the router plus 24 standalone hooks beside it. Not 25.
+- The bell family is **two hooks** (1 re-arm, 4 alive-guard), not three. The alive-guard's own docstring says it waits for the re-arm to be trusted ("this hook is scaffolding"), which is a stated replacement, so that is the first real candidate.
+- A risk the walk could not see because it was built on my wrong premise: the router hook runs under a 10-second limit, and `hook_surfaces.py` records a measured case where the harness killed it (78 of 80 Stop runs never finished on one seat before a cache). Folding the 24 standalone hooks behind it makes it slower. Step 3 has to carry a time budget per surface, or it brings back the timeouts he named on 11-16.
+- The walk (walk-a2a755c44066) stands for its other findings but its bell-family finding named three hooks; it is two, and hook 11 is the survivor, not a cut.
+
 ## What this does not do
 It does not decide for him which hooks are good. It gives each hook the sentence it has never had, so he and I can read the 25 sentences together and cut. Step 2 and 3 are the ones he cares about; step 1 is what makes them safe.
 
