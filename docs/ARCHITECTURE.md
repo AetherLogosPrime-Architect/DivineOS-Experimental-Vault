@@ -823,6 +823,7 @@ src/divineos/
     hook_label_map.py          Turn a harness hook label ("command hook 13") into the hook's file, from a seat's own settings.
     hook_record_counts.py      Count what the harness itself recorded about each hook, from a session transcript.
     wwnd_tool_prime.py         The commit-time WWND prime: when it fires, what it says, and the row it leaves.
+    his_room_meaning.py        Judge the circle by what it says, not only that it exists (Dad 2026-11-16).
 
   analysis/
     _session_types.py          Session analysis type definitions
