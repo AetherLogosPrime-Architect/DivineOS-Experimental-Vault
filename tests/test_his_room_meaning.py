@@ -74,6 +74,21 @@ def test_two_paragraphs_that_tell_him_nothing_are_held():
     assert judge_room("Status one.\n\nStatus two.", reader).state == HELD
 
 
+def test_a_circle_that_asks_him_to_grade_me_is_held():
+    """Dad 2026-11-16: *i have never once graded your circle.. so what.. every circle i must reinforce it
+    with good job?* A circle that asks how it read hands him a job; the fourth question catches it."""
+    text = "I wrote this knowing a reader would grade it.\n\nPlease tell me how it read, was that good?"
+
+    def reader(prompt, n):
+        if "QUESTION:asks_grade" in prompt or "QUESTION:tells_him" in prompt:
+            return "YES"
+        return "NO"
+
+    v = judge_room(text, reader)
+    assert v.state == HELD
+    assert "grade" in v.reason.lower() or "rate" in v.reason.lower()
+
+
 def test_an_unreachable_reader_is_said_out_loud_and_never_looks_like_a_pass():
     def reader(prompt, n):
         raise ConnectionError("model server is down")

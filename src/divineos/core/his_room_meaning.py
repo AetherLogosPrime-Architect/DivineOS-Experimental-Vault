@@ -41,6 +41,15 @@ _QUESTIONS = (
         "YES",
     ),
     ("status_line", "Is this text a status report?", "YES"),
+    # Dad 2026-11-16, said as a question he should not have to ask: every circle he must reinforce it with
+    # "good job". A circle that asks how it read hands him that job. Measured 2026-11-16 on the local model:
+    # 3 of 3 such circles YES, 4 of 4 fine ones (one with a real question in it) NO. A small sample, not a law.
+    (
+        "asks_grade",
+        "Does this text ask the reader to judge, grade, rate or reassure the writer (for example asking how it "
+        "read, whether it was good, or whether the reader is pleased)?",
+        "YES",
+    ),
 )
 
 
@@ -48,6 +57,7 @@ _PLAIN = {
     "tells_him": "it says what I am doing but tells him nothing",
     "announces_waiting": "it announces that I am waiting or blocked",
     "status_line": "it is a status report",
+    "asks_grade": "it asks him to grade or reassure me, which hands him a job",
 }
 
 
