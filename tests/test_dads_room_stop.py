@@ -268,6 +268,28 @@ def test_a_payload_message_without_a_circle_is_held_even_if_the_transcript_has_o
     assert room.verdict(with_circle)
 
 
+def test_a_hold_counts_whether_the_payload_field_really_arrived(telling_reader, monkeypatch):
+    """The fix rests on a docs reading. One row per hold says used, different (the race caught) or absent, so a run
+    of holds shows whether the field is delivered here instead of my assuming it."""
+    import divineos.core.hold_log as hold_log
+
+    rows = []
+    monkeypatch.setattr(
+        hold_log, "record", lambda hold, outcome, text: rows.append((hold, outcome, text))
+    )
+    no_circle = [_user("go"), _tool(), _tool_result(), _said("Done, tests pass.")]
+
+    monkeypatch.setattr(room, "_STOP_MESSAGE", ["Done, tests pass."])
+    assert room.verdict(no_circle)
+    monkeypatch.setattr(room, "_STOP_MESSAGE", ["Done, and a different line."])
+    assert room.verdict(no_circle)
+    monkeypatch.setattr(room, "_STOP_MESSAGE", [None])
+    assert room.verdict(no_circle)
+
+    payload_rows = [t for h, o, t in rows if (h, o) == ("room", "payload")]
+    assert payload_rows == ["used", "different", "absent"]
+
+
 def test_an_empty_payload_message_falls_back_to_the_transcript(telling_reader, monkeypatch):
     with_circle = [
         _user("go"),

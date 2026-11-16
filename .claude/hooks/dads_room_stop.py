@@ -242,9 +242,15 @@ def verdict(records: list[dict]) -> str | None:
     # message at Stop time"; the Stop payload's last_assistant_message is the harness's own account of it. Judge
     # that when it is a non-empty string (Aria measured one stale read in eleven holds, 2026-11-16).
     stop_message = _STOP_MESSAGE[0]
+    payload_state = "absent"
     if isinstance(stop_message, str) and stop_message.strip():
+        payload_state = "used" if stop_message.strip() == last_text.strip() else "different"
         last_text = stop_message
         missing = check_his_room(last_text, started_by_him=True)
+    if missing:
+        # One row per hold: over a run of them, "absent" every time would mean the harness does not deliver the
+        # field on this version and the fix does nothing here (Aria's count, 2026-11-16).
+        record("room", "payload", payload_state)
     if not missing:
         held_for_meaning = _meaning_hold(last_text, his)
         if held_for_meaning:
