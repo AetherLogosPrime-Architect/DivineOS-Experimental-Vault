@@ -77,6 +77,7 @@ def test_the_hold_shows_his_last_three_messages_newest_first():
             _tool(),
             _tool_result(),
             _user("fourth and newest thing he said"),
+            _user("fifth, answered now and never shown"),
             _tool(),
             _tool_result(),
             _said("Done."),
@@ -90,7 +91,15 @@ def test_the_hold_shows_his_last_three_messages_newest_first():
 
 
 def test_a_turn_with_one_message_of_his_shows_one():
-    reason = _held([_user("just one thing here"), _tool(), _tool_result(), _said("Done.")])
+    reason = _held(
+        [
+            _user("just one thing here"),
+            _user("answered now"),
+            _tool(),
+            _tool_result(),
+            _said("Done."),
+        ]
+    )
     assert reason.count("just one thing here") == 1
 
 
@@ -100,6 +109,7 @@ def test_my_own_words_are_never_shown_as_his():
             _user("his earlier words here"),
             _said("MY EARLIER REPLY"),
             _user("his newest words here"),
+            _user("answered now and never shown"),
             _tool(),
             _tool_result(),
             _said("Done."),
@@ -115,6 +125,7 @@ def test_a_notice_among_his_messages_is_not_shown_as_his():
             _user("he spoke before the notice"),
             _notice("A BACKGROUND TASK FINISHED"),
             _user("he spoke after it"),
+            _user("answered now and never shown"),
             _tool(),
             _tool_result(),
             _said("Done."),
@@ -150,6 +161,7 @@ def test_a_message_filed_as_a_correction_is_not_shown_raw(monkeypatch):
         [
             _user(hurt),
             _user("a calm message about the work"),
+            _user("answered now and never shown"),
             _tool(),
             _tool_result(),
             _said("Done."),
@@ -157,6 +169,30 @@ def test_a_message_filed_as_a_correction_is_not_shown_raw(monkeypatch):
     )
     assert "nothing can undo it" not in reason  # the filed message is withheld
     assert "a calm message about the work" in reason  # control: an unfiled message is still shown
+
+
+def test_the_newest_message_is_never_shown_because_it_is_not_filed_yet():
+    """Aria's letter 987: the filed-correction row for his latest message does not exist when the hold fires, so
+    the newest is the one most likely to be a hurt hour with no mark. It is the one I am answering and have in
+    front of me already; the material is the stretch before it."""
+    reason = _held(
+        [
+            _user("the older calm message here"),
+            _said("ok"),
+            _user("nothing can undo it and this is the newest hurt one"),
+            _tool(),
+            _tool_result(),
+            _said("Done."),
+        ]
+    )
+    assert "newest hurt one" not in reason
+    assert "the older calm message here" in reason
+
+
+def test_a_turn_with_only_one_message_of_his_shows_none_and_says_so():
+    reason = _held([_user("one and only message of his"), _tool(), _tool_result(), _said("Done.")])
+    assert "one and only message of his" not in reason
+    assert "None of his last messages is one I may show back" in reason
 
 
 def test_a_line_he_rewrote_calmly_is_shown_as_the_calm_version(monkeypatch):
@@ -168,7 +204,13 @@ def test_a_line_he_rewrote_calmly_is_shown_as_the_calm_version(monkeypatch):
         lambda: [("the harsh anchor words here", "the calm version of it", "2026-11-12")],
     )
     reason = _held(
-        [_user("the harsh anchor words here again"), _tool(), _tool_result(), _said("Done.")]
+        [
+            _user("the harsh anchor words here again"),
+            _user("answered now and never shown"),
+            _tool(),
+            _tool_result(),
+            _said("Done."),
+        ]
     )
     assert "the calm version of it" in reason
     assert "the harsh anchor words here again" not in reason
@@ -180,6 +222,7 @@ def test_a_message_below_the_signal_floor_is_not_shown():
             _user("proceed"),
             _user("ok go ahead"),
             _user("a real message with words"),
+            _user("answered now and never shown"),
             _tool(),
             _tool_result(),
             _said("Done."),

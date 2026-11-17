@@ -171,7 +171,15 @@ def test_a_compaction_summary_is_not_his_message():
 
 
 def _held_reason(his="fix it"):
-    records = [_user(his), _tool(), _tool_result(), _said("Done, tests pass.")]
+    # His newest message is never shown (its correction row does not exist yet), so one that is shown is followed
+    # by a newest one.
+    records = [
+        _user(his),
+        _user("answered now and never shown"),
+        _tool(),
+        _tool_result(),
+        _said("Done, tests pass."),
+    ]
     return room.verdict(records)
 
 

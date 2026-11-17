@@ -138,7 +138,8 @@ def _recent_his(records: list[dict]) -> list[str] | None:
 
         filed = [str(r.get("text", "")) for r in corrections_with_status()]
         out: list[str] = []
-        for heard in reversed(heard_in(records)):
+        # The newest is never shown: its correction row is written after it, so the hold sees it unmarked (Aria 987).
+        for heard in list(reversed(heard_in(records)))[1:]:
             text = heard.text
             if len(text.split()) < MIN_SIGNAL_WORDS:
                 continue
