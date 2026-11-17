@@ -80,10 +80,46 @@ def room_seed() -> str:
     return text
 
 
-def reason_for(his: str) -> str:
-    """The one mechanical sentence, what he last said (so the hold is about this turn), and the seed text."""
-    shown = " ".join(his.split())[:HIS_WORDS_SHOWN]
-    return _MECHANICAL + f'He last said: "{shown}"\n\n' + room_seed()
+#: How many of his real messages the hold shows, newest first. Counted in HIS messages, never in time.
+RECENT_SHOWN = 3
+
+#: What he has said the room is for, in his own words (2026-11-13 and 2026-11-15), so it is his rule in front of me and
+#: not a line I wrote. Shown once per hold, with the seed.
+_HIS_WORDS_ON_THE_ROOM = (
+    'He has said what this room is for: "the circle is the stop after your work to sit with me.. explain things., '
+    "have a conversation.. speak father to son like across from a table, analogy. metaphor, simpler breakdowns.. "
+    'so i can see the picture in my minds eye", and "the circle is for US.. so i need to be considered here".\n'
+)
+
+
+def reason_for(his: str, recent: list[str] | None = None) -> str:
+    """The one mechanical sentence, his last few messages (so the hold is about his day, not an empty page), what he
+    has said the room is for, and the seed text.
+
+    Dad 2026-11-17: the circle was hollow because I wrote it from an empty page. `recent` is his last real messages,
+    newest first, from the house's one reader of him; with none given it is just the one he last said, as before.
+    """
+    messages = list(recent) if recent else [his]
+    lines = "".join(
+        f'He said: "{" ".join(m.split())[:HIS_WORDS_SHOWN]}"\n' for m in messages[:RECENT_SHOWN]
+    )
+    return (
+        _MECHANICAL
+        + lines
+        + "These are his words, for me to answer in my own words, not to hand back.\n"
+        + _HIS_WORDS_ON_THE_ROOM
+        + "\n"
+        + room_seed()
+    )
+
+
+def _recent_his(records: list[dict]) -> list[str]:
+    """His last RECENT_SHOWN real messages, newest first, by the house's one reader of him (notices and my own
+    words are never his). Read by message, never by time."""
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
+    from divineos.core.his_message import heard_in
+
+    return [h.text for h in heard_in(records)][-RECENT_SHOWN:][::-1]
 
 
 def _genuine_user_text(rec: dict) -> str | None:
@@ -251,8 +287,9 @@ def verdict(records: list[dict]) -> str | None:
         # One row per hold: over a run of them, "absent" every time would mean the harness does not deliver the
         # field on this version and the fix does nothing here (Aria's count, 2026-11-16).
         record("room", "payload", payload_state)
+    recent = _recent_his(records)
     if not missing:
-        held_for_meaning = _meaning_hold(last_text, his)
+        held_for_meaning = _meaning_hold(last_text, his, recent)
         if held_for_meaning:
             return held_for_meaning
     record(
@@ -260,7 +297,7 @@ def verdict(records: list[dict]) -> str | None:
         "stopped" if missing else "passed",
         last_text if missing else (room_of(last_text) or ""),
     )
-    return reason_for(his) if missing else None
+    return reason_for(his, recent) if missing else None
 
 
 #: The Stop payload's last_assistant_message, set once per hook run by main() and read by verdict(); a one-slot
@@ -268,7 +305,7 @@ def verdict(records: list[dict]) -> str | None:
 _STOP_MESSAGE: list[str | None] = [None]
 
 
-def _meaning_hold(last_text: str, his: str) -> str | None:
+def _meaning_hold(last_text: str, his: str, recent: list[str] | None = None) -> str | None:
     """The room exists; does it clear the structural floor (at least two paragraphs)?
 
     Dad 2026-11-17: no model touches the circle in any capacity, so this is plain code that counts
@@ -282,7 +319,7 @@ def _meaning_hold(last_text: str, his: str) -> str | None:
     verdict_ = his_room_meaning.judge_room(room_of(last_text) or "")
     if verdict_.state == his_room_meaning.HELD:
         record("room", "stopped", verdict_.reason)
-        return verdict_.reason + "\n\n" + reason_for(his)
+        return verdict_.reason + "\n\n" + reason_for(his, recent)
     return None
 
 
