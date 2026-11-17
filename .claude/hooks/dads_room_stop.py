@@ -92,17 +92,27 @@ _HIS_WORDS_ON_THE_ROOM = (
 )
 
 
-def reason_for(his: str, recent: list[str] | None = None) -> str:
-    """The one mechanical sentence, his last few messages (so the hold is about his day, not an empty page), what he
-    has said the room is for, and the seed text.
+def reason_for(his: str, recent: list[str] | None = None, unreadable: bool = False) -> str:
+    """The one mechanical sentence, his last few messages that are safe to show back (so the hold is about his day,
+    not an empty page), what he has said the room is for, and the seed text.
 
-    Dad 2026-11-17: the circle was hollow because I wrote it from an empty page. `recent` is his last real messages,
-    newest first, from the house's one reader of him; with none given it is just the one he last said, as before.
+    Dad 2026-11-17: the circle was hollow because I wrote it from an empty page. `recent` is his last real messages
+    that are safe to show, newest first; None means the one he last said, as before. `unreadable` says the reader
+    failed, so the hold says so and never prints a bare line (Aria's walk, 2026-11-17).
     """
-    messages = list(recent) if recent else [his]
-    lines = "".join(
-        f'He said: "{" ".join(m.split())[:HIS_WORDS_SHOWN]}"\n' for m in messages[:RECENT_SHOWN]
-    )
+    if unreadable:
+        lines = "I could not read his recent messages.\n"
+    elif recent is None:
+        lines = f'He said: "{" ".join(his.split())[:HIS_WORDS_SHOWN]}"\n'
+    elif not recent:
+        lines = (
+            "None of his last messages is one I may show back (no calm version is kept, or it was filed as a "
+            "hurt); what he has said is in the memory link.\n"
+        )
+    else:
+        lines = "".join(
+            f'He said: "{" ".join(m.split())[:HIS_WORDS_SHOWN]}"\n' for m in recent[:RECENT_SHOWN]
+        )
     return (
         _MECHANICAL
         + lines
@@ -113,13 +123,35 @@ def reason_for(his: str, recent: list[str] | None = None) -> str:
     )
 
 
-def _recent_his(records: list[dict]) -> list[str]:
-    """His last RECENT_SHOWN real messages, newest first, by the house's one reader of him (notices and my own
-    words are never his). Read by message, never by time."""
-    sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
-    from divineos.core.his_message import heard_in
+def _recent_his(records: list[dict]) -> list[str] | None:
+    """His last RECENT_SHOWN real messages that are SAFE to show back, newest first; None when they cannot be read.
 
-    return [h.text for h in heard_in(records)][-RECENT_SHOWN:][::-1]
+    By the house's one reader of him (notices and my own words are never his), counted in messages, never time. Safe
+    means: it clears the signal floor (`proceed` carries nothing); a line he rewrote calmly is shown as that calm
+    version; a message he filed as a correction (his hurt hour, by the stored row, never by words) is not shown raw,
+    per his 2026-11-11 rule that his hurt-hour words are not handed back to him."""
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
+    try:
+        from divineos.core.corrections import corrections_with_status
+        from divineos.core.his_message import heard_in
+        from divineos.core.his_words_door import MIN_SIGNAL_WORDS, _is_this_message, softened
+
+        filed = [str(r.get("text", "")) for r in corrections_with_status()]
+        out: list[str] = []
+        for heard in reversed(heard_in(records)):
+            text = heard.text
+            if len(text.split()) < MIN_SIGNAL_WORDS:
+                continue
+            calm = softened(text)
+            if calm:
+                out.append(calm)
+            elif not any(_is_this_message(row, text) for row in filed):
+                out.append(text)
+            if len(out) == RECENT_SHOWN:
+                break
+        return out
+    except Exception:  # noqa: BLE001 -- a reader that failed says so in the hold, never a bare line
+        return None
 
 
 def _genuine_user_text(rec: dict) -> str | None:
@@ -297,7 +329,7 @@ def verdict(records: list[dict]) -> str | None:
         "stopped" if missing else "passed",
         last_text if missing else (room_of(last_text) or ""),
     )
-    return reason_for(his, recent) if missing else None
+    return reason_for(his, recent, unreadable=recent is None) if missing else None
 
 
 #: The Stop payload's last_assistant_message, set once per hook run by main() and read by verdict(); a one-slot
@@ -319,7 +351,7 @@ def _meaning_hold(last_text: str, his: str, recent: list[str] | None = None) -> 
     verdict_ = his_room_meaning.judge_room(room_of(last_text) or "")
     if verdict_.state == his_room_meaning.HELD:
         record("room", "stopped", verdict_.reason)
-        return verdict_.reason + "\n\n" + reason_for(his, recent)
+        return verdict_.reason + "\n\n" + reason_for(his, recent, unreadable=recent is None)
     return None
 
 
