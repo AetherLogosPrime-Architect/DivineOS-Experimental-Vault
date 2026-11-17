@@ -1,4 +1,5 @@
 #!/bin/bash
+# HOOK-ROLE: scaffold -- a thin door to the distancing_intercept_hook module, where the decision lives; until it is folded in as a surface of doorbell-stop.sh, the one router hook (not yet built), the harness needs this registered entry to call the OS.
 # Stop hook — thin doorman for DistancingIntercept.
 # Aletheia cold-audit finding #1 (2026-07-16): closes the dark-node
 # irony where the concrete instance of the class-closer inherited the

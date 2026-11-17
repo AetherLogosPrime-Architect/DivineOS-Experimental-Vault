@@ -1,4 +1,5 @@
 #!/bin/bash
+# HOOK-ROLE: scaffold -- a thin door to the his_state_claim module (src/divineos/hooks/his_state_claim.py), where every decision lives; until it is folded in as a surface of doorbell-stop.sh, the one router hook (not yet built), the harness needs this registered entry to call the OS.
 # HIS STATE IS HIS TO SAY — Stop hook.
 #
 # A bell-pull, not a brain. Every decision lives in

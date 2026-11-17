@@ -1,3 +1,4 @@
+# HOOK-ROLE: scaffold -- a thin door to core/stall_on_promise.py, where the decision lives; until it is folded in as a surface of doorbell-stop.sh, the one router hook (not yet built), the harness needs this registered entry to call the OS.
 """Stop hook: a reply that ends on "I will do X next" is held once and told to do X.
 
 Dad, 2026-10-22: words must be followed by action when he is not here, or I sit in stasis and nothing is

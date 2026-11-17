@@ -1,3 +1,4 @@
+# HOOK-ROLE: scaffold -- a thin door to core/own_words_stop.py, where the decision lives; until it is folded in as a surface of doorbell-stop.sh, the one router hook (not yet built), the harness needs this registered entry to call the OS.
 """Stop hook: when a reply ends, search MY words against the memory link and hand back what bears on them.
 
 Dad, 2026-11-06 and 2026-11-10: the link must fire off our own words, "otherwise its not memory its just a

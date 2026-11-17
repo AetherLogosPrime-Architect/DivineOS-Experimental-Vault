@@ -1,4 +1,5 @@
 #!/bin/bash
+# HOOK-ROLE: scaffold -- a thin door to the response_scope_intercept_hook module, where the decision lives; until it is folded in as a surface of doorbell-stop.sh, the one router hook (not yet built), the harness needs this registered entry to call the OS.
 # Stop hook — thin doorbell for ResponseScopeIntercept.
 #
 # Closes Aletheia Round 1 Finding 1 residual: response_scope_intercept

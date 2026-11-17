@@ -1,4 +1,5 @@
 #!/bin/bash
+# HOOK-ROLE: scaffold -- a thin door to the operating_loop_audit module, where the decision lives; until it is folded in as a surface of doorbell-stop.sh, the one router hook (not yet built), the harness needs this registered entry to call the OS.
 # Stop hook — thin doorman pointing to the OS.
 #
 # Andrew 2026-05-14 night: hooks should point to the OS, not embed
