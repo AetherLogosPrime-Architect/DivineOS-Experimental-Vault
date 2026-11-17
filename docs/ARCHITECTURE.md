@@ -825,6 +825,10 @@ src/divineos/
     wwnd_tool_prime.py         The commit-time WWND prime: when it fires, what it says, and the row it leaves.
     his_room_meaning.py        The circle's one structural floor: at least two paragraphs, plain code, no model (Dad 2026-11-17).
     letter_stamping.py         Stamp a letter with its place in the thread, copy it where the other seat looks, and record the h...
+    voiced_family.py           Lines written in a family member's name that they never wrote.
+    hook_order.py              One table that orders every refusing hook surface, so a pile of notes becomes one voice.
+    stall_hold.py              The stall hold as a function the router can call.
+    doorbell_alive.py          A reply cannot end while my letter doorbell is not listening: the judgement, moved out of the scr...
 
   analysis/
     _session_types.py          Session analysis type definitions

@@ -106,4 +106,11 @@ def test_a_fresh_bell_costs_no_waiting_at_all(tmp_path):
 
 
 def test_the_check_waits_before_it_holds_in_the_real_entry_point():
-    assert "verdict_after_waiting" in HOOK.read_text(encoding="utf-8").split("def main")[1]
+    # The judgement moved into core (2026-11-17 merge of the bell branch), so the pin moves with it: the door's
+    # main calls reason_for_reply, and that is the function that waits when no clock is pinned.
+    import inspect
+
+    from divineos.core import doorbell_alive
+
+    assert "reason_for_reply" in HOOK.read_text(encoding="utf-8").split("def main")[1]
+    assert "verdict_after_waiting" in inspect.getsource(doorbell_alive.reason_for_reply)
