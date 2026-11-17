@@ -50,6 +50,7 @@ tracked by Aria's side.
 from __future__ import annotations
 
 import json
+import os
 import secrets
 import time
 from dataclasses import asdict, dataclass, field
@@ -230,6 +231,12 @@ class Phase1Result:
     trigger_context_pct: float
     cycle_id: str
     steps: dict[str, StepResult] = field(default_factory=dict)
+    # WHEN THIS CYCLE BEGAN, so the ritual's closing stage can ask whether it
+    # began after the rest and not merely finished after a launch. An early
+    # failsafe save takes about five minutes; if it is still running when the
+    # closing launch is made it finishes later and passes a completed-after
+    # check without ever having seen the dream or the rest. 2026-11-16.
+    phase1_started_at: str | None = None
     phase1_tokens_used: int = 0
     budget_remaining_est: int = 0
     session_id: str | None = None
@@ -429,6 +436,7 @@ def run_phase1(
     a partial mechanical failure shouldn't kill the invitation).
     """
     cycle_id = _new_cycle_id()
+    started_at = _now_iso()
     steps: dict[str, StepResult] = {}
 
     if dry_run:
@@ -483,6 +491,7 @@ def run_phase1(
     remaining = max(0, FULL_CYCLE_BUDGET_TOKENS - total_used)
 
     return Phase1Result(
+        phase1_started_at=started_at,
         phase1_completed_at=_now_iso(),
         trigger_context_pct=context_pct,
         cycle_id=cycle_id,
@@ -513,6 +522,7 @@ def write_handshake_marker(result: Phase1Result) -> Path:
     path = marker_path()
     path.parent.mkdir(parents=True, exist_ok=True)
     payload = {
+        "phase1_started_at": result.phase1_started_at,
         "phase1_completed_at": result.phase1_completed_at,
         "trigger_context_pct": result.trigger_context_pct,
         "cycle_id": result.cycle_id,
@@ -557,6 +567,60 @@ def clear_handshake_marker() -> None:
         pass
 
 
+_RITUAL_OWED = {
+    "WALK": "the compass walk, the dream, the drawer and the rest",
+    "DREAM": "the dream, the drawer and the rest",
+    "FILE": "the drawer and the rest",
+    "REST": "the rest",
+}
+
+
+def ritual_stage_line(state_dir: Path | None = None, now: float | None = None) -> str:
+    """One honest line on where the compaction ritual stands, for a bare `fire` to print.
+
+    `fire` is the mechanical step (archive, commit, extract, sleep) and reads
+    like completion; on 2026-11-16 I ran it while the ritual stood at WALK and
+    called it the ritual. This reads the newest ritual state file and says the
+    stage and what is still owed before this save. It cannot tell which session
+    that file belongs to, and says so. Anything it cannot read or does not
+    recognise is reported as unreadable, never as nothing owed.
+    """
+    folder = state_dir
+    if folder is None:
+        configured = os.environ.get("AUTO_CYCLE_STATE_DIR")
+        folder = Path(configured) if configured else Path.home() / ".divineos"
+    unreadable = (
+        "[auto-cycle] the compaction ritual is compass walk, dream, drawer, rest, THEN this save; "
+        "could not read its state, so I cannot say what is owed"
+    )
+    try:
+        newest = max(folder.glob("ritual_*.json"), key=lambda p: p.stat().st_mtime)
+        stage = json.loads(newest.read_text(encoding="utf-8")).get("stage")
+        age_min = max(
+            0, int(((now if now is not None else time.time()) - newest.stat().st_mtime) / 60)
+        )
+    except (ValueError, OSError, AttributeError):
+        return unreadable
+    if stage not in _RITUAL_OWED and stage not in ("MECH", "DONE"):
+        return unreadable
+    if stage in _RITUAL_OWED:
+        owed = f"{_RITUAL_OWED[stage]} still owed before this save"
+    elif stage == "MECH":
+        owed = "this save is the last step"
+    else:
+        owed = "the ritual reads finished"
+    if age_min < 120:
+        age = f"{age_min} min"
+    elif age_min < 2880:
+        age = f"{age_min // 60} hours"
+    else:
+        age = f"{age_min // 1440} days"
+    return (
+        f"[auto-cycle] the newest ritual state on this machine reads stage {stage}, "
+        f"updated {age} ago: {owed}. I cannot tell which session that file is from."
+    )
+
+
 __all__ = [
     "FULL_CYCLE_BUDGET_TOKENS",
     "MAX_DEFERS",
@@ -571,6 +635,7 @@ __all__ = [
     "marker_path",
     "read_handshake_marker",
     "reset_defer_state",
+    "ritual_stage_line",
     "run_phase1",
     "save_defer_state",
     "should_fire",

@@ -253,6 +253,11 @@ def fire_cmd(dry_run: bool, force: bool) -> None:
         if step.error_class:
             click.echo(f"      error: {step.error_class}")
     click.echo(f"[auto-cycle] handshake marker written: {marker_file}")
+    click.echo(
+        "[auto-cycle] this was the mechanical step only (archive, commit, extract, sleep), "
+        "not the compaction ritual."
+    )
+    click.echo(auto_cycle.ritual_stage_line())
 
 
 @auto_cycle_group.command("defer-check")

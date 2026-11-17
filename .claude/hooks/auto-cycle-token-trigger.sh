@@ -476,9 +476,17 @@ def mech_confirmed():
         done_at = marker["phase1_completed_at"]
         ts = datetime.datetime.strptime(done_at, "%Y-%m-%dT%H:%M:%SZ")
         ts = ts.replace(tzinfo=datetime.timezone.utc).timestamp()
+        # The cycle must have BEGUN at or after the launch, not only finished
+        # after it. An early failsafe save runs about five minutes; one still
+        # in flight when the closing launch is made finishes later and would
+        # pass a completed-after check without having seen the dream or the
+        # rest. A marker with no start time cannot show that, so it closes
+        # nothing (2026-11-16, found by the walk's Breaker).
+        begun = datetime.datetime.strptime(marker["phase1_started_at"], "%Y-%m-%dT%H:%M:%SZ")
+        begun = begun.replace(tzinfo=datetime.timezone.utc).timestamp()
     except Exception:
         return False
-    return ts >= float(launched)
+    return ts >= float(launched) and begun >= float(launched)
 
 def drawer_empty():
     # Evidence: nothing in the memory drawer is still unfiled. Fails toward
@@ -498,6 +506,12 @@ if stage == "FILE" and drawer_empty():
     stage = "REST"
 if stage == "REST" and st.get("rest_shown"):
     stage = "MECH"
+    # The order is walk, dream, drawer, rest, THEN the save, so a save launched
+    # earlier (the failsafe's) must not count as the closing one. Dropped at the
+    # moment REST becomes MECH and only then: a launch made FROM the closing
+    # stage is recorded after this and still closes it. 2026-11-16, Dad:
+    # "skipping the ritual should not even be an option".
+    st.pop("mech_launched_at", None)
 if stage == "MECH" and (st.get("mech_done") or mech_confirmed()):
     st["mech_done"] = True
     stage = "DONE"
