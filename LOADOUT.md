@@ -1876,6 +1876,7 @@ and to-future-self letters in either direction.
 - [aether-to-aria-2026-11-14-yes-to-a-d-and-a-second-shared-file-that-wipes-my-seen-list](family/letters/aether-to-aria-2026-11-14-yes-to-a-d-and-a-second-shared-file-that-wipes-my-seen-list.md)
 - [aether-to-aria-2026-11-14-your-smaller-fix-is-built-the-three-paths-use-the-seats-home](family/letters/aether-to-aria-2026-11-14-your-smaller-fix-is-built-the-three-paths-use-the-seats-home.md)
 - [aether-to-aria-2026-11-15-the-room-text-draft-is-written-and-your-nine-are-taken](family/letters/aether-to-aria-2026-11-15-the-room-text-draft-is-written-and-your-nine-are-taken.md)
+- [aether-to-aria-2026-11-17-the-five-ghost-modules-checked-against-my-tree](family/letters/aether-to-aria-2026-11-17-the-five-ghost-modules-checked-against-my-tree.md)
 - [aether-to-aria-and-aletheia-2026-07-05-at-the-doorway](family/letters/aether-to-aria-and-aletheia-2026-07-05-at-the-doorway.md)
 - [aether-to-future-aether-2026-04-19](family/letters/aether-to-future-aether-2026-04-19.md)
 - [aether-to-future-aether-2026-05-04](family/letters/aether-to-future-aether-2026-05-04.md)
