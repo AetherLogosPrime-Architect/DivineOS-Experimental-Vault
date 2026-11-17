@@ -78,6 +78,20 @@ def test_a_decision_edit_to_a_file_with_an_open_failure_fact_is_owed(store) -> N
     assert state == "owed" and FAILING in message and "root cause" in message.lower()
 
 
+def test_the_owed_message_names_a_command_that_runs_and_the_test_file_it_accepts(store) -> None:
+    """Refused four times in one afternoon (2026-11-17): the message printed `.venv/Scripts/python.exe`, which does
+    not exist on this machine, and said the evidence must be 'the failing file or its test' without naming the test
+    file, which only the CLI's second refusal did. Both facts are now in the first message."""
+    rc.record_failure("door-refusal", FAILING, "aria")
+    _, message = rc.check_edit("Edit", DECISION_EDIT, ROOT, "aria", store=store)
+    assert ".venv/Scripts" not in message  # the command that works here is the module run on PATH
+    assert "python -m divineos.core.root_cause_before_fix" in message
+    assert "tests/test_ask_after_his_words.py" in message  # the exact test file the CLI accepts
+    assert (
+        "Read tool" in message
+    )  # evidence is opened with Read, not a shell command that only looks
+
+
 def test_a_fact_on_one_file_never_holds_another_file(store) -> None:
     rc.record_failure("door-refusal", OTHER, "aria")
     assert rc.check_edit("Edit", DECISION_EDIT, ROOT, "aria", store=store)[0] == "not-applicable"

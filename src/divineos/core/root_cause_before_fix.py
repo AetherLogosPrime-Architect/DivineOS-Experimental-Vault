@@ -263,10 +263,12 @@ def check_edit(
             )
             return "owed", (
                 f"{rel} was refused by the build-flow door earlier in this stretch of work, and this edit adds or removes a "
-                "decision in it. A fix needs its root cause first: read the failing file or its test now, then file the "
-                f"record: .venv/Scripts/python.exe -m divineos.core.root_cause_before_fix --file {rel} --evidence {rel} "
+                "decision in it. A fix needs its root cause first: open the failing file or its test with the Read tool now "
+                "(a shell command that only looks does not count), then file the "
+                f"record: python -m divineos.core.root_cause_before_fix --file {rel} --evidence {rel} "
                 '--text "<what actually caused it, at least 40 characters>". It must cite something read AFTER the '
-                "failure, and it has to be the failing file or its test. This exists because he had to ask where the build "
+                f"failure, and it has to be exactly the failing file ({rel}) or its test ({_test_of(rel)}): a test file "
+                "with any other name is refused. This exists because he had to ask where the build "
                 "flow was, watch the step be done once, and see the skip return."
             )
     if tool_name in EDIT_TOOLS:
