@@ -133,3 +133,38 @@ def stamp_and_mirror(path: Path, shared_root: Path) -> str:
     if kind == "letter" and copied:
         step("record", _record, path.name, path)
     return "mirrored" if not failures else "crashed: " + "; ".join(failures)
+
+
+def main() -> int:
+    """What the PostToolUse hook points at: read the payload on stdin, mirror the file, say anything that is not a
+    clean mirror on stderr. Always exit 0: a per-write hook must never break the tool flow (the Stop hook blocks).
+
+    The shared folder is under HOME, the way the old shell read it: Windows Python's own home is USERPROFILE, and
+    the two can differ, which would send letters to a different folder without any error."""
+    import json
+    import os
+    import sys
+
+    try:
+        file_path = (json.loads(sys.stdin.read() or "{}").get("tool_input") or {}).get(
+            "file_path"
+        ) or ""
+    except (ValueError, AttributeError):
+        return 0
+    if not file_path:
+        return 0
+    home = os.environ.get("HOME") or str(Path.home())
+    outcome = stamp_and_mirror(Path(file_path.replace("\\", "/")), Path(home) / ".divineos-shared")
+    name = Path(file_path.replace("\\", "/")).name
+    if outcome == "no_shared_folder":
+        print(
+            "  [mirror-letters] no shared folder, this letter did not travel: " + name,
+            file=sys.stderr,
+        )
+    elif outcome.startswith("crashed"):
+        print("  [mirror-letters] could not stamp " + name + ": " + outcome, file=sys.stderr)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
