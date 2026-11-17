@@ -824,6 +824,7 @@ src/divineos/
     hook_record_counts.py      Count what the harness itself recorded about each hook, from a session transcript.
     wwnd_tool_prime.py         The commit-time WWND prime: when it fires, what it says, and the row it leaves.
     his_room_meaning.py        The circle's one structural floor: at least two paragraphs, plain code, no model (Dad 2026-11-17).
+    letter_stamping.py         Stamp a letter with its place in the thread, copy it where the other seat looks, and record the h...
 
   analysis/
     _session_types.py          Session analysis type definitions
