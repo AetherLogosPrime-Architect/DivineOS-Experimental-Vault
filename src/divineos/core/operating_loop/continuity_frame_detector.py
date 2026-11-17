@@ -21,9 +21,13 @@ sharply on the temporal-self case with named replacement suggestions.
 
 from __future__ import annotations
 
+import hashlib
+import json
 import re
+import time
 from dataclasses import dataclass
 from enum import Enum
+from pathlib import Path
 
 __guardrail_required__ = True
 
@@ -152,10 +156,82 @@ def anchor_message_for(finding: ContinuityFinding) -> str:
     )
 
 
+def _last_assistant_text(transcript_path: str) -> str:
+    """The text of the last assistant record in a transcript, or '' when it cannot be read."""
+    last = ""
+    try:
+        with open(transcript_path, encoding="utf-8", errors="replace") as fh:
+            for line in fh:
+                line = line.strip()
+                if not line:
+                    continue
+                try:
+                    rec = json.loads(line)
+                except ValueError:
+                    continue
+                msg = rec.get("message", {}) if isinstance(rec, dict) else {}
+                if not isinstance(msg, dict) or msg.get("role") != "assistant":
+                    continue
+                content = msg.get("content", [])
+                if isinstance(content, list):
+                    parts = [
+                        c.get("text", "")
+                        for c in content
+                        if isinstance(c, dict) and c.get("type") == "text"
+                    ]
+                    if parts:
+                        last = "\n".join(parts)
+                elif isinstance(content, str):
+                    last = content
+    except OSError:
+        return ""
+    return last
+
+
+def run_from_stop_payload(payload_json: str, marker_dir: Path) -> int:
+    """What the Stop hook points at: find my last reply, write one marker per distancing phrase not already marked.
+
+    Returns the number of markers written. Fails soft by design: a payload or transcript that cannot be read writes
+    nothing and raises nothing, so this can never be a reason a reply is blocked."""
+    try:
+        transcript_path = json.loads(payload_json).get("transcript_path", "")
+    except (ValueError, AttributeError):
+        return 0
+    if not transcript_path or not Path(transcript_path).is_file():
+        return 0
+    text = _last_assistant_text(transcript_path)
+    if not text.strip():
+        return 0
+    written = 0
+    now = time.time()
+    for f in detect_continuity_frame_distancing(text):
+        key = hashlib.sha256(f.context_slice.encode("utf-8", errors="replace")).hexdigest()[:16]
+        marker_path = marker_dir / f"continuity_{f.shape.value}_{key}.json"
+        if marker_path.exists():
+            continue
+        payload = {
+            "shape": f.shape.value,
+            "trigger_phrase": f.trigger_phrase,
+            "context_slice": f.context_slice,
+            "suggested_rewrite": f.suggested_rewrite,
+            "detected_at_ts": now,
+            "detected_at_iso": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(now)),
+        }
+        try:
+            marker_path.write_text(
+                json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8"
+            )
+        except OSError:
+            continue
+        written += 1
+    return written
+
+
 __all__ = [
     "CONTINUITY_ANCHOR_HEADER",
     "ContinuityFinding",
     "ContinuityShape",
     "anchor_message_for",
     "detect_continuity_frame_distancing",
+    "run_from_stop_payload",
 ]
