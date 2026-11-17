@@ -55,6 +55,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import sqlite3
 import time
 from dataclasses import dataclass
@@ -758,6 +759,130 @@ def is_the_escape(tool_input: dict) -> bool:
     return "work-item bypass" in (tool_input.get("command") or "")
 
 
+_HOOK_NAME = re.compile(r"\.claude/hooks/([A-Za-z0-9_.\-]+)")
+_LIB_SOURCE = re.compile(r"^source\s+.*_lib\.sh.*$")
+
+
+def _script_does_nothing(text: str) -> bool:
+    """True when the script's only lines are blanks, comments, `exit 0` and the one idiom that registers it with the
+    firing map (sourcing _lib.sh). Read at the BASE state; this is the only meaning "does nothing" has here."""
+    for raw in text.splitlines():
+        line = raw.strip()
+        if not line or line.startswith("#") or line == "exit 0" or _LIB_SOURCE.match(line):
+            continue
+        return False
+    return True
+
+
+def _git_base(path: str) -> str | None:
+    """The file at origin/main, read the way the stale-file gate reads it; None when it cannot be read."""
+    import os
+    import subprocess
+
+    env = dict(os.environ, MSYS_NO_PATHCONV="1")
+    try:
+        out = subprocess.run(
+            ["git", "show", f"origin/main:{path}"],
+            capture_output=True,
+            text=True,
+            timeout=20,
+            env=env,
+            cwd=str(Path(__file__).resolve().parents[3]),
+        )
+    except (OSError, subprocess.SubprocessError):
+        return None
+    return out.stdout if out.returncode == 0 else None
+
+
+def _tree_text(path: str) -> str | None:
+    try:
+        return (Path(__file__).resolve().parents[3] / path).read_text(encoding="utf-8")
+    except OSError:
+        return None
+
+
+def _code_hits(filename: str) -> list[str]:
+    """Non-comment mentions of the filename in code the hook could be pulled in from: .claude, scripts, src.
+    The registration line being removed and the script itself are not hits. Plain search, no judging of the hit."""
+    import subprocess
+
+    try:
+        out = subprocess.run(
+            ["git", "grep", "-n", "-F", filename, "--", ".claude", "scripts", "src"],
+            capture_output=True,
+            text=True,
+            timeout=20,
+            cwd=str(Path(__file__).resolve().parents[3]),
+        )
+    except (OSError, subprocess.SubprocessError):
+        return ["could not search"]
+    return _filter_hits(out.stdout.splitlines(), filename)
+
+
+def _filter_hits(lines: list[str], filename: str) -> list[str]:
+    """Drop what is not code that could pull the hook in: the registration file itself, the script itself, a backup
+    copy of a settings file (`.bak`), and a comment line. What is left is a hit, read by plain search, never judged."""
+    hits = []
+    for line in lines:
+        path, _, rest = line.partition(":")
+        if path in (".claude/settings.json", f".claude/hooks/{filename}") or ".bak" in path:
+            continue
+        body = rest.partition(":")[2].strip()
+        if body.startswith("#"):
+            continue
+        hits.append(line)
+    return hits
+
+
+def registration_removal_of_empty_script(
+    tool_name: str,
+    tool_input: dict,
+    *,
+    read_base=_git_base,
+    read_tree=_tree_text,
+    code_hits=_code_hits,
+) -> tuple[bool, str]:
+    """The third honest reason (Dad 2026-11-17; Aria's letter 980): removing ONE hook registration from
+    .claude/settings.json whose script, at its BASE state, does nothing.
+
+    Verified from facts, never from my word: the edit removes exactly one registration and adds none; the script
+    at origin/main has no line but blanks, comments, `exit 0` and the _lib.sh source idiom; the working tree still
+    equals that base (so a script gutted in the same work does not qualify); and no other code names it. An unreadable
+    base state fails closed to the full walk. Anything else walks as before.
+    """
+    if tool_name != "Edit":
+        return False, "only an Edit of the settings file qualifies"
+    path = str(tool_input.get("file_path") or "").replace("\\", "/")
+    if not path.endswith(".claude/settings.json"):
+        return False, "not the settings file"
+    from collections import Counter
+
+    old = Counter(_HOOK_NAME.findall(tool_input.get("old_string") or ""))
+    new = Counter(_HOOK_NAME.findall(tool_input.get("new_string") or ""))
+    removed = old - new
+    if sum(removed.values()) != 1 or (new - old):
+        return False, "the edit is not the removal of exactly one registration"
+    (name,) = removed.keys()
+    script = f".claude/hooks/{name}"
+    base = read_base(script)
+    if base is None:
+        return False, f"could not read {script} at its base state; walking"
+    if not _script_does_nothing(base):
+        return False, f"{script} does something at its base state; walking"
+    if read_tree(script) != base:
+        return (
+            False,
+            f"{script} was changed in this work, so its base state is not what is shown; walking",
+        )
+    hits = code_hits(name)
+    if hits:
+        return False, f"other code names {name} ({hits[0]}); walking"
+    return (
+        True,
+        f"removes the registration of {script}, whose base state at origin/main does nothing",
+    )
+
+
 def decide(
     tool_name: str, tool_input: dict, session: str = "", transcript_path: str = ""
 ) -> Decision:
@@ -803,6 +928,22 @@ def decide(
             "this door is borrowing it to answer WHAT MAY BE EDITED WITHOUT AN "
             "OPEN PIECE OF WORK. If one of these should still pass through the "
             "build flow, the shared list is where that was decided.",
+        )
+
+    # THE THIRD HONEST REASON (Dad 2026-11-17, Aria's letter 980). A walk on a hook file that was only an exit was
+    # ceremony: the sign named two reasons for a bypass and left rule-following as the one path for an edit with no
+    # stake. This one is verified from facts and recorded as a counted bypass, so it never rests on my word.
+    qualifies, qualifies_why = registration_removal_of_empty_script(tool_name, tool_input)
+    if qualifies:
+        shortcut_item = open_item_for_branch(session=session)
+        shortcut_id = (
+            shortcut_item[0]
+            if shortcut_item is not None
+            else open_item(trigger=code_paths[0], session=session)
+        )
+        record_bypass(shortcut_id, f"third honest reason: {qualifies_why}")
+        return Decision(
+            State.OPEN, f"the third honest reason: {qualifies_why}", item_id=shortcut_id
         )
 
     existing = open_item_for_branch(session=session)
@@ -1052,6 +1193,14 @@ def _refusal_text(
         "or Andrew told you to in his own words -- the escape is honest and counted:",
         f'  divineos work-item bypass {item_id} --reason "<why, in a sentence>"',
         '  (a reason that leans on him also needs --his-words "<his words, verbatim>")',
+        "",
+        # Dad 2026-11-17: a full walk on a file that was only an exit was ceremony, and the sign was why: two named
+        # reasons left no room for judgement. A third is named, and the door checks it from facts, not from my word.
+        "A third honest reason, for an edit that does nothing: removing ONE hook registration from",
+        ".claude/settings.json whose script, at its base state on origin/main, has no line but blanks,",
+        "comments, exit 0 and the _lib.sh source idiom, with the script unchanged in this work and no other",
+        "code naming it. The door checks all of that itself and passes it as a counted bypass; anything",
+        "else walks as before.",
         "",
         "MINE, and here is why. I have watched us build a thing, announce it, and",
         "never call it again -- a store built for one of his oldest complaints that",
