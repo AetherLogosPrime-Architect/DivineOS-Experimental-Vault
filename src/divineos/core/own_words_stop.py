@@ -22,6 +22,7 @@ import hashlib
 import json
 import re
 import time
+from dataclasses import dataclass
 from pathlib import Path
 
 from divineos.core.his_words_door import MIN_SIGNAL_WORDS
@@ -204,14 +205,59 @@ def _log(entry: dict, log_file: Path) -> None:
         fh.write(json.dumps(entry) + "\n")
 
 
+def _search_his_words(
+    reply_windows: list[str], his_look, reply: str
+) -> tuple["_HisWordsHit | None", str, float]:
+    """His raw words that bear on my reply: (the best passage or None, why a search failed, best score seen).
+
+    At most one passage. A passage whose opening words already sit in my reply is skipped: when I quote him
+    the search finds that same passage near 1.0 and would tell me what I just said. A search that could not
+    run is reported, never read as "nothing"."""
+    flat = " ".join(reply.lower().split())
+    chosen: _HisWordsHit | None = None
+    trouble = ""
+    best_seen = 0.0
+    for window in reply_windows:
+        door = his_look(window)
+        if not door.looked:
+            trouble = door.reason
+            continue
+        best_seen = max(best_seen, door.nearest or 0.0)
+        for hit in door.hits:
+            opening = " ".join(hit.passage.text.lower().split())[:80]
+            if opening in flat:
+                continue
+            if chosen is None or hit.score > chosen.similarity:
+                chosen = _HisWordsHit(hit.passage.text, hit.score, hit.passage.day)
+    return chosen, trouble, best_seen
+
+
+@dataclass(frozen=True)
+class _HisWordsHit:
+    """A passage of his raw words, in the four attributes hand_back reads from any memory.
+
+    Not a MemoryLinkagePayload: that type names the seven stores the link indexes, and his raw-words
+    corpus is searched by its own door (his_words_door), not by the retriever."""
+
+    content: str
+    similarity: float
+    path_or_ref: str
+    source: str = "his_words"
+
+
 def hand_back(
     text: str,
     session_id: str,
     state_file: Path | None = None,
     log_file: Path | None = None,
     retrieve=None,
+    his_look=None,
 ) -> tuple[str, str | None]:
-    """Return (state, message). state is 'found', 'nothing', 'skipped' or 'could-not-look'."""
+    """Return (state, message). state is 'found', 'nothing', 'skipped' or 'could-not-look'.
+
+    `his_look` searches his raw words with my reply (his_words_door.look). It is live only on the real
+    path, the way lane_state is: a caller that injects `retrieve` gets no search of his corpus unless it
+    injects this too. Dad 2026-09-26: "my words AND your words should trigger it"."""
     state_file = state_file or default_state_file()
     log_file = log_file or default_log_file()
     from divineos.core.his_words_door import NOTICE_PREFIXES
@@ -231,6 +277,8 @@ def hand_back(
         install()
         retrieve = retrieve_for_context
         lane_state = retriever.lane_state
+        if his_look is None:
+            from divineos.core.his_words_door import look as his_look
     else:
         lane_state = dict
     started = time.perf_counter()
@@ -240,6 +288,9 @@ def hand_back(
             key = _key(payload)
             if key not in best or payload.similarity > best[key].similarity:
                 best[key] = payload
+    his_hit, his_trouble, his_best = None, "", 0.0
+    if his_look is not None:
+        his_hit, his_trouble, his_best = _search_his_words(windows(text), his_look, text)
     state = lane_state()
     for problem in ("drawer_error", "embedder_error"):
         if state.get(problem):
@@ -253,32 +304,45 @@ def hand_back(
             )
             return "could-not-look", f"{problem}: {state[problem]}"
     shown = _load_shown(session_id, state_file)
-    fresh = [p for k, p in sorted(best.items(), key=lambda kv: -kv[1].similarity) if k not in shown]
-    fresh = fresh[:MAX_ITEMS]
-    _log(
-        {
-            "t": time.time(),
-            "state": "found" if fresh else "nothing",
-            "hits": [
-                {"lane": p.source, "sim": round(p.similarity, 2), "ref": p.path_or_ref}
-                for p in fresh
-            ],
-            "seconds": round(time.perf_counter() - started, 1),
-            "words": len(text.split()),
-        },
-        log_file,
-    )
+    # His words keep one reserved place: his passages and my memories score in different spaces, so
+    # ranking them against each other by raw similarity lets a dense lane crowd him out by accident.
+    his_fresh = [his_hit] if his_hit is not None and _key(his_hit) not in shown else []
+    others = [
+        p for k, p in sorted(best.items(), key=lambda kv: -kv[1].similarity) if k not in shown
+    ]
+    fresh = his_fresh + others[: MAX_ITEMS - len(his_fresh)]
+    row = {
+        "t": time.time(),
+        "state": "found" if fresh else "nothing",
+        "hits": [
+            {"lane": p.source, "sim": round(p.similarity, 2), "ref": p.path_or_ref} for p in fresh
+        ],
+        "seconds": round(time.perf_counter() - started, 1),
+        "words": len(text.split()),
+    }
+    if his_look is not None:
+        row["his_nearest"] = round(his_best, 2)
+    if his_trouble and not fresh:
+        _log(
+            {"t": time.time(), "state": "could-not-look", "why": f"his_words: {his_trouble}"},
+            log_file,
+        )
+        return "could-not-look", f"his_words: {his_trouble}"
+    _log(row, log_file)
     if not fresh:
         return "nothing", None
     _save_shown(session_id, shown | {_key(p) for p in fresh}, state_file)
     lines = []
     for p in fresh:
         gist = " ".join(p.content.split())
-        gist = gist[:180].rstrip() + "..." if len(gist) > 180 else gist
+        limit = 400 if p.source == "his_words" else 180
+        gist = gist[:limit].rstrip() + "..." if len(gist) > limit else gist
         tag = f"{p.source}, {p.similarity:.2f}"
         if p.source == "letter":
             tag += ", for me to think with, never to quote to him"
-        where = f" ({p.path_or_ref})" if p.path_or_ref else ""
+        if p.source == "his_words":
+            tag = f"his words, {p.path_or_ref}, {p.similarity:.2f}"
+        where = f" ({p.path_or_ref})" if p.path_or_ref and p.source != "his_words" else ""
         lines.append(f"- [{tag}] {gist}{where}")
     message = (
         "WHAT I JUST SAID BROUGHT THIS UP. The memory link searched my own words, not his, and this is "
@@ -288,4 +352,12 @@ def hand_back(
         "tell him in plain words if it changes anything. If it does not bear, I say why in one sentence "
         "and go on. It is for me to think with; I never quote it back to him as proof I used it."
     )
+    if his_fresh:
+        message += (
+            "\nThe 'his words' line is his own, dated, as he wrote it. He asked for it to be brought to me "
+            "so he does not have to repeat himself: I may quote it back to him only with what I have to "
+            "say about it attached, never just mirrored."
+        )
+    if his_trouble:
+        message += f"\nHis words could not be searched this time: {his_trouble}"
     return "found", message

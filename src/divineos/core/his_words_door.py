@@ -119,6 +119,10 @@ class Door:
     repeats: list[Hit]
     looked: bool
     reason: str = ""
+    # Similarity of the closest passage that is not the message itself, whether or not it cleared FLOOR,
+    # so a search that finds nothing can be told from one that is dead. None when the search did not run:
+    # a zero there would read as "searched, nothing near" (walk-47059427b607).
+    nearest: float | None = None
 
 
 def _squash(text: str) -> str:
@@ -397,13 +401,18 @@ def look(message: str, context: str = "", index_dir: Path = INDEX_DIR) -> Door:
     hits: list[Hit] = []
     seen_msgs: set[str] = set()
     seen_words: list[str] = []
+    nearest: float | None = None
     for i in scores.argsort()[::-1]:
         s = float(scores[i])
-        if s < FLOOR:
-            break
         p = items[i]
         if _is_this_message(p.text, message):
             continue  # never the message itself
+        if nearest is None:
+            nearest = (
+                s  # the closest passage that is not the message, whether or not it clears FLOOR
+            )
+        if s < FLOOR:
+            break
         # One quote per thing he said (walk-c60841ff35db): two cuts of one
         # message are one saying, and a near-identical passage adds nothing.
         w = _words(p.text)
@@ -420,7 +429,7 @@ def look(message: str, context: str = "", index_dir: Path = INDEX_DIR) -> Door:
         if h.score >= REPEAT_FLOOR and h.passage.day not in days:
             days.add(h.passage.day)
             repeats.append(h)
-    return Door(hits=hits[:SHOW], repeats=repeats, looked=True)
+    return Door(hits=hits[:SHOW], repeats=repeats, looked=True, nearest=nearest)
 
 
 def surface(message: str, context: str = "", index_dir: Path = INDEX_DIR) -> str:

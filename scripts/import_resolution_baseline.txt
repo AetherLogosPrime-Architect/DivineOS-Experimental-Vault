@@ -10,6 +10,4 @@
 # Each one is a decision, not a to-do: build the missing thing, or delete the branch that can never run.
 src/divineos/core/empirica/pointer_resolver.py :: divineos.core.prereg.store | _resolve_prereg can never return True, because the module it imports does not exist; owed a decision to build the prereg store or drop that pointer type
 src/divineos/core/empirica/pointer_resolver.py :: divineos.core.memory_journal.get_decision | _resolve_decide can never return True, because memory_journal has no get_decision; owed a decision to build it or drop that pointer type
-.claude/hooks/his_words_stop.py :: divineos.core.his_words_door.hold_reason | this Stop hook is not registered in settings and is named nowhere, and the module it imports from has no hold_reason; dead twice over, owed a decision to delete it or rebuild it on the names the module does have
-.claude/hooks/his_words_stop.py :: divineos.core.his_words_door.owed_in_reply | same hook, same module: no owed_in_reply exists there, so the hook could not run even if it were registered; one decision covers both lines
 family/aria/operator_correction_detector.py :: divineos.core.lepos_debt | imports lepos_debt after inserting the OTHER seat's src path by hard-coded location, and this tree has no such module; owed a decision on where it lives so the branch can run here
