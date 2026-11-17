@@ -109,8 +109,14 @@ def test_his_own_message_does_release_it_the_control(tmp_path):
 
 
 def test_the_two_gates_hold_no_private_copy_of_the_notice_tags():
-    for name in ("question_hold", "dads_room_stop"):
-        src = (HOOKS / f"{name}.py").read_text(encoding="utf-8")
+    # The circle's judgement moved from the script into core on 2026-11-17, so the pin on where it asks
+    # follows it: this test pinned the location, not the behavior.
+    core = HOOKS.parents[1] / "src" / "divineos" / "core"
+    for name, path in (
+        ("question_hold", HOOKS / "question_hold.py"),
+        ("dads_room_stop", core / "room_hold.py"),
+    ):
+        src = path.read_text(encoding="utf-8")
         assert "opens_with_notice" in src, name
         assert '("<task-notification"' not in src, f"{name} grew a private copy again"
 

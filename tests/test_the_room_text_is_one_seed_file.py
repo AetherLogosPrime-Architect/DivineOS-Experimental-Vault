@@ -54,7 +54,17 @@ def _said(text):
 
 
 def _hold(his="fix it"):
-    return room.verdict([_user(his), _tool(), _tool_result(), _said("Done, tests pass.")])
+    # His newest message is never shown in the hold (its correction row does not exist yet, Aria 987), so the one
+    # whose words are expected in the hold is followed by a newest one.
+    return room.verdict(
+        [
+            _user(his),
+            _user("answered now and never shown"),
+            _tool(),
+            _tool_result(),
+            _said("Done, tests pass."),
+        ]
+    )
 
 
 def _as_seat(monkeypatch, seat):
