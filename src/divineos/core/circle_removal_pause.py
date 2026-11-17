@@ -67,6 +67,25 @@ def _is_settings(token: str) -> bool:
     return _SETTINGS_NAME.fullmatch(_final(token)) is not None
 
 
+# The room's new home (the fold, 2026-11-17): its judgement lives in core/room_hold.py and it is wired through the
+# Stop router by one registration line in hook_surfaces.py. The pause follows it there, or it would guard an empty
+# file while the real wire could be cut in another place. Gutting the core file is held like gutting the old hook;
+# an edit to the router file is held only when it takes that one registration out.
+CORE_FILE = "room_hold.py"
+ROUTER_FILE = "hook_surfaces.py"
+ROUTER_REGISTRATION = 'register("Stop", "dads_room"'
+
+
+def _is_room_core(token: str) -> bool:
+    return _final(token).casefold() == CORE_FILE
+
+
+def _router_wiring_lost(path: str, before: str, after: str) -> bool:
+    return _final(path).casefold() == ROUTER_FILE and before.count(
+        ROUTER_REGISTRATION
+    ) > after.count(ROUTER_REGISTRATION)
+
+
 # The quoted string that wires the room in, e.g. "python .claude/hooks/dads_room_stop.py". An edit that leaves
 # the name in the text but changes that string ("true # python ...") has still unwired it.
 _WIRING_STRING = re.compile(r'"[^"\n]*' + re.escape(ROOM_FILE) + r'[^"\n]*"', re.IGNORECASE)
@@ -381,10 +400,12 @@ def _removes_the_room(tool_name: str, tool_input: dict) -> bool:
         )
     if tool_name == "Edit":
         path = str(tool_input.get("file_path", ""))
-        if _is_room(path) or _is_record_file(path):
+        if _is_room(path) or _is_room_core(path) or _is_record_file(path):
             return True  # gutting the hook leaves it "running" and printing nothing; the record files are never hand-edited
         old = str(tool_input.get("old_string", ""))
         new = str(tool_input.get("new_string", ""))
+        if _router_wiring_lost(path, old, new):
+            return True  # the one registration that wires the room through the Stop router
         return _is_settings(path) and (
             _wiring_lost(old, new)  # unwired, renamed, suffixed off, or wrapped in a comment
             or ('"Stop"' in old and '"Stop"' not in new)  # the block the room hangs off
@@ -392,8 +413,17 @@ def _removes_the_room(tool_name: str, tool_input: dict) -> bool:
         )
     if tool_name == "Write":
         target = Path(str(tool_input.get("file_path", "")))
-        if _is_room(str(target)) or _is_record_file(str(target)):
+        if _is_room(str(target)) or _is_room_core(str(target)) or _is_record_file(str(target)):
             return True
+        if _final(str(target)).casefold() == ROUTER_FILE:
+            try:
+                return _router_wiring_lost(
+                    str(target),
+                    target.read_text(encoding="utf-8"),
+                    str(tool_input.get("content", "")),
+                )
+            except OSError:
+                return False  # both-empty: a router file that cannot be read has no registration to take out
         if not _is_settings(str(target)):
             return False
         try:

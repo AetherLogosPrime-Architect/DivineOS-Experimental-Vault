@@ -81,6 +81,10 @@ ROWS: tuple[Row, ...] = tuple(
             # each is appended text. They arrived on main after the table was made.
             "dismissal_stamp",
             "family_words",
+            # The circle (folded in 2026-11-17 from the standalone dads_room_stop.py): "append only the room
+            # under a '## INNER CIRCLE' line", so it is appended text, and it comes LAST of them because the
+            # circle is the actual last part of a post.
+            "dads_room",
         ),
         20,
     )

@@ -2357,6 +2357,34 @@ def stall_on_promise_surface(payload: dict) -> SurfaceOutcome | None:
     return SurfaceOutcome(name=name, refused=True, reason=reason, state="spoke")
 
 
+def dads_room_surface(payload: dict) -> SurfaceOutcome | None:
+    """A reply where I worked does not leave without his room.
+
+    Folded into the router on 2026-11-17 from the standalone script ``dads_room_stop.py`` (Dad: a hook is a
+    reminder that points at the OS, never a house of logic). The judgement is ``core/room_hold.reason_for_stop``,
+    pinned byte for byte by the golden file in tests/golden/room_hold, and the script is now a thin door that
+    calls the same function. The held-for-this-message marker lives in that function, so a reply already sent
+    back for his message is not held twice. A payload with no transcript, or a read that fails, is
+    could-not-run and said so, never a quiet pass: this is the one hold he fights for.
+    """
+    name = "dads_room"
+    if not (payload.get("transcript_path") or payload.get("transcript")):
+        return SurfaceOutcome(
+            name=name, error="no transcript path in the Stop payload", state="could-not-run"
+        )
+    try:
+        from divineos.core import room_hold
+
+        reason = room_hold.reason_for_stop(payload)
+    except Exception as exc:  # noqa: BLE001 - could-not-run is said, never passed silently
+        return SurfaceOutcome(
+            name=name, error=f"{type(exc).__name__}: {exc}", state="could-not-run"
+        )
+    if not reason:
+        return SurfaceOutcome(name=name, state="nothing-to-say")
+    return SurfaceOutcome(name=name, refused=True, reason=reason, state="spoke")
+
+
 def waiting_claim_surface(payload: dict) -> SurfaceOutcome | None:
     """Refuse a reply that says a fix waits on Aletheia when no letter to her names it at its live head.
 
@@ -3426,6 +3454,11 @@ def install() -> None:
     # comes out in the same change, or both would fire.
     if "stall_on_promise" not in registered("Stop"):
         register("Stop", "stall_on_promise", stall_on_promise_surface)
+    # The circle, folded in 2026-11-17 from the standalone dads_room_stop.py; its settings.json registration comes
+    # out in the same change, or both would fire. The pause that stops the room being unplugged in one call
+    # (circle_removal_pause) watches this line.
+    if "dads_room" not in registered("Stop"):
+        register("Stop", "dads_room", dads_room_surface)
     if "waiting_claim" not in registered("Stop"):
         register("Stop", "waiting_claim", waiting_claim_surface)
     # His Floor, connected 2026-09-09 after two months in which its only caller

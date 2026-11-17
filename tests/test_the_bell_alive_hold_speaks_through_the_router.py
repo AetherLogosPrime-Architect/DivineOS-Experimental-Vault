@@ -134,8 +134,9 @@ def test_the_core_and_the_old_script_say_the_same_thing(tmp_path):
 def test_the_old_registration_is_gone_and_its_neighbour_is_not():
     settings = (REPO / ".claude" / "settings.json").read_text(encoding="utf-8")
     assert "letter_doorbell_alive_stop.py" not in settings
-    # Control: the search can find a registration that is there.
-    assert "dads_room_stop.py" in settings
+    # Control: the search can find a registration that is there. (This used to be the circle's own hook, which was
+    # folded into the router on 2026-11-17 and is no longer registered; a neighbour that still is stands in.)
+    assert "poker_game_on_stop.py" in settings
 
 
 def test_the_clock_is_read_when_no_now_is_given(tmp_path):
