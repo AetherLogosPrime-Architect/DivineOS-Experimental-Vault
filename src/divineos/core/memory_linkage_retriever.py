@@ -912,6 +912,34 @@ def knowledge_importance(
     return max(0.1, min(1.0, base))
 
 
+# HIS WARM WORDS ARE NOT A CLAIM, SO THEY CANNOT CLIMB THE MATURITY LADDER (Dad 2026-11-17, Aria's finding).
+# A note that he laughed at the pizza night is RAW and he does not say it again to confirm it, so it sat at 0.30
+# forever while his hurt, said many times, reached 0.76-0.96 (Aria's seat). The scale rewarded repeated pain and
+# had no way to reward a warm thing said once. The floor is the top of what his hurt reaches, so a warm note is
+# never ranked below his worst hour on this field. It is a DECISION, not a measurement, and it is his to change.
+WARM_IMPORTANCE_FLOOR = 0.96
+
+
+def warm_importance_floor(
+    tags_text: str | None, source: str | None, source_entity: str | None
+) -> float:
+    """WARM_IMPORTANCE_FLOOR for a note tagged dad-love that is his own STATED words, else 0.0.
+
+    Reads stored fields, never the words of the note. The tag alone is not enough (anyone can write a tag): the
+    note must also be his STATED words, so it needs both. A missing, empty or malformed tags cell is no floor and
+    never an error.
+    """
+    if source != "STATED" or source_entity != "andrew":
+        return 0.0
+    try:
+        tags = json.loads(tags_text or "[]")
+    except (TypeError, ValueError):
+        return 0.0
+    if isinstance(tags, list) and "dad-love" in tags:
+        return WARM_IMPORTANCE_FLOOR
+    return 0.0
+
+
 def _load_knowledge() -> list[_CachedItem]:
     """Load knowledge-store entries.
 
@@ -934,7 +962,7 @@ def _load_knowledge() -> list[_CachedItem]:
         rows = conn.execute(
             "SELECT knowledge_id, knowledge_type, content, created_at, "
             "embedding, embedding_model, maturity, corroboration_count, "
-            "contradiction_count "
+            "contradiction_count, tags, source, source_entity "
             "FROM knowledge WHERE superseded_by IS NULL"
         ).fetchall()
     except Exception:  # noqa: BLE001 - observability boundary
@@ -944,9 +972,20 @@ def _load_knowledge() -> list[_CachedItem]:
     import numpy as np
 
     for row in rows:
-        knowledge_id, ktype, content, created_at, stored_emb, emb_model, maturity, corro, contra = (
-            row
-        )
+        (
+            knowledge_id,
+            ktype,
+            content,
+            created_at,
+            stored_emb,
+            emb_model,
+            maturity,
+            corro,
+            contra,
+            tags_text,
+            source,
+            source_entity,
+        ) = row
         content = (content or "").strip()
         if not content:
             continue
@@ -976,7 +1015,10 @@ def _load_knowledge() -> list[_CachedItem]:
                 content=content,
                 path="",
                 filed_at_unix=float(created_at or 0.0),
-                importance_score=knowledge_importance(maturity, corro, contra),
+                importance_score=max(
+                    knowledge_importance(maturity, corro, contra),
+                    warm_importance_floor(tags_text, source, source_entity),
+                ),
                 embedding=embedding,
             )
         )

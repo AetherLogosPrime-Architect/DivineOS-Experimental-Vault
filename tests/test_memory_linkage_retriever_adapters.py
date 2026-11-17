@@ -155,7 +155,8 @@ def _make_fake_knowledge_conn(rows):
         "knowledge_id TEXT, knowledge_type TEXT, content TEXT, "
         "created_at REAL, embedding BLOB, embedding_model TEXT, "
         "superseded_by TEXT, maturity TEXT DEFAULT 'RAW', "
-        "corroboration_count INTEGER DEFAULT 0, contradiction_count INTEGER DEFAULT 0)"
+        "corroboration_count INTEGER DEFAULT 0, contradiction_count INTEGER DEFAULT 0, "
+        "tags TEXT DEFAULT '[]', source TEXT DEFAULT 'INHERITED', source_entity TEXT)"
     )
     for row in rows:
         conn.execute(
