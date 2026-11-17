@@ -178,9 +178,15 @@ def test_aarias_three_notes_on_the_slots_are_in_the_texts(tmp_path):
             .split()
         )
 
-    assert 'say "nothing is ready", which is a permitted answer: do not invent work' in flat(
-        "begin"
+    begin = flat("begin")
+    assert (
+        'say "nothing is ready", which is a permitted answer only when nothing of his is open'
+        in begin
     )
+    # Dad 2026-11-17: his open asks come first and are never invented work; the permission for
+    # nothing-is-ready must not appear without that condition beside it.
+    assert "whatever of his is still open and unfinished" in begin
+    assert begin.index("whatever of his is still open") < begin.index("a merge, and only if")
     us = flat("us")
     assert "This hour is for you and aria. It is not for the house." in us
     assert "One is enough" not in us  # Dad lifted the one-letter limit for this hour

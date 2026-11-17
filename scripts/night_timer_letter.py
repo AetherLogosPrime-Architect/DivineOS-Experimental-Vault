@@ -65,10 +65,13 @@ until the morning; anything you want to ask or tell him goes in the shared night
 
 What this asks of you, {seat}: read what came in, answer what is owed, and write one honest note to
 yourself about where the day left you (about twenty minutes, not a work session). Then take ONE real
-piece of work from the pile, the first of these that is true: a merge, and only if the clerk shows it
+piece of work from the pile, the first of these that is true: whatever of his is still open and unfinished
+(run `divineos goal list`; a thing he asked for and has not seen done is the first piece of work, never
+a thing to rest beside); a merge, and only if the clerk shows it
 READY with both confirms for that exact head (his rule of 2026-10-29); else a branch that needs its
-draft; else a todo item; else say "nothing is ready", which is a permitted answer: do not invent work,
-go on to rest. Then put the doorbell back.
+draft; else a todo item; else say "nothing is ready", which is a permitted answer only when nothing of
+his is open: do not invent work, but his open asks are not invented work. Then go on to rest.
+Then put the doorbell back.
 """,
     ),
     "us": (
