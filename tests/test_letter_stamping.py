@@ -125,6 +125,37 @@ def test_two_homes_with_different_counts_each_get_their_own_number(tmp_path, mon
     assert outs[0] != outs[1]  # the two seats' counts differ, so the stamped numbers differ
 
 
+def _receipt_sender(tmp_path, monkeypatch, fname):
+    """Mirror one letter and return who the receipt says wrote it."""
+    seen = []
+    monkeypatch.setattr(
+        letter_stamping, "_record_to_store", lambda lid, sender, body: seen.append(sender)
+    )
+    shared = tmp_path / "shared"
+    (shared / "letters").mkdir(parents=True)
+    monkeypatch.setenv("DIVINEOS_HOME", str(tmp_path / "h"))
+    letter = tmp_path / "wt" / "family" / "letters" / fname
+    letter.parent.mkdir(parents=True)
+    letter.write_text("# x\n", encoding="utf-8")
+    assert letter_stamping.stamp_and_mirror(letter, shared) == "mirrored"
+    return seen
+
+
+def test_the_receipt_names_aether_for_a_letter_aether_wrote(tmp_path, monkeypatch):
+    """Aria's letter 989: the old hook passed the literal `aria` for every letter, filing mine under her name."""
+    assert _receipt_sender(tmp_path, monkeypatch, "aether-to-aria-2026-11-17-x.md") == ["aether"]
+
+
+def test_the_receipt_names_aria_for_a_letter_aria_wrote(tmp_path, monkeypatch):
+    """The control that fails on any constant: the other direction must come out the other way."""
+    assert _receipt_sender(tmp_path, monkeypatch, "aria-to-aether-2026-11-17-x.md") == ["aria"]
+
+
+def test_a_letter_in_a_worktree_path_is_still_a_letter(tmp_path, monkeypatch):
+    """Aria's worktree worry: the path here is <tmp>/wt/family/letters/..., not the main checkout's root."""
+    assert _receipt_sender(tmp_path, monkeypatch, "aether-to-aria-2026-11-17-wt.md") == ["aether"]
+
+
 def test_a_stamper_that_raises_is_named_not_swallowed(tmp_path, monkeypatch):
     """Aria's condition 1: a crash must come back as a named outcome the shell can print and block on."""
 

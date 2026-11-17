@@ -10,8 +10,9 @@ A letter is never held hostage by its own footer: if a step fails the later step
 reaches the other seat, and the failure comes back as a named outcome (`crashed: <step>: <why>`) for the caller to
 print and block on, never as a silence (Aria's walk, 2026-11-17, condition 1).
 
-One quirk of the old hook is kept exactly, because the golden files pin it: the hand-off receipt always names `aria`
-as the recipient, whoever the letter is to.
+One fault of the old hook is NOT kept: its hand-off receipt passed the literal `aria` as the sender for every letter,
+filing mine under her name. The receipt now names the author from the filename. The golden files compare the letter and
+the shared copies, not the store, so they are unaffected.
 """
 
 from __future__ import annotations
@@ -75,11 +76,24 @@ def _copy(path: Path, dest: Path) -> None:
     shutil.copy2(path, dest)
 
 
-def _record(letter_id: str, path: Path) -> None:
+def _sender(letter_id: str) -> str:
+    """The author, from `<sender>-to-<recipient>-...`. Empty when the name carries no sender."""
+    return letter_id.split("-to-", 1)[0] if "-to-" in letter_id else ""
+
+
+def _record_to_store(letter_id: str, sender: str, body: str) -> None:
     from divineos.core.letter_channel_state import record_handed
 
-    body = path.read_text(encoding="utf-8", errors="replace")
-    record_handed(letter_id, "aria", content=body)
+    record_handed(letter_id, sender, content=body)
+
+
+def _record(letter_id: str, path: Path) -> None:
+    """The receipt names who WROTE the letter (record_handed's second argument is the sender). The old hook passed
+    the literal `aria` for every letter, which filed mine under her name; Aria found it in her letter 989."""
+    sender = _sender(letter_id)
+    if not sender:
+        return
+    _record_to_store(letter_id, sender, path.read_text(encoding="utf-8", errors="replace"))
 
 
 def stamp_and_mirror(path: Path, shared_root: Path) -> str:
