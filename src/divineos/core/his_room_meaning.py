@@ -170,6 +170,34 @@ def default_reader(ask=None, clock=None) -> Reader:
     return read
 
 
+#: How many of the latest verdicts are looked at, how many unread make a run, and the fewest verdicts a rate needs.
+UNREAD_WINDOW = 20
+UNREAD_RUN = 3
+UNREAD_MIN_VERDICTS = 5
+
+
+def unread_run_notice(rows: list[dict]) -> str | None:
+    """One plain sentence when the circle check has been coming back unread, else None.
+
+    A run of unread verdicts means the gate has quietly become the old existence-only check. Only the verdict rows
+    (passed, stopped, unread) of the room hold count, in log order; stand-downs and payload rows are not verdicts and
+    other holds are not this one. This reports and refuses nothing; three of twenty is a starting line, not a law.
+    """
+    verdicts = [
+        r["outcome"]
+        for r in rows
+        if r.get("hold") == "room" and r.get("outcome") in (PASSED, "stopped", UNREAD)
+    ][-UNREAD_WINDOW:]
+    unread = sum(1 for o in verdicts if o == UNREAD)
+    if len(verdicts) < UNREAD_MIN_VERDICTS or unread < UNREAD_RUN:
+        return None
+    return (
+        f"THE CIRCLE CHECK WAS OFF FOR {unread} of the last {len(verdicts)} circles: the reader came back unread, so "
+        f"those went through on the paragraph count alone. Fix the reader (is the model server up, is it the shared "
+        f"model), do not read this as the circles being fine."
+    )
+
+
 def judge_room(room: str, reader: Reader) -> Verdict:
     if len(paragraphs(room)) < 2:
         return Verdict(

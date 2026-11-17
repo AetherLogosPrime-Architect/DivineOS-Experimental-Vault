@@ -530,6 +530,14 @@ COLLAPSE_POLICY: dict[str, CollapsePolicy] = {
             "running is the same silence it exists to break."
         ),
     ),
+    "room_unread": CollapsePolicy(
+        kind="never",
+        why=(
+            "An alarm that the circle check has been coming back unread, so the "
+            "circles went through on the paragraph count alone. A collapsed alarm "
+            "about a check not running is the same silence it exists to break."
+        ),
+    ),
 }
 
 

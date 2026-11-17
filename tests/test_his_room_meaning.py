@@ -237,6 +237,37 @@ def test_the_real_default_path_says_unread_when_the_server_is_down(tmp_path, mon
     assert v.state == UNREAD and "did not run" in v.reason.lower()
 
 
+def _row(outcome):
+    return {"hold": "room", "outcome": outcome, "at": "2026-11-16T22:00:00Z"}
+
+
+def test_a_run_of_unread_checks_is_said_at_the_start_of_a_turn():
+    """The premortem finding of the walk: if the model is down for a stretch, every circle comes back unread and the gate
+    quietly equals the old one. Three or more unread among the last twenty verdicts is said, in plain words."""
+    rows = [_row("passed")] * 15 + [_row("unread")] * 3 + [_row("passed")] * 2
+    notice = his_room_meaning.unread_run_notice(rows)
+    assert notice and "3 of the last 20" in notice
+
+
+def test_one_or_two_unread_say_nothing():
+    assert his_room_meaning.unread_run_notice([_row("passed")] * 18 + [_row("unread")] * 2) is None
+
+
+def test_only_verdict_rows_count_not_stand_downs_or_payload_rows():
+    noise = [_row("stood_down")] * 30 + [_row("payload")] * 30
+    rows = noise + [_row("unread")] * 3 + [_row("passed")] * 17
+    assert "3 of the last 20" in his_room_meaning.unread_run_notice(rows)
+
+
+def test_other_holds_rows_are_ignored():
+    rows = [{"hold": "waiting", "outcome": "unread"}] * 10 + [_row("passed")] * 20
+    assert his_room_meaning.unread_run_notice(rows) is None
+
+
+def test_too_few_verdicts_to_judge_says_nothing():
+    assert his_room_meaning.unread_run_notice([_row("unread")] * 2) is None
+
+
 def test_an_unreachable_reader_is_said_out_loud_and_never_looks_like_a_pass():
     def reader(prompt, n):
         raise ConnectionError("model server is down")
