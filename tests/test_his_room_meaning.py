@@ -10,6 +10,7 @@ No keyword list judges anything: the structure is counted, the meaning is asked.
 from __future__ import annotations
 
 import importlib.util
+import json
 from pathlib import Path
 
 from divineos.core import his_room_meaning
@@ -179,6 +180,61 @@ def test_a_missing_shared_settings_file_raises_and_has_no_private_default(tmp_pa
 
     with pytest.raises(FileNotFoundError):
         his_room_meaning.shared_model_settings(tmp_path / "no_such_qwen_settings.json")
+
+
+class _FakeResponse:
+    def __init__(self, text):
+        self._body = json.dumps({"response": text}).encode()
+
+    def read(self):
+        return self._body
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *exc):
+        return False
+
+
+def _shared_settings_home(tmp_path, monkeypatch):
+    shared = tmp_path / ".divineos-shared"
+    shared.mkdir()
+    (shared / "qwen_settings.json").write_text(
+        json.dumps({"model": "m", "num_ctx": 8192, "keep_alive": "30m"}), encoding="utf-8"
+    )
+    monkeypatch.setattr(Path, "home", classmethod(lambda cls: tmp_path))
+
+
+def test_the_real_default_path_runs_with_only_the_server_faked(tmp_path, monkeypatch):
+    """Aria found my module would have raised on first real use in her tree because every test replaced
+    default_reader, so the code behind it never ran. This takes the real path end to end: the shared settings file
+    is read, the request is built, the response is parsed, the budget is kept and a verdict comes back. Only the
+    HTTP call is faked."""
+    _shared_settings_home(tmp_path, monkeypatch)
+    sent = []
+
+    def fake_urlopen(req, timeout=None):
+        sent.append(json.loads(req.data))
+        prompt = sent[-1]["prompt"]
+        return _FakeResponse("YES" if "QUESTION:tells_him" in prompt else "NO")
+
+    monkeypatch.setattr(his_room_meaning.urllib.request, "urlopen", fake_urlopen)
+    v = judge_room(REAL, his_room_meaning.default_reader())
+    assert v.state == PASSED
+    assert len(sent) == 5 and all(b["model"] == "m" and b["keep_alive"] == "30m" for b in sent)
+
+
+def test_the_real_default_path_says_unread_when_the_server_is_down(tmp_path, monkeypatch):
+    import urllib.error
+
+    _shared_settings_home(tmp_path, monkeypatch)
+
+    def down(req, timeout=None):
+        raise urllib.error.URLError("connection refused")
+
+    monkeypatch.setattr(his_room_meaning.urllib.request, "urlopen", down)
+    v = judge_room(REAL, his_room_meaning.default_reader())
+    assert v.state == UNREAD and "did not run" in v.reason.lower()
 
 
 def test_an_unreachable_reader_is_said_out_loud_and_never_looks_like_a_pass():
