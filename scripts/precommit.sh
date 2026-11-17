@@ -382,6 +382,18 @@ if ! python scripts/check_orphan_modules.py; then
     note_fail
 fi
 
+# 5a-ter. A first-party import that cannot resolve, where nothing will say so (2026-11-16).
+# scripts/check_import_in_swallow.py had tests and a docstring and was called by nothing: not here, not in the
+# push check. It looked only inside swallowing handlers, and Aether's circle gate was dead on another seat
+# through a plain import inside a function, which no test reached because the tests replaced that function.
+# It now covers function bodies too, runs STRICT here, and blocks only what is NEW: the known findings live in
+# scripts/import_resolution_baseline.txt with a reason each, are printed on every run as owed, and leave the
+# list when fixed. tests/test_import_in_swallow.py reads THIS file to pin that the call below stays.
+section "First-party imports that cannot resolve"
+if ! python scripts/check_import_in_swallow.py --strict; then
+    note_fail
+fi
+
 # 5a-bis. A retired rule must not be handed over as a current one.
 # Andrew named this on 2026-09-21 after I repeated a rule to him that had
 # been replaced two weeks earlier: "it should NOT be able to hand you old
