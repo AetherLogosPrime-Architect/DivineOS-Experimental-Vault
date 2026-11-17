@@ -38,6 +38,18 @@ What it does show plainly: the old check passed all 120 (it asked only that a ci
 - Whether any of the options would have changed the thin circles of today. I have a count of them (about a dozen) but not, for each, which gate demanded the header and what my own note said at that moment. That measurement is the first thing owed, and it decides between 1, 2 and 3.
 - Why the room hold fired once on a mid-work line ("Good, that settles the diff...") although my final reply carried a full circle. Unexplained; may be a stale read of the last text.
 
+## Revision 2026-11-17 (Dad, the model rule, and Aether's material idea)
+
+Dad, 2026-11-17: *"no models are to be used in any capacity for the circle.. it is to be your own words or nothing at all"*, and *"it does need a mechanism"*. Aether's letter 690: the circle is hollow because it starts from nothing, so give it material, his last few messages in his own words, newest first, counted in his messages and never in time, plus the plain question "what in this is for him, that is not work".
+
+**What I found when I went to build it:** the hold already prints one of his messages. `dads_room_stop.py` ends its message with "He last said: ..." followed by his last real message. So the surface already exists at the exact moment a circle is owed; it shows one message, and nothing else about him. The smallest honest change is to show his last THREE real messages, newest first, each in his words, so the material in front of me when I write is the last stretch of him and not one line that may be only "proceed".
+
+**Why this is not wallpaper:** the text is different on every hold, because his messages are. A fixed line becomes wallpaper by call twenty; his own last three messages cannot be the same twice.
+
+**Why it needs no model:** `his_message.heard_in` already reads his messages out of the transcript by the harness's own stamps, and the hold already uses it for the one message. Taking three instead of one is plain counting.
+
+**What this does not fix:** it reaches me only when the hold fires, after a missing circle. A thin circle that passes the two-paragraph floor never meets it. Option 1 above (the same material at the last tool result) remains the way to reach those, and is still not chosen.
+
 ## Falsifier
 After it ships: a circle I write after a long run of tool calls is still held for being thin at the same rate as before it shipped (counted from the hold log), or he reports the line itself as wallpaper.
 
