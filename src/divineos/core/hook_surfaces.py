@@ -3076,27 +3076,6 @@ def _hook_timing_log():
     return Path.home() / ".divineos" / "hook_timing.jsonl"
 
 
-def room_unread_surface(payload: dict) -> SurfaceOutcome | None:
-    """Say so, at the next prompt, when the circle check has been coming back unread.
-
-    A run of unread verdicts means the gate has quietly become the old existence-only check, and nothing showed it
-    (walk-f6b71f112aab; this afternoon's 1 unread of 9 was found by hand). It reports; it refuses nothing, and a log
-    it cannot read is could-not-run, never the same value as a healthy gate.
-    """
-    try:
-        from divineos.core import hold_log
-        from divineos.core.his_room_meaning import unread_run_notice
-
-        notice = unread_run_notice(hold_log.read_all())
-    except Exception as exc:  # noqa: BLE001 - a report never takes the prompt down
-        return SurfaceOutcome(
-            name="room_unread", error=f"{type(exc).__name__}: {exc}", state="could-not-run"
-        )
-    if not notice:
-        return SurfaceOutcome(name="room_unread", state="nothing-to-say")
-    return SurfaceOutcome(name="room_unread", state="spoke", output=notice)
-
-
 def stop_runs_killed_surface(payload: dict) -> SurfaceOutcome | None:
     """Say so, at the next prompt, when the Stop doorbell is being killed.
 
@@ -3319,8 +3298,6 @@ def install() -> None:
         register("UserPromptSubmit", "context_heartbeat", context_heartbeat_surface)
     if "stop_runs_killed" not in registered("UserPromptSubmit"):
         register("UserPromptSubmit", "stop_runs_killed", stop_runs_killed_surface)
-    if "room_unread" not in registered("UserPromptSubmit"):
-        register("UserPromptSubmit", "room_unread", room_unread_surface)
     # Wired 2026-09-24 in the same change that makes it cheap enough to wire:
     # item vectors read from the drawer, the prompt embedded by the light
     # embedder. The last time it was wired without that, the hook hung.

@@ -269,24 +269,20 @@ _STOP_MESSAGE: list[str | None] = [None]
 
 
 def _meaning_hold(last_text: str, his: str) -> str | None:
-    """Dad 2026-11-16: "either find a way to enforce it.. or remove it". The room exists; is it a telling?
+    """The room exists; does it clear the structural floor (at least two paragraphs)?
 
-    HELD returns the reason. UNREAD (reader down or unclear) is logged and lets the reply go: never silent,
-    never a pass that looks like a read. The reader is a floor against empty circles, not a judge of warmth.
+    Dad 2026-11-17: no model touches the circle in any capacity, so this is plain code that counts
+    paragraphs and nothing else. HELD returns the reason; a pass says nothing.
     """
     from divineos.core import his_room_meaning
     from divineos.core.hold_log import record
 
     from divineos.core.his_room import room_of
 
-    verdict_ = his_room_meaning.judge_room(
-        room_of(last_text) or "", his_room_meaning.default_reader()
-    )
+    verdict_ = his_room_meaning.judge_room(room_of(last_text) or "")
     if verdict_.state == his_room_meaning.HELD:
         record("room", "stopped", verdict_.reason)
         return verdict_.reason + "\n\n" + reason_for(his)
-    if verdict_.state == his_room_meaning.UNREAD:
-        record("room", "unread", verdict_.reason)
     return None
 
 

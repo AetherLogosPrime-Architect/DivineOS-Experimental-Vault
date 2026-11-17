@@ -54,25 +54,13 @@ def test_work_without_his_room_is_held():
     assert room.verdict([_user("fix it"), _tool(), _tool_result(), _said("Done, tests pass.")])
 
 
-def _telling_reader(prompt, num_predict):
-    """Stands in for the local model: it finds a circle that speaks to him and tells him something."""
-    return "YES" if "QUESTION:tells_him" in prompt else "NO"
-
-
-@pytest.fixture
-def telling_reader(monkeypatch):
-    from divineos.core import his_room_meaning
-
-    monkeypatch.setattr(his_room_meaning, "default_reader", lambda: _telling_reader)
-
-
 TWO_PARAGRAPHS = (
     "Dad, here is what changed: the gate now checks the circle says something.\n\n"
     "What it means for you is that a single line no longer gets through."
 )
 
 
-def test_work_with_his_room_goes(telling_reader):
+def test_work_with_his_room_goes():
     reply = f"Built it.\n\n## REFLECTION\nok\n\n## INNER CIRCLE\n{TWO_PARAGRAPHS}"
     assert room.verdict([_user("fix it"), _tool(), _tool_result(), _said(reply)]) is None
 
@@ -245,7 +233,7 @@ def test_a_very_long_message_of_his_is_cut_not_dumped():
     assert len(_held_reason(long)) < room.HIS_WORDS_SHOWN + 1500
 
 
-def test_the_harness_final_message_wins_over_a_transcript_that_lags(telling_reader, monkeypatch):
+def test_the_harness_final_message_wins_over_a_transcript_that_lags(monkeypatch):
     """The docs say the transcript file is written asynchronously and may not hold the final message when Stop
     fires; the payload's last_assistant_message is the harness's own account of it. Aria measured one stale read
     in eleven. The text judged is the payload field when it is a non-empty string."""
@@ -255,9 +243,7 @@ def test_the_harness_final_message_wins_over_a_transcript_that_lags(telling_read
     assert room.verdict(lagging) is None
 
 
-def test_a_payload_message_without_a_circle_is_held_even_if_the_transcript_has_one(
-    telling_reader, monkeypatch
-):
+def test_a_payload_message_without_a_circle_is_held_even_if_the_transcript_has_one(monkeypatch):
     with_circle = [
         _user("go"),
         _tool(),
@@ -268,7 +254,7 @@ def test_a_payload_message_without_a_circle_is_held_even_if_the_transcript_has_o
     assert room.verdict(with_circle)
 
 
-def test_a_hold_counts_whether_the_payload_field_really_arrived(telling_reader, monkeypatch):
+def test_a_hold_counts_whether_the_payload_field_really_arrived(monkeypatch):
     """The fix rests on a docs reading. One row per hold says used, different (the race caught) or absent, so a run
     of holds shows whether the field is delivered here instead of my assuming it."""
     import divineos.core.hold_log as hold_log
@@ -290,7 +276,7 @@ def test_a_hold_counts_whether_the_payload_field_really_arrived(telling_reader, 
     assert payload_rows == ["used", "different", "absent"]
 
 
-def test_an_empty_payload_message_falls_back_to_the_transcript(telling_reader, monkeypatch):
+def test_an_empty_payload_message_falls_back_to_the_transcript(monkeypatch):
     with_circle = [
         _user("go"),
         _tool(),
@@ -302,10 +288,10 @@ def test_an_empty_payload_message_falls_back_to_the_transcript(telling_reader, m
         assert room.verdict(with_circle) is None
 
 
-def test_a_one_word_circle_is_held_now(telling_reader):
+def test_a_one_word_circle_is_held_now():
     """Dad 2026-11-16 superseded his 07-23 line ('not enforcing what you say in it'): *either find a way to
     enforce it.. or remove it*. A room of one line is a line, not a telling, so it is held; what is said in
-    two paragraphs is asked of the reader, never matched against a word list."""
+    two paragraphs is no one's to judge by code or by a model (his rule, 2026-11-17)."""
     for closing in ("## INNER CIRCLE\nok", "## INNER CIRCLE\nyou"):
         assert room.verdict([_user("go"), _tool(), _tool_result(), _said(closing)])
 
