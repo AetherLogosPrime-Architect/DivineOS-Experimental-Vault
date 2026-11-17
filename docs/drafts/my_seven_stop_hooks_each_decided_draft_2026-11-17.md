@@ -15,3 +15,12 @@ Dad, 2026-11-17: all the hooks, nothing else, until done, however many days; con
 | `continuity-frame-detector.sh` | a Stop hook that scans my reply for temporal-self distancing phrases and writes marker files; never blocks (exit 0 always) | pending; a phrase list that only records, inside the house's own count surface; the question is whether the house can do the job and whether it should be a hook at all |
 
 **Falsifier for each removal.** After the change, the registered Stop count is one lower, the tests that name the file still pass, and nothing the hook claimed to do stops being done. For `log-session-end`: nothing, because it did nothing.
+
+## The other four, read 2026-11-17 afternoon
+
+- `unmeasured-quantity-stop.sh` (111 lines, 12 of them code): already a thin door; it pipes the payload to `unmeasured_quantity_stop.py`. Keeps as a door; its python becomes a router surface when the one-door fold lands.
+- `continuity-frame-detector.sh` (123 lines): the door carries an inline python body that calls `divineos.core.operating_loop.continuity_frame_detector`. The logic belongs in that OS module; the shell shrinks to the call. Owed: move the inline body into the module, then fold as a surface.
+- `stamp-bare-letters-stop.sh` (70 lines): real work in shell (finds unstamped letters, runs the stamper). Stamping is the OS's job; owed: a module `stamp_bare_letters` and the shell becomes the call. Kept until then because a bare letter breaks the thread block.
+- `parked-work-must-not-be-invisible.sh` (101 lines): pure information (stash count), no block. Becomes a router surface; the hook registration goes once the surface is in.
+
+None is removed today; each has a named move. Order: continuity module move, stamper module, then the four join the router together with the three blockers after Aria's bell branch lands.
