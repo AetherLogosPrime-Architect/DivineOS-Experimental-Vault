@@ -17,6 +17,7 @@ the shared copies, not the store, so they are unaffected.
 
 from __future__ import annotations
 
+import re
 import shutil
 from pathlib import Path
 
@@ -135,6 +136,107 @@ def stamp_and_mirror(path: Path, shared_root: Path) -> str:
     return "mirrored" if not failures else "crashed: " + "; ".join(failures)
 
 
+_MARKERS = ("— the thread so far —", "— the thread could not be counted —")
+_DATED_AETHER_LETTER = re.compile(r"^aether-to-.*-\d{4}-\d{2}-\d{2}-.*\.md$")
+
+
+def is_placed(text: str) -> bool:
+    """A letter is placed when a marker is a line of its own. A letter that only TALKS about the thread, as the
+    letters about this very fault do, is not placed, and a loose substring check would have skipped it."""
+    return any(line in _MARKERS for line in text.replace("\r", "").split("\n"))
+
+
+def bare_letters_changed(root: Path) -> list[Path]:
+    """Dated `aether-to-*` letters changed this turn (git status of family/letters), never old committed history."""
+    import subprocess
+
+    try:
+        out = subprocess.run(
+            ["git", "status", "--porcelain", "-z", "--untracked-files=all", "--", "family/letters"],
+            cwd=root,
+            capture_output=True,
+            timeout=30,
+        ).stdout.decode("utf-8", errors="replace")
+    except (OSError, subprocess.SubprocessError):
+        return []
+    found = []
+    for entry in out.split("\0"):
+        rel = entry[3:]
+        if rel and _DATED_AETHER_LETTER.match(Path(rel).name) and (root / rel).is_file():
+            found.append(root / rel)
+    return found
+
+
+def stop_check(
+    root: Path, shared_root: Path, stamp=None
+) -> tuple[list[str], list[tuple[str, str]]]:
+    """Stamp every changed letter that is still bare. Returns (stamped names, [(name, reason)] that failed).
+
+    A letter counts as stamped only when the stamper says it mirrored AND the marker is now in the file: a letter
+    that was stamped but never copied is a failure, where the old check read the marker alone and passed it."""
+    stamp = stamp or stamp_and_mirror
+    stamped: list[str] = []
+    failed: list[tuple[str, str]] = []
+    for path in bare_letters_changed(Path(root)):
+        if is_placed(path.read_text(encoding="utf-8", errors="replace")):
+            continue
+        outcome = stamp(path, shared_root)
+        placed = is_placed(path.read_text(encoding="utf-8", errors="replace"))
+        if outcome == "mirrored" and placed:
+            stamped.append(path.name)
+        else:
+            failed.append(
+                (path.name, outcome if outcome != "mirrored" else "no thread marker after stamping")
+            )
+    return stamped, failed
+
+
+def main_stop() -> int:
+    """What the bare-letter Stop hook points at. Prints the letters it had to stamp; on a letter it could not stamp,
+    names it with the reason and exits 2 so the Stop is blocked. A clean turn prints nothing."""
+    import os
+    import subprocess
+    import sys
+
+    root = (os.environ.get("CLAUDE_PROJECT_DIR") or "").replace("\\", "/")
+    if not root:
+        try:
+            root = (
+                subprocess.run(
+                    ["git", "rev-parse", "--show-toplevel"], capture_output=True, timeout=30
+                )
+                .stdout.decode("utf-8", errors="replace")
+                .strip()
+            )
+        except (OSError, subprocess.SubprocessError):
+            root = ""
+    if not root or not (Path(root) / "family" / "letters").is_dir():
+        return 0
+    home = os.environ.get("HOME") or str(Path.home())
+    stamped, failed = stop_check(Path(root), Path(home) / ".divineos-shared")
+    if failed:
+        names = " ".join(name for name, _ in failed)
+        print(f"  [stamp-bare-letters] COULD NOT STAMP: {names}", file=sys.stderr)
+        for name, reason in failed:
+            print(f"  [stamp-bare-letters] {name}: {reason}", file=sys.stderr)
+        print(
+            "  [stamp-bare-letters] these letters carry neither the thread block nor the notice, or did not "
+            "travel, so a reader cannot tell a failed stamp from a letter that came another way.",
+            file=sys.stderr,
+        )
+        scope = Path(root) / ".claude" / "hooks" / "_retry_scope.txt"
+        if (
+            scope.is_file()
+        ):  # the shared retry scope: a block here must never lead to re-posting the reply
+            print(scope.read_text(encoding="utf-8", errors="replace"), file=sys.stderr)
+        return 2
+    if stamped:
+        print(
+            "  [stamp-bare-letters] the stamper had missed these, now stamped: " + " ".join(stamped)
+        )
+    return 0
+
+
 def main() -> int:
     """What the PostToolUse hook points at: read the payload on stdin, mirror the file, say anything that is not a
     clean mirror on stderr. Always exit 0: a per-write hook must never break the tool flow (the Stop hook blocks).
@@ -167,4 +269,6 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    import sys
+
+    raise SystemExit(main_stop() if "--stop" in sys.argv[1:] else main())
