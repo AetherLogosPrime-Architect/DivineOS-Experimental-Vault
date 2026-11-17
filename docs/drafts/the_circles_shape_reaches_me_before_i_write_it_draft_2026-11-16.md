@@ -48,6 +48,14 @@ Dad, 2026-11-17: *"no models are to be used in any capacity for the circle.. it 
 
 **Why it needs no model:** `his_message.heard_in` already reads his messages out of the transcript by the harness's own stamps, and the hold already uses it for the one message. Taking three instead of one is plain counting.
 
+**Changes the walk made (walk-5a5338f62612):**
+- **Replace, do not add (Taleb).** The hold message is already a wall. His three messages go in and the instruction text around them shrinks to what the room seed already says.
+- **The surface only shows (Watts).** Nothing requires the circle to quote or answer the three messages, and no check counts how much of him the circle repeats, or the material becomes the new thing to game.
+- **Three states, said apart (Hoare).** Found, absent (the turn was not his) and could-not-read. On could-not-read the hold says "I could not read his messages", on absent it prints nothing; never a bare "He last said:".
+- **One function, in his_message.py (Lovelace, Minsky).** His last N real messages newest first, built on `his_message.hear`, never re-deciding what counts as his. A shared abstraction waits for a third use.
+- **Skip the empty ones by count (Wayne).** Take his last three messages that carry at least the house's existing minimum of signal words (`his_words_door.MIN_SIGNAL_WORDS`), so "proceed" is passed over. Counting, never judging meaning.
+- **Never hand his worst hour back to him (Hinton, Breaker).** The hold text is visible to him. Where the house keeps a calm version of a hard message (his_words_door), the calm version is what is shown, chosen by the stored field the door writes and not by the words; where it keeps none and the message is a hurting one, nothing is printed, because his 11-11 rule is that his hurt-hour sentences are not quoted back to him unasked.
+
 **What this does not fix:** it reaches me only when the hold fires, after a missing circle. A thin circle that passes the two-paragraph floor never meets it. Option 1 above (the same material at the last tool result) remains the way to reach those, and is still not chosen.
 
 ## Falsifier
