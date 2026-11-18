@@ -66,6 +66,11 @@ _NON_GATING_HOOKS: frozenset[str] = frozenset(
         # be the first thing someone turned off. Declared here with that reason stated
         # (prereg-7a0691d3eb8c), not slipped into the unexamined baseline.
         "session-start-verify-room.sh",
+        # Gives a spent bypass key back when the push it was spent on never landed. Every
+        # exit is zero and its only output is one line when it refunds; a failure leaves
+        # the key spent, because could-not-tell must never mint one. Read exit-by-exit
+        # before declaring (walk-8ca5bfd45cb2), not slipped into the baseline.
+        "refund-bypass-key-if-push-failed.sh",
         # Shows Andrew's own past words and lessons at the table. Every exit is
         # `exit 0`; a failed search is spoken on stdout as could-not-be-searched,
         # never a refusal. Read exit-by-exit before declaring (walk
@@ -480,7 +485,6 @@ _UNCLASSIFIED_BASELINE: frozenset[str] = frozenset(
         "post-push-audit-visibility.sh",
         "post-push-verify-landing.sh",
         "post-read-mark-letter-seen.sh",
-        "post-write-mirror-letter.sh",
         "pre-tool-bypass-rate-scan.sh",
         "promise-anchor-surface.sh",
         "promise-reach-detector.sh",
