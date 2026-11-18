@@ -27,9 +27,10 @@ if ! echo "$file_path" | grep -qE '\.py$'; then
   exit 0
 fi
 
-# Single Python invocation — module finds the right test target and
-# runs pytest against only that file (if it exists), emitting
-# additionalContext JSON on stdout if there's output.
-echo "$INPUT" | "$PYTHON_BIN" -m divineos.hooks.targeted_tests 2>/dev/null
-
-exit 0
+# Single Python invocation — the module finds the right test target and runs the tests against only that file (if
+# it exists). 2026-11-17: this hook runs in the BACKGROUND (asyncRewake in settings.json): silent on a pass, and on a
+# failure the module prints the failing tail on stderr and exits 2, which is the wake. Both the exit code and stderr
+# must pass through this script, or the wake is lost between the module and the harness (it used to drop stderr and
+# always exit 0, and its stdout JSON was never delivered).
+echo "$INPUT" | "$PYTHON_BIN" -m divineos.hooks.targeted_tests
+exit $?
