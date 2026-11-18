@@ -127,3 +127,65 @@ def register(cli: click.Group) -> None:
                 )
                 click.echo(f"       {row['title'][:90]}")
                 click.echo(f"       > {row['first_line']}")
+
+    @linkage_group.command("probe-tail")
+    def probe_tail_cmd() -> None:
+        """The exam nobody writes: does the link read the END of a long lesson?
+
+        For every long knowledge entry it asks, in the entry's own words, a sentence from the
+        start (the control) and one from past the point the matcher stops reading. The gap
+        between how often each brings the lesson back is the cutoff, measured on the real
+        store with no author and nothing tuned. Read-only. Counts arrival only.
+        """
+        import json
+        import time
+
+        from divineos.core import link_scoreboard, memory_linkage_retriever
+
+        started = time.perf_counter()
+        try:
+            report = link_scoreboard.run_probe_live()
+        except RuntimeError as exc:
+            raise click.ClickException(str(exc)) from exc
+        seconds = round(time.perf_counter() - started, 1)
+        cold = int(memory_linkage_retriever.lane_state().get("missing", 0) or 0)
+
+        def pct(rate: float | None) -> str:
+            return "n/a" if rate is None else f"{rate:.0%}"
+
+        def span(hits: int) -> str:
+            interval = link_scoreboard.wilson(hits, report.entries)
+            return "n/a" if interval is None else f"{interval[0]:.0%} to {interval[1]:.0%}"
+
+        click.echo(
+            f"Of {report.entries} long lessons, a sentence from the start brought the lesson back "
+            f"{report.head_hits} times ({pct(report.head_rate)}), and a sentence from past the point "
+            f"the matcher stops reading brought it back {report.tail_hits} times ({pct(report.tail_rate)})."
+        )
+        click.echo(
+            "Nobody wrote these sentences: they were taken from the lessons themselves, in their own words."
+        )
+        click.echo(
+            f"Give or take, with this many questions: start {span(report.head_hits)}, "
+            f"past the cutoff {span(report.tail_hits)}."
+        )
+        if cold:
+            click.echo(
+                f"WARNING: {cold} item(s) have no stored vector. Run `divineos linkage warm` and probe again."
+            )
+        click.echo(
+            f"{report.entries} lessons probed, {report.skipped} skipped (too short or no usable sentence), "
+            f"could not look {report.could_not_look}; {seconds}s"
+        )
+        from divineos.core.paths import divineos_home
+
+        row = {
+            "at": time.time(),
+            "entries": report.entries,
+            "head_hits": report.head_hits,
+            "tail_hits": report.tail_hits,
+            "skipped": report.skipped,
+            "could_not_look": report.could_not_look,
+        }
+        with (divineos_home() / "link_scoreboard_runs.jsonl").open("a", encoding="utf-8") as fh:
+            fh.write(json.dumps(row) + "\n")

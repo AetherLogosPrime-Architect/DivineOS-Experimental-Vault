@@ -820,6 +820,7 @@ src/divineos/
     bell_net.py                When the bell's safety net may retire itself, decided from the re-arm log and nothing else.
     his_room_meaning.py        Judge the circle by what it says, not only that it exists (Dad 2026-11-16).
     letter_stamping.py         Stamp a letter with its place in the thread, copy it where the other seat looks, and record the h...
+    link_scoreboard.py         A scoreboard for the memory link: does the right lesson ARRIVE on the sentences I would really say.
 
   analysis/
     _session_types.py          Session analysis type definitions
