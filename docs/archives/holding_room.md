@@ -1,6 +1,6 @@
 # Holding Room — Archive Mirror
 
-**Source:** SQLite (5 rows). **Exported:** 2026-11-17 14:36. **Purpose:** if-something-breaks / git-visible audit. See archives/README.md.
+**Source:** SQLite (5 rows). **Exported:** 2026-11-18 09:25. **Purpose:** if-something-breaks / git-visible audit. See archives/README.md.
 
 ---
 

@@ -135,9 +135,12 @@ def _stop_commands() -> list[str]:
     return out
 
 
-def test_the_hook_runs_when_a_reply_ends_and_fails_loud_when_missing():
+def test_the_hook_is_not_wired_while_the_promise_idea_is_switched_off():
+    # Dad, 2026-11-18: the promises idea causes more trouble than it helps, so it
+    # is removed until a better design exists. The code stays; only the Stop
+    # registration is gone. If it is wired again, each entry must fail loud.
     wired = [c for c in _stop_commands() if "stall_on_promise_stop.py" in c]
-    assert wired and all("NOT RUNNING" in c for c in wired)
+    assert all("NOT RUNNING" in c for c in wired)
 
 
 def test_the_reader_can_see_a_hook_that_is_not_wired():

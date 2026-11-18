@@ -1,6 +1,6 @@
 # Lessons (tracked) — Archive Mirror
 
-**Source:** SQLite (13 rows). **Exported:** 2026-11-17 14:36. **Purpose:** if-something-breaks / git-visible audit. See archives/README.md.
+**Source:** SQLite (13 rows). **Exported:** 2026-11-18 09:25. **Purpose:** if-something-breaks / git-visible audit. See archives/README.md.
 
 ---
 
@@ -20,7 +20,7 @@ I edited files without reading them first. I must read before I edit.
 
 ---
 
-## f5eb2592 [active] x23
+## f5eb2592 [improving] x23
 
 **Category:** incomplete_fix
 
@@ -28,7 +28,7 @@ I introduced errors after editing. I need to verify changes work.
 
 ---
 
-## 41a491b2 [active] x21
+## 41a491b2 [improving] x21
 
 **Category:** blind_retry
 

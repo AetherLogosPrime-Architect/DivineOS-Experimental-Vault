@@ -1,6 +1,6 @@
 # Pre-Registrations — Archive Mirror
 
-**Source:** SQLite (171 rows). **Exported:** 2026-11-17 14:36. **Purpose:** if-something-breaks / git-visible audit. See archives/README.md.
+**Source:** SQLite (174 rows). **Exported:** 2026-11-18 09:25. **Purpose:** if-something-breaks / git-visible audit. See archives/README.md.
 
 ---
 
@@ -2053,6 +2053,42 @@
 **Success:** After the bar is met the net stops holding replies and no letter is missed for lack of a bell; a later fallback line brings the net back by itself.
 
 **Falsifier:** A letter goes unseen while the net is retired, or the net retires on a seat or day with no automatic start, or a fallback line fails to bring it back.
+
+---
+
+## prereg-1 [OPEN]
+
+**Mechanism:** letter_stamping module: one place that mirrors and stamps letters between the seats
+
+**Claim:** Moving the mirror and the bare-letter stamper into core/letter_stamping.py with two thin shell doors keeps every letter reaching the shared room exactly once, stamped, and stops the double timing row.
+
+**Success:** Across the next 5 session-end saves, every letter I write appears once in the shared room with its stamp block, and the hook timing log shows no start row without an end row for the mirror hook.
+
+**Falsifier:** A letter written on this seat is missing from the shared room, appears unstamped, or appears twice (without the second copier still registered), after the swap.
+
+---
+
+## prereg-4 [OPEN]
+
+**Mechanism:** rescue commit: five core modules that existed only as untracked files (ask_gap, memory_saved_warm, root_cause_before_fix, walk_after_his_message, walk_dose_floor)
+
+**Claim:** These modules and their tests were built and are running from the live folder but were never committed on any branch; committing them as they are preserves working code with its tests so a lost folder cannot lose it.
+
+**Success:** Their ten test files pass on the committed tree, and after the next 5 sleep cycles no module in src/divineos/core exists only as an untracked file.
+
+**Falsifier:** After the commit, a clean checkout of the branch fails the ten tests, or a later sleep cycle finds another core module that exists only untracked.
+
+---
+
+## prereg-f [OPEN]
+
+**Mechanism:** his_words_quote_check: my 'his name is not a key' check, given its own filename so it can live beside main's different core/his_words.py
+
+**Claim:** A bypass reason that leans on Andrew must carry his real recent words; that check moves from core/his_words.py to core/his_words_quote_check.py because main independently made a different core/his_words.py, and the merge had silently dropped mine, breaking two commands.
+
+**Success:** After the rename, the two commands that call it (work-item bypass and council authorize-bypass) type-check and their tests pass, and both modules exist side by side.
+
+**Falsifier:** A later merge or a clean checkout loses the quote check again, or any caller still imports it from core.his_words and fails.
 
 ---
 
