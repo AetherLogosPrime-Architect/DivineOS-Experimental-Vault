@@ -461,7 +461,6 @@ _UNCLASSIFIED_BASELINE: frozenset[str] = frozenset(
         "post-push-audit-visibility.sh",
         "post-push-verify-landing.sh",
         "post-read-mark-letter-seen.sh",
-        "post-write-mirror-letter.sh",
         "pre-tool-bypass-rate-scan.sh",
         "promise-anchor-surface.sh",
         "promise-reach-detector.sh",
