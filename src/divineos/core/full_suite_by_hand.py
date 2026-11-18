@@ -140,7 +140,14 @@ def _points_at_everything(target: str, roots: tuple[Path, ...], cwd: Path | None
     if cwd is None or any(c in path for c in "$`*?["):
         return True
     resolved = (cwd / path).resolve()
-    return any(resolved in (r, r / "tests") for r in roots)
+    if any(resolved in (r, r / "tests") for r in roots):
+        return True
+    # Another checkout's folder is the same suite (2026-11-17: a work copy's tests folder ran 18,000 tests past
+    # this gate). Decided by what the path IS, not by which checkout it sits in: a folder named tests, or a
+    # checkout root (it holds a tests folder and a pyproject.toml).
+    return resolved.name.lower() == "tests" or (
+        (resolved / "tests").is_dir() and (resolved / "pyproject.toml").is_file()
+    )
 
 
 def _narrows(expression: str) -> bool:

@@ -131,6 +131,23 @@ def test_a_hand_run_of_the_whole_suite_is_refused(cmd):
     assert "15-20 mins" in reason
 
 
+def test_the_tests_folder_of_another_checkout_is_the_whole_suite_too(tmp_path):
+    # 2026-11-17: a hand run of the tests folder of a work copy ran 18,000 tests past this gate, because the
+    # check only knew the tests folder of the checkout it stood in. A work copy's tests folder is the same suite.
+    other = tmp_path / "other_checkout"
+    (other / "tests").mkdir(parents=True)
+    (other / "pyproject.toml").write_text("", encoding="utf-8")
+    (other / "tests" / "test_one.py").write_text("", encoding="utf-8")
+    here = tmp_path / "here"
+    here.mkdir()
+    root = other.as_posix()
+    for target in (f"{root}/tests", f"{root}/tests/", root):
+        assert decide(f"pytest '{target}' -q", repo=here), target
+    # A named file or a test id inside that other checkout still passes.
+    assert decide(f"pytest '{root}/tests/test_one.py' -q", repo=here) is None
+    assert decide(f"pytest '{root}/tests/test_one.py::test_a' -q", repo=here) is None
+
+
 @pytest.mark.parametrize("cmd", PASSED)
 def test_named_files_narrowed_runs_and_other_commands_pass(cmd):
     assert decide(cmd) is None
