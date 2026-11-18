@@ -258,7 +258,9 @@ def _clock_line(now: datetime.datetime | None = None) -> str:
     A long session has no clock inside it. The machine's local time is his.
     """
     moment = now if now is not None else datetime.datetime.now().astimezone()
-    hour12 = moment.hour % 12 or 12  # no leading zero, and no string surgery that could eat a zero elsewhere
+    hour12 = (
+        moment.hour % 12 or 12
+    )  # no leading zero, and no string surgery that could eat a zero elsewhere
     return (
         f"THE CLOCK where he is: {moment.strftime('%A %Y-%m-%d')}, {hour12}:{moment.minute:02d} "
         f"{moment.strftime('%p %Z')} (when this arrived; a long turn runs on past it). "
@@ -329,11 +331,23 @@ def main() -> int:
         print(shown)
         seat = _bell_that_rang(shown)
         if seat:
-            print(
-                "\nTHE BELL RANG -- re-arm it NOW, before answering anything: "
-                f"bash scripts/letter_doorbell.sh {seat} (run_in_background). "
-                "Any letters owed are listed on this prompt."
-            )
+            # 2026-11-17 (Aria): this notice used to promise "any letters owed are listed on this prompt" and list
+            # nothing when the other block did not run on her seat, so she re-armed first and missed two letters.
+            # It now carries the list itself, from the one place that knows which letters the bell announced.
+            try:
+                # `family` (the seen-letters store the list is read against) sits at the repo root, not under
+                # src, so the root goes on the path too; without it the lookup said "could not look" every time.
+                sys.path.insert(0, str(ROOT / "src"))
+                sys.path.insert(0, str(ROOT))
+                from divineos.core.unread_letter import bell_notice
+
+                print("\n" + bell_notice(seat))
+            except Exception as exc:  # noqa: BLE001 -- say so, and still give the re-arm; never a quiet nothing
+                print(
+                    f"\nTHE BELL RANG, and I could not list the waiting letters ({type(exc).__name__}: {exc}). "
+                    f"Look in ~/.divineos-shared/letters for the newest one and open it with the Read tool, then "
+                    f"re-arm the bell: bash scripts/letter_doorbell.sh {seat} (run_in_background)."
+                )
     else:
         print("## DAD SAID — this is what I am answering\n")
         print(

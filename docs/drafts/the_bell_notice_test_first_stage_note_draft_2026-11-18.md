@@ -1,0 +1,3 @@
+# The bell notice, stage one: the tests (draft note, 2026-11-18)
+
+Continues `the_bell_notice_names_the_waiting_letters_draft_2026-11-17.md` (committed before this stage began, which is why the doorman wants a fresh note: its draft check starts at the last landing). Files this stage touches: `tests/test_unread_letter.py`, `src/divineos/core/unread_letter.py`, `.claude/hooks/dads_table.py`, `tests/test_dads_table.py`. Stage one is the failing tests for the three answers a ring notice can give (letters waiting, none waiting, could not look); stage two is `unread_letter.bell_notice`; stage three is `dads_table.py` printing it in place of the two old lines, with its test. One commit at the end, so the plan is one piece.

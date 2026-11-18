@@ -113,6 +113,38 @@ def is_bell_command(command: str) -> bool:
     return _is_doorbell_rearm(command)
 
 
+def bell_notice(member: str, shared: Path | None = None) -> str:
+    """What the ring notice says: the waiting letters named by path, THEN the re-arm.
+
+    2026-11-17, Aria: on three rings her prompt promised 'any letters owed are listed on this prompt' and listed
+    nothing, and the one call the gate lets through is the re-arm, so the file name reached her only at her next
+    command. The notice now owns its list (from ``unread_rung``, the same set the gate prints) and gives three
+    different answers, never one value: letters waiting; none waiting; could not look (a lookup that raised is not
+    an empty list, the distinction the poker hold already draws). The re-arm command is in all three, so the bell is
+    never left down."""
+    shared = shared or _shared()
+    rearm = f"bash scripts/letter_doorbell.sh {member} (run_in_background)"
+    try:
+        waiting = unread_rung(member, shared)
+    except Exception as exc:  # noqa: BLE001 - could-not-look is said, never turned into "nothing waiting"
+        return (
+            f"THE BELL RANG, and I could not look at which letter ({type(exc).__name__}: {exc}). Look in "
+            f"{shared / 'letters'} for the newest letter addressed to me and open it with the Read tool, then "
+            f"re-arm the bell: {rearm}."
+        )
+    if not waiting:
+        return (
+            "THE BELL RANG, and no recent unread letter was announced to me (it may already have been opened). "
+            f"Re-arm the bell: {rearm}."
+        )
+    listing = "\n".join(f"  - {path}" for path in waiting)
+    return (
+        "THE BELL RANG -- a letter is waiting. Open it with the Read tool first:\n"
+        f"{listing}\n"
+        f"Then re-arm the bell: {rearm}."
+    )
+
+
 def refusal_message(paths: list[Path]) -> str:
     lines = []
     for p in paths:

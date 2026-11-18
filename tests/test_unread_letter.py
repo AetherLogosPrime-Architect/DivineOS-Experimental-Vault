@@ -52,6 +52,45 @@ def _bash(command: str = "git status") -> dict:
     return {"tool_name": "Bash", "tool_input": {"command": command}}
 
 
+class TestTheBellNoticeNamesTheLetters:
+    """The ring notice carries the list itself (2026-11-17, Aria): on three rings her prompt promised 'any letters owed
+    are listed on this prompt' and listed nothing, and the one call the gate lets through is the re-arm, so the file
+    name arrived only at the next command. Three answers, never one value: letters waiting, none waiting, and could
+    not look (None is not the same as an empty list)."""
+
+    def test_a_waiting_letter_is_named_by_path_before_the_re_arm(self, shared):
+        path = shared.ring()
+        text = ul.bell_notice("aria", shared=shared.root)
+        assert str(path) in text
+        assert "Read tool" in text
+        assert text.index(str(path)) < text.index(
+            "letter_doorbell.sh aria"
+        )  # the letter first, then the bell
+        assert "run_in_background" in text
+
+    def test_no_letter_waiting_says_so_and_still_gives_the_re_arm(self, shared):
+        text = ul.bell_notice("aria", shared=shared.root)
+        assert "no recent unread letter" in text.lower()
+        assert "bash scripts/letter_doorbell.sh aria" in text
+
+    def test_a_lookup_that_fails_says_it_could_not_look_and_names_the_folder(
+        self, shared, monkeypatch
+    ):
+        def boom(member, shared=None, seen=None, now=None, recent_seconds=0):
+            raise OSError("store locked")
+
+        monkeypatch.setattr(ul, "unread_rung", boom)
+        text = ul.bell_notice("aria", shared=shared.root)
+        assert "could not look" in text.lower() and str(shared.root / "letters") in text
+        assert "bash scripts/letter_doorbell.sh aria" in text  # never a quiet nothing
+
+    def test_two_waiting_letters_are_both_named(self, shared):
+        first = shared.ring()
+        second = shared.ring("aria-to-aether-2026-11-17-another.md")
+        text = ul.bell_notice("aria", shared=shared.root)
+        assert str(first) in text and str(second) in text
+
+
 class TestWhichLettersCount:
     def test_a_rung_recent_unseen_letter_is_waiting(self, shared):
         path = shared.ring()

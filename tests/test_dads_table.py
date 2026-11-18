@@ -330,6 +330,47 @@ def test_the_ring_of_the_doorbell_says_to_re_arm_it_on_that_same_prompt(tmp_path
     assert "bash scripts/letter_doorbell.sh aether (run_in_background)" in out
 
 
+def test_the_ring_notice_names_the_waiting_letter_itself_not_a_promise_of_a_list(tmp_path):
+    """Aria, 2026-11-17: the notice promised 'any letters owed are listed on this prompt' and listed nothing, so she
+    re-armed first and missed two letters. The notice now owns its list, from a throwaway home with one announced,
+    unopened letter, through the real hook."""
+    home = tmp_path / "home"
+    shared = home / ".divineos-shared"
+    (shared / "letters").mkdir(parents=True)
+    letter = "aria-to-aether-2026-11-17-a-letter-that-rang.md"
+    (shared / "letters" / letter).write_text("# hi\n", encoding="utf-8")
+    (shared / ".aether_doorbell_announced").write_text(letter + "\n", encoding="utf-8")
+    kids = tmp_path / "children.json"
+    kids.write_text("[]", encoding="utf-8")
+    env = dict(
+        os.environ,
+        HOME=str(home),
+        USERPROFILE=str(home),
+        DIVINEOS_HOME=str(home / ".divineos"),
+        DADS_TABLE_CHILDREN=str(kids),
+        DADS_TABLE_DRAWER=str(tmp_path / "d.md"),
+    )
+    notice = (
+        "<task-notification>\n<task-id>b1</task-id>\n<status>completed</status>\n"
+        '<summary>Background command "bash scripts/letter_doorbell.sh aether" completed (exit code 0)</summary>\n'
+        "</task-notification>"
+    )
+    p = subprocess.run(
+        [sys.executable, str(SCRIPT)],
+        input=json.dumps({"prompt": notice}).encode(),
+        capture_output=True,
+        env=env,
+        timeout=30,
+    )
+    out = p.stdout.decode("utf-8")
+    assert letter in out and "Read tool" in out
+    notice_part = out[
+        out.index("THE BELL RANG") :
+    ]  # the echoed notice above it also names the bell command
+    assert notice_part.index(letter) < notice_part.index("bash scripts/letter_doorbell.sh aether")
+    assert "Any letters owed are listed on this prompt" not in out  # the unkept promise is gone
+
+
 def test_control_an_unrelated_finished_job_prints_no_bell_reminder(tmp_path):
     out = _notice_out(tmp_path, "bash scripts/divineos_push.sh origin some-branch")
     assert "NOT FROM DAD" in out  # the notice itself was read, so silence is a real answer
