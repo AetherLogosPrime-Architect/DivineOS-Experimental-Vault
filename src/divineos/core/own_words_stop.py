@@ -291,3 +291,48 @@ def hand_back(
         "and go on. It is for me to think with; I never quote it back to him as proof I used it."
     )
     return "found", message
+
+
+def run_for_stop(data: dict) -> list[str]:
+    """What the Stop hook script and the router surface both call: search MY words against the memory link and
+    leave what bears on them for my next message. Returns the problems it could not look into, one line each; it
+    never refuses and never raises on a lookup failure.
+
+    Moved 2026-11-17 from the script's `main` (Dad: a hook points at the OS). One hand-back per reply (a retry
+    stands aside, and so does a subagent), and each memory is handed back once per session, so it cannot loop."""
+    if data.get("stop_hook_active") or data.get("agent_id"):
+        return []
+    path = data.get("transcript_path") or data.get("transcript")
+    if not path:
+        return []
+    from divineos.core.reflection_room import read_tail
+
+    text = my_words(read_tail(Path(path)))
+    if not text:
+        return []
+    session = str(data.get("session_id") or "no-session")
+    problems: list[str] = []
+    parts: list[str] = []
+    state, message = hand_back(text, session)
+    if state == "could-not-look":
+        problems.append(f"[own-words link] COULD NOT LOOK: {message}")
+    elif message:
+        parts.append(message)
+    try:
+        from divineos.core.ask_after_his_words import check as ask_after_his_words
+
+        q_state, q_message = ask_after_his_words(text)
+    except Exception as exc:  # noqa: BLE001 - loud, and the link above still speaks
+        q_state, q_message = "could-not-look", f"{type(exc).__name__}: {exc}"
+    if q_state == "could-not-look":
+        problems.append(f"[ask-after-his-words] COULD NOT LOOK: {q_message}")
+    elif q_state == "found" and q_message:
+        parts.append(q_message)
+    for part in parts:
+        try:
+            leave_for_next_message(session, part)
+        except Exception as exc:  # noqa: BLE001 - loud, and it never blocks the reply
+            problems.append(
+                f"[own-words link] COULD NOT LEAVE FOR NEXT MESSAGE: {type(exc).__name__}: {exc}"
+            )
+    return problems

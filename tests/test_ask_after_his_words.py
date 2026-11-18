@@ -74,7 +74,13 @@ def test_could_not_look_is_said_not_read_as_nothing(tmp_path: Path) -> None:
 
 
 def test_hook_runs_both_searches_in_the_one_door() -> None:
-    text = (ROOT / ".claude" / "hooks" / "own_words_link_stop.py").read_text(encoding="utf-8")
+    # The door's logic moved into core on 2026-11-17 (the fold), so this reads it where it now lives: the function
+    # both the script and the router surface call.
+    import inspect
+
+    from divineos.core import own_words_stop
+
+    text = inspect.getsource(own_words_stop.run_for_stop)
     assert "ask_after_his_words" in text and "hand_back" in text
     # A find is said aloud, not only logged (Dad 2026-11-11: a log nobody reads is a shelf), and both
     # searches feed one list so neither silences the other. Since 2026-11-14 the list is LEFT for the
@@ -82,7 +88,8 @@ def test_hook_runs_both_searches_in_the_one_door() -> None:
     assert 'q_state == "found"' in text and "parts.append(q_message)" in text
     assert "leave_for_next_message(session, part)" in text
     assert text.count('"decision": "block"') == 0
-    assert "own_words_link_stop" in (ROOT / ".claude" / "settings.json").read_text(encoding="utf-8")
+    script = (ROOT / ".claude" / "hooks" / "own_words_link_stop.py").read_text(encoding="utf-8")
+    assert "run_for_stop" in script  # the thin door calls the one function
 
 
 def test_real_search_runs_against_the_real_index(tmp_path: Path) -> None:

@@ -419,3 +419,25 @@ def read_tail(path: Path, tail_bytes: int = 4_000_000) -> list[dict]:
         except ValueError:
             continue
     return out
+
+
+def reason_for_stop(data: dict) -> str | None:
+    """The hold for a Stop payload, or None: what the hook script and the router surface both call.
+
+    Moved 2026-11-17 from the script's `main` (Dad: a hook points at the OS, it is not a house of logic). Every
+    `owed:` line is filed on the first pass and the retry alike, BEFORE the hold stands aside for a retry, so a
+    retry never loses a filing. A payload with no transcript holds nothing (the caller says so)."""
+    path = data.get("transcript_path")
+    if not path:
+        return None
+    records = read_tail(Path(path))
+    worked, stumbles, reply = this_turn(records)
+    reply = with_filed_notes(reply, filed_notes_this_turn(records))
+    owed = owed_lines(reply)
+    if owed:
+        file_owed(owed, stumbles)
+    if data.get("stop_hook_active") or not worked or not stumbles:
+        return None
+    if not taken_up(reply, stumbles):
+        return hold_reason(still_open(reply, stumbles) or stumbles)
+    return None

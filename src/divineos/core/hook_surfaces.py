@@ -2385,6 +2385,51 @@ def dads_room_surface(payload: dict) -> SurfaceOutcome | None:
     return SurfaceOutcome(name=name, refused=True, reason=reason, state="spoke")
 
 
+def reflection_room_surface(payload: dict) -> SurfaceOutcome | None:
+    """A work turn that stumbled does not leave without its stumbles taken up in a reflection.
+
+    Folded into the router on 2026-11-17 from the standalone script ``reflection_room_stop.py`` (Dad: a hook is a
+    reminder that points at the OS). The judgement and the orchestration are ``core/reflection_room.reason_for_stop``,
+    which the script now calls too. Every owed line is filed on the first pass and the retry alike, inside that
+    function; a payload with no transcript, or a read that fails, is could-not-run and said so."""
+    name = "reflection_room"
+    if not payload.get("transcript_path"):
+        return SurfaceOutcome(
+            name=name, error="no transcript path in the Stop payload", state="could-not-run"
+        )
+    try:
+        from divineos.core import reflection_room
+
+        reason = reflection_room.reason_for_stop(payload)
+    except Exception as exc:  # noqa: BLE001 - could-not-run is said, never passed silently
+        return SurfaceOutcome(
+            name=name, error=f"{type(exc).__name__}: {exc}", state="could-not-run"
+        )
+    if not reason:
+        return SurfaceOutcome(name=name, state="nothing-to-say")
+    return SurfaceOutcome(name=name, refused=True, reason=reason, state="spoke")
+
+
+def own_words_link_surface(payload: dict) -> SurfaceOutcome | None:
+    """When a reply ends, search MY words against the memory link and leave what bears on them for my next message.
+
+    Folded in on 2026-11-17 from ``own_words_link_stop.py``. It never refuses: it speaks by leaving text for the
+    next message, as before. A lookup it could not make is could-not-run, which the router prints and never turns
+    into a block."""
+    name = "own_words_link"
+    try:
+        from divineos.core import own_words_stop
+
+        problems = own_words_stop.run_for_stop(payload)
+    except Exception as exc:  # noqa: BLE001 - could-not-run is said, never passed silently
+        return SurfaceOutcome(
+            name=name, error=f"{type(exc).__name__}: {exc}", state="could-not-run"
+        )
+    if problems:
+        return SurfaceOutcome(name=name, error="; ".join(problems), state="could-not-run")
+    return SurfaceOutcome(name=name, state="nothing-to-say")
+
+
 def _decision_surface(name: str, module_path: str, runner_name: str):
     """A router surface for a standalone Stop hook whose module answers ``run_x(transcript_path)`` with a block
     decision (``{"decision": "block", "reason": ...}``) or None. A tractor with no judgement: what the gate decides
@@ -3495,6 +3540,12 @@ def install() -> None:
         register("Stop", "dads_room", dads_room_surface)
     # Two standalone shells folded in 2026-11-17 through the one adapter above; their settings.json entries came out
     # in the same change, or each would fire twice.
+    # Batch B of the fold (2026-11-17): the reflection room and the own-words link, each folded in from its own
+    # script; their settings.json entries came out in the same change, or each would fire twice.
+    if "reflection_room" not in registered("Stop"):
+        register("Stop", "reflection_room", reflection_room_surface)
+    if "own_words_link" not in registered("Stop"):
+        register("Stop", "own_words_link", own_words_link_surface)
     if "distancing_intercept" not in registered("Stop"):
         register(
             "Stop",

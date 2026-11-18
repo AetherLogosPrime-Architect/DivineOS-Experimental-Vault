@@ -25,14 +25,22 @@ LONG = (
 )
 
 
-def test_the_door_is_registered_for_stop_in_the_real_settings_file() -> None:
-    """Built-but-unwired is the failure he named: read the REAL settings, not a fixture."""
+def test_the_link_is_wired_through_the_stop_router_in_the_real_house() -> None:
+    """Built-but-unwired is the failure he named: read the REAL settings and the REAL router, not a fixture.
+
+    Moved 2026-11-17 (the fold): the standalone settings entry came out and the link is one surface of the Stop
+    router, so the wiring is pinned where it now lives. The old entry must stay gone or the link would run twice."""
+    from divineos.core import hook_router, hook_surfaces
+
+    hook_router.clear("Stop")
+    hook_surfaces.install()
+    assert hook_router.registered("Stop").count("own_words_link") == 1
     settings = json.loads((ROOT / ".claude" / "settings.json").read_text(encoding="utf-8"))
     commands = [h["command"] for g in settings["hooks"]["Stop"] for h in g["hooks"]]
-    mine = [c for c in commands if "own_words_link_stop.py" in c]
-    assert len(mine) == 1
-    assert "NOT RUNNING" in mine[0] or "missing" in mine[0]
-    assert (ROOT / ".claude" / "hooks" / "own_words_link_stop.py").is_file()
+    assert not any("own_words_link_stop.py" in c for c in commands)
+    assert (
+        ROOT / ".claude" / "hooks" / "own_words_link_stop.py"
+    ).is_file()  # the thin door still runs by hand
 
 
 def test_a_hit_on_my_own_words_is_handed_back_and_logged(tmp_path) -> None:

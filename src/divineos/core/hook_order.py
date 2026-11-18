@@ -63,7 +63,14 @@ ROWS: tuple[Row, ...] = tuple(
     _rows(
         "Stop",
         TOOL_CALL,
-        ("landed_claim", "waiting_claim", "stall_on_promise", "letter_doorbell_alive"),
+        (
+            "landed_claim",
+            "waiting_claim",
+            "stall_on_promise",
+            "letter_doorbell_alive",
+            # READ 2026-11-17: its hold says "File the reflection ... divineos reflection-note", a tool call.
+            "reflection_room",
+        ),
         10,
     )
     + _rows(
@@ -100,6 +107,8 @@ ROWS: tuple[Row, ...] = tuple(
         RECORD_ONLY,
         (
             "self_demotion_stop",
+            # READ 2026-11-17: own_words_link never refuses; it leaves text for the next message.
+            "own_words_link",
             "his_standing_verdict",
             "close_reach",
             "compaction_reach",
