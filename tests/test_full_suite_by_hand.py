@@ -161,6 +161,50 @@ def test_the_refusal_hands_over_the_tests_for_what_changed(tmp_path, monkeypatch
     assert "pytest tests/test_a.py tests/test_b.py -q" in reason
 
 
+def test_a_long_list_is_cut_to_twelve_and_says_how_many_were_left_out(tmp_path, monkeypatch):
+    # 2026-11-17: on a dirty tree the refusal named about 250 test files, so its remedy was the whole suite
+    # typed out. The list is bounded; the count left out is stated so the cut is not silent.
+    import divineos.core.full_suite_by_hand as fs
+
+    names = [f"tests/test_n{i:02d}.py" for i in range(40)]
+    monkeypatch.setattr(fs, "changed_tests", lambda repo: names)
+    reason = decide("pytest tests/ -q", repo=tmp_path)
+    assert "tests/test_n11.py" in reason and "tests/test_n12.py" not in reason
+    assert "28 more" in reason
+
+
+def test_a_short_list_is_named_whole_and_says_nothing_about_more(tmp_path, monkeypatch):
+    import divineos.core.full_suite_by_hand as fs
+
+    monkeypatch.setattr(fs, "changed_tests", lambda repo: ["tests/test_a.py", "tests/test_b.py"])
+    assert "more" not in decide("pytest tests/ -q", repo=tmp_path).split("-q", 1)[1]
+
+
+def test_what_is_uncommitted_comes_before_the_branch_history(tmp_path):
+    # The real finder against a real repo, not a patched list: the file I touched just now leads.
+    import subprocess
+
+    import divineos.core.full_suite_by_hand as fs
+
+    def git(*args):
+        subprocess.run(["git", "-C", str(tmp_path), *args], check=True, capture_output=True)
+
+    git("init", "-q", "-b", "main")
+    git("config", "user.email", "a@b.c")
+    git("config", "user.name", "t")
+    (tmp_path / "tests").mkdir()
+    (tmp_path / "tests" / "test_old.py").write_text("", encoding="utf-8")
+    git("add", ".")
+    git("commit", "-q", "-m", "old")
+    git("update-ref", "refs/remotes/origin/main", "HEAD")
+    (tmp_path / "tests" / "test_branch.py").write_text("", encoding="utf-8")
+    git("add", ".")
+    git("commit", "-q", "-m", "branch")
+    (tmp_path / "tests" / "test_fresh.py").write_text("", encoding="utf-8")
+    found = fs.changed_tests(tmp_path)
+    assert found.index("tests/test_fresh.py") < found.index("tests/test_branch.py")
+
+
 def test_with_nothing_mapped_it_says_so_rather_than_an_empty_command(tmp_path, monkeypatch):
     import divineos.core.full_suite_by_hand as fs
 

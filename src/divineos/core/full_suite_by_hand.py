@@ -236,13 +236,19 @@ def _cd_target(segment: str) -> str | None:
     return tokens[1] if len(tokens) > 1 else "~"
 
 
+_MOST_NAMED = 12
+
+
 def changed_tests(repo: Path) -> list[str]:
     """Test files for what changed against main, via the targeted-test map."""
     from divineos.hooks.targeted_tests import find_target_tests
 
     try:
+        # Nearest first: what I touched just now leads, the branch's whole history comes last, so a cut list
+        # keeps the files most likely to be mine (2026-11-17).
+        # New files are not in either diff until they are committed.
         out = subprocess.run(
-            ["git", "-C", str(repo), "diff", "--name-only", "origin/main...HEAD"],
+            ["git", "-C", str(repo), "ls-files", "--others", "--exclude-standard"],
             capture_output=True,
             text=True,
             timeout=20,
@@ -253,9 +259,8 @@ def changed_tests(repo: Path) -> list[str]:
             text=True,
             timeout=20,
         ).stdout.split()
-        # New files are not in either diff until they are committed.
         out += subprocess.run(
-            ["git", "-C", str(repo), "ls-files", "--others", "--exclude-standard"],
+            ["git", "-C", str(repo), "diff", "--name-only", "origin/main...HEAD"],
             capture_output=True,
             text=True,
             timeout=20,
@@ -324,12 +329,21 @@ def decide(command: str, repo: Path | None = None) -> str | None:
     if not hit:
         return None
     tests = changed_tests(repo) if repo is not None else []
+    # On a dirty tree this was about 250 names, so the remedy was the whole suite typed out (2026-11-17).
+    left_out = max(0, len(tests) - _MOST_NAMED)
+    tests = tests[:_MOST_NAMED]
     # Tannen, 2026-10-04: after a cd these paths would read from the wrong
     # place, so name where they are written from.
     instead = (
         "Run the tests for what you changed, from the repository root:\n    pytest "
         + " ".join(tests)
         + " -q"
+        + (
+            f"\n({left_out} more changed on this branch; `git diff --name-only` lists them."
+            " Name the ones for the files you touched.)"
+            if left_out
+            else ""
+        )
         if tests
         else "No changed file maps to a test file here. Name the test files you mean."
     )
