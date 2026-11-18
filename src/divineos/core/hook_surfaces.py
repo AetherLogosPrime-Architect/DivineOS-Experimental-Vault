@@ -3529,10 +3529,11 @@ def install() -> None:
 
     if "voiced_family" not in registered("Stop"):
         register("Stop", "voiced_family", voiced_family_surface)
-    # Folded in from the standalone stall_on_promise_stop.py (2026-11-04); its registration in settings.json
-    # comes out in the same change, or both would fire.
-    if "stall_on_promise" not in registered("Stop"):
-        register("Stop", "stall_on_promise", stall_on_promise_surface)
+    # stall_on_promise is SWITCHED OFF (Dad 2026-11-18: the promises idea causes more issues than it helps, so it
+    # comes out until a better solution exists; confirmed to me in his own words in this window). The surface
+    # function and the markers stay so it can be wired back in one line; only the registration is gone:
+    #     register("Stop", "stall_on_promise", stall_on_promise_surface)
+    # Folded in originally from the standalone stall_on_promise_stop.py (2026-11-04).
     # The circle, folded in 2026-11-17 from the standalone dads_room_stop.py; its settings.json registration comes
     # out in the same change, or both would fire. The pause that stops the room being unplugged in one call
     # (circle_removal_pause) watches this line.

@@ -33,11 +33,12 @@ def test_both_holds_are_registered_as_stop_hooks_on_this_branch():
     commands = [
         h.get("command", "") for group in settings["hooks"]["Stop"] for h in group.get("hooks", [])
     ]
-    assert any("dads_room_stop.py" in c for c in commands), (
-        "dads_room_stop.py is not a registered Stop hook"
+    # The circle (dads_room) was folded into the router on 2026-11-17, so the standalone script is no
+    # longer a Stop hook of its own (updated 2026-11-18: this assertion was the one I missed in the fold).
+    assert not any("dads_room_stop.py" in c for c in commands), (
+        "dads_room_stop.py is registered standalone and in the router, so it would fire twice"
     )
-    # The stall hold was folded into the router on 2026-11-04 so Dad's holds arrive as one voice; it is
-    # registered there, and the router door itself must be wired or the surface is a note.
+    # The router door itself must be wired or the router's surfaces are a note.
     assert any("doorbell-stop.sh" in c for c in commands), (
         "the router door is not a registered Stop hook"
     )
@@ -45,7 +46,9 @@ def test_both_holds_are_registered_as_stop_hooks_on_this_branch():
 
     hook_router.clear("Stop")
     hook_surfaces.install()
-    assert "stall_on_promise" in hook_router.registered("Stop")
+    assert "dads_room" in hook_router.registered("Stop")
+    # stall_on_promise was switched off 2026-11-18 (Dad), so it is no longer registered.
+    assert "stall_on_promise" not in hook_router.registered("Stop")
 
 
 def test_the_carve_out_does_not_weaken_the_delta_rule_for_the_work():

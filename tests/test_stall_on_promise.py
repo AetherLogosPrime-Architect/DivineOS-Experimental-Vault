@@ -390,7 +390,9 @@ def test_the_hold_runs_inside_the_router_and_is_not_also_wired_standalone():
 
     hook_router.clear("Stop")
     hook_surfaces.install()
-    assert "stall_on_promise" in hook_router.registered("Stop")
+    # Switched off 2026-11-18 (Dad): the surface stays defined, the registration is gone.
+    assert "stall_on_promise" not in hook_router.registered("Stop")
+    assert callable(hook_surfaces.stall_on_promise_surface)
 
 
 def test_the_reader_can_see_a_hook_that_is_not_wired():
