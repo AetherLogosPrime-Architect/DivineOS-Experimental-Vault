@@ -183,3 +183,111 @@ class TestEntryPoint:
         )
         targeted_tests.main()
         assert capsys.readouterr().out == ""
+
+
+def _project_with_test(tmp_path: Path, body: str) -> Path:
+    """A throwaway project whose edited source file has a matching test; returns the source file's path."""
+    repo = _make_fake_repo(tmp_path)
+    source = repo / "src" / "divineos" / "core" / "widget.py"
+    source.write_text("VALUE = 1\n", encoding="utf-8")
+    (repo / "tests" / "test_widget.py").write_text(body, encoding="utf-8")
+    return source
+
+
+class TestAsyncWake:
+    """The edit-time check runs in the background (asyncRewake) and wakes me only on a failure (2026-11-17).
+
+    Measured that day: the hook took a median 11.6 s against a 10 s timeout, so the harness killed most runs, and
+    its result (JSON on stdout) was thrown away. An async hook's stdout is not delivered; its stderr plus exit 2 is
+    the wake. So: silent and 0 on a pass, the trimmed test tail on stderr and 2 on a failure."""
+
+    def _feed(self, monkeypatch, source: Path) -> None:
+        import json as _json
+        from io import StringIO
+
+        monkeypatch.setattr(
+            "sys.stdin", StringIO(_json.dumps({"tool_input": {"file_path": str(source)}}))
+        )
+
+    def test_a_passing_test_is_silent_and_exits_zero(self, tmp_path, monkeypatch, capsys):
+        from divineos.hooks import targeted_tests
+
+        source = _project_with_test(tmp_path, "def test_ok():\n    assert True\n")
+        self._feed(monkeypatch, source)
+        assert targeted_tests.main() == 0
+        captured = capsys.readouterr()
+        assert captured.out == "" and captured.err == ""
+
+    def test_a_failing_test_wakes_me_with_its_tail_on_stderr(self, tmp_path, monkeypatch, capsys):
+        from divineos.hooks import targeted_tests
+
+        source = _project_with_test(tmp_path, "def test_broken():\n    assert 1 == 2\n")
+        self._feed(monkeypatch, source)
+        assert targeted_tests.main() == 2
+        captured = capsys.readouterr()
+        assert captured.out == ""
+        assert "test_broken" in captured.err and "failed" in captured.err.lower()
+
+    def test_no_matching_test_file_is_silent_and_exits_zero(self, tmp_path, monkeypatch, capsys):
+        from divineos.hooks import targeted_tests
+
+        repo = _make_fake_repo(tmp_path)
+        lonely = repo / "src" / "divineos" / "core" / "lonely.py"
+        lonely.write_text("X = 1\n", encoding="utf-8")
+        self._feed(monkeypatch, lonely)
+        assert targeted_tests.main() == 0
+        assert capsys.readouterr().err == ""
+
+    def test_a_runner_that_cannot_start_stays_fail_open(self, tmp_path, monkeypatch, capsys):
+        import subprocess
+
+        from divineos.hooks import targeted_tests
+
+        source = _project_with_test(tmp_path, "def test_ok():\n    assert True\n")
+        self._feed(monkeypatch, source)
+
+        def boom(*a, **k):
+            raise OSError("no runner")
+
+        monkeypatch.setattr(subprocess, "run", boom)
+        assert targeted_tests.main() == 0
+        assert capsys.readouterr().err == ""
+
+    def test_the_shell_passes_the_exit_code_and_stderr_through(self, tmp_path):
+        """End to end through the real shell: a failing test must come out as exit 2 with the tail on stderr."""
+        import json as _json
+        import subprocess
+
+        from tests._bash_resolver import bash_executable
+
+        source = _project_with_test(tmp_path, "def test_broken():\n    assert 1 == 2\n")
+        script = Path(__file__).resolve().parents[1] / ".claude" / "hooks" / "run-tests.sh"
+        done = subprocess.run(
+            [bash_executable(), str(script)],
+            input=_json.dumps({"tool_input": {"file_path": str(source)}}),
+            capture_output=True,
+            text=True,
+            timeout=120,
+        )
+        assert done.returncode == 2, (done.returncode, done.stdout, done.stderr)
+        assert "test_broken" in done.stderr
+
+    def test_the_settings_entry_is_async_with_room_to_finish(self):
+        import json as _json
+
+        settings = _json.loads(
+            (Path(__file__).resolve().parents[1] / ".claude" / "settings.json").read_text(
+                encoding="utf-8"
+            )
+        )
+        entries = [
+            h
+            for g in settings["hooks"]["PostToolUse"]
+            for h in g["hooks"]
+            if "run-tests.sh" in h["command"]
+        ]
+        assert len(entries) == 1
+        assert entries[0].get("asyncRewake") is True
+        assert (
+            entries[0]["timeout"] >= 90
+        )  # above the runner's own 60 s, so it is never killed mid-report

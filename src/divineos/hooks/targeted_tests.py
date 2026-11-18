@@ -116,11 +116,16 @@ def find_target_tests(file_path: str) -> Path | None:
     return None
 
 
-def _run_pytest(target: Path) -> str:
-    """Invoke pytest on the target, return the (trimmed) combined output.
+#: pytest exit codes that mean "your tests failed" (1) or "the run was interrupted by errors, as a test file that
+#: cannot even be imported" (2). Anything else (usage error, no tests collected, an internal error) is the
+#: runner's own trouble and stays silent, so a broken check never wakes me falsely.
+_FAILED_EXIT_CODES = (1, 2)
 
-    Returns an empty string on any error — fail-open so a broken test
-    runner doesn't block editing.
+
+def _run_pytest(target: Path) -> tuple[int, str]:
+    """Invoke pytest on the target; return (exit code, trimmed combined output).
+
+    Returns (0, "") on any error to start it — fail-open so a broken test runner doesn't block editing.
     """
     try:
         result = subprocess.run(
@@ -139,13 +144,13 @@ def _run_pytest(target: Path) -> str:
             timeout=60,
         )
     except (OSError, subprocess.SubprocessError):
-        return ""
+        return 0, ""
 
     combined = ((result.stdout or "") + (result.stderr or "")).strip()
     if not combined:
-        return ""
+        return result.returncode, ""
     lines = combined.splitlines()
-    return "\n".join(lines[-15:])
+    return result.returncode, "\n".join(lines[-15:])
 
 
 def main() -> int:
@@ -167,9 +172,12 @@ def main() -> int:
     if target is None:
         return 0
 
-    output = _run_pytest(target)
-    if output:
-        json.dump({"additionalContext": output}, sys.stdout)
+    code, output = _run_pytest(target)
+    if code in _FAILED_EXIT_CODES and output:
+        # asyncRewake: this hook runs in the background, its stdout is not delivered, and exit 2 with its stderr is
+        # the wake. A pass says nothing at all.
+        print(output, file=sys.stderr)
+        return 2
 
     return 0
 
