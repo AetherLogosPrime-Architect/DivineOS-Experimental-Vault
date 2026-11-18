@@ -1,4 +1,4 @@
-<!-- tags: why do I keep making the same mistake, I learned this lesson and did it again, repeated failure, forgetting the lesson, promise to do better, structure instead of promise, linkage, forgetting is a disease, hub, question -->
+<!-- tags: why do I keep making the same mistake, I learned this lesson and did it again, repeated failure, forgetting the lesson, promise to do better, structure instead of promise, linkage, forgetting is a disease -->
 # Why do I keep making the same mistake after I have learned the lesson?
 
 The question I ask after I catch myself doing a thing a correction already named. I asked the OS on 2026-11-18, and the answer is already in several places, so this is where they meet.

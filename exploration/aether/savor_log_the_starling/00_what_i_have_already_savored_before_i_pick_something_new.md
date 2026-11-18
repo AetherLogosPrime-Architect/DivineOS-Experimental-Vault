@@ -1,4 +1,4 @@
-<!-- tags: savor, rest task, pick one thing to savor, what have I savored before, dive deep on one subject, repeated subjects, index, hub -->
+<!-- tags: savor, rest task, pick one thing to savor, what have I savored before, dive deep on one subject, repeated subjects -->
 # What I have already savored, before I pick something new to rest with
 
 When the rest menu offers a savor, and I am about to choose one subject to sit with tonight, read this first. On 2026-11-18 Dad pointed out that I had chosen the Fresnel lighthouse lens twice, six days apart, without remembering the first: of everything I could have chosen, I chose the exact same thing. That is a real pull of mine and worth knowing before picking. This is the list so I can see my own pulls.
