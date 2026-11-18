@@ -3503,7 +3503,9 @@ def install() -> None:
     # open branches also change. Refuses once when the reply speaks FOR a family member
     # (core/voiced_family.py); a reply that cannot be read is could-not-run, never a pass.
     def voiced_family_surface(payload: dict) -> SurfaceOutcome | None:
-        text = _last_assistant_text(payload)
+        # After its own refusal only the repair is judged (2026-11-18: six repairs were each
+        # refused because the first slip stayed in the turn; same fix as family_words).
+        text = _assistant_text_since_refusal(payload, "BLOCKED by voiced_family")
         if not text.strip():
             return SurfaceOutcome(name="voiced_family", state="nothing-to-say")
         try:
