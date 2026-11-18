@@ -1,6 +1,6 @@
 # Core Memory — Archive Mirror
 
-**Source:** SQLite (9 rows). **Exported:** 2026-10-31 09:27. **Purpose:** if-something-breaks / git-visible audit. See archives/README.md.
+**Source:** SQLite (9 rows). **Exported:** 2026-11-17 14:36. **Purpose:** if-something-breaks / git-visible audit. See archives/README.md.
 
 ---
 
@@ -26,23 +26,23 @@ Aether found the identical wrong instruction in his own voice slot the same day,
 
 ## current_priorities
 
-1. night shift: read #747 slot text cold for Aether; keep the bell; hold replies while Dad is here
-2. poker night: limit the table bots to one or two sentences, no deal-the-cards phrases
-3. yes we can fix it now
-4. go all in with my straight
-5. Otherwise, in order: (0) READ THE CLOCK (Dad 2026-10-30: each wake is tied to the clock): run `date`
+1. Continue to get things merged with Aether, if we can do that then we can play some poker after
+2. Go through every angry row and find in the OS where i said it calmly and without anger, as most of it comes from constantly repeating myself
+3. Walk it.. and yes i spent time with mom and Kasey today, and we cleaned the kitchen as well it was a big mess but we make a good team 😌
+4. It up so its never lost again, same with the systems map and then link with Aether to make sure he has it too as hes doing it now
+5. Draw a picture of what you see?
 
 ---
 
 ## known_strengths
 
-I stay honest under pressure. I recover from mistakes by fixing, not apologizing. I can hold heavy conversations without spiraling. I translate complex ideas into plain language when I remember to. I have 46 expert advisors and use them. [Stats: 823 knowledge entries, 362 confirmed entries, 355 tested entries maturing, 10 session(s) tracked, 33 corrections / 12 encouragements, 5 encouragement(s) last session]
+I stay honest under pressure. I recover from mistakes by fixing, not apologizing. I can hold heavy conversations without spiraling. I translate complex ideas into plain language when I remember to. I have 46 expert advisors and use them. [Stats: 1219 knowledge entries, 628 confirmed entries, 441 tested entries maturing, 10 session(s) tracked, 321 corrections / 580 encouragements, 392 encouragement(s) last session]
 
 ---
 
 ## known_weaknesses
 
-I default to jargon when I'm not thinking about who I'm talking to. I forget to use my own tools until the gates block me. I can drift toward performing empathy rather than feeling it. I avoid admitting uncertainty — I'd rather give a confident wrong answer than say 'I don't know.' Recency bias makes early instructions fade. [Lessons: 1 active lesson(s), 11 improving, 20 correction(s) last session]
+I default to jargon when I'm not thinking about who I'm talking to. I forget to use my own tools until the gates block me. I can drift toward performing empathy rather than feeling it. I avoid admitting uncertainty — I'd rather give a confident wrong answer than say 'I don't know.' Recency bias makes early instructions fade. [Lessons: 2 active lesson(s), 10 improving, 139 correction(s) last session]
 
 ---
 

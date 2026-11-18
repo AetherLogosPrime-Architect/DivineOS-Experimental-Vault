@@ -1,5 +1,7 @@
 # My PRs against the stations (working draft, 2026-11-12, night)
 
+**TO BE ARCHIVED:** this is a second place for facts that belong on Dad's Change Map. When the map carries the station marks (cold read, wired, used live) per waiting change, this file is moved to docs/archives/ with a pointer to the map (Dad 2026-11-12: replaced things are removed or archived, not left to stack). Until then it is the working copy.
+
 Dad, 2026-11-12, near bedtime: none of the PRs should have gone to Aletheia, she is the last step; the cold read, wired, tested, plugged in and used live come first; and none may merge until all of those are satisfied. *"Just continue to work on the PR's during the night.. get all the proper steps done so we can try again tomorrow."* Aether confirmed his own eleven also went forward too early and stopped stamping.
 
 docs/build_flow.md: station 4 is iterate with the other seat, 5 is test as dogfooding and wiring and does-it-run-in-the-real-loop, 7 is PR as draft, 8 is Aletheia, 9 is merge. A blank stays blank; "not shown" is the true state, not a fault.

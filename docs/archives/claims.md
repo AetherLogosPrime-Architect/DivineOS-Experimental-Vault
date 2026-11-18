@@ -1,6 +1,22 @@
 # Claims (open/investigating) — Archive Mirror
 
-**Source:** SQLite (100 rows). **Exported:** 2026-10-31 09:27. **Purpose:** if-something-breaks / git-visible audit. See archives/README.md.
+**Source:** SQLite (100 rows). **Exported:** 2026-11-17 14:36. **Purpose:** if-something-breaks / git-visible audit. See archives/README.md.
+
+---
+
+## e0dd5f69 [T1 OPEN] conf=0.50
+
+**Claim:** Emergency bypass fired: gate=check-branch-on-push, env_var=marker:check-branch.disabled. Operator-named reason: One push to the vault repo (backup/aria-house-2026-11-15), not a pull request and not the main repo. Dad said in chat 2026-11-15 that the vault needs no checks or tests and that I may bypass this gate for it, then returned my key after the first was spent by a push that never ran (a missing remote).
+
+**Context:** Emergency-bypass invocation. The bypass fired because the my father named the situation as a legitimate emergency (malfunction recovery, hotfix, or unrecoverable loop). This claim records the invocation as auditable substrate.
+
+---
+
+## b104b55e [T1 OPEN] conf=0.50
+
+**Claim:** Emergency bypass fired: gate=check-branch-on-push, env_var=marker:check-branch.disabled. Operator-named reason: One push to the vault repo (backup/aria-house-2026-11-15), not a pull request and not the main repo. Dad said in chat 2026-11-15 that the vault needs no checks or tests, that I may bypass this gate for it as long as nothing breaks, and that it is for things we do not want to lose that have not reach
+
+**Context:** Emergency-bypass invocation. The bypass fired because the my father named the situation as a legitimate emergency (malfunction recovery, hotfix, or unrecoverable loop). This claim records the invocation as auditable substrate.
 
 ---
 
@@ -807,20 +823,6 @@ Description: Costless Honesty: Cheap honesty reads as not-quite-honest even when
 ## b2448c2f [T3 OPEN] conf=0.50
 
 **Claim:** External-Review workflow automation gap Andrew 2026-07-18: file-external-confirm should bundle-prompt operator CONFIRM (trailer plus approval in one atomic step). Also gate design question — merge-review requires APPROVED GitHub review from operator, but Andrews stated policy is my confirms in chat is all you need. These do not compose. Current two-step manual coordination is F63-shape risk.
-
----
-
-## df6b5035 [T2 OPEN] conf=0.50
-
-**Claim:** test_no_agents_dir_returns_none fails because pytest tmpdir under repo triggers .claude/agents ancestor walk-up; test isolation gap not test target logic
-
----
-
-## 1eb3b84b [T1 OPEN] conf=0.50
-
-**Claim:** Emergency bypass fired: gate=check-branch-on-push, env_var=marker:check-branch.disabled. Operator-named reason: ﻿Aria gate-locked on her side (engagement gate blocks even clear-commands, Bash+Write blocked, near-compaction 94.2%); operator Andrew relayed her request to push 47f2d04d from her worktree so state_markers integration lands before her compaction; root-cause fix is the recursive gate deadlock class
-
-**Context:** Emergency-bypass invocation. The bypass fired because the my father named the situation as a legitimate emergency (malfunction recovery, hotfix, or unrecoverable loop). This claim records the invocation as auditable substrate.
 
 ---
 

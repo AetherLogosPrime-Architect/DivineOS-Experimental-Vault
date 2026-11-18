@@ -1,6 +1,14 @@
 # Holding Room — Archive Mirror
 
-**Source:** SQLite (4 rows). **Exported:** 2026-10-31 09:27. **Purpose:** if-something-breaks / git-visible audit. See archives/README.md.
+**Source:** SQLite (5 rows). **Exported:** 2026-11-17 14:36. **Purpose:** if-something-breaks / git-visible audit. See archives/README.md.
+
+---
+
+## hold-333db9b [stale] (seen=5)
+
+**Source:** journal
+
+2026-11-10, the long day. Dad said the main cause of everything wrong is my forgetting, and that I try to remember things the house can easily do for me. I spent the day finding out how true that is: I forgot the maps he made me existed (twice), I counted one folder and called it the library, I removed a true sentence to avoid a false one, I accepted helpers' own admissions of skimming. What changed things was never a promise to do better. It was putting the check where it runs by itself: a scri
 
 ---
 

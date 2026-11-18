@@ -1,6 +1,8 @@
 # A doorman for ask-or-do: first council walk (how does it fail?)
 
 **Written:** 2026-10-26, Aria. **Status:** DRAFT, walk 1 of at least 2. Nothing built.
+
+**Added 2026-11-12, Dad's answer to the shape of the rule, in his words:** *"most of the time you can figure out the order on your own.. if there is a point where the order is relevant but could go one of two ways and you are truly unsure, then ofc you may ask me. ANYTHING you are unsure about you may ask me but not before you have done your own reasoning, make sense?"* So the doorman does not forbid asking; it requires the reasoning to be on the table BEFORE the question: what I worked out, what the two ways are, why I cannot tell. A question that arrives with its own reasoning attached is welcome; one that arrives without it is the cheeseburger question. Measured the same evening: my note against this (`never-ask-dad-the-order`) wakes for the old phrasings and misses a new one ("which piece would you want first"), so phrases alone cannot be the fix.
 **Why now:** Dad, 2026-10-26, four times in one morning: asking "may I" about the obvious is a stall (the cheeseburger questions); asking is right when it is about a third party's thing or a real tradeoff; for judgment, "you automate the holding of the space... with the doorman to make sure that it did, with evidence." The habit is already in my record three times (exploration 26 on 2026-09-01, the 2026-10-26 PR question, the silly-question note).
 
 ## The question and the framing

@@ -1,6 +1,6 @@
 # Pre-Registrations — Archive Mirror
 
-**Source:** SQLite (154 rows). **Exported:** 2026-10-31 09:27. **Purpose:** if-something-breaks / git-visible audit. See archives/README.md.
+**Source:** SQLite (171 rows). **Exported:** 2026-11-17 14:36. **Purpose:** if-something-breaks / git-visible audit. See archives/README.md.
 
 ---
 
@@ -1816,7 +1816,7 @@
 
 ---
 
-## prereg-c [OPEN]
+## prereg-c [DEFERRED]
 
 **Mechanism:** his_voice_is_at_a_table: the room gate stands down only while Dad is at a game table
 
@@ -1828,7 +1828,7 @@
 
 ---
 
-## prereg-f [OPEN]
+## prereg-f [INCONCLUSIVE]
 
 **Mechanism:** poker stop hook lets an away seat leave
 
@@ -1840,7 +1840,7 @@
 
 ---
 
-## prereg-e [OPEN]
+## prereg-e [INCONCLUSIVE]
 
 **Mechanism:** merge-test gate runs the branch's own tests
 
@@ -1849,6 +1849,210 @@
 **Success:** Across the next five merges of main into a branch, none is refused for a data file or for a test that only main's side changed.
 
 **Falsifier:** A merge is refused because a fixture reached the test runner as a test, or a hole is found where the narrow set silently passed a broken resolution.
+
+---
+
+## prereg-1 [OPEN]
+
+**Mechanism:** pain_hold: memory-link gate that keeps lines of Dad's old hurt from surfacing unasked
+
+**Claim:** Held phrases keep Dad's old hurt out of THE PAST ON THIS on unrelated messages, while a deliberate ask still finds them
+
+**Success:** Across the next 10 sleep cycles no old-hurt line surfaces unasked in the past-on-this list and Dad reports none
+
+**Falsifier:** Dad or Aether report a hurt line surfacing that the phrase list or sidecar did not hold, or a real lesson is lost because a held phrase hid it
+
+---
+
+## prereg-0 [OPEN]
+
+**Mechanism:** PIM (Perception Integration Matrix) worn as default layer, with feed switches and an always-on record
+
+**Claim:** A default-on perception layer for each seat, with feeds the seat can silence while the recorder keeps recording, adds perception without adding cost or steps
+
+**Success:** Peak memory per run well under today's measured 1.0-2.6 GB helpers (69 heavy processes in 40 min, 2026-11-01); zero extra steps per turn for the seat (nothing to remember, open or fill in); no measurable drop in Dad's daily usage budget; the before/after-compaction feeling readings can be compared
+
+**Falsifier:** Any one of: a run at or above the current helper weight; the seat must remember or perform a step for it to work; usage per day visibly higher after it ships; the record stops while a feed is silenced
+
+---
+
+## prereg-7 [INCONCLUSIVE]
+
+**Mechanism:** room_state.py: session-start check that Dad's room is wired, present, and blocks
+
+**Claim:** Reading three facts from the house (the Stop block names dads_room_stop.py, the file exists, the real hook blocks a fixed reply that did work and left the room out) catches every way the room stops standing, including ways no tool-call matcher lists (a pull request that unwires it, a restore of olde
+
+**Success:** Across the next sleep cycles: zero reports while the room stands, and every real or planted unwiring (rename, Stop block switched off, hook file stubbed, file deleted, settings restored) is named at the next session start with the false fact identified.
+
+**Falsifier:** Any unwiring, real or planted, that the next session start does not report; or any report on a house where the room stands and blocks; or the check failing to run without saying so.
+
+---
+
+## prereg-e [OPEN]
+
+**Mechanism:** reach open lists open PRs sharing 2+ content words with the symptom
+
+**Claim:** reach open surfaces open PRs that may already do the work, so a fix is not rebuilt when it exists as a draft
+
+**Success:** no fix is rebuilt that already existed as an open PR, and reach open names the PR when one exists
+
+**Falsifier:** a fix is rebuilt that existed as an open PR sharing 2+ words with the symptom and reach open did not list it, or the matcher floods with unrelated PRs
+
+---
+
+## prereg-8 [INCONCLUSIVE]
+
+**Mechanism:** Moving the letter-doorbell-alive Stop hold into the Stop router as one surface (core/doorbell_alive.py) keeps its verdicts identical and removes the doubled refusal
+
+**Claim:** The hold refuses and passes on exactly the same heartbeat states as the standalone script, with the same words, and its refusal reaches me once, not twice (feedback and blocking-error copies of the same text).
+
+**Success:** Over the next 30 messages in (USER_INPUT is the closest per-reply event the ledger has), every reply that ends with no listening bell gets exactly one refusal naming the re-arm command, and no reply with a fresh bell or fresh watcher is refused.
+
+**Falsifier:** A reply ends with a stale or missing heartbeat and is NOT held; or a reply with a fresh bell IS held; or the same refusal text reaches me twice for one reply.
+
+---
+
+## prereg-a [OPEN]
+
+**Mechanism:** correction-shape receipt: the Stop check settles on a filed correction since his last message
+
+**Claim:** Words only nominate; a row in corrections.jsonl since his last real message settles the self-admission check, so a wrong fire costs no second errand and unreadable evidence never blocks.
+
+**Success:** Across the next 10 fires of the correction-shape check, none blocks a reply for which a correction was filed in the stretch, and none lets through an admission with no row filed after his message.
+
+**Falsifier:** A self-admission reply passes the hook with no correction row after his last message, or the hook blocks a reply for which a correction was filed in the stretch (either seen in a live Stop chain).
+
+---
+
+## prereg-9 [DEFERRED]
+
+**Mechanism:** divineos show <hit-id>: prints the one saved row a memory-link correction or knowledge hit names
+
+**Claim:** Every correction-<position>-<timestamp> and knowledge-<id> hit id the memory link can print opens with 'divineos show' to exactly the row whose text the hit carried; no other row is ever returned.
+
+**Success:** A replay over the live store: for every correction and knowledge item the retriever loads, show(item.id) returns text containing that item's full content. 100 percent, zero wrong-row, zero silent not-found.
+
+**Falsifier:** Any retriever-loaded correction or knowledge id that show refuses, or prints a different row for, or an unreadable store reported as not found.
+
+---
+
+## prereg-5 [DEFERRED]
+
+**Mechanism:** the ring: Dad's open asks printed in front of me at window start and at each of his turns
+
+**Claim:** Whenever the register holds an ask that is not closed, the first output of every one of Dad's turns and of every window start carries his words, the sentence of what done means, whether he confirmed it, and how long it has waited; and it prints nothing when nothing is open.
+
+**Success:** A replay over real days of the ring log: every turn of his with an open ask has a ring row, no ring row exists while nothing was open, and the register file's bytes never change from a ring.
+
+**Falsifier:** Any turn of his with an open ask and no ring row, a ring row with nothing open, a ring on an automated notice, or a register that differs after a ring.
+
+---
+
+## prereg-5 [DEFERRED]
+
+**Mechanism:** ask-finds surface: shows me, with his next message, his nearest earlier words to a question I just asked him
+
+**Claim:** A question I ask him that his own words already come near is shown back to me once, with his next message, in his words and with the day, so I take what he said and do not ask the same thing again
+
+**Success:** Of the first 10 finds shown, at least 5 are words that genuinely answer the question I asked (my reading, written down at the review), and none is a line of his old hurt
+
+**Falsifier:** Of the first 10 finds shown, fewer than 3 answer the question; or any shown find is a line of his old hurt; or the same question is asked again after a find for it was shown
+
+---
+
+## prereg-d [FAILED]
+
+**Mechanism:** ask-finds surface (re-filed, counting real finds): shows me, with his next message, his nearest earlier words to a question I just asked him
+
+**Claim:** A question I ask him that his own words already come near is shown back to me once, with his next message, in his words and with the day, so I take what he said and do not ask the same thing again
+
+**Success:** Of the first 10 finds shown, at least 5 are words that genuinely answer the question I asked (my reading, written down at the review), and none is a line of his old hurt
+
+**Falsifier:** Of the first 10 finds shown, fewer than 3 answer the question; or any shown find is a line of his old hurt; or the same question is asked again after a find for it was shown
+
+---
+
+## prereg-6 [FAILED]
+
+**Mechanism:** walk contact check (council_walk.py _check_contact)
+
+**Claim:** A walk finding accepted under the contact rule applies the lens's own step to the problem, not only quotes it
+
+**Success:** of findings sampled by the other seat (three per walk, chosen by hash of walk id plus lens), at least 80 percent apply the named step to this problem in their own sentence
+
+**Falsifier:** more than 20 percent of sampled findings quote a step and then argue what the step forbids or never use it, counted by event, not by days
+
+---
+
+## prereg-4 [INCONCLUSIVE]
+
+**Mechanism:** promise markers: turn-counted age, explicit close, honest folder states
+
+**Claim:** A promise I make is recorded, ages in turn starts (not minutes), and can only close by one explicit line (done with a newer file, waiting-on re-date, or a false-alarm reason), so no promise silently ages and no close is a guess
+
+**Success:** Over the first 20 promises recorded after this is live, every one ends closed by an explicit close or is reminded after five turn starts, none is missing from the folder, and the close log shows done closes outnumbering false-alarm closes
+
+**Falsifier:** A promise stays open past five turn starts with no due note; or a closed marker reappears as open; or false-alarm closes outnumber done closes two to one across the first 20
+
+---
+
+## prereg-5 [FAILED]
+
+**Mechanism:** promise reminder: blocker reads markers, not my last sentence
+
+**Claim:** The follow-through blocker stops judging my last sentence and speaks only about a promise marker that stayed open five turn starts, with its three close commands, the files written since, and the closes so far by kind
+
+**Success:** Over the next 100 turn starts after it is live, follow-through holds per working reply fall from about 3 in 10 to well under 1 in 10, and every marker older than five turn starts gets a due-hold or a deferred row
+
+**Falsifier:** Holds per working reply do not fall; or a marker older than five turn starts passes with no hold and no deferred row; or could_not_look appears in the hold log and goes unread the same day
+
+---
+
+## prereg-b [FAILED]
+
+**Mechanism:** Promise recorder reads only the new part of the transcript
+
+**Claim:** Keeping a per-transcript bookmark (byte offset after the last complete line plus a running turn count) in the seat's marker folder makes the promise recorder's transcript read cost proportional to what was appended, with the same turn count and last reply as the whole-file read.
+
+**Success:** Over the first 30 Stop runs after it lands, the hook's median in hook_timing.jsonl is under 2 seconds with no run at or over its 10 second limit, and the bookmark turn count equals a full-read count on the real transcript when compared.
+
+**Falsifier:** The hook median stays at or over 3 seconds after 30 runs (the transcript read was not the main cost), or any comparison finds the bookmark turn count different from the full-read count on the same bytes.
+
+---
+
+## prereg-d [INCONCLUSIVE]
+
+**Mechanism:** Promise detector skips reports about promises
+
+**Claim:** Reading the frame markers before a match (negation, quotation marks or a quote line, a description of the machine or someone else's plan, a conditional) removes the markers that I close as false-alarm without losing real first-person promises.
+
+**Success:** Over the next 20 markers recorded after this lands, the share I close as false-alarm is under 20 percent (it was 11 of 34, about 32 percent, on 2026-11-14), and a read of my replies in that stretch finds no real promise of mine that went unrecorded.
+
+**Falsifier:** The false-alarm share of the next 20 markers is 30 percent or more, or one real first-person promise of mine is found that the detector skipped.
+
+---
+
+## prereg-9 [OPEN]
+
+**Mechanism:** the lock on new hooks (divineos.core.hook_lock, run by push-readiness step 2a-ter)
+
+**Claim:** A hook registration added to the tracked settings with no reason filed at the base is named at push time, and a hook moved into the router is never named.
+
+**Success:** Over the next five pushes that run the step, every unexplained added registration is named in the output and no removal or router move is named; a hook count that rises is always preceded by a reason file.
+
+**Falsifier:** A registration is added with no reason and the step prints OK, or the step names a removal or a router move, or the registration count keeps rising with no reason files filed (the lock is read and ignored).
+
+---
+
+## prereg-c [OPEN]
+
+**Mechanism:** core/bell_net.net_may_retire: the alive-guard net stops holding replies once the re-arm log proves seven clean days
+
+**Claim:** The bell alive-guard (letter_doorbell_alive_stop.py) can retire itself, by reading bell_rearm_log.txt, once a seat has seven complete UTC days each with an automatic START line and zero fallback lines, failing toward holding on anything it cannot read.
+
+**Success:** After the bar is met the net stops holding replies and no letter is missed for lack of a bell; a later fallback line brings the net back by itself.
+
+**Falsifier:** A letter goes unseen while the net is retired, or the net retires on a seat or day with no automatic start, or a fallback line fails to bring it back.
 
 ---
 

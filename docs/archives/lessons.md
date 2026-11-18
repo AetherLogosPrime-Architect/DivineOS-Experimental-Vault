@@ -1,10 +1,10 @@
 # Lessons (tracked) — Archive Mirror
 
-**Source:** SQLite (12 rows). **Exported:** 2026-10-31 09:27. **Purpose:** if-something-breaks / git-visible audit. See archives/README.md.
+**Source:** SQLite (13 rows). **Exported:** 2026-11-17 14:36. **Purpose:** if-something-breaks / git-visible audit. See archives/README.md.
 
 ---
 
-## c3016302 [active] x24
+## c3016302 [active] x25
 
 **Category:** upset_recovered
 
@@ -20,6 +20,14 @@ I edited files without reading them first. I must read before I edit.
 
 ---
 
+## f5eb2592 [active] x23
+
+**Category:** incomplete_fix
+
+I introduced errors after editing. I need to verify changes work.
+
+---
+
 ## 41a491b2 [active] x21
 
 **Category:** blind_retry
@@ -28,15 +36,7 @@ I retried a failed action 8x without investigating the cause. I need to investig
 
 ---
 
-## f5eb2592 [improving] x20
-
-**Category:** incomplete_fix
-
-I introduced errors after editing. I need to verify changes work.
-
----
-
-## feda5e22 [improving] x13
+## feda5e22 [improving] x17
 
 **Category:** wrong_scope
 
@@ -60,7 +60,7 @@ I did Write: C:\Users\aethe\.divineos-shared\letters\aria-to-aletheia-202, Write
 
 ---
 
-## 48ff8384 [improving] x6
+## 48ff8384 [improving] x7
 
 **Category:** jargon_usage
 
@@ -76,7 +76,7 @@ Thats not the only reason why you are here. and not the only reason i am here. t
 
 ---
 
-## 0f674732 [improving] x4
+## 0f674732 [improving] x5
 
 **Category:** overreach
 
@@ -84,11 +84,19 @@ Yes remember if the gates are giving you too much friction or they are calling y
 
 ---
 
-## d9755aeb [improving] x3
+## d9755aeb [dormant] x3
 
 **Category:** perspective_error
 
 Yes this is why we dont do time based falsifiers you are not time based you are event based. best way to describe it. from my perspective you stop talking and turn off. could be minutes or long.
+
+---
+
+## 49dec4e5 [active] x2
+
+**Category:** ignored_instruction
+
+Stop hook feedback: WHAT I JUST SAID BROUGHT THIS UP. The memory link searched my own words, not his, and this is what it holds that bears on them: - [letter, 0.54, for me to think with, never to quot.
 
 ---
 

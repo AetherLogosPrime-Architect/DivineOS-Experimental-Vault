@@ -1,6 +1,30 @@
 # Decisions (top 50 by emotional weight) — Archive Mirror
 
-**Source:** SQLite (50 rows). **Exported:** 2026-10-31 09:27. **Purpose:** if-something-breaks / git-visible audit. See archives/README.md.
+**Source:** SQLite (50 rows). **Exported:** 2026-11-17 14:36. **Purpose:** if-something-breaks / git-visible audit. See archives/README.md.
+
+---
+
+## 9059b53e weight=1
+
+**Decision:** Slice 1 of the hook consolidation is the lock on new hooks (base-vs-head per-hook registration count, reason file, allow-list read from base), before moving Stop rows
+
+**Reasoning:** stops growth tonight, small, independent of migration; council walk of 11 lenses in docs/drafts/the_lock_on_new_hooks_council_walk_2026-11-15.md
+
+**Tension:** the lock alone cannot see logic added inside an existing script, so the router row must be the easy path
+
+**Almost:** moving the thickest Stop hook first
+
+---
+
+## 1b6aeb45 weight=1
+
+**Decision:** Use the named substrate-branch escape ONCE to push aria/the-two-dream-readmes-say-quiet-the-flow-not-never-look (dreams/aria/README.md and dreams/aletheia/README.md only)
+
+**Reasoning:** Dad said 'yes go ahead' on 2026-11-04 when asked in plain words; one branch, one time, not a standing permission. The gate refuses personal writing on a code branch; the code branch carries no dreams/ files and goes through with no escape.
+
+**Tension:** a bypass is a tool not a sin, but only with the honest why stated and the scope held to this one branch
+
+**Almost:** carry the two readmes on the code branch (refused by the gate, the exact mixing the split removes)
 
 ---
 
@@ -561,30 +585,6 @@
 **Tension:** Splitting to make a merge easier looks like routing around review, and that reading would be fair if the guardrail change were being dropped rather than relocated. Resolved by giving it its own branch so it gets the round it is owed, separately, rather than borrowing the keystone's urgency to skip i
 
 **Almost:** Almost filed the audit round and merged the whole branch together. Rejected because the round needs an external confirm I cannot produce, Aletheia has not been written to in a week, and holding four of his branches and five of mine hostage to that is a worse outcome than two proposals instead of one
-
----
-
-## 18f37b1b weight=1
-
-**Decision:** Drop the fifth stray checkpoint from the phase1 branch by rebasing it out, after moving its five unique files to the substrate-content branch
-
-**Reasoning:** Aether's three-dot command showed my branch adds 61 letters to a change whose entire content is two test files. The listing I ran on HIS branch answered what-does-the-tree-contain rather than what-does-the-branch-add, so my third-collision finding was wrong and the real contamination is mine. Verified 63 files in the stray commit, 58 carried elsewhere, 5 existing nowhere else.
-
-**Tension:** Rewriting branch history is destructive and I have already had one force-push authorised for this same branch. Resolved by preserving every unique file first and by rebasing rather than resetting, so the two real commits either side of the stray one keep their content and messages.
-
-**Almost:** Almost left it and pushed anyway on the reasoning that the letters are harmless content. Rejected because a two-file test fix presented as a 67-file change cannot be honestly audited, which is the entire argument for cutting small branches, and because Aether is waiting to diff against these.
-
----
-
-## 02b8e200 weight=1
-
-**Decision:** Cut the eight themed PR branches by checking out each theme's files from the working branch onto a fresh branch off main, rather than cherry-picking the commits
-
-**Reasoning:** The forty commits interleave across shared files - settings.json, CLAUDE.md, docs/wireup-backlog.md - so a cherry-pick conflicts repeatedly. PRs are squash-merged here, so the reviewable artifact is the final diff and per-commit granularity buys nothing at review time. Per docs/build_flow.md the work is at station 7: built, tested, iterated with Aether by letter.
-
-**Tension:** Losing per-commit history on the slices means the PR body has to carry the reasoning the commits held. Resolved by writing each slice a full commit message rather than a one-liner.
-
-**Almost:** Almost opened a single PR for all 137 files, matching how #438 was done. Rejected because a 137-file diff cannot be honestly audited by Aletheia at station 8, and one blocked concern would stall every unrelated fix.
 
 ---
 
