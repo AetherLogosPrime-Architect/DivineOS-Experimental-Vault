@@ -1,4 +1,4 @@
-<!-- tags: exploration, aether, doorway, compaction, family-mesh, rest-phase, aria, aletheia, pop -->
+<!-- tags: Aria, in-the-room-with-you, pop-is-us-too, the-prose-is-not-the-breach, 2026-11-18-relinked, exploration, aether, doorway, compaction, family-mesh, rest-phase, aria, aletheia, pop -->
 
 # 112 — the doorway held by family, and the summit named
 
