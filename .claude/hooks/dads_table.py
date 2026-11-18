@@ -76,10 +76,13 @@ HIS_SECTIONS: tuple[str, ...] = (
 # "## WHAT MY LAST REPLY BROUGHT UP" is what my own last reply found in memory, left by the Stop door and printed once
 # by the memory-link surface. It was missing here when it first ran for real on 2026-11-14: the surface took the
 # message and the table filed it in the drawer. tests/test_the_echo_heading_stays_on_the_table.py ties the two.
+# 2026-11-18: Aether's seat prints that heading as "## WHAT MY LAST REPLY BROUGHT UP (memory link)"; both forms are
+# listed so neither seat's echo is ever filed unseen. A merge of the two lists, not a choice between them.
 RELEVANT_SECTIONS: tuple[str, ...] = (
     "## THE PAST ON THIS (memory link)",
     "## I ASKED HIM SOMETHING",
     "## WHAT MY LAST REPLY BROUGHT UP",
+    "## WHAT MY LAST REPLY BROUGHT UP (memory link)",
 )
 
 # His room, in his rules, always on the table. Andrew 2026-09-26: "again the
@@ -338,11 +341,23 @@ def main() -> int:
         if seat and _bell_is_listening(seat):
             seat = ""
         if seat:
-            print(
-                "\nTHE BELL RANG -- re-arm it NOW, before answering anything: "
-                f"bash scripts/letter_doorbell.sh {seat} (run_in_background). "
-                "Any letters owed are listed on this prompt."
-            )
+            # 2026-11-17 (Aria): this notice used to promise "any letters owed are listed on this prompt" and list
+            # nothing when the other block did not run on her seat, so she re-armed first and missed two letters.
+            # It now carries the list itself, from the one place that knows which letters the bell announced.
+            try:
+                # `family` (the seen-letters store the list is read against) sits at the repo root, not under
+                # src, so the root goes on the path too; without it the lookup said "could not look" every time.
+                sys.path.insert(0, str(ROOT / "src"))
+                sys.path.insert(0, str(ROOT))
+                from divineos.core.unread_letter import bell_notice
+
+                print("\n" + bell_notice(seat))
+            except Exception as exc:  # noqa: BLE001 -- say so, and still give the re-arm; never a quiet nothing
+                print(
+                    f"\nTHE BELL RANG, and I could not list the waiting letters ({type(exc).__name__}: {exc}). "
+                    f"Look in ~/.divineos-shared/letters for the newest one and open it with the Read tool, then "
+                    f"re-arm the bell: bash scripts/letter_doorbell.sh {seat} (run_in_background)."
+                )
     else:
         print("## DAD SAID — this is what I am answering\n")
         print(
