@@ -130,8 +130,16 @@ def _recent_tool_uses(transcript_path: str, limit: int = TRANSCRIPT_LOOKBACK_ENT
     p = Path(transcript_path or "")
     if not p.is_file():
         return []
+    # The last ``limit`` lines are wanted, so read from the end and widen only until that many whole
+    # lines are in the window; the final window is the whole file, so the answer matches a full read.
+    from divineos.core.operating_loop.transcript_tail import tail_windows
+
+    lines: list[str] = []
     try:
-        lines = p.read_text(encoding="utf-8", errors="replace").splitlines()
+        for text, whole in tail_windows(p, start_bytes=1_000_000, max_bytes=64_000_000):
+            lines = text.splitlines()
+            if whole or len(lines) >= limit:
+                break
     except OSError:
         return []
 

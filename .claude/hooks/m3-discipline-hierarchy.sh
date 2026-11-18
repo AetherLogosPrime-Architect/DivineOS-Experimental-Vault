@@ -56,25 +56,12 @@ if not transcript_path or not os.path.exists(transcript_path):
     sys.exit(0)
 
 # Last user message — the build-request signal.
-last_user = ''
+# Read from the tail of the transcript, not the whole file (2026-11-15, walk-ec79ce5ec283): the old forward
+# scan read every line of a 200 MB file on every Edit, Write and Bash. Same answer, tail cost.
 try:
-    with open(transcript_path, 'r', encoding='utf-8', errors='replace') as f:
-        for line in f:
-            try:
-                entry = json.loads(line)
-            except Exception:
-                continue
-            if entry.get('type') != 'user':
-                continue
-            content = (entry.get('message') or {}).get('content', [])
-            if isinstance(content, list):
-                parts = [c.get('text', '') for c in content
-                         if isinstance(c, dict) and c.get('type') == 'text']
-                if parts:
-                    last_user = '\n'.join(parts)
-            elif isinstance(content, str):
-                last_user = content
-except (OSError, ValueError):
+    from divineos.core.operating_loop.transcript_tail import last_user_text
+    last_user = last_user_text(transcript_path)
+except Exception:
     sys.exit(0)
 
 if not last_user.strip():

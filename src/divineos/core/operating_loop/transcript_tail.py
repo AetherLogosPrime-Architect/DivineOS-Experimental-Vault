@@ -116,6 +116,51 @@ def tail_windows(path: str | Path, *, start_bytes: int, max_bytes: int):
     yield path.read_text(encoding="utf-8", errors="replace"), True
 
 
+def _user_text_of(entry: dict) -> str | None:
+    """The text a user entry carries, or None when it does not carry any (so it must not count as "last").
+
+    Kept exactly as m3-discipline-hierarchy.sh read it before 2026-11-15: a list of blocks joins its text parts
+    and counts only when it has at least one; a string counts even when empty; any other type is skipped.
+    """
+    if entry.get("type") != "user":
+        return None
+    content = (entry.get("message") or {}).get("content", [])
+    if isinstance(content, list):
+        parts = [
+            c.get("text", "") for c in content if isinstance(c, dict) and c.get("type") == "text"
+        ]
+        return "\n".join(parts) if parts else None
+    if isinstance(content, str):
+        return content
+    return None
+
+
+def last_user_text(
+    path: str | Path, *, start_bytes: int = 1024 * 1024, max_bytes: int = 64 * 1024 * 1024
+) -> str:
+    """The last thing a user said, read from the tail and widened only until it is found.
+
+    Same answer as scanning the whole file forward and keeping the last one (the hook's old way), at the cost of
+    the tail: ``tail_windows`` ends on the whole file, so a transcript with no user text at all still answers "".
+    A missing or unreadable file answers "", as the old scan did when it exited quietly.
+    """
+    try:
+        for text, _whole in tail_windows(path, start_bytes=start_bytes, max_bytes=max_bytes):
+            for line in reversed(text.splitlines()):
+                try:
+                    entry = json.loads(line)
+                except ValueError:
+                    continue
+                if not isinstance(entry, dict):
+                    continue
+                found = _user_text_of(entry)
+                if found is not None:
+                    return found
+    except _READ_ERRORS:
+        return ""
+    return ""
+
+
 def read_tail_records(
     transcript_path: str | Path,
     *,
