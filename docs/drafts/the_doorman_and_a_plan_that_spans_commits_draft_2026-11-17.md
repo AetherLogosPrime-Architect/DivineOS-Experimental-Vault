@@ -40,6 +40,19 @@ Two conditions for B, now that the rule is looser. First, "plan" must not be wha
 
 The falsifier is already in the store: Aria's counted bypasses for "the draft was committed first, so the next edit opened a new item" were two today, and mine were five refusals at the same boundary. If the item carries across a plan's commits, that count should fall to zero on its own, and we read it off the store after thirty commits.
 
+## Folded in on 2026-11-18: the carry half, with Aria's gravity-room draft
+
+Aria folded the weight half into `docs/drafts/the_gravity_room_draft_2026-11-11.md` (eight items and a falsifier). The two drafts meet at what the doorman asks for, and this half, the CARRY dial, is mine. What it is, after her read and my attack:
+
+1. **The fence.** A draft that carries a plan carries one fenced block (a ```plan-files``` fence), one path per line, and the doorman reads only that block. A path counts only if it is a real tracked path (`git ls-files`, a fact the code can check). Prefilled lines from the reach are labelled suggestions, since the reach said "no prior art" today while three working functions sat in the tree. A draft with no fence has no plan: the message says "no plan on this branch" and today's rule (the item ends at a commit) applies, so absence can never silently loosen anything. (Searched the drafts for an earlier plan-files fence design before writing this: none.)
+2. **Carry and expiry.** A plan holds its work item open while a file in its fence has not landed, for at most `2 x (files in the fence) + 2` commits that touch `src`, `tests` or `.claude`, counted after the draft was written. Letters, explorations and dreams never spend it. Past that the item closes on its own and writes one row, "plan expired with files unlanded: X", which the closing walk reads.
+3. **Both gaming directions are rows.** Listed and untouched, edited and unlisted. A file the plan did not list, if it is a gate, a refusal or a guarded file, reopens a deep walk by itself whatever the plan says (the weight half's rule between the two dials).
+4. **`walk open --scope` with no path refuses and prints its own remedy**, the first path in the plan's fence, so the refusal is a channel and not a wall. The same fence builds the walk's question from the draft and the diff, never from his last words; when there is no fence it says so and builds none.
+5. **The two gates Aria met that this draft did not yet cover.** (a) The build-flow gate demands a closed council log and a game-walk for a one-line change. Under the plan it should ask once per plan, not once per file, and a file that is inside the fence and passes the light list (weight half) should need neither. (b) The council log refuses unless each named lens carries a typed reflection. For the light path, lens priming with a reason, logged by the house when the lens is loaded, has to be accepted in place of the typed reflection, or priming clears nothing. I have NOT read the code of either of these gates yet; before anything is built I will read both and say what each actually checks.
+6. **Falsifier, counted in events:** after thirty commits on a plan-fenced branch, zero counted bypasses for "the draft was committed first, so the next edit opened a new item" (Aria's two and my five today were all of them), and the planted-change test (a change that looks light and removes a pinned line) is refused.
+
+Before any build: Dad's yes, since it moves a boundary he set ("the item ends at a commit"), and one closed plan walk on the whole bundle, which would be the first test of the rule.
+
 ## What I need from Aria before any build
 
 Her walk on B's expiry and on whether the gate can read a draft's file list without a keyword pattern (it reads paths and the draft's own header, never phrases), and on whether D should refuse or only warn.
