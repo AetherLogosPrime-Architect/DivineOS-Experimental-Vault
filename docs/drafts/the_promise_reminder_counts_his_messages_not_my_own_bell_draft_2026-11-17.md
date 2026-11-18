@@ -40,6 +40,18 @@ Method: streamed this seat's session transcript (10 days, 552 MB), classified ev
 
 Result: of the stamped turn starts between re-dates, **59% were his and 41% were task-notifications**. Under today's rule all 256 intervals fell due. Under the proposed rule (count only his and scheduled starts) **133 of 256 would have been due and 123 would not**. So the bell clock explains about half of the re-fires, not most: hypothesis A is real but partial. The other half fired after five of HIS messages had passed with the promise still open, which is hypotheses B (the free exit) and C (really blocked), and which the clock fix does not touch. Both changes are needed; neither alone ends the nagging.
 
+## Piece one, scoped (2026-11-18, Dad's yes: "go ahead and fix it", run past Aether)
+
+Only the clock, because Test 0 proved it and nothing else in this draft is yet attacked. Files: `src/divineos/core/promise_markers.py`, `.claude/hooks/promise-reach-detector.sh`, `src/divineos/cli/promise_commands.py` (the help sentence that defines a turn), `tests/test_the_promise_clock_counts_his_turns_not_my_bell.py` (new, written first, red), `tests/test_promise_markers_close_and_age.py` (two old assertions pin the old unit and are changed on purpose). Earlier drafts on this machinery, read first: `the_recorder_reads_only_what_is_new_draft_2026-11-14.md`, `every_close_stamps_its_turn_draft_2026-11-14.md`, `promise_markers_close_and_age_module_draft_2026-11-13.md`.
+
+**The change.** One function, `promise_markers.is_turn_start(record)`: true for the harness stamps `human` and `scheduled`, false for `task_notification`, unknown and unstamped. `turn_index` and the recorder hook's `read_new` lambda both call it, so the transcript count and the live clock cannot disagree. The CLI help stops saying a letter wake counts.
+
+**Why no migration is needed (read in the code, not assumed).** The live clock is incremental: `promise_transcript.read_new` adds turn starts to a bookmark's running total, and `advance_turn_now` adds only the growth since the last Stop. Changing the predicate changes only what is added from now on. Nothing is recounted, so the clock neither freezes nor jumps at the switch. The one place it could is a bookmark reset on the same session (the recount would start from zero in the new unit and sit below the stored total, so `advance_turn_now`'s `max` would hold the clock still until the recount catches up). That is a pre-existing path, rare, and is named here and not fixed.
+
+**The old unit stays visible.** Stored `turn_index` values on open markers are in the old unit and are not rewritten: a marker is simply measured against a clock that now grows more slowly, so at the switch every open promise gets a little more time and none gets less. That is the intended direction.
+
+**Falsifier, counted in events.** After 30 of his messages with the change, if a promise is still re-dated more than twice while the stamps between its re-dates were mostly his, the clock was never the main cause and the remaining half (the free exit) is what to build next. Piece two (the free `waiting-on` exit and `--into-goal`) waits for Aether's attack.
+
 ## What this cannot see, and the falsifier
 
 A promise left open across a long stretch with only task-notification wakes (an autonomous run with no human and no timer) would never come due. That is a real hole and is named, not solved here. Falsifier, counted in events: after 30 of his messages with the change, if the same promise is still re-dated more than twice while its stated blocker has not changed, the clock was not the cause and this comes out.
