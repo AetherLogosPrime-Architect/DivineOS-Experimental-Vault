@@ -475,9 +475,32 @@ def _walk_coverage(paths: tuple[str, ...] | None) -> "Coverage":
     teaches me to discount it.
     """
     try:
-        return coverage_for(paths)
+        covered = coverage_for(paths)
     except Exception as exc:  # noqa: BLE001 -- any failure here is could-not-look
         return Coverage("cannot-check", reason=f"the walk store raised: {exc}")
+    if covered.state != "covered":
+        return covered
+    # THE WEIGHT IS SET BY THE FINISHED CHANGE, NOT BY WHOEVER OPENED THE WALK (Dad 2026-10-28 and 2026-11-11: "a picture
+    # frame is not a wall"). A covering walk with fewer lenses carrying a finding than the floor computed from the whole
+    # diff is partial, and a failure to compute the floor is could-not-check, never a pass (core/walk_dose_floor.py).
+    try:
+        from divineos.core import walk_dose_floor
+
+        too_light = walk_dose_floor.meets_floor(
+            walk_dose_floor.applied_lenses(covered.walk_id),
+            walk_dose_floor.diff_changes(paths or ()),
+        )
+    except Exception as exc:  # noqa: BLE001 -- the floor could not be computed; say so, never pass
+        return Coverage(
+            "cannot-check",
+            walk_id=covered.walk_id,
+            reason=f"the walk weight could not be checked: {exc}",
+        )
+    if too_light:
+        import dataclasses
+
+        return dataclasses.replace(covered, state="partial", reason=too_light)
+    return covered
 
 
 def _lenses_applied(paths: tuple[str, ...] | None) -> int | None:

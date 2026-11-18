@@ -242,7 +242,59 @@ def step_away(his_words: str) -> dict[str, Any]:
 # word from me". Aletheia suggested twenty minutes; he answered "20 minutes isnt much
 # time at all. id say 2 hours to be sure". One number, here, where he can read and
 # change it. Measured from his last REAL message (notices in his seat do not count).
-AWAY_AFTER_SILENCE_SECONDS = 2 * 60 * 60
+# CHANGED TO ONE HOUR (Dad, 2026-11-11: "for one.. 1 hour might be better"), once the quiet was measured from the
+# last reply ANYONE finished and not from his last message alone, so a volley can no longer eat the hour.
+AWAY_AFTER_SILENCE_SECONDS = 60 * 60
+
+# WHEN DID ANYONE LAST FINISH A REPLY (Dad, 2026-11-11, walk-5d9e948c49fc): "silence since when? if you do a 2 hour
+# nonstop volley with Aether and i never get a chance to speak.. then im counted as absent, if it triggered at the end of
+# the last message sent, then it would be more accurate". Absence needs a CHANCE to speak, and the floor is open to him
+# only when nobody else is speaking. The hooks already write a row each time any seat's reply ends (the stop hooks run
+# at the end of every reply, in both windows, and each writes to this one shared file), so the quiet is measured from
+# the later of his last message and that, and nothing new has to be remembered by anyone.
+TIMING_LOG = Path.home() / ".divineos" / "hook_timing.jsonl"
+_TAIL_BYTES = 2_000_000
+
+
+def _timing_log() -> Path:
+    """The record to read, looked up at call time so the shared test setup can point it at a file that does not exist
+    (the same pattern as DIVINEOS_HIS_ASKS_DB): a test that does not set one hears 'nobody has spoken', never the real
+    replies of the live session, which once made ten tests rule that he had just been spoken to."""
+    override = os.environ.get("DIVINEOS_HOOK_TIMING_LOG")
+    return Path(override) if override else TIMING_LOG
+
+
+def _last_reply_ended() -> float | None:
+    """When any seat last finished a reply (seconds since the epoch), or None when none is on record.
+
+    A missing file is none on record. A file that exists and cannot be read RAISES OSError, so the caller says it could
+    not look: could-not-look is never read as quiet, and never as busy either. Only the tail is read, because the file
+    is large and the newest rows are all this needs; the first line of a tail is dropped, since it may be cut in half."""
+    log = _timing_log()
+    if not log.exists():
+        return None
+    size = log.stat().st_size
+    with log.open("rb") as fh:
+        start = max(0, size - _TAIL_BYTES)
+        fh.seek(start)
+        text = fh.read().decode("utf-8", "replace")
+    lines = text.splitlines()[1:] if start else text.splitlines()
+    newest = None
+    for line in lines:
+        # A cheap filter on the one word every stop-hook row carries, and on nothing about spacing: the first version
+        # tested for the spaced form `"phase": "end"`, the shell hooks write it compact, and the reader saw no replies.
+        if "stop" not in line:
+            continue
+        try:
+            row = json.loads(line)
+        except ValueError:
+            continue
+        if row.get("phase") != "end" or "stop" not in str(row.get("id", "")).lower():
+            continue
+        moment = row.get("ts_ms")
+        if isinstance(moment, (int, float)):
+            newest = max(newest or 0.0, moment / 1000.0)
+    return newest
 
 
 def _stepped_away() -> dict[str, Any] | None:
@@ -255,7 +307,7 @@ def _stepped_away() -> dict[str, Any] | None:
 
 
 def _silent_away() -> dict[str, Any] | None:
-    """Away because two hours passed with no word from him.
+    """Away because an hour passed with nothing said by him or by either seat.
 
     Could-not-look is never away: if the time of his last real message cannot be
     read, this says nothing, and the refusal says it could not look. Nothing here
@@ -264,10 +316,15 @@ def _silent_away() -> dict[str, Any] | None:
     latest = _his_latest()
     if latest is None:
         return None
-    filed_at = latest[1]
-    if time.time() - filed_at < AWAY_AFTER_SILENCE_SECONDS:
+    try:
+        replied = _last_reply_ended()
+    except OSError:
+        return None  # could-not-look is never away
+    # The quiet runs from the later of his last real message and the last reply either seat finished.
+    quiet_since = max(latest[1], replied or 0.0)
+    if time.time() - quiet_since < AWAY_AFTER_SILENCE_SECONDS:
         return None
-    return {"his_words": "", "since": filed_at + AWAY_AFTER_SILENCE_SECONDS, "by": "silence"}
+    return {"his_words": "", "since": quiet_since + AWAY_AFTER_SILENCE_SECONDS, "by": "silence"}
 
 
 # THE THIRD WAY TO BE AWAY: THE CLOCK. Dad, 2026-10-12, after a night when nobody said

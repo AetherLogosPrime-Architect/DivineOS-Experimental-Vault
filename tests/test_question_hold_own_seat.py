@@ -68,7 +68,13 @@ def test_the_note_is_not_written_to_the_shared_home():
     src = (Path(__file__).resolve().parents[1] / "src/divineos/core/question_hold.py").read_text(
         encoding="utf-8"
     )
-    assert 'Path.home() / ".divineos"' not in src
+    # ONE named exception, a READ and not a note: the hook-timing file is written by every seat's hooks into this one
+    # shared place by design (_lib.sh: ${HOME}/.divineos/hook_timing.jsonl), and the away-by-silence rule reads it to
+    # learn when ANY seat last finished a reply (walk-5d9e948c49fc). Everything else stays pinned, and the exception
+    # must appear exactly once so it cannot be copied to a second place and quietly become a pattern.
+    exception = 'TIMING_LOG = Path.home() / ".divineos" / "hook_timing.jsonl"'
+    assert src.count(exception) == 1
+    assert 'Path.home() / ".divineos"' not in src.replace(exception, "")
 
 
 # THE SHARED FRIDGE (Dad, 2026-10-01): "seeing what the other was asked is a

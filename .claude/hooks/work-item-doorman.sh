@@ -22,10 +22,38 @@
 
 set -uo pipefail
 
-INPUT="$(cat 2>/dev/null || true)"
-[ -z "$INPUT" ] && exit 0
+# THE DOOR HAS THREE STATES -- allowed, held, and COULD NOT CHECK -- and until 2026-11-11 only two outputs, so it filed
+# the third under the first. With a stale briefing the checker was refused by the CLI (exit 1), this hook read "not 2"
+# as permission, and the door that guards every build was off in complete silence. The checker now says "allow" in its
+# own words, and every way out of this script that is not a held or a said-allow goes through say_unchecked: one plain
+# line to the reader, and a row to ~/.divineos/doorman_unchecked.jsonl so the next sleep is a number (walk-1f4842776480).
+# Open and SAID, never open and silent: a door that blocks every call when its own plumbing breaks gets torn out, and
+# the edit that would repair it would be blocked too.
+GATE_ALLOW_MARKER="work-item-gate: allow"
 
-command -v divineos >/dev/null 2>&1 || exit 0
+say_unchecked() {
+    local why msg dir
+    why="$(printf '%s' "$1" | tr -d '"\\\r\n' | cut -c1-220)"
+    msg="THE BUILD DOOR DID NOT CHECK THIS CALL: ${why}. It was let through UNCHECKED. Nothing here says it was fine."
+    printf '%s\n' "$msg" >&2
+    printf '{"hookSpecificOutput":{"hookEventName":"PreToolUse","additionalContext":"%s"}}\n' "$msg"
+    dir="${HOME:-.}/.divineos"
+    if mkdir -p "$dir" 2>/dev/null; then
+        printf '{"t":%s,"why":"%s"}\n' "$(date +%s)" "$why" >>"$dir/doorman_unchecked.jsonl" 2>/dev/null || true
+    fi
+    return 0
+}
+
+INPUT="$(cat 2>/dev/null || true)"
+if [ -z "$INPUT" ]; then
+    say_unchecked "it was handed an empty payload"
+    exit 0
+fi
+
+if ! command -v divineos >/dev/null 2>&1; then
+    say_unchecked "the divineos command is not on the path"
+    exit 0
+fi
 
 # Sourced for hook_say_nothing_ran_for only. A refusal that names what it
 # objected to, and never what it stopped, leaves the reader unable to tell a
@@ -47,11 +75,16 @@ command -v divineos >/dev/null 2>&1 || exit 0
 # refusing, every pass would write nothing and the map would call a working
 # doorman SILENT. So: load early for the record, and let a failed load cost the
 # footer and the record -- never the hold. walk-126cf863fe02.
-REPO_ROOT="$(git rev-parse --show-toplevel 2>/dev/null || echo ".")"
+# THE GATE RUNS FROM THE PROJECT FOLDER, never from wherever the shell happens to stand (Dad 2026-11-07,
+# correction #419). My shell once wandered into a folder that was not a checkout; the `divineos` wrapper then
+# could not find its marker, exited 2, and exit 2 reads as a hold (the overlap named at the bottom). The hold
+# covered every command, including the `cd` that would have fixed it: a trap with no door. The harness sets
+# CLAUDE_PROJECT_DIR; git is the fallback. A real failure of the CLI inside the project folder still holds.
+REPO_ROOT="${CLAUDE_PROJECT_DIR:-$(git rev-parse --show-toplevel 2>/dev/null || echo ".")}"
 # shellcheck disable=SC1091
 source "$REPO_ROOT/.claude/hooks/_lib.sh" 2>/dev/null || true  # fail-soft: a missing library may cost the footer and the timing record, and must never cost the hold -- the decision below is the CLI's
 
-OUT="$(printf '%s' "$INPUT" | divineos work-item gate 2>&1)"
+OUT="$(cd "$REPO_ROOT" 2>/dev/null || true; printf '%s' "$INPUT" | divineos work-item gate 2>&1)"
 RC=$?
 
 if [ "$RC" -eq 2 ]; then
@@ -64,9 +97,14 @@ if [ "$RC" -eq 2 ]; then
     exit 2
 fi
 
-# Anything else -- clean pass, or the command itself failing to run -- lets the
-# tool call through. A non-zero that is not 2 means the doorman could not form
-# an opinion, and an opinion it could not form must not become a refusal.
+# A said allow passes quietly: a real yes costs nothing, and a door that speaks on every pass teaches me to scroll past
+# it. Anything else -- the checker exiting 0 without the words, or failing to run at all -- still lets the call through,
+# because an opinion it could not form must not become a refusal, but it is SAID, and counted.
+if [ "$RC" -eq 0 ] && printf '%s' "$OUT" | grep -qF "$GATE_ALLOW_MARKER"; then
+    exit 0
+fi
+FIRST="$(printf '%s' "$OUT" | grep -v '^[[:space:]]*$' | head -n 2 | tr '\n' ' ')"
+say_unchecked "the checker exited ${RC} without saying allow (it printed: ${FIRST:-nothing})"
 #
 # Known overlap, named rather than hidden: 2 is not only "hold". The ~/bin
 # wrapper with no sealed venv, python's can't-open-file, and click usage errors

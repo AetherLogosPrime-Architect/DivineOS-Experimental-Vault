@@ -28,6 +28,10 @@ def register(cli: click.Group) -> None:
         """
         decision = doorman.gate_from_stdin(sys.stdin.read())
         if decision.allows:
+            # An allow is something the checker SAYS. The hook treats exit 0 without these words as "could not
+            # answer", so a checker that crashed quietly can no longer pass for a yes. The hook carries the same
+            # literal; tests/test_the_doorman_cannot_go_silently_asleep.py pins the two together.
+            click.echo("work-item-gate: allow")
             raise SystemExit(0)
         click.echo(decision.message, err=True)
         raise SystemExit(2)

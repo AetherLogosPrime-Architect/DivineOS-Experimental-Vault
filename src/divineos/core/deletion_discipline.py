@@ -169,7 +169,70 @@ def has_fresh_justification(command: str, now: float | None = None) -> bool:
     return False
 
 
-def block_reason(command: str, now: float | None = None) -> str | None:
+def _ask_remote(args: list[str], cwd: str | None) -> tuple[bool, str]:
+    """Run git against the real remote. (ok, stdout-or-error). Windowless on Windows."""
+    import subprocess
+    import sys
+
+    flags = 0x08000000 if sys.platform == "win32" else 0  # CREATE_NO_WINDOW
+    try:
+        done = subprocess.run(
+            ["git", *args], cwd=cwd, capture_output=True, text=True, timeout=30, creationflags=flags
+        )
+    except (OSError, subprocess.SubprocessError) as exc:
+        return False, f"{type(exc).__name__}: {exc}"
+    if done.returncode != 0:
+        return False, (done.stderr or done.stdout).strip()[:200] or f"git exited {done.returncode}"
+    return True, done.stdout
+
+
+def archive_tag_problem(command: str, cwd: str | None = None) -> str | None:
+    """For a remote branch delete: None if every branch's tip already has a tag on the remote, else why not.
+
+    Dad 2026-11-10 (notes audit): removing an old remote branch is my own job, done by tagging the tip first
+    so nothing becomes unreachable. A justification says why; it does not make the safety copy. This asks
+    the REMOTE (not the local repo, which can hold a tag the remote lacks) which tags point at the branch
+    tip. Four states kept apart: not a remote delete (None), tag found (None), no tag (reason), could not
+    ask the remote (reason, never read as 'tag exists'). It never judges whether the delete is wise, and it
+    proves a tag exists at the tip, not that the tag is meaningful.
+    """
+    scan = _sanitize_for_trigger(command)
+    if not _GIT_PUSH_DELETE.search(scan):
+        return None
+    tail = re.split(r"[|;&\n]", scan.split("git push", 1)[1])[0]
+    tokens = tail.split()
+    positional = [t for t in tokens if not t.startswith("-")]
+    if not positional:
+        return None
+    remote, names = positional[0], positional[1:]
+    branches = [n[1:] if n.startswith(":") else n for n in names]
+    if not branches:
+        return None
+    ok, tag_listing = _ask_remote(["ls-remote", "--tags", remote], cwd)
+    if not ok:
+        return f"could not ask the remote '{remote}' which tags exist ({tag_listing}); refusing rather than guessing."
+    tagged = {line.split()[0] for line in tag_listing.splitlines() if line.strip()}
+    missing: list[str] = []
+    for branch in branches:
+        ok, head = _ask_remote(["ls-remote", remote, f"refs/heads/{branch}"], cwd)
+        if not ok:
+            return f"could not ask the remote '{remote}' for the tip of '{branch}' ({head}); refusing rather than guessing."
+        if not head.strip():
+            continue  # no such branch on the remote: nothing to lose
+        tip = head.split()[0]
+        if tip not in tagged:
+            missing.append(f"{branch} (tip {tip[:10]})")
+    if not missing:
+        return None
+    return (
+        "no tag on the remote points at the tip of: "
+        + ", ".join(missing)
+        + ". Tag it and push the tag first, "
+        "e.g. git tag archive/<name> <tip> && git push <remote> archive/<name>, then delete."
+    )
+
+
+def block_reason(command: str, now: float | None = None, cwd: str | None = None) -> str | None:
     """The gate's verdict for a command. Returns a block message if the
     command is a destructive deletion lacking a fresh matching justification,
     else None. Code gates/records; it never decides the deletion is wise."""
@@ -177,7 +240,12 @@ def block_reason(command: str, now: float | None = None) -> str | None:
     if not destructive:
         return None
     if has_fresh_justification(command, now=now):
-        return None
+        tag_problem = archive_tag_problem(command, cwd=cwd)
+        return (
+            f"BLOCKED: remote branch delete without a safety copy: {tag_problem}"
+            if tag_problem
+            else None
+        )
     return (
         f"BLOCKED: destructive deletion ({hint}) without a justification. "
         "Deletion discipline: never pure-delete. First read+understand WHAT "

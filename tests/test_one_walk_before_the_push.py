@@ -14,8 +14,6 @@ docs/drafts/one_walk_before_the_push_not_one_per_edit_draft_2026-10-12.md.
 
 from __future__ import annotations
 
-import shlex
-
 import subprocess
 from pathlib import Path
 
@@ -25,7 +23,7 @@ from divineos.cli.build_flow_commands import _walk_postdates_build
 from divineos.core import council_walk as cw
 from divineos.core.council_required import push_choke as pc
 
-from _walk_helpers import apply_delivered
+from _walk_helpers import apply_delivered, close_with_breaking_round
 
 
 def _git(repo: Path, *args: str) -> str:
@@ -67,7 +65,7 @@ def _closed_walk(repo: Path, scope: tuple[str, ...]) -> str:
         apply_delivered(
             cw, opened["walk_id"], lens, "a finding that is long enough to count: " + lens
         )
-    cw.close_walk(opened["walk_id"], repo=repo)
+    close_with_breaking_round(cw, opened["walk_id"], repo=repo)
     return opened["walk_id"]
 
 
@@ -122,10 +120,7 @@ def test_the_target_folder_is_read_from_the_call_not_the_hook(repo, tmp_path):
     assert pc.target_dir((), f"cd {here} && git commit -qm x", other) == repo
     assert pc.target_dir((), f"git -C {here} commit -qm x", other) == repo
     assert pc.target_dir((), f"cd {here} && cd sub && git commit -qm x", other) == sub
-    assert pc.target_dir((), f"cd {shlex.quote(str(repo))} && git commit -qm x", other) in (
-        None,
-        repo,
-    )
+    assert pc.target_dir((), f"cd {repo} && git commit -qm x", other) in (None, repo)
     assert pc.target_dir((), "git commit -qm x", other) == other
     assert pc.target_dir((), "cd /does/not/exist/anywhere && git commit -qm x", other) is None
 
@@ -223,7 +218,7 @@ def test_control_the_hook_still_refuses_the_same_edit_on_main(repo, tmp_path):
 
 def test_the_hook_never_refuses_a_draft_push_even_with_no_walk(repo, tmp_path):
     _commit(repo, "a.py")
-    command = f"cd {shlex.quote(repo.as_posix())} && git push -u origin feature"
+    command = f"cd {repo.as_posix()} && git push -u origin feature"
     code, err = _run_the_hook(repo, tmp_path, "Bash", {"command": command})
     assert code == 0, err
 
@@ -234,7 +229,7 @@ def test_the_hook_does_not_free_a_substrate_write_on_a_branch(repo, tmp_path):
         tmp_path,
         "Bash",
         # not `prereg file` or `learn`: those are filing commands the build gate exempts
-        {"command": f"cd {shlex.quote(repo.as_posix())} && divineos claim 'a statement' --tier 3"},
+        {"command": f"cd {repo.as_posix()} && divineos claim 'a statement' --tier 3"},
     )
     assert code == 2, err
 
@@ -249,7 +244,7 @@ def test_closing_from_the_right_folder_says_it_bound(repo):
         apply_delivered(
             cw, opened["walk_id"], lens, "a finding that is long enough to count: " + lens
         )
-    result = cw.close_walk(opened["walk_id"], repo=repo)
+    result = close_with_breaking_round(cw, opened["walk_id"], repo=repo)
     assert result["bound"] is True
     assert Path(result["bound_in"]) == repo
 
@@ -277,7 +272,7 @@ def test_a_walk_closed_in_the_wrong_folder_is_not_tied_to_that_folders_changes(t
         apply_delivered(
             cw, opened["walk_id"], lens, "a finding that is long enough to count: " + lens
         )
-    wrong = cw.close_walk(opened["walk_id"], repo=elsewhere)
+    wrong = close_with_breaking_round(cw, opened["walk_id"], repo=elsewhere)
     assert wrong["bound"] is False
     assert Path(wrong["bound_in"]) == elsewhere
     # and it cannot be amended from anywhere: it has no fixed origin to measure from

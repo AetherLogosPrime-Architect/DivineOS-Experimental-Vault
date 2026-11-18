@@ -29,16 +29,18 @@ When I learn I was wrong, the old knowledge doesn't become noise — it becomes 
    First-person, specific, and explicitly name the supersession in the content if material:
    > "I used to file [old framing]. The correction: [new framing]. [What changed]. See superseded entry [ID]."
 
-3. **File the new entry:**
+3. **File the new entry, linked to the old one, then mark the old one superseded by it** (two commands; `learn` has no `--supersedes` option, checked 2026-11-09 against `divineos learn --help`):
    ```bash
-   divineos learn "<new content>" --supersedes <old-id> --reason "<why this overturns or refines>"
+   divineos learn --type principle --related <old-id> --content "<new content>"
+   divineos forget <old-id> --reason "Superseded by <new-id>: <why this overturns or refines>"
    ```
+   `forget` here marks the old entry superseded and keeps it with the pointer; it does not erase it.
 
-4. **Verify the chain:**
+4. **Verify the chain:** read the old row's `superseded_by` in the store, not only the search results.
    ```bash
    divineos ask "<the superseded claim>"
    ```
-   Confirm the supersession link is stored and the old entry now points to the new.
+   Confirm the old entry points at the new id.
 
 ## Specific cases from DivineOS history
 

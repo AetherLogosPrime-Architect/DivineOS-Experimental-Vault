@@ -83,6 +83,14 @@ _BYPASS_COMMANDS = frozenset(
         # session state breaks the hook rather than deadlocking me. Silent
         # tooling failure instead of a visible block, which is worse.
         "check-branch",
+        # Found 2026-11-11 by trying an unprepared edit and seeing it go through. The build-flow doorman's hook asks
+        # `divineos work-item gate`; with a stale briefing this very gate refused the command (exit 1), and the hook
+        # reads every answer but exit 2 as permission. The door guarding every build was silently off whenever the
+        # briefing was stale. Same class as `goal`, `learn` and `check-branch` above: a gate must never be blocked by a
+        # gate that is not its business -- the doorman decides from the work-item store, not from the briefing.
+        # The whole group rides on this, so `work-item bypass` (the deadlock escape) is reachable too; it carries its
+        # own verified-quote check. See docs/drafts/the_build_door_cannot_sleep_silently_draft_2026-11-11.md.
+        "work-item",
         "recall",
         "active",
         "ask",
@@ -408,6 +416,7 @@ from divineos.cli import (  # noqa: E402
     pr_gate_commands,
     ear_relaunch_commands,
     obligation_commands,
+    promise_commands,
     selfmodel_commands,
     rt_commands,
     savor_commands,
@@ -416,7 +425,6 @@ from divineos.cli import (  # noqa: E402
     synchronicity_commands,
     foundations_commands,
     void_commands,
-    promise_commands,
     voids_commands,
     multiplex_commands,
     pattern_attribution_commands,
@@ -510,6 +518,7 @@ rest_commands.register(cli)
 knowledge_health_commands.register(cli)
 selfmodel_commands.register(cli)
 obligation_commands.register(cli)
+promise_commands.register(cli)
 insight_commands.register(cli)
 sleep_commands.register(cli)
 progress_commands.register(cli)
@@ -518,7 +527,6 @@ push_commands.register(cli)
 stamp_ready_command.register(cli)
 ship_command.register(cli)
 audit_sync_command.register(cli)
-promise_commands.register(cli)
 aletheia_import_command.register(cli)
 context_tokens_commands.register(cli)
 context_dedup_commands.register(cli)

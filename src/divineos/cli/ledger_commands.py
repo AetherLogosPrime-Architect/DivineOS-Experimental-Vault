@@ -288,10 +288,12 @@ def register(cli: click.Group) -> None:
                 click.echo(f"    Broken at event: {str(broken)[:12]}...")
                 click.echo(f"    Reason: {reason}")
                 click.secho(
-                    "\n  This indicates DELETION or TRUNCATION of the "
-                    "ledger — events that should chain back to a known "
-                    "prior_hash no longer do. The database has been "
-                    "tampered with.",
+                    "\n  A link in the chain does not match. This can mean DELETION or "
+                    "TRUNCATION (events that should chain back to a known prior_hash no "
+                    "longer do), OR a FORK from two writes at the same instant (two events "
+                    "claim the same predecessor, nothing missing). Tell them apart before "
+                    "concluding anything: compare rowids for gaps, and look for two events "
+                    "with the same prior_hash. The verifier does not make that call.",
                     fg="red",
                 )
 

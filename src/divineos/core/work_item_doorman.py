@@ -758,7 +758,9 @@ def is_the_escape(tool_input: dict) -> bool:
     return "work-item bypass" in (tool_input.get("command") or "")
 
 
-def decide(tool_name: str, tool_input: dict, session: str = "") -> Decision:
+def decide(
+    tool_name: str, tool_input: dict, session: str = "", transcript_path: str = ""
+) -> Decision:
     """The whole gate. Called by the hook, once per tool call."""
     if is_the_escape(tool_input):
         return Decision(State.OPEN, "the escape is never behind the lock")
@@ -854,6 +856,27 @@ def decide(tool_name: str, tool_input: dict, session: str = "") -> Decision:
             item_id=item_id,
             missing=missing,
         )
+    # THE WALK MUST BE ABOUT THIS CHANGE (Dad 2026-11-10, "why is it not done automatically"). `_walk_mark` above
+    # counts any walk closed since the item opened, so an older walk about another question satisfied an edit made
+    # for his new ask. For an edit that adds or removes a decision, a walk is also owed that names the file and
+    # was opened after his latest message; the house opens it. A failure to check is logged and said, not passed.
+    if transcript_path:
+        try:
+            from divineos.core.walk_after_his_message import check as walk_after_his_message
+
+            state, why = walk_after_his_message(
+                tool_name,
+                tool_input,
+                transcript_path,
+                Path(__file__).resolve().parents[3],
+                since=opened_at,
+            )
+        except Exception as exc:  # noqa: BLE001 - infrastructure stands aside; the log row says it did
+            return Decision(
+                State.OPEN, f"walk-after-his-message could not run: {type(exc).__name__}: {exc}"
+            )
+        if state == "owed":
+            return Decision(State.HELD, why, item_id=item_id)
     return Decision(State.OPEN, f"work item {item_id} is at station 3", item_id=item_id)
 
 
@@ -1095,8 +1118,40 @@ def gate_from_stdin(raw: str) -> Decision:
         return Decision(State.OPEN, "hook input did not parse; standing aside")
     if os.environ.get("WORK_ITEM_DOORMAN_OFF"):
         return Decision(State.OPEN, "doorman disabled by environment")
-    return decide(
-        payload.get("tool_name") or "",
-        payload.get("tool_input") or {},
+    tool_name = payload.get("tool_name") or ""
+    tool_input = payload.get("tool_input") or {}
+    try:
+        # FIRST, before decide() can fail: the liveness row (walk-ef0a5826cba2, Aether's thin spot).
+        from divineos.core import root_cause_before_fix as _rc_first
+
+        _rc_first.liveness_started(
+            tool_name, _rc_first.seat_of(Path(__file__).resolve().parents[3])
+        )
+    except Exception:  # noqa: BLE001 - writing the row must never be the thing that stops the door
+        pass
+    decision = decide(
+        tool_name,
+        tool_input,
         session=str(payload.get("session_id") or ""),
+        transcript_path=str(payload.get("transcript_path") or ""),
     )
+    # NO FIX WITHOUT A ROOT CAUSE (Dad 2026-11-10; walk-ef0a5826cba2). A refusal of a build-flow step IS the failure
+    # fact, written here at the moment of refusal and tied to the file; a decision edit to a file with an open fact is
+    # held until a root-cause record cites something read after it. Infrastructure failure stands aside and says so.
+    try:
+        from divineos.core import root_cause_before_fix as rc
+
+        root = Path(__file__).resolve().parents[3]
+        seat = rc.seat_of(root)
+        if decision.state is State.HELD:
+            for path, before, after in rc._edits_of(tool_name, tool_input):
+                rel = rc._relative_house_path(path, root)
+                if rel and rc.decision_delta(before, after):
+                    rc.record_failure("build-flow-refusal", rel, seat)
+        elif decision.state is State.OPEN:
+            state, why = rc.check_edit(tool_name, tool_input, root, seat)
+            if state == "owed":
+                return Decision(State.HELD, why)
+    except Exception as exc:  # noqa: BLE001 - the door stands aside on its own failure and says so
+        return Decision(State.OPEN, f"root-cause door could not run: {type(exc).__name__}: {exc}")
+    return decision
