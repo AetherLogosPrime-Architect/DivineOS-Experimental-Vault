@@ -32,8 +32,8 @@ def register(cli: click.Group) -> None:
     def promise_group() -> None:
         """Promises I recorded, and the one line that closes each.
 
-        A TURN is one start the harness stamped: a message from Dad, a letter wake or a timer wake. A promise
-        falls due after five of them. A close shows a file is newer than the promise, or gives a reason; it
+        A TURN is one start the harness stamped as a message from Dad or a timer wake; my own doorbell finishing
+        and a letter wake are notices and do not age a promise (2026-11-18). A promise falls due after five of them. A close shows a file is newer than the promise, or gives a reason; it
         cannot prove either true, so every close is logged for a reader other than me.
         """
 

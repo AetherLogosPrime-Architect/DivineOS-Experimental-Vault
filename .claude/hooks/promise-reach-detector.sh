@@ -90,10 +90,12 @@ last_reply_text = ''
 _bad_lines = 0
 _turns = 0
 try:
-    from divineos.core.his_message import UNKNOWN as _UNKNOWN, opener_kind as _opener_kind
+    # The ONE definition of a turn start (his message or a timer wake; never my own doorbell finishing), so this
+    # live count and the transcript count in promise_markers.turn_index cannot disagree (walk-b3b88ecc605a).
+    from divineos.core.promise_markers import is_turn_start as _is_turn_start
 except ImportError as exc:
     # Markers are then written undated (no turn_index), never not at all, and the reason is kept.
-    _opener_kind, _UNKNOWN = None, None
+    _is_turn_start = None
     print(f'promise recorder: cannot count turns, markers will be undated: {exc}', file=sys.stderr)
 try:
     from divineos.core.promise_transcript import commit as _commit_bookmark, read_new
@@ -101,7 +103,7 @@ try:
     _new = read_new(
         Path(TRANSCRIPT_PATH),
         _bookmark,
-        lambda rec: _opener_kind is not None and _opener_kind(rec) != _UNKNOWN,
+        lambda rec: _is_turn_start is not None and _is_turn_start(rec),
     )
     _commit_bookmark(_new, _bookmark)
     last_reply_text, _bad_lines, _turns = _new.last_reply, _new.bad_lines, _new.turns_total
@@ -119,7 +121,7 @@ if _bad_lines:
 # how old a promise is without opening a 367 MB transcript. It continues across sessions (a new transcript
 # restarts at zero; the count does not), and a clock that cannot be read is said, never guessed.
 _global_turn = None
-if _opener_kind is not None:
+if _is_turn_start is not None:
     try:
         from divineos.core.promise_markers import advance_turn_now
         _global_turn = advance_turn_now(MARKER_DIR, os.path.basename(TRANSCRIPT_PATH), _turns)

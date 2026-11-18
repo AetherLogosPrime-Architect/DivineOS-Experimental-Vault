@@ -57,16 +57,18 @@ def _fresh_file(folder: Path, name: str = "draft.md") -> Path:
 # ---- turns are counted from the harness's own stamp, not from minutes ----------------------------
 
 
-def test_turn_starts_count_his_message_a_wake_and_a_notice_and_nothing_else():
+def test_turn_starts_count_his_message_and_a_timer_wake_and_nothing_else():
+    # Changed 2026-11-18 (walk-b3b88ecc605a): a task-notification no longer counts. It used to, so every
+    # doorbell re-arm aged a promise; the new rule is pinned in test_the_promise_clock_counts_his_turns_not_my_bell.
     records = [
         _user("human"),
         {"type": "assistant", "message": {"role": "assistant", "content": []}},
         _user("scheduled"),
-        _user("task_notification"),
+        _user("task_notification"),  # my own bell finishing: not a turn start
         _user(None),  # a tool result or an unstamped record is not a turn start
         {"type": "assistant", "message": {"role": "assistant", "content": []}},
     ]
-    assert pm.turn_index(records) == 3
+    assert pm.turn_index(records) == 2
 
 
 def test_an_empty_transcript_is_turn_zero():
@@ -98,10 +100,9 @@ def test_the_count_matches_an_independent_count_on_a_real_stamped_transcript(tmp
     independent = sum(
         1
         for r in records
-        if r.get("type") == "user"
-        and r.get("turnOrigin") in ("human", "scheduled", "task_notification")
+        if r.get("type") == "user" and r.get("turnOrigin") in ("human", "scheduled")
     )
-    assert independent == 4
+    assert independent == 3
     assert pm.turn_index(records) == independent
 
 

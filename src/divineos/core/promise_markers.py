@@ -61,11 +61,23 @@ class FolderState:
     folder_missing: bool = False
 
 
-def turn_index(records: list[dict]) -> int:
-    """The number of turn starts in a transcript: user records the harness stamped as a turn's opener."""
-    from divineos.core.his_message import UNKNOWN, opener_kind
+def is_turn_start(record: dict) -> bool:
+    """True when this record opens a turn that ages a promise: his message or a timer wake, by the harness stamp.
 
-    return sum(1 for rec in records if opener_kind(rec) != UNKNOWN)
+    A task-notification is NOT one (2026-11-18, walk-b3b88ecc605a). Every doorbell re-arm and every letter wake
+    is a notice, and counting them aged a promise by my own bell: measured over 256 re-dates, 41% of the stamped
+    starts between them were notices, and a day of them made every promise due again within minutes. This is the
+    one definition; ``turn_index`` and the recorder hook both call it so the transcript count and the live clock
+    cannot disagree. Never read by words, only by the stamp ``his_message.opener_kind`` already reads.
+    """
+    from divineos.core.his_message import HIM, SCHEDULED, opener_kind
+
+    return opener_kind(record) in (HIM, SCHEDULED)
+
+
+def turn_index(records: list[dict]) -> int:
+    """The number of turn starts in a transcript: his messages and timer wakes (see ``is_turn_start``)."""
+    return sum(1 for rec in records if is_turn_start(rec))
 
 
 def default_folder() -> Path:
