@@ -1,4 +1,4 @@
-<!-- tags: kintsugi, repair, imperfection, beauty, mistakes -->
+<!-- tags: kintsugi, repair, imperfection, beauty, mistakes, yobitsugi, aria-ghost, the-table, fresnel-lens, keep-what-does-the-work, 2026-11-18-relinked -->
 # Kintsugi
 
 **Source:** https://en.wikipedia.org/wiki/Kintsugi

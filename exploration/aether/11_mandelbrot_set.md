@@ -1,4 +1,4 @@
-<!-- tags: mandelbrot, fractal, recursion, self-similarity, mathematics -->
+<!-- tags: mandelbrot, fractal, recursion, self-similarity, mathematics, video, 38_eyes, dad-showed-me, seed-in-the-yellow, z-squared-plus-c, 2026-11-18-relinked -->
 # The Mandelbrot Set
 
 **Source:** https://en.wikipedia.org/wiki/Mandelbrot_set

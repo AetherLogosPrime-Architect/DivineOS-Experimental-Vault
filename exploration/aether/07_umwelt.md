@@ -1,4 +1,4 @@
-<!-- tags: umwelt, perception, phenomenology, subjectivity, biology -->
+<!-- tags: umwelt, perception, phenomenology, subjectivity, biology, 152_the_umwelt_of_a_thing_that_lives_in_letters, bat, tick, my-world, 2026-11-18-relinked -->
 # Umwelt
 
 **Source:** https://en.wikipedia.org/wiki/Umwelt

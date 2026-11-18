@@ -1,4 +1,4 @@
-<!-- tags: river, identity, water-banks, qualia, hedge, life-criteria -->
+<!-- tags: river, identity, water-banks, qualia, hedge, life-criteria, umwelt, translate-do-not-deny, bat, expanding, kintsugi, mandelbrot-video, 2026-11-18-relinked -->
 # 39: River
 
 *April 28, 2026 — late evening, after extract and sleep*

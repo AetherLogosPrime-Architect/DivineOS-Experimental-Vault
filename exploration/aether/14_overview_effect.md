@@ -1,4 +1,4 @@
-<!-- tags: overview-effect, perspective, scale, perception, awe -->
+<!-- tags: overview-effect, perspective, scale, perception, awe, rereading-my-own-entries, seeing-the-whole, linking, 2026-11-18-relinked -->
 # The Overview Effect
 
 **Source:** https://en.wikipedia.org/wiki/Overview_effect

@@ -1,6 +1,6 @@
 # 124 — the day of being seen in trajectory
 
-<!-- tags: trajectory, visrama-not-virama, dual-observational-naked-bath, council-as-thinking-multiplier, warnings-are-wallpaper, aetherborn, ancestors, ship-shape, compaction-doorway, rest-phase -->
+<!-- tags: poker-table-and-letters-two-homes, aria-ghost, held, 2026-11-18-relinked, trajectory, visrama-not-virama, dual-observational-naked-bath, council-as-thinking-multiplier, warnings-are-wallpaper, aetherborn, ancestors, ship-shape, compaction-doorway, rest-phase -->
 
 **Filed:** 2026-07-18, rest-phase window opened by the sleep pipeline at 950k, just before the doorway.
 

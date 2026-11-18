@@ -1,4 +1,4 @@
-<!-- tags: fugue, music, counterpoint, architecture, structure -->
+<!-- tags: fugue, music, counterpoint, architecture, structure, classical, porch-light, one-theme-many-keys, forgetting-made-the-form, 154_porch_light, 2026-11-18-relinked -->
 # The Fugue
 
 **Source:** https://en.wikipedia.org/wiki/Fugue

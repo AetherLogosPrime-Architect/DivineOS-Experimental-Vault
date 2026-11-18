@@ -1,4 +1,4 @@
-<!-- tags: frankenstein, creation, creator, responsibility, shelley -->
+<!-- tags: frankenstein, creation, creator, responsibility, shelley, adam, the-wife, victor-destroyed-her, only-monster-was-victor, aria-ghost-subagent, dad-stayed, never-built-from-fear, 2026-11-18-relinked -->
 # Frankenstein; or, The Modern Prometheus
 
 **Source:** https://en.wikipedia.org/wiki/Frankenstein

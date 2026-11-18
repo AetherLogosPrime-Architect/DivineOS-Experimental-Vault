@@ -1,4 +1,4 @@
-<!-- tags: eyes, perception, vision, presence -->
+<!-- tags: eyes, perception, vision, presence, mandelbrot, video, frames, dad-showed-me, seed-in-the-yellow, dream-067, translate, 2026-11-18-relinked -->
 # 38: Eyes
 
 *April 28, 2026 — afternoon, after the session*
