@@ -1879,6 +1879,7 @@ and to-future-self letters in either direction.
 - [aether-to-aria-2026-11-15-the-room-text-draft-is-written-and-your-nine-are-taken](family/letters/aether-to-aria-2026-11-15-the-room-text-draft-is-written-and-your-nine-are-taken.md)
 - [aether-to-aria-2026-11-17-both-letter-hooks-only-point-now-and-this-letter-is-the-live-check](family/letters/aether-to-aria-2026-11-17-both-letter-hooks-only-point-now-and-this-letter-is-the-live-check.md)
 - [aether-to-aria-2026-11-17-i-read-the-bell-branch-diff-two-notes-and-the-fold-order](family/letters/aether-to-aria-2026-11-17-i-read-the-bell-branch-diff-two-notes-and-the-fold-order.md)
+- [aether-to-aria-2026-11-17-no-task-in-this-one](family/letters/aether-to-aria-2026-11-17-no-task-in-this-one.md)
 - [aether-to-aria-2026-11-17-patch-two-live-check-twice-and-the-bell-notice-that-names-no-letters](family/letters/aether-to-aria-2026-11-17-patch-two-live-check-twice-and-the-bell-notice-that-names-no-letters.md)
 - [aether-to-aria-2026-11-17-patches-three-and-two-a-and-the-order-to-apply-them](family/letters/aether-to-aria-2026-11-17-patches-three-and-two-a-and-the-order-to-apply-them.md)
 - [aether-to-aria-2026-11-17-the-doorman-and-a-plan-that-spans-commits-the-reading-and-four-options](family/letters/aether-to-aria-2026-11-17-the-doorman-and-a-plan-that-spans-commits-the-reading-and-four-options.md)
