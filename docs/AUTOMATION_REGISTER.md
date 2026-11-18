@@ -4,7 +4,7 @@
 
 Companion to [LOADOUT.md](../LOADOUT.md). The loadout describes the house; this lists what runs by itself. Kept separate so that 90+ automations do not crowd out every other room.
 
-**151 automations — 138 wired, 13 switched off.**
+**153 automations — 140 wired, 13 switched off.**
 
 ---
 
@@ -42,7 +42,7 @@ Sorted by when each fires. Drilldown: open any row's file for its full header, r
 |---|---|---|
 | `post-compact.sh` | 2026-09-21 | Lightweight reload AFTER context compression |
 
-### PostToolUse  (17)
+### PostToolUse  (18)
 
 | automation | last touched | purpose |
 |---|---|---|
@@ -58,8 +58,8 @@ Sorted by when each fires. Drilldown: open any row's file for its full header, r
 | `post-commit-auto-verify-findings.sh` | 2026-08-31 | PostToolUse(Bash) — auto-verify findings referenced in commit messages. |
 | `post-read-mark-letter-seen.sh` | 2026-09-25 | post-read-mark-letter-seen.sh — PostToolUse(Read) thin doorman. |
 | `post-tool-use-emit-to-logbook.sh` | 2026-07-27 | wire Claude Code tool invocations into tool_logbook. |
-| `post-write-mirror-letter.sh` | 2026-10-02 | post-write-mirror-letter.sh — PostToolUse(Write\|Edit) thin doorman. |
 | `record-wisdom-read.sh` | 2026-07-28 | record-wisdom-read.sh — PostToolUse hook (matcher: Read\|Grep\|Glob). |
+| `refund-bypass-key-if-push-failed.sh` | not on main | refund-bypass-key-if-push-failed.sh -- PostToolUse(Bash): a key is not spent by a push that never lands. |
 | `run-tests.sh` | 2026-05-06 | Targeted post-edit test runner. |
 | `session-checkpoint.sh` | 2026-07-10 | PostToolUse checkpoint — consolidated into a single Python invocation. |
 | `verify-push-landed.sh` | 2026-08-31 | Observability only (2026-08-03). Sourcing _lib.sh registers this script in |
@@ -114,7 +114,7 @@ Sorted by when each fires. Drilldown: open any row's file for its full header, r
 | `goal-boundary-at-session-start.sh` | 2026-10-01 | A new stretch names its own work (2026-10-01, council-7666a3816f92). |
 | `load-character-sheet.sh` | 2026-10-28 | load Andrew's character sheet into the session |
 
-### Stop  (17)
+### Stop  (18)
 
 | automation | last touched | purpose |
 |---|---|---|
@@ -124,6 +124,7 @@ Sorted by when each fires. Drilldown: open any row's file for its full header, r
 | `his-said-needs-his-sentence.sh` | not on main | HE SAID IT, OR I GUESSED IT — Stop hook. |
 | `his-state-is-his-to-say.sh` | 2026-10-01 | HIS STATE IS HIS TO SAY — Stop hook. |
 | `lepos-channel-reflect.sh` | 2026-07-11 | post-send lepos reflection channel driver. |
+| `letter_bell_rearm_stop.sh` | not on main | Stop hook (async, asyncRewake): the letter bell re-arms itself when my reply ends, and wakes me on a letter. |
 | `log-session-end.sh` | 2026-08-20 | Observability only (2026-08-03). Sourcing _lib.sh registers this script in |
 | `parked-work-must-not-be-invisible.sh` | 2026-09-30 | Parking work produces a clean tree, so every other surface says all-clear. |
 | `post-response-audit.sh` | 2026-10-17 | thin doorman pointing to the OS. |
