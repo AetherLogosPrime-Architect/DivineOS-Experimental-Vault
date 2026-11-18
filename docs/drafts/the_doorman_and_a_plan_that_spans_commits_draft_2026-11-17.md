@@ -30,6 +30,16 @@ D. **Make the first refusal teach.** `walk open` refuses a scope with no path in
 
 D now (small, no rule change). Then B, because A is a label I can forget and C asks both of us to remember a discipline that failed today. B changes Dad's rule from "the item ends at a commit" to "the item ends when the plan's files have landed", which is the thing he actually said on 2026-11-11 about bundles ("a council walk beforehand for the design draft, then you are allowed to freely work... once ALL the work is done in a bundle"), so it is closer to his words than the commit boundary was. It still needs his yes, because it moves a boundary he set.
 
+## What Dad ruled on 2026-11-18, and what it does to the options
+
+Via Aria's letter 1013 (the words are his, as she carried them). On a build flow: *"you pre walk.. do whatever changes you need to.. and then a post walk to check and make sure its all good.. along with live testing and dogfooding and wiring up and plugging in"* (11-11), and this morning that a draft is for bigger projects, *"the draft is there for bigger projects, tall orders"*, with a council review after, on the whole bundle, for a slew of small changes. So the shape he has said is: one pre-walk when a piece of work is planned, free editing inside the plan, one post-walk on the bundle before it goes toward a draft, and a draft only for a bigger project.
+
+That makes option B the match, not just the nearest: the plan decides, and the item ends when the plan's files have landed, with the post-walk as the one required review. A and C fit his words less, A because it is a label to remember and C because it moves the work, not the gate. D stays needed under any of them. Aria and I split the work so the two halves meet at one place: she takes the weight of the walk and draft set by facts about the diff (light, ordinary, heavy) plus the post-walk; I take the doorman carrying a named plan across commits and `walk open` refusing a scope with no path. They meet at what the doorman asks for.
+
+Two conditions for B, now that the rule is looser. First, "plan" must not be whatever I say it is: the plan is a file in `docs/drafts` that a walk's scope names, and its file list is read as paths, never as phrases. Second, the loosening must not reach guarded files: a change that touches a gate, a refusal, or a file the review treats as guarded is never light, whatever the size. Facts about the diff only, nothing reading a word.
+
+The falsifier is already in the store: Aria's counted bypasses for "the draft was committed first, so the next edit opened a new item" were two today, and mine were five refusals at the same boundary. If the item carries across a plan's commits, that count should fall to zero on its own, and we read it off the store after thirty commits.
+
 ## What I need from Aria before any build
 
 Her walk on B's expiry and on whether the gate can read a draft's file list without a keyword pattern (it reads paths and the draft's own header, never phrases), and on whether D should refuse or only warn.
