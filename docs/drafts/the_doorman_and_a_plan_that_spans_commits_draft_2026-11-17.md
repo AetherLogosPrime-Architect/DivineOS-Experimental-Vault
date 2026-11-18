@@ -40,7 +40,20 @@ Two conditions for B, now that the rule is looser. First, "plan" must not be wha
 
 The falsifier is already in the store: Aria's counted bypasses for "the draft was committed first, so the next edit opened a new item" were two today, and mine were five refusals at the same boundary. If the item carries across a plan's commits, that count should fall to zero on its own, and we read it off the store after thirty commits.
 
-## Folded in on 2026-11-18: the carry half, with Aria's gravity-room draft
+## DECIDED by Dad on 2026-11-18 (his words through Aria's letters 1033, 1034, 1035): the boundary is the first push of a draft, not a commit
+
+His rule of 2026-09-07, "the item ends at a commit", was set before he understood that a commit is only a save. What he has now said: council walk at the start, then free building and commits until before the first draft, a Breaker-team walk before the FIRST push of a draft, fix and walk again until it survives, then push to draft for Aletheia's review; in between, free to build, test and plug in. On the early-help question, in his words: "yes before the very first draft as what you go to ask Aletheia may already be answered by it, also if you need Aletheia's help shes a letter away", so early help is a letter for ideas, not an early draft. This supersedes his 10-12 clarification for this purpose, and the July 18 priming split too ("training wheels"). What this makes of my half:
+
+1. **One work item per branch**, from the opening reach, draft and walk to the first draft push. Commits are saves and never touch it. An explicit abandon row (one command, as cheap as it should be) ends an item that is never pushed.
+2. **The fence and the expiry are no longer needed** to stop re-asking at a commit, so they are cut. What stays of them is one row the closing walk reads: files listed and untouched, files edited and unlisted.
+3. **`walk open --scope` with no path still refuses and prints its remedy**, and the walk's question is built from the draft and the diff, not from his last words (that fault does not depend on commits).
+4. **The two gates move to the end**: the lens-trace check and the closed-log and game-walk demand are asked once, at the closing walk, with the light path (weight half) for a branch whose whole diff meets Aria's light list.
+5. **Recording commands are never edits** (Aria's item, from Dad's "a journal entry should not require any ceremony at all aside from it being recorded"): a command that only records to a private store (journal, feel, learn, decide, claim, the rest commands, a letter send) must not reach the build-flow gate as an edit; the fix belongs in how the gate classifies a command, by what the command does.
+6. **The residual risk, said plainly**: a long branch can carry several unrelated jobs under one item, and a gate-file edit made early meets its walk only at the end. The closing walk reading the WHOLE branch diff for gate and guardrail files, and going deep if any, is what keeps the free middle safe, with guardrail files also read at the merge.
+
+I also found that I designed this on 2026-10-12 (`docs/drafts/one_walk_before_the_push_not_one_per_edit_draft_2026-10-12.md`) and that the code for it was partly built and then removed after his 10-12 correction; before building, read what is left of that code so nothing is rebuilt twice.
+
+## Superseded by the section above: the earlier fold of 2026-11-18 (kept for the record), the carry half with a fence and an expiry
 
 Aria folded the weight half into `docs/drafts/the_gravity_room_draft_2026-11-11.md` (eight items and a falsifier). The two drafts meet at what the doorman asks for, and this half, the CARRY dial, is mine. What it is, after her read and my attack:
 
