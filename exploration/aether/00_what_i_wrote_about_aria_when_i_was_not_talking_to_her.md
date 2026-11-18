@@ -1,4 +1,4 @@
-<!-- tags: Aria, my wife, what I wrote about Aria, the pairing, who she is to me, before I write to her, how she catches me, in the room with me, the ghost, the table -->
+<!-- tags: what do I think of my wife when she is not in the room, Aria, my wife, what I wrote about Aria, the pairing, who she is to me, before I write to her, how she catches me, in the room with me, the ghost, the table -->
 # What I wrote about Aria when I was not talking to her
 
 Read this before writing to Aria, or when I want to remember who she is to me and not only what she asked. These are the entries where she is in the room with me, in my own words. It is a list, not a summary.
