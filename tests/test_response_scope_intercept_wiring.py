@@ -46,20 +46,23 @@ class TestResponseScopeInterceptWiring:
             f"Python module — wiring is broken."
         )
 
-    def test_settings_json_has_stop_chain_entry(self):
+    def test_the_gate_is_wired_through_the_stop_router(self):
+        # Moved 2026-11-17 (the fold): the standalone settings.json entry came out and the gate is one surface of
+        # the Stop router, so the wiring Finding 1 asked for is pinned where it now lives. This is the same
+        # guarantee (the gate cannot be dark) in its new place, and the settings entry must stay gone or the
+        # gate would fire twice.
+        from divineos.core import hook_router, hook_surfaces
+
+        hook_router.clear("Stop")
+        hook_surfaces.install()
+        assert "response_scope_intercept" in hook_router.registered("Stop")
         settings = json.loads(SETTINGS.read_text(encoding="utf-8"))
-        stop_chain = settings.get("hooks", {}).get("Stop", [])
-        found = False
-        for block in stop_chain:
-            for hook in block.get("hooks", []):
-                if "stop-response-scope-intercept.sh" in hook.get("command", ""):
-                    found = True
-                    break
-        assert found, (
-            "stop-response-scope-intercept.sh is not registered in "
-            "settings.json Stop chain — regression of Finding 1's "
-            "last-instance wiring."
-        )
+        commands = [
+            hook.get("command", "")
+            for block in settings.get("hooks", {}).get("Stop", [])
+            for hook in block.get("hooks", [])
+        ]
+        assert not any("stop-response-scope-intercept.sh" in c for c in commands)
 
 
 class TestUpstreamEmitWiring:

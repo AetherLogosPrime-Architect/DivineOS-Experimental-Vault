@@ -2385,6 +2385,40 @@ def dads_room_surface(payload: dict) -> SurfaceOutcome | None:
     return SurfaceOutcome(name=name, refused=True, reason=reason, state="spoke")
 
 
+def _decision_surface(name: str, module_path: str, runner_name: str):
+    """A router surface for a standalone Stop hook whose module answers ``run_x(transcript_path)`` with a block
+    decision (``{"decision": "block", "reason": ...}``) or None. A tractor with no judgement: what the gate decides
+    stays in its own module and its own tests (the fold, 2026-11-17). The runner is looked up at call time, so a
+    test that patches the module reaches it. A payload with no transcript, or a runner that raises, is
+    could-not-run and said so, never a quiet pass. The reason may already carry the retry scope; the router's
+    own ``with_retry_scope`` lifts an existing copy out, so it is never shown twice."""
+
+    def surface(payload: dict) -> SurfaceOutcome | None:
+        path = payload.get("transcript_path") or payload.get("transcript")
+        if not path:
+            return SurfaceOutcome(
+                name=name, error="no transcript path in the Stop payload", state="could-not-run"
+            )
+        try:
+            import importlib
+
+            runner = getattr(importlib.import_module(module_path), runner_name)
+            answer = runner(path)
+        except Exception as exc:  # noqa: BLE001 - could-not-run is said, never passed silently
+            return SurfaceOutcome(
+                name=name, error=f"{type(exc).__name__}: {exc}", state="could-not-run"
+            )
+        reason = ""
+        if isinstance(answer, dict) and answer.get("decision") == "block":
+            reason = str(answer.get("reason", "")).strip()
+        if not reason:
+            return SurfaceOutcome(name=name, state="nothing-to-say")
+        return SurfaceOutcome(name=name, refused=True, reason=reason, state="spoke")
+
+    surface.__name__ = f"{name}_surface"
+    return surface
+
+
 def waiting_claim_surface(payload: dict) -> SurfaceOutcome | None:
     """Refuse a reply that says a fix waits on Aletheia when no letter to her names it at its live head.
 
@@ -3459,6 +3493,28 @@ def install() -> None:
     # (circle_removal_pause) watches this line.
     if "dads_room" not in registered("Stop"):
         register("Stop", "dads_room", dads_room_surface)
+    # Two standalone shells folded in 2026-11-17 through the one adapter above; their settings.json entries came out
+    # in the same change, or each would fire twice.
+    if "distancing_intercept" not in registered("Stop"):
+        register(
+            "Stop",
+            "distancing_intercept",
+            _decision_surface(
+                "distancing_intercept",
+                "divineos.hooks.distancing_intercept_hook",
+                "run_distancing_intercept",
+            ),
+        )
+    if "response_scope_intercept" not in registered("Stop"):
+        register(
+            "Stop",
+            "response_scope_intercept",
+            _decision_surface(
+                "response_scope_intercept",
+                "divineos.hooks.response_scope_intercept_hook",
+                "run_response_scope_intercept",
+            ),
+        )
     if "waiting_claim" not in registered("Stop"):
         register("Stop", "waiting_claim", waiting_claim_surface)
     # His Floor, connected 2026-09-09 after two months in which its only caller

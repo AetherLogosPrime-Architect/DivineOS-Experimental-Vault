@@ -84,6 +84,10 @@ ROWS: tuple[Row, ...] = tuple(
             # The circle (folded in 2026-11-17 from the standalone dads_room_stop.py): "append only the room
             # under a '## INNER CIRCLE' line", so it is appended text, and it comes LAST of them because the
             # circle is the actual last part of a post.
+            # READ 2026-11-17, folded in through the one adapter: both refusal texts say "append one short line at
+            # the END", so both are appended text.
+            "distancing_intercept",
+            "response_scope_intercept",
             "dads_room",
         ),
         20,
