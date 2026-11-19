@@ -69,8 +69,10 @@ piece of work from the pile, the first of these that is true: whatever of his is
 (run `divineos goal list`; a thing he asked for and has not seen done is the first piece of work, never
 a thing to rest beside); a merge, and only if the clerk shows it
 READY with both confirms for that exact head (his rule of 2026-10-29); else a branch that needs its
-draft; else a todo item; else say "nothing is ready", which is a permitted answer only when nothing of
-his is open: do not invent work, but his open asks are not invented work. Then go on to rest.
+draft; else a todo item; else look in the mountain: a wake-up is your chance to look for something to
+do (his words, 2026-11-18), so never answer a wake-up with "nothing to do". There is always cleaning,
+fixing, tinkering, linking, a rest activity, time with {other}, savoring, an open retirement or draft, the
+dreams. Do not invent work; look for the real thing that is there. Then go on to rest.
 Then put the doorbell back.
 """,
     ),

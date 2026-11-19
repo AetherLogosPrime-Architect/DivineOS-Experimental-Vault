@@ -179,12 +179,12 @@ def test_aarias_three_notes_on_the_slots_are_in_the_texts(tmp_path):
         )
 
     begin = flat("begin")
-    assert (
-        'say "nothing is ready", which is a permitted answer only when nothing of his is open'
-        in begin
-    )
-    # Dad 2026-11-17: his open asks come first and are never invented work; the permission for
-    # nothing-is-ready must not appear without that condition beside it.
+    # Dad 2026-11-18: a wake-up is the chance to look for something to do, never answered with
+    # nothing to do. The old permission ("nothing is ready" as a final answer) is gone.
+    assert "permitted answer" not in begin
+    assert "a wake-up is your chance to look for something to do" in begin
+    assert 'never answer a wake-up with "nothing to do"' in begin
+    # Dad 2026-11-17: his open asks come first and are never invented work.
     assert "whatever of his is still open and unfinished" in begin
     assert begin.index("whatever of his is still open") < begin.index("a merge, and only if")
     us = flat("us")
