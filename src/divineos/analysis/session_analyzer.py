@@ -624,7 +624,28 @@ def _extract_timestamps(records: list[dict[str, Any]]) -> list[datetime]:
 
 
 def _extract_user_text(record: dict[str, Any]) -> str:
-    """Extract clean user text from a user record, stripping system reminders."""
+    """His words from a user record, or "" when the record is the harness and not a person.
+
+    Hook feedback arrives in the user role with ``isMeta``, so reading every
+    ``type == "user"`` record as his filed hook text as his corrections: traced on
+    2026-11-19, three live knowledge entries led back to ``isMeta`` user records, and
+    a planted notice came back as one user message and one correction. What counts as
+    not-him is asked of ``his_message`` and ``harness_envelopes`` and not copied here,
+    so a later change to that definition reaches this reader too.
+    """
+    from divineos.core.harness_envelopes import nothing_of_his
+    from divineos.core.his_message import continues_a_turn
+
+    if continues_a_turn(record) or record.get("isSidechain"):
+        return ""
+    if record.get("userType") not in (None, "external"):
+        return ""
+    text = _raw_user_text(record)
+    return "" if nothing_of_his(text) else text
+
+
+def _raw_user_text(record: dict[str, Any]) -> str:
+    """The text of a user record with system reminders cut off, whoever wrote it."""
     msg = record.get("message", {})
     content = msg.get("content", "")
 
@@ -708,6 +729,17 @@ def _process_user_record(record: dict[str, Any], analysis: SessionAnalysis) -> N
     """Process a user record for signals and patterns."""
     text = _extract_user_text(record)
     if not text:
+        # Not him, but the harness's own continuation notice is still how a session that
+        # ran out of context shows up, and health scoring counts it as an overflow.
+        raw = _raw_user_text(record)
+        if "continued from a previous conversation" in raw.lower():
+            analysis.context_overflows.append(
+                ContextOverflow(
+                    timestamp=record.get("timestamp", ""),
+                    message_index=analysis.user_messages,
+                    continuation_text=raw[:200],
+                ),
+            )
         return
 
     analysis.user_messages += 1
