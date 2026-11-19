@@ -24,7 +24,7 @@ is always filled, so "no turn differs" can be re-run and checked.
 from __future__ import annotations
 
 import json
-from collections.abc import Callable
+from collections.abc import Callable, Iterable, Iterator
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -60,21 +60,24 @@ class Replay:
     files_present: int = 0
 
 
-def read_records(path: Path) -> list[dict]:
-    """Every JSON line of a transcript. A line that will not parse is skipped:
-    the harness writes partial lines when a session is killed mid-write."""
-    out = []
-    for line in path.read_text(encoding="utf-8", errors="replace").splitlines():
-        try:
-            rec = json.loads(line)
-        except ValueError:
-            continue
-        if isinstance(rec, dict):
-            out.append(rec)
-    return out
+def read_records(path: Path) -> Iterator[dict]:
+    """Every JSON line of a transcript, one at a time. A line that will not parse is
+    skipped: the harness writes partial lines when a session is killed mid-write.
+
+    A generator on purpose: it used to read the whole file (read_text then splitlines), and the live
+    transcript is hundreds of megabytes, which is the whole-file read that made the hooks time out on
+    2026-11-18. One line is held at a time here."""
+    with path.open("r", encoding="utf-8", errors="replace") as fh:
+        for line in fh:
+            try:
+                rec = json.loads(line)
+            except ValueError:
+                continue
+            if isinstance(rec, dict):
+                yield rec
 
 
-def turns_in(records: list[dict], since: str = "") -> list[Turn]:
+def turns_in(records: Iterable[dict], since: str = "") -> list[Turn]:
     """His dated messages in order, each paired with my answer to it.
 
     A turn runs from one message of his to the next. Bookmark copies are
@@ -184,3 +187,29 @@ def render(result: Replay, width: int = 110) -> str:
         lines.append(f"  he said:   {t.his[:width]!r}")
         lines.append(f"  he said next: {t.next_his[:width]!r}")
     return "\n".join(lines)
+
+
+def record_run(result: Replay) -> None:
+    """Leave one row, written by the command each time a replay is run.
+
+    The house's record that this was used, and of WHICH window it read (files, turns, earliest) and
+    how many turns the rule changed: appended and never rotated, so a part used rarely still shows its
+    last use. Under the test runner the home is an isolated folder, so a test never writes the real log.
+    """
+    import time
+
+    from divineos.core.paths import divineos_home
+
+    log = divineos_home() / "replay_runs.jsonl"
+    log.parent.mkdir(parents=True, exist_ok=True)
+    row = {
+        "ts": time.time(),
+        "searched": result.searched,
+        "files_read": result.files_read,
+        "files_present": result.files_present,
+        "turns_read": result.turns_read,
+        "earliest": result.earliest,
+        "differs": len(result.differs),
+    }
+    with log.open("a", encoding="utf-8") as fh:
+        fh.write(json.dumps(row) + "\n")

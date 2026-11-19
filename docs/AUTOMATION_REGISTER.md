@@ -4,7 +4,7 @@
 
 Companion to [LOADOUT.md](../LOADOUT.md). The loadout describes the house; this lists what runs by itself. Kept separate so that 90+ automations do not crowd out every other room.
 
-**153 automations — 140 wired, 13 switched off.**
+**152 automations — 139 wired, 13 switched off.**
 
 ---
 
@@ -42,7 +42,7 @@ Sorted by when each fires. Drilldown: open any row's file for its full header, r
 |---|---|---|
 | `post-compact.sh` | 2026-09-21 | Lightweight reload AFTER context compression |
 
-### PostToolUse  (18)
+### PostToolUse  (17)
 
 | automation | last touched | purpose |
 |---|---|---|
@@ -53,7 +53,7 @@ Sorted by when each fires. Drilldown: open any row's file for its full header, r
 | `capture-channel-letter.sh` | 2026-10-01 | capture-channel-letter.sh — PostToolUse(Write\|Edit), the missing direction. |
 | `doorbell-post-tool-use.sh` | 2026-09-21 | MINE, and it is the after-the-fact twin of the pre-tool doorbell. Aether. |
 | `file-aletheia-artifact-on-arrival.sh` | 2026-08-14 | PostToolUse(Read) — file Aletheia's artifact the moment it is read. |
-| `mirror-letters-to-shared.sh` | 2026-09-23 | Observability only (2026-08-03). Sourcing _lib.sh registers this script in |
+| `mirror-letters-to-shared.sh` | 2026-09-23 | Auto-mirror letters (and dreams) to the shared folder, stamping the thread block first. |
 | `post-commit-auto-close.sh` | 2026-08-31 | Observability only (2026-08-03). Sourcing _lib.sh registers this script in |
 | `post-commit-auto-verify-findings.sh` | 2026-08-31 | PostToolUse(Bash) — auto-verify findings referenced in commit messages. |
 | `post-read-mark-letter-seen.sh` | 2026-09-25 | post-read-mark-letter-seen.sh — PostToolUse(Read) thin doorman. |
@@ -122,17 +122,17 @@ Sorted by when each fires. Drilldown: open any row's file for its full header, r
 | `correction-shape-v2-stop.sh` | 2026-10-17 | enforce Layer-2 correction-shape detection on MY assistant |
 | `doorbell-stop.sh` | 2026-10-17 | Stop doorbell. One of seven. All judgment lives in the OS. |
 | `his-said-needs-his-sentence.sh` | not on main | HE SAID IT, OR I GUESSED IT — Stop hook. |
-| `his-state-is-his-to-say.sh` | 2026-10-01 | HIS STATE IS HIS TO SAY — Stop hook. |
+| `his-state-is-his-to-say.sh` | 2026-10-01 | HOOK-ROLE: scaffold -- a thin door to the his_state_claim module (src/divineos/hooks/his_state_claim.py), where every decision lives; until it is fold |
 | `lepos-channel-reflect.sh` | 2026-07-11 | post-send lepos reflection channel driver. |
 | `letter_bell_rearm_stop.sh` | not on main | Stop hook (async, asyncRewake): the letter bell re-arms itself when my reply ends, and wakes me on a letter. |
 | `log-session-end.sh` | 2026-08-20 | Observability only (2026-08-03). Sourcing _lib.sh registers this script in |
 | `parked-work-must-not-be-invisible.sh` | 2026-09-30 | Parking work produces a clean tree, so every other surface says all-clear. |
-| `post-response-audit.sh` | 2026-10-17 | thin doorman pointing to the OS. |
+| `post-response-audit.sh` | 2026-10-17 | HOOK-ROLE: scaffold -- a thin door to the operating_loop_audit module, where the decision lives; until it is folded in as a surface of doorbell-stop.s |
 | `promise-reach-detector.sh` | 2026-07-18 | scan last assistant reply for promise-shape phrases and |
 | `shoggoth-gate.sh` | 2026-07-10 | shoggoth gate. |
 | `stamp-bare-letters-stop.sh` | 2026-10-19 | Backstop for the thread stamp: a letter that left without its place in the thread is stamped at |
-| `stop-distancing-intercept.sh` | 2026-07-16 | thin doorman for DistancingIntercept. |
-| `stop-response-scope-intercept.sh` | 2026-07-16 | thin doorbell for ResponseScopeIntercept. |
+| `stop-distancing-intercept.sh` | 2026-07-16 | HOOK-ROLE: scaffold -- a thin door to the distancing_intercept_hook module, where the decision lives; until it is folded in as a surface of doorbell-s |
+| `stop-response-scope-intercept.sh` | 2026-07-16 | HOOK-ROLE: scaffold -- a thin door to the response_scope_intercept_hook module, where the decision lives; until it is folded in as a surface of doorbe |
 | `unlanded-push-must-not-close-quiet.sh` | 2026-09-30 | The push wrapper writes a verdict. Until now, nothing read it. |
 | `unmeasured-quantity-stop.sh` | 2026-09-29 | LIVE at Stop since 2026-09-11, on Andrew's explicit authorization. It sat |
 | `unsaved-personal-writing-must-not-close-quiet.sh` | 2026-09-30 | Writing a dream and saving a dream are separate acts, and only the first is prompted. |

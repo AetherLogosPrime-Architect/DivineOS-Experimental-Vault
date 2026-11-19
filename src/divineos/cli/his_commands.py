@@ -21,6 +21,22 @@ def _seat() -> str:
     return this_seat() or "unknown-seat"
 
 
+def _load_rule(spec: str):
+    """A rule given as module:function, loaded, or refused in plain words."""
+    import importlib
+
+    module_name, _, name = spec.partition(":")
+    if not module_name or not name:
+        raise click.ClickException(f"a rule is given as module:function, got {spec!r}")
+    try:
+        rule = getattr(importlib.import_module(module_name), name)
+    except (ImportError, AttributeError) as exc:
+        raise click.ClickException(f"could not load the rule {spec!r}: {exc}") from exc
+    if not callable(rule):
+        raise click.ClickException(f"{spec!r} is not a function")
+    return rule
+
+
 def register(cli: click.Group) -> None:
     @cli.group("his", invoke_without_command=True)
     @click.pass_context
@@ -121,3 +137,34 @@ def register(cli: click.Group) -> None:
         from divineos.core import door_report
 
         click.echo(door_report.render(door_report.report(transcript_path, _seat(), hours)))
+
+    @his_group.command("replay")
+    @click.option("--before", "before_spec", required=True, help="The old rule, module:function.")
+    @click.option("--after", "after_spec", required=True, help="The new rule, module:function.")
+    @click.option(
+        "--path",
+        "where",
+        required=True,
+        type=click.Path(exists=True),
+        help="A transcript file, or a folder of them.",
+    )
+    @click.option("--since", default="", help="Only his turns from this ISO time on.")
+    def replay_cmd(before_spec: str, after_spec: str, where: str, since: str) -> None:
+        """Run an old and a new rule over every turn of his in a real record.
+
+        Each rule is a function that takes one Turn (his message, my answer, the tools I
+        used, and what he said NEXT) and returns anything; the turns where the two disagree
+        are listed with his next words, because his next message is the only verdict on
+        whether a change mattered. The window read (files, turns, earliest) is printed
+        first, and each run leaves a row in replay_runs.jsonl. Plugged in 2026-11-19: this
+        was station (d) of the build flow and nothing called it.
+        """
+        from pathlib import Path
+
+        from divineos.core import replay_record
+
+        result = replay_record.replay(
+            Path(where), _load_rule(before_spec), _load_rule(after_spec), since
+        )
+        click.echo(replay_record.render(result))
+        replay_record.record_run(result)
