@@ -888,6 +888,21 @@ def register(cli: click.Group) -> None:
         except _KC_ERRORS:
             pass
 
+        # Tell the things that run without a checkout (the night timer launcher) where THIS seat's
+        # sealed checkout is, so a moved or new worktree self-heals at the next start. Written only
+        # from a sealed checkout; a quiet briefing means the pointer is fresh, and the outcome is
+        # said out loud only when it was not written (2026-11-19, walk-48693228a3a8).
+        try:
+            from pathlib import Path as _Path
+
+            from divineos.core.seat_pointer import write_checkout_pointer
+
+            _pointer = write_checkout_pointer(_Path(__file__).resolve().parents[3])
+            if _pointer != "written":
+                _safe_echo(f"[seat pointer] not written: {_pointer}")
+        except _KC_ERRORS as _pe:
+            _safe_echo(f"[seat pointer] could not run: {type(_pe).__name__}")
+
         # Mint ONCE, print at top. The same line is re-echoed at the end of
         # whichever render branch runs (below) so it survives a piped/truncated
         # read — `divineos briefing | tail` was dropping the id off the top,

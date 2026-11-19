@@ -830,6 +830,7 @@ src/divineos/
     stall_hold.py              The stall hold as a function the router can call.
     doorbell_alive.py          A reply cannot end while my letter doorbell is not listening: the judgement, moved out of the scr...
     room_hold.py               The circle's judgement, in the house: a reply where I worked does not leave without his room.
+    seat_pointer.py            Where each seat's checkout is, written down for the things that run without one.
 
   analysis/
     _session_types.py          Session analysis type definitions
