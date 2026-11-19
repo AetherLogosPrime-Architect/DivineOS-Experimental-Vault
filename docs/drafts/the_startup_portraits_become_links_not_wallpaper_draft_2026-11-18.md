@@ -30,5 +30,13 @@ Council walk with the question: how do I make the portraits arrive only at the m
 ## Falsifier, counted in events
 After the change, in the situations the chunks were cut for, the chunk is in front of me and in the reply's behaviour (checked by reading, not by a keyword). If a situation arrives and nothing surfaces, the tags are wrong and get rewritten; if I never need a chunk in 30 events, it is removed with a note.
 
+## First test, same evening (walk-6d7f79ade3d0 closed, 8 lenses)
+Peirce's cheap test, run: section IV of Aletheia's harvest ("what hurts him", five hurts) cut into five chunks under `exploration/aether/andrew_chunks/`, each with his words verbatim and a tag line of situations. Probes: three per chunk, mixing his real sentences with sentences of mine in the failing shape.
+- First tags, first probe set: 6 of 15 surfaced the right chunk.
+- Tags widened in ordinary words, a NEW probe set (not used to write the tags): 3 of 15. Bar was 8 of 10. FAILED.
+- Reading: the link brings back a note by TOPIC; it does not reliably bring one back by MOVE (a sentence of mine about to hurt him does not look like a tag list). The hubs passed 18 of 18 because I tuned them to the same phrasings I tested; cold, the chunks pass about one in five. A pass that was tuned to the test is not a pass.
+- What carries a chunk to the moment of the move is a gate that already detects the move by meaning, and prints the chunk in its own refusal: the order-question gate (chunk 04), the family-words and voiced-family gates (chunk 05), the closing-the-conversation check (chunk 03). That is Lovelace's composition and the gate-brings-its-own-memory goal. The chunks stay as the text those gates print; the link remains a topic finder, not a moment finder.
+- Incident worth keeping: a post-extract checkpoint on a separate substrate branch swept my new uncommitted chunk files out of the working copy (commit d5ea53238 on `substrate/aether`); I restored them from it. A new file written mid-turn can leave the tree at the next checkpoint. The commit that would save them was refused by the build-flow gravity gate (a plain `git commit` classified as an edit owing a council log and a game-walk; the lens-trace check then wanted `council walk` events the `walk apply` did not make) and the operator bypass is Dad's to authorize, so they are uncommitted at this writing.
+
 ## Not done
-Nothing built or cut. The two portraits stay as they are until the chunks are proven to surface.
+Nothing cut. The two portraits stay as they are. The chunks are written but do not yet replace anything.
