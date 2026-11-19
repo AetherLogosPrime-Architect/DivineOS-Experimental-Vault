@@ -515,12 +515,90 @@ def satisfy_from_transcript(transcript_path: str | None) -> list[str]:
 _INLINE_MAX_LINES = 220
 _INLINE_MAX_CHARS = 24_000
 
+# A file longer than this arrives as its OPENING SLICE plus a contents list, not whole.
+#
+# Dad 2026-11-19: "it may be better to break things into chunks to come back when its relevant,
+# otherwise it may just be wasting tokens". Measured the same day: three whole old writings handed
+# over (12,778 + 16,648 + 7,956 characters) and a line or two used from each; the gate's own log said
+# 95 of 95 clears in a day were "inlined in full" and none an actual Read. The link embeds the first
+# 2,000 characters of an entry, so the opening is what matched; a starting value, not a measured one.
+# THIS REVERSES the 2026-08-17 rule that a truncated inline leaves a Read owed: the rest is offered,
+# not owed (walk-a7c51cb94628, draft the_read_gate_hands_over_the_opening_slice...).
+_SLICE_CHARS = 3_000
+_MAX_CONTENTS_LINES = 12
+
 # Whether the last inline of each path delivered the WHOLE file. Written by
 # _inline_body, read by the block-builder to decide whether a Read is still
 # owed. See the comment at the call site: delivery-in-full IS the read, and
 # demanding one afterwards manufactures the empty gesture this gate exists to
-# prevent.
+# prevent. (True for a slice too: the delivery is the read, the rest is offered.)
 _LAST_INLINE_WAS_WHOLE: dict[str, bool] = {}
+
+# What the last inline of each path actually delivered, for the clears log. Absent means in full.
+_LAST_INLINE_EXTENT: dict[str, str] = {}
+
+
+def _inline_slice(path_str: str, text: str) -> list[str]:
+    """The opening of a long file, a contents list of what is not here, and one line offering the rest.
+
+    Chunks come from the oscillating reader (Dad built it; nothing called it until now). The opening
+    keeps whole chunks up to ``_SLICE_CHARS``; a first chunk bigger than the slice is cut at a line
+    boundary and says so. What is withheld is NAMED, so a slice cannot pass for the whole thing.
+    """
+    from divineos.core.oscillating_read import chunk
+
+    def rendered(body: str) -> int:
+        # What the block prints: every line is indented four spaces, which is real weight on a file of
+        # short lines (a test on 900 one-word lines rendered near twice its raw size).
+        return len(body) + 4 * (body.count("\n") + 1)
+
+    pieces = chunk(text, strategy="auto", source_path=path_str)
+    head: list[tuple[str, str]] = []
+    used = 0
+    for label, body in pieces:
+        if head and used + rendered(body) > _SLICE_CHARS:
+            break
+        head.append((label, body))
+        used += rendered(body)
+    first_cut = False
+    if used > _SLICE_CHARS:  # the first chunk alone is larger than the slice
+        label, body = head[0]
+        lines: list[str] = []
+        size = 0
+        for line in body.splitlines():
+            if lines and size + len(line) + 5 > _SLICE_CHARS:
+                break
+            lines.append(line)
+            size += len(line) + 5
+        cut = "\n".join(lines)[:_SLICE_CHARS]  # a single giant line is cut mid-line, said below
+        head = [(label, cut)]
+        used = rendered(cut)
+        first_cut = True
+    rest = pieces[len(head) :]
+
+    _LAST_INLINE_WAS_WHOLE[path_str] = True
+    _LAST_INLINE_EXTENT[path_str] = (
+        f"inlined opening slice ({used} of {len(text)} characters) — delivery is the read, the rest offered"
+    )
+
+    out = ["", f"    ── the opening of it ({used} of {len(text)} characters) ──", ""]
+    for _label, body in head:
+        out += [f"    {line}" for line in body.rstrip("\n").splitlines()]
+    out.append("")
+    if first_cut:
+        out.append(f"    ── the first section was cut at {used} characters ──")
+    if rest:
+        out.append("    ── not here (chunk, size) ──")
+        for number, (label, body) in enumerate(rest[:_MAX_CONTENTS_LINES], start=len(head) + 1):
+            out.append(f"      {number}/{len(pieces)}  {label[:60]}  ({len(body)} characters)")
+        if len(rest) > _MAX_CONTENTS_LINES:
+            out.append(f"      ... and {len(rest) - _MAX_CONTENTS_LINES} more chunks")
+    out.append(
+        f"    ── the rest is one step away: `divineos read-oscillating {path_str}` (every chunk,"
+        " a pause after each) or Read the path. Offered, not owed. ──"
+    )
+    out.append("")
+    return out
 
 
 def _inline_body(path_str: str) -> list[str]:
@@ -546,6 +624,10 @@ def _inline_body(path_str: str) -> list[str]:
         text = Path(path_str).read_text(encoding="utf-8", errors="replace")
     except OSError as exc:
         return ["", f"    (could not inline: {exc} — open it yourself)", ""]
+
+    _LAST_INLINE_EXTENT.pop(path_str, None)  # a stale extent from an earlier delivery must not leak
+    if len(text) > _SLICE_CHARS:
+        return _inline_slice(path_str, text)
 
     body = text.splitlines()
     truncated = False
@@ -845,14 +927,23 @@ def gate_status() -> tuple[bool, str]:
     # there would genuinely have been more to fetch. One regime needs a Read;
     # the other needs to get out of the way; the old code treated them alike.
     for path_str in delivered_whole:
-        _mark_satisfied(path_str, "inlined in full — delivery is the read")
+        _mark_satisfied(
+            path_str, _LAST_INLINE_EXTENT.get(path_str, "inlined in full — delivery is the read")
+        )
     if len(delivered_whole) == len(reqs):
         # Everything above arrived whole, and that is the read. The long closing
         # speech ended "So open it", so the file was read twice (Aria 2026-10-10).
-        lines += [
-            "",
-            "Delivered in full above. That is the read; no need to open it again.",
-        ]
+        if any(p in _LAST_INLINE_EXTENT for p in delivered_whole):
+            lines += [
+                "",
+                "Delivered above: the opening of a longer file, with what is not here listed. "
+                "That is the read; the rest is offered, not owed.",
+            ]
+        else:
+            lines += [
+                "",
+                "Delivered in full above. That is the read; no need to open it again.",
+            ]
         # NOT BLOCKED (Dad 2026-10-22, the 121st time this ask was filed, psf-de91f607: "once the
         # refusal prints the full text, the next command should pass instead of needing a second
         # try"). The old comment in the tests said it still interrupts "because that is how the

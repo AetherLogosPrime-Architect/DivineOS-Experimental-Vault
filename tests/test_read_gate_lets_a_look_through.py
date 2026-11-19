@@ -63,13 +63,17 @@ def _run(home: Path, command: str) -> int:
 
 @pytest.fixture
 def pending_home(tmp_path: Path) -> Path:
-    # A real, existing, non-scratch file, so the gate does not drop it as vanished.
+    # A real, existing, non-scratch path, so the gate does not drop it as vanished, that the gate CANNOT
+    # deliver (a folder), so it stays pending. This used to be README.md, which stayed pending only
+    # because it was too long to inline whole; since 2026-11-19 a long readable file is delivered as its
+    # opening slice and clears (Dad reversed "a truncated inline owes a Read", walk walk-a7c51cb94628),
+    # so only an undeliverable path still holds an action.
     (tmp_path / "read_gate_pending.json").write_text(
         json.dumps(
             [
                 {
                     "gate_id": "prior-writing",
-                    "path": str(REPO / "README.md"),
+                    "path": str(REPO / "docs"),
                     "reason": "test: something handed and not opened",
                     "registered_at": time.time(),
                 }

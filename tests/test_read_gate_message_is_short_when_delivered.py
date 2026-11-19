@@ -38,13 +38,20 @@ def test_a_whole_delivery_does_not_ask_for_a_second_open(isolated_gate):
     assert len(message) < 1200
 
 
-def test_a_truncated_delivery_still_asks_for_the_open(isolated_gate):
+def test_a_long_file_arrives_as_its_opening_and_the_rest_is_offered_not_owed(isolated_gate):
+    # REPLACES test_a_truncated_delivery_still_asks_for_the_open. Dad 2026-11-19 reversed the
+    # 2026-08-17 rule (a partial delivery leaves a Read owed): "it may be better to break things into
+    # chunks to come back when its relevant, otherwise it may just be wasting tokens". A long file now
+    # arrives as its opening slice plus a list of what is not there; the delivery is the read and does
+    # not block. Walk walk-a7c51cb94628.
     big = isolated_gate / "big.md"
     big.write_text("\n".join(f"line {i}" for i in range(400)), encoding="utf-8")
     assert read_gate.require_read("prior-writing", str(big), "top match")[0]
 
     blocked, message = read_gate.gate_status()
 
-    assert blocked
-    assert "open it" in message.lower()
+    assert not blocked
+    assert "the opening of it" in message
+    assert "offered, not owed" in message
     assert "no need to open it again" not in message.lower()
+    assert len(message) < 4500

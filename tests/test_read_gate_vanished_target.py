@@ -92,19 +92,17 @@ class TestVanishedTargetDoesNotBlock:
     def test_a_dead_requirement_does_not_take_a_live_one_with_it(self, tmp_path, monkeypatch):
         """The live requirement must survive the dead one being pruned.
 
-        The live file here is deliberately BIG. As of 2026-08-17 the gate
-        clears a requirement it has inlined in full, so a small file would be
-        gone from state by the end of gate_status() -- for a legitimate reason
-        that has nothing to do with the vanished sibling, which would make this
-        test's assertion unable to tell the two causes apart.
-
-        A file past the inline cap stays required, so "still in state" once
-        again means what this test needs it to mean. The behaviour under test
-        is unchanged; only the fixture was made able to observe it.
+        Since 2026-08-17 the gate clears a requirement it has delivered, and since 2026-11-19 a long
+        file is delivered as its opening slice rather than staying required (Dad reversed the old
+        "a truncated inline owes a Read" rule), so no file stays in state after gate_status() for a
+        reason that is not the vanished sibling. What this test can still tell apart is the two
+        causes by the MESSAGE: the live file is named and delivered (it was not pruned as dead),
+        the vanished one is never named, and the state ends empty because the dead one was pruned
+        and the live one was delivered.
         """
         state = _point_state_at(tmp_path, monkeypatch)
         real = tmp_path / "alive.md"
-        real.write_text("still here\n" * 900, encoding="utf-8")  # past the inline cap
+        real.write_text("still here\n" * 900, encoding="utf-8")  # long: delivered as its opening
         _arm(
             state,
             _entry(tmp_path / "gone.md", gate_id="ghost", reason="vanished"),
@@ -113,11 +111,11 @@ class TestVanishedTargetDoesNotBlock:
 
         blocked, message = read_gate.gate_status()
 
-        assert blocked is True
+        assert blocked is False
         assert str(real) in message
+        assert "still here" in message, "the live one was delivered, not pruned as if it were dead"
         assert "gone.md" not in message
-        remaining = json.loads(state.read_text(encoding="utf-8"))
-        assert [r["gate_id"] for r in remaining] == ["prior-writing"]
+        assert json.loads(state.read_text(encoding="utf-8")) == []
 
     def test_a_fully_inlined_file_needs_no_further_read(self, tmp_path, monkeypatch):
         """Delivery in full IS the read; demanding one afterwards is theatre.
@@ -141,14 +139,14 @@ class TestVanishedTargetDoesNotBlock:
         remaining = json.loads(state.read_text(encoding="utf-8"))
         assert remaining == [], "delivered in full, so nothing is still owed"
 
-    def test_a_truncated_inline_still_owes_a_read(self, tmp_path, monkeypatch):
-        """The dividing line is truncation, and the gate must see it.
+    def test_a_long_file_is_delivered_as_its_opening_and_owes_no_read(self, tmp_path, monkeypatch):
+        """REPLACES test_a_truncated_inline_still_owes_a_read (2026-08-17, "truncation is the dividing line").
 
-        The entry that exposed the defect was 217 lines against a 220-line
-        cap -- complete by three lines. Three longer and the inline would have
-        been partial, and then the Read demand would have been correct, because
-        there would genuinely have been more to fetch. Two regimes; the old
-        code treated them alike.
+        Dad 2026-11-19 reversed it: a long file is better handed over as its opening slice, with a
+        list of what is withheld and the rest offered, than whole or blocking. Measured the same day:
+        three whole old writings (37,382 characters) cost context and a line or two of each was used.
+        The delivery is the read; the withheld part is NAMED so a slice cannot pass for the whole, and
+        the clears log records the extent. Walk walk-a7c51cb94628.
         """
         state = _point_state_at(tmp_path, monkeypatch)
         big = tmp_path / "long.md"
@@ -157,9 +155,8 @@ class TestVanishedTargetDoesNotBlock:
 
         blocked, message = read_gate.gate_status()
 
-        assert blocked is True
-        assert "truncated" in message, "and it says so, rather than cutting silently"
+        assert blocked is False
+        assert "the opening of it" in message, "and it says plainly that this is the opening"
         remaining = json.loads(state.read_text(encoding="utf-8"))
-        assert [r["gate_id"] for r in remaining] == ["prior-writing"], (
-            "part of it was withheld, so a Read is still genuinely owed"
-        )
+        assert remaining == [], "the delivery is the read; the rest is offered, not owed"
+        assert len(message) < 4500
