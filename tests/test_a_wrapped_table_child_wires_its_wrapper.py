@@ -45,15 +45,11 @@ def test_a_bare_argument_word_is_not_a_hook(tmp_path):
 def test_the_live_table_leaves_no_child_dark():
     state, err = wiring.classify(ROOT / ".claude" / "hooks", ROOT / ".claude" / "settings.json")
     assert err is None
-    table = (ROOT / ".claude" / "hooks" / "dads_table_children.json").read_text(encoding="utf-8")
-    used = "dedup-wrap.sh" in table
-    # The invariant is "a wrapper something uses is not dark". Since 2026-11-18 nothing uses it:
-    # its only wrapped child, the ear surface, was retired, so the wrapper carries an
-    # INTENTIONALLY UNWIRED header (state DECLARED) and is its own next retirement item
-    # (docs/drafts/retire_the_ear_surface_draft_2026-11-18.md). Dark and unexplained is never
-    # acceptable; when a wrapped child exists again this reads as the original rule.
+    # The wrapper this test was written about, dedup-wrap.sh, was retired 2026-11-18 (its only
+    # wrapped child, the ear surface, went the same day; archived at docs/archives/retired_hooks/,
+    # test_the_dedup_wrapper_is_retired.py pins it gone). The rule that remains is the general
+    # one: no hook the table or the settings use is left dark, and the retired wrapper is not a
+    # live hook at all.
     assert "dedup-wrap.sh" not in state["DARK"]
-    if used:
-        assert "dedup-wrap.sh" in state["REGISTERED"]
-    else:
-        assert "dedup-wrap.sh" in state["DECLARED"]
+    assert "dedup-wrap.sh" not in state["REGISTERED"]
+    assert "dedup-wrap.sh" not in state["DECLARED"]

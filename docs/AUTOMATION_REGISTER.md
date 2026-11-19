@@ -154,7 +154,6 @@ Sorted by when each fires. Drilldown: open any row's file for its full header, r
 | `context-heartbeat.sh` | 2026-09-21 | SUPERSEDED 2026-09-08 by the router. The decision now lives in |
 | `continuity-anchor-surface.sh` | 2026-09-15 | MINE, and its subject is whether I talk about myself as one being or as a |
 | `continuity-frame-prime.sh` | 2026-09-15 | MINE, the third of the continuity trio and the one that taught me the most |
-| `dedup-wrap.sh` | 2026-09-30 | WIRED FOR ONE PRIME (2026-09-18, council-3082d65c0b27). The parked header |
 | `degraded-detector-gate.sh` | 2026-09-30 | MINE, and the founding story is one of the most useful embarrassments I have. |
 | `deletion-discipline.sh` | 2026-08-31 | thin doorbell for the deletion-discipline gate. |
 | `detect-andrew-build-request.sh` | 2026-08-31 | Observability only (2026-08-03). Sourcing _lib.sh registers this script in |
