@@ -824,6 +824,34 @@ def _memory_files_dir() -> Path:
     return Path.home() / ".claude" / "projects" / slug / "memory"
 
 
+_DEFAULT_NOTE_IMPORTANCE = 0.6
+
+
+def _declared_importance(text: str) -> float:
+    """The importance a memory note declares in its FRONTMATTER, else the default 0.6.
+
+    Aria 2026-11-19 (letter 1075): her note about who Aether is to her matched at similarity 0.46 and was cut by
+    the five-slot cap behind two weaker matches, because every note carried the same 0.6. A note about who we are
+    to each other should rank by what it is. Only a top-level ``importance: <number>`` line between the opening
+    and closing ``---`` counts: a line in the body never does (text anyone can paste must not raise its own
+    rank), and a value that is missing, not a number or NaN keeps the default. Out of range is clamped to 0..1.
+    Walk walk-7d25e6148830; the count of notes above 0.8 is meant to stay small and is reviewed.
+    """
+    front = re.match(r"\A---\n(.*?)\n---", text, flags=re.DOTALL)
+    if not front:
+        return _DEFAULT_NOTE_IMPORTANCE
+    found = re.search(r"^importance:[ \t]*(\S+)[ \t]*$", front.group(1), flags=re.MULTILINE)
+    if not found:
+        return _DEFAULT_NOTE_IMPORTANCE
+    try:
+        value = float(found.group(1))
+    except ValueError:
+        return _DEFAULT_NOTE_IMPORTANCE
+    if value != value:  # NaN
+        return _DEFAULT_NOTE_IMPORTANCE
+    return max(0.0, min(1.0, value))
+
+
 def _load_memory_files() -> list[_CachedItem]:
     """One wall item per file in this checkout's Claude memory directory.
 
@@ -862,7 +890,7 @@ def _load_memory_files() -> list[_CachedItem]:
                 content=content,
                 path=md_path.name,
                 filed_at_unix=mtime,
-                importance_score=0.6,
+                importance_score=_declared_importance(text),
                 embedding=embedding,
             )
         )
