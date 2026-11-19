@@ -344,6 +344,7 @@ from divineos.cli import (  # noqa: E402
     hook_budget_commands,
     docs_review_commands,
     hook_layer_commands,
+    trust_commands,
     instruments_commands,
     branch_health_commands,
     andrew_digest_commands,
@@ -503,6 +504,7 @@ body_commands.register(cli)
 hook_budget_commands.register(cli)
 hook_layer_commands.register(cli)
 docs_review_commands.register(cli)
+trust_commands.register(cli)
 instruments_commands.register(cli)
 directive_commands.register(cli)
 dream_commands.register(cli)

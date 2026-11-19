@@ -223,6 +223,33 @@ def tier(instrument_id: str) -> TrustTier | None:
     return TrustTier.HIGH
 
 
+def list_all() -> list[Instrument]:
+    """Every registered instrument, oldest first, with no cold-start filter. The command needs the whole record,
+    including the instruments that have no checks yet, so an empty store and a young one read differently."""
+    conn = _conn()
+    try:
+        rows = conn.execute(
+            "SELECT instrument_id, kind, description, registered_at, "
+            "checks_total, checks_truthful, last_checked_at, last_outcome "
+            "FROM tool_trust ORDER BY registered_at"
+        ).fetchall()
+    finally:
+        conn.close()
+    return [
+        Instrument(
+            instrument_id=r[0],
+            kind=r[1],
+            description=r[2],
+            registered_at=float(r[3]),
+            checks_total=int(r[4]),
+            checks_truthful=int(r[5]),
+            last_checked_at=float(r[6]) if r[6] is not None else None,
+            last_outcome=r[7],
+        )
+        for r in rows
+    ]
+
+
 def list_low_trust(score_below: float = _PROBATION_MAX_SCORE) -> list[Instrument]:
     """Return instruments whose smoothed score is below threshold,
     excluding instruments still in cold-start (total < 3). Cold-start

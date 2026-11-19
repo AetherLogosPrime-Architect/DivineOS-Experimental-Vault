@@ -343,7 +343,7 @@ The commands I reach for daily: `divineos briefing`, `preflight`, `extract`, `hu
 
 ```
 src/divineos/
-——— cli/                      # CLI package (520 commands across 122 modules)
+——— cli/                      # CLI package (526 commands across 122 modules)
 —   ——— __init__.py           # CLI entry point and command registration
 —   ——— session_pipeline.py   # Extraction pipeline orchestrator (formerly SESSION_END, calls phases)
 —   ——— pipeline_gates.py     # Enforcement gates (quality, briefing, engagement)
