@@ -71,6 +71,14 @@ def _validate(cases: list[dict[str, Any]]) -> None:
             raise ScoreboardCaseError("a case has no sentence")
         expect = case.get("expect", [])
         if case.get("kind", "positive") == "positive" and not expect:
+            if "label" in case:
+                # Cards for the post-reader's claim-typing exam carry a label and no expectation. They are the
+                # right cards for another instrument, not broken ones (2026-11-19: this message once sent a builder
+                # hunting for a fault in them), so say which exam they belong to.
+                raise ScoreboardCaseError(
+                    f"this card has a 'label' key and no 'expect': it looks like a post-reader claim card, "
+                    f"made for a different exam than the link scoreboard: {sentence[:60]}"
+                )
             raise ScoreboardCaseError(f"positive case has nothing to find: {sentence[:60]}")
         for text in expect:
             if len(text.strip()) < MIN_EXPECT_CHARS:
