@@ -60,6 +60,44 @@ set -e
 # and blame the wrong thing while doing it. So a usage exit is COULD-NOT-CHECK
 # and warns; only a real verdict stops the run.
 PRECOMMIT_REPO_ROOT=$(git rev-parse --show-toplevel)
+
+# WHICH INTERPRETER RUNS THE CHECKS (2026-11-19). Bare `python` here can be the global install,
+# which points at a sibling checkout: the check below then stops, honestly, and leaves the repair
+# to whoever is typing (it did, on 2026-11-19). The wrapper's own header says only the `divineos`
+# command goes through the sealed environment; `python` and `python -m` bypass it. So pick THIS
+# checkout's own environment first: .venv, then .direnv/python-*, this checkout before the parent
+# checkout (a git worktree carries no environment of its own). Same candidates as the hook
+# library's find_divineos_python and the wrapper's find_sealed_cli, and not sourced from either:
+# sourcing the hook library installs an exit trap and writes a false "hook" row into the shared
+# timing log. If none is found PATH is left alone and the verify-import check below is what speaks.
+_precommit_pick_python() {
+    local root="$1" common parent base cand
+    common="$(git rev-parse --path-format=absolute --git-common-dir 2>/dev/null || true)"  # fail-soft: no git-common-dir only means there is no parent checkout to search; this checkout is still tried first
+    parent=""
+    if [ -n "$common" ]; then
+        parent="$(dirname "$common")"
+    fi
+    for base in "$root" "$parent"; do
+        [ -n "$base" ] || continue
+        for cand in "$base/.venv/Scripts/python.exe" "$base/.venv/bin/python" \
+            "$base"/.direnv/python-*/Scripts/python.exe "$base"/.direnv/python-*/bin/python; do
+            if [ -x "$cand" ]; then
+                printf '%s' "$cand"
+                return 0
+            fi
+        done
+    done
+    return 1
+}
+if PRECOMMIT_PY="$(_precommit_pick_python "$PRECOMMIT_REPO_ROOT")"; then
+    PRECOMMIT_PY_DIR="$(dirname "$PRECOMMIT_PY")"
+    if command -v cygpath >/dev/null 2>&1; then
+        PRECOMMIT_PY_DIR="$(cygpath -u "$PRECOMMIT_PY_DIR")"
+    fi
+    export PATH="$PRECOMMIT_PY_DIR:$PATH"
+    export PYTHONPATH="$PRECOMMIT_REPO_ROOT/src${PYTHONPATH:+:$PYTHONPATH}"
+fi
+
 set +e
 python -m divineos doctor verify-import divineos --must-be-under "$PRECOMMIT_REPO_ROOT"
 PRECOMMIT_IMPORT_RC=$?

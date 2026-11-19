@@ -127,8 +127,16 @@ def _auto_classify(content: str) -> tuple[str, str]:
 
 
 def _resolve_knowledge_id(partial: str) -> str:
-    """Resolve a partial knowledge ID to a full one."""
-    if not partial.strip():
+    """Resolve a partial knowledge ID to a full one.
+
+    Whitespace around the id is stripped before the lookup, because an id pasted from a Windows
+    listing carries a trailing carriage return that no one can see (2026-11-19: 21 of 21 lookups
+    missed until it was stripped). A miss prints the id exactly as received, in repr form, so a
+    hidden character shows the first time instead of looking like a wrong database.
+    """
+    received = partial
+    partial = partial.strip()
+    if not partial:
         raise click.ClickException("Please provide a knowledge ID (or partial ID)")
     from divineos.core.knowledge import _get_connection
 
@@ -143,7 +151,7 @@ def _resolve_knowledge_id(partial: str) -> str:
         conn.close()
 
     if len(rows) == 0:
-        raise click.ClickException(f"No knowledge entry matching '{partial}'")
+        raise click.ClickException(f"No knowledge entry matching {received!r}")
     if len(rows) > 1:
         click.secho(f"Ambiguous ID '{partial}' matches {len(rows)} entries:\n", fg="yellow")
         for kid, ktype, content in rows:
