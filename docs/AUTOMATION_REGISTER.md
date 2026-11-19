@@ -4,7 +4,7 @@
 
 Companion to [LOADOUT.md](../LOADOUT.md). The loadout describes the house; this lists what runs by itself. Kept separate so that 90+ automations do not crowd out every other room.
 
-**145 automations — 133 wired, 12 switched off.**
+**142 automations — 133 wired, 9 switched off.**
 
 ---
 
@@ -16,14 +16,11 @@ Present, executable, invoked by nothing. This section is first on purpose. On 20
 |---|---|---|
 | `auto-goal-from-prompt.sh` | 2026-09-21 | SUPERSEDED 2026-09-08 by the router. The decision now lives in |
 | `detect-theater.sh` | 2026-09-21 | MINE. Aether, May 2026. Theatre is the failure where I perform having done |
-| `log-session-end.sh` | 2026-08-20 | Observability only (2026-08-03). Sourcing _lib.sh registers this script in |
 | `no-verify-cost-escalation.sh` | 2026-08-31 | thin doorbell for the no-verify cost-escalation gate. |
 | `operator-asks-surface.sh` | 2026-09-21 | SUPERSEDED 2026-09-08 by the router. The decision now lives in |
 | `self-demotion-prime.sh` | 2026-09-21 | SUPERSEDED 2026-09-08 by the router. The decision now lives in |
 | `sibling-correction-surface.sh` | 2026-09-21 | SUPERSEDED 2026-09-08 by the router. The decision now lives in |
 | `still-owed-to-him-surface.sh` | 2026-09-21 | SUPERSEDED 2026-09-08 by the router. The decision now lives in |
-| `stop-distancing-intercept.sh` | 2026-07-16 | thin doorman for DistancingIntercept. |
-| `stop-response-scope-intercept.sh` | 2026-07-16 | thin doorbell for ResponseScopeIntercept. |
 | `time-estimate-tracker.sh` | 2026-09-21 | SUPERSEDED 2026-09-08 by the router. The decision now lives in |
 | `translate-first-compose-prime.sh` | 2026-09-21 | INTENTIONALLY UNWIRED (2026-09-07): a reminder about a failure is proof the |
 

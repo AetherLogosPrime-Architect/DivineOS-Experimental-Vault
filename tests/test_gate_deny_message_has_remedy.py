@@ -71,7 +71,6 @@ ALLOWLIST_NON_BLOCKING = {
     "check-cleanup-period.sh",
     "session-checkpoint.sh",
     "session-start-sweep-stale-watchers.sh",
-    "log-session-end.sh",
     "post-compact.sh",
     "pre-compact.sh",
     "post-response-audit.sh",  # has its own remedy-naming discipline

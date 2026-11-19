@@ -22,29 +22,21 @@ from pathlib import Path
 
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-HOOK_SCRIPT = REPO_ROOT / ".claude" / "hooks" / "stop-response-scope-intercept.sh"
 HOOK_PY = REPO_ROOT / "src" / "divineos" / "hooks" / "response_scope_intercept_hook.py"
 SETTINGS = REPO_ROOT / ".claude" / "settings.json"
 UPSTREAM = REPO_ROOT / "src" / "divineos" / "core" / "operating_loop_audit.py"
 
 
 class TestResponseScopeInterceptWiring:
-    def test_shell_wrapper_exists(self):
-        assert HOOK_SCRIPT.exists(), (
-            f"{HOOK_SCRIPT.name} missing — Aletheia Finding 1's last dark instance is not wired."
-        )
+    # The shell wrapper this class used to pin (stop-response-scope-intercept.sh) was retired
+    # 2026-11-19: the gate speaks through the Stop router since the fold of 2026-11-17, and the
+    # script is archived under docs/archives/retired_hooks. The pin on where the gate lives now is
+    # the router test below; the receipt is docs/retired_rules/2026-11-19_three_dead_shell_hooks.md.
 
     def test_hook_py_defines_hook_main(self):
         text = HOOK_PY.read_text(encoding="utf-8")
         assert "def hook_main() -> int:" in text
         assert "run_response_scope_intercept" in text
-
-    def test_shell_wrapper_invokes_the_right_module(self):
-        text = HOOK_SCRIPT.read_text(encoding="utf-8")
-        assert "divineos.hooks.response_scope_intercept_hook" in text, (
-            f"{HOOK_SCRIPT.name} does not invoke the response_scope hook "
-            f"Python module — wiring is broken."
-        )
 
     def test_the_gate_is_wired_through_the_stop_router(self):
         # Moved 2026-11-17 (the fold): the standalone settings.json entry came out and the gate is one surface of

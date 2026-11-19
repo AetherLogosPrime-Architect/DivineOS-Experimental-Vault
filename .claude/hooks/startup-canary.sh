@@ -18,7 +18,7 @@ dir="${HOME}/.divineos"
 mkdir -p "$dir" 2>/dev/null || true  # fail-soft: a canary that cannot log still must not block a start
 printf '%s %s ran\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$kind" >> "$dir/startup_canary_liveness.log" 2>/dev/null || true  # fail-soft: same
 
-tok="$(grep "^${kind}=" "$dir/startup_canary.tokens" 2>/dev/null | head -1 | cut -d= -f2-)"
+tok="$(grep "^${kind}=" "$dir/startup_canary.tokens" 2>/dev/null | head -1 | cut -d= -f2-)"  # fail-soft: no token file means this canary is silent, never a blocked start
 [ -z "$tok" ] && exit 0
 
 fill() {

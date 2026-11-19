@@ -124,7 +124,10 @@ _NON_GATING_HOOKS: frozenset[str] = frozenset(
         "post-commit-auto-close.sh",
         "post-compact.sh",
         "pre-compact.sh",
-        "log-session-end.sh",
+        # TEMPORARY (2026-11-18): the startup canary prints a marker so a compaction can show what
+        # reached context; it always exits 0 and cannot refuse. Declared rather than slipped into the
+        # unexamined set below. Removed with the canary after one reading.
+        "startup-canary.sh",
         "session-checkpoint.sh",
         "record-wisdom-read.sh",
         "ear-auto-relaunch.sh",
@@ -475,8 +478,6 @@ _UNCLASSIFIED_BASELINE: frozenset[str] = frozenset(
         "session-start-verify-git-hooks.sh",
         "shoggoth-gate.sh",
         "sibling-correction-surface.sh",
-        "stop-distancing-intercept.sh",
-        "stop-response-scope-intercept.sh",
         "summary-room-stop.sh",
         "time-estimate-tracker.sh",
         "verify-claim-prime.sh",

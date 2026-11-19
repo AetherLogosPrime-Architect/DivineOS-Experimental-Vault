@@ -53,7 +53,6 @@ _BARE_PYTHON_BY_DESIGN = re.compile(r"#\s*bare-python-by-design\s*:\s*(.{40,})")
 # need the helper. Add to this list with a comment explaining why.
 EXEMPT_HOOKS = {
     "_lib.sh",  # the helper itself
-    "log-session-end.sh",  # no-op, just `exit 0`
     "post-commit-auto-close.sh",  # invokes `divineos goal auto-close` CLI, not embedded python
     "pre-compact.sh",  # only invokes `divineos extract`/`divineos log` CLI, not embedded python
 }
