@@ -1,0 +1,13 @@
+# The council walk records the seat that walked (draft, 2026-11-19)
+
+**The idea.** `core/council_walk.py` writes two kinds of event, `COUNCIL_LENS_LOADED` (line 525) and `COUNCIL_CONTACT` (line 667), with the actor typed in as "aether". The same code runs in both checkouts, so every walk I run on my seat is recorded as Aether's, and the actor registry warns about it on every `walk apply` ("unregistered actor 'aether'", all of 2026-11-19). Aether named four hard-coded "aether" actors; a search of `src/` finds fourteen, two of them in this file.
+
+**What is already known (prior art, searched).** `reach open` on this topic found only the CLI registry entries for `walk` and `council`, neither of which has seat logic. `git grep this_seat origin/main -- council_walk.py` finds nothing, so main has no fix. `core/sibling_audit_rounds.this_seat()` already resolves the seat from the checkout's own data home and is built for this ("NOT HARDCODED, because this same code runs in both checkouts"), and `cli/his_commands._seat()` already uses it with the fallback `"unknown-seat"`.
+
+**Measured before changing anything.** Nothing reads the actor of these two events: the readers (`council_walk.py` lines 549, 574, 931; `cli/council_required_commands.py` 79) all filter by event type and walk id. So the change is attribution only; no behavior can change.
+
+**The change.** Both events take `this_seat() or "unknown-seat"` as the actor. Same fallback as `his_commands`, so an unresolvable seat is named, never guessed. Tests (`tests/test_the_council_walk_records_the_seat_that_walked.py`) go through the real functions and the real ledger, with a control seat so a hard-coded replacement would fail.
+
+**What this deliberately does not do.** It does not touch the other twelve literals (in `expectation_tracking/tracker.py`, `decision_superposition/superposition.py`, `operating_modes/modes.py`, `operating_loop/savoring_surface.py`, `operating_loop/unknown_unknown_surface.py`, `push_orchestrator/__init__.py`, `stale_engagement.py`, `structural_promotion_check.py`, `surfaced_warnings.py`, `time_calibration.py`, `cli/audit_commands.py`, and the mansion command's own `COUNCIL_LENS_LOADED`). They are listed for Aether; if the two here hold, the same helper is the fix for each, and an extracted `acting_seat()` becomes worth building at that point (fourteen copies is past the three that justify it).
+
+**What could be wrong.** A reader I did not find that keys on actor "aether"; the search above is for `COUNCIL_*` events and for literal comparisons, so the falsifier is a failing test elsewhere in the suite after the change, which I will run for the touched modules, not by hand for the whole suite.
