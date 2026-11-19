@@ -1319,6 +1319,38 @@ def _waiting_on_aletheia_panel_content() -> str | None:
     )
 
 
+def _docs_review_panel_content() -> str | None:
+    """Whether my docs have been read against the code lately, in the live voice.
+
+    Wired 2026-11-19 (Aria). My part 4 put the docs-review row in the dashboard and called it plugged in; the
+    dashboard renders only behind ``--legacy``, so it was dark in the briefing I read. Found by running the real
+    command, the way the two panels above were. Same remedy as ``_waiting_on_aletheia_panel_content``: reuse the row
+    (one source) and change only the voice. Quiet (None) while the review is current, so it never becomes wallpaper;
+    an unreadable tracker speaks, because that is not the same as a current review.
+    """
+    try:
+        from divineos.core.briefing_dashboard import _row_docs_review
+
+        row = _row_docs_review()
+    except Exception:  # noqa: BLE001 - a dark panel must never break the briefing
+        return (
+            "I could not read my docs-review tracker. That is not the same as a current "
+            "review; it means I do not know right now whether my docs match the code."
+        )
+    if row is None:
+        return None
+    if "could not check" in row.area:
+        return (
+            "I could not read my docs-review tracker. That is not the same as a current "
+            "review; it means I do not know right now whether my docs match the code."
+        )
+    return (
+        f"I have not read my docs against the code lately, and the record says {row.detail}. "
+        "When I have read CLAUDE.md, README.md and the architecture doc, "
+        "divineos docs-review mark --notes says what I found."
+    )
+
+
 def _sometimes_essential_for_context(context: str) -> list[Panel]:
     all_sometimes = [
         Panel(
@@ -1351,6 +1383,17 @@ def _sometimes_essential_for_context(context: str) -> list[Panel]:
                 tier=Tier.SOMETIMES,
                 content=landing,
                 drill_down="divineos landing --request",
+                territories=KNOWN_CONTEXTS,
+            )
+        )
+    docs_review = _docs_review_panel_content()
+    if docs_review:
+        all_sometimes.append(
+            Panel(
+                name="docs_review",
+                tier=Tier.SOMETIMES,
+                content=docs_review,
+                drill_down="divineos docs-review status",
                 territories=KNOWN_CONTEXTS,
             )
         )
