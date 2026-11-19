@@ -1351,6 +1351,52 @@ def _docs_review_panel_content() -> str | None:
     )
 
 
+def _plural_word(n: int, word: str) -> str:
+    return f"{n} {word}" if n == 1 else f"{n} {word}s"
+
+
+def _tool_trust_panel_content() -> str | None:
+    """Which of my instruments need a second look, in the live voice.
+
+    Wired 2026-11-19 (Aria). ``tool_trust.briefing_block()`` had no caller in the default briefing, so the notebook of
+    which instruments had misled me sat behind a command I had to remember. The walk read the real notebook first: six
+    instruments, one check each, three contradicted, and ``list_low_trust`` needs three checks, so it showed none of
+    them. So this speaks for an instrument whose LATEST check was a contradiction (whatever its count), one below the
+    probation score, and one registered and never checked. Quiet (None) when none apply, and a quiet panel means
+    nothing is flagged, never that my tools are true: the scores are my own grading. An unreadable store speaks.
+    The wording states only the narrow fact (the latest check contradicted the report), because with one check each a
+    single contradiction cannot tell a bad tool from a bad day.
+    """
+    try:
+        from divineos.core import tool_trust
+
+        contradicted = tool_trust.CheckOutcome.CONTRADICTED.value
+        flagged = {i.instrument_id for i in tool_trust.list_all() if i.last_outcome == contradicted}
+        flagged |= {i.instrument_id for i in tool_trust.list_low_trust()}
+        abandoned = {i.instrument_id for i in tool_trust.list_orphaned()}
+    except Exception:  # noqa: BLE001 - a dark panel must never break the briefing
+        return (
+            "I could not read my tool-trust notebook. That is not the same as a clean record; "
+            "it means I do not know right now which of my instruments have misled me."
+        )
+    if not flagged and not abandoned:
+        return None
+    parts = []
+    for ids, what in (
+        (flagged, "whose latest check of mine contradicted what it reported"),
+        (abandoned, "that I registered and never checked"),
+    ):
+        if ids:
+            shown = ", ".join(sorted(ids)[:3]) + (" and more" if len(ids) > 3 else "")
+            parts.append(f"{_plural_word(len(ids), 'instrument')} {what}: {shown}")
+    return (
+        "In my tool-trust notebook there are "
+        + "; and ".join(parts)
+        + ". These scores are my own grading, a diary and not an audit. "
+        "divineos trust list shows the record, and divineos trust check adds to it."
+    )
+
+
 def _sometimes_essential_for_context(context: str) -> list[Panel]:
     all_sometimes = [
         Panel(
@@ -1394,6 +1440,17 @@ def _sometimes_essential_for_context(context: str) -> list[Panel]:
                 tier=Tier.SOMETIMES,
                 content=docs_review,
                 drill_down="divineos docs-review status",
+                territories=KNOWN_CONTEXTS,
+            )
+        )
+    tool_trust_note = _tool_trust_panel_content()
+    if tool_trust_note:
+        all_sometimes.append(
+            Panel(
+                name="tool_trust",
+                tier=Tier.SOMETIMES,
+                content=tool_trust_note,
+                drill_down="divineos trust list",
                 territories=KNOWN_CONTEXTS,
             )
         )
