@@ -166,5 +166,6 @@ def register(cli: click.Group) -> None:
         result = replay_record.replay(
             Path(where), _load_rule(before_spec), _load_rule(after_spec), since
         )
-        click.echo(replay_record.render(result))
+        # The row first: a closed pipe (| head) kills the print, and the run still happened.
         replay_record.record_run(result)
+        click.echo(replay_record.render(result))
