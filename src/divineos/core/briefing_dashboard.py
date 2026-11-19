@@ -1064,8 +1064,16 @@ def _row_docs_review() -> DashboardRow | None:
         from divineos.core.docs_review_tracker import review_status
 
         s = review_status()
-    except _ERRORS:
-        return None
+    except _ERRORS as exc:
+        # A tracker that could not be read must not look like a current review: say so, the way the reply-audit
+        # and open-PR rows do. (2026-11-19: this branch used to return None, the same as a healthy house.)
+        return DashboardRow(
+            area="Docs review (could not check)",
+            count=0,
+            stale_count=1,
+            detail=f"could not read the docs-review tracker ({type(exc).__name__}); that is not a current review",
+            drill_down="divineos docs-review status",
+        )
     if not s["stale"]:
         return None
     return DashboardRow(
