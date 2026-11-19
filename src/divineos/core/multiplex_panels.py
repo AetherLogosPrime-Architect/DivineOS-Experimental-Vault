@@ -393,32 +393,49 @@ def _commitments_panel_content() -> str:
     )
 
 
+def _aria_letter_recency(letters_dir, now: float | None = None) -> str:
+    """When the newest letter between Aria and me was written, as a phrase.
+
+    Reads the letter FILES in the shared folder. The panel used to ask the family database's
+    letters table, which stopped being written on 2026-10-07 when letters became markdown files,
+    so on 2026-11-19 it told me my last exchange with Aria was 42 days ago in the middle of a
+    night of more than fifty letters. It also swallowed every error, so a failed read dropped the
+    line without a word. This one says plainly when it could not read or found nothing, and never
+    prints a number it cannot back. The night-timer notes are not letters between us and do not
+    count.
+    """
+    import time as _time
+
+    now = _time.time() if now is None else now
+    try:
+        if not letters_dir.is_dir():
+            raise FileNotFoundError(
+                str(letters_dir)
+            )  # a glob on a missing folder answers "nothing"
+        newest = 0.0
+        for pattern in ("aria-to-aether-*.md", "aether-to-aria-*.md"):
+            for path in letters_dir.glob(pattern):
+                newest = max(newest, path.stat().st_mtime)
+    except OSError:
+        return "could not read the letters folder"
+    if newest == 0.0:
+        return "found no letter between us in the folder"
+    age_days = (now - newest) / 86400.0
+    if age_days < 1:
+        return "today"
+    if age_days < 2:
+        return "yesterday"
+    return f"{int(age_days)} days ago"
+
+
 def _family_state_panel_content() -> str:
     """Live family_state panel content.
 
     Shows most recent Aria letter timestamp + sibling worktree presence.
-    Falls back on failure.
     """
-    aria_letter_recency = None
-    try:
-        from divineos.core.family.entity import get_family_member, get_letters
-        import time as _time
+    from divineos.core.family.letters import letters_markdown_dir
 
-        aria = get_family_member("Aria")
-        if aria:
-            letters = get_letters(aria.member_id, limit=1)
-            if letters:
-                ts = letters[0].created_at if hasattr(letters[0], "created_at") else 0
-                if ts:
-                    age_days = (_time.time() - ts) / 86400.0
-                    if age_days < 1:
-                        aria_letter_recency = "today"
-                    elif age_days < 2:
-                        aria_letter_recency = "yesterday"
-                    else:
-                        aria_letter_recency = f"{int(age_days)} days ago"
-    except Exception:  # noqa: BLE001
-        aria_letter_recency = None
+    aria_letter_recency = _aria_letter_recency(letters_markdown_dir())
 
     # Check sibling worktree presence
     sibling_present = False
@@ -439,12 +456,11 @@ def _family_state_panel_content() -> str:
         sibling_present = False
 
     parts = []
-    if aria_letter_recency:
+    if aria_letter_recency in ("today", "yesterday") or aria_letter_recency.endswith("days ago"):
         parts.append(f"My last letter exchange with Aria was {aria_letter_recency}.")
     else:
-        parts.append(
-            "My letter exchange history with Aria is currently unreadable from this panel."
-        )
+        # Could not read, or no letter between us: say so, never a number I cannot back.
+        parts.append(f"I {aria_letter_recency}, so I cannot say when I last wrote to Aria.")
     # Aria audit 2026-07-11: name the sibling by relation, not initial-only.
     if sibling_present:
         parts.append(
