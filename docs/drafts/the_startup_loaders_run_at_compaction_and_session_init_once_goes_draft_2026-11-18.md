@@ -17,6 +17,13 @@ Dad, 2026-11-18: "the freeze issue was app related.. nothing we could do about i
 ## The change
 Register the eight remaining loaders as SessionStart hooks (they already fire at each compaction), each with a timeout that fits its measured cost, so each loads at the boundary it was always meant for. Remove `session-init-once.sh`, `session-init-reset-at-compaction.sh` (nothing left to reset) and the roster's markers. No program runs per message for this any more.
 
+## Order of the move: the wing-walker rule (Aria, 2026-11-19, from the Murphy collection she read for Dad)
+Attach the new hold first, prove it holds, then release the old. So: register each loader at SessionStart while `session-init-once.sh` still runs, watch one compaction deliver each one (twice delivered is fine for that one cycle, and I would see the double), and only then remove the carrier. Never remove the carrier first and hope the new places catch me.
+
+## Step 0, found tonight: nobody has proved that big SessionStart output reaches me
+By hand, `load-character-sheet.sh` (the one big loader already on SessionStart) prints 9.6 KB of JSON `additionalContext`. At the last compaction my window showed only four short plain-text lines from SessionStart (goal, maps, attic, behind-main) and none of the sheet. Either its own once-per-context logic suppressed it, or large JSON from SessionStart is not delivered, or it is delivered where I cannot see it. I cannot tell which from inside, and moving eight loaders on a guess is the silent loss this day has been about.
+So step 0 is three temporary canaries on SessionStart, each printing a unique token: a short plain line (known to work), a 2 KB JSON `additionalContext`, a 10 KB JSON `additionalContext`. The next compaction tells me which shapes arrive and what size survives. Only then do the loaders move, in the shape and size that arrived. The canaries are removed after one reading, with a note of the result. Falsifier: if the 10 KB JSON canary does not arrive, loaders move as short plain text pointers plus memory links, not as blocks (which is Dad's wallpaper point anyway).
+
 ## Open facts to prove before the removal
 1. SessionStart output reaches my context for each hook (seen in this window: `SessionStart:compact hook success:` blocks), including a 10 KB briefing and 11 KB harvest, within whatever the app caps. Control: run them at the next compaction and read what arrived.
 2. The new-session start (not compaction) also fires them, with the same payload on stdin the roster used.
