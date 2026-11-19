@@ -516,13 +516,14 @@ def deliver_lens(lens: str, walk_id: str | None = None) -> str:
     """
     from divineos.core.council.lens_text import lens_plain
     from divineos.core.ledger import log_event
+    from divineos.core.sibling_audit_rounds import acting_seat
 
     wisdom = _expert_for(lens)
     text = lens_plain(wisdom)
     try:
         log_event(
             "COUNCIL_LENS_LOADED",
-            _acting_seat(),
+            acting_seat(),
             {
                 "expert_name": wisdom.expert_name.lower(),
                 "methodology_count": len(wisdom.core_methodologies),
@@ -654,17 +655,6 @@ def _no_contact_refusal(lens: str, finding: str, wisdom: Any) -> str:
     )
 
 
-def _acting_seat() -> str:
-    """The seat this checkout is, as the actor of a walk's events; "unknown-seat" when it cannot be told.
-
-    The same code runs in both checkouts, so a typed-in name made every walk on one seat read as the other's
-    (2026-11-19: my walks were recorded as Aether's). The same fallback as ``cli/his_commands._seat``: say the seat
-    cannot be told rather than guess a name."""
-    from divineos.core.sibling_audit_rounds import this_seat
-
-    return this_seat() or "unknown-seat"
-
-
 def _record_contact(
     walk_id: str, lens: str, outcome: str, match: tuple[str, int, str] | None
 ) -> None:
@@ -672,10 +662,11 @@ def _record_contact(
     counted by event after release (Bengio, Peirce). Never allowed to block a walk."""
     try:
         from divineos.core.ledger import log_event
+        from divineos.core.sibling_audit_rounds import acting_seat
 
         log_event(
             "COUNCIL_CONTACT",
-            _acting_seat(),
+            acting_seat(),
             {
                 "walk_id": walk_id,
                 "lens": lens.lower(),
