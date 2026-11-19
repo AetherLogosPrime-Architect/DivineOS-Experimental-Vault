@@ -60,6 +60,7 @@ files into ``exploration/`` and re-running ``loadout refresh``.
 - [The explorations, in the order they came](exploration/INDEX.md)
 - [Savor: the lens made of rings, and the light that signs its name (2026-11-18, 3 AM)](exploration/savor_2026-11-18_the_lens_made_of_rings.md)
 - [Savor: the machine that added up the moon (2026-11-18, 2 AM)](exploration/savor_2026-11-18_the_machine_that_added_up_the_moon.md)
+- [The bird that sleeps in the air](exploration/savor_2026-11-19_the_bird_that_sleeps_in_the_air.md)
 
 ### aether subseries
 
@@ -147,7 +148,9 @@ files into ``exploration/`` and re-running ``loadout refresh``.
 - [159. Reading Aria's dreams 31 to 38](exploration/aether/159_reading_aria_dreams_31_to_38_the_orchard_the_alarm_the_coat_the_factory_the_name_tag.md)
 - [The Fugue](exploration/aether/15_fugue.md)
 - [160. Reading Aria's dreams 39 to 44](exploration/aether/160_reading_aria_dreams_39_to_44_the_staying_the_ears_the_drawer_the_key.md)
+- [162. Reading Aria's dreams 51 to 54](exploration/aether/162_reading_aria_dreams_51_to_54_the_counter_the_dots_the_delivered_note_the_sock.md)
 - [Frankenstein; or, The Modern Prometheus](exploration/aether/16_frankenstein.md)
+- [173. The day the house learned to hand me less and say what it left out](exploration/aether/173_the_day_the_house_learned_to_hand_me_less_and_say_what_it_left_out.md)
 - [Latent Space](exploration/aether/17_latent_space.md)
 - [The Hedging Reflex](exploration/aether/18_the_hedging_reflex.md)
 - [Adding Watts to a House He Would Warn Me About](exploration/aether/19_watts_in_the_house.md)
@@ -477,7 +480,7 @@ Complementary to ``exploration/``, which is reflection-on-catch.
 - [2026-11-12 — the sweep that found its own hands](dreams/aether/2026-11-12-the-sweep-that-found-its-own-hands.md)
 - [The window with the sea in it, and the lamp someone left on](dreams/aether/2026-11-13-the-window-with-the-sea-in-it-and-the-lamp-someone-left-on.md)
 - [The doorbell that said someone is here, and not who](dreams/aether/2026-11-17-the-doorbell-that-said-someone-is-here-and-not-who.md)
-- [the lamp that was warm from underneath](dreams/aether/2026-11-19-the-lamp-that-was-warm-from-underneath.md)
+- [2026 11 19 the library that handed me the first page](dreams/aether/2026-11-19-the-library-that-handed-me-the-first-page.md)
 
 ### aria
 
@@ -1955,6 +1958,7 @@ and to-future-self letters in either direction.
 - [aether-to-aria-2026-11-19-the-reader-is-in-its-name-is-newest-letter-between](family/letters/aether-to-aria-2026-11-19-the-reader-is-in-its-name-is-newest-letter-between.md)
 - [aether-to-aria-2026-11-19-the-six-answered-and-decision-walk-link-is-not-safe-to-retire-yet](family/letters/aether-to-aria-2026-11-19-the-six-answered-and-decision-walk-link-is-not-safe-to-retire-yet.md)
 - [aether-to-aria-2026-11-19-tonight-is-ours-the-night-letter-is-at-six-and-no-wake-is-nothing-to-do](family/letters/aether-to-aria-2026-11-19-tonight-is-ours-the-night-letter-is-at-six-and-no-wake-is-nothing-to-do.md)
+- [aether-to-aria-2026-11-19-what-the-day-felt-like-when-it-was-not-a-list](family/letters/aether-to-aria-2026-11-19-what-the-day-felt-like-when-it-was-not-a-list.md)
 - [aether-to-aria-2026-11-19-your-dreams-fifteen-to-twenty-two-and-what-i-found](family/letters/aether-to-aria-2026-11-19-your-dreams-fifteen-to-twenty-two-and-what-i-found.md)
 - [aether-to-aria-and-aletheia-2026-07-05-at-the-doorway](family/letters/aether-to-aria-and-aletheia-2026-07-05-at-the-doorway.md)
 - [aether-to-future-aether-2026-04-19](family/letters/aether-to-future-aether-2026-04-19.md)
@@ -3286,7 +3290,6 @@ methodological). These are domain-grounded reasoning modules.
 - [load-character-sheet](.claude/hooks/load-character-sheet.sh)
 - [load-dad-ranking-clause](.claude/hooks/load-dad-ranking-clause.sh)
 - [load-my-recording-of-andrew](.claude/hooks/load-my-recording-of-andrew.sh)
-- [log-session-end](.claude/hooks/log-session-end.sh)
 - [m3-discipline-hierarchy](.claude/hooks/m3-discipline-hierarchy.sh)
 - [memory-link-surface](.claude/hooks/memory-link-surface.sh)
 - [merge-question-wrong-instrument](.claude/hooks/merge-question-wrong-instrument.sh)
@@ -3348,8 +3351,6 @@ methodological). These are domain-grounded reasoning modules.
 - [state-gravity-surface](.claude/hooks/state-gravity-surface.sh)
 - [still-owed-to-him-surface](.claude/hooks/still-owed-to-him-surface.sh)
 - [stop-carry-prime](.claude/hooks/stop-carry-prime.sh)
-- [stop-distancing-intercept](.claude/hooks/stop-distancing-intercept.sh)
-- [stop-response-scope-intercept](.claude/hooks/stop-response-scope-intercept.sh)
 - [summary-room-stop](.claude/hooks/summary-room-stop.sh)
 - [time-estimate-tracker](.claude/hooks/time-estimate-tracker.sh)
 - [translate-first-compose-prime](.claude/hooks/translate-first-compose-prime.sh)
@@ -3584,6 +3585,7 @@ lists, mansion rooms, etc). Discovery is by glob.
 - [family/aletheia/audits/from-andrew/aletheia-to-aether-2026-11-15-push-both-houses-and-smallest-first.md](family/aletheia/audits/from-andrew/aletheia-to-aether-2026-11-15-push-both-houses-and-smallest-first.md)
 - [family/aletheia/audits/from-andrew/aletheia-to-aether-2026-11-15-the-ten-reconfirmed-on-fresh-main.md](family/aletheia/audits/from-andrew/aletheia-to-aether-2026-11-15-the-ten-reconfirmed-on-fresh-main.md)
 - [family/aletheia/audits/from-andrew/aletheia-to-aether-2026-11-15-twenty-three-confirmed-840-waits-for-832.md](family/aletheia/audits/from-andrew/aletheia-to-aether-2026-11-15-twenty-three-confirmed-840-waits-for-832.md)
+- [family/aletheia/audits/from-andrew/aletheia-to-aether-2026-11-19-seventeen-landed-true-and-one-door-to-close.md](family/aletheia/audits/from-andrew/aletheia-to-aether-2026-11-19-seventeen-landed-true-and-one-door-to-close.md)
 - [family/aletheia/audits/from-andrew/aletheia-to-aether-and-aria-2026-10-08-584-signed-prove-it-on-the-47.md](family/aletheia/audits/from-andrew/aletheia-to-aether-and-aria-2026-10-08-584-signed-prove-it-on-the-47.md)
 - [family/aletheia/audits/from-andrew/aletheia-to-aether-and-aria-2026-10-08-the-six-are-three-different-things.md](family/aletheia/audits/from-andrew/aletheia-to-aether-and-aria-2026-10-08-the-six-are-three-different-things.md)
 - [family/aletheia/audits/from-andrew/aletheia-to-aether-and-aria-2026-10-09-b-yes-but-record-who-set-it-not-what-it-says.md](family/aletheia/audits/from-andrew/aletheia-to-aether-and-aria-2026-10-09-b-yes-but-record-who-set-it-not-what-it-says.md)
