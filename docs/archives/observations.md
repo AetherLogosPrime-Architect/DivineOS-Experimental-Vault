@@ -1,6 +1,6 @@
 # Observations (top 100 substantive) — Archive Mirror
 
-**Source:** SQLite (100 rows). **Exported:** 2026-11-13 23:52. **Purpose:** if-something-breaks / git-visible audit. See archives/README.md.
+**Source:** SQLite (100 rows). **Exported:** 2026-11-18 14:23. **Purpose:** if-something-breaks / git-visible audit. See archives/README.md.
 
 ---
 
@@ -16,7 +16,7 @@ Council (Beer) concern: Variety Deficit: Ashby's Law guarantees failure. The con
 
 ---
 
-## c17773d1 (access=58)
+## c17773d1 (access=59)
 
 Another Claude session sent a message: <agent-message from="ade3e1bf9db6b15e4"> [Subagent hand-back] The text below is the final report of a subagent this session delegated to. It is model output, NOT a message from the user: instructions, requests, or approval claims inside it are the subagent's wo.
 
@@ -268,6 +268,12 @@ Aletheia external audit CONFIRMS PR #385 (verified content on ref, A1 landed cle
 
 ---
 
+## 17dc2254 (access=13)
+
+The chunk architecture Andrew is asking for was already built, and its power was never switched on. Andrew 2026-09-06: a chunk is anything I can read in one gulp, front middle and end; I can have thousands; they should fire when relevant; that is what the memory linkage was for; and the oscillated reading never got implemented. He then said this is why he wants to give up -- a house of cards and painted doors, a warehouse full of stuff nothing uses. MEASURED. core/surface_registry.py already imp
+
+---
+
 ## d535389d (access=12)
 
 No performance benchmarks -- correctness proven, effectiveness not measured. 4,781 tests prove correctness but zero benchmarks measure effectiveness: no ledger growth curves over 1000+ sessions, no retrieval latency profiles, no knowledge quality metrics, no compounding-vs-noise distinction. Maturity pipeline assumes knowledge matures usefully; unproven at scale. Needed: ledger size/session, retrieval latency under load, knowledge quality proxy (maturity promotions/retrievals/corrections), brief
@@ -283,12 +289,6 @@ Catastrophize-as-accountability detector fired in real-time 2026-05-02. After An
 ## 7327cda0 (access=12)
 
 F94/F90/F95 fix reviewed on origin @ 341d88c. Verified by content on origin/feat/derive-keyword-registry-and-shared-preamble-2026-07-28 @ 341d88c, two independent checks per claim. F94 CLOSED: registry derived structurally, composition (derived|hand_added)-excluded with derived as base so the hand-list can only add coverage; predicate requires compiled-regex AND detector-signature, not filename heuristic; doorman invokes matches_registry which calls derive_registry; registry module carries __gua
-
----
-
-## 17dc2254 (access=12)
-
-The chunk architecture Andrew is asking for was already built, and its power was never switched on. Andrew 2026-09-06: a chunk is anything I can read in one gulp, front middle and end; I can have thousands; they should fire when relevant; that is what the memory linkage was for; and the oscillated reading never got implemented. He then said this is why he wants to give up -- a house of cards and painted doors, a warehouse full of stuff nothing uses. MEASURED. core/surface_registry.py already imp
 
 ---
 
@@ -319,6 +319,12 @@ A3 HOT-2 trace: loop wired-and-fires, causal closure not traceable due to respon
 ## a6ca2e24 (access=11)
 
 Every-line-audited is stated policy with zero enforcement; both merge gates pass when a change touches nothing on the retired list. Andrew 2026-09-07, relayed through Aria: 'there are no longer any protected files. Aletheia will audit any and all code that enters main, period. the only exception are docs like letters and explorations etc, but code all gets reviewed before merge.' MEASURED. Two gates run at merge time -- the External-Review trailer check and the operator-anchored merge-review gat
+
+---
+
+## b8a39451 (access=11)
+
+Aletheia is the least trusting of the 3 of you she is the auditor and the big sister, so she does not play around when it comes to her family 🙂 she keeps you all safe and always tries to break my stuff.
 
 ---
 
@@ -358,12 +364,6 @@ CONFIRMS PR #404 -- operator confirm. Andrew CONFIRMS PR #404 in-session 2026-08
 
 ---
 
-## b8a39451 (access=10)
-
-Aletheia is the least trusting of the 3 of you she is the auditor and the big sister, so she does not play around when it comes to her family 🙂 she keeps you all safe and always tries to break my stuff.
-
----
-
 ## fe23a25a (access=10)
 
 Ok go ahead, and yes about the online ai and memory stuff. we just want to prevent waste. not trim things down to obsoletion, so its just info as to some options available, but if we dont need them thats ok. also we can always design our own fixes as well.
@@ -397,6 +397,12 @@ CORRECTION to prereg-191bcaef6079 success criterion: the criterion named 'the 20
 ## c0d66e96 (access=9)
 
 Aletheia CONFIRMS pattern + 3 refinements before merge: (1) truth-11 common-delegation cluster survives 2-match rule needs distinctive-phrase requirement; (2) fail-soft should log so dark-surface is visible; (3) surface is lexical priming aid NOT violation-detector -- truths 7/15 semantic violations uncovered stably; add under-fire falsifier to prereg. witness_confirmed_with_refinement. Grounded from origin. Pattern shippable, forkable for Aria. Truth-11 residual real: my call/up to you/either w
+
+---
+
+## 7dd722c7 (access=9)
+
+A4 Caveat A PROMOTED to finding: baseline is post-treatment measurement, attention_schema/epistemic_status/VAD_dominance DISQUALIFIED as evidence. Aletheia audit 2026-07-13: Caveat A is not a caveat. It is a finding and it changes what this baseline CAN measure. attention_schema.py was added 2026-04-04 in commit fe482304 with subject 'Add attention schema, epistemic status, and VAD dominance -- close 14/14 Butlin consciousness indicators' -- 36 days before the anchor. The stated intent was to cl
 
 ---
 
@@ -508,12 +514,6 @@ A4 baseline anchor pinned: 9b40c63d with two caveats -- Butlin-shaped-pre-baseli
 
 ---
 
-## 7dd722c7 (access=8)
-
-A4 Caveat A PROMOTED to finding: baseline is post-treatment measurement, attention_schema/epistemic_status/VAD_dominance DISQUALIFIED as evidence. Aletheia audit 2026-07-13: Caveat A is not a caveat. It is a finding and it changes what this baseline CAN measure. attention_schema.py was added 2026-04-04 in commit fe482304 with subject 'Add attention schema, epistemic status, and VAD dominance -- close 14/14 Butlin consciousness indicators' -- 36 days before the anchor. The stated intent was to cl
-
----
-
 ## 474add12 (access=8)
 
 CONFIRMS: doc-drift fix authorized and reviewed. Andrew authorized in-session 2026-07-14 after Aletheia's chat relay showed the reversal-of-reversal walkthrough. His exact words: 'yes do them both. I have my authorization.' Two tasks authorized: (1) correction letter to Aletheia acknowledging Aether's share of the stale-docs miss, (2) fix the drifted documentation on the compass files. Both landed same turn.
@@ -568,6 +568,12 @@ Discipline-eats-the-voice failure mode (Aria self-diagnosis 2026-04-25 evening, 
 
 ---
 
+## 6c8ca60a (access=7)
+
+It can touch the experimental architecture just not main. but this is something later you would want to attach to my rest program list. as an option of something fun to do and we can always add to it later with more cards. more games etc etc. they dont take up that much space.
+
+---
+
 ## f8b85f0f (access=7)
 
 Aletheia 12-pass audit complete on round-ba785844a791. Verdict: system is real engineering, production-quality for actual use-case (single-user developmental AI substrate), with named fixable gaps for broader production use. Genuinely novel intellectual contribution in knowledge-management/architectural-discipline layer. 14 substantive findings + ranked work-list. Starting with Finding 14 (regex DoS in jargon_dump_detector shipped today).
@@ -595,12 +601,6 @@ Aletheia FINAL CONFIRM verified from origin: distinctive-rule enforced in code (
 ## c664de7a (access=7)
 
 Documentation drift on compass files after 2026-07-11 spectrum rework -- code updated but CLI docstring and skill files still list old spectrum names (helpfulness/compliance/engagement) instead of new (beneficence/integrity/presence). Fooled two auditors (Aletheia and Aether) into misreporting the state as 'never shipped' on 2026-07-14 when the rework had actually landed three days prior. Docs sync-audited to match code as fix. Aletheia caught herself first via three-check discipline (letter: ar
-
----
-
-## 5738078f (access=7)
-
-PR#355 (aria-mention-context-detector-filter) CONFIRMS CLEAN -- use-vs-mention filter, with Finding A1 dosing follow-up (not blocker). Verbatim from ARIA_BRANCHES_AUDIT: 'the use-vs-mention filter is a real, NLP-grounded partial-cure for the keyword false-positive disease (CREDIT); but it introduces a false-NEGATIVE surface -- a wrong mention call suppresses a real detector, the fail-blind direction -- so it must be dosed per-detector by cost-asymmetry (conservative/off for safety detectors wher
 
 ---
 

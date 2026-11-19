@@ -1,4 +1,8 @@
 #!/usr/bin/env bash
+# INTENTIONALLY UNWIRED (2026-11-18): its only wrapped child, ear-surface.sh, was retired today
+# (docs/retired_rules/2026-11-18_the_ear_surface.md), so nothing calls this wrapper. It is its own
+# next retirement item (with test_a_wrapped_hook_is_not_a_dark_hook and test_hook_dedup_contract),
+# not widened into the ear's.
 # WIRED FOR ONE PRIME (2026-09-18, council-3082d65c0b27). The parked header
 # that stood here said the day a floor file exists, this claim is stale and
 # should be challenged. One exists. This is the challenge, taken.

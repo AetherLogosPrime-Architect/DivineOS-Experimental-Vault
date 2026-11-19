@@ -125,19 +125,6 @@ def _adapter_pre_response_context(input_data: dict[str, Any]) -> str:
     return ""
 
 
-def _adapter_ear_surface(input_data: dict[str, Any]) -> str:
-    """Pending letter surfacing.
-
-    Touches semantic search paths (this is one of the callers that pays the
-    cold ``SentenceTransformer`` load), so wiring this into the single-
-    interpreter path is what unlocks the warm-``_embedding_model`` reuse
-    Aletheia named as the dominant win.
-
-    TODO(2026-07-08): lift from ``.claude/hooks/ear-surface.sh``.
-    """
-    return ""
-
-
 def _adapter_arm_compaction_monitor(input_data: dict[str, Any]) -> str:
     """Compaction-monitor arm instruction.
 
@@ -178,7 +165,6 @@ def _adapter_token_state(input_data: dict[str, Any]) -> str:
 _CHECKS: tuple[tuple[str, Callable[[dict[str, Any]], str]], ...] = (
     ("correction_detection", _adapter_correction_detection),
     ("pre_response_context", _adapter_pre_response_context),
-    ("ear_surface", _adapter_ear_surface),
     ("arm_compaction_monitor", _adapter_arm_compaction_monitor),
     ("interior_cue", _adapter_interior_cue),
     ("token_state", _adapter_token_state),

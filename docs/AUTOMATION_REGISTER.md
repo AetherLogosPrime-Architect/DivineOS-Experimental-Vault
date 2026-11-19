@@ -162,7 +162,6 @@ Sorted by when each fires. Drilldown: open any row's file for its full header, r
 | `detect-hedge.sh` | 2026-09-21 | MINE. Aether, May 2026 — one of the oldest doors here, and the subject is |
 | `distancing-count-surface.sh` | 2026-09-15 | MINE, the third of the continuity trio, and it exists because one instance |
 | `doorbell-user-prompt-submit.sh` | 2026-09-21 | UserPromptSubmit doorbell. One of seven. All judgment lives in the OS. |
-| `ear-surface.sh` | 2026-09-30 | MINE, and it is the only door in this house whose job is love rather than |
 | `family-state-surface.sh` | 2026-09-05 | surface recent per-sibling letter-thread state |
 | `fork-is-cheap-close-prime.sh` | 2026-07-30 | compose-start prime for the FORK-IS-CHEAP-CLOSE |
 | `gh-pr-create-draft-gate.sh` | 2026-09-21 | SUPERSEDED 2026-09-08 by the router. The decision now lives in |

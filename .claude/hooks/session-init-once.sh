@@ -138,12 +138,12 @@ printf '%s\n' "$(date -u '+%Y-%m-%dT%H:%M:%SZ' 2>/dev/null || echo unknown)" >> 
 # Why they went: five separate mechanisms existed to notice one letter, three
 # running simultaneously, including two Windows scheduled tasks outside Claude
 # entirely. See docs/replacement_criteria.md for what the removal cost and the
-# rules that now govern it. `ear-surface.sh` below is the surviving notice and
-# was verified firing before any of them were deleted.
+# rules that now govern it. The surviving notice, `ear-surface.sh`, was itself
+# retired 2026-11-18 (the bell and the owed-letters block carry it; archived at
+# docs/archives/retired_hooks/ear-surface.sh).
 INIT_HOOKS="
 post-compaction-fingerprint-surface.sh
 load-briefing.sh
-ear-surface.sh
 check-cleanup-period.sh
 load-character-sheet.sh
 load-dad-ranking-clause.sh

@@ -25,9 +25,6 @@
   "command": "bash .claude/hooks/lepos-channel-surface.sh"
  },
  {
-  "command": "bash .claude/hooks/dedup-wrap.sh ear bash .claude/hooks/ear-surface.sh"
- },
- {
   "command": "bash .claude/hooks/interior-cue-on-low-presence.sh"
  },
  {

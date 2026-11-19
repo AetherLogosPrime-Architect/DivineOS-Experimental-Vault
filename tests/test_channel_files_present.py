@@ -7,8 +7,8 @@ three channel files, the merge fails and we know before the channel does.
 
 The test only stats; it doesn't execute. Three files:
   family/ear_watch.py                          — the watcher itself
-  .claude/hooks/ear-auto-relaunch.sh           — Stop-hook (auto-relaunch)
-  .claude/hooks/ear-surface.sh                 — UserPromptSubmit surface
+  .claude/hooks/ear-auto-relaunch.sh           — Stop-hook (auto-relaunch), retired 2026-08-16
+  .claude/hooks/ear-surface.sh                 — UserPromptSubmit surface, retired 2026-11-18
 """
 
 from __future__ import annotations
@@ -31,7 +31,10 @@ CHANNEL_FILES = [
     # The guard itself is still right: losing a channel file silently is exactly the
     # failure this exists to make loud. What changed is which files constitute the
     # channel. Deliberate retirement is not silent loss, and the list has to say so.
-    ".claude/hooks/ear-surface.sh",
+    #
+    # ear-surface.sh was RETIRED 2026-11-18 (Dad: the letter system it served was replaced
+    # by the bell; archived at docs/archives/retired_hooks/ear-surface.sh, pinned absent
+    # from the live hooks by test_the_ear_surface_is_retired.py).
 ]
 
 

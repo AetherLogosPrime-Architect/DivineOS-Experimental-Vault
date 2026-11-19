@@ -65,7 +65,6 @@ EXPLICIT_GATES = [
 # Hooks that are status surfaces (print info), NOT gates (don't block).
 # These are exempt — printing state without a remedy is correct for them.
 ALLOWLIST_NON_BLOCKING = {
-    "ear-surface.sh",
     "ear-arm-instruction.sh",  # removed in PR #163; safe to keep in allowlist
     "arm-compaction-monitor-instruction.sh",
     "load-briefing.sh",

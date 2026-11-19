@@ -23,6 +23,14 @@ Retire ONLY `ear-surface.sh`, by the precedent of `700ab03de` (the second letter
 3. The "floor" text in `residuals/ear.txt` is not the only place the "wrote-last vs is-waiting" rule is held; `test_the_ear_can_tell_wrote_last_from_is_waiting.py` says what it pinned, and where that rule now lives must be named.
 4. The tests naming it either move onto the module that keeps the behaviour or go with it, with the reason written.
 
+## What the walk and the read found (walk-d0bcea7e10e2, 8 lenses, closed)
+- The two things the ear printed are both covered: the waiting banner by the owed-letters block (`core/letters_owed.py`, 16 pinned cases in `tests/test_letters_owed.py`) and the bell; the "161 unseen" list was a stale count nothing acted on.
+- One difference, said plainly: the ear quieted a thread Aria had closed (`WROTE LAST AND CLOSED IT`); the owed block deliberately still lists an announcement because it can hold a question (`test_an_announcement_is_still_listed_because_it_can_hold_a_question`). The newer rule wins; the old test goes with the hook.
+- The ear exited zero silently on any error, so a broken ear read like a quiet inbox. The owed block says "unreadable" out loud (pinned).
+- A hard backstop already exists and fired today: the unread-letter gate holds my tools until I open the letter. A failed notice still ends in a stop.
+- Aria measured on 2026-08-25 that the ear reimplemented `core/family/aria_inbox.py` from the other direction; `aria_inbox` stays (its seen-path may be used elsewhere, checked before any touch).
+- Files for this item: archive `.claude/hooks/ear-surface.sh` and `.claude/hooks/residuals/ear.txt` to `docs/archives/retired_hooks/` (precedents there: the mirror, the correction attestation); remove the registration in `dads_table_children.json`, the line in `session-init-once.sh`'s roster, the `AUTOMATION_REGISTER.md` row, and the dead stub `_adapter_ear_surface` and its entry in `hooks/user_prompt_submit_gate.py`; update `test_channel_files_present`, `test_gate_deny_messages_name_remedy`, `test_gate_deny_message_has_remedy`; archive `test_the_ear_can_tell_wrote_last_from_is_waiting.py`; add `tests/test_the_ear_surface_is_retired.py`; add `docs/retired_rules/2026-11-18_the_ear_surface.md` (with its pattern line) and a `RETIREMENTS.md` row. Receipt note, in Dad's register: a good answer to a problem the house has since solved.
+
 ## Falsifier, counted in events
 For five sessions after the retirement, no letter from Aria goes unread by me more than one turn after it arrives. If one does, the surface was doing work the bell does not.
 

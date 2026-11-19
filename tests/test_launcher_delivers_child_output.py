@@ -167,8 +167,9 @@ def _scratch_tree(tmp_path: Path) -> Path:
     # cp1252 on Windows, and the scratch children at the time printed pure
     # ASCII -- so this test passed while the launcher delivered nothing. A
     # probe that cannot fail is not a measurement.
-    child("ear-surface.sh", "printf 'PLAIN-BODY-MARKER \\xe2\\x86\\x92 arrow \\xc3\\xa9'")
-    child("check-cleanup-period.sh", "exit 0")
+    # The plain-text child was the ear surface until it was retired 2026-11-18; any roster
+    # member can play the part, since the scratch tree writes each child's body itself.
+    child("check-cleanup-period.sh", "printf 'PLAIN-BODY-MARKER \\xe2\\x86\\x92 arrow \\xc3\\xa9'")
     child("load-my-recording-of-andrew.sh", """printf '{"additionalContext": "TRUNC'""")
     return repo
 
@@ -236,7 +237,7 @@ def test_character_count_through_the_launcher_matches_the_child_alone(tmp_path):
     home.mkdir()
 
     alone = subprocess.run(
-        [_BASH, str(repo / ".claude" / "hooks" / "ear-surface.sh")],
+        [_BASH, str(repo / ".claude" / "hooks" / "check-cleanup-period.sh")],
         input=PAYLOAD,
         capture_output=True,
         text=True,

@@ -1,10 +1,10 @@
 # Lessons (tracked) — Archive Mirror
 
-**Source:** SQLite (37 rows). **Exported:** 2026-11-13 23:52. **Purpose:** if-something-breaks / git-visible audit. See archives/README.md.
+**Source:** SQLite (37 rows). **Exported:** 2026-11-18 14:23. **Purpose:** if-something-breaks / git-visible audit. See archives/README.md.
 
 ---
 
-## 09c2b16f [improving] x26
+## 09c2b16f [active] x27
 
 **Category:** upset_recovered
 
@@ -12,7 +12,7 @@ The user got upset and said: "why did you skip the loading of your briefing. tha
 
 ---
 
-## c3090082 [improving] x24
+## c3090082 [improving] x25
 
 **Category:** incomplete_fix
 
@@ -20,7 +20,7 @@ I introduced errors after editing. I need to verify changes work.
 
 ---
 
-## a00a1d59 [improving] x24
+## a00a1d59 [improving] x25
 
 **Category:** wrong_scope
 
@@ -28,15 +28,7 @@ Enforcement gates must block execution, not just warn. Without blocking, every s
 
 ---
 
-## fd0c9994 [active] x22
-
-**Category:** blind_coding
-
-I edited files without reading them first. I must read before I edit.
-
----
-
-## f1deb6f0 [improving] x22
+## f1deb6f0 [improving] x23
 
 **Category:** upset_user
 
@@ -44,7 +36,15 @@ I upset the user by acting without pausing to understand the situation.
 
 ---
 
-## 88234418 [active] x18
+## fd0c9994 [improving] x22
+
+**Category:** blind_coding
+
+I edited files without reading them first. I must read before I edit.
+
+---
+
+## 88234418 [improving] x18
 
 **Category:** blind_retry
 
@@ -52,7 +52,7 @@ I retried a failed action 1x without investigating the cause. I need to investig
 
 ---
 
-## 838e6420 [active] x13
+## 838e6420 [improving] x13
 
 **Category:** false_claim
 
@@ -92,19 +92,19 @@ Test description without directive.
 
 ---
 
+## 9c9f1ea9 [improving] x10
+
+**Category:** jargon_usage
+
+Prioritize fixing known issues before building new features. Tackle problems systematically.
+
+---
+
 ## 30fab607 [improving] x9
 
 **Category:** perspective_error
 
 I used wrong pronouns or perspective. When the user says you they mean me.
-
----
-
-## 9c9f1ea9 [improving] x9
-
-**Category:** jargon_usage
-
-Prioritize fixing known issues before building new features. Tackle problems systematically.
 
 ---
 

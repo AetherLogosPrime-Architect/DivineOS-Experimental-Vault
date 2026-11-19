@@ -127,7 +127,6 @@ _NON_GATING_HOOKS: frozenset[str] = frozenset(
         "log-session-end.sh",
         "session-checkpoint.sh",
         "record-wisdom-read.sh",
-        "ear-surface.sh",
         "ear-auto-relaunch.sh",
         "ear-arm-instruction.sh",
         "arm-compaction-monitor-instruction.sh",
