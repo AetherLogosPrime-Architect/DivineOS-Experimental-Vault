@@ -68,6 +68,7 @@ src/divineos/
     complete_commands.py       complete: file completion-boundary events (rudder redesign Phase 1b)
     body_commands.py           Body awareness and cache pruning
     hook_budget_commands.py    `divineos hook-budget` — what the whole hook stack costs per tool call, hangs included. The module had no entry point for a day, so the freeze numbers were only visible to whoever wrote a throwaway script
+    docs_review_commands.py    `divineos docs-review mark|status` — say the docs were read against the code, and see how far the code has moved since; the briefing shows a row while the review is stale. The mark is a judgment, so it needs notes.
     hook_layer_commands.py     `divineos hook-layer show` — what the hook layer actually is, computed from settings and the directory: registrations per door, doors with no doorbell, scripts registered twice, and how much shell still carries judgment. Measurement only; a size ceiling was built here 2026-09-08 and removed the same day when Andrew rejected the idea — "why would you build something that can only shrink and never grow?"
     build_flow_commands.py     Build-flow station status CLI (divineos build-flow status).
     work_item_commands.py      divineos work-item — the doorman's gate, status and honest escape.

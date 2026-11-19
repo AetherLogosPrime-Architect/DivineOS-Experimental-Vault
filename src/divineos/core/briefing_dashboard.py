@@ -1053,6 +1053,31 @@ def _row_maintenance_staleness() -> DashboardRow | None:
     )
 
 
+def _row_docs_review() -> DashboardRow | None:
+    """Surface that the docs have not been read against the code lately.
+
+    `core/docs_review_tracker.py` measures it; nothing showed it. Quiet while the review is current,
+    because a row that is always there gets read past. The way out is to READ the docs and then
+    `divineos docs-review mark`, not to mark them.
+    """
+    try:
+        from divineos.core.docs_review_tracker import review_status
+
+        s = review_status()
+    except _ERRORS:
+        return None
+    if not s["stale"]:
+        return None
+    return DashboardRow(
+        area="Docs review",
+        count=1,
+        stale_count=1,
+        detail=s["reason"],
+        preview=[f"changed since: {name}" for name in s["churn_files"][:3]],
+        drill_down="read CLAUDE.md, README.md, docs/ARCHITECTURE.md, then: divineos docs-review mark --notes ...",
+    )
+
+
 def _row_anti_slop_staleness() -> DashboardRow | None:
     """Surface anti-slop runtime-verification staleness.
 
@@ -1481,6 +1506,7 @@ _ROW_FNS = [
     _row_ablation_active,
     _row_anti_slop_staleness,
     _row_maintenance_staleness,
+    _row_docs_review,
     _row_holding,
     _row_questions,
     _row_explorations,
