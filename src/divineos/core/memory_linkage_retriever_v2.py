@@ -101,7 +101,10 @@ from divineos.core.memory_linkage_retriever import (
     _EMBEDDING_CACHE,
     _ensure_cache,
     _shape_content,
+    collapse_payloads,
+    collapse_same_text,
     composite_score,
+    same_text_key,
     threshold_for_target_k,
     synthesize_topic,
 )
@@ -469,6 +472,7 @@ def retrieve_v2(
     topic_vec = _embed_topic(topic)
 
     candidates: list[MemoryLinkagePayload] = []
+    same_text_keys: dict[tuple[str, str], str] = {}
     # item id -> priming factor in [0, PRIMING_MAX_BOOST]; scaled by the
     # contested span after the loop. Empty when nothing is primed.
     _priming_factors: dict[str, float] = {}
@@ -484,6 +488,7 @@ def retrieve_v2(
             # NOT lift items over the threshold.
             if similarity < threshold:
                 continue
+            same_text_keys[(item.source, item.id)] = same_text_key(item.content)
             recency_days = _days_since(item.filed_at_unix)
             base_rank = composite_score(
                 similarity=similarity,
@@ -543,6 +548,8 @@ def retrieve_v2(
     # low-similarity tail inflate the span and hand priming back the power
     # this change removes.
     candidates.sort(key=lambda p: p.composite_rank, reverse=True)
+    # One slot per sentence: the same words on two shelves took two of the five slots.
+    candidates = collapse_payloads(candidates, same_text_keys)
     visible = candidates[:TOTAL_INJECTION_CAP]
     if len(visible) > 1:
         span = visible[0].composite_rank - visible[-1].composite_rank
@@ -685,6 +692,9 @@ def explain_turn(
             "the turn's words could not be turned into a vector, so nothing was scored"
         )
     out: list[dict[str, object]] = []
+    # id(row) -> (shelf, same-text key of the item's RAW text); held beside the rows so the rows
+    # the window prints keep their documented shape.
+    row_meta: dict[int, tuple[str, str]] = {}
     for source, items in _EMBEDDING_CACHE.items():
         if not items:
             continue
@@ -716,6 +726,8 @@ def explain_turn(
                     else "",
                 }
             )
+        for row, (_, item) in zip(rows, passers + misses, strict=True):
+            row_meta[id(row)] = (source, same_text_key(item.content))
         out.append({"source": source, "items": len(items), "bar": bar, "rows": rows})
     # A pass is not an arrival: the live retriever keeps only the top TOTAL_INJECTION_CAP by
     # rank ACROSS sources (Aria's read of #674: six of eleven passers never reached the turn
@@ -727,10 +739,17 @@ def explain_turn(
         if row["passed"]
     ]
     passed_rows.sort(key=lambda row: row["rank"], reverse=True)
-    reaching = {id(row) for row in passed_rows[:TOTAL_INJECTION_CAP]}
+    # The same sentence on two shelves takes one slot, as in the live retriever; a row that lost
+    # its slot to a twin is marked, so a pass that never arrived does not print like one that did.
+    kept_rows, _ = collapse_same_text(
+        passed_rows, lambda row: row_meta[id(row)][1], lambda row: row_meta[id(row)][0]
+    )
+    kept_ids = {id(row) for row in kept_rows}
+    reaching = {id(row) for row in kept_rows[:TOTAL_INJECTION_CAP]}
     for entry in out:
         for row in entry["rows"]:  # type: ignore[attr-defined]
             row["surfaced"] = id(row) in reaching
+            row["collapsed_into_twin"] = bool(row["passed"]) and id(row) not in kept_ids
     return out
 
 

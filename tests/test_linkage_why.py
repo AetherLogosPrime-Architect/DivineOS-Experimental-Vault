@@ -102,6 +102,7 @@ def test_each_row_carries_the_numbers_the_retriever_used_and_the_chunk_it_compar
         "chunk_chars",
         "first_line",
         "surfaced",
+        "collapsed_into_twin",
     }
     assert row["first_line"] == "first line here" and row["chunk_chars"] == len(
         "first line here\nsecond line"

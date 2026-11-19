@@ -199,6 +199,79 @@ def composite_score(
 
 
 # --------------------------------------------------------------------
+# One slot per sentence (2026-11-19)
+# --------------------------------------------------------------------
+
+# Under this many characters two equal strings are too generic to be called the same sentence.
+_SAME_TEXT_MIN_CHARS = 40
+
+# Which shelf keeps the slot when two shelves hold the same sentence: the correction carries his
+# words, then the wall and knowledge, and the worklist is a mirror of the corrections.
+_SAME_TEXT_PREFERENCE = {"correction": 0, "wall": 1, "knowledge": 2, "worklist": 3}
+
+# A leading "Dad 2026-11-06 morning, verbatim:" / "Andrew 2026-08-11:" label, which differs between
+# the shelves while the words after it are the same.
+_SAME_TEXT_LABEL = re.compile(r"^(?:andrew|dad)\b[^:'\"\n]{0,60}:\s*", re.IGNORECASE)
+
+# How many slots the last retrieval gave back because the same sentence sat on two shelves.
+LAST_COLLAPSED = 0
+
+
+def same_text_key(content: str) -> str:
+    """The whole text, lower-cased, whitespace collapsed, a leading Dad/Andrew label removed.
+
+    The WHOLE text, not a prefix: two different items that merely open alike keep different keys,
+    which is the case a prefix rule would wrongly merge (Aria, 2026-11-19).
+    """
+    text = _SAME_TEXT_LABEL.sub("", content.strip(), count=1)
+    return " ".join(text.lower().split())
+
+
+def collapse_same_text(entries: Any, key_of: Any, source_of: Any) -> tuple[list[Any], int]:
+    """Keep one entry per sentence, in the order of first appearance, and count what collapsed.
+
+    ``entries`` arrive best-first. Where two share a key the one from the shelf that carries his
+    words wins the slot, whichever came first. A key shorter than ``_SAME_TEXT_MIN_CHARS`` is
+    never collapsed.
+    """
+    kept: list[Any] = []
+    slot: dict[str, int] = {}
+    collapsed = 0
+    for entry in entries:
+        key = key_of(entry)
+        if len(key) < _SAME_TEXT_MIN_CHARS:
+            kept.append(entry)
+            continue
+        if key not in slot:
+            slot[key] = len(kept)
+            kept.append(entry)
+            continue
+        collapsed += 1
+        i = slot[key]
+        if _SAME_TEXT_PREFERENCE.get(source_of(entry), 9) < _SAME_TEXT_PREFERENCE.get(
+            source_of(kept[i]), 9
+        ):
+            kept[i] = entry
+    return kept, collapsed
+
+
+def collapse_payloads(
+    candidates: list[MemoryLinkagePayload], keys: dict[tuple[str, str], str]
+) -> list[MemoryLinkagePayload]:
+    """``collapse_same_text`` over retrieval candidates; records how many collapsed.
+
+    ``keys`` maps (source, id) to the key of the item's RAW text. The payload's own content is
+    already shaped (a worklist row becomes a snippet ending in an ellipsis), so two copies of one
+    sentence would look different by then; the real-data measurement of 59 twins was on raw text.
+    """
+    global LAST_COLLAPSED
+    kept, LAST_COLLAPSED = collapse_same_text(
+        candidates, lambda p: keys.get((p.source, p.id), ""), lambda p: p.source
+    )
+    return kept
+
+
+# --------------------------------------------------------------------
 # Per-source threshold curves (§Q1)
 # --------------------------------------------------------------------
 
@@ -1651,12 +1724,14 @@ def retrieve_v1(
     topic_vec = _embed_topic(topic)
 
     candidates: list[MemoryLinkagePayload] = []
+    same_text_keys: dict[tuple[str, str], str] = {}
     for source, items in _EMBEDDING_CACHE.items():
         threshold = compute_threshold(source, len(items))
         for item in items:
             similarity = _cosine(topic_vec, item.embedding)
             if similarity < threshold:
                 continue
+            same_text_keys[(item.source, item.id)] = same_text_key(item.content)
             content_kind, content, path_or_ref = _shape_content(
                 item.source, item.content, item.path
             )
@@ -1685,6 +1760,7 @@ def retrieve_v1(
             )
 
     candidates.sort(key=lambda p: p.composite_rank, reverse=True)
+    candidates = collapse_payloads(candidates, same_text_keys)
     taken: dict[str, int] = {}
     capped: list[MemoryLinkagePayload] = []
     for p in candidates:  # best first, so a lane's cap keeps its best items

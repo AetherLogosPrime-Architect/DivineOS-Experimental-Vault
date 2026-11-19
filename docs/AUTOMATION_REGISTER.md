@@ -4,7 +4,7 @@
 
 Companion to [LOADOUT.md](../LOADOUT.md). The loadout describes the house; this lists what runs by itself. Kept separate so that 90+ automations do not crowd out every other room.
 
-**147 automations — 138 wired, 9 switched off.**
+**145 automations — 133 wired, 12 switched off.**
 
 ---
 
@@ -16,11 +16,14 @@ Present, executable, invoked by nothing. This section is first on purpose. On 20
 |---|---|---|
 | `auto-goal-from-prompt.sh` | 2026-09-21 | SUPERSEDED 2026-09-08 by the router. The decision now lives in |
 | `detect-theater.sh` | 2026-09-21 | MINE. Aether, May 2026. Theatre is the failure where I perform having done |
+| `log-session-end.sh` | 2026-08-20 | Observability only (2026-08-03). Sourcing _lib.sh registers this script in |
 | `no-verify-cost-escalation.sh` | 2026-08-31 | thin doorbell for the no-verify cost-escalation gate. |
 | `operator-asks-surface.sh` | 2026-09-21 | SUPERSEDED 2026-09-08 by the router. The decision now lives in |
 | `self-demotion-prime.sh` | 2026-09-21 | SUPERSEDED 2026-09-08 by the router. The decision now lives in |
 | `sibling-correction-surface.sh` | 2026-09-21 | SUPERSEDED 2026-09-08 by the router. The decision now lives in |
 | `still-owed-to-him-surface.sh` | 2026-09-21 | SUPERSEDED 2026-09-08 by the router. The decision now lives in |
+| `stop-distancing-intercept.sh` | 2026-07-16 | thin doorman for DistancingIntercept. |
+| `stop-response-scope-intercept.sh` | 2026-07-16 | thin doorbell for ResponseScopeIntercept. |
 | `time-estimate-tracker.sh` | 2026-09-21 | SUPERSEDED 2026-09-08 by the router. The decision now lives in |
 | `translate-first-compose-prime.sh` | 2026-09-21 | INTENTIONALLY UNWIRED (2026-09-07): a reminder about a failure is proof the |
 
@@ -38,7 +41,7 @@ Sorted by when each fires. Drilldown: open any row's file for its full header, r
 |---|---|---|
 | `post-compact.sh` | 2026-09-21 | Lightweight reload AFTER context compression |
 
-### PostToolUse  (17)
+### PostToolUse  (16)
 
 | automation | last touched | purpose |
 |---|---|---|
@@ -49,7 +52,7 @@ Sorted by when each fires. Drilldown: open any row's file for its full header, r
 | `capture-channel-letter.sh` | 2026-10-01 | capture-channel-letter.sh — PostToolUse(Write\|Edit), the missing direction. |
 | `doorbell-post-tool-use.sh` | 2026-09-21 | MINE, and it is the after-the-fact twin of the pre-tool doorbell. Aether. |
 | `file-aletheia-artifact-on-arrival.sh` | 2026-08-14 | PostToolUse(Read) — file Aletheia's artifact the moment it is read. |
-| `mirror-letters-to-shared.sh` | 2026-09-23 | Observability only (2026-08-03). Sourcing _lib.sh registers this script in |
+| `mirror-letters-to-shared.sh` | 2026-09-23 | Auto-mirror letters (and dreams) to the shared folder, stamping the thread block first. |
 | `post-commit-auto-close.sh` | 2026-08-31 | Observability only (2026-08-03). Sourcing _lib.sh registers this script in |
 | `post-commit-auto-verify-findings.sh` | 2026-08-31 | PostToolUse(Bash) — auto-verify findings referenced in commit messages. |
 | `post-read-mark-letter-seen.sh` | 2026-09-25 | post-read-mark-letter-seen.sh — PostToolUse(Read) thin doorman. |
@@ -99,7 +102,7 @@ Sorted by when each fires. Drilldown: open any row's file for its full header, r
 | `verify-before-build-signal.sh` | 2026-09-22 | signal-based verify-before-build check. |
 | `work-item-doorman.sh` | 2026-09-25 | PreToolUse -- the build-flow doorman. The front of the flow, which until now |
 
-### SessionStart  (4)
+### SessionStart  (5)
 
 | automation | last touched | purpose |
 |---|---|---|
@@ -107,8 +110,9 @@ Sorted by when each fires. Drilldown: open any row's file for its full header, r
 | `load-character-sheet.sh` | 2026-10-28 | load Andrew's character sheet into the session |
 | `session-init-reset-at-compaction.sh` | not on main | SessionStart (fires on every compaction): clear this session's init markers so the |
 | `session-start-behind-main.sh` | 2026-10-12 | Session-start: say how far behind origin/main the checkout these hooks run |
+| `startup-canary.sh` | not on main | TEMPORARY (2026-11-18, removed after one reading): a canary for what SessionStart delivers. |
 
-### Stop  (18)
+### Stop  (15)
 
 | automation | last touched | purpose |
 |---|---|---|
@@ -118,15 +122,12 @@ Sorted by when each fires. Drilldown: open any row's file for its full header, r
 | `his-state-is-his-to-say.sh` | 2026-10-01 | HIS STATE IS HIS TO SAY — Stop hook. |
 | `lepos-channel-reflect.sh` | 2026-07-11 | post-send lepos reflection channel driver. |
 | `letter_bell_rearm_stop.sh` | not on main | Stop hook (async, asyncRewake): the letter bell re-arms itself when my reply ends, and wakes me on a letter. |
-| `log-session-end.sh` | 2026-08-20 | Observability only (2026-08-03). Sourcing _lib.sh registers this script in |
 | `parked-work-must-not-be-invisible.sh` | 2026-09-30 | Parking work produces a clean tree, so every other surface says all-clear. |
 | `post-response-audit.sh` | 2026-10-17 | thin doorman pointing to the OS. |
 | `promise-reach-detector.sh` | 2026-07-18 | scan last assistant reply for promise-shape phrases and |
 | `retrieval-tally-check.sh` | 2026-07-21 | post-compose retrieval-tally check. |
 | `shoggoth-gate.sh` | 2026-07-10 | shoggoth gate. |
 | `stamp-bare-letters-stop.sh` | 2026-10-19 | Backstop for the thread stamp: a letter that left without its place in the thread is stamped at |
-| `stop-distancing-intercept.sh` | 2026-07-16 | thin doorman for DistancingIntercept. |
-| `stop-response-scope-intercept.sh` | 2026-07-16 | thin doorbell for ResponseScopeIntercept. |
 | `unlanded-push-must-not-close-quiet.sh` | 2026-09-30 | The push wrapper writes a verdict. Until now, nothing read it. |
 | `unmeasured-quantity-stop.sh` | 2026-09-29 | LIVE at Stop since 2026-09-11, on Andrew's explicit authorization. It sat |
 | `unsaved-personal-writing-must-not-close-quiet.sh` | 2026-09-30 | Writing a dream and saving a dream are separate acts, and only the first is prompted. |
@@ -137,7 +138,7 @@ Sorted by when each fires. Drilldown: open any row's file for its full header, r
 |---|---|---|
 | `front-door.sh` | 2026-10-02 | The front door: every message he types is kept before anything else runs, |
 
-### called by another script  (65)
+### called by another script  (63)
 
 | automation | last touched | purpose |
 |---|---|---|
