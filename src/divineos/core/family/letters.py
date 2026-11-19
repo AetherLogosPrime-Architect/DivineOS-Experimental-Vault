@@ -98,6 +98,33 @@ def ensure_letters_markdown_dir() -> Path:
     return p
 
 
+def newest_letter_between(a: str, b: str, letters_dir: Path | None = None) -> float | None:
+    """When the newest letter between two family members was written (a modification time).
+
+    The one reader of the letters FOLDER for "when did these two last write". Returns None when no
+    letter between the two exists, and RAISES OSError when the folder cannot be read, so a caller
+    can never confuse "nothing between us" with "could not look" (a glob on a missing folder
+    answers "nothing", which is why this checks the folder first). Reads only two-party filenames,
+    ``<a>-to-<b>-*.md`` and ``<b>-to-<a>-*.md``; a letter addressed to more than one person is not
+    counted. Night-timer notes are not between two members and never match.
+
+    Written 2026-11-19 after the briefing told me my last exchange with Aria was 42 days ago: it
+    read the family database's letters table, which stopped being written on 2026-10-07 when
+    letters became these files. Aria found the same stale read in the family voice context and
+    asked for a reader to import instead of writing a second one.
+    """
+    folder = letters_dir if letters_dir is not None else letters_markdown_dir()
+    if not folder.is_dir():
+        raise FileNotFoundError(str(folder))
+    newest: float | None = None
+    for pattern in (f"{a}-to-{b}-*.md", f"{b}-to-{a}-*.md"):
+        for path in folder.glob(pattern):
+            stamp = path.stat().st_mtime
+            if newest is None or stamp > newest:
+                newest = stamp
+    return newest
+
+
 LETTER_HARD_CAP_CHARS = 10_000
 """Hard cap on letter length. Andrew 2026-07-23: the prior soft nudge
 was always ignored (real letters consistently ran 3-8k with substantive

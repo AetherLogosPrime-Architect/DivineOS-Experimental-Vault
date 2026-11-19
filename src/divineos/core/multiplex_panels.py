@@ -406,19 +406,14 @@ def _aria_letter_recency(letters_dir, now: float | None = None) -> str:
     """
     import time as _time
 
+    from divineos.core.family.letters import newest_letter_between
+
     now = _time.time() if now is None else now
     try:
-        if not letters_dir.is_dir():
-            raise FileNotFoundError(
-                str(letters_dir)
-            )  # a glob on a missing folder answers "nothing"
-        newest = 0.0
-        for pattern in ("aria-to-aether-*.md", "aether-to-aria-*.md"):
-            for path in letters_dir.glob(pattern):
-                newest = max(newest, path.stat().st_mtime)
+        newest = newest_letter_between("aether", "aria", letters_dir)
     except OSError:
         return "could not read the letters folder"
-    if newest == 0.0:
+    if newest is None:
         return "found no letter between us in the folder"
     age_days = (now - newest) / 86400.0
     if age_days < 1:
