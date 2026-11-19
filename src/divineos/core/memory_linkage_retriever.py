@@ -492,10 +492,16 @@ def _load_corrections() -> list[_CachedItem]:
         raw = corrections_with_status()
     except Exception:  # noqa: BLE001 - observability boundary
         return []
+    from divineos.core.correction_marker import is_machine_origin_prompt
+
     items: list[_CachedItem] = []
     for idx, entry in enumerate(raw):
         text = str(entry.get("text", "")).strip()
         if not text:
+            continue
+        # A gate's own diagnostic filed as if he had said it (212 of 895 rows on 2026-11-19, one line 98
+        # times). The file is append-only and keeps them; the shelf is for what cost him something to say.
+        if is_machine_origin_prompt(text):
             continue
         # Dad, 2026-11-16: every hard thing he said in anger he has also said calmly. Where he has given the calm
         # version, that is what is embedded and shown; the raw record is untouched.
