@@ -26,7 +26,6 @@ from __future__ import annotations
 
 import hashlib
 import json
-import math
 import re
 from collections.abc import Callable, Iterable
 from dataclasses import dataclass, field
@@ -230,6 +229,10 @@ class ProbeReport:
     tail_hits: int = 0
     skipped: int = 0
     could_not_look: int = 0
+    # How many of the lessons are long enough to HAVE a tail at all. This is the population the probe's rates are
+    # about; `skipped` also counts every short lesson, which the probe was never asking about, so it cannot stand
+    # as the denominator (the first version did, and printed "3.5% coverage" for a probe that had read 42 of 42+).
+    long_total: int = 0
     details: list[dict[str, Any]] = field(default_factory=list)
 
     @property
@@ -243,17 +246,6 @@ class ProbeReport:
     @property
     def tail_rate(self) -> float | None:
         return None if self.entries == 0 else self.tail_hits / self.entries
-
-
-def wilson(hits: int, n: int, z: float = 1.96) -> tuple[float, float] | None:
-    """The 95 percent range a score could honestly be. Ten questions know very little: 9 of 10 is 60 to 98 percent."""
-    if n == 0:
-        return None
-    p = hits / n
-    denom = 1 + z * z / n
-    centre = (p + z * z / (2 * n)) / denom
-    half = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / denom
-    return max(0.0, centre - half), min(1.0, centre + half)
 
 
 def _sentences(text: str) -> list[tuple[int, str]]:
@@ -295,8 +287,11 @@ def sample_probe_cases(entries: Iterable[tuple[str, str]]) -> tuple[list[dict[st
 def run_probe(
     entries: Iterable[tuple[str, str]], explain: Callable[[str], list[dict[str, Any]]]
 ) -> ProbeReport:
+    entries = list(entries)
     cases, skipped = sample_probe_cases(entries)
-    report = ProbeReport(skipped=skipped)
+    report = ProbeReport(
+        skipped=skipped, long_total=sum(1 for _id, text in entries if len(text) >= TAIL_FROM + 100)
+    )
     for case in cases:
         try:
             head_rows = explain(case["head"])

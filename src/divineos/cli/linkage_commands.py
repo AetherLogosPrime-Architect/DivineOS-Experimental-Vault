@@ -141,6 +141,7 @@ def register(cli: click.Group) -> None:
         import time
 
         from divineos.core import link_scoreboard, memory_linkage_retriever
+        from divineos.core.sample_honesty import sample_quality
 
         started = time.perf_counter()
         try:
@@ -154,8 +155,14 @@ def register(cli: click.Group) -> None:
             return "n/a" if rate is None else f"{rate:.0%}"
 
         def span(hits: int) -> str:
-            interval = link_scoreboard.wilson(hits, report.entries)
-            return "n/a" if interval is None else f"{interval[0]:.0%} to {interval[1]:.0%}"
+            # The house's one ruler: the rate with its interval and how much of the lessons that
+            # HAVE a tail were actually probed, so no rate leaves here without how little it may know.
+            # The population is those long lessons, never the whole store (the first version used every
+            # skipped short lesson too and printed a coverage the probe was never about).
+            if report.entries == 0:
+                return "n/a"
+            population = max(report.long_total, report.entries)
+            return sample_quality(hits, report.entries, population).honest_summary()
 
         click.echo(
             f"Of {report.entries} long lessons, a sentence from the start brought the lesson back "
@@ -166,7 +173,7 @@ def register(cli: click.Group) -> None:
             "Nobody wrote these sentences: they were taken from the lessons themselves, in their own words."
         )
         click.echo(
-            f"Give or take, with this many questions: start {span(report.head_hits)}, "
+            f"With this many questions: start {span(report.head_hits)}; "
             f"past the cutoff {span(report.tail_hits)}."
         )
         if cold:

@@ -286,12 +286,10 @@ def test_a_failed_lookup_in_the_probe_is_counted_apart_and_drops_the_pair() -> N
     assert (report.head_hits, report.tail_hits) == (0, 0) and report.ok is False
 
 
-def test_wilson_interval_says_how_little_ten_questions_know() -> None:
-    low, high = sb.wilson(9, 10)
-    assert 0.55 < low < 0.65 and 0.95 < high < 1.0  # a 9 of 10 could honestly be a 6 of 10
-    low100, high100 = sb.wilson(90, 100)
-    assert (high100 - low100) < (high - low) / 2  # a hundred questions narrows it a lot
-    assert sb.wilson(0, 0) is None
+# The interval test that lived here pinned this module's private copy of the ruler. The ruler is now the
+# house's one, `core/sample_honesty.py`, with its own tests (9 of 10 honestly being a 6 of 10 is pinned in
+# tests/test_sample_honesty.py), and the probe's use of it is pinned in
+# tests/test_the_probe_prints_its_rates_through_the_house_ruler.py.
 
 
 def test_an_expectation_that_is_a_piece_of_its_own_sentence_is_refused() -> None:
