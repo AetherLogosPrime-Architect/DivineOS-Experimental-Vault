@@ -181,34 +181,25 @@ def test_the_doorman_consults_the_satisfied_state():
     The defect lived in the hook, not the library, and a library function
     nobody calls would leave the wall standing while the tests went green.
     """
-    from divineos.core.prior_art import REPO
+    # The doorman is now the reach voice of core/build_door.py (2026-11-20; reach-check-doorman.sh was folded into
+    # build-door.sh), so the wiring is pinned by what the voice DOES: when a check was asked and disposed recently it
+    # lets the store write through, and only an unasked one gets the refusal.
+    from divineos.core import build_door, reach_check
 
-    hook = (REPO / ".claude" / "hooks" / "reach-check-doorman.sh").read_text(
-        encoding="utf-8", errors="replace"
-    )
-    assert "satisfied_recently()" in hook, "the doorman must ask"
-    # ...and ask BEFORE printing the you-have-not-reached message, otherwise
-    # the answer arrives after the block.
-    assert hook.index("satisfied_recently()") < hook.index("REACH-CHECK -- I am about")
+    mp = pytest.MonkeyPatch()
+    try:
+        call = {"command": 'divineos learn "something"'}
+        mp.setattr(reach_check, "gate_status", lambda: (False, ""))
+        mp.setattr(reach_check, "satisfied_recently", lambda: (True, "asked and disposed"))
+        assert build_door.reach_voice("Bash", call) is None, (
+            "the voice must ask, and honour a satisfied check"
+        )
+        mp.setattr(reach_check, "satisfied_recently", lambda: (False, "never asked"))
+        assert build_door.reach_voice("Bash", call) == build_door.REACH_REFUSAL
+    finally:
+        mp.undo()
 
 
-def test_the_python_body_carries_no_apostrophes():
-    """The hook body is a single-quoted shell argument.
-
-    Writing "gate's" into a comment ended the string and bash tried to parse
-    python -- and because the broken hook fires on Edit, it then blocked its
-    own repair. Cost a detour through PowerShell to unstick. Pinned so the
-    next comment does not do it again.
-    """
-    from divineos.core.prior_art import REPO
-
-    path = REPO / ".claude" / "hooks" / "reach-check-doorman.sh"
-    text = path.read_text(encoding="utf-8", errors="replace")
-    start = text.index("python3 -c '") if "python3 -c '" in text else text.index("-c '")
-    body = text[start:]
-    end = body.index("\n' )") if "\n' )" in body else len(body)
-    body = body[body.index("'") + 1 : end]
-    assert "'" not in body, (
-        "an apostrophe inside the python body terminates the shell string; "
-        "rephrase (its/that gate) rather than escaping"
-    )
+# test_the_python_body_carries_no_apostrophes was retired 2026-11-20 with reach-check-doorman.sh: its Python body no
+# longer lives inside a single-quoted shell string (it is core/build_door.py now), so an apostrophe in a comment cannot
+# end a shell string. The class stays covered for the remaining hooks by tests/test_hook_syntax_surface.py.

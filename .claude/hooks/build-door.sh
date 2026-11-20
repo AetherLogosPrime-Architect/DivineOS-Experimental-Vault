@@ -28,6 +28,17 @@ source "$REPO_ROOT/.claude/hooks/_lib.sh" 2>/dev/null || true  # fail-soft: a mi
 
 PYTHON_BIN=""
 command -v find_divineos_python >/dev/null 2>&1 && PYTHON_BIN="$(find_divineos_python 2>/dev/null)"
+# THE LIBRARY DECIDES NOTHING, so a library that would not load must not cost the HOLD (the old work-item doorman held
+# without it because it called `divineos` straight off PATH). Fall back to a python PROVEN to import the door: a bare
+# `python3` on Windows can be the Store stub, which imports nothing, so each candidate is asked rather than trusted.
+if [ -z "$PYTHON_BIN" ]; then
+    for candidate in python python3; do
+        if command -v "$candidate" >/dev/null 2>&1 && "$candidate" -c "import divineos.core.build_door" >/dev/null 2>&1; then
+            PYTHON_BIN="$candidate"
+            break
+        fi
+    done
+fi
 if [ -z "$PYTHON_BIN" ]; then
     echo "[build-door] NOT RUNNING: no python with divineos could be found, so none of the three build voices (reach, verify-before-build, work item) checked this action. Absent, not satisfied." >&2
     exit 0

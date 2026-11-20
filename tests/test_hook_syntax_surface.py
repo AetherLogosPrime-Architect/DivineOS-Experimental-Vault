@@ -26,7 +26,9 @@ import pytest
 from divineos.core.hook_surfaces import hook_syntax_surface
 
 REPO = Path(__file__).resolve().parents[1]
-REAL_HOOK = REPO / ".claude" / "hooks" / "verify-before-build-signal.sh"
+# The specimen is the archived copy: verify-before-build-signal.sh was retired 2026-11-20 into build-door.sh, but its
+# embedded single-quoted Python body is exactly the shape this surface exists to catch, so the regression keeps it.
+REAL_HOOK = REPO / "docs" / "archives" / "retired_hooks" / "verify-before-build-signal.sh"
 
 _APOSTROPHE = chr(39)
 

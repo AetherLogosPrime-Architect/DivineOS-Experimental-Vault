@@ -98,9 +98,7 @@ history-claim-signal.sh
 instrument-read-doorman.sh
 must-read-gate.sh
 prior-art-before-new-file.sh
-reach-check-doorman.sh
 read-gate-doorman.sh
 require-briefing.sh
 stale-file-edit-gate.sh
 summary-room-stop.sh
-verify-before-build-signal.sh
