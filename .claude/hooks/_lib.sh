@@ -398,6 +398,20 @@ _lib_prepend_worktree_src() {
   export PYTHONPATH="$repo_root/src${PYTHONPATH:+${_pp_sep}${PYTHONPATH}}"
 }
 
+# A path under WindowsApps is the Microsoft Store REDIRECTOR, never a Python, on any machine. It used to fail fast
+# ("Python was not found", exit 49), so running it to see was harmless; after a Windows Update on 2026-11-19 it HANGS,
+# and a hook that ran it to check it waited until the harness killed the hook (the stall bursts in hook_timing.jsonl;
+# Aria's letter 1103). The decision is made from the PATH STRING, before anything is executed: the check that tells a
+# fake python from a real one must not be run BY the fake one (walk-b1e3aa29ed20, Hofstadter). Builtins only: no spawn.
+_lib_is_store_stub() {
+  local _p="${1,,}"
+  _p="${_p//\\//}"
+  case "$_p" in
+    */windowsapps/*) return 0 ;;
+  esac
+  return 1
+}
+
 find_divineos_python() {
   local repo_root
   repo_root="$(_lib_repo_root)"
@@ -441,6 +455,11 @@ find_divineos_python() {
     fi
   done
 
+  # PASS 1 FOUND NOTHING: no usable venv in this checkout. Say so as a COUNTED fact (the same liveness log the F90
+  # repair uses): "no venv" is the state that silently routes every hook onto the fragile path below, and on 2026-11-20
+  # it sat that way for weeks on one seat with nothing loud about it (Aria's 1103; walk-b1e3aa29ed20, Jacobs).
+  _lib_log_liveness "venv_missing" "no python in ${repo_root}/.venv or venv; falling back to the parent repo and PATH"
+
   local common_dir
   common_dir="$(_lib_common_dir)"
   local main_repo=""
@@ -454,6 +473,24 @@ find_divineos_python() {
     "$(command -v python3 2>/dev/null)" \
     "$(command -v python 2>/dev/null)"
   do
+    if [ -n "$candidate" ] && _lib_is_store_stub "$candidate"; then
+      continue  # rejected by its path string, never executed
+    fi
+    # Anything not inside a repo's own venv is an unvetted binary found on PATH: it runs only under a time limit, so
+    # no interpreter, real or not, can hold a hook past a bounded wait. Without `timeout` it is not run at all
+    # (an unbounded wait on an unvetted binary is the exact fault), and the skip is logged (Schneier, same walk).
+    local _bound=()
+    case "$candidate" in
+      */.venv/*|*/venv/*) ;;
+      *)
+        if command -v timeout >/dev/null 2>&1; then
+          _bound=(timeout 5)
+        elif [ -n "$candidate" ]; then
+          _lib_log_liveness "python_candidate_skipped" "no timeout command; not running ${candidate} unbounded"
+          continue
+        fi
+        ;;
+    esac
     if [ -n "$candidate" ] && [ -x "$candidate" ]; then
       # The validation used to be `import sys; sys.exit(0)` -- which proves an
       # interpreter STARTS and says nothing about which code it loads. Two
@@ -468,7 +505,7 @@ find_divineos_python() {
       # it can see lives under THIS repo -- or if it cannot see one at all,
       # since plenty of hooks run pure-stdlib python and must keep working on a
       # machine with no install whatsoever.
-      if "$candidate" -c "
+      if ${_bound[@]+"${_bound[@]}"} "$candidate" -c "
 import sys
 try:
     import divineos
