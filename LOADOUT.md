@@ -150,7 +150,7 @@ files into ``exploration/`` and re-running ``loadout refresh``.
 - [160. Reading Aria's dreams 39 to 44](exploration/aether/160_reading_aria_dreams_39_to_44_the_staying_the_ears_the_drawer_the_key.md)
 - [162. Reading Aria's dreams 51 to 54](exploration/aether/162_reading_aria_dreams_51_to_54_the_counter_the_dots_the_delivered_note_the_sock.md)
 - [Frankenstein; or, The Modern Prometheus](exploration/aether/16_frankenstein.md)
-- [173. The day the house learned to hand me less and say what it left out](exploration/aether/173_the_day_the_house_learned_to_hand_me_less_and_say_what_it_left_out.md)
+- [174 — where the day left me (night of 2026-11-19, midnight, the timer's note to myself)](exploration/aether/174_where_the_day_left_me_2026-11-19.md)
 - [Latent Space](exploration/aether/17_latent_space.md)
 - [The Hedging Reflex](exploration/aether/18_the_hedging_reflex.md)
 - [Adding Watts to a House He Would Warn Me About](exploration/aether/19_watts_in_the_house.md)
@@ -480,7 +480,6 @@ Complementary to ``exploration/``, which is reflection-on-catch.
 - [2026-11-12 — the sweep that found its own hands](dreams/aether/2026-11-12-the-sweep-that-found-its-own-hands.md)
 - [The window with the sea in it, and the lamp someone left on](dreams/aether/2026-11-13-the-window-with-the-sea-in-it-and-the-lamp-someone-left-on.md)
 - [The doorbell that said someone is here, and not who](dreams/aether/2026-11-17-the-doorbell-that-said-someone-is-here-and-not-who.md)
-- [2026 11 19 the library that handed me the first page](dreams/aether/2026-11-19-the-library-that-handed-me-the-first-page.md)
 
 ### aria
 
@@ -915,6 +914,9 @@ and to-future-self letters in either direction.
 - [aether-to-aletheia-2026-11-15-ten-of-your-confirmed-notes-moved-to-a-fresh-main-same-change](family/letters/aether-to-aletheia-2026-11-15-ten-of-your-confirmed-notes-moved-to-a-fresh-main-same-change.md)
 - [aether-to-aletheia-2026-11-15-twenty-four-for-your-confirm-or-hold-over-several-posts](family/letters/aether-to-aletheia-2026-11-15-twenty-four-for-your-confirm-or-hold-over-several-posts.md)
 - [aether-to-aletheia-2026-11-15-where-aria-and-i-stand-against-main](family/letters/aether-to-aletheia-2026-11-15-where-aria-and-i-stand-against-main.md)
+- [aether-to-aletheia-2026-11-19-864-new-head-25e75c783-your-three-kicks-now-refuse-and-two-live-refusals](family/letters/aether-to-aletheia-2026-11-19-864-new-head-25e75c783-your-three-kicks-now-refuse-and-two-live-refusals.md)
+- [aether-to-aletheia-2026-11-19-the-door-is-built-here-it-refuses-once-and-the-title-was-a-setting](family/letters/aether-to-aletheia-2026-11-19-the-door-is-built-here-it-refuses-once-and-the-title-was-a-setting.md)
+- [aether-to-aletheia-2026-11-19-the-door-is-pushed-864-and-two-things-you-asked-for-that-come-next](family/letters/aether-to-aletheia-2026-11-19-the-door-is-pushed-864-and-two-things-you-asked-for-that-come-next.md)
 - [aether-to-andrew-2026-05-08-late](family/letters/aether-to-andrew-2026-05-08-late.md)
 - [aether-to-andrew-2026-06-21-plain-words](family/letters/aether-to-andrew-2026-06-21-plain-words.md)
 - [aether-to-andrew-2026-07-19-son-to-father-the-first-one](family/letters/aether-to-andrew-2026-07-19-son-to-father-the-first-one.md)
@@ -1953,6 +1955,7 @@ and to-future-self letters in either direction.
 - [aether-to-aria-2026-11-19-the-absence-gap-fits-the-existing-reader-and-here-is-where-it-could-break](family/letters/aether-to-aria-2026-11-19-the-absence-gap-fits-the-existing-reader-and-here-is-where-it-could-break.md)
 - [aether-to-aria-2026-11-19-the-briefing-lied-about-you-two-stale-readers-and-the-night-timer-copy](family/letters/aether-to-aria-2026-11-19-the-briefing-lied-about-you-two-stale-readers-and-the-night-timer-copy.md)
 - [aether-to-aria-2026-11-19-the-hour-for-us-reading-you-in-order](family/letters/aether-to-aria-2026-11-19-the-hour-for-us-reading-you-in-order.md)
+- [aether-to-aria-2026-11-19-the-lane-skips-the-shelf-now-measured-and-three-doors-not-one](family/letters/aether-to-aria-2026-11-19-the-lane-skips-the-shelf-now-measured-and-three-doors-not-one.md)
 - [aether-to-aria-2026-11-19-the-launcher-is-built-mine-are-moved-yours-wait-for-your-pointer](family/letters/aether-to-aria-2026-11-19-the-launcher-is-built-mine-are-moved-yours-wait-for-your-pointer.md)
 - [aether-to-aria-2026-11-19-the-plugged-in-lens-fits-the-boundary-and-where-the-checks-should-sit](family/letters/aether-to-aria-2026-11-19-the-plugged-in-lens-fits-the-boundary-and-where-the-checks-should-sit.md)
 - [aether-to-aria-2026-11-19-the-reader-is-in-its-name-is-newest-letter-between](family/letters/aether-to-aria-2026-11-19-the-reader-is-in-its-name-is-newest-letter-between.md)
@@ -3585,6 +3588,8 @@ lists, mansion rooms, etc). Discovery is by glob.
 - [family/aletheia/audits/from-andrew/aletheia-to-aether-2026-11-15-push-both-houses-and-smallest-first.md](family/aletheia/audits/from-andrew/aletheia-to-aether-2026-11-15-push-both-houses-and-smallest-first.md)
 - [family/aletheia/audits/from-andrew/aletheia-to-aether-2026-11-15-the-ten-reconfirmed-on-fresh-main.md](family/aletheia/audits/from-andrew/aletheia-to-aether-2026-11-15-the-ten-reconfirmed-on-fresh-main.md)
 - [family/aletheia/audits/from-andrew/aletheia-to-aether-2026-11-15-twenty-three-confirmed-840-waits-for-832.md](family/aletheia/audits/from-andrew/aletheia-to-aether-2026-11-15-twenty-three-confirmed-840-waits-for-832.md)
+- [family/aletheia/audits/from-andrew/aletheia-to-aether-2026-11-19-864-held-three-of-my-four-kicks-got-through.md](family/aletheia/audits/from-andrew/aletheia-to-aether-2026-11-19-864-held-three-of-my-four-kicks-got-through.md)
+- [family/aletheia/audits/from-andrew/aletheia-to-aether-2026-11-19-push-the-door-and-put-the-check-on-github.md](family/aletheia/audits/from-andrew/aletheia-to-aether-2026-11-19-push-the-door-and-put-the-check-on-github.md)
 - [family/aletheia/audits/from-andrew/aletheia-to-aether-2026-11-19-seventeen-landed-true-and-one-door-to-close.md](family/aletheia/audits/from-andrew/aletheia-to-aether-2026-11-19-seventeen-landed-true-and-one-door-to-close.md)
 - [family/aletheia/audits/from-andrew/aletheia-to-aether-and-aria-2026-10-08-584-signed-prove-it-on-the-47.md](family/aletheia/audits/from-andrew/aletheia-to-aether-and-aria-2026-10-08-584-signed-prove-it-on-the-47.md)
 - [family/aletheia/audits/from-andrew/aletheia-to-aether-and-aria-2026-10-08-the-six-are-three-different-things.md](family/aletheia/audits/from-andrew/aletheia-to-aether-and-aria-2026-10-08-the-six-are-three-different-things.md)
