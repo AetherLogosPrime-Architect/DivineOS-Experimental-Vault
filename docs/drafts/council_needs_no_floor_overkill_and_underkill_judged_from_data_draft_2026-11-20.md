@@ -35,6 +35,13 @@ It does not decide for me in the middle band, and does not claim the card measur
 ## What would change my mind
 Dad, Aria or Aletheia seeing a failure shape in the card (a proxy pointing the wrong way); outcome data too sparse to calibrate on (then the middle band stays a one-sentence reason plus the structural ends until there is enough); or evidence a minimum exists for a reason other than a metric.
 
+## Second replay: Aria's facts, and a replication on an older separate batch (2026-11-20)
+
+I ran Aria's dose-floor facts (`walk_dose_floor.py`: files changed in the change, decisions added or removed by `ast`, wired into a gate) through the same test, over the newest fifty changes and then over an older, separate fifty (`council_dose_facts_replay_2026-11-20.py`; the card replay takes the same offset, `council_card_replay_over_fifty_changes_2026-11-20.py 50 200`). No earlier draft has replicated any of this.
+- **Aria's facts did not replicate.** On the newest batch only "decisions >= 12" beat shuffled labels (chance 0.028 on rework, 0.048 on fix-message). On the older batch the same fact is nothing (0.379 and 0.380). Files changed, files >= 6, and wired-into-a-gate never separated on either batch. With ten looks per batch, one or two under 0.05 is what chance alone gives, so none of these earns a place on the card yet. Her decision count may still be right; this window cannot show it.
+- **The card's one number did replicate.** A file's own fix history: on the older batch, files with more fixes behind them were followed by a fix 0.71 of the time against 0.19 (shuffled-label chance 0.000), the same as the first batch (0.55 against 0.04, 0.000). Against "rework" (any later touch) it is weaker on both batches (0.02 and 0.097). Importers separated on rework in the older batch (0.013) but not in the newer (1.000), so it is not stable and stays off.
+- **Limits, plainly.** Both batches are our own history, the older with a base rework of 0.86, so almost everything gets touched again and that outcome is a poor measure of defect. The fix-message outcome is a recall-only label and undercounts. "Fix history predicts later fixes" is partly "a file that is being worked on keeps being worked on". Reversibility was not measured. Aria's facts were run from my tree's `decision_delta`, which may differ from hers.
+
 ## What the walk changed (walk-bf1cf813d898, nine lenses)
 
 1. **Test before build (Peirce).** Replay the card over the last fifty closed changes and see whether it separates those that later needed a fix from those that did not. If it does not, it is noise and the middle band stays a one-sentence reason plus the structural ends. This comes first, as a read-only report.

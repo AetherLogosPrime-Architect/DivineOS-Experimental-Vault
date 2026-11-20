@@ -26,6 +26,7 @@ from divineos.core.council_walk import (
     finding_distinctness,
     credit_seat,
     exclusion_tally,
+    lens_file,
     open_walk,
     seat_evidence,
     status,
@@ -87,16 +88,29 @@ def register(cli: click.Group) -> None:
         default=None,
         help="The number of the lens question this finding answers (the lens is delivered with them numbered).",
     )
-    def apply_cmd(walk_id: str, lens: str, finding: str, question: int | None) -> None:
+    @click.option(
+        "--receipt",
+        "receipt",
+        default=None,
+        help="The receipt on the last line of this lens's delivered file (open the file with the Read tool).",
+    )
+    def apply_cmd(
+        walk_id: str, lens: str, finding: str, question: int | None, receipt: str | None
+    ) -> None:
         """Record what a lens produced when walked.
 
-        Refused unless the lens was delivered after the walk opened; the first refusal delivers it.
+        Refused unless the lens was delivered after the walk opened, its file was opened with the Read tool, and
+        the finding carries the receipt from the last line of that file. The first refusal delivers the lens.
         """
         try:
-            apply_lens(walk_id, lens, finding, question=question)
+            apply_lens(walk_id, lens, finding, question=question, receipt=receipt)
         except WalkRefused as exc:
             raise click.ClickException(str(exc)) from exc
         click.secho(f"[+] {lens} applied.", fg="green")
+        click.echo(
+            "    That records that the file was opened and its receipt carried. It does not show the lens "
+            "was understood: Dad, Aria and Aletheia read the findings for that."
+        )
 
     @walk_group.command("deliver")
     @click.argument("walk_id")
@@ -117,16 +131,18 @@ def register(cli: click.Group) -> None:
             click.echo("Every lens of this walk is already settled; nothing is open to deliver.")
             return
         path = write_delivery_copy(walk_id, delivered)
-        for lens, text in delivered:
-            click.echo(text)
-            click.echo("")
         click.secho(
-            f"[+] Delivered {len(delivered)} lens(es) for {walk_id}. The full text is also in {path}.",
+            f"[+] Delivered {len(delivered)} lens(es) for {walk_id}. The text is NOT printed here: "
+            "it arrives only by opening a file with the Read tool.",
             fg="green",
         )
+        click.echo(f"  all of them, one Read: {path}")
+        for lens, _text in delivered:
+            click.echo(f"  {lens}: {lens_file(walk_id, lens)}")
         click.echo(
-            f"Delivered is not read: answer each lens with "
-            f'`divineos walk apply {walk_id} <Lens> --finding "..." --question N`.'
+            "Delivered is not read. Open the file with the Read tool (the whole file; each lens block ends with "
+            f"its receipt), then answer each lens with "
+            f'`divineos walk apply {walk_id} <Lens> --finding "..." --question N --receipt R`.'
         )
 
     @walk_group.command("add")
@@ -161,10 +177,18 @@ def register(cli: click.Group) -> None:
         default=None,
         help="The number of the lens question you checked and found does not apply.",
     )
-    def exclude_cmd(walk_id: str, lens: str, reason: str, question: int | None) -> None:
-        """Exclude a lens WITH a reason. Costs the same as applying: the lens is delivered first."""
+    @click.option(
+        "--receipt",
+        "receipt",
+        default=None,
+        help="The receipt on the last line of this lens's delivered file (open the file with the Read tool).",
+    )
+    def exclude_cmd(
+        walk_id: str, lens: str, reason: str, question: int | None, receipt: str | None
+    ) -> None:
+        """Exclude a lens WITH a reason. Costs the same as applying: the file is opened and the receipt carried."""
         try:
-            exclude_lens(walk_id, lens, reason, question=question)
+            exclude_lens(walk_id, lens, reason, question=question, receipt=receipt)
         except WalkRefused as exc:
             raise click.ClickException(str(exc)) from exc
         click.secho(f"[+] {lens} excluded with reason.", fg="yellow")

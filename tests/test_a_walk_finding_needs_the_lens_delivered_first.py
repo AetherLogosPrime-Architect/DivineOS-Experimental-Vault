@@ -4,6 +4,11 @@ Dad, 2026-10-24: "the next time either of you game a council walk? i will remove
 the twelve newest walks: 41 of 96 applied findings had no load receipt for their lens. The receipt existed since August
 (`mansion council --show` logs COUNCIL_LENS_LOADED) and the walk never read it. Design: docs/drafts/
 a_walk_finding_needs_the_lens_loaded_first_draft_2026-10-24.md, walk-63f29104e6e3.
+
+2026-11-20 (walk-a8515f2d65cd): delivery alone proved nothing, so the refusal now delivers to a FILE and names it, and a
+finding must also carry that delivery's receipt after the file was opened with the Read tool. The tests for those two
+proofs are in test_a_finding_needs_its_lens_opened_and_its_receipt.py; the ones here keep what this rule protected
+(delivery tied to the walk, questions named, exclusion costing the same) through the new path.
 """
 
 from __future__ import annotations
@@ -11,8 +16,10 @@ from __future__ import annotations
 import time
 
 import pytest
+from _walk_helpers import apply_delivered, exclude_delivered, opened
 
 from divineos.core import council_walk as cw
+from divineos.core import read_gate
 from divineos.core.council.engine import get_council_engine
 from divineos.core.council.lens_text import lens_plain, lens_questions
 from divineos.core.ledger import get_events
@@ -35,16 +42,18 @@ def _receipts(lens):
     ]
 
 
-def test_a_finding_with_no_delivery_is_refused_and_the_refusal_delivers_the_lens():
+def test_a_finding_with_no_delivery_is_refused_and_the_refusal_delivers_the_lens_to_a_file():
     w = cw.open_walk(PROBLEM)
     lens = w["lenses"][0]
     assert _receipts(lens) == []
     with pytest.raises(cw.WalkRefused) as refused:
         cw.apply_lens(w["walk_id"], lens, FINDING, question=1)
-    text = str(refused.value)
+    path = cw.lens_file(w["walk_id"], lens)
     wisdom = get_council_engine().get_expert(lens)
-    assert lens_questions(wisdom)[0] in text, "the refusal must carry the lens's own questions"
-    assert lens_plain(wisdom) in text, "the delivered text must be the same text --show prints"
+    assert str(path) in str(refused.value)
+    on_disk = path.read_text(encoding="utf-8")
+    assert lens_questions(wisdom)[0] in on_disk, "the file must carry the lens's own questions"
+    assert lens_plain(wisdom) in on_disk, "the delivered text must be the same text --show prints"
     assert _receipts(lens) != [], "the delivery is the receipt"
 
 
@@ -53,7 +62,8 @@ def test_the_retry_after_the_delivery_is_accepted_and_names_its_question():
     lens = w["lenses"][0]
     with pytest.raises(cw.WalkRefused):
         cw.apply_lens(w["walk_id"], lens, FINDING, question=1)
-    cw.apply_lens(w["walk_id"], lens, FINDING, question=2)
+    with opened(cw, w["walk_id"], [lens]) as receipts:
+        cw.apply_lens(w["walk_id"], lens, FINDING, question=2, receipt=receipts[lens])
     row = next(r for r in cw.status(w["walk_id"])["lenses"] if r["lens"] == lens)
     assert row["state"] == "APPLIED"
     question_text = lens_questions(get_council_engine().get_expert(lens))[1]
@@ -78,8 +88,7 @@ def test_a_receipt_from_before_the_walk_opened_does_not_count():
 def test_a_receipt_for_one_lens_does_not_cover_another():
     w = cw.open_walk(PROBLEM)
     first, second = w["lenses"][0], w["lenses"][1]
-    cw.deliver_lens(first, w["walk_id"])
-    cw.apply_lens(w["walk_id"], first, FINDING, question=1)
+    apply_delivered(cw, w["walk_id"], first, FINDING)
     with pytest.raises(cw.WalkRefused):
         cw.apply_lens(w["walk_id"], second, FINDING, question=1)
 
@@ -88,13 +97,15 @@ def test_a_question_number_is_required_and_must_exist():
     w = cw.open_walk(PROBLEM)
     lens = w["lenses"][0]
     cw.deliver_lens(lens, w["walk_id"])
-    with pytest.raises(cw.WalkRefused, match="question"):
-        cw.apply_lens(w["walk_id"], lens, FINDING)
     count = len(lens_questions(get_council_engine().get_expert(lens)))
-    with pytest.raises(cw.WalkRefused, match="question"):
-        cw.apply_lens(w["walk_id"], lens, FINDING, question=count + 1)
-    with pytest.raises(cw.WalkRefused, match="question"):
-        cw.apply_lens(w["walk_id"], lens, FINDING, question=0)
+    with opened(cw, w["walk_id"], [lens]) as receipts:
+        token = receipts[lens]
+        with pytest.raises(cw.WalkRefused, match="question"):
+            cw.apply_lens(w["walk_id"], lens, FINDING, receipt=token)
+        with pytest.raises(cw.WalkRefused, match="question"):
+            cw.apply_lens(w["walk_id"], lens, FINDING, question=count + 1, receipt=token)
+        with pytest.raises(cw.WalkRefused, match="question"):
+            cw.apply_lens(w["walk_id"], lens, FINDING, question=0, receipt=token)
 
 
 def test_a_lens_not_on_the_walk_keeps_its_old_refusal_and_delivers_nothing():
@@ -121,10 +132,11 @@ def test_exclusion_costs_the_same_as_applying_it_delivers_the_lens_and_names_a_q
     lens = w["lenses"][0]
     with pytest.raises(cw.WalkRefused) as refused:
         cw.exclude_lens(w["walk_id"], lens, REASON, question=1)
-    assert lens_plain(get_council_engine().get_expert(lens)) in str(refused.value)
-    with pytest.raises(cw.WalkRefused, match="question"):
-        cw.exclude_lens(w["walk_id"], lens, REASON)
-    cw.exclude_lens(w["walk_id"], lens, REASON, question=3)
+    assert str(cw.lens_file(w["walk_id"], lens)) in str(refused.value)
+    with opened(cw, w["walk_id"], [lens]) as receipts:
+        with pytest.raises(cw.WalkRefused, match="question"):
+            cw.exclude_lens(w["walk_id"], lens, REASON, receipt=receipts[lens])
+        cw.exclude_lens(w["walk_id"], lens, REASON, question=3, receipt=receipts[lens])
     row = next(r for r in cw.status(w["walk_id"])["lenses"] if r["lens"] == lens)
     assert row["state"] == "EXCLUDED"
     assert "[does not apply to Q3:" in row["content"] and REASON in row["content"]
@@ -148,8 +160,7 @@ def test_a_walk_that_applied_nothing_does_not_close():
     """Three of Aria's 223 closed walks had every lens excluded and nothing applied."""
     w = cw.open_walk(PROBLEM)
     for lens in w["lenses"]:
-        cw.deliver_lens(lens, w["walk_id"])
-        cw.exclude_lens(w["walk_id"], lens, REASON, question=1)
+        exclude_delivered(cw, w["walk_id"], lens, REASON)
     with pytest.raises(cw.WalkRefused, match="nothing"):
         cw.close_walk(w["walk_id"])
 
@@ -158,8 +169,7 @@ def test_the_spread_of_questions_is_counted_not_judged():
     """Eight findings on question 1 is the free move; the count is readable in one glance."""
     w = cw.open_walk(PROBLEM)
     for i, lens in enumerate(w["lenses"]):
-        cw.deliver_lens(lens, w["walk_id"])
-        cw.apply_lens(w["walk_id"], lens, FINDING, question=1 if i < 2 else 2)
+        apply_delivered(cw, w["walk_id"], lens, FINDING, question=1 if i < 2 else 2)
     st = cw.status(w["walk_id"])
     assert st["findings"] == len(w["lenses"])
     assert st["distinct_questions"] == 2
@@ -186,12 +196,13 @@ def test_an_added_lens_goes_through_the_same_delivery_path():
     )
     with pytest.raises(cw.WalkRefused):
         cw.apply_lens(w["walk_id"], extra, FINDING, question=1)
-    cw.apply_lens(w["walk_id"], extra, FINDING, question=1)
+    with opened(cw, w["walk_id"], [extra]) as receipts:
+        cw.apply_lens(w["walk_id"], extra, FINDING, question=1, receipt=receipts[extra])
     row = next(r for r in cw.status(w["walk_id"])["lenses"] if r["lens"] == extra)
     assert row["state"] == "APPLIED"
 
 
-def test_the_command_line_refuses_then_accepts_and_shows_the_lens():
+def test_the_command_line_refuses_then_accepts_with_the_receipt(monkeypatch):
     from click.testing import CliRunner
 
     from divineos.cli import cli
@@ -201,6 +212,8 @@ def test_the_command_line_refuses_then_accepts_and_shows_the_lens():
     args = ["walk", "apply", w["walk_id"], lens, "--finding", FINDING, "--question", "1"]
     first = CliRunner().invoke(cli, args)
     assert first.exit_code != 0
-    assert lens_questions(get_council_engine().get_expert(lens))[0] in first.output
-    second = CliRunner().invoke(cli, args)
+    assert str(cw.lens_file(w["walk_id"], lens)) in first.output
+    monkeypatch.setattr(read_gate, "STATE_DIR", cw.divineos_home())
+    with opened(cw, w["walk_id"], [lens]) as receipts:
+        second = CliRunner().invoke(cli, [*args, "--receipt", receipts[lens]])
     assert second.exit_code == 0, second.output

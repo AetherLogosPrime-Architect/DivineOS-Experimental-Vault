@@ -684,23 +684,35 @@ def _accumulate_seen_reads(
     corrupt log degrades to the plain tail-scan, never to a harder gate.
     """
     seen: list[list[str]] = []
+    extents: dict[str, str] = {}
     try:
         raw = json.loads(_seen_reads().read_text(encoding="utf-8"))
         if isinstance(raw, dict) and raw.get("transcript") == transcript:
             entries = raw.get("reads")
             if isinstance(entries, list):
                 seen = [e for e in entries if isinstance(e, list) and len(e) == 2]
+            prior = raw.get("extents")
+            if isinstance(prior, dict):
+                extents = {str(k): str(v) for k, v in prior.items()}
     except (OSError, ValueError):
         seen = []
 
     known = {(str(name), str(target)) for name, target in seen}
-    for name, target, _args in calls:
+    for name, target, args in calls:
         known.add((name, target))
+        if name == "Read":
+            # Whole or partial, kept beside the read so a walk can tell a full read from a one-line peek
+            # (walk-ee060189a17e). Whole beats partial and is never undone by a later partial read.
+            partial = isinstance(args, dict) and bool(args.get("offset") or args.get("limit"))
+            if not partial:
+                extents[target] = "whole"
+            else:
+                extents.setdefault(target, "partial")
 
     try:
         _seen_reads().parent.mkdir(parents=True, exist_ok=True)
         _seen_reads().write_text(
-            json.dumps({"transcript": transcript, "reads": sorted(known)}),
+            json.dumps({"transcript": transcript, "reads": sorted(known), "extents": extents}),
             encoding="utf-8",
         )
     except OSError:
@@ -796,9 +808,16 @@ def _record_inline_delivery(path_str: str) -> None:
         if isinstance(e, list) and len(e) == 2
     }
     known.add(("INLINE_DELIVERY", str(path_str)))
+    kept_extents = raw.get("extents")
     try:
         _seen_reads().write_text(
-            json.dumps({"transcript": transcript, "reads": sorted(known)}),
+            json.dumps(
+                {
+                    "transcript": transcript,
+                    "reads": sorted(known),
+                    "extents": kept_extents if isinstance(kept_extents, dict) else {},
+                }
+            ),
             encoding="utf-8",
         )
     except OSError:

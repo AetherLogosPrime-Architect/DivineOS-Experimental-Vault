@@ -26,7 +26,8 @@ def git(*args, check=True):
 
 log = git("log", "origin/main", "--no-merges", "--format=%H|%s", "--", "src/divineos").strip().splitlines()
 commits = [(l.split("|", 1)[0], l.split("|", 1)[1]) for l in log]  # newest first
-window = commits[: N + AHEAD + 50]
+OFFSET = int(sys.argv[2]) if len(sys.argv) > 2 else 0  # skip the newest OFFSET commits to read an older, separate batch
+window = commits[OFFSET : OFFSET + N + AHEAD + 50]
 print("commits on origin/main touching src/divineos:", len(commits), "| using", len(window))
 
 files_of = {}

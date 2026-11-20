@@ -482,6 +482,7 @@ def deliver_lens(lens: str, walk_id: str | None = None) -> str:
     from divineos.core.ledger import log_event
 
     wisdom = _expert_for(lens)
+    receipt = _new_receipt()
     try:
         log_event(
             "COUNCIL_LENS_LOADED",
@@ -492,11 +493,34 @@ def deliver_lens(lens: str, walk_id: str | None = None) -> str:
                 "question_count": len(wisdom.characteristic_questions or []),
                 "how": "delivered by the walk",
                 "walk_id": walk_id,
+                # Only a HASH goes in the ledger: a plain receipt there could be had with a search and no Read
+                # (found by the live walk-ee060189a17e). The plain token lives only in the delivered file.
+                "receipt_sha": hashlib.sha256(receipt.encode()).hexdigest() if receipt else None,
             },
         )
     except Exception as exc:  # noqa: BLE001 - an unrecorded delivery must refuse loudly, not read as delivered
         raise WalkRefused(f"the delivery of {lens} could not be recorded: {exc}") from exc
-    return lens_plain(wisdom)
+    text = lens_plain(wisdom)
+    if receipt:
+        # At the END of the block, so a Read that stops early cannot show it (walk-a8515f2d65cd, Turing).
+        text = f"{text}\n  RECEIPT for {lens}: {receipt}"
+    if walk_id:
+        path = lens_file(walk_id, lens)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text + "\n", encoding="utf-8")
+    return text
+
+
+def _new_receipt() -> str | None:
+    """A fresh per-delivery token: an issued nonce, matched exactly, never a judgment of anyone's words."""
+    import secrets
+
+    return secrets.token_hex(4)
+
+
+def lens_file(walk_id: str, lens: str) -> Path:
+    """Where one delivered lens is written: its own file, so the Read tool opens the whole of it."""
+    return divineos_home() / "walk_deliveries" / walk_id / f"{lens}.txt"
 
 
 def deliver_open_lenses(walk_id: str, lenses: list[str] | None = None) -> list[tuple[str, str]]:
@@ -536,8 +560,10 @@ def write_delivery_copy(walk_id: str, delivered: list[tuple[str, str]]) -> Path:
     return path
 
 
-def _delivery_time(lens: str, opened_at: float, walk_id: str) -> float | None:
-    """When this lens was last delivered FOR THIS WALK at or after it opened, else None."""
+def _delivery(lens: str, opened_at: float, walk_id: str) -> tuple[float, str | None] | None:
+    """When this lens was last delivered FOR THIS WALK at or after it opened, and that delivery's receipt; else None.
+
+    The receipt is None for a delivery made before receipts existed."""
     import json
 
     from divineos.core.ledger import get_events
@@ -557,11 +583,73 @@ def _delivery_time(lens: str, opened_at: float, walk_id: str) -> float | None:
             str(payload.get("expert_name", "")).lower() == wanted
             and payload.get("walk_id") == walk_id
         ):
-            return stamp
+            return stamp, payload.get("receipt_sha")
     return None
 
 
-def apply_lens(walk_id: str, lens: str, finding: str, question: int | None = None) -> None:
+def _delivery_time(lens: str, opened_at: float, walk_id: str) -> float | None:
+    """When this lens was last delivered FOR THIS WALK at or after it opened, else None."""
+    found = _delivery(lens, opened_at, walk_id)
+    return found[0] if found else None
+
+
+def _opened_with_read_tool(paths: list[Path]) -> bool | str | None:
+    """Did the Read tool open any of these files this session? True for a whole read, "partial" for a peek, False
+    for none, None when the record cannot be read or does not say how much was read.
+
+    The record is the read gate's own per-session file (kept from the transcript's tool calls), so nothing new
+    tracks my reads and nothing I type can attest to one. A missing file is "no read recorded"; an unreadable or
+    wrongly shaped one is "could not check", and the caller refuses on it: the read gate is written to fail open,
+    and for a walk that would be the old promise with nothing under it (walk-a8515f2d65cd, Taleb).
+    """
+    import json
+
+    from divineos.core import read_gate
+
+    seen = read_gate._seen_reads()
+    if not seen.exists():
+        return False
+    try:
+        raw = json.loads(seen.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    entries = raw.get("reads") if isinstance(raw, dict) else None
+    if not isinstance(entries, list):
+        return None
+    extents = raw.get("extents")
+    extents = (
+        {str(k).replace("\\", "/").lower(): v for k, v in extents.items()}
+        if isinstance(extents, dict)
+        else {}
+    )
+    wanted = [str(p).replace("\\", "/").lower() for p in paths]
+    found = partial = False
+    for entry in entries:
+        if not (isinstance(entry, list) and len(entry) == 2) or entry[0] != "Read":
+            continue
+        target = str(entry[1]).replace("\\", "/").lower()
+        if not any(target.endswith(w) or w.endswith(target) for w in wanted):
+            continue
+        found = True
+        how = extents.get(target)
+        if how == "whole":
+            return True
+        if how == "partial":
+            partial = True
+    if not found:
+        return False
+    # A read of the file is on record. Whole beats everything; a peek is a peek; a record that does not say how
+    # much was read is not a pass (the check could not run).
+    return "partial" if partial else None
+
+
+def apply_lens(
+    walk_id: str,
+    lens: str,
+    finding: str,
+    question: int | None = None,
+    receipt: str | None = None,
+) -> None:
     """Record what this lens actually produced when walked.
 
     Refused unless the lens was delivered after this walk opened; the first refusal DELIVERS it (a refusal that only
@@ -571,7 +659,7 @@ def apply_lens(walk_id: str, lens: str, finding: str, question: int | None = Non
     """
     finding = (finding or "").strip()
     prefix = _delivered_and_questioned(
-        walk_id, lens, finding, MIN_FINDING_CHARS, question, "answers"
+        walk_id, lens, finding, MIN_FINDING_CHARS, question, "answers", receipt
     )
     if prefix is None:
         # Not on the walk, already settled, or too thin: the old refusals speak, and nothing is delivered for them.
@@ -581,13 +669,24 @@ def apply_lens(walk_id: str, lens: str, finding: str, question: int | None = Non
 
 
 def _delivered_and_questioned(
-    walk_id: str, lens: str, text: str, minimum: int, question: int | None, verb: str
+    walk_id: str,
+    lens: str,
+    text: str,
+    minimum: int,
+    question: int | None,
+    verb: str,
+    receipt: str | None = None,
 ) -> str | None:
     """Shared by apply and exclude so neither is the cheaper door (Aria's reading of #716, truth #11).
 
     Returns the record prefix naming the lens question and the seconds since delivery, or None when the walk, the
     lens or the text is not in a state to be judged here (the older refusals then speak, and nothing is delivered).
     Raises WalkRefused, delivering the lens, when it was not delivered for THIS walk after it opened.
+
+    Two proofs beside the delivery, both required because either alone has a route round it (walk-a8515f2d65cd,
+    Yudkowsky): the delivered file was opened with the Read tool this session, and the finding carries that
+    delivery's receipt, printed at the END of the file. Dad, 2026-11-20: "from now on" is a promise with no backing.
+    Nothing here lets me attest to having read it, and the gate proves a file was opened, not understood.
     """
     conn = _conn()
     try:
@@ -600,15 +699,45 @@ def _delivered_and_questioned(
         conn.close()
     if row is None or row[1] != "OPEN" or len(text) < minimum:
         return None
-    delivered_at = _delivery_time(lens, float(row[0]), walk_id)
-    if delivered_at is None:
-        delivered = deliver_lens(lens, walk_id)
+    found = _delivery(lens, float(row[0]), walk_id)
+    if found is None:
+        deliver_lens(lens, walk_id)
         raise WalkRefused(
-            f"{lens} had not been delivered to you in this walk. It is delivered now, below, and recorded. "
-            f"Read it, then try again with --question N naming the question you are "
-            f"{'answering' if verb == 'answers' else 'checking'}. "
-            f"Next time, `divineos walk deliver {walk_id}` hands you every open lens with no first apply."
-            f"\n\n{delivered}"
+            f"Open {lens_file(walk_id, lens)} with the Read tool (the whole file; its last line is the receipt), "
+            f"then try again with --question N naming the question you are "
+            f"{'answering' if verb == 'answers' else 'checking'} and --receipt R from that last line. "
+            f"{lens} had not been delivered to you in this walk, so it is delivered now and recorded. "
+            f"Next time, `divineos walk deliver {walk_id}` writes every open lens with no first apply."
+        )
+    delivered_at, expected = found
+    if expected is None:
+        raise WalkRefused(
+            f"{lens} was delivered before receipts existed, so the check cannot be made. "
+            f"Deliver it again: `divineos walk deliver {walk_id} {lens}`."
+        )
+    files = [lens_file(walk_id, lens), divineos_home() / "walk_deliveries" / f"{walk_id}.txt"]
+    opened = _opened_with_read_tool(files)
+    if opened is None:
+        raise WalkRefused(
+            f"Open {files[0]} again with the Read tool (no offset, no limit) and retry. The record of what you opened "
+            "could not be read, or does not say whether it was the whole file, so the check could not run and "
+            "nothing is accepted on it; if it persists the read gate's record is broken."
+        )
+    if opened == "partial":
+        raise WalkRefused(
+            f"Open the whole of {files[0]} with the Read tool, no offset and no limit, then apply again. Only part "
+            "of it was opened, and the receipt is the last line, which a part of the file does not reach."
+        )
+    if not opened:
+        raise WalkRefused(
+            f"Open {files[0]} with the Read tool (the whole file, its last line is the receipt), then apply again. "
+            f"{lens} was delivered, but that file has not been opened this session, and text that went to a "
+            "terminal or a pipe does not count."
+        )
+    if hashlib.sha256((receipt or "").encode()).hexdigest() != expected:
+        raise WalkRefused(
+            f"Pass the receipt for {lens} as --receipt: it is the last line of {lens}'s block, "
+            f"'RECEIPT for {lens}: ...', in {files[0]}. The receipt you gave is missing or does not match."
         )
     from divineos.core.council.lens_text import lens_questions
 
@@ -624,7 +753,13 @@ def _delivered_and_questioned(
     )
 
 
-def exclude_lens(walk_id: str, lens: str, reason: str, question: int | None = None) -> None:
+def exclude_lens(
+    walk_id: str,
+    lens: str,
+    reason: str,
+    question: int | None = None,
+    receipt: str | None = None,
+) -> None:
     """Exclude a lens WITH a reason. Silent narrowing is what this stops.
 
     Costs the same as applying: the lens is delivered, and the reason names the question it checked, so a "does not
@@ -633,7 +768,7 @@ def exclude_lens(walk_id: str, lens: str, reason: str, question: int | None = No
     """
     reason = (reason or "").strip()
     prefix = _delivered_and_questioned(
-        walk_id, lens, reason, MIN_EXCLUSION_CHARS, question, "excludes"
+        walk_id, lens, reason, MIN_EXCLUSION_CHARS, question, "excludes", receipt
     )
     if prefix is None:
         _settle(walk_id, lens, "EXCLUDED", reason, MIN_EXCLUSION_CHARS)
