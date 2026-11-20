@@ -82,7 +82,6 @@ Sorted by when each fires. Drilldown: open any row's file for its full header, r
 | `gh-pr-ready-gate.sh` | 2026-10-19 | route `gh pr ready` through `divineos stamp-ready`. |
 | `his-voice-ends-the-turn.sh` | 2026-10-02 | When he speaks into a running turn, no further tool call runs until the turn |
 | `keyword-enforcement-doorman.sh` | 2026-09-22 | keyword-enforcement-doorman. |
-| `m3-discipline-hierarchy.sh` | 2026-09-22 | M3 discipline-hierarchy doorman for Dad-directed builds. |
 | `merge-question-wrong-instrument.sh` | 2026-09-22 | PreToolUse(Bash) — refuse the two-dot diff when it is being used to ask what |
 | `pipeline-exit-ambiguity.sh` | 2026-10-13 | PostToolUse(Bash) — say so when a result cannot distinguish |
 | `pre-tool-bypass-rate-scan.sh` | 2026-09-02 | PreToolUse — fire bypass_rate_scan on substrate-modifying tool calls. |

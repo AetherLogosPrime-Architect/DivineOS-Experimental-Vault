@@ -96,7 +96,6 @@ gh-pr-ready-gate.sh
 heredoc-escape-doorman.sh
 history-claim-signal.sh
 instrument-read-doorman.sh
-m3-discipline-hierarchy.sh
 must-read-gate.sh
 prior-art-before-new-file.sh
 reach-check-doorman.sh
