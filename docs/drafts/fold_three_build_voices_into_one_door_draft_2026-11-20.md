@@ -28,6 +28,17 @@ A new core module `core/build_door.py` holds `owed(tool_name, tool_input) -> lis
 ## Tests that pin it
 For each voice, a table of tool calls where today's output and the folded door's output are the same text. A call that trips two voices gets one refusal holding both texts. A call with a matching bypass for one voice is allowed only for that voice. Before and after from `hook_timing.jsonl`: three starts become one.
 
+## Aria's six, read through "how would a tired me get past it" (her letter 1099) and what was done
+1. The verify voice's fact is cheap to satisfy (any search at all, even one that finds nothing). True today, not made worse by the fold. A better odometer (the search returned a hit AND touched the target's folder) is a named follow-up, walked before choosing, not part of this fold.
+2. The exemptions are the splitters, so they are tested as splitters: a remedy chained to a real action (`&&`, `;`, a pipe to a file) is refused as a remedy, because the shared list requires EVERY acting segment to match. Three tests with the real list through Git's bash.
+3. One process, one crash: each core is broken in turn on purpose and the other two still answer, and the broken one says so on stderr.
+4. The author picks a hand-written table. Replaying real recorded PreToolUse inputs through old and new is owed as the next check; the six crafted cases so far (`build_door_parity_replay_2026-11-20.py`) agree, with the old hooks really running through Git's bash, and the replay of recorded calls is the sample the author cannot choose.
+5. Bypass held longer: it is spent by the same function with the same one-shot marker and the same expiry as today; the door only changes WHEN (sole refusal), and a second identical call is refused again (test).
+6. Retirement line per voice, retire on the day it lands, not on a date. work-item: the item is opened when work begins and the marks are gathered for me, not demanded. verify: the door hands me the existing files of the target folder, and looking at them stays mine. reach: the closest drafts and past walks are laid open at the first edit. None replaces a Read.
+
+## Found by running it (not reasoning)
+A bare `bash` called from Python on Windows resolved to the Linux-subsystem bash, which cannot read C:/ paths: the remedy list never loaded and a genuine remedy read as not-a-remedy without a word, and the same mistake made my first side-by-side comparison run no old hook at all. The door now finds Git's bash by explicit path, a pinned test asks the real list both ways, and a check that does not run (exit other than 0 or 1) says so out loud.
+
 ## What it will not do
 No keyword detection; each voice stays a fact about what happened. It does not fold `check-council-required` (it spends a council record; second slice, same method).
 

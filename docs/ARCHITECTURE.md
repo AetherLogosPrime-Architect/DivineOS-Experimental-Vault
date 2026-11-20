@@ -833,6 +833,7 @@ src/divineos/
     room_hold.py               The circle's judgement, in the house: a reply where I worked does not leave without his room.
     seat_pointer.py            Where each seat's checkout is, written down for the things that run without one.
     change_card.py             A read-only card about the files a change touches: how their recent history reads.
+    build_door.py              One door for the three build-flow voices (draft: docs/drafts/fold_three_build_voices_into_one_doo...
 
   analysis/
     _session_types.py          Session analysis type definitions
