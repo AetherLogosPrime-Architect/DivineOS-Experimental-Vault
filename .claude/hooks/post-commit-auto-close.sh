@@ -48,28 +48,65 @@ fi
 # the slow path stays fast.
 #
 # Fail-open preserved throughout: any failure below exits 0 having done nothing.
-HEAD_NOW="$(git rev-parse HEAD 2>/dev/null)"  # fail-soft: no HEAD (fresh repo, detached, not a repo) means there is no commit to auto-close against, and the empty check below exits 0
+HEAD_NOW="$(git rev-parse --verify -q HEAD 2>/dev/null)"  # fail-soft: no HEAD (fresh repo, detached, not a repo) means there is no commit to auto-close against, and the empty check below exits 0. --verify -q because a bare rev-parse prints the word HEAD on a repo with no commit, which read as a real one.
 if [ -z "$HEAD_NOW" ]; then
     exit 0
 fi
 
 STATE_DIR="${DIVINEOS_HOME:-$HOME/.divineos}"
-STATE_FILE="$STATE_DIR/post_commit_auto_close_head"
+
+# ONE MEMORY PER CHECKOUT (2026-11-20). This was one machine-wide file, and the two seats keep different
+# checkouts with different HEADs, so each seat's Bash call looked like a new commit to the other and ran the slow
+# path every time the two alternated: 93 alternations against 19 real commits in the log of 11-19 to 11-20.
+CHECKOUT_KEY="$(printf '%s' "$REPO_ROOT" | cksum | cut -d' ' -f1)"
+STATE_FILE="$STATE_DIR/post_commit_auto_close_head_$CHECKOUT_KEY"
+ATTEMPTS_FILE="$STATE_DIR/post_commit_auto_close_attempts_$CHECKOUT_KEY"
+LOG_FILE="$STATE_DIR/post_commit_auto_close.log"
 HEAD_LAST="$(cat "$STATE_FILE" 2>/dev/null)"  # fail-soft: an absent or unreadable state file must read as no-HEAD-seen, which fires auto-close once rather than skipping it silently
 
 if [ "$HEAD_NOW" = "$HEAD_LAST" ]; then
     exit 0
 fi
 
-# Record BEFORE running, so a kill mid-auto-close does not cause this commit to
-# be retried on every subsequent Bash call for the rest of the session -- which
-# would reproduce the exact hot-loop this gate exists to remove.
-mkdir -p "$STATE_DIR" 2>/dev/null
-printf '%s' "$HEAD_NOW" > "$STATE_FILE" 2>/dev/null || true  # fail-soft: an unwritable state dir costs a repeated auto-close next Bash call, which is wasted work rather than lost work
+# A RETRY THAT CANNOT LOOP (Dad 2026-11-20: "at very least it should have tried again, otherwise the hook is just
+# gone and what it was trying to do gets past it"). HEAD used to be recorded BEFORE the slow step, so a run cut off
+# by the harness was never retried and that commit's auto-close was silently lost. The invariant now: a HEAD is
+# marked done only after a good run, or after the third attempt; the attempts for a HEAD never exceed three; and
+# giving up is a line in this hook's own log, never silence. The slow step also runs under the hook's own limit,
+# below the harness's 10 seconds, so a stall ends as a measured event here and not as a kill from outside.
+_ac_log() { printf '%s %s %s\n' "$(date -u +%FT%TZ)" "$(printf '%.9s' "$HEAD_NOW")" "$*" >> "$LOG_FILE" 2>/dev/null || true; }  # fail-soft: the log is the record of a failure, and a log that cannot be written must not make the hook fail
 
-# Run the auto-close. The CLI reads HEAD's commit message itself.
-# Output is informational; never blocks.
-divineos goal auto-close 2>/dev/null || true  # fail-soft: this fires on the Bash path after every commit and closing a goal is bookkeeping, never correctness; a failure here leaves the goal open, which is the visible-and-safe direction, whereas surfacing CLI stderr on every commit is the noise that turns a surface into wallpaper.
+mkdir -p "$STATE_DIR" 2>/dev/null
+ATTEMPT=0
+if [ -r "$ATTEMPTS_FILE" ]; then
+    read -r ATTEMPT_HEAD ATTEMPT_N < "$ATTEMPTS_FILE" || true  # fail-soft: an unreadable attempts file means this HEAD has not been tried
+fi
+if [ "$ATTEMPT_HEAD" = "$HEAD_NOW" ] && [ -n "$ATTEMPT_N" ]; then
+    ATTEMPT="$ATTEMPT_N"
+fi
+ATTEMPT=$((ATTEMPT + 1))
+if [ "$ATTEMPT" -gt 3 ]; then
+    _ac_log "gave up after 3 attempts; the goal auto-close for this commit did not run"
+    printf '%s' "$HEAD_NOW" > "$STATE_FILE" 2>/dev/null || true  # fail-soft: an unwritable state dir costs a repeated give-up line, never a loop of slow runs
+    exit 0
+fi
+printf '%s %s\n' "$HEAD_NOW" "$ATTEMPT" > "$ATTEMPTS_FILE" 2>/dev/null || true  # fail-soft: an unwritable state dir loses the count, which is bounded by the hook's own limit per call
+
+# Run the auto-close. The CLI reads HEAD's commit message itself. Output goes nowhere so a child left behind by the
+# limit cannot hold the hook's pipe open.
+SELF_LIMIT="${AUTO_CLOSE_SELF_TIMEOUT_S:-7}"
+timeout -k 1 "$SELF_LIMIT" divineos goal auto-close > /dev/null 2>&1
+RC=$?
+if [ "$RC" -ne 0 ]; then
+    if [ "$RC" -eq 124 ] || [ "$RC" -eq 137 ]; then
+        _ac_log "attempt $ATTEMPT of 3: timed out after ${SELF_LIMIT}s; will try again on the next call"
+    else
+        _ac_log "attempt $ATTEMPT of 3: failed (exit $RC); will try again on the next call"
+    fi
+    exit 0
+fi
+printf '%s' "$HEAD_NOW" > "$STATE_FILE" 2>/dev/null || true  # fail-soft: an unwritable state dir costs a repeated auto-close next Bash call, which is wasted work rather than lost work
+rm -f "$ATTEMPTS_FILE" 2>/dev/null || true  # fail-soft: a stale count for a finished HEAD is ignored because the HEAD it names is no longer current
 
 # Empty-goal handoff (Aria 2026-08-01).
 #

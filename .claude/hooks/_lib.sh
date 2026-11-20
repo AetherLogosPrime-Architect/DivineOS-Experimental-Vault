@@ -146,8 +146,11 @@ _lib_common_dir() {
 # session's number. Two instruments, one blindness — neither knew how to ask
 # whose.
 _HOOK_TIMING_LOG="${HOME:-/tmp}/.divineos/hook_timing.jsonl"
-_HOOK_TIMING_ID=""
-_HOOK_TIMING_START_MS=""
+# Kept if already set (2026-11-20): a hook that sources this file a second time used to wipe the id of the run that
+# was already registered, so its end row was written with a blank id and its start row was orphaned for good. The
+# guard further down stops a second start; these two lines must not undo the first one's id.
+_HOOK_TIMING_ID="${_HOOK_TIMING_ID:-}"
+_HOOK_TIMING_START_MS="${_HOOK_TIMING_START_MS:-}"
 _HOOK_TIMING_SESSION="${CLAUDE_CODE_SESSION_ID:-${CLAUDE_SESSION_ID:-}}"
 _HOOK_TIMING_WPID="${CLAUDE_PID:-}"
 
@@ -228,8 +231,30 @@ _lib_hook_timing_end() {
   return $exit_code
 }
 
-_lib_hook_timing_start
-trap _lib_hook_timing_end EXIT
+# SOURCED TWICE IS ONE HOOK, NOT TWO (2026-08-24).
+#
+# Five hooks in this directory source this file twice — once for the
+# observability registration and again later where they need an interpreter.
+# Each source ran the start unconditionally and installed a fresh EXIT trap.
+# Bash keeps one trap per signal, so the second replaced the first, and every
+# run of those hooks left behind a start row that nothing could ever close.
+#
+# Read back, that is indistinguishable from a hook that hung. It is not. 307 of
+# post-commit-auto-close's starts had no end, and every one of them finished:
+# timed directly, the hook writes two starts and one end inside a single
+# 1539ms run.
+#
+# So the instrument built to find stalled hooks was manufacturing the stalls it
+# reported — 1153 of them across all sessions, each one an invitation to go
+# hunting a hang that never happened.
+#
+# Guarded here rather than in the five hooks, because the defect belongs to
+# whatever gets sourced twice, and a sixth hook will do it eventually.
+if [ -z "${_LIB_HOOK_TIMING_REGISTERED:-}" ]; then
+  _LIB_HOOK_TIMING_REGISTERED=1
+  _lib_hook_timing_start
+  trap _lib_hook_timing_end EXIT
+fi
 
 # F90 heartbeat is invoked at the END of this file — after
 # _lib_log_liveness itself is defined. See end-of-file marker.
