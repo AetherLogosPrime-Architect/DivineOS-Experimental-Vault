@@ -40,7 +40,11 @@ ending in a question mark, shown as "he said this on <date>: <his sentence exact
 run on the draft; a specific figure about the world with no source and no "from memory", by one yes/no question to the model on
 the few sentences a retrieval and length bound flag.
 
-Two or more fear "yes" answers make a single plain line beside the draft. Nothing blocks.
+Two or more fear "yes" answers make a single plain line beside the draft. Nothing blocks. The "he said this on <date>" lines and
+the figure question work the same way: at most one plain line beside the draft ("this states a number about the world; I do not
+see a source or a from-memory in the same sentence"), log-only first, and the model never gives a verdict. If the shadow numbers
+ever make either of us want a read to hold anything, that is a new decision with its own walk and its own prereg, and it is not
+to be slipped in by wording.
 
 ## Order of work, cheapest first
 
