@@ -16,6 +16,12 @@ One shell door, `build-door.sh`, one Python process, in-process calls to the thr
 
 A new core module `core/build_door.py` holds `owed(tool_name, tool_input) -> list[Owed]`, each `Owed` a (voice, message) pair. The three hook files are retired by the usual convention (settings entry out, `git mv` to `docs/archives/retired_hooks/`, receipts in RETIREMENTS.md and `docs/retired_rules/`, register and baseline lines removed, pin test).
 
+## Refinements found by reading the code before building (same day, after the first walk)
+1. The work-item voice is NOT read-only: `decide()` opens work items and records the refusal fact. The draft's "all checks read-only first" is wrong for it. It keeps its side effects as today; only the bypass spend is ordered last.
+2. The remedy list (`.claude/hooks/lib/remedy_allowlist.sh`, a nineteen-gate shared shell list) today exempts the VERIFY voice only. Applied to the whole door it would stop the reach voice from gating `divineos learn`, which is on the list but is also a store write the reach voice exists to gate. So it stays per voice: asked only when verify would refuse (a subprocess on the rare path, one Python start on the common path), and never for the other two.
+3. Today the bypass marker is spent first on ANY matching call, even one the check would have passed. In the door it is spent only when verify is the single refuser, so a refusal for another voice never burns it. This is a deliberate behaviour change and the test names it.
+4. The refusal for one voice prints exactly that voice's own text (output unchanged); two or more get one header line and each voice's text. The `hook_say_nothing_ran_for` footer prints once.
+
 ## Risk named before building
 `check_and_consume_bypass` writes. Consumption stays LAST and only on a match, so a refusal for another voice never spends the bypass. The reach voice's loud "NOT RUNNING" fail-open must stay loud inside the shared process. The work-item doorman is fail-soft on infrastructure and fail-closed on answers; the folded door keeps each voice's own rule, never one common rule.
 
