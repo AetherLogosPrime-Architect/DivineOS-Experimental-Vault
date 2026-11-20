@@ -34,6 +34,19 @@ The gate decided nothing real. Whether I do the discipline on a build for him st
 ## What would show I was wrong
 A build for Dad lands with no walk, no prior-art search and no test run, and none of the stronger doors caught it: then the gap is one of those doors, and the fix goes there, bound to the work, not back into this gate. Also: Aria finding a case the old gate caught that no other door does (it blocks with exit 2, so the log should show it; it shows none).
 
+## Two controls, run before writing the retirement (the walk asked for both)
+1. **Can it block at all?** The real script, fed a constructed transcript holding a build word and no tool uses: on an edit to `src/divineos/hooks/pre_tool_use_gate.py` it exited 2 with its block message; on an edit to `src/divineos/core/hook_surfaces.py` it exited 0, because `council_walk` alone (any COUNCIL event in the last 400 ledger events) satisfies a requirement of 1. So it is alive, not dead: weak and rarely triggered, not broken.
+2. **How does ordinary work read to it?** `evaluate` on this session's real transcript: satisfied at gravity 1, 2 and 3, with three of four artifacts present (`council_walk`, `pattern_lookup`, `runtime_test`; `iteration` was not even detected and the cap of 3 was still met). Real work satisfies it at every gravity, which is why it has not blocked in 1,374 runs.
+
+## What the walk changed (walk-5ad7536e7ef4, nine lenses, each opened in full through the new rule)
+1. **The purpose needs an owner after the gate goes** (Aristotle): retiring removes a mechanism and not the purpose of correction #194. The retirement carries a check that the stronger doors carry it: a replay of the next Dad-directed builds for the four artifacts.
+2. **Iteration is the one artifact with no stronger twin** (Dennett): the root-cause door covers fixes only. The old check (a file edited twice) was never reconsideration. Accept the loss on purpose, say so in the receipt.
+3. **The proof is for a window, not for all time** (Dijkstra): zero observed blocks in 1,374 runs over 22 hours on one seat. Ask Aria for her seat's log to widen it, and state the claim as observed-zero over a named window.
+4. **Zero is occurrence counting** (Bengio, Pearl): the two controls above are the behavioral tests; they separate "dead" from "weak".
+5. **It is a pre-tool tax in use** (Wittgenstein): the word list includes make, add, fix and write, so "a Dad-directed build" collapsed to "any edit".
+6. **It teaches a gesture** (Foucault): satisfied by any Read, any Bash, so the subject it produces touches a file and proceeds; the stronger doors make a subject who does the real artifact.
+7. **Gates fail open together** (Schneier, Wayne): the other gates are hooks that the same load cuts off at the same moment, so layers are less independent than their count; the harness stops waiting at a hook's limit and the hook runs on. That argues for fewer, more reliable gates and a visible record of any gate that did not run. It does not argue for keeping this one.
+
 ## Open for Aria
 Whether you know of a catch this gate made that the timing log cannot show, and whether `core/m3_discipline.py` should go in the same slice.
 
