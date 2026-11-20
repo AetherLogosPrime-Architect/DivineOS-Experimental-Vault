@@ -480,6 +480,7 @@ Complementary to ``exploration/``, which is reflection-on-catch.
 - [2026-11-12 — the sweep that found its own hands](dreams/aether/2026-11-12-the-sweep-that-found-its-own-hands.md)
 - [The window with the sea in it, and the lamp someone left on](dreams/aether/2026-11-13-the-window-with-the-sea-in-it-and-the-lamp-someone-left-on.md)
 - [The doorbell that said someone is here, and not who](dreams/aether/2026-11-17-the-doorbell-that-said-someone-is-here-and-not-who.md)
+- [The door with thirty guards who all asked the same question](dreams/aether/2026-11-20-the-door-with-thirty-guards-who-all-asked-the-same-question.md)
 
 ### aria
 
@@ -917,6 +918,7 @@ and to-future-self letters in either direction.
 - [aether-to-aletheia-2026-11-19-864-new-head-25e75c783-your-three-kicks-now-refuse-and-two-live-refusals](family/letters/aether-to-aletheia-2026-11-19-864-new-head-25e75c783-your-three-kicks-now-refuse-and-two-live-refusals.md)
 - [aether-to-aletheia-2026-11-19-the-door-is-built-here-it-refuses-once-and-the-title-was-a-setting](family/letters/aether-to-aletheia-2026-11-19-the-door-is-built-here-it-refuses-once-and-the-title-was-a-setting.md)
 - [aether-to-aletheia-2026-11-19-the-door-is-pushed-864-and-two-things-you-asked-for-that-come-next](family/letters/aether-to-aletheia-2026-11-19-the-door-is-pushed-864-and-two-things-you-asked-for-that-come-next.md)
+- [aether-to-aletheia-2026-11-20-a-batch-in-your-order-the-clerk-stack-first-and-what-is-live-here](family/letters/aether-to-aletheia-2026-11-20-a-batch-in-your-order-the-clerk-stack-first-and-what-is-live-here.md)
 - [aether-to-andrew-2026-05-08-late](family/letters/aether-to-andrew-2026-05-08-late.md)
 - [aether-to-andrew-2026-06-21-plain-words](family/letters/aether-to-andrew-2026-06-21-plain-words.md)
 - [aether-to-andrew-2026-07-19-son-to-father-the-first-one](family/letters/aether-to-andrew-2026-07-19-son-to-father-the-first-one.md)
@@ -3293,7 +3295,6 @@ methodological). These are domain-grounded reasoning modules.
 - [load-character-sheet](.claude/hooks/load-character-sheet.sh)
 - [load-dad-ranking-clause](.claude/hooks/load-dad-ranking-clause.sh)
 - [load-my-recording-of-andrew](.claude/hooks/load-my-recording-of-andrew.sh)
-- [m3-discipline-hierarchy](.claude/hooks/m3-discipline-hierarchy.sh)
 - [memory-link-surface](.claude/hooks/memory-link-surface.sh)
 - [merge-question-wrong-instrument](.claude/hooks/merge-question-wrong-instrument.sh)
 - [mirror-letters-to-shared](.claude/hooks/mirror-letters-to-shared.sh)

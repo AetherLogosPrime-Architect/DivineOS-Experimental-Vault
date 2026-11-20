@@ -593,54 +593,93 @@ def _delivery_time(lens: str, opened_at: float, walk_id: str) -> float | None:
     return found[0] if found else None
 
 
-def _opened_with_read_tool(paths: list[Path]) -> bool | str | None:
-    """Did the Read tool open any of these files this session? True for a whole read, "partial" for a peek, False
-    for none, None when the record cannot be read or does not say how much was read.
+# How much of the end of the harness transcript is scanned for the Read. Measured, not guessed (walk-a7d8477e9241,
+# Meadows): the live transcript was 196 MB and a nine-lens delivery with all its findings sits well inside 24 MB. A Read
+# older than this is refused with the one-step cure (read it again), never passed.
+_TRANSCRIPT_TAIL_BYTES = 24_000_000
 
-    The record is the read gate's own per-session file (kept from the transcript's tool calls), so nothing new
-    tracks my reads and nothing I type can attest to one. A missing file is "no read recorded"; an unreadable or
-    wrongly shaped one is "could not check", and the caller refuses on it: the read gate is written to fail open,
-    and for a walk that would be the old promise with nothing under it (walk-a8515f2d65cd, Taleb).
+
+def _transcript_path() -> Path | None:
+    """THIS session's harness transcript, pinned by the published session id (the resolver `reach dispose` uses)."""
+    from divineos.core.reach_check import _active_transcript_including_worktrees
+
+    return _active_transcript_including_worktrees()
+
+
+def _norm_path(p: object) -> str:
+    return str(p).replace("\\", "/").lower()
+
+
+def _result_text(content: object) -> str:
+    if isinstance(content, str):
+        return content
+    if isinstance(content, list):
+        return "\n".join(
+            str(b.get("text", ""))
+            for b in content
+            if isinstance(b, dict) and b.get("type") == "text"
+        )
+    return ""
+
+
+def _opened_whole_in_transcript(
+    files: list[Path], lens: str, token: str, walk_id: str
+) -> bool | str | None:
+    """Does THIS session's transcript show one of these files opened whole with the Read tool, the RESULT of that call
+    carrying this lens's receipt? True when it does; "partial" when a Read of the file is there but had an offset or a
+    limit, or its result does not hold the receipt (cut short); False when none is in the scanned tail; None when the
+    transcript cannot be found or read, and the caller refuses on it: could not check is never read as checked.
+
+    The authority is the transcript, which the harness writes as tools fire and which I cannot author; a command that
+    never ran cannot appear in it. A cache in my own data home is not consulted at all (Aria, 2026-11-20: a shell
+    command could forge it). The match is the lens file's EXACT path and the result of the SAME call id, so a Read of
+    another file that quotes the receipt, or a shell command that printed it, does not count (walk-a7d8477e9241, Godel).
     """
     import json
 
-    from divineos.core import read_gate
-
-    seen = read_gate._seen_reads()
-    if not seen.exists():
-        return False
+    path = _transcript_path()
+    if path is None:
+        return None
     try:
-        raw = json.loads(seen.read_text(encoding="utf-8"))
-    except (OSError, ValueError):
+        size = path.stat().st_size
+        with path.open("rb") as fh:
+            fh.seek(max(0, size - _TRANSCRIPT_TAIL_BYTES))
+            tail = fh.read().decode("utf-8", errors="replace")
+    except OSError:
         return None
-    entries = raw.get("reads") if isinstance(raw, dict) else None
-    if not isinstance(entries, list):
-        return None
-    extents = raw.get("extents")
-    extents = (
-        {str(k).replace("\\", "/").lower(): v for k, v in extents.items()}
-        if isinstance(extents, dict)
-        else {}
-    )
-    wanted = [str(p).replace("\\", "/").lower() for p in paths]
-    found = partial = False
-    for entry in entries:
-        if not (isinstance(entry, list) and len(entry) == 2) or entry[0] != "Read":
+    lines = tail.splitlines()
+    if size > _TRANSCRIPT_TAIL_BYTES:
+        lines = lines[1:]  # the first line is cut by the window
+    wanted = {_norm_path(p) for p in files}
+    whole_by_args: dict[str, bool] = {}
+    results: dict[str, str] = {}
+    for line in lines:
+        # Cheap prefilter: only the Read of this walk's files and the result holding the token matter.
+        if walk_id not in line and token not in line:
             continue
-        target = str(entry[1]).replace("\\", "/").lower()
-        if not any(target.endswith(w) or w.endswith(target) for w in wanted):
+        try:
+            rec = json.loads(line)
+        except ValueError:
             continue
-        found = True
-        how = extents.get(target)
-        if how == "whole":
+        content = (rec.get("message") or {}).get("content")
+        if not isinstance(content, list):
+            continue
+        for block in content:
+            if not isinstance(block, dict):
+                continue
+            if block.get("type") == "tool_use" and block.get("name") == "Read":
+                inp = block.get("input") or {}
+                if _norm_path(inp.get("file_path", "")) in wanted:
+                    whole_by_args[str(block.get("id"))] = not (
+                        inp.get("offset") or inp.get("limit")
+                    )
+            elif block.get("type") == "tool_result":
+                results[str(block.get("tool_use_id"))] = _result_text(block.get("content"))
+    needle = f"RECEIPT for {lens}: {token}"
+    for tid, whole in whole_by_args.items():
+        if whole and needle in results.get(tid, ""):
             return True
-        if how == "partial":
-            partial = True
-    if not found:
-        return False
-    # A read of the file is on record. Whole beats everything; a peek is a peek; a record that does not say how
-    # much was read is not a pass (the check could not run).
-    return "partial" if partial else None
+    return "partial" if whole_by_args else False
 
 
 def apply_lens(
@@ -716,28 +755,28 @@ def _delivered_and_questioned(
             f"Deliver it again: `divineos walk deliver {walk_id} {lens}`."
         )
     files = [lens_file(walk_id, lens), divineos_home() / "walk_deliveries" / f"{walk_id}.txt"]
-    opened = _opened_with_read_tool(files)
-    if opened is None:
-        raise WalkRefused(
-            f"Open {files[0]} again with the Read tool (no offset, no limit) and retry. The record of what you opened "
-            "could not be read, or does not say whether it was the whole file, so the check could not run and "
-            "nothing is accepted on it; if it persists the read gate's record is broken."
-        )
-    if opened == "partial":
-        raise WalkRefused(
-            f"Open the whole of {files[0]} with the Read tool, no offset and no limit, then apply again. Only part "
-            "of it was opened, and the receipt is the last line, which a part of the file does not reach."
-        )
-    if not opened:
-        raise WalkRefused(
-            f"Open {files[0]} with the Read tool (the whole file, its last line is the receipt), then apply again. "
-            f"{lens} was delivered, but that file has not been opened this session, and text that went to a "
-            "terminal or a pipe does not count."
-        )
     if hashlib.sha256((receipt or "").encode()).hexdigest() != expected:
         raise WalkRefused(
             f"Pass the receipt for {lens} as --receipt: it is the last line of {lens}'s block, "
             f"'RECEIPT for {lens}: ...', in {files[0]}. The receipt you gave is missing or does not match."
+        )
+    opened = _opened_whole_in_transcript(files, lens, receipt or "", walk_id)
+    if opened is None:
+        raise WalkRefused(
+            f"Open {files[0]} again with the Read tool (no offset, no limit) and retry. This session's transcript "
+            "could not be found or read, so the check could not run and nothing is accepted on it."
+        )
+    if opened == "partial":
+        raise WalkRefused(
+            f"Open the whole of {files[0]} with the Read tool, no offset and no limit, then apply again. The "
+            "transcript shows a Read of it that was partial or whose result did not carry the receipt, which is "
+            "the last line."
+        )
+    if not opened:
+        raise WalkRefused(
+            f"Open {files[0]} with the Read tool (the whole file, its last line is the receipt), then apply again. "
+            f"This session's transcript shows no Read of it in its recent part; text that went to a terminal or a "
+            "pipe does not count."
         )
     from divineos.core.council.lens_text import lens_questions
 

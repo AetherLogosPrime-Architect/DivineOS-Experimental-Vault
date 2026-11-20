@@ -1,11 +1,10 @@
 """Shared by the tests that need a settled walk and are not about the delivery rule itself.
 
-A walk finding is refused unless the lens was delivered after the walk opened, its delivered file was opened with the
-Read tool this session, and the finding carries that delivery's receipt (docs/drafts/
-a_finding_cannot_land_until_its_lens_was_opened_with_the_read_tool_draft_2026-11-20.md). These tests go through the same
-`deliver_lens` the real refusal uses and write the read record the way the hook does, so they exercise the rule rather
-than routing around it. The read record is written under the walk's own (temporary) data home and the read gate's state
-folder is pointed there for the call, so a test can never touch the live gate.
+A walk finding is refused unless the lens was delivered after the walk opened, THIS SESSION'S TRANSCRIPT shows its delivered
+file opened whole with the Read tool (the result carrying the receipt), and the finding carries that receipt (docs/drafts/
+a_walk_finding_reads_the_transcript_not_a_cache_draft_2026-11-20.md). These tests go through the same `deliver_lens` the
+real refusal uses and write a real harness-shaped transcript, so they exercise the rule rather than routing around it. The
+transcript lives under the walk's own (temporary) data home and only the walk's path resolver is pointed at it.
 """
 
 from __future__ import annotations
@@ -26,24 +25,24 @@ def receipt_in(cw, walk_id: str, lens: str) -> str:
 
 @contextmanager
 def opened(cw, walk_id: str, lenses: list[str]) -> Iterator[dict[str, str]]:
-    """Inside the block, these (already delivered) lens files count as opened with the Read tool.
+    """Inside the block, these (already delivered) lens files count as opened whole with the Read tool.
 
-    Yields {lens: receipt}. The read gate's state folder is pointed at the walk's temporary data home."""
-    from divineos.core import read_gate
-
+    Yields {lens: receipt}."""
     home = cw.divineos_home()
-    paths = [cw.lens_file(walk_id, lens) for lens in lenses]
-    with mock.patch.object(read_gate, "STATE_DIR", home):
-        (home / "read_gate_seen.json").write_text(
-            json.dumps(
-                {
-                    "transcript": "t",
-                    "reads": [["Read", str(p)] for p in paths],
-                    "extents": {str(p): "whole" for p in paths},
-                }
-            ),
-            encoding="utf-8",
+    lines = []
+    for i, lens in enumerate(lenses):
+        path = cw.lens_file(walk_id, lens)
+        tid = f"toolu_{i:04d}"
+        text = "\n".join(
+            f"{n}\t{ln}" for n, ln in enumerate(path.read_text(encoding="utf-8").splitlines(), 1)
         )
+        use = {"type": "tool_use", "id": tid, "name": "Read", "input": {"file_path": str(path)}}
+        result = {"type": "tool_result", "tool_use_id": tid, "content": text}
+        lines.append(json.dumps({"type": "assistant", "message": {"content": [use]}}))
+        lines.append(json.dumps({"type": "user", "message": {"content": [result]}}))
+    transcript = home / "helper_session.jsonl"
+    transcript.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    with mock.patch.object(cw, "_transcript_path", return_value=transcript):
         yield {lens: receipt_in(cw, walk_id, lens) for lens in lenses}
 
 
