@@ -212,31 +212,42 @@ def read_latest_context_tokens(
     if not truncated:
         return None
 
+    # The tail held no usage record. Widen through the shared windows instead of reading the whole file at once
+    # (a whole read of a grown transcript was a 1.8 GB peak): the last window is the whole file, so a usage record
+    # anywhere is still found and None still means there is none.
     try:
-        lines = transcript_path.read_text(encoding="utf-8", errors="replace").splitlines()
+        from divineos.core.operating_loop.transcript_tail import tail_windows
+
+        for text, whole in tail_windows(
+            transcript_path, start_bytes=16 * 1024 * 1024, max_bytes=64 * 1024 * 1024
+        ):
+            lines = text.splitlines()
+            for idx in range(len(lines) - 1, -1, -1):
+                line = lines[idx]
+                if '"usage"' not in line:
+                    continue
+                try:
+                    obj = json.loads(line)
+                except (json.JSONDecodeError, ValueError):
+                    continue
+                message = obj.get("message")
+                if not isinstance(message, dict):
+                    continue
+                usage = message.get("usage")
+                if not isinstance(usage, dict):
+                    continue
+                tokens = _context_tokens_from_usage(usage)
+                if tokens <= 0:
+                    continue
+                return _reading_from_tokens(
+                    tokens,
+                    ceiling=ceiling,
+                    fire_threshold=fire_threshold,
+                    # A window knows its own offsets, not the file's; only the whole file has real line numbers.
+                    source_line=idx if whole else -1,
+                )
     except OSError:
         return None
-
-    for idx in range(len(lines) - 1, -1, -1):
-        line = lines[idx]
-        if '"usage"' not in line:
-            continue
-        try:
-            obj = json.loads(line)
-        except (json.JSONDecodeError, ValueError):
-            continue
-        message = obj.get("message")
-        if not isinstance(message, dict):
-            continue
-        usage = message.get("usage")
-        if not isinstance(usage, dict):
-            continue
-        tokens = _context_tokens_from_usage(usage)
-        if tokens <= 0:
-            continue
-        return _reading_from_tokens(
-            tokens, ceiling=ceiling, fire_threshold=fire_threshold, source_line=idx
-        )
 
     return None
 
