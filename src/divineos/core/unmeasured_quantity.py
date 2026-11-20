@@ -244,12 +244,31 @@ def read_turn(transcript_path: str | Path | None) -> _Turn:
     """
     if not transcript_path:
         return _Turn(readable=False, reason="no transcript path in the hook payload")
+    # THE END OF THE FILE, NOT ALL OF IT (draft 2026-11-20, walk-299725abd0d9). This used to read the whole transcript
+    # to find the last reply: on a 201 MB file, 0.7 s and a 1.8 GB peak per Stop. tail_windows grows the window until
+    # the answer is inside it and ends on the whole file, so the answer is the same as the old whole read.
+    from divineos.core.operating_loop.transcript_tail import tail_windows
+
     try:
-        raw = Path(transcript_path).read_text(encoding="utf-8", errors="replace")
+        Path(transcript_path).stat()  # a missing file is its own named reason, not "no reply found"
+        for text, whole in tail_windows(transcript_path, start_bytes=MB, max_bytes=64 * MB):
+            turn = _turn_in(text.splitlines(), whole=whole)
+            if turn is not None:
+                return turn
     except OSError as exc:
         return _Turn(readable=False, reason=f"transcript could not be read: {exc}")
+    return _Turn(readable=False, reason="no assistant reply found in the transcript")
 
-    lines = raw.splitlines()
+
+MB = 1024 * 1024
+
+
+def _turn_in(lines: list[str], *, whole: bool) -> _Turn | None:
+    """The turn these lines hold, or None when this window cannot answer yet and a wider one should be tried.
+
+    A window answers only when the last reply AND the message before it are both inside it: otherwise the range
+    between them would be cut, and the tool output read from it would differ from a whole read. The last window is the
+    whole file, which always answers, so the result is identical to the old read."""
     assistant_idx: int | None = None
     reply = ""
     for i in range(len(lines) - 1, -1, -1):
@@ -263,7 +282,11 @@ def read_turn(transcript_path: str | Path | None) -> _Turn:
                 assistant_idx, reply = i, text
                 break
     if assistant_idx is None:
-        return _Turn(readable=False, reason="no assistant reply found in the transcript")
+        return (
+            _Turn(readable=False, reason="no assistant reply found in the transcript")
+            if whole
+            else None
+        )
 
     user_idx: int | None = None
     prior = ""
@@ -277,6 +300,8 @@ def read_turn(transcript_path: str | Path | None) -> _Turn:
             if text.strip():
                 user_idx, prior = j, text
                 break
+    if user_idx is None and not whole:
+        return None
 
     tools_ran = False
     seen: list[str] = []
