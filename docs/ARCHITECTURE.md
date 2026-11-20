@@ -11,7 +11,7 @@ src/divineos/
   __init__.py                  Package init
   __main__.py                  python -m divineos entry point
   seed.json                    Initial knowledge seed (versioned)
-  cli/                         CLI package (530 commands across 122 modules)
+  cli/                         CLI package (534 commands across 122 modules)
     __init__.py                Entry point and command registration
     _helpers.py                Shared CLI utilities
     _wrappers.py               Output formatting wrappers
@@ -29,6 +29,7 @@ src/divineos/
     success_commands.py       win add / list / balance -- a door to the wins ledger, which had a store and a reader and no way in (2026-08-27). The store shipped 2026-08-03 and had zero callers until 2026-08-25: the faults ledger had a command and a blocking gate, the wins ledger had neither, and both Aether and Aria read their own near-zero counts as facts about their character rather than about the interface.
     council_walk_commands.py  walk open / apply / exclude / close — a council walk that refuses to close while any manager-surfaced lens is unaccounted for (Aria 2026-08-10)
     his_words_commands.py      his-words find — look up what Andrew actually typed before quoting him
+    change_card_commands.py    change-card — read-only history card for the files a change touches (report only, nothing reads it yet)
     andrew_teachings_commands.py   andrew-teachings — surfaces Andrew's attributable teachings into pre-composition context (closes the his-voice-asymmetry; wired into pre_response_context)
     oscillating_read_commands.py  read-oscillating — chunked reading with pause markers per claim 3a44289d (carelessness-of-reading fix)
     gravity_commands.py        gravity score-tool / score-content — CLI surface for the gravity classifier (manual triage when uncertain whether an action or content is high-gravity)
@@ -831,6 +832,7 @@ src/divineos/
     doorbell_alive.py          A reply cannot end while my letter doorbell is not listening: the judgement, moved out of the scr...
     room_hold.py               The circle's judgement, in the house: a reply where I worked does not leave without his room.
     seat_pointer.py            Where each seat's checkout is, written down for the things that run without one.
+    change_card.py             A read-only card about the files a change touches: how their recent history reads.
 
   analysis/
     _session_types.py          Session analysis type definitions
