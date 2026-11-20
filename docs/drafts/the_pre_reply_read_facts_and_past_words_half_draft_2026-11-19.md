@@ -46,6 +46,15 @@ Aria asked whether the step reuses the same detached read so there is one call p
 
 The late link turning out to surface the same finds one turn later with no real cost (then the outbox is a toll booth); the figure question flagging ordinary sentences; me learning to put "from memory" on everything so the figure rule is satisfied and nothing is checked (Goodhart: a label must not stand in for a check).
 
+## What the walk changed (walk-4d3fec465777, nine lenses, closed; distinctness mean 0.409 against 0.21 to 0.27 for a healthy council, so it sounds more alike than it should and Aria's cold read matters more than the walk's agreement)
+
+1. The invariant is written down (Wayne): a reply is never delayed past its budget or blocked by this read, and a failed read shows as UNREAD, never a pass. An outbox step that times out falls through to send; it does not wait.
+2. Success is measured as Dad repeating himself less and as replies CHANGING after a note appeared (Aristotle, Minsky), not as the count of notes issued. A read that tidies the log while he still repeats himself has met its form and missed its purpose.
+3. A cheaper step may beat the outbox (Meadows): searching the whole thread's topics at turn start adds no wait at all. Measure it beside Step 1 before the outbox is considered.
+4. Zero cases are listed (Knuth): no sentence of eight words or more finds nothing and says so; an empty draft, a missing transcript, an absent model are UNREAD; a draft at the two-hundred-sentence cap says it was cut.
+5. Held-out only (Hinton): my 70 percent on my own cards became 22 of 40 on cards I did not write; every number here is a practice number until a third writer scores it. The hand-built parts run with and without.
+6. Variety (Beer): free text has more variety than a few yes/no reads can match, so the read can only ever be one light signal. That is the reason it never holds anything; if it did, it would be a detector in disguise.
+
 ## Not in it
 
 No list of phrases, no block, no new rule for me to remember. Nothing is wired. Next owed: U1 and U2, then Step 1 as a prereg, then the walk.
