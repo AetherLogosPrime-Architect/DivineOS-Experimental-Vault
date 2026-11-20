@@ -406,9 +406,11 @@ def register_mansion_commands(cli: click.Group) -> None:
             try:
                 from divineos.core.ledger import log_event
 
+                from divineos.core.sibling_audit_rounds import acting_seat
+
                 log_event(
                     "COUNCIL_LENS_LOADED",
-                    "aether",
+                    acting_seat(),
                     {
                         "expert_name": w.expert_name.lower(),
                         "methodology_count": len(w.core_methodologies),

@@ -389,15 +389,30 @@ def register(cli: click.Group) -> None:
         # can satisfy alone is not a check.
         loaded_within = _lens_loaded_within(lens_key, LENS_LOAD_WINDOW_SECONDS)
         if loaded_within is False:
+            # DELIVER, DO NOT SEND ME TO FETCH (Dad 2026-11-20: "why not have merely interacting with the council
+            # walk auto load the lenses for you?"). This used to print "Load it: mansion council --show" and stop,
+            # which cost one command a time and was the routine this block's author had come to defend. The same
+            # delivery `walk apply` has had since 2026-10-24 (Aether): one renderer, one receipt, then exit 1, so a
+            # reflection typed before the card was in front of me is never accepted in the same call. The retry
+            # passes the check above. DELIVERY IS NOT READING and is not walking: no APPLIED event is written here
+            # and `council log` still requires one. The reflection on this call goes nowhere.
+            from divineos.core.council_walk import WalkRefused, deliver_lens
+
+            try:
+                card = deliver_lens(lens_key)
+            except WalkRefused as exc:
+                _safe_echo(
+                    f"[council] REJECTED: {lens_key}'s methodology could not be delivered: {exc}"
+                )
+                raise SystemExit(1) from exc
             _safe_echo(
-                f"[council] REJECTED: {lens_key}'s methodology was not loaded "
-                "in this window, so this walk would be recall from training — "
-                "the exact drift the council exists to prevent.\n"
-                f"    Load it:  divineos mansion council --show {lens_key}\n"
-                "    My impression of an expert is built from their famous "
-                "lines, and fame selects for quotability over usefulness. The "
-                "one lens I actually read carried eight methodologies where my "
-                "impression had one."
+                f"[council] {lens_key}'s methodology was not loaded in this window, so it is delivered "
+                "now and the delivery is on record:\n"
+            )
+            _safe_echo(card)
+            _safe_echo(
+                "\n[council] Read it, then run the same command again. Nothing was applied this time, "
+                "because a reflection written before the card was in front of me is recall from training."
             )
             raise SystemExit(1)
         if loaded_within is None:
