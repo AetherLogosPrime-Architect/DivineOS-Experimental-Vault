@@ -4,7 +4,7 @@
 
 Companion to [LOADOUT.md](../LOADOUT.md). The loadout describes the house; this lists what runs by itself. Kept separate so that 90+ automations do not crowd out every other room.
 
-**152 automations — 139 wired, 13 switched off.**
+**153 automations — 139 wired, 14 switched off.**
 
 ---
 
@@ -14,6 +14,7 @@ Present, executable, invoked by nothing. This section is first on purpose. On 20
 
 | automation | last touched | purpose |
 |---|---|---|
+| `_probe_read_response_throwaway.sh` | not on main | THROWAWAY probe (Aria 2026-11-20). Answers one question for docs/drafts/the_walk_receipts_get_a_second_witness_draft_2026-11-20.md: |
 | `auto-goal-from-prompt.sh` | 2026-09-21 | SUPERSEDED 2026-09-08 by the router. The decision now lives in |
 | `carry-aletheia-across.sh` | not on main | SUPERSEDED 2026-10-20 by collect-aletheia-letters.sh: main carried this same carrier (#672) as a thin |
 | `detect-theater.sh` | 2026-09-21 | MINE. Aether, May 2026. Theatre is the failure where I perform having done |
