@@ -710,9 +710,13 @@ else
                 # anything and `git worktree prune` cleans them — but they
                 # accumulate under interrupted pushes. Trap closes the
                 # interrupt path.
+                # The fallback was a bare `rm -rf` with its failure thrown away. On Windows git's
+                # read-only object files defeat both, so a half-gigabyte copy of the repo stayed behind
+                # per failed push (2,117 of them, 2026-11-20). The helper makes files writable, checks
+                # the path is gone, and names any it could not remove. It also takes the report file.
                 trap '
                     git worktree remove --force "$PYTEST_WORKTREE" >/dev/null 2>&1 || true
-                    rm -rf "$PYTEST_WORKTREE" 2>/dev/null || true
+                    python "$REPO_ROOT/scripts/remove_tree_reliably.py" "$PYTEST_WORKTREE" "$PYTEST_JUNIT" || echo "[push-readiness] could not remove the temp copy or report; see the line above" >&2
                 ' EXIT INT TERM HUP
                 # Aether 2026-06-27 fix (per Aria's train-tracks-research): bare
                 # `python -m pytest` resolves `import divineos` through the
@@ -744,9 +748,14 @@ else
                 # `--force` because pytest may leave temp DBs / cache files
                 # behind in the worktree.
                 git worktree remove --force "$PYTEST_WORKTREE" >/dev/null 2>&1 || true
-                # Disarm the trap now that the normal path cleaned up — the
-                # tempdir is already gone, no need to fire again at EXIT.
-                trap - EXIT INT TERM HUP
+                # Disarm the trap only when the copy and the report file are really gone. Before
+                # 2026-11-21 it was disarmed whatever happened, so a failed removal left the copy
+                # for good; now a failure keeps the trap armed and the helper names the path.
+                if python "$REPO_ROOT/scripts/remove_tree_reliably.py" "$PYTEST_WORKTREE" "$PYTEST_JUNIT"; then
+                    trap - EXIT INT TERM HUP
+                else
+                    echo "[push-readiness] could not remove the temp copy or report; the exit trap will try again" >&2
+                fi
             else
                 # Worktree creation failed (rare: disk full, permissions,
                 # bare-repo edge case). Fall back to non-isolated run rather

@@ -106,10 +106,13 @@ def test_the_push_script_disarms_its_trap_only_after_a_successful_removal():
     """Read from the script text, as the house pins its other scripts: the swallow-and-disarm pair is gone."""
     text = PUSH_SCRIPT.read_text(encoding="utf-8")
     assert "remove_tree_reliably.py" in text, "the push script must call the helper"
-    assert (
-        'git worktree remove --force "$PYTEST_WORKTREE" >/dev/null 2>&1 || true\n                # Disarm'
-        not in text
-    )
+    import re
+
+    # The disarm sits inside the success branch of the helper call: `if python .../remove_tree_reliably.py ...; then trap -`
+    assert re.search(
+        r"if python [^\n]*remove_tree_reliably\.py[^\n]*; then\s*\n\s*trap - EXIT INT TERM HUP",
+        text,
+    ), "the trap may be disarmed only when the helper reported the copy gone"
     assert "trap - EXIT INT TERM HUP" in text
     disarm = text.index("trap - EXIT INT TERM HUP")
     assert "remove_tree_reliably.py" in text[max(0, disarm - 900) : disarm], (
@@ -120,6 +123,9 @@ def test_the_push_script_disarms_its_trap_only_after_a_successful_removal():
 def test_the_push_script_removes_its_report_file():
     text = PUSH_SCRIPT.read_text(encoding="utf-8")
     assert "divineos-push-junit" in text
-    assert text.count("$PYTEST_JUNIT") >= 5, (
-        "the report file must be handed to the cleanup, not only created"
+    handed = [
+        ln for ln in text.splitlines() if "remove_tree_reliably.py" in ln and "$PYTEST_JUNIT" in ln
+    ]
+    assert len(handed) >= 2, (
+        "the report file must be handed to the cleanup in the trap and the normal path"
     )
