@@ -120,6 +120,26 @@ def test_the_push_script_disarms_its_trap_only_after_a_successful_removal():
     )
 
 
+def test_every_place_the_push_script_removes_its_worktree_also_calls_the_helper():
+    """Aria 2026-11-21: a pin that reads one removal line lets the trap body slip past. Read both.
+
+    Each `git worktree remove` in the script is followed, in the same block, by the helper that checks the
+    path is gone; no removal is left to `|| true` alone."""
+    text = PUSH_SCRIPT.read_text(encoding="utf-8")
+    lines = text.splitlines()
+    removals = [
+        i
+        for i, ln in enumerate(lines)
+        if "git worktree remove --force" in ln and ln.strip()[0] != "#"
+    ]
+    assert len(removals) >= 2, "the normal path and the exit trap each remove the worktree"
+    for i in removals:
+        window = "\n".join(lines[i : i + 12])
+        assert "remove_tree_reliably.py" in window, (
+            f"line {i + 1}: a worktree removal with no checked cleanup after it"
+        )
+
+
 def test_the_push_script_removes_its_report_file():
     text = PUSH_SCRIPT.read_text(encoding="utf-8")
     assert "divineos-push-junit" in text
