@@ -480,6 +480,9 @@ src/divineos/
       mode_marker.py           VOID adversarial-mode marker — write/read/clear protocol.
       persona_loader.py        VOID persona loader — parses markdown persona definitions.
       engine.py                VOID engine — TRAP / ATTACK / EXTRACT / SEAL / SHRED orchestrator.
+    rage_room/
+      __init__.py              The rage room: a place to break the OS on purpose, with a stop that lives outside it.
+      room.py                  The rage room's host side: a stop that needs nothing from the one inside, an entry lock, and a refusal to touch any machine not named as a room.
     supervisor/
       __init__.py              Supervisor — circuit-breaker / chronic-failure handling (claim 0d628d8e).
       circuit_breaker.py       Circuit-breaker primitive — three-strikes module-tripping with explicit reset.
@@ -834,6 +837,7 @@ src/divineos/
     seat_pointer.py            Where each seat's checkout is, written down for the things that run without one.
     change_card.py             A read-only card about the files a change touches: how their recent history reads.
     build_door.py              One door for the three build-flow voices (draft: docs/drafts/fold_three_build_voices_into_one_doo...
+    os_lock.py                 The operating system's own lock, taken without waiting.
 
   analysis/
     _session_types.py          Session analysis type definitions

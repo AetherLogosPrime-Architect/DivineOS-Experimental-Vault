@@ -58,4 +58,17 @@ Save and commit everything, copy to the vault (Dad's order); this draft; council
 - **Marked door in and out** (Tannen): going in prints one plain line (you are going in, the other is watching, either may end it); coming out ends with a warm first word from the watcher (the warm-first pact), since home is what you come back to.
 - **Which pieces are controls and which are displays** (Graziano): entry refusal and the stop act before the inside does anything, so they are controls; the watcher's plain notes are for Dad and Aletheia to read, a display, and are not counted as enforcement.
 
+## Build phase, first piece: the host module (2026-11-21, 8:50 AM)
+Measured before building: VirtualBox 7.2.4 is installed with one machine already on it, "Kiro Workspace", which is not ours (not mine to touch; a test pins that the stop and the delete refuse it by name). A host-only network adapter exists. Nothing was started.
+
+`src/divineos/core/rage_room/` with two files and a shared lock:
+- `room.py`: one small wrapper over `VBoxManage` (create a room named `rage-room-...`, start it headless, stop it, list what runs, take and check a clean snapshot) plus the entry rules. Every call that changes anything refuses any machine whose name does not start with the room prefix, before it runs `VBoxManage` at all.
+- A room is created with no network adapter at all (stronger than a disconnected one), clipboard and drag-and-drop disabled, no shared folders, a memory and processor cap (default 8 GB and 4 processors, of 32 GB and the machine's cores), no audio, no USB. The command channel into a running guest is the hypervisor's own host-initiated one (guest control, needs guest additions installed in the guest), not a network.
+- The stop powers the guest off from the host and then reads the host's own list to report whether it is still running; "could not stop" is never reported as stopped.
+- Entry is refused with the reason printed when: there is no clean snapshot, the watcher's bell is not alive (passed in from the caller, which reads the real heartbeat), or someone is already inside (naming who, from the operating-system lock). Going in prints one plain line; coming out ends with a warm first word from the watcher.
+- The lock is the operating system's, held by the one inside for as long as the process lives. It is the third copy of the same `msvcrt`/`fcntl` call (`his_words_bundle.py`, `suite_slot.py`, now this), so it goes to a small shared `os_lock.py`; migrating the other two to it is a separate, later change.
+- The tests run against the REAL VirtualBox with a throwaway empty machine (no disk, no operating system), and skip where VirtualBox is not installed. That means CI on a machine without it cannot verify them; the local run is the proof.
+
+Not in this piece: installing Windows into a guest, the command channel, the proof harness, any lens. The Windows installer was downloaded with Dad's yes and is being checked against Microsoft's published fingerprint; creating the guest's own local account is a separate step I will name to Dad first.
+
 Author: Aether
