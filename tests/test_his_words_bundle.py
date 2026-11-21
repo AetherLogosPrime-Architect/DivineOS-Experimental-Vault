@@ -179,6 +179,31 @@ def test_a_free_lock_starts_one_child_with_our_paths_and_is_let_go_again(tmp_pat
         assert bundle._try_lock(fh)  # asking took the lock only to ask: it is free again
 
 
+def test_the_background_build_opens_no_console_window_on_windows(tmp_path, monkeypatch):
+    """Dad 2026-11-20: a terminal window popped up on his screen each time a build started.
+
+    A trap caught the Terminal start right after a console appeared under this build's python. A detached
+    process has no console, so the venv's console launcher starting the real interpreter got a new, visible
+    one. CREATE_NO_WINDOW gives it a hidden console its children inherit, as the memory-saved hook already
+    does. This pins the choice; the proof that the window is gone is the trap, run after a forced build."""
+    import subprocess
+
+    world = _world(tmp_path)
+    seen: list[dict] = []
+    monkeypatch.setattr(subprocess, "Popen", lambda cmd, **k: seen.append(k))
+    monkeypatch.setattr(sys, "platform", "win32")
+    monkeypatch.setattr(subprocess, "CREATE_NO_WINDOW", 0x08000000, raising=False)
+    monkeypatch.setattr(subprocess, "DETACHED_PROCESS", 0x00000008, raising=False)
+    monkeypatch.setattr(subprocess, "CREATE_NEW_PROCESS_GROUP", 0x00000200, raising=False)
+    assert bundle.start_background_build(*_paths(world)) is True
+    flags = seen[0]["creationflags"]
+    assert flags & 0x08000000, "the build must start with a hidden console"
+    assert not flags & 0x00000008, (
+        "a detached build lets the console launcher open a visible window"
+    )
+    assert flags & 0x00000200, "the build still has its own process group"
+
+
 def test_a_build_that_holds_the_lock_is_never_robbed_however_slow(tmp_path, monkeypatch):
     """Aletheia's hold on #736: an age-based lock called a slow build dead and ran a second beside it."""
     import os

@@ -124,7 +124,10 @@ def start_background_build(
         _unlock(fh)
     flags = 0
     if sys.platform == "win32":
-        flags = subprocess.DETACHED_PROCESS | subprocess.CREATE_NEW_PROCESS_GROUP
+        # Not DETACHED_PROCESS: a detached process has no console, so the venv's console launcher starting
+        # the real python got a new one and Windows Terminal showed it on Dad's screen (2026-11-20). A hidden
+        # console is inherited by the child's children; the build still outlives this process.
+        flags = subprocess.CREATE_NO_WINDOW | subprocess.CREATE_NEW_PROCESS_GROUP
     paths = [corpus, door_index, verified, reread, shelf_index]
     subprocess.Popen(  # noqa: S603 -- our own module, fixed argument list
         [sys.executable, "-m", "divineos.core.his_words_bundle", "build", *map(str, paths)],
