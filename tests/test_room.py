@@ -46,7 +46,7 @@ def _clean(tmp_path, monkeypatch):
     yield
     for name in list(_MADE):
         if name in room.all_machine_names():
-            room.stop(name)
+            room.stop(name, requested_by="test")
             room.delete_room(name)
 
 
@@ -127,9 +127,9 @@ def test_every_function_that_can_change_a_machine_refuses_a_machine_that_is_not_
         lambda n: room.create_room(n, memory_mb=128, cpus=1),
         room.delete_room,
         room.start_headless,
-        room.stop,
+        lambda n: room.stop(n, requested_by="test"),
         room.take_clean_snapshot,
-        room.revert_to_clean,
+        lambda n: room.revert_to_clean(n, requested_by="test"),
     )
     for name in foreign:
         for change in changers:
@@ -149,9 +149,9 @@ def test_a_room_name_with_spaces_and_odd_characters_after_the_prefix_works_witho
 
 def test_stopping_a_room_that_does_not_exist_or_is_not_running_is_a_quiet_no_op_and_safe_twice():
     name = _name()
-    never_made = room.stop(name)
+    never_made = room.stop(name, requested_by="test")
     room.create_room(name, memory_mb=128, cpus=1)
-    first, second = room.stop(name), room.stop(name)
+    first, second = room.stop(name, requested_by="test"), room.stop(name, requested_by="test")
     assert never_made.was_running is first.was_running is second.was_running is False
     assert first.running_after is second.running_after is False
 
@@ -161,7 +161,7 @@ def test_the_stop_ends_a_running_room_without_any_help_from_inside_and_the_host_
     room.create_room(name, memory_mb=128, cpus=1)
     room.start_headless(name)
     assert _wait_running(name), "the empty test machine should be running"
-    result = room.stop(name)
+    result = room.stop(name, requested_by="test")
     assert result.was_running is True
     assert result.running_after is False
     assert name not in room.running_machine_names(), "the host's own list agrees it is off"
@@ -174,7 +174,7 @@ def test_a_stop_for_a_room_that_will_not_die_reports_still_running_never_stopped
     monkeypatch.setattr(room, "running_machine_names", lambda: {name})
     monkeypatch.setattr(room, "_poweroff", lambda n: None)  # a power-off that silently does nothing
     monkeypatch.setattr(room, "STOP_WAIT_SECONDS", 0.2)
-    result = room.stop(name)
+    result = room.stop(name, requested_by="test")
     assert result.running_after is True
 
 
@@ -188,7 +188,7 @@ def test_the_stop_also_reads_the_process_table_and_a_leftover_process_means_stil
     monkeypatch.setattr(
         room, "room_processes", lambda n: [99999]
     )  # the list says off, a process remains
-    result = room.stop(name)
+    result = room.stop(name, requested_by="test")
     assert result.running_after is True
 
 
@@ -198,7 +198,7 @@ def test_a_real_running_room_has_a_process_and_a_stopped_one_has_none():
     room.start_headless(name)
     assert _wait_running(name)
     assert room.room_processes(name), "a running room has a VirtualBox process naming it"
-    room.stop(name)
+    room.stop(name, requested_by="test")
     assert room.room_processes(name) == [], "after the stop no process for the room is left"
 
 
@@ -211,7 +211,7 @@ def test_a_failing_room_log_is_loud_and_never_hides_or_undoes_a_stop(monkeypatch
     monkeypatch.setattr(
         room, "log_path", lambda: afile / "log.jsonl"
     )  # a path that can never be written
-    result = room.stop(name)
+    result = room.stop(name, requested_by="test")
     assert result.running_after is False
     assert "room log" in capsys.readouterr().err.lower()
 
@@ -223,7 +223,7 @@ def test_reverting_to_clean_puts_back_what_a_round_changed_and_leaves_the_room_o
     room.take_clean_snapshot(name)
     room.vbox("modifyvm", name, "--memory", "192", check=True)
     assert _info(name)["memory"] == "192"
-    result = room.revert_to_clean(name)
+    result = room.revert_to_clean(name, requested_by="test")
     assert result.running_after is False
     assert _info(name)["memory"] == "128", "the round's change is gone"
 
@@ -232,7 +232,7 @@ def test_reverting_a_room_with_no_clean_snapshot_is_refused_and_changes_nothing(
     name = _name()
     room.create_room(name, memory_mb=192, cpus=1)
     with pytest.raises(room.EntryRefused):
-        room.revert_to_clean(name)
+        room.revert_to_clean(name, requested_by="test")
     assert _info(name)["memory"] == "192"
 
 
@@ -355,7 +355,7 @@ def test_going_in_leaving_and_stopping_are_all_written_to_the_room_log_outside_t
         lock_path=tmp_path / "room.lock",
     )
     entry.leave()
-    room.stop(name)
+    room.stop(name, requested_by="test")
     kinds = [row["kind"] for row in _log(tmp_path)]
     assert kinds == ["enter", "leave", "stop"]
     stop_row = _log(tmp_path)[-1]

@@ -107,7 +107,10 @@ _CLAIM = re.compile(
     r"|(?:it|they|both|everything|all\s+of\s+it)\s+(?:did\s+land|landed)"
     r"(?!\s+(?:with\s+(?:me|him|you|us|them)\b"
     r"|on\s+(?:me|him|you|us|them)\b"
-    r"|as\s+(?!(?:expected|planned|intended|designed|hoped|promised)\b)))"
+    # "as" at the very end of the clause counts too: the quoted word after it ("landed as "ew."") is taken out before
+    # this runs (2026-11-10), which left nothing after "as" and quietly broke this exception (found 2026-11-21: the
+    # flavour sentence's own test had been failing on the saved version).
+    r"|as(?:\s+(?!(?:expected|planned|intended|designed|hoped|promised)\b)|\s*$)))"
     r"|landed\s+on\s+(?:origin|the\s+remote|the\s+shared\s+copy)"
     # "it is on the shared place now": a claim the word list used to miss (2026-11-05).
     r"|(?:is|are|has\s+been|have\s+been)\s+(?:now\s+)?on\s+(?:origin|the\s+remote|the\s+shared\s+(?:copy|place))"
@@ -190,7 +193,8 @@ _A_PUSH = (
 # the reply is a claim about that push whatever git word the sentence carries; in a turn with no push the
 # same sentence (a poker page that is live) is left alone. This reads what I did, not only which word I chose.
 _A_PUSH_TURN = (
-    re.compile(r"\bgit\s+push\b"),
+    # Any git command line with the word push, so "git -C <folder> push" counts too (walk-c87bdd8715d2, Breaker).
+    re.compile(r"\bgit\b[^\n|;&]*\bpush\b"),
     re.compile(r"\bgh\s+pr\s+(?:create|ready)\b"),
     re.compile(r"divineos_push\.sh"),
 )
@@ -281,9 +285,34 @@ def claim_spans(text: str) -> tuple[str, ...]:
     return tuple(found)
 
 
+# Where the shared copy is called by name. Used ONLY to keep a sentence in the gate's sight in a stretch that ran no
+# push; it never refuses anything by itself (the read of the remote still decides).
+_NAMES_THE_SHARED_COPY = re.compile(
+    r"\b(?:origin|the\s+remote|(?:the\s+)?shared\s+(?:copy|place)|github|pull\s+requests?|upstream)\b|\bPRs?\b",
+    re.IGNORECASE,
+)
+
+
 def assess(reply_text: str, action_stream: str | None) -> Verdict:
+    # ENGAGES ONLY IN A STRETCH THAT RAN A PUSH (2026-11-21, item 2 of the 2026-11-05 receipt-gate draft, walked
+    # twice and never built until two false alarms in one afternoon: an install that "landed on a real desktop", a
+    # car "pushed" in a story; walk-c87bdd8715d2 on this slice). The gate exists to stop me announcing a push that
+    # is still running, and that needs a push. The words only nominate; what decides is what I did.
+    # In a stretch with no push the gate still guards a sentence that NAMES the shared copy ("landed on the remote",
+    # "pushed to origin"): that push may have started before Dad's last message (the first walk's finding, and two
+    # older tests that say so). Only the bare arrival word, with no destination named, is left alone there.
+    # NAMED LIMITS, owed and not hidden: (1) a push started earlier and spoken of WITHOUT naming where is invisible
+    # here; the durable fix is the push wrapper writing a started-not-yet-read marker this gate can see. (2) a push
+    # by a route none of the patterns know. (3) in a push stretch a figurative use of the word is still nominated:
+    # that is the meaning layer's job, and the post reader's model is not running live yet. (4) what the stream
+    # holds (does it include the text of files I write?) is unread.
     claimed = claim_spans(reply_text)
-    if action_stream is not None and any(rx.search(action_stream) for rx in _A_PUSH_TURN):
+    pushed_this_stretch = action_stream is not None and any(
+        rx.search(action_stream) for rx in _A_PUSH_TURN
+    )
+    if action_stream is not None and not pushed_this_stretch:
+        claimed = tuple(s for s in claimed if _NAMES_THE_SHARED_COPY.search(s))
+    if pushed_this_stretch:
         claimed = claimed + tuple(s for s in push_turn_spans(reply_text) if s not in claimed)
     if action_stream is None:
         return Verdict(

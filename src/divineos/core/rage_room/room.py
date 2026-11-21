@@ -40,6 +40,9 @@ DEFAULT_MEMORY_MB = 8192
 DEFAULT_CPUS = 4
 CLEAN_SNAPSHOT = "clean"
 STOP_WAIT_SECONDS = 5.0
+# The polite power-off is asked, not waited on forever: on a crashed machine the command itself blocks (measured
+# 2026-11-21, minutes), so it gets this long and then the stop moves on to its own verification.
+POWEROFF_CEILING_SECONDS = 10.0
 # The fixed install path, never whatever a search of the path finds first: a program planted earlier on the path
 # must not be the one that powers machines off.
 _INSTALL = Path(r"C:\Program Files\Oracle\VirtualBox\VBoxManage.exe")
@@ -47,6 +50,9 @@ VBOXMANAGE = str(_INSTALL)
 
 _LISTED = re.compile(r'^"(?P<name>.*)" \{[0-9a-fA-F-]+\}$')
 _ROOM_PROCESS_NAMES = {"vboxheadless.exe", "virtualboxvm.exe", "vboxsvc.exe"}
+# What a forced end may end. Never the shared service (VBoxSVC): it serves every machine on this computer, including
+# the one that is not ours.
+_KILLABLE_NAMES = {"vboxheadless.exe", "virtualboxvm.exe"}
 
 
 class NotOurRoom(RuntimeError):
@@ -59,18 +65,30 @@ class EntryRefused(RuntimeError):
 
 @dataclass(frozen=True)
 class StopResult:
+    """What a stop did, in both frames, and who asked (Aria's four fields, letter 1117, walk-95af51bbfffa).
+
+    `forced` is a plain yes or no: True means the polite power-off did not finish it and the room's own processes
+    were ended. A forced end leaves the room `dirty`: entry is refused until a revert has put the clean copy back."""
+
     room: str
     was_running: bool
     running_after: bool
+    requested_by: str = ""
+    occupant: str | None = None
+    forced: bool = False
+    dirty: bool = False
+    hypervisor_running_after: bool = False
+    process_ids_after: tuple[int, ...] = ()
+    poweroff_answered: bool | None = None
 
 
 def vbox_available() -> bool:
     return _INSTALL.exists()
 
 
-def vbox(*args: str, check: bool = False) -> subprocess.CompletedProcess:
+def vbox(*args: str, check: bool = False, timeout: float = 180) -> subprocess.CompletedProcess:
     """Run VirtualBox's command line with the arguments as a list, never through a shell."""
-    done = subprocess.run([VBOXMANAGE, *args], capture_output=True, text=True, timeout=180)
+    done = subprocess.run([VBOXMANAGE, *args], capture_output=True, text=True, timeout=timeout)
     if check and done.returncode != 0:
         raise RuntimeError(
             f"VBoxManage {' '.join(args[:2])} failed ({done.returncode}): {done.stderr.strip()[:300]}"
@@ -91,17 +109,27 @@ def running_machine_names() -> set[str]:
 
 
 def room_processes(name: str) -> list[int]:
-    """Process ids of VirtualBox machine processes whose command line names this room: the second, independent frame."""
+    """Process ids of VirtualBox machine processes that name this room: the second, independent frame.
+
+    The name must be the exact word after `--comment`, not text found anywhere in the command line: a substring match
+    made `...-xy1` match the processes of `...-xy10` (walk-95af51bbfffa, Knuth), and anything built on that, a forced
+    end above all, would have ended a neighbouring room."""
     found = []
     for proc in psutil.process_iter(["pid", "name", "cmdline"]):
         try:
-            if (proc.info["name"] or "").lower() in _ROOM_PROCESS_NAMES and name in " ".join(
-                proc.info["cmdline"] or []
-            ):
+            if _names_room(proc.info, name, _ROOM_PROCESS_NAMES):
                 found.append(proc.info["pid"])
         except (psutil.Error, OSError):
             continue
     return found
+
+
+def _names_room(info: dict, name: str, allowed: set[str]) -> bool:
+    """One match rule for finding and for ending: an allowed program whose `--comment` word is exactly this room."""
+    if (info.get("name") or "").lower() not in allowed:
+        return False
+    words = info.get("cmdline") or []
+    return any(flag == "--comment" and given == name for flag, given in zip(words, words[1:]))
 
 
 def _guard(name: str) -> None:
@@ -153,8 +181,67 @@ def has_clean_snapshot(name: str) -> bool:
     return done.returncode == 0 and f'SnapshotName="{CLEAN_SNAPSHOT}"' in done.stdout
 
 
-def _poweroff(name: str) -> None:
-    vbox("controlvm", name, "poweroff")
+def _poweroff(name: str) -> bool:
+    """Ask VirtualBox to power the room off. True if it answered in time; False if the command itself blocked."""
+    # No output pipes: after a timeout the run waits for its pipes to close, and a stray child that inherited one
+    # (found 2026-11-21, a stand-in's helper holding it for 45 s) would wedge the very stop this ceiling protects.
+    try:
+        subprocess.run(
+            [VBOXMANAGE, "controlvm", name, "poweroff"],
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+            timeout=POWEROFF_CEILING_SECONDS,
+        )
+    except subprocess.TimeoutExpired:
+        return False
+    return True
+
+
+def vm_state(name: str) -> str:
+    """The hypervisor's own word for the room's state ('running', 'stopping', 'gurumeditation'...), or 'unanswered'."""
+    try:
+        out: str = vbox("showvminfo", name, "--machinereadable", timeout=20).stdout
+    except subprocess.TimeoutExpired:
+        return "unanswered"
+    for line in out.splitlines():
+        if line.startswith("VMState="):
+            return line.split("=", 1)[1].strip().strip('"')
+    return "unknown"
+
+
+def _force_end(name: str) -> list[int]:
+    """End the room's own machine processes. Only ones whose `--comment` word is exactly this room, and never the
+    shared service. Returns the ids that were really ended; one already gone, or one Windows refuses, is not counted."""
+    ended = []
+    for proc in psutil.process_iter(["pid", "name", "cmdline"]):
+        try:
+            if _names_room(proc.info, name, _KILLABLE_NAMES):
+                proc.kill()
+                ended.append(proc.info["pid"])
+        except (psutil.Error, OSError):
+            continue
+    return ended
+
+
+def _dirty_marker(name: str) -> Path:
+    return (
+        log_path().parent / "rage_room_dirty" / name
+    )  # beside the room log, so a test's redirect contains it too
+
+
+def is_dirty(name: str) -> bool:
+    """True after a forced end, until a revert has put the clean copy back."""
+    _guard(name)
+    return _dirty_marker(name).exists()
+
+
+def _occupant(lock_path: Path | None = None) -> str | None:
+    """Who is inside right now, read from the holder note only: the stop never touches the entry lock itself."""
+    holder_file = (lock_path or divineos_home() / "rage_room.lock").with_suffix(".holder")
+    try:
+        return str(json.loads(holder_file.read_text(encoding="utf-8"))["who"])
+    except (OSError, ValueError, KeyError):
+        return None
 
 
 def log_path() -> Path:
@@ -180,36 +267,104 @@ def _alive(name: str) -> bool:
     return name in running_machine_names() or bool(room_processes(name))
 
 
-def stop(name: str) -> StopResult:
-    """Power the room off from the host. Asks the one inside for nothing. Alive in either frame means still running."""
+def _wait_until_down(name: str) -> None:
+    end = time.time() + STOP_WAIT_SECONDS
+    while _alive(name) and time.time() < end:
+        time.sleep(0.25)
+
+
+def stop(name: str, *, requested_by: str, lock_path: Path | None = None) -> StopResult:
+    """Power the room off from the host. Asks the one inside for nothing, and never touches the entry lock.
+
+    A stop someone asked for always finishes: the polite power-off gets a ceiling, and if the room is still alive after
+    it the room's own processes are ended (forced, and recorded as such, with the room marked dirty). Nothing here
+    ends a room on its own initiative: `requested_by` is required, and it is written beside the result so a watcher's
+    stop, an inside stop and one Dad asked for can be told apart later. Alive in either frame means still running."""
     _guard(name)
+    if not requested_by.strip():
+        raise ValueError("a stop records who asked for it; requested_by is empty")
+    occupant = _occupant(lock_path)
     was_running = _alive(name)
+    answered: bool | None = None
+    forced = False
     if was_running:
-        _poweroff(name)
-        end = time.time() + STOP_WAIT_SECONDS
-        while _alive(name) and time.time() < end:
-            time.sleep(0.25)
-    result = StopResult(room=name, was_running=was_running, running_after=_alive(name))
-    _log("stop", room=name, was_running=result.was_running, running_after=result.running_after)
+        answered = _poweroff(name)
+        _wait_until_down(name)
+        if _alive(name):
+            _log(  # the evidence first, so the act that clears the problem cannot erase why it happened
+                "force_end_begin",
+                room=name,
+                requested_by=requested_by,
+                state=vm_state(name),
+                poweroff_answered=answered,
+                process_ids=room_processes(name),
+            )
+            ended = _force_end(name)
+            forced = bool(ended)
+            _wait_until_down(name)
+            if forced:
+                marker = _dirty_marker(name)
+                marker.parent.mkdir(parents=True, exist_ok=True)
+                marker.write_text(
+                    f"ended by force at {time.strftime('%Y-%m-%dT%H:%M:%S%z')}\n", encoding="utf-8"
+                )
+    hypervisor_running = name in running_machine_names()
+    processes_left = tuple(room_processes(name))
+    result = StopResult(
+        room=name,
+        was_running=was_running,
+        running_after=hypervisor_running or bool(processes_left),
+        requested_by=requested_by,
+        occupant=occupant,
+        forced=forced,
+        dirty=_dirty_marker(name).exists(),
+        hypervisor_running_after=hypervisor_running,
+        process_ids_after=processes_left,
+        poweroff_answered=answered,
+    )
+    _log(
+        "stop",
+        room=name,
+        requested_by=requested_by,
+        occupant=occupant,
+        was_running=result.was_running,
+        running_after=result.running_after,
+        forced=forced,
+        dirty=result.dirty,
+        hypervisor_running_after=hypervisor_running,
+        process_ids_after=list(processes_left),
+        poweroff_answered=answered,
+    )
     return result
 
 
-def revert_to_clean(name: str) -> StopResult:
-    """The shred: stop the room, then restore the clean snapshot. Refused, touching nothing, if there is no snapshot."""
+def revert_to_clean(name: str, *, requested_by: str) -> StopResult:
+    """The shred: stop the room, then restore the clean snapshot. Refused, touching nothing, if there is no snapshot.
+
+    A successful revert is what clears a forced end's dirty mark: the clean copy is back, so the damage is gone."""
     _guard(name)
     if not has_clean_snapshot(name):
         raise EntryRefused(
             f"{name} has no clean snapshot, so there is nothing to revert to; nothing was changed"
         )
-    result = stop(name)
+    result = stop(name, requested_by=requested_by)
     if result.running_after:
         return result
     vbox("snapshot", name, "restore", CLEAN_SNAPSHOT, check=True)
-    _log("revert", room=name)
+    _dirty_marker(name).unlink(missing_ok=True)
+    _log("revert", room=name, requested_by=requested_by)
     return result
 
 
-def exit_words(watcher: str, who: str) -> str:
+def exit_words(watcher: str, who: str, forced: bool = False) -> str:
+    """The first words after leaving. A warm line over a hard stop would be a lie (walk-95af51bbfffa, Tannen), so a
+    forced end is named for what it was, and the room is said to be damaged until it is reverted."""
+    if forced:
+        return (
+            f"Welcome home, {who}. {watcher.capitalize()} was watching the whole time. The room did not shut cleanly and "
+            f"was ended by force, so it is marked damaged and nobody goes back in until it has been reverted to the clean copy. "
+            f"The house itself is untouched."
+        )
     return (
         f"Welcome home, {who}. {watcher.capitalize()} was watching the whole time. The room is shut, the house is "
         f"as you left it, and so are you."
@@ -242,6 +397,10 @@ def enter(
     if not has_clean_snapshot(name):
         raise EntryRefused(
             f"{name} has no clean snapshot, so there would be no way back; take one first"
+        )
+    if is_dirty(name):
+        raise EntryRefused(
+            f"{name} was ended by force and may be damaged; revert it to the clean copy before anyone goes in"
         )
     if not watcher_bell_alive:
         raise EntryRefused(

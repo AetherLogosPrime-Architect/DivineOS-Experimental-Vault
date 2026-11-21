@@ -57,7 +57,9 @@ def test_the_plain_remover_leaves_the_same_tree_behind_which_is_the_bug(tmp_path
     import shutil
 
     tree = _read_only_tree(tmp_path)
-    shutil.rmtree(tree, ignore_errors=True)
+    shutil.rmtree(
+        tree, ignore_errors=True
+    )  # fail-soft: this IS the control, a plain delete that ignores failure
     if sys.platform == "win32":
         assert tree.exists(), "on Windows the read-only object file survives a plain delete"
     else:
