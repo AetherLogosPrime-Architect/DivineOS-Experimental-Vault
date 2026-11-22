@@ -163,12 +163,21 @@ def test_a_placeholder_clear_fails_loudly_so_nothing_passes_on_a_guess():
     assert {"knowledge", "wall"} <= set(settings.validate(cfg, lanes=set(_SOURCE_THRESHOLDS)))
 
 
-def test_the_worklist_lane_does_not_name_a_door_that_cannot_open_its_row():
-    """Aria, 2026-11-08: `divineos show` opens only correction- and knowledge- ids. A worklist hit's id is
-    worklist-<row id>, so naming `divineos show` for that lane would be a door that cannot open its row. Until show
-    handles worklist ids (her extension, in progress) the lane stays a placeholder and the strict check says so."""
-    cfg = settings.load()
-    assert cfg["lane_clears"]["worklist"]["kind"] == "undefined_placeholder"
+def test_the_worklist_lane_names_divineos_show_because_show_now_opens_worklist_ids():
+    """Aria, 2026-11-08: `divineos show` opened only correction- and knowledge- ids, so naming it for the worklist lane
+    would have been a door that cannot open its row, and the lane stayed a placeholder. Her extension (9049c9ab1,
+    carried 2026-11-21) makes show open `worklist-<id>`, so the lane now names it, and THIS test proves the door opens
+    that shape instead of assuming it: an id that does not exist is refused as a missing ROW, never as a bad SHAPE.
+    Both facts are asserted, so changing either one alone fails it."""
+    from divineos.core.show_hit import ShowHitError, show_hit
+
+    clear = settings.load()["lane_clears"]["worklist"]
+    assert clear["kind"] == "show_command" and "{hit_id}" in clear["command"]
+    with pytest.raises(ShowHitError) as refused:
+        show_hit("worklist-999999999")
+    assert "Shapes that work" not in str(refused.value), (
+        "the door refused the worklist id as a bad shape"
+    )
 
 
 # -- Aria's cold read of PR 852 (2026-11-08): three tests that would have caught real holes ----
