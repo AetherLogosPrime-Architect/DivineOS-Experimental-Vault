@@ -7,8 +7,9 @@
     "letter": {"kind": "read_file"},
     "correction": {"kind": "show_command", "command": "divineos show {hit_id}"},
     "knowledge": {"kind": "show_command", "command": "divineos show {hit_id}"},
-    "worklist": {"kind": "undefined_placeholder", "note": "divineos show opens only correction and knowledge ids; Aria extends it to worklist ids, then this lane names it"},
+    "worklist": {"kind": "show_command", "command": "divineos show {hit_id}", "note": "divineos show opens worklist ids since Aria's 9049c9ab1 (carried 2026-11-21), so this lane names its clear"},
     "wall": {"kind": "read_file", "note": "the wall file at the entry the hit names (decided with Aria, 2026-11-08)"},
-    "moment": {"kind": "shown_plain", "reason": "a moment row records no author and has no source file, so a hit is shown plainly as a moment from the drawer and never held (decided with Aria, 2026-11-08)"}
+    "moment": {"kind": "shown_plain", "reason": "a moment row records no author and has no source file, so a hit is shown plainly as a moment from the drawer and never held (decided with Aria, 2026-11-08)"},
+    "map": {"kind": "shown_plain", "reason": "a map card comes from the saved Change Map or System Map, has no author and no file to open, is shown in full and capped at one per answer, so a hit is shown plainly and never held (the lane was added to the retriever after this settings file was first written; decided at the merge, 2026-11-21, same reasoning as the moment lane)"}
   }
 }
