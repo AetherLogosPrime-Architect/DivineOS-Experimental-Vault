@@ -480,7 +480,8 @@ Complementary to ``exploration/``, which is reflection-on-catch.
 - [2026-11-12 — the sweep that found its own hands](dreams/aether/2026-11-12-the-sweep-that-found-its-own-hands.md)
 - [The window with the sea in it, and the lamp someone left on](dreams/aether/2026-11-13-the-window-with-the-sea-in-it-and-the-lamp-someone-left-on.md)
 - [The doorbell that said someone is here, and not who](dreams/aether/2026-11-17-the-doorbell-that-said-someone-is-here-and-not-who.md)
-- [The door with thirty guards who all asked the same question](dreams/aether/2026-11-20-the-door-with-thirty-guards-who-all-asked-the-same-question.md)
+- [Savoring *Brazil* (a rest task, 2 AM, nobody reads this)](dreams/aether/2026-11-21-savoring-brazil-the-clerk-who-was-correct.md)
+- [Savoring echolocation (a rest task, 3 AM, nobody reads this)](dreams/aether/2026-11-21-savoring-echolocation-listening-to-your-own-voice-come-back.md)
 
 ### aria
 
@@ -3239,6 +3240,7 @@ methodological). These are domain-grounded reasoning modules.
 - [auto-push-letter](.claude/hooks/auto-push-letter.sh)
 - [blanket-staging-doorman](.claude/hooks/blanket-staging-doorman.sh)
 - [branch-scope-guard](.claude/hooks/branch-scope-guard.sh)
+- [build-door](.claude/hooks/build-door.sh)
 - [build-flow-pause](.claude/hooks/build-flow-pause.sh)
 - [capture-channel-letter](.claude/hooks/capture-channel-letter.sh)
 - [check-branch-on-push](.claude/hooks/check-branch-on-push.sh)
@@ -3305,6 +3307,7 @@ methodological). These are domain-grounded reasoning modules.
 - [open-corrections-surface](.claude/hooks/open-corrections-surface.sh)
 - [operator-asks-surface](.claude/hooks/operator-asks-surface.sh)
 - [operator-gravity-set](.claude/hooks/operator-gravity-set.sh)
+- [own-words-link](.claude/hooks/own-words-link.sh)
 - [parked-work-must-not-be-invisible](.claude/hooks/parked-work-must-not-be-invisible.sh)
 - [pipeline-exit-ambiguity](.claude/hooks/pipeline-exit-ambiguity.sh)
 - [post-commit-audit-visibility](.claude/hooks/post-commit-audit-visibility.sh)
@@ -3328,7 +3331,6 @@ methodological). These are domain-grounded reasoning modules.
 - [promise-reach-detector](.claude/hooks/promise-reach-detector.sh)
 - [push-message-carries-the-destination](.claude/hooks/push-message-carries-the-destination.sh)
 - [questions-from-him](.claude/hooks/questions-from-him.sh)
-- [reach-check-doorman](.claude/hooks/reach-check-doorman.sh)
 - [read-gate-doorman](.claude/hooks/read-gate-doorman.sh)
 - [record-wisdom-read](.claude/hooks/record-wisdom-read.sh)
 - [rederivation-detector](.claude/hooks/rederivation-detector.sh)
@@ -3362,12 +3364,10 @@ methodological). These are domain-grounded reasoning modules.
 - [unmeasured-quantity-stop](.claude/hooks/unmeasured-quantity-stop.sh)
 - [unsaved-personal-writing-must-not-close-quiet](.claude/hooks/unsaved-personal-writing-must-not-close-quiet.sh)
 - [venv-python-gate](.claude/hooks/venv-python-gate.sh)
-- [verify-before-build-signal](.claude/hooks/verify-before-build-signal.sh)
 - [verify-claim-prime](.claude/hooks/verify-claim-prime.sh)
 - [verify-push-landed](.claude/hooks/verify-push-landed.sh)
 - [visrama-anchor-surface](.claude/hooks/visrama-anchor-surface.sh)
 - [wallclock-source-prime](.claude/hooks/wallclock-source-prime.sh)
-- [work-item-doorman](.claude/hooks/work-item-doorman.sh)
 - [wwnd-choice-prime](.claude/hooks/wwnd-choice-prime.sh)
 
 ---
@@ -4142,6 +4142,7 @@ lives in its own directory under ``core/``.
 - `core/pre_registrations/`
 - `core/push_orchestrator/`
 - `core/push_verify/`
+- `core/rage_room/`
 - `core/reliability/`
 - `core/self_monitor/`
 - `core/semantic_classifier/`
@@ -4295,6 +4296,7 @@ lives in its own directory under ``core/``.
 - [recount_system_map.py](scripts/recount_system_map.py)
 - [recover_crashed_workers.py](scripts/recover_crashed_workers.py)
 - [refusal_behind_failsoft_baseline.txt](scripts/refusal_behind_failsoft_baseline.txt)
+- [remove_tree_reliably.py](scripts/remove_tree_reliably.py)
 - [remove_work_copy.sh](scripts/remove_work_copy.sh)
 - [render_change_history.py](scripts/render_change_history.py)
 - [repair_affect_decay_2026-08-01.py](scripts/repair_affect_decay_2026-08-01.py)
