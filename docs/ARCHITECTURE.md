@@ -39,6 +39,7 @@ src/divineos/
     work_item_commands.py      work-item open/show/bypass — the build-flow front door
     landing_commands.py        landing / landing homework / landing file-confirm — where each waiting fix stands toward the auditor, and the clerk that files her confirm and his
     reflection_note_commands.py  reflection-note — file a work turn's stumbles in my own place, owed lines becoming structural fixes
+    show_hit_commands.py       `divineos show <hit-id>` — print the exact saved row a memory-link hit names
     directive_commands.py      directive management
     knowledge_health_commands.py  health, distill, migrate, backfill
     claim_commands.py          Claims engine and affect log
@@ -838,6 +839,8 @@ src/divineos/
     change_card.py             A read-only card about the files a change touches: how their recent history reads.
     build_door.py              One door for the three build-flow voices (draft: docs/drafts/fold_three_build_voices_into_one_doo...
     os_lock.py                 The operating system's own lock, taken without waiting.
+    own_words_link_settings.py Settings for the link that listens to our own words (design note 2026-11-08, points 2, 3, 7 and 10).
+    show_hit.py                Print the exact saved row a memory-link hit points at.
 
   analysis/
     _session_types.py          Session analysis type definitions
