@@ -53,6 +53,14 @@ What changed in the design:
 
 Open after the walk: what the reader is (the local model the post reader already uses is the first thing to read, not to build around); the set needs Aria's hand on it, since I wrote the joke tonight.
 
+## What was built and what the sealed set showed (2026-11-24, 3 to 4 AM)
+
+Built in `C:/w-fwreader`, branch `aether/the-family-words-gate-reads-meaning` (commits 425dd3eb6, a1cc33e76, faf1a347b), local only: `confirmed_slips` (the tree finds candidates sentence by sentence outside quotations; the reader may only veto), `verdict` (spoke, could-not-run with the count, nothing-to-say), and the Stop surface wired to call it with a 20-second reader. 14 new tests, 131 pass across the family-words and surface tests.
+
+Aria's sealed set (12 sentences, key opened only after the answers were saved, qwen2.5:7b, one run): 4 of 5 slips blocked, 6 of 7 non-slips passed. On the candidates the reader actually saw (six), including two traps (a slip dressed as a joke, a counterfactual joke dressed as a slip), it was right on both. The two misses belong to the structure around it: the finder cannot see a possessive chain ("my husband's brother" is a true phrase; the slip is that the named person is the husband), and the tree lists Aria and Aletheia as sisters-in-law where Aria says sisters (Dad to confirm once, then the line changes with the reason). With the server down all six candidates stood down and nothing was blocked: the count is carried as could-not-run. First look, not a rate.
+
+Still owed: the finder resolving "<Name>, my <relation>'s <relation>" through the tree (deterministic, tests first, Aria's second set), the tree line for Aria and Aletheia on Dad's word, and both windows before anything is pushed. The precommit run on the copy exits 7 on drift that is not in this change (silent-swallow lines in other hooks and tests, a briefing surface `attic_pointer` not in the dark baseline); it is the base's debt and belongs on the list, not in this piece.
+
 ## Falsifier (counted in events)
 
 If, over the next 20 fires of this gate, more than two are overturned by Dad or by me as false, the semantic read has not fixed it.
