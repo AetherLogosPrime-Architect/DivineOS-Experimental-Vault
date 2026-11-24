@@ -823,6 +823,8 @@ src/divineos/
     his_room_meaning.py        Judge the circle by what it says, not only that it exists (Dad 2026-11-16).
     letter_stamping.py         Stamp a letter with its place in the thread, copy it where the other seat looks, and record the h...
     link_scoreboard.py         A scoreboard for the memory link: does the right lesson ARRIVE on the sentences I would really say.
+    folder_registry.py         The registry of the folders that are ours.
+    os_file_lock.py            One writer at a time on a small file, by the operating system's own lock.
 
   analysis/
     _session_types.py          Session analysis type definitions

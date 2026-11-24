@@ -207,6 +207,10 @@ def _isolated_db(tmp_path):
     # The night window (midnight to 6am) rules "he is away" by the clock. A test that does
     # not mean to test it must not give a different answer at 2am than at 2pm.
     os.environ["DIVINEOS_NIGHT_HOURS"] = "off"
+    # The shared folder both seats read (registry of our folders, the hurt-words sidecar), per test
+    # (2026-11-23). Unset, the writing lane read the REAL registry and warm() embedded 314 real
+    # dreams and nights into a test that expects two: found by the push gate, not by me.
+    os.environ["DIVINEOS_SHARED_DIR"] = str(tmp_path / "shared_home")
 
     from divineos.core.ledger import init_db
 
@@ -218,6 +222,7 @@ def _isolated_db(tmp_path):
     os.environ.pop("DIVINEOS_HIS_ASKS_DB", None)
     os.environ.pop("DIVINEOS_HOOK_TIMING_LOG", None)
     os.environ.pop("DIVINEOS_NIGHT_HOURS", None)
+    os.environ.pop("DIVINEOS_SHARED_DIR", None)
     os.environ.pop("DIVINEOS_DISABLE_AUTO_REMEDIATE", None)
     os.environ.pop("DIVINEOS_SESSION_ID", None)
     # monkeypatch.setattr on the ledger base module's DB_PATH reads the old value through
