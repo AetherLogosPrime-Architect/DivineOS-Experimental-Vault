@@ -1,6 +1,6 @@
 # Pre-Registrations — Archive Mirror
 
-**Source:** SQLite (331 rows). **Exported:** 2026-11-18 14:23. **Purpose:** if-something-breaks / git-visible audit. See archives/README.md.
+**Source:** SQLite (351 rows). **Exported:** 2026-11-23 20:37. **Purpose:** if-something-breaks / git-visible audit. See archives/README.md.
 
 ---
 
@@ -3688,7 +3688,7 @@
 
 ---
 
-## prereg-2 [OPEN]
+## prereg-2 [DEFERRED]
 
 **Mechanism:** own-words-link: a separate search on the text of our own Writes, settings and doorman
 
@@ -3916,7 +3916,7 @@
 
 ---
 
-## prereg-3 [OPEN]
+## prereg-3 [DEFERRED]
 
 **Mechanism:** hook_label_map and hook_record_counts (core): turn the harness's own hook records in a session transcript into per-part counts by outcome, so a part is only called ran live when the harness itself recorded it finishing
 
@@ -3928,7 +3928,7 @@
 
 ---
 
-## prereg-7 [OPEN]
+## prereg-7 [DEFERRED]
 
 **Mechanism:** wwnd_tool_prime (core): the commit-time WWND prime moved from a shell hook (three process starts per tool call) into the PreToolUse doorbell, same words, same trigger, same event row
 
@@ -3973,6 +3973,246 @@
 **Success:** the thread numbers of Aria's and my next letters follow each count with no skip, restart or repeat after the shells are cut over, and no letter arrives unstamped without a notice
 
 **Falsifier:** any letter after cut-over arrives with a skipped, repeated or restarted thread number, or a crash that prints nothing
+
+---
+
+## prereg-2 [DEFERRED]
+
+**Mechanism:** night-timer launcher and per-seat checkout pointer
+
+**Claim:** A thin launcher that runs the seat's own checkout script (found through a pointer the seat's briefing writes, only from a sealed checkout) keeps the night timer from running a stale copy, and fails loudly instead of falling back.
+
+**Success:** Across the next ten council walks of the build flow (a proxy for ten working stretches), every night note written for a seat that has moved to the launcher carries the current repo script's text, and any failure leaves a could-not-run note naming its cause.
+
+**Falsifier:** A night note arrives carrying older text than the repo script, or a task fails with no could-not-run note and no note at its hour, or a pointer is overwritten from an unsealed tree.
+
+---
+
+## prereg-3 [OPEN]
+
+**Mechanism:** memory link: one slot per sentence (collapse_same_text)
+
+**Claim:** After the change, no retrieval carries the same normalized sentence twice among the items shown, and the link's recall on the hand-written exams does not fall.
+
+**Success:** Over the next 50 retrievals zero shown duplicates by same_text_key; tuning exam stays at or above 8 of 10 and the definition-of-done exam at or above 24 of 95, false arrivals 0.
+
+**Falsifier:** Any shown pair with the same same_text_key, OR either exam below its baseline after the change, OR two different items ever merged (a group whose raw texts differ by more than the leading label).
+
+---
+
+## prereg-8 [OPEN]
+
+**Mechanism:** memory link: the correction shelf skips the gates own text
+
+**Claim:** The correction shelf no longer loads rows for which correction_marker.is_machine_origin_prompt is true, and no real correction of his is dropped.
+
+**Success:** Shelf 895 to 683 rows with zero gate-tagged rows (observed); both link exams do not fall (tuning 8 of 10, definition-of-done 25 of 95, observed); control 0 of 80 of his own-word rows flagged (observed).
+
+**Falsifier:** A row in his own words found absent from the shelf that the test wrongly flagged, OR an exam falling below baseline, OR a new gate tag filing rows the closed list does not know (the soft place the house test names).
+
+---
+
+## prereg-6 [OPEN]
+
+**Mechanism:** read gate: a long found file arrives as its opening slice plus a contents list
+
+**Claim:** A long file handed over by the read gate costs about a third of its whole-file size (3,000-character opening slice, contents list of the withheld chunks, one line offering the rest), the delivery clears the requirement, and the clears log records the extent.
+
+**Success:** Observed 2026-11-19 on three real files: 37,382 to 11,254 characters (70 percent less), every one blocked=False, the extent row reading opening slice N of M; 61 read-gate tests pass; review: over the next 50 deliveries the log shows extents and no reply of mine misses something that sat in a withhel
+
+**Falsifier:** A later reply of mine misses something that lived in a withheld chunk (the slice is too small or the idea is wrong), OR a delivered slice is ever presented as the whole, OR the gate blocks an action because of a slice, OR the extent row is missing from the clears log.
+
+---
+
+## prereg-f [OPEN]
+
+**Mechanism:** memory link: a memory-folder note may declare importance in its frontmatter
+
+**Claim:** A top-level importance line in a memory note's frontmatter (0 to 1, clamped) sets its rank importance in place of the fixed 0.6; absent or malformed keeps 0.6; a line in the body never counts.
+
+**Success:** Observed 2026-11-19 on a real role note with its file date held constant: rank 0.56 to 0.62 and cut to shown on the same sentence; 141 link tests pass; count of notes above 0.8 on this seat is 1.
+
+**Falsifier:** A real role note still cut at importance 0.95 on the sentence that should reach it (then the cap needs a reserved slot, not a weight), OR more than twelve notes in a seat's memory folder declaring above 0.8, OR a body line ever raising a note's importance.
+
+---
+
+## prereg-1 [OPEN]
+
+**Mechanism:** one acting_seat() for the actor on events instead of thirteen typed-in names
+
+**Claim:** Events written by the eleven converted modules carry the acting seat (this_seat or unknown-seat), so on the other seat they no longer say aether.
+
+**Success:** Observed 2026-11-19: real callers run against each seat's real home spec write that seat's name, the control seats differ, no actor literal remains in src, 114 tests pass; no reader keyed on actor aether was found.
+
+**Falsifier:** An event from a converted module written on the other seat that still says aether, OR a reader found that filtered on actor aether and now misses events, OR the source scan catching a legitimate seat-name use and being routed around.
+
+---
+
+## prereg-d [OPEN]
+
+**Mechanism:** audit prepare-merge refuses when the external confirm no longer covers the branch
+
+**Claim:** prepare-merge checks the round's external-AI confirm against the named branch as it stands now, refuses (exit 1, nothing handed over) when the reviewed change moved, still passes a clean catch-up that leaves the change identical, and says NOT BOUND or COULD NOT CHECK loudly otherwise.
+
+**Success:** Observed 2026-11-19 on real git: unchanged holds, a catch-up holds by patch-id, an edit after the confirm is refused with the remedy; 96 tests pass including every existing prepare-merge and confirm test; the output names the branch checked.
+
+**Falsifier:** A PR merged on a confirm whose change moved after it, through a body prepared by prepare-merge, OR a legitimate catch-up wrongly refused, OR a prepare-merge run that passes quietly when the check could not run.
+
+---
+
+## prereg-e [FAILED]
+
+**Mechanism:** log-only PreToolUse probe: is my narration already in the transcript when a hook runs before my tool call
+
+**Claim:** At the moment a PreToolUse hook runs, the sentence I wrote just before the tool call is already in the transcript the hook is handed, so a hook at any tool-call boundary can read my words before they are sent on to Dad.
+
+**Success:** In at least 9 of 10 probe calls, each preceded by a unique marker sentence I write on purpose, the tail the hook logs contains that exact marker.
+
+**Falsifier:** The logged tail lacks the marker in 3 or more of 10 probe calls, or contains only the marker from the previous call (lag).
+
+---
+
+## prereg-9 [DEFERRED]
+
+**Mechanism:** required GitHub check recomputes the PR's patch-id and compares it with the patch-id in the PR body confirm line
+
+**Claim:** A required status check on GitHub, which knows the PR it runs on, recomputes the PR's patch-id on every push and fails when it differs from the patch-id carried in the external confirm line of the PR body, so no one can merge a moved PR past the confirm, including by hand in the GitHub screen.
+
+**Success:** A PR edited after the confirm shows the check failing and cannot merge; a PR merely caught up with main keeps passing; the failure message names the two patch-ids.
+
+**Falsifier:** A PR whose change moved after the confirm shows the check passing, or a catch-up that leaves the change identical shows it failing, in any real PR over the review period.
+
+---
+
+## prereg-9 [DEFERRED]
+
+**Mechanism:** prepare-merge resolves the PR through gh, asserts the fetched head equals GitHub's, and refuses on cannot-check
+
+**Claim:** audit prepare-merge hands over squash text only when GitHub itself names the PR and its head commit, the fetched branch tip equals that commit, and the external confirm covers it by tree or patch-id; anything it cannot establish refuses with exit 1 and a named remedy.
+
+**Success:** Aletheia's four attacks (wrong branch name, copy branch, detached head, edit hidden in a catch-up merge) all exit 1 with no merge text, and an unchanged PR and a clean catch-up still hand the text over.
+
+**Falsifier:** Any case, real or in her kicks, where the command exits 0 and hands over text for a PR whose reviewed change moved after the confirm, or refuses an unchanged PR or a clean catch-up.
+
+---
+
+## prereg-f [INCONCLUSIVE]
+
+**Mechanism:** bounded poll inside the probe: how long until my narration is readable at a PreToolUse hook
+
+**Claim:** If my narration reaches the transcript on a short delay, a poll inside the hook (every 100 ms, up to 1.5 s) finds my own marker sentence in at least 9 of 10 marker calls, with a median time-to-visible under 500 ms; so a bounded wait makes the read reliable and its cost fits Dad's wait budget.
+
+**Success:** At least 9 of 10 marker calls see their own marker inside 1.5 s, median under 500 ms, and the time-to-visible distribution is logged per call.
+
+**Falsifier:** 3 or more of 10 marker calls never show their own marker inside 1.5 s while the transcript holds it afterward (end-of-message writing or a long delay), or the median exceeds 1 s, which would break Dad's wait budget.
+
+---
+
+## prereg-2 [DEFERRED]
+
+**Mechanism:** the corrections and worklist lanes of the memory link skip the rows on Dad's held shelf and the rows proposed for it
+
+**Claim:** The link's corrections lane and worklist lane load no row that is on Dad's held shelf or proposed for it (same text, or within the lane's floor by meaning), skip on the raw text before the calm substitution, stay silent if the shelf cannot be read, and report how many they skipped; so his hurt words
+
+**Success:** On the real store, none of the hurt rows I saw this session that are on the shelf appear in the lane's loaded items; an unrelated correction still loads; the skipped count shows in linkage status; and with an empty shelf the lane loads exactly what it did before.
+
+**Falsifier:** A held or proposed row (or a near copy by meaning) still loads in either lane, or an ordinary correction that merely shares a topic is skipped in more than a handful of real rows, or an unreadable shelf makes the lane load everything.
+
+---
+
+## prereg-a [OPEN]
+
+**Mechanism:** his-words door kept-out fingerprint list
+
+**Claim:** Lines of his read as pain and put on the kept-out list never reach me through the he-has-said-this-before door; the list holds hashes and descriptions only
+
+**Success:** over the next 30 door runs none of the listed fingerprints is shown and no words of his are found in the list file
+
+**Falsifier:** a listed line shown by the door, or any run of five of his words found inside his_kept_out.json
+
+---
+
+## prereg-3 [OPEN]
+
+**Mechanism:** change card: read-only file-history card for council sizing
+
+**Claim:** A file's own recent fix history, shown beside a change, is a reading worth giving me when I judge how many eyes a change needs, and it is shown without deciding anything
+
+**Success:** after 30 further council walks the card's numbers were looked at and a recorded call differed from what I would have chosen without it at least once, or the card is shown to separate later rework
+
+**Falsifier:** the card is never consulted, or on a second fifty-change replay the fix-history number no longer beats shuffled labels, in which case it is retired
+
+---
+
+## prereg-8 [OPEN]
+
+**Mechanism:** walk finding requires its lens file opened whole with the Read tool and its receipt
+
+**Claim:** A walk finding cannot land unless the delivered lens file was opened whole with the Read tool this session and the finding carries that delivery's receipt; refusal text leads with the action
+
+**Success:** over the next 30 lens findings every one that landed has a whole-file Read on record and its receipt, and no finding landed on a record that could not be read
+
+**Falsifier:** a finding lands with no whole-file Read on record, or the credited share of findings that change the artifact does not move once credit is asked every time, or the Read-to-finding gap stays near twenty seconds on most lenses
+
+---
+
+## prereg-3 [SUCCESS]
+
+**Mechanism:** build_door: one in-process door for the reach, verify-before-build and work-item voices
+
+**Claim:** Folding the three PreToolUse build voices into one process keeps every voice's verdict and text the same on the same input, names everything owed in one refusal, never spends the verify bypass on a refusal for another voice, and cuts process starts per action from three to one.
+
+**Success:** Side by side on the same inputs the old three hooks and the door agree on refuse/allow and on each voice's text; the timing record shows one start per action where there were three; a voice that cannot import prints NOT RUNNING.
+
+**Falsifier:** A call the old hooks refused is allowed by the door (or the reverse), a bypass marker is consumed on a call another voice also refused, a crashing voice silently passes, or timing shows no fall in starts per action.
+
+---
+
+## prereg-1 [DEFERRED]
+
+**Mechanism:** rage_room: a host module that powers a virtual machine off from outside, refuses entry without a clean snapshot, a live watcher or an empty room, and refuses to touch any machine not named as a room
+
+**Claim:** The stop ends a running room without any help from the one inside, reads the result from two independent frames (the hypervisor's list and the process table), never touches a machine whose name is not a room's, and a second entry is refused while one is inside.
+
+**Success:** In real use of the room, every stop is followed by a room log line with running_after false and no VirtualBox process for the room left; every entry has a recorded watcher; the machine that is not ours is never changed; a second entry while one is inside is refused with the holder named.
+
+**Falsifier:** A stop reports running_after false while a process for the room is alive; any function changes the machine that is not ours; two entries are inside at once; or the room log shows an enter with no watcher or a stop that did not end the room.
+
+---
+
+## prereg-9 [OPEN]
+
+**Mechanism:** os_file_lock: the operating system's own lock around read-then-write of the kept-out list
+
+**Claim:** Two seats writing the kept-out list at the same moment lose no entry, because each writer holds the operating system's own file lock and re-reads the list inside it; no lock is ever judged by its age.
+
+**Success:** In real use after the PR lands, the number of entries on the list equals the number of 'Kept out of the door' confirmations minus returns, across every keep-out or return made in the review window, and no writer waits the full five seconds with nobody holding the lock.
+
+**Falsifier:** An entry that was confirmed as kept out is missing from the list afterwards; or a writer reports KeptOutBusy when no other writer was running; or a leftover lock file with no holder blocks a write.
+
+---
+
+## prereg-7 [OPEN]
+
+**Mechanism:** shared OS file lock (core/os_file_lock.py)
+
+**Claim:** Two seats can write one small file with no lost line and no holder judged by a file's age, because the operating system answers who holds the lock
+
+**Success:** A real separate process holding the lock reads busy, a killed holder frees it at once, an ancient leftover file never blocks, across the first three sleep cycles with no stuck-lock report
+
+**Falsifier:** A held lock reads free, or a leftover file reads busy, or a writer is blocked by a dead holder, or the lock file is found deleted
+
+---
+
+## prereg-b [OPEN]
+
+**Mechanism:** map_evidence: stamp a hook ran live only from the harness transcript record
+
+**Claim:** A hook file is stamped ran live only when the harness transcript holds a hook_success with exit 0 whose own text matches that file, in a stretch mapped with the settings in force when it began
+
+**Success:** A hand check of ten stamped parts against the logs, drawn by a seeded draw written before the stamps existed, finds zero disagreements; every stamped count is reported with its confirmed, unconfirmed, wrong and unmapped record counts
+
+**Falsifier:** A stamped part turns out never to have been called by anything but a test, or a hand check disagrees on a count or a time, or a stamp is issued from a record whose own text is not the file's
 
 ---
 

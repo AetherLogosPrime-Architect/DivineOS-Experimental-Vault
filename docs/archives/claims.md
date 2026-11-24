@@ -1,6 +1,6 @@
 # Claims (open/investigating) — Archive Mirror
 
-**Source:** SQLite (100 rows). **Exported:** 2026-11-18 14:23. **Purpose:** if-something-breaks / git-visible audit. See archives/README.md.
+**Source:** SQLite (100 rows). **Exported:** 2026-11-23 20:37. **Purpose:** if-something-breaks / git-visible audit. See archives/README.md.
 
 ---
 

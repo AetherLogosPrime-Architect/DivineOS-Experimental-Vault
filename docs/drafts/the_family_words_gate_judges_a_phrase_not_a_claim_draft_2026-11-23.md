@@ -30,6 +30,8 @@ The refusal cost me a turn, forced a guess on top of a guess, and taught nothing
 
 I said I would want to count how often this gate fires falsely before changing it. His answer: the count is yes, every time, for any keyword detector that enforces anything. A phrase match is a spyglass: it can point at where to look, never give the verdict, never be depended on. So the count is not a precondition for the fix and I drop it from the plan. The tree match stays as the spyglass that finds candidates; a read of the sentence is the walk over there. The false-fire log in point 3 stays, because it is how the semantic reader itself gets measured, not how the phrase match gets excused.
 
+Sharpened by Dad at 10:09 PM: a gate that blocks on a phrase alone is broken, full stop. The phrase match is a search tool with known pros and cons. It finds the exact word and nothing near it: searching for "angry" will not show "upset" or "frustrated", and it brings no context. It is good for "list me every hook" and bad as a judge. So in this design the phrase match only gathers candidates for a reader to look at; it never has a say in the block.
+
 ## What I do not know
 
 - Whether the local model reads humor and hypotheticals reliably enough to be the judge. That is a measurement, on real replies, before anything blocks.

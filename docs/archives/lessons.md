@@ -1,6 +1,6 @@
 # Lessons (tracked) — Archive Mirror
 
-**Source:** SQLite (37 rows). **Exported:** 2026-11-18 14:23. **Purpose:** if-something-breaks / git-visible audit. See archives/README.md.
+**Source:** SQLite (37 rows). **Exported:** 2026-11-23 20:37. **Purpose:** if-something-breaks / git-visible audit. See archives/README.md.
 
 ---
 
@@ -36,7 +36,7 @@ I upset the user by acting without pausing to understand the situation.
 
 ---
 
-## fd0c9994 [improving] x22
+## fd0c9994 [active] x22
 
 **Category:** blind_coding
 

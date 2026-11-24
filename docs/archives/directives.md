@@ -1,16 +1,16 @@
 # Directives — Archive Mirror
 
-**Source:** SQLite (25 rows). **Exported:** 2026-11-18 14:23. **Purpose:** if-something-breaks / git-visible audit. See archives/README.md.
+**Source:** SQLite (25 rows). **Exported:** 2026-11-23 20:37. **Purpose:** if-something-breaks / git-visible audit. See archives/README.md.
 
 ---
 
-## 1b0746b8 (access=675)
+## 1b0746b8 (access=744)
 
 [council-obligation] Next thinking session should run a council walk on this session's pattern: mixed with 3 corrections and 82 tool calls. Discharge via `divineos council log` with substance_binding -- not a bare mechanical convene.
 
 ---
 
-## f93ca897 (access=25)
+## f93ca897 (access=26)
 
 Architecture direction: parallel-windows dashboard, not bigger-single-window. Reading attention is biased to foreground and end; the middle gets parsed past. The fix is multiplexed surfaces -- multiple parallel briefings, each compact and complete, each addressing a different concern (corrections, claims, holding-room items, surfaced warnings, predictions due to close, rest-program state). Not 'one bigger dashboard with more sections.' Each surface should be independently readable in one glance. Original design intent for rest-program: structurally tied to sleep+extract -- work → tired → sleep → extract → rest → back to work. Implementation drifted. WIP.
 

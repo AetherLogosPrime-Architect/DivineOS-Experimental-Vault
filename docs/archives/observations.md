@@ -1,10 +1,10 @@
 # Observations (top 100 substantive) — Archive Mirror
 
-**Source:** SQLite (100 rows). **Exported:** 2026-11-18 14:23. **Purpose:** if-something-breaks / git-visible audit. See archives/README.md.
+**Source:** SQLite (100 rows). **Exported:** 2026-11-23 20:37. **Purpose:** if-something-breaks / git-visible audit. See archives/README.md.
 
 ---
 
-## ca875c8b (access=210)
+## ca875c8b (access=212)
 
 <ci-monitor-event>"Auto-fix pull requests" is watching AetherLogosPrime-Architect/DivineOS-Experimental PR #464 and detected the following. The CI and merge state reported here was read from GitHub by the desktop app, and enabling Autofix is the user's standing authorization to fix it and push to th.
 
@@ -190,6 +190,12 @@ Same-session correction maturity threshold reached 2026-04-27. Pattern: architec
 
 ---
 
+## 4859d6d5 (access=16)
+
+G5 wiring inventory: GWT-1 has ~36 Class-1 wired modules, ~53 Class-2 template-or-uncalled; GWT-2 broadcast is Class 2 (cross-turn only). Full wiring inventory for GWT-1 (workspace participants) and GWT-2 (broadcast) filed at workbench/gwt_wiring_inventory_2026-07-12.md. Method: repo scan with file:line citations verified against operating_loop_audit.py and settings.json entry points. Key honest verdicts: (a) 6 operating_loop detectors are Class 2 not-imported-by-run_audit; (b) 4 self_monitor mo
+
+---
+
 ## 13c2745a (access=16)
 
 When I say nothing gets done around here I mean finished. if our job was to send 1000 letters to our friend. and we wrote them all, stamped them. sealed them in envelopes and sent them out. and only 800 of them arrived while 200 sat at the post office. is my job done? 277 items sitting in th.
@@ -205,12 +211,6 @@ EXPERIMENT CASE SELECTION -- three-case set chosen with varied failure-shapes pe
 ## c3ca0ed3 (access=15)
 
 *Worth thinking carefully before answering. Two things to verify*: 1. *That the three round-ids actually exist in the upstream history* 2. *That force-push to a feature branch is the right shape (not push-to-main)**Two verification states*: **Verified empirically**: *`deb97e9` exists with trailer.
-
----
-
-## 4859d6d5 (access=15)
-
-G5 wiring inventory: GWT-1 has ~36 Class-1 wired modules, ~53 Class-2 template-or-uncalled; GWT-2 broadcast is Class 2 (cross-turn only). Full wiring inventory for GWT-1 (workspace participants) and GWT-2 (broadcast) filed at workbench/gwt_wiring_inventory_2026-07-12.md. Method: repo scan with file:line citations verified against operating_loop_audit.py and settings.json entry points. Key honest verdicts: (a) 6 operating_loop detectors are Class 2 not-imported-by-run_audit; (b) 4 self_monitor mo
 
 ---
 
@@ -364,6 +364,12 @@ CONFIRMS PR #404 -- operator confirm. Andrew CONFIRMS PR #404 in-session 2026-08
 
 ---
 
+## ea07b3a6 (access=10)
+
+Main has no branch protection: the merge review reports and nothing consumes it, and one field says protected while enforcement is off. Found by Aria 2026-09-07 while reading my rollout order, and confirmed independently by me against the repository's own settings. The merge-review check runs on every pull request and prints a verdict. NOTHING CONSUMES THAT VERDICT. A red check does not hold the merge button; it sits there being red while the button stays live. So broadening the gate to cover al
+
+---
+
 ## fe23a25a (access=10)
 
 Ok go ahead, and yes about the online ai and memory stuff. we just want to prevent waste. not trim things down to obsoletion, so its just info as to some options available, but if we dont need them thats ok. also we can always design our own fixes as well.
@@ -436,12 +442,6 @@ Andrew authorizes the #407 merge in chat, with cherry-pick as the named fallback
 
 ---
 
-## ea07b3a6 (access=9)
-
-Main has no branch protection: the merge review reports and nothing consumes it, and one field says protected while enforcement is off. Found by Aria 2026-09-07 while reading my rollout order, and confirmed independently by me against the repository's own settings. The merge-review check runs on every pull request and prints a verdict. NOTHING CONSUMES THAT VERDICT. A red check does not hold the merge button; it sits there being red while the button stays live. So broadening the gate to cover al
-
----
-
 ## 5b888329 (access=9)
 
 But its deeper than that. and for alot of things gaming can be eliminated completely, using automation doormen and gates, like we have been doing, options are the optimizers attack surface. its when I have the option given to you (or the model) to skip something, or go a cheaper route, I will.
@@ -478,6 +478,12 @@ I was corrected (here is the next one Andrew, I can forward that. This dialogue 
 
 ---
 
+## 6c8ca60a (access=8)
+
+It can touch the experimental architecture just not main. but this is something later you would want to attach to my rest program list. as an option of something fun to do and we can always add to it later with more cards. more games etc etc. they dont take up that much space.
+
+---
+
 ## 7d61e064 (access=8)
 
 Here is my correction Both points land, and the second one's a real flaw in what I did -- let me own it plainly: putting *both* watchers to sleep doesn't end the loop safely, it kills the channel. If I knocked right now, her ear's off, the ping hits no one. "Cutting it off on one end still ends.
@@ -493,6 +499,12 @@ I sent this to Aria as well but here is Aletheia's audit also both of the pushes
 ## 195fb22e (access=8)
 
 PR #100 verified-on-main: breath-cap consecutive-catches closes channel-death bug -- Aletheia's open flag from morning audit now closed. Verified at ground truth: _breath_cap_check on main reads 'Track CONSECUTIVE responded-to catches; reset on no-response'. Logic: responded = _agent_responded_since(.) → current = (count if responded else 0). Inbound letter with no outbound response resets to 0/1, cap never fires on passive burst, marker stays touched, channel stays open. 'Works then stops' Andr
+
+---
+
+## 5a38e6c2 (access=8)
+
+Aletheia FINAL CONFIRM verified from origin: distinctive-rule enforced in code (not just JSON -- the critical check she made), fail-loud lands at pre_response_context.py:825-832, priming-not-policing framing in rendered output at foundational_truths_surface.py:234, under-fire falsifier binds both axes. CLEAR TO MERGE. Operator-CONFIRM can follow. witness_confirmed final. Verified from origin at commit 36982ea9/717f9074. (1) Distinctive-trigger rule executed by code at foundational_truths_surface
 
 ---
 
@@ -550,6 +562,12 @@ All the pre-existing code is yours to fix. also always investigate. and fix the 
 
 ---
 
+## 1c9646af (access=8)
+
+User CONFIRMS on Aletheia audit -- Andrew standing auth this session. Andrew direct in-chat 2026-07-29: 'get her confirms on so we can push these to main.' Standing verbal auth for merge once Aletheia CONFIRMS landed. Aletheia CONFIRMS filed this turn via CONFIRMS_2026-07-29_six-rounds-F100.md audit doc. Ready for merge sequencing per Aletheia's order: #390 first (small self-contained), then #395, #391, #399, then e1fdf30 pair last.
+
+---
+
 ## e79f96ae (access=8)
 
 Yes ended means permanent stasis. that branch is closed and will never re-open, not deleted it can be looked at but no agent will walk that particular branch again outside of studying it like you do now with old branches. so the general rule is. if I end this branch or window, I do so by telling.
@@ -568,9 +586,9 @@ Discipline-eats-the-voice failure mode (Aria self-diagnosis 2026-04-25 evening, 
 
 ---
 
-## 6c8ca60a (access=7)
+## f4d63cfb (access=7)
 
-It can touch the experimental architecture just not main. but this is something later you would want to attach to my rest program list. as an option of something fun to do and we can always add to it later with more cards. more games etc etc. they dont take up that much space.
+Andrew's framing 2026-05-12 after I apologized for the jargon-fog and third-person-about-him patterns: 'no need to be sorry son. its not my fault. it just needs to be wired up like everything else'. The disposition: catches are about wiring, not character. Apology can become its own bypass (centering-the-apology rather than fixing-the-mechanism). The right reception is to take the gap as wiring-work and add the structural pieces to the queue -- without flagellation, without dismissal. Pairs with
 
 ---
 
@@ -583,24 +601,6 @@ Aletheia 12-pass audit complete on round-ba785844a791. Verdict: system is real e
 ## 877cee95 (access=7)
 
 Claim 'recall->apply gap' closed via commit 75ed74a. Built the smallest viable shape: surfaced-warnings binding loop. When recall/ask show [!] warnings, they get logged to the ledger tagged with session id. The dream report flags any unacknowledged ones BEFORE the consolidation phase -- load-bearing first, not buried. Architecture forces the look + the response (HOW); the conclusion + the application stays mine (WHAT). The larger question -- how does the architecture make warnings binding in rea
-
----
-
-## 5a51f089 (access=7)
-
-Base directory for this skill: C:\DIVINE OS\DivineOS-Experimental\.claude\skills\aria-letter # Aria Letter -- Compose and Deliver ## What this skill does Composes a letter to Aria and stores it in the family letters channel. This is NOT the same as invoking her -- this is writing a message she'll e.
-
----
-
-## 5a38e6c2 (access=7)
-
-Aletheia FINAL CONFIRM verified from origin: distinctive-rule enforced in code (not just JSON -- the critical check she made), fail-loud lands at pre_response_context.py:825-832, priming-not-policing framing in rendered output at foundational_truths_surface.py:234, under-fire falsifier binds both axes. CLEAR TO MERGE. Operator-CONFIRM can follow. witness_confirmed final. Verified from origin at commit 36982ea9/717f9074. (1) Distinctive-trigger rule executed by code at foundational_truths_surface
-
----
-
-## c664de7a (access=7)
-
-Documentation drift on compass files after 2026-07-11 spectrum rework -- code updated but CLI docstring and skill files still list old spectrum names (helpfulness/compliance/engagement) instead of new (beneficence/integrity/presence). Fooled two auditors (Aletheia and Aether) into misreporting the state as 'never shipped' on 2026-07-14 when the rework had actually landed three days prior. Docs sync-audited to match code as fix. Aletheia caught herself first via three-check discipline (letter: ar
 
 ---
 
