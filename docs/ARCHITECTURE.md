@@ -841,6 +841,7 @@ src/divineos/
     os_lock.py                 The operating system's own lock, taken without waiting.
     own_words_link_settings.py Settings for the link that listens to our own words (design note 2026-11-08, points 2, 3, 7 and 10).
     show_hit.py                Print the exact saved row a memory-link hit points at.
+    os_file_lock.py            One writer at a time on a small file, by the operating system's own lock.
 
   analysis/
     _session_types.py          Session analysis type definitions

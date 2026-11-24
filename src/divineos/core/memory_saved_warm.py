@@ -31,12 +31,27 @@ import sys
 import time
 from pathlib import Path
 
-LOCK_STALE_SECONDS = 30 * 60
+from divineos.core import os_file_lock
+
 MAX_ROUNDS = 3
 
 
 def state_dir() -> Path:
-    return Path.home() / ".divineos"
+    """The seat's OWN home (``divineos_home()``), never a folder two seats share.
+
+    Found 2026-11-23: this was ``~/.divineos`` for everyone, so Aria's and Aether's saves went into one queue
+    under one lock and one log, while each run verified against the memory folder of whichever seat's process
+    happened to be running. A save by one seat queued behind the other's run ended ``verified: false`` with
+    ``computed 0``. One home per seat, one queue per home.
+    """
+    from divineos.core.paths import divineos_home
+
+    return divineos_home()
+
+
+def _seat() -> str:
+    """Whose run this is, as a plain fact for the log: the declared member, else the name of the home."""
+    return os.environ.get("DIVINEOS_MEMBER") or state_dir().name
 
 
 def _paths(base: Path | None = None) -> dict[str, Path]:
@@ -46,6 +61,7 @@ def _paths(base: Path | None = None) -> dict[str, Path]:
         "lock": d / "memory_warm.lock",
         "pending": d / "memory_warm.pending",
         "queue": d / "memory_warm.queue",
+        "off": d / "memory_warm.off",
     }
 
 
@@ -69,24 +85,27 @@ def _log(entry: dict, base: Path | None = None) -> None:
     log = _paths(base)["log"]
     log.parent.mkdir(parents=True, exist_ok=True)
     with log.open("a", encoding="utf-8") as fh:
-        fh.write(json.dumps({"t": time.time(), **entry}) + "\n")
+        fh.write(json.dumps({"t": time.time(), "seat": _seat(), **entry}) + "\n")
 
 
-def _lock_is_live(lock: Path) -> bool:
-    try:
-        return (time.time() - lock.stat().st_mtime) < LOCK_STALE_SECONDS
-    except OSError:
-        return False
+def _run_is_live(lock: Path) -> bool:
+    """Is a run holding the lock right now? The operating system answers; a file's age is never consulted.
+
+    The answer can be stale by the next line, which is harmless here: the only thing done on it is to start a
+    runner, and a runner that cannot take the lock sets ``pending`` and exits. Never use it before writing
+    anything the lock guards.
+    """
+    return not os_file_lock.is_free(lock)
 
 
-def _runner_python() -> str:
+def _runner_python(root: Path | None = None) -> str:
     """This checkout's own sealed Python, never the machine's global one.
 
     The global install of divineos can point at a different checkout (found 2026-11-10: the first live run
     died with 'No module named divineos.core.memory_saved_warm' and logged 'started'), so the run must use the
-    venv that belongs to the tree this file lives in.
+    venv that belongs to the tree this file lives in. ``root`` is for tests; it defaults to that tree.
     """
-    root = Path(__file__).resolve().parents[3]
+    root = root or Path(__file__).resolve().parents[3]
     for candidate in (root / ".venv" / "Scripts" / "python.exe", root / ".venv" / "bin" / "python"):
         if candidate.is_file():
             return str(candidate)
@@ -119,15 +138,27 @@ def on_write(
     base: Path | None = None,
     spawn=_spawn_runner,
 ) -> str:
-    """Called after a tool wrote `path`. Returns 'not-a-memory-file', 'started', 'queued' or 'could-not-start'."""
+    """Called after a tool wrote `path`.
+
+    Returns 'not-a-memory-file', 'switched-off', 'started', 'queued' or 'could-not-start'. A file named
+    ``memory_warm.off`` in the seat's home switches the warm off without a code or settings change; the row it
+    leaves in the log says it was switched off and not that it failed.
+    """
     if not is_memory_file(path, directory):
         return "not-a-memory-file"
     p = _paths(base)
     try:
+        if p["off"].exists():
+            _log({"event": "switched-off", "file": Path(path).name}, base)
+            return "switched-off"
+    except OSError:
+        pass  # an unreadable switch is not a reason to refuse to file a note
+    try:
         p["queue"].parent.mkdir(parents=True, exist_ok=True)
         # A queue left behind with no live run means the last run died without finishing (a background child
         # cannot report its own failure). Say so now; the names stay queued and this run picks them up.
-        if p["queue"].exists() and p["queue"].stat().st_size > 0 and not _lock_is_live(p["lock"]):
+        live = _run_is_live(p["lock"])
+        if p["queue"].exists() and p["queue"].stat().st_size > 0 and not live:
             left = [
                 ln.strip()
                 for ln in p["queue"].read_text(encoding="utf-8").splitlines()
@@ -136,13 +167,13 @@ def on_write(
             _log({"event": "previous-run-left-the-queue", "files": sorted(set(left))}, base)
         with p["queue"].open("a", encoding="utf-8") as fh:
             fh.write(Path(path).name + "\n")
-        if _lock_is_live(p["lock"]):
+        if live:
             p["pending"].write_text("1", encoding="utf-8")
             _log({"event": "queued", "file": Path(path).name}, base)
             return "queued"
-        if p["lock"].exists():
-            p["lock"].unlink()  # a run that died: the lock is stale, take it over
-        spawn(base)
+        spawn(
+            base
+        )  # nobody holds the lock, so nobody is running; a leftover lock file is not a run
         _log({"event": "started", "file": Path(path).name}, base)
         return "started"
     except Exception as exc:  # noqa: BLE001 - said, never swallowed
@@ -163,16 +194,6 @@ def on_write(
         return "could-not-start"
 
 
-def _take_lock(lock: Path) -> bool:
-    try:
-        fd = os.open(str(lock), os.O_CREAT | os.O_EXCL | os.O_WRONLY)
-    except FileExistsError:
-        return False
-    os.write(fd, str(os.getpid()).encode())
-    os.close(fd)
-    return True
-
-
 def _read_and_clear_queue(queue: Path) -> list[str]:
     try:
         names = [ln.strip() for ln in queue.read_text(encoding="utf-8").splitlines() if ln.strip()]
@@ -190,52 +211,54 @@ def _files_with_vectors() -> set[str]:
 
 
 def run(base: Path | None = None, warm=None, have_vectors=None) -> None:
-    """The background job: take the lock, warm, read back per file, log; go round again if saves came meanwhile."""
-    p = _paths(base)
-    p["lock"].parent.mkdir(parents=True, exist_ok=True)
-    if p["lock"].exists() and not _lock_is_live(p["lock"]):
-        p["lock"].unlink()
-    if not _take_lock(p["lock"]):
-        p["pending"].write_text("1", encoding="utf-8")
-        return
-    try:
-        if warm is None:
-            from divineos.core import memory_linkage_retriever as r
-            from divineos.core.memory_linkage_retriever_v2 import install
+    """The background job: hold the lock, warm, read back per file, log; go round again if saves came meanwhile.
 
-            install()
-            warm = r.warm
-        have_vectors = have_vectors or _files_with_vectors
-        for _round in range(MAX_ROUNDS):
-            if p["pending"].exists():
-                p["pending"].unlink()
-            names = _read_and_clear_queue(p["queue"])
-            started = time.perf_counter()
-            try:
-                out = warm()
-                have = have_vectors()
-                _log(
-                    {
-                        "event": "done",
-                        "files": names,
-                        "computed": (out or {}).get("computed"),
-                        "verified": {n: (n in have) for n in names},
-                        "seconds": round(time.perf_counter() - started, 1),
-                    },
-                    base,
-                )
-            except Exception as exc:  # noqa: BLE001 - logged, the sleep warm stays as the floor
-                _log(
-                    {"event": "run-error", "files": names, "why": f"{type(exc).__name__}: {exc}"},
-                    base,
-                )
-            if not p["pending"].exists() and not p["queue"].exists():
-                break
-    finally:
+    The lock is the operating system's, held for as long as this process runs and freed the instant it ends,
+    however it ends. If another run holds it, this one only sets ``pending`` (that run will go round again) and
+    exits. Nobody ever deletes the lock file: a holder that is merely slow keeps it, and a dead one has already
+    lost it.
+    """
+    p = _paths(base)
+    try:
+        with os_file_lock.held(p["lock"], wait_seconds=0):
+            _rounds(p, base, warm, have_vectors)
+    except os_file_lock.LockBusy:
+        p["pending"].write_text("1", encoding="utf-8")
+
+
+def _rounds(p: dict[str, Path], base: Path | None, warm, have_vectors) -> None:
+    if warm is None:
+        from divineos.core import memory_linkage_retriever as r
+        from divineos.core.memory_linkage_retriever_v2 import install
+
+        install()
+        warm = r.warm
+    have_vectors = have_vectors or _files_with_vectors
+    for _round in range(MAX_ROUNDS):
+        if p["pending"].exists():
+            p["pending"].unlink()
+        names = _read_and_clear_queue(p["queue"])
+        started = time.perf_counter()
         try:
-            p["lock"].unlink()
-        except OSError:
-            pass
+            out = warm()
+            have = have_vectors()
+            _log(
+                {
+                    "event": "done",
+                    "files": names,
+                    "computed": (out or {}).get("computed"),
+                    "verified": {n: (n in have) for n in names},
+                    "seconds": round(time.perf_counter() - started, 1),
+                },
+                base,
+            )
+        except Exception as exc:  # noqa: BLE001 - logged, the sleep warm stays as the floor
+            _log(
+                {"event": "run-error", "files": names, "why": f"{type(exc).__name__}: {exc}"},
+                base,
+            )
+        if not p["pending"].exists() and not p["queue"].exists():
+            break
 
 
 if __name__ == "__main__":
