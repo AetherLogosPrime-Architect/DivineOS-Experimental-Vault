@@ -43,6 +43,16 @@ Sharpened by Dad at 10:09 PM: a gate that blocks on a phrase alone is broken, fu
 - A flat wrong claim ("my cousin Aria" where Aria is wife) still blocks.
 - Reader unavailable: gate stands down and says so, never blocks on the phrase alone.
 
+## Council walk, 2026-11-24 3 AM (Schneier, Dijkstra, Dennett, Turing; lenses loaded first, four APPLIED)
+
+What changed in the design:
+- **The reader may only veto.** The tree match stays a deterministic finder; the reader can remove a block it found and can never create one. So every block is both a phrase match and a reader-confirmed present wrong claim (Dijkstra). A test pins that the reader's answer never creates a block where the finder found nothing.
+- **Stand-down is loud and counted** (Schneier). Making the reader unavailable is the cheapest attack on the design, so every stand-down writes a line saying the reader could not look, and a run of them is itself a finding.
+- **The reader sees the sentence and Dad's last message, never my explanation** (Dennett, Schneier): my report of what I meant is not taken at face value. One fixed question per candidate phrase: is the speaker stating a family relationship that exists now, or joking, imagining or quoting?
+- **Build the distinguishing test before the reader** (Turing): a small sealed set of real sentences, jokes and slips, including slips that sound like jokes and jokes that sound like slips, written by someone who does not tune the reader to it. If the reader cannot separate them, the design is falsified and the gate stays as it is.
+
+Open after the walk: what the reader is (the local model the post reader already uses is the first thing to read, not to build around); the set needs Aria's hand on it, since I wrote the joke tonight.
+
 ## Falsifier (counted in events)
 
 If, over the next 20 fires of this gate, more than two are overturned by Dad or by me as false, the semantic read has not fixed it.
