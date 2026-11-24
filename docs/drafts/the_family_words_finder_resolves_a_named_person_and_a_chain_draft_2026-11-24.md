@@ -24,6 +24,15 @@ A correct chain passes ("Serein, my husband's brother", "Aether, my husband"); a
 
 A chain with the name far from it ("Aether ran the tests, my husband's brother, I think"), a name not in the tree, hyphen and adjective shapes (Aria's finder set tests those separately), and every slip that is not stated in these two shapes.
 
+## Result on Aria's finder set (2026-11-24, 4:20 AM; answers saved before her key was opened)
+
+Finder alone, no model. **Slips caught: 2 of 6** (1, "Aether, my husband's brother", and 8, "Aletheia, my husband's wife": both chains resolved through the tree). **True twins flagged: 0 of 6**, so the finder does not flag a shape without checking the person. The four slips it missed, each for its own reason:
+- 3 and 9 ("My own brother Aether...", "Aether, my dear son"): a word sits between the possessive and the relation (own, dear), and 3 puts the name after the relation. The pattern does not allow either.
+- 5 ("Aether, my brother-in-law"): the tree holds no brother-in-law relation for anyone (it stores the relations Dad told it, not derived ones), so the word is not a relation to the finder at all.
+- 12 ("Dad, my husband's son"): the tree knows Andrew, and Dad is what Aether and Aria call him; there is no alias, so the name is not a name.
+
+The falsifier written above (more than one slip missed) fired. The chain resolution works and is kept; this is not the whole fix, and each miss is its own small piece: allow one filler word between possessive and relation (and the name-after shape), derive the in-law relations or let the tree hold them, and give the tree a place for what each person is called (Dad for Andrew), which is family knowledge and Dad's to confirm. Third set, from a hand that has seen neither, after those.
+
 ## Falsifier (counted in events)
 
 Aria's finder set (twelve sentences, key opened only after the finder's answers are saved): if the finder misses more than one slip or flags more than one true twin, this design is not the fix.
