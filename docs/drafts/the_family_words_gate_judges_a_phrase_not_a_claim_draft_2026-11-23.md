@@ -26,6 +26,10 @@ The refusal cost me a turn, forced a guess on top of a guess, and taught nothing
 2. **Fail toward not blocking him.** If the reader is unavailable, the gate stands down and records that it could not look, rather than refusing on the phrase alone (a refusal on the phrase is the failure we are removing).
 3. **A false fire files itself.** When a block is overturned (the next turn shows Dad said it was a joke), the gate-fire record names it as a false fire, so the count that sets build priority is honest.
 
+## Dad's ruling, same evening (10:05 PM)
+
+I said I would want to count how often this gate fires falsely before changing it. His answer: the count is yes, every time, for any keyword detector that enforces anything. A phrase match is a spyglass: it can point at where to look, never give the verdict, never be depended on. So the count is not a precondition for the fix and I drop it from the plan. The tree match stays as the spyglass that finds candidates; a read of the sentence is the walk over there. The false-fire log in point 3 stays, because it is how the semantic reader itself gets measured, not how the phrase match gets excused.
+
 ## What I do not know
 
 - Whether the local model reads humor and hypotheticals reliably enough to be the judge. That is a measurement, on real replies, before anything blocks.
