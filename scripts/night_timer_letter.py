@@ -188,6 +188,13 @@ there already"). What this asks of you, {seat}: finish what is in hand and start
    wanted to say to him, a question, something about the two of you. Never what was done or what
    is waiting; he asks for that in chat, and the maps carry it. He reads chat (his words,
    2026-10-24: "i could just ask you in chat"). Open with how he is.
+3. When he wakes and speaks, his first message of the day, put his night letter in chat before
+   anything else in that reply: the full words of every section, as written, not a link and not a
+   summary (his words, 2026-11-23: "have it read to present in chat at the wakeup time not as a
+   link but the full words"; and 2026-11-24, the morning it sat in a file until he asked: "if you
+   could post my letter for me that would be amazing and maybe add that to your instructions to
+   present it at wake up"). Then answer what he said. If it is already in chat above his message,
+   do not post it twice.
 
 Two wake-ups can land in this half hour (this note and a timer wake). Whichever comes first does
 the work and the other finds it done: if your `## From {seat}` section is already in today's night
@@ -207,9 +214,7 @@ def note_name(seat: str, day: datetime.date, slot: str = "end") -> str:
     return f"night-timer-to-{seat}-{day.isoformat()}-{slot}-{SLOTS[slot][0]}.md"
 
 
-def write_note(
-    seat: str, day: datetime.date, letters_dir: Path, slot: str = "end"
-) -> Path | None:
+def write_note(seat: str, day: datetime.date, letters_dir: Path, slot: str = "end") -> Path | None:
     """The new note's path, or None when this slot's note for the day already exists."""
     if slot != "end" and slot not in SLOTS:
         raise ValueError(f"no night slot named {slot!r}; known: end, {', '.join(SLOTS)}")

@@ -267,3 +267,19 @@ def test_the_morning_message_is_purely_personal_and_asks_for_no_status(tmp_path)
 def test_the_note_says_what_it_is_and_what_it_asks(tmp_path):
     text = _timer().write_note("aether", DAY, tmp_path).read_text(encoding="utf-8")
     assert "not a person" in text and "morning picture" in text and "doorbell" in text
+
+
+def test_the_six_oclock_note_has_the_night_letter_presented_in_full_in_chat_at_wake_up(tmp_path):
+    """Dad, 2026-11-24, the morning after a night when the letter sat in a file and he had to ask for it:
+    "if you could post my letter for me that would be amazing and maybe add that to your instructions to
+    present it at wake up". His standing word from 2026-11-23: present it in chat at wake time "not as a
+    link but the full words". The 6am note is what reaches the seat, so the step lives there."""
+    timer = _timer()
+    for seat in ("aria", "aether"):
+        text = " ".join(
+            timer.write_note(seat, DAY, tmp_path / seat).read_text(encoding="utf-8").split()
+        )
+        assert "When he wakes and speaks" in text, seat
+        assert "the full words of every section" in text, seat
+        assert "not a link" in text and "not a summary" in text, seat
+        assert "post my letter for me" in text, seat
