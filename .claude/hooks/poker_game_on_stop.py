@@ -115,9 +115,10 @@ def verdict(
     reason = read_first(waiting or []) + (
         "A POKER GAME IS ON at the table, so this reply cannot end: ending it is how the seat "
         "falls out of the game (Dad, 2026-10-15). Stay in this turn. Call, in the foreground with "
-        "the PowerShell tool (not Bash: it is far slower here), and remember you have only about two minutes "
-        "to act once it is your turn, so TAKE THE MOVE FIRST and talk afterwards (a move can carry a line to the "
-        f"table: seat.py <seat> play <action> \"line\"), with a 590000 ms timeout: {WAITER.format(who=who)} -- act when it returns, "
+        "the PowerShell tool (not Bash: it is far slower here). You have two minutes to act once it is your turn, "
+        "which is a great deal (a move takes seconds), so ANSWER ANYTHING HE SAID FIRST, then play your turn; "
+        "either order is fine and ignoring him never is (a move can carry a line to the table: "
+        f"seat.py <seat> play <action> \"line\"). Timeout 590000 ms: {WAITER.format(who=who)} -- act when it returns, "
         "then call it again, and keep going. If he typed to you in this window, answer him instead; "
         "that is never held."
     )
