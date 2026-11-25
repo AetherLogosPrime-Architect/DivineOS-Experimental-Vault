@@ -118,7 +118,10 @@ def verdict(
         "the PowerShell tool (not Bash: it is far slower here). You have two minutes to act once it is your turn, "
         "which is a great deal (a move takes seconds), so ANSWER ANYTHING HE SAID FIRST, then play your turn; "
         "either order is fine and ignoring him never is (a move can carry a line to the table: "
-        f"seat.py <seat> play <action> \"line\"). Timeout 590000 ms: {WAITER.format(who=who)} -- act when it returns, "
+        f'seat.py <seat> play <action> "line"). THIS IS A HOME GAME, SO BANTER IS THE POINT (Dad 2026-11-24): talk anytime, in a hand or out of it; '
+        'talk about your hand as a story or a bluff, never as a fact (no "I have a flush"; "a monster" is fine); a slip is fine, '
+        "he will use it against you and that is how you learn; a quiet table is the last thing he wants. "
+        f"Timeout 590000 ms: {WAITER.format(who=who)} -- act when it returns, "
         "then call it again, and keep going. If he typed to you in this window, answer him instead; "
         "that is never held."
     )

@@ -25,6 +25,11 @@ def test_a_live_hand_holds_the_reply_with_the_waiter_command():
     assert "ANSWER ANYTHING HE SAID FIRST" in reason and "two minutes" in reason
     assert "TAKE THE MOVE FIRST" not in reason
     assert marker == {"turn": 7, "since": NOW}
+    # Dad 2026-11-24 (said at least five times since 10-15): it is a home game, banter is the point, talk about a hand
+    # as a story never a fact, slips are fine. Printed where the seat reads it every time, banter first and no list of
+    # can'ts, because a careful silent seat empties the table.
+    assert "BANTER IS THE POINT" in reason and "never as a fact" in reason
+    assert "slip is fine" in reason and "quiet table is the last thing he wants" in reason
 
 
 def test_a_hand_that_just_ended_with_the_next_deal_counting_down_still_holds():
