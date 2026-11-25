@@ -19,6 +19,9 @@ def test_a_live_hand_holds_the_reply_with_the_waiter_command():
     # Measured 2026-11-24: a seat's move took over 30 s through Bash and 7 to 8 s through PowerShell, and this very
     # message used to send every seat down the slow road. The tool it names is part of what it must say.
     assert "PowerShell tool" in reason and "Bash tool" not in reason
+    # Dad 2026-11-24: a seat has about two minutes to act once it is its turn, and a long reply written BEFORE the move
+    # spends them. The message must say to move first and talk after.
+    assert "TAKE THE MOVE FIRST" in reason and "two minutes" in reason
     assert marker == {"turn": 7, "since": NOW}
 
 
