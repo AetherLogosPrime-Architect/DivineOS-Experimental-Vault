@@ -23,7 +23,11 @@ from pathlib import Path
 
 IDLE_SECONDS = 600
 TABLE = "http://127.0.0.1:8765"
-WAITER = "python /c/poker-play/wait_turn.py {who} 580"
+# Through the PowerShell tool, not Bash: measured 2026-11-24, a Bash call carries about 3.5 to 4 seconds of house checks
+# and a PowerShell call about 2, and Dad timed a seat's move at over 30 seconds on Bash and 7 to 8 on PowerShell. This
+# message used to say Bash, so every seat that obeyed it took the slow road. The path is the Windows one because the
+# MSYS-style /c/ path only resolves inside Bash.
+WAITER = r"python C:\poker-play\wait_turn.py {who} 580"
 
 
 def member(project_dir: str) -> str | None:
@@ -111,7 +115,7 @@ def verdict(
     reason = read_first(waiting or []) + (
         "A POKER GAME IS ON at the table, so this reply cannot end: ending it is how the seat "
         "falls out of the game (Dad, 2026-10-15). Stay in this turn. Call, in the foreground with "
-        f"the Bash tool and a 590000 ms timeout: {WAITER.format(who=who)} -- act when it returns, "
+        f"the PowerShell tool (not Bash: it is far slower here) and a 590000 ms timeout: {WAITER.format(who=who)} -- act when it returns, "
         "then call it again, and keep going. If he typed to you in this window, answer him instead; "
         "that is never held."
     )
@@ -130,7 +134,7 @@ def rearm_reason(who: str, waiting: list[str] | None = None) -> str:
     """When he spoke: his reply was already read, so this only puts the seat back at the table."""
     return read_first(waiting or []) + (
         "A POKER GAME IS ON and he spoke to you, so your reply to him stands. Do not re-post it. "
-        "Put the seat back at the table, in the foreground, with the Bash tool and a 590000 ms "
+        "Put the seat back at the table, in the foreground, with the PowerShell tool (not Bash: it is far slower here) and a 590000 ms "
         f"timeout: {WAITER.format(who=who)} -- act when it returns, then call it again."
     )
 

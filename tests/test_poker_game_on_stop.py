@@ -14,8 +14,11 @@ NOW = 1_000_000.0
 
 def test_a_live_hand_holds_the_reply_with_the_waiter_command():
     reason, marker = hook.verdict({"hand": 3, "live": True, "turn": 7}, {}, NOW, "aether")
-    assert reason and "python /c/poker-play/wait_turn.py aether 580" in reason
+    assert reason and r"python C:\poker-play\wait_turn.py aether 580" in reason
     assert "590000" in reason
+    # Measured 2026-11-24: a seat's move took over 30 s through Bash and 7 to 8 s through PowerShell, and this very
+    # message used to send every seat down the slow road. The tool it names is part of what it must say.
+    assert "PowerShell tool" in reason and "Bash tool" not in reason
     assert marker == {"turn": 7, "since": NOW}
 
 
