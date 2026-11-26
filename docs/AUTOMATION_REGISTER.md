@@ -4,7 +4,7 @@
 
 Companion to [LOADOUT.md](../LOADOUT.md). The loadout describes the house; this lists what runs by itself. Kept separate so that 90+ automations do not crowd out every other room.
 
-**142 automations — 133 wired, 9 switched off.**
+**140 automations — 131 wired, 9 switched off.**
 
 ---
 
@@ -38,7 +38,7 @@ Sorted by when each fires. Drilldown: open any row's file for its full header, r
 |---|---|---|
 | `post-compact.sh` | 2026-09-21 | Lightweight reload AFTER context compression |
 
-### PostToolUse  (16)
+### PostToolUse  (17)
 
 | automation | last touched | purpose |
 |---|---|---|
@@ -50,6 +50,7 @@ Sorted by when each fires. Drilldown: open any row's file for its full header, r
 | `doorbell-post-tool-use.sh` | 2026-09-21 | MINE, and it is the after-the-fact twin of the pre-tool doorbell. Aether. |
 | `file-aletheia-artifact-on-arrival.sh` | 2026-08-14 | PostToolUse(Read) — file Aletheia's artifact the moment it is read. |
 | `mirror-letters-to-shared.sh` | 2026-09-23 | Auto-mirror letters (and dreams) to the shared folder, stamping the thread block first. |
+| `own-words-link.sh` | not on main | PostToolUse on Write\|Edit: the link that listens to our own words. Design note 2026-11-08, points 1 to 10. |
 | `post-commit-auto-close.sh` | 2026-08-31 | Observability only (2026-08-03). Sourcing _lib.sh registers this script in |
 | `post-commit-auto-verify-findings.sh` | 2026-08-31 | PostToolUse(Bash) — auto-verify findings referenced in commit messages. |
 | `post-read-mark-letter-seen.sh` | 2026-09-25 | post-read-mark-letter-seen.sh — PostToolUse(Read) thin doorman. |
@@ -65,13 +66,14 @@ Sorted by when each fires. Drilldown: open any row's file for its full header, r
 |---|---|---|
 | `pre-compact.sh` | 2026-07-03 | Save state BEFORE context compression |
 
-### PreToolUse  (29)
+### PreToolUse  (26)
 
 | automation | last touched | purpose |
 |---|---|---|
 | `aletheia-boot-gate-preflight.sh` | 2026-08-31 | Observability only (2026-08-03). Sourcing _lib.sh registers this script in |
 | `auto-cycle-token-trigger.sh` | 2026-11-04 | Compaction ritual driver — deterministic, in-process, no external monitor. |
 | `blanket-staging-doorman.sh` | 2026-09-23 | refuse a blanket `git add` in a tree where substrate is |
+| `build-door.sh` | not on main | PreToolUse -- the build door: the three build-flow voices as ONE process. |
 | `check-branch-on-push.sh` | 2026-10-29 | PreToolUse(Bash) — fire `divineos check-branch --strict` automatically |
 | `check-council-required.sh` | 2026-10-31 | STATE (updated 2026-07-16 per Marc audit finding #5 + Aria close): |
 | `check-pending-obligations.sh` | 2026-09-23 | PreToolUse(Bash) — block substrate-write CLI commands until pending |
@@ -94,7 +96,6 @@ Sorted by when each fires. Drilldown: open any row's file for its full header, r
 | `stale-file-edit-gate.sh` | 2026-09-22 | PreToolUse gate — refuse to edit a file whose newer version is sitting |
 | `state-gravity-surface.sh` | 2026-10-31 | PreToolUse state-block surfacing — Andrew 2026-05-19. |
 | `venv-python-gate.sh` | 2026-08-31 | PreToolUse gate (Bash) — bare `python` importing divineos reads the WRONG TREE. |
-| `build-door.sh` | 2026-11-20 | PreToolUse -- the three build-flow voices (reach, verify-before-build, work item) as one process; replaced reach-check-doorman.sh, verify-before-build-signal.sh and work-item-doorman.sh. |
 
 ### SessionStart  (5)
 
