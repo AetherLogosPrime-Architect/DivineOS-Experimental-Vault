@@ -5,10 +5,13 @@ Draft: docs/drafts/a_closing_line_is_read_by_meaning_and_the_door_stays_open_dra
 
 from divineos.core.closing_line_reader import (
     WORDINGS,
+    Verdict,
     _parse,
+    blind_notice,
     could_not_read_count,
     ending_of,
     read_closing_line,
+    refusal_text,
     reset_counters,
     seed_for,
 )
@@ -82,6 +85,34 @@ def test_the_prompt_carries_his_last_message_and_the_wording_verbatim():
     for pair in WORDINGS.values():
         for wording in pair:
             assert any(wording in p for p in seen)
+
+
+def test_the_blind_notice_is_empty_at_zero_and_counts_in_the_right_number():
+    reset_counters()
+    assert blind_notice() == ""
+    read_closing_line("Done.", "", lambda p: None)
+    assert "could not read 1 reply " in blind_notice()
+    read_closing_line("Done.", "", lambda p: None)
+    assert "could not read 2 replies " in blind_notice()
+    reset_counters()
+
+
+def test_the_refusal_names_each_question_that_fired_in_plain_words():
+    verdict = Verdict(
+        stops=True, yes_questions=("door_closing", "narrates_my_waiting"), could_not_read=False
+    )
+    text = refusal_text(verdict)
+    assert "not needed" in text
+    assert "waiting" in text
+    assert "permission" not in text
+
+
+def test_the_refusal_has_no_recent_endings_line_when_there_are_none_and_no_notice_at_zero():
+    reset_counters()
+    verdict = Verdict(stops=True, yes_questions=("permission_for_the_asked",), could_not_read=False)
+    text = refusal_text(verdict)
+    assert "last endings" not in text
+    assert "could not read" not in text
 
 
 def test_the_seed_names_only_the_questions_that_said_yes():

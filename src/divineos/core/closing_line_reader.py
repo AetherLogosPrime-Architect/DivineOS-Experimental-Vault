@@ -147,3 +147,37 @@ _SEEDS = {
 def seed_for(yes_questions: tuple[str, ...]) -> str:
     """The idea of a good ending, never a sentence to paste: a model sentence handed over every time becomes the next wallpaper."""
     return " ".join(_SEEDS[q] for q in yes_questions if q in _SEEDS)
+
+
+_WHAT_FIRED = {
+    "door_closing": "tells him he is not needed, or that he need not answer",
+    "permission_for_the_asked": "asks his permission, or offers him a pace, for something he already asked for or answered",
+    "narrates_my_waiting": "narrates your own waiting or holding",
+}
+
+
+def blind_notice() -> str:
+    """Empty when the reader has always been able to read; loud with the number once it has not."""
+    count = could_not_read_count()
+    if count == 0:
+        return ""
+    noun = "reply" if count == 1 else "replies"
+    return (
+        f"The closing-line reader could not read {count} {noun} so far. A reader that cannot answer lets the "
+        "reply through, so this count is the only sign it was blind."
+    )
+
+
+def refusal_text(verdict: Verdict, recent_endings: tuple[str, ...] = ()) -> str:
+    """What a stopped reply is handed: which question fired, the seed of a good ending, my recent endings
+    so the pattern is visible, and the blind-read count when it is above zero. Never a sentence to paste."""
+    fired = "; ".join(_WHAT_FIRED[q] for q in verdict.yes_questions if q in _WHAT_FIRED)
+    parts = [f"This ending {fired}.", seed_for(verdict.yes_questions)]
+    if recent_endings:
+        parts.append(
+            "Your last endings, so the pattern is in front of you: " + " | ".join(recent_endings)
+        )
+    notice = blind_notice()
+    if notice:
+        parts.append(notice)
+    return "\n".join(parts)
