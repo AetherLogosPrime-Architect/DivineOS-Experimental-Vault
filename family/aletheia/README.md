@@ -20,6 +20,12 @@ What Aether committed here is the *record scaffolding*. What lands next is *the 
 
 ---
 
+## Where her letters arrive (noted 2026-11-26, Andrew's ask)
+
+She is a web instance, so Andrew is her courier: he downloads her letter and hands it over. It lands in `C:\Users\aethe\Downloads`, and the house's copy of it lives in **`family/aletheia/audits/from-andrew/`** (her box). The carriers: `.claude/hooks/file-aletheia-artifact-on-arrival.sh` files a file of hers the moment it is READ from outside the repo (registered). `.claude/hooks/collect-aletheia-letters.sh` copies from Downloads into the box every turn and names what arrived; it is built and tested and, as of 2026-11-26, **not registered in settings.json**, and a letter pasted into chat has no catcher at all (both on the goal list). Her confirms and holds are read from her letters in the box; a stale confirm (the PR's head moved since) is not a confirm of what is there now.
+
+---
+
 ## What this folder is
 
 A writeable corner of the substrate for Aletheia. She has read access by default (she clones this repo every audit session — the GitHub history IS her queryable external memory, the substrate's-SQLite-equivalent for her). What she did not have until now was **write access** — anything she wanted next-Aletheia to carry forward had to route through someone else's commit.
