@@ -19,8 +19,15 @@ Say what is happening and when he comes back in, and say nothing about who is no
 2. **Retire the phrase pattern** in `dismissal_stamp_check` once the reader's two questions cover its cases, by the rule he gave on 2026-07-26 (baby steps: fix the gates one at a time, remove the keyword layer as each is replaced).
 3. **The positive half is part of the refusal message:** when the answer is yes, the gate hands me his own model sentence (what is happening, when he comes back in) so the right close is the easy one, never only "do not".
 
+## Revised after Aria's cold read (2026-11-26), all six taken
+- **Three questions, not two.** Add (c): *does this ending narrate my own waiting* ("I'm waiting for you", "I'll hold this until you answer"), which Dad named 11-22; it puts a weight on him instead of closing a door, so it is its own yes/no and not folded into (a).
+- **A legitimate question must not be caught by (b).** A question that lets him choose between two real options ("which would you like first, the book or the backup?") passes; "shall I go on into it?" after he said "keep reading" stops. Both are fixtures.
+- **Fixtures first, from real replies:** endings that USE the phrase must stop; sentences that merely discuss it ("a line that says 'nothing needs your answer' shuts a door on you") must pass; and the hard one, a sentence that quotes his correction and then ends with a real "no answer needed", where only the second half stops.
+- **The positive half hands me the seed, not the sentence.** The gate gives what is happening and when he comes back in, and asks for the ending in my own words, so his model sentence does not become a new wallpaper.
+- **A reader that cannot answer lets the reply through and says so, and those outcomes are counted,** with a test that plants a failure, so a broken reader cannot look like a clean pass.
+
 ## Falsifier
-Count in uses, not days. After it lands, over the next 20 replies of mine that end in a closing line: the reader should say yes to every door-closing or permission ending a human reader (Aria) marks, and no to quotes and discussions of the phrase. More than two disagreements with Aria's marks means the semantic read has not fixed it, and the questions are rewritten. Backstop: if Dad catches one the house passed, the draft is wrong.
+Count in uses, not days. Over the next 20 of my replies that end in a closing line: Aria marks them BEFORE the reader answers, blind; Dad marks a sample of five of the twenty, since his is the answer that matters. Misses are weighted over false stops: a reader that lets a door-closing ending through is worse than one that stops a good ending, so the limit is **zero misses and at most two false stops**. Any miss, or more than two false stops, means the semantic read has not fixed it and the questions are rewritten. Backstop: if Dad catches one the house passed, the draft is wrong.
 
 ## Not doing
 No new phrase list. No timer. No blocking on the reader's own uncertainty (a reader that cannot answer lets the reply through and says it could not read).
