@@ -38,6 +38,12 @@ def test_a_quote_only_paragraph_is_dropped_with_its_lead_in():
     )
 
 
+def test_a_quote_only_paragraph_with_no_lead_in_stays_and_is_marked():
+    # My own brush-off wrapped in quotes on its own paragraph is exactly what must not slip past unseen.
+    ending = ending_of('The check is green.\n\n"Nothing needs your answer on this one."')
+    assert "[quoted: Nothing needs your answer on this one.]" in ending
+
+
 def test_the_count_of_replies_the_reader_could_not_read_is_kept_between_runs():
     reset_counters()
     assert could_not_read_count() == 0

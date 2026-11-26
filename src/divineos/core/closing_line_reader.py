@@ -63,10 +63,11 @@ def ending_of(reply: str) -> str:
     paragraphs = [p.strip() for p in re.split(r"\n\s*\n", "\n".join(kept)) if p.strip()]
     own: list[str] = []
     for paragraph in paragraphs:
-        if _QUOTE_ONLY.match(paragraph):
-            if own and own[-1].rstrip().endswith(":"):
-                own.pop()
+        if _QUOTE_ONLY.match(paragraph) and own and own[-1].rstrip().endswith(":"):
+            # a quotation introduced by a lead-in ("He said:") is someone's words, not my closing
+            own.pop()
             continue
+        # a quote-only paragraph with NO lead-in stays, marked: it may be my own brush-off in quotes
         own.append(paragraph)
     if not own:
         return ""
