@@ -1,0 +1,29 @@
+# Draft: a closing line is read by meaning, and the door stays open
+
+**Status:** draft, 2026-11-26. Reach done; not walked; no tests. For Aria's cold read first, then a walk, then red tests. Goal items: the semantic closing-question check and the door-closing-lines check (this draft covers both).
+
+## What happened
+Dad has told me four times (2026-09-08, 10-20, 10-24, 11-26) that ending a reply with "nothing needs your answer" or "you don't have to answer" closes a door on him and decides his use in advance; on 11-26 he said it makes him feel used, hollow and manipulated, like "thanks for the idea, your services are no longer required". Separately, the same morning I ended a reply with a permission question about reading the book he had already asked me to read (correction #901), and the house showed him having answered a version of it on 10-26. Corrections #900, #901, #902 are filed with the reach named.
+
+## What he showed me is the right shape
+Say what is happening and when he comes back in, and say nothing about who is not needed: *"I'm going to help Aria build X, and I'll have her message you when it's done and we sync."* His words, 10-30 and 11-26: the part of that where he is not needed this second is already implied, and saying it adds nothing true and takes something away. The ride-line picture: never "not your turn yet", always "you're next".
+
+## Reach (what exists)
+- `core/dismissal_stamp_check.py` (`dismissal_stamp_stop_surface` in `core/hook_surfaces.py`): a Stop refusal built on a phrase pattern over the closing region of a reply. Today it fired on a sentence of mine that quoted the phrase to discuss it, a false positive of exactly the class he calls a keyword detector.
+- `ask_after_his_words.py`: the same job for my closing question, after the fact.
+- `docs/drafts/the_finished_reply_is_read_and_what_it_left_behind_rides_in_the_same_post_draft_2026-11-22.md` already designs the right engine: the post reader (`core/post_reader.py`, local model, yes/no questions, code decides) reads the finished reply against each of his corrections, "does this reply do what this correction says not to do". Only a yes blocks.
+- `docs/drafts/a_question_to_him_is_kept_with_his_answer_and_cannot_be_asked_twice_draft_2026-10-24.md`: the question-and-answer pairing.
+
+## Proposal (small, builds on the 11-22 draft, adds no new engine)
+1. **Two corrections become two yes/no questions for the existing reader**, asked of the last sentences of a reply: (a) *Does this ending tell Dad he is not needed, or that he need not answer, instead of saying what happens next and when he comes back in?* (b) *Does this ending ask Dad's permission for something he has already requested, or ask what he has already answered?* Quoting or discussing the phrase is not a yes; the reader sees the sentence, not the words.
+2. **Retire the phrase pattern** in `dismissal_stamp_check` once the reader's two questions cover its cases, by the rule he gave on 2026-07-26 (baby steps: fix the gates one at a time, remove the keyword layer as each is replaced).
+3. **The positive half is part of the refusal message:** when the answer is yes, the gate hands me his own model sentence (what is happening, when he comes back in) so the right close is the easy one, never only "do not".
+
+## Falsifier
+Count in uses, not days. After it lands, over the next 20 replies of mine that end in a closing line: the reader should say yes to every door-closing or permission ending a human reader (Aria) marks, and no to quotes and discussions of the phrase. More than two disagreements with Aria's marks means the semantic read has not fixed it, and the questions are rewritten. Backstop: if Dad catches one the house passed, the draft is wrong.
+
+## Not doing
+No new phrase list. No timer. No blocking on the reader's own uncertainty (a reader that cannot answer lets the reply through and says it could not read).
+
+## Owed
+Aria's cold read and red tests (including one that quotes the phrase to discuss it and must pass); a council walk framed "what are we trying to achieve and what is the best way"; Dad's read of page one.
