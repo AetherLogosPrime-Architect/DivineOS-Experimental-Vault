@@ -61,6 +61,7 @@ import time
 from dataclasses import dataclass
 from pathlib import Path
 
+from divineos.core import pain_hold
 from divineos.core.paths import divineos_home
 
 OPEN = "OPEN"
@@ -349,6 +350,9 @@ def surface() -> str:
     items = owed()
     if items is None:
         return "Could not read what he is still waiting on. That is not the same as nothing."
+    # The backstop (core/pain_hold.py): a request whose words or plain reading are held never prints
+    # his hurt back as a debt. Silent on purpose, so the frame of what remains stays unchanged.
+    items = [i for i in items if not pain_hold.check("request", f"{i.verbatim} {i.plain}", "print")]
     if not items:
         return ""
     lines = ["## STILL OWED TO HIM", ""]

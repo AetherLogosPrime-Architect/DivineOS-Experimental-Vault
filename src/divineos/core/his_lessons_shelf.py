@@ -32,6 +32,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from divineos.core import his_words_door as door
+from divineos.core import pain_hold
 
 LESSONS_DIR = Path.home() / ".divineos-shared" / "dad_corpus"
 VERIFIED = LESSONS_DIR / "verified_lessons.json"
@@ -123,6 +124,11 @@ def load_lessons(verified: Path = VERIFIED, reread: Path = REREAD) -> list[Lesso
     unique = []
     for les in out:
         key = (door._words(les.words), les.for_)
+        # His old hurt stays in the record but never enters the index (core/pain_hold.py); the
+        # print step in surface() is the backstop for a held lesson an older index still carries.
+        # His words and my reading of them are checked together: a gloss can carry the hurt too.
+        if pain_hold.check("his_lessons", f"{les.words} {les.line}", "loader"):
+            continue
         if key not in seen:
             seen.add(key)
             unique.append(les)
@@ -252,6 +258,13 @@ def surface(
     message: str, me: str, context: str = "", index_dir: Path = INDEX_DIR, log: Path | None = LOG
 ) -> str:
     brought, why = bring(message, me, context, index_dir)
+    # The backstop (core/pain_hold.py): a held lesson never prints, whatever index it came from.
+    # A silent drop on purpose, so the frame of what remains stays unchanged.
+    brought = [
+        b
+        for b in brought
+        if not pain_hold.check("his_lessons", f"{b.lesson.words} {b.lesson.line}", "print")
+    ]
     message = door.his_part(message)
     if not message:
         return ""  # not him: nothing to bring and nothing to log

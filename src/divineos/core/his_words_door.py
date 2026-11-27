@@ -41,6 +41,7 @@ import re
 from dataclasses import dataclass
 from pathlib import Path
 
+from divineos.core import pain_hold
 from divineos.core.his_message import typed_part
 
 MODEL_NAME = "all-MiniLM-L6-v2"
@@ -227,6 +228,10 @@ def load_passages(corpus: Path = CORPUS) -> list[Passage]:
             if p in seen:
                 continue
             seen.add(p)
+            # His old hurt stays in the record but never enters the index (core/pain_hold.py); the
+            # print step below is the backstop for a held line an older index still carries.
+            if pain_hold.check("his_words", p, "loader"):
+                continue
             out.append(Passage(text=p, day=ts[:10], ts=ts))
     return out
 
@@ -438,6 +443,17 @@ def surface(message: str, context: str = "", index_dir: Path = INDEX_DIR) -> str
     if not door.looked:
         lines.append(f"Not searched this turn: {door.reason}.")
         return "\n".join(lines) + "\n"
+    # The backstop (core/pain_hold.py): a held line never prints, whatever index it came from. A
+    # silent drop on purpose, so the frame of what remains stays unchanged.
+    door = Door(
+        hits=[h for h in door.hits if not pain_hold.check("his_words", h.passage.text, "print")],
+        repeats=[
+            h for h in door.repeats if not pain_hold.check("his_words", h.passage.text, "print")
+        ],
+        looked=door.looked,
+        reason=door.reason,
+        nearest=door.nearest,
+    )
     if not door.hits:
         # Silent on purpose (Aletheia's hold, 2026-10-16): his rule for the lessons shelf is
         # "nothing when nothing fits: silence is fine, wallpaper is not". A search that ran and

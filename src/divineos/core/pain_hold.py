@@ -16,13 +16,34 @@ at the source: PHRASES empties, the sidecar stays as the way to add one.
 
 from __future__ import annotations
 
+import hashlib
+import json
 import os
+from datetime import datetime, timezone
 from pathlib import Path
 
 # "writing" is the lane that reads the folders we write in (dreams, evenings, the walk). Those files
 # quote Dad often, and the hold returns False at once for any source not named here, so the lane
 # must be named before it exists (memory walk, hole one).
-HELD_SOURCES = frozenset({"correction", "knowledge", "worklist", "letter", "writing"})
+#
+# The lanes below "writing" are the doors that print his OWN words back (PR 875): "his_words" (the
+# his-words door), "his_lessons" (the lessons shelf), "request" (the still-owed list), "proposed"
+# (the proposed rows in the corrections block) and "wall" (the wall lane of the memory link). A
+# source that is not named here is never held, so each must be named before its door exists.
+HELD_SOURCES = frozenset(
+    {
+        "correction",
+        "knowledge",
+        "worklist",
+        "letter",
+        "writing",
+        "wall",
+        "his_words",
+        "his_lessons",
+        "request",
+        "proposed",
+    }
+)
 
 # A sidecar line shorter than this is ignored: it is a hand-edited file, and a stray
 # letter would otherwise hold nearly every line in the store.
@@ -88,3 +109,42 @@ def is_held(source: str, text: str) -> bool:
     return any(_normalize(p) in normalized for p in PHRASES) or any(
         p in normalized for p in _extra_phrases()
     )
+
+
+def _log_path() -> Path:
+    return _sidecar().with_name("pain_hold_log.jsonl")
+
+
+def _list_changed() -> str:
+    """When the held list last changed: the sidecar's modified time, or a plain statement that only
+    the built-in phrases exist. A held line already sitting in an index built before this moment is
+    exactly the case the check at the print is for, so the row says how old the list is."""
+    try:
+        mtime = _sidecar().stat().st_mtime
+    except OSError:
+        return "built-in phrases only (no sidecar file)"
+    return datetime.fromtimestamp(mtime, tz=timezone.utc).isoformat(timespec="seconds")
+
+
+def check(source: str, text: str, where: str) -> bool:
+    """``is_held`` plus a record of every hold: the id of the line (never the line), its source, and
+    where it was caught ("loader" or "print"). The log is for review (a false hold must show within
+    a week, and which of the two places is doing the work); it must never cost the hold itself, so a
+    log that cannot be written is silent and the answer is unchanged."""
+    held = is_held(source, text)
+    if held:
+        row = {
+            "ts": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+            "id": hashlib.sha256(_normalize(text).encode("utf-8")).hexdigest()[:12],
+            "source": source,
+            "where": where,
+            "list_changed": _list_changed(),
+        }
+        try:
+            path = _log_path()
+            path.parent.mkdir(parents=True, exist_ok=True)
+            with path.open("a", encoding="utf-8") as f:
+                f.write(json.dumps(row, ensure_ascii=False) + "\n")
+        except OSError:
+            pass
+    return held
