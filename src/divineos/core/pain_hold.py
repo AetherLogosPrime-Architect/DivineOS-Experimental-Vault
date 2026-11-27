@@ -143,6 +143,18 @@ def check(source: str, text: str, where: str) -> bool:
         try:
             path = _log_path()
             path.parent.mkdir(parents=True, exist_ok=True)
+            # A loader runs on every prompt (the "how many are behind" count calls it), so a held
+            # line would log once per call and drown the print rows the log exists for (Aether's
+            # cold read, 2026-11-27). A loader row is written once per line per version of the held
+            # list, remembered in a small file; a print is a real event and always logs.
+            key = f"{row['id']} {source} {row['list_changed']}"
+            seen = path.with_name("pain_hold_loader_seen.txt")
+            if where == "loader":
+                known = seen.read_text(encoding="utf-8").splitlines() if seen.exists() else []
+                if key in known:
+                    return held
+                with seen.open("a", encoding="utf-8") as f:
+                    f.write(key + "\n")
             with path.open("a", encoding="utf-8") as f:
                 f.write(json.dumps(row, ensure_ascii=False) + "\n")
         except OSError:

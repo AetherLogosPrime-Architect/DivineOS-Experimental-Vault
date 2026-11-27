@@ -165,6 +165,35 @@ def test_a_log_that_cannot_be_written_never_costs_the_hold(monkeypatch, tmp_path
     assert pain_hold.check("his_words", HURT, where="print") is True
 
 
+def test_a_loader_that_runs_every_prompt_logs_each_held_line_once_not_every_call(tmp_path):
+    # unindexed() calls the loader on every prompt (Aether's cold read, finding 2): twenty held
+    # lines would otherwise be twenty rows per call and drown the print rows the log is for.
+    for _ in range(5):
+        assert pain_hold.check("his_words", HURT, where="loader") is True
+    assert len([r for r in _log_rows(tmp_path) if r["where"] == "loader"]) == 1
+    # control: an unheld line is still never logged, and a second held line is its own row
+    assert pain_hold.check("his_words", FINE, where="loader") is False
+    other = "you dont want to fix this and i am tired of asking over and over"
+    assert pain_hold.check("his_words", other, where="loader") is True
+    assert len([r for r in _log_rows(tmp_path) if r["where"] == "loader"]) == 2
+
+
+def test_a_loader_row_is_written_again_when_the_held_list_changes(tmp_path):
+    side = tmp_path / "shared"
+    side.mkdir(parents=True, exist_ok=True)
+    pain_hold.check("his_words", HURT, where="loader")
+    sidecar = side / "pain_held_phrases.txt"
+    sidecar.write_text("a brand new phrase of his\n", encoding="utf-8")
+    pain_hold.check("his_words", HURT, where="loader")
+    assert len([r for r in _log_rows(tmp_path) if r["where"] == "loader"]) == 2
+
+
+def test_a_print_is_logged_every_time_because_each_one_is_a_real_event(tmp_path):
+    for _ in range(3):
+        pain_hold.check("his_words", HURT, where="print")
+    assert len([r for r in _log_rows(tmp_path) if r["where"] == "print"]) == 3
+
+
 def test_check_says_false_for_an_unnamed_source_and_logs_nothing(tmp_path):
     assert pain_hold.check("not-a-lane", HURT, where="print") is False
     assert _log_rows(tmp_path) == []
