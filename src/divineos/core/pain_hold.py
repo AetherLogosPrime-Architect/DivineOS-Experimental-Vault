@@ -22,6 +22,9 @@ import os
 from datetime import datetime, timezone
 from pathlib import Path
 
+from divineos.core.atomic_io import atomic_write_text
+from divineos.core.paths import divineos_home
+
 # "writing" is the lane that reads the folders we write in (dreams, evenings, the walk). Those files
 # quote Dad often, and the hold returns False at once for any source not named here, so the lane
 # must be named before it exists (memory walk, hole one).
@@ -112,7 +115,49 @@ def is_held(source: str, text: str) -> bool:
 
 
 def _log_path() -> Path:
-    return _sidecar().with_name("pain_hold_log.jsonl")
+    """The review log lives in the seat's own home beside the house's other logs, so the house's
+    rotation (core/log_rotation.py, run at sleep) bounds it. Only the phrase list is shared."""
+    return divineos_home() / "pain_hold_log.jsonl"
+
+
+def _event_key(row: dict) -> str:
+    """One key for one kind of event (line id, source, door). The counts and the loader's seen-file
+    both build theirs here, so the records cannot drift apart."""
+    return f"{row['id']} {row['source']} {row['where']}"
+
+
+def _count(path: Path, row: dict) -> None:
+    """Add this event to the counts (never trimmed): per key, how many, since when, until when, and
+    the version of the held list at the last one. Written BEFORE the row, so a row never exists
+    without its count; a count without a row is fine, since the cap drops rows.
+
+    Exact for events that happen one after another. Two processes printing the same line at the same
+    instant can each read the old number and both write the next one, so the count can be one short
+    there, never over. It counts events written, not loader calls: the seen-file keeps a loader that
+    runs every prompt from counting itself. Ids and numbers only, never his words, and nothing
+    prints this file to anyone: it is for checking the hold, not a tally to be read aloud."""
+    try:
+        counts = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+    except ValueError:
+        # A torn file is moved aside, not overwritten: starting over silently would read as "the
+        # hold has seen almost nothing". Nothing is destroyed and the reset can be seen.
+        path.replace(path.with_name("pain_hold_counts.torn.json"))
+        counts = {}
+    key = _event_key(row)
+    entry = counts.get(key) or {
+        "id": row["id"],
+        "source": row["source"],
+        "where": row["where"],
+        "count": 0,
+        "first_seen": row["ts"],
+    }
+    entry["count"] += 1
+    entry["last_seen"] = row["ts"]
+    entry["list_changed"] = row["list_changed"]
+    counts[key] = entry
+    atomic_write_text(
+        path, json.dumps(counts, ensure_ascii=False, sort_keys=True), per_process=True
+    )
 
 
 def _list_changed() -> str:
@@ -147,14 +192,15 @@ def check(source: str, text: str, where: str) -> bool:
             # line would log once per call and drown the print rows the log exists for (Aether's
             # cold read, 2026-11-27). A loader row is written once per line per version of the held
             # list, remembered in a small file; a print is a real event and always logs.
-            key = f"{row['id']} {source} {row['list_changed']}"
             seen = path.with_name("pain_hold_loader_seen.txt")
             if where == "loader":
+                key = f"{_event_key(row)} {row['list_changed']}"
                 known = seen.read_text(encoding="utf-8").splitlines() if seen.exists() else []
                 if key in known:
                     return held
                 with seen.open("a", encoding="utf-8") as f:
                     f.write(key + "\n")
+            _count(path.with_name("pain_hold_counts.json"), row)
             with path.open("a", encoding="utf-8") as f:
                 f.write(json.dumps(row, ensure_ascii=False) + "\n")
         except OSError:

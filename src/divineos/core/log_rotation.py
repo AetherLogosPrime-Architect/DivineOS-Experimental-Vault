@@ -210,6 +210,10 @@ class LogPolicy:
     keep_bytes: int | None = None
     keep_if: Callable[[dict[str, Any]], bool] | None = None
     note: str = ""
+    # The size at which this log is worth rotating. The house default (8MB) suits logs that grow by
+    # megabytes; a small review log that must stay bounded far below it names its own trigger, or
+    # it would never rotate at all.
+    min_bytes: int | None = None
 
 
 POLICIES: tuple[LogPolicy, ...] = (
@@ -248,6 +252,19 @@ POLICIES: tuple[LogPolicy, ...] = (
         keep_lines=2_000,
         keep_bytes=4_000_000,
         note="rows embed whole surfaced-path lists; the volume is per-row, not per-line",
+    ),
+    LogPolicy(
+        filename="pain_hold_log.jsonl",
+        fold=_fold_rowcount,
+        keep_lines=2_000,
+        # A row is about 160 bytes, so this trips a little past the 2,000 rows kept, far below the
+        # house default of 8MB (which these rows would never reach).
+        min_bytes=350_000,
+        note=(
+            "rows only: the exact counts per line, door and list version live in "
+            "pain_hold_counts.json, written when each event happens, because this roster "
+            "re-counts the kept tail on every rotation (probe 2026-11-27)"
+        ),
     ),
 )
 
@@ -339,6 +356,8 @@ def rotate_log(
         return RotationResult(policy.filename, False, "missing", 0, 0, 0, 0, 0)
 
     size = path.stat().st_size
+    if policy.min_bytes is not None:
+        min_bytes = policy.min_bytes
     if size < min_bytes:
         return RotationResult(
             policy.filename, False, f"under {min_bytes} bytes", size, size, 0, 0, 0

@@ -17,6 +17,7 @@ from divineos.core import andrew_request_repeats as repeats
 from divineos.core import his_lessons_shelf as shelf
 from divineos.core import his_words_door as door
 from divineos.core import pain_hold
+from divineos.core.paths import divineos_home
 
 HURT = "i dont even know who you are anymore and i keep trying to talk to you both"
 FINE = "take your time, there has never been a deadline on anything we build together"
@@ -29,7 +30,7 @@ def _own_shared_dir(tmp_path, monkeypatch):
 
 
 def _log_rows(tmp_path):
-    path = tmp_path / "shared" / "pain_hold_log.jsonl"
+    path = divineos_home() / "pain_hold_log.jsonl"
     if not path.exists():
         return []
     return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()]
@@ -161,7 +162,7 @@ def test_every_hold_is_logged_with_id_source_where_and_when_the_list_last_change
 def test_a_log_that_cannot_be_written_never_costs_the_hold(monkeypatch, tmp_path):
     blocker = tmp_path / "a-file-not-a-folder"
     blocker.write_text("x", encoding="utf-8")
-    monkeypatch.setenv("DIVINEOS_SHARED_DIR", str(blocker))  # a folder cannot be made under a file
+    monkeypatch.setenv("DIVINEOS_HOME", str(blocker))  # a folder cannot be made under a file
     assert pain_hold.check("his_words", HURT, where="print") is True
 
 
