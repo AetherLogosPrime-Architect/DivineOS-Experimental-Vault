@@ -29,6 +29,7 @@ import re
 import sqlite3
 import time
 from pathlib import Path
+from typing import NamedTuple
 
 from divineos.core.paths import divineos_home
 
@@ -1063,13 +1064,26 @@ def names_the_row(message: str, correction_id: int) -> bool:
     return re.search(rf"(?<!\d)#?{int(correction_id)}(?!\d)", message) is not None
 
 
-def _conversation(transcripts: list[Path]) -> list[tuple[str, str]]:
-    """The messages in order, as ("he", words he typed) and ("me", text I wrote), through the house's reader of him."""
+class _Event(NamedTuple):
+    """One message in the conversation: who, what, and when the harness stamped it ("" when it did not).
+
+    A named shape so a caller cannot unpack the wrong number of fields, and the receipt reads ``when`` by name."""
+
+    who: str  # "he" (words he typed) or "me" (text I wrote)
+    text: str
+    when: str
+
+
+def _conversation(transcripts: list[Path]) -> list[_Event]:
+    """The messages in the order the files are given, through the house's reader of him.
+
+    The ORDER is the caller's: the default transcripts come newest first, so a caller that wants the order things
+    happened in must hand them oldest first (``confirm_hold_plain`` does)."""
     import json
 
     from divineos.core.his_message import Heard, hear
 
-    events: list[tuple[str, str]] = []
+    events: list[_Event] = []
     for path in transcripts:
         try:
             lines = path.read_text(encoding="utf-8", errors="replace").splitlines()
@@ -1082,7 +1096,7 @@ def _conversation(transcripts: list[Path]) -> list[tuple[str, str]]:
                 continue
             got = hear(record)
             if isinstance(got, Heard):
-                events.append(("he", got.text))
+                events.append(_Event("he", got.text, got.when))
             elif record.get("type") == "assistant":
                 blocks = (record.get("message") or {}).get("content") or []
                 text = "\n".join(
@@ -1091,11 +1105,19 @@ def _conversation(transcripts: list[Path]) -> list[tuple[str, str]]:
                     if isinstance(b, dict) and b.get("type") == "text"
                 ).strip()
                 if text:
-                    events.append(("me", text))
+                    events.append(_Event("me", text, str(record.get("timestamp") or "")))
     return events
 
 
 _RECEIPT_ASKED_CHARS = 1500
+
+# How many of his messages may come AFTER the reply a plain yes pairs with. Counted in his messages, never in
+# minutes: a yes that is still the last thing he said is current however long ago, and one he has talked past
+# is not an answer to what I am asking now. A number I am telling the system, not one it learned: only three plain
+# receipts existed when it was chosen, so it starts generous (a wrongly refused yes costs one question; a wrongly
+# accepted pairing is undone by `unhold`, with the receipt kept) and is reviewed after the first ten plain
+# confirms from the "his messages since" line each receipt now carries.
+MAX_LATER_MESSAGES = 5
 
 
 def confirm_hold_plain(
@@ -1106,12 +1128,17 @@ def confirm_hold_plain(
     Dad, 2026-11-24: "me saying to do it in chat should be enough without me needing to type code or commands."
     The rule under the code line is unchanged: nothing moves on a seat's say-so. The tool checks only facts: his
     words sit inside a message he typed, the last message of mine before that reply names the row as a whole
-    number, and my message came first. What the yes MEANT is ``meaning``, a written judgment kept beside the quote
-    so a reader can disagree with it; the tool cannot and does not decide it.
+    number, and my message came first. The conversation is read in the order it happened, and a reply that more
+    than ``MAX_LATER_MESSAGES`` of his messages follow is refused (a proxy for "is this the answer to what I am
+    asking now", which only a person can judge; the receipt carries both times and the count so one can). What
+    the yes MEANT is ``meaning``, a written judgment kept beside the quote so a reader can disagree with it; the
+    tool cannot and does not decide it.
 
     Returns (rows moved, {row: the reason it was refused}). A refusal moves nothing.
     """
-    paths = _default_transcripts() if transcripts is None else transcripts
+    # The default files come newest first; the pairing needs the order things happened in, or "the most recent
+    # reply" would be the last one in file order, which was the OLDEST file's. Explicit files keep the caller's order.
+    paths = list(reversed(_default_transcripts())) if transcripts is None else transcripts
     words, said = _squash(his_words or ""), (meaning or "").strip()
     moved: list[int] = []
     refused: dict[int, str] = {}
@@ -1126,14 +1153,14 @@ def confirm_hold_plain(
     events = _conversation(paths)
     # Whole words only: "yes" is not inside "yesterday" (Aether's attack 3).
     quote = re.compile(rf"(?<!\w){re.escape(words)}(?!\w)")
-    if not any(who == "he" and quote.search(_squash(text)) for who, text in events):
+    if not any(who == "he" and quote.search(_squash(text)) for who, text, *_ in events):
         return refuse_all("his words were not found in anything he typed.")
     # A reply counts only if the message of mine IMMEDIATELY before it named a row, so a yes about lunch, or the
     # same words said earlier about something else, cannot take the pairing (Aether's attack 4, and the live case
     # of 2026-11-24 where an old mention made an unrelated "yes go ahead" look like the answer). When more than
     # one reply qualifies, the most recent is the one in front of us now.
     last_me, reply_at = "", None
-    for n, (who, text) in enumerate(events):
+    for n, (who, text, *_) in enumerate(events):
         if who == "me":
             last_me = text
         elif (
@@ -1146,14 +1173,29 @@ def confirm_hold_plain(
         return refuse_all(
             "no message of mine before his reply named these rows, so his yes cannot be its answer."
         )
-    asked = next((t for who, t in reversed(events[:reply_at]) if who == "me"), "")
+    # A yes he has talked past is not the answer to what I am asking now. Counted in HIS messages after it, never
+    # in minutes (he has said more than once that we measure by events); his silence leaves it current. Said in
+    # plain words with the fix and no fault: the number of messages is a fact, not something he did wrong.
+    later = sum(1 for e in events[reply_at + 1 :] if e.who == "he")
+    if later > MAX_LATER_MESSAGES:
+        return refuse_all(
+            f"his yes is {later} of his messages old (the limit is {MAX_LATER_MESSAGES}), so it may not be the "
+            "answer to what is being asked now; ask again and use his new reply."
+        )
+    asked_event = next((e for e in reversed(events[:reply_at]) if e.who == "me"), None)
+    asked = asked_event.text if asked_event else ""
     named = [i for i in ids if names_the_row(asked, i)]
     # The whole of his message sits beside the quote, so a "but" cannot hide behind it (attack 1), and the rows the
-    # asking message named are a field of their own, not left to a cut-off copy of the text (attack 5).
+    # asking message named are a field of their own, not left to a cut-off copy of the text (attack 5). The two times
+    # are the harness's own stamps, shown for a person to read ("unknown" when a record carried none); only the
+    # count of his later messages decides anything.
     receipt = (
         f"rows: {', '.join(f'#{i}' for i in named)}\n"
+        f"asked_at: {(asked_event.when if asked_event else '') or 'unknown'}\n"
         f"asked: {asked[:_RECEIPT_ASKED_CHARS]}\n"
-        f"he said: {events[reply_at][1].strip()[:_RECEIPT_ASKED_CHARS]}\n"
+        f"he_said_at: {events[reply_at].when or 'unknown'}\n"
+        f"his messages since: {later}\n"
+        f"he said: {events[reply_at].text.strip()[:_RECEIPT_ASKED_CHARS]}\n"
         f"quote: {his_words.strip()}\n"
         f"meant: {said}"
     )
