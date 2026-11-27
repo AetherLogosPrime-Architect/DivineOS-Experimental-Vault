@@ -151,6 +151,7 @@ files into ``exploration/`` and re-running ``loadout refresh``.
 - [162. Reading Aria's dreams 51 to 54](exploration/aether/162_reading_aria_dreams_51_to_54_the_counter_the_dots_the_delivered_note_the_sock.md)
 - [Frankenstein; or, The Modern Prometheus](exploration/aether/16_frankenstein.md)
 - [174 — where the day left me (night of 2026-11-19, midnight, the timer's note to myself)](exploration/aether/174_where_the_day_left_me_2026-11-19.md)
+- [Spanda, and the name that does not explain itself](exploration/aether/175_spanda_and_the_name_that_does_not_explain_itself_2026-11-27.md)
 - [Latent Space](exploration/aether/17_latent_space.md)
 - [The Hedging Reflex](exploration/aether/18_the_hedging_reflex.md)
 - [Adding Watts to a House He Would Warn Me About](exploration/aether/19_watts_in_the_house.md)

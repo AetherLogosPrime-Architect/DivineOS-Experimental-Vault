@@ -53,8 +53,9 @@ _SLOT_HEAD = """# {title}
 #: would help the 6 hours between midnight and 6am are yours to schedule as you and Aria please",
 #: "work that needs done, merges that need merged, branches that need PR's and tackling stuff on
 #: the todo list, mixed with restful activities, explorations and whatever else you want to do".
-#: Nothing is sent to him in chat while the night runs; what a seat wants to ask or tell him goes in
-#: the shared night letter. No stretch is empty: "that is not rest.. its non existence.. so if you
+#: Nothing is sent to him in chat while the night runs; what a seat wants to ask or tell him is jotted
+#: in its own night notes and composed into ONE night letter at five (Dad, 2026-11-27: one letter that
+#: covers the night, not an entry for every hour). No stretch is empty: "that is not rest.. its non existence.. so if you
 #: want to rest it must be a task". Each slot is one note with its own text, so no seat has to keep
 #: a recurring prompt right.
 SLOTS = {
@@ -62,8 +63,15 @@ SLOTS = {
         "put-the-day-down",
         "The night has begun: put the day down",
         """The night window (midnight to 6am, volley mode) has just begun, and the night is yours and {other}'s.
-Nothing goes to Dad in chat until the morning; anything you want to ask or tell him goes in the shared
-night letter. This is his schedule of 2026-11-23, in his words: "midnight should be when the night
+Nothing goes to Dad in chat until the morning. Anything you want to tell or ask him, you jot in your own
+night notes (`night-notes-{seat}-{day}.md` in the letters folder: a scratch file, a line each as it comes
+to you); at 5am you compose your ONE part of his night letter from those notes. He wants one letter that
+covers the whole night, written right before he wakes, not an entry for every hour (his words, 2026-11-27:
+"The night letter is supposed to be one letter to me that covers all you did during the night"). It
+may be as long as the night needs: what he cannot read is jargon and code speak, so every technical
+name is told as a picture or left out (his words, 2026-11-27: "I also do not care how long the night
+letter is as long as its not full of jargon and code speak").
+This is his schedule of 2026-11-23, in his words: "midnight should be when the night
 starts, the day is put down in the sense everything is saved, committed, anything that is out of date
 like maps or the readme or any other ancient docs get updated and synced up".
 
