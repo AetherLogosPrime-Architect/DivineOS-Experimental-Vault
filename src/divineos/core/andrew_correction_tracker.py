@@ -1084,18 +1084,41 @@ def _conversation(transcripts: list[Path]) -> list[_Event]:
     from divineos.core.his_message import Heard, hear
 
     events: list[_Event] = []
+    seen_uuids: set[str] = set()
     for path in transcripts:
         try:
             lines = path.read_text(encoding="utf-8", errors="replace").splitlines()
         except OSError:
             continue
+        records: list[dict] = []
         for line in lines:
             try:
-                record = json.loads(line)
+                records.append(json.loads(line))
             except ValueError:
                 continue
-            got = hear(record)
+        heard = [hear(record) for record in records]
+        # His messages arrive with copies (his_message.py): a last-prompt bookmark the app rewrites, a queue
+        # enqueue, and a resumed session repeating a record by id. Measured on my real transcripts: 36,396 events
+        # of his, 3,602 of them dated messages and 32,778 bookmark copies, about nine for every message. A bookmark
+        # is a copy of a dated record in the SAME file; a dated record in an older file is a different message, so
+        # a new yes that exists only as a bookmark is not hidden by an old dated one. A bookmark with no dated
+        # copy here is kept once, at its first place, so a yes typed around a crash still counts.
+        # Two limits that are not closed: a resumed file can open with a bookmark copy of the old session's last
+        # message, which has no twin in the new file and counts as one extra message; and two different lone
+        # messages with the same words in one file merge into one at the first place.
+        dated_here = {_squash(h.text) for h in heard if isinstance(h, Heard) and not h.bookmark}
+        lone_here: set[str] = set()
+        for record, got in zip(records, heard):
             if isinstance(got, Heard):
+                if got.bookmark:
+                    key = _squash(got.text)
+                    if key in dated_here or key in lone_here:
+                        continue
+                    lone_here.add(key)
+                elif got.uuid:
+                    if got.uuid in seen_uuids:
+                        continue
+                    seen_uuids.add(got.uuid)
                 events.append(_Event("he", got.text, got.when))
             elif record.get("type") == "assistant":
                 blocks = (record.get("message") or {}).get("content") or []
