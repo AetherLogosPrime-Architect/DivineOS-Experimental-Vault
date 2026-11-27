@@ -27,15 +27,22 @@ from divineos.core.andrew_correction_tracker import (
 )
 
 
-def integrated_count_note(was: str | None) -> str:
-    """The one sentence both confirm commands say when a row that was INTEGRATED goes on the held shelf.
+def integrated_count_note(was: str | None, back: bool = False) -> str:
+    """What the held shelf does to the integrated count, said once for both commands and both directions.
 
-    Held rows are outside the rate, so the integrated count drops. The typed `confirm-hold` said so and the plain-yes
-    `confirm-hold-plain` did not (879, item A). It lives here once, so the two doors cannot drift apart again, and it
-    is empty for every other prior status because for those it would be false: they were never in the integrated
-    count. It states what happens to the rate and nothing about the row itself."""
+    Going on the shelf (``back`` False): a row that was INTEGRATED leaves the integrated count, because held rows
+    are outside the rate. The typed `confirm-hold` said so and the plain-yes `confirm-hold-plain` did not (879, item
+    A). Coming off it (``back`` True): the same row re-enters the count, and `unhold` said only "back where it was
+    before". It is empty for every other prior status because for those it would be false: they were never in the
+    integrated count. It states that the row counts, never that the rate rises or falls, since the rate divides by a
+    figure that moves the same way and can go either way. Nothing here judges the row."""
     if was != "INTEGRATED":
         return ""
+    if back:
+        return (
+            "It was INTEGRATED before it was held, so it is back in the integrated count: "
+            "it counts in the rate again."
+        )
     return "It was INTEGRATED, so it leaves the integrated count: held rows are outside the rate."
 
 
@@ -337,8 +344,14 @@ def register(cli: click.Group) -> None:
     @click.argument("correction_id", type=int)
     def unhold_cmd(correction_id: int) -> None:
         """Give a held row back where it came from, or withdraw a proposal."""
+        # Read BEFORE the call: afterwards the row is no longer in the held list. A proposal that is only
+        # withdrawn has no entry here, so it never says the count moved (nothing moved).
+        was = next((r["was"] for r in list_held() if r["id"] == correction_id), None)
         if unhold(correction_id):
             click.secho(f"[*] #{correction_id} is off the shelf, back where it was before.")
+            note = integrated_count_note(was, back=True)
+            if note:
+                click.secho(f"    {note}", fg="bright_black")
             return
         click.secho(f"Refused: #{correction_id} is neither held nor proposed.", fg="red", err=True)
         raise click.exceptions.Exit(1)

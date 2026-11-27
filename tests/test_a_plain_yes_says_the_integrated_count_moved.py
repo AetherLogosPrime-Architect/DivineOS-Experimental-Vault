@@ -160,6 +160,100 @@ def test_a_refused_confirmation_says_nothing_about_the_count(tmp_path):
     assert "integrated count" not in result.output
 
 
+BACK_SENTENCE = "is back in the integrated count: it counts in the rate again."
+
+
+def _unhold(row: int):
+    return CliRunner().invoke(cli, ["andrew-correction", "unhold", str(row)])
+
+
+def _status_of(row: int) -> str:
+    conn = act._conn()
+    try:
+        return conn.execute(
+            "SELECT status FROM andrew_corrections WHERE id = ?", (row,)
+        ).fetchone()[0]
+    finally:
+        conn.close()
+
+
+def _listed_integrated() -> int:
+    """The Integrated figure as the list command prints it: a second door to the same number."""
+    out = CliRunner().invoke(cli, ["andrew-correction", "list"]).output
+    return int(out.split("Integrated:")[1].split()[0])
+
+
+def test_unhold_of_an_integrated_row_says_it_is_back_in_the_count_and_the_count_agrees(tmp_path):
+    row = _row("INTEGRATED")
+    assert _plain_yes(tmp_path, row).exit_code == 0
+    before, listed_before = act.integration_rate(), _listed_integrated()
+    result = _unhold(row)
+    after, listed_after = act.integration_rate(), _listed_integrated()
+    assert result.exit_code == 0, result.output
+    assert BACK_SENTENCE in result.output
+    assert _status_of(row) == "INTEGRATED", "the row must come back as it was, not as OPEN"
+    assert after["integrated"] == before["integrated"] + 1 and after["held"] == before["held"] - 1
+    assert listed_after == listed_before + 1, "a second door to the same number agrees"
+
+
+def test_control_unhold_of_a_row_held_from_open_never_says_the_count_moved(tmp_path):
+    row = _row("OPEN")
+    assert _plain_yes(tmp_path, row).exit_code == 0
+    before = act.integration_rate()
+    result = _unhold(row)
+    assert result.exit_code == 0, result.output
+    assert "off the shelf" in result.output, "control: the unhold itself still prints"
+    assert "integrated count" not in result.output
+    assert act.integration_rate()["integrated"] == before["integrated"]
+
+
+def test_withdrawing_a_proposal_for_an_integrated_row_says_nothing_about_the_count():
+    row = _row("INTEGRATED")  # proposed, never held: nothing moved in the count
+    before = act.integration_rate()
+    result = _unhold(row)
+    assert result.exit_code == 0, result.output
+    assert "integrated count" not in result.output
+    assert act.integration_rate()["integrated"] == before["integrated"]
+
+
+def test_a_refused_unhold_says_nothing_about_the_count():
+    row = act.file_correction("a row of his words that was never proposed and never held")
+    result = _unhold(row)
+    assert result.exit_code == 1
+    assert "integrated count" not in result.output
+
+
+def test_a_legacy_held_row_with_no_stored_prior_status_comes_back_open_and_says_nothing():
+    row = _row("OPEN")
+    conn = act._conn()
+    try:
+        conn.execute(
+            "UPDATE andrew_corrections SET status = 'HELD', status_before_hold = NULL WHERE id = ?",
+            (row,),
+        )
+        conn.commit()
+    finally:
+        conn.close()
+    result = _unhold(row)
+    assert result.exit_code == 0, result.output
+    assert _status_of(row) == "OPEN"
+    assert "integrated count" not in result.output
+
+
+@pytest.mark.parametrize("was", [None, "", "OPEN", "MISFILED", "DEFERRED", "HELD"])
+def test_the_back_direction_is_empty_for_anything_that_was_not_integrated(was):
+    assert commands.integrated_count_note(was, back=True) == ""
+
+
+def test_the_two_directions_are_two_sentences_of_one_helper():
+    leaving = commands.integrated_count_note("INTEGRATED")
+    back = commands.integrated_count_note("INTEGRATED", back=True)
+    assert leaving != back and "leaves" in leaving and BACK_SENTENCE in back
+    assert "rises" not in back and "falls" not in back, (
+        "the rate can move either way; say only that it counts"
+    )
+
+
 @pytest.mark.parametrize("was", [None, "", "OPEN", "MISFILED", "DEFERRED", "HELD"])
 def test_the_helper_is_empty_for_anything_that_was_not_integrated(was):
     assert commands.integrated_count_note(was) == ""
