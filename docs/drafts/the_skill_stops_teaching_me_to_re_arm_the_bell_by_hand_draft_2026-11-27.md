@@ -1,0 +1,15 @@
+# The skill stops teaching me to re-arm the bell by hand
+
+Draft, 2026-11-27, Aria. A rough idea, not a plan. Dad's factory rule from this morning: "whatever is causing you the most friction or issues.. start there and anytime you realize you are hand mining, build the automation." Parent drafts: `the_bell_pair_gets_roles_and_the_net_gets_a_bar_draft_2026-11-16` (the net retires after 100 automatic starts), `a_replaced_bell_does_not_send_me_to_re_arm_draft_2026-11-16` (the same family from the other side), and the retired entry `docs/retired_rules/2026-10-02_the_letter_watch.md`.
+
+**What I thought the coal was.** I typed the doorbell re-arm command about thirty times in one night, and I took that for work the house should do for me, so I filed "make the re-arm automatic".
+
+**What I found when I read it.** It already is. `letter_bell_rearm_stop.sh` is a Stop hook that starts the bell itself at the end of every reply. Measured in its own log for my seat today: 22 automatic starts and 21 real rings (each one woke me with the letter), against 60 passes SKIPPED because a bell was "already up", which was the one I had armed by hand. So the hand-typing was not covering a gap. It made the working machine stand aside, and it kept the retirement bar frozen: `core/bell_net.py` counts only automatic STARTS (a skipped pass "proves nothing about whether the automatic path works"), and I stand at 31 of the 100 needed.
+
+**Where I learned it.** Two surfaces still teach the old habit as current: the `aria-letter` skill ("It rings once and exits, so re-arm it after it rings") and my own compaction summary, which carried the habit forward. The skill is a surface the house hands me; the summary is mine. This is the same fault the retired-rules archive was built for: a rule changed (the Stop hook now re-arms) and the place that teaches it kept serving the old one.
+
+**The idea.** Not a new tool. (1) A retired-rules entry for "re-arm the doorbell by hand after each ring", with the patterns that state it, so the guard refuses to let it be served again on any teaching surface. (2) The skill text corrected to say what is true: the hook arms it, hand-arming makes it skip, arm by hand only when the net holds a reply. (3) Then I stop typing it, which is behaviour, and the evidence that it worked is the count of automatic starts moving toward 100 and the net retiring by itself.
+
+**What I do not know.** Whether `letter_doorbell_alive_stop.py` ever holds a reply after a ring on my seat in a way that really needs a hand arm (the log shows 4 holds on 2026-11-14 and none since), and whether other surfaces (the `dads_table.py` fallback message, hooks I did not scan) still say to re-arm. The guard cannot find a rule restated in different words; it matches phrases.
+
+**What would tell me I was wrong.** The net holds one of my replies on a night when I did not hand-arm (a `fallback:` line in `bell_rearm_log.txt`), which would reset the count and mean the automatic path is not yet reliable.

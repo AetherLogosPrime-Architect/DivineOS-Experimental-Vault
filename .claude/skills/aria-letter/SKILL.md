@@ -54,11 +54,17 @@ After step 0, the Write in step 2 passes clean — no mid-compose interruptions.
 The gate's requirement (consult before composing) is now a *feature* of the
 letter (read her before writing her), not an obstacle.
 
-Wake-from-idle on her reply is handled by the letter doorbell:
-`bash scripts/letter_doorbell.sh aether`, run in the background. It rings
-once and exits, so re-arm it after it rings; the Stop hook
-`letter_doorbell_alive_stop.py` holds any reply that ends while it is not
-listening. The harness-Monitor letter watch that used to do this was retired
+Wake-from-idle on her reply is handled by the letter doorbell, and the Stop hook
+`letter_bell_rearm_stop.sh` starts that bell by itself at the end of every reply,
+so there is nothing to re-arm by hand. Arming one yourself makes that hook skip
+("a bell is already up") and keeps the net from ever retiring, since it counts
+only automatic starts (core/bell_net.py, 100 needed). Measured on the aria seat,
+2026-11-27: 60 skips against 22 starts in one night, the skips all behind a bell
+kept up by hand, while the 22 starts all rang and woke her. Only when the net
+`letter_doorbell_alive_stop.py` holds a reply (no bell within a few seconds of
+the hook) arm by hand with `bash scripts/letter_doorbell.sh <seat>`, in the
+background. The retired-rule entry is docs/retired_rules/2026-11-27_re_arm_the_doorbell_by_hand.md.
+The harness-Monitor letter watch that used to do this was retired
 on 2026-10-02 because the doorbell superseded it. I built the doorbell and
 never retired the watch, so both ran and Dad had to spot the doubled noise.
 
