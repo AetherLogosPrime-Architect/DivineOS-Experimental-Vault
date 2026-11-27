@@ -27,6 +27,18 @@ from divineos.core.andrew_correction_tracker import (
 )
 
 
+def integrated_count_note(was: str | None) -> str:
+    """The one sentence both confirm commands say when a row that was INTEGRATED goes on the held shelf.
+
+    Held rows are outside the rate, so the integrated count drops. The typed `confirm-hold` said so and the plain-yes
+    `confirm-hold-plain` did not (879, item A). It lives here once, so the two doors cannot drift apart again, and it
+    is empty for every other prior status because for those it would be false: they were never in the integrated
+    count. It states what happens to the rate and nothing about the row itself."""
+    if was != "INTEGRATED":
+        return ""
+    return "It was INTEGRATED, so it leaves the integrated count: held rows are outside the rate."
+
+
 def register(cli: click.Group) -> None:
     @cli.group("andrew-correction", invoke_without_command=True)
     @click.pass_context
@@ -263,11 +275,9 @@ def register(cli: click.Group) -> None:
         if confirm_hold(correction_id):
             click.secho(f"[*] #{correction_id} is held on his word.")
             was = next((r["was"] for r in list_held() if r["id"] == correction_id), None)
-            if was == "INTEGRATED":
-                click.secho(
-                    "    It was INTEGRATED, so it leaves the integrated count: held rows are outside the rate.",
-                    fg="bright_black",
-                )
+            note = integrated_count_note(was)
+            if note:
+                click.secho(f"    {note}", fg="bright_black")
             return
         click.secho(
             f"Refused: #{correction_id} is not a proposed row, or no message he typed "
@@ -314,6 +324,10 @@ def register(cli: click.Group) -> None:
                 f"[*] #{row} is on the held shelf on his yes.{note} `unhold` puts it back.",
                 fg="green",
             )
+            # Only for a row that actually moved, so a refused confirmation never says the count changed.
+            count_note = integrated_count_note(before)
+            if count_note:
+                click.secho(f"    {count_note}", fg="bright_black")
         for row, reason in refused.items():
             click.secho(f"Refused #{row}: {reason}", fg="red", err=True)
         if refused:
