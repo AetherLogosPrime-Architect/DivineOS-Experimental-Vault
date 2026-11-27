@@ -30,6 +30,18 @@ Dad, 2026-11-16: *"i have said REPEATEDLY TO FIX THE GODDAMN HOOKS.. did you? no
 - A risk the walk could not see because it was built on my wrong premise: the router hook runs under a 10-second limit, and `hook_surfaces.py` records a measured case where the harness killed it (78 of 80 Stop runs never finished on one seat before a cache). Folding the 24 standalone hooks behind it makes it slower. Step 3 has to carry a time budget per surface, or it brings back the timeouts he named on 11-16.
 - The walk (walk-a2a755c44066) stands for its other findings but its bell-family finding named three hooks; it is two, and hook 11 is the survivor, not a cut.
 
+## Heimdall: the watcher that speaks (Dad, 2026-11-26, added the evening the twelve notices showed on his screen)
+Dad: *"if its risky you can do the repair manually but without that guard you have zero clue anything failed at all.. so you need a watcher.. your own version of Heimdall"*, after the smoke-alarm picture: *"when the battery is low.. it spends whats left of what it has to chirp and let you know"*, and *"link certain programs together like a buddy system, so if one fails the other reboots it."*
+
+What exists: the record (`~/.divineos/hook_timing.jsonl`, 10,629 rows in two hours that day, liveness proven), a reader (`divineos hook-budget`, which also counts runs that never ended), and the platform's own chirp (the "a hook didn't answer in time" notice). Measured the same evening: twelve notices on his screen in half an hour equalled exactly twelve over-limit runs in the log (3 continuity-frame-detector, 3 lepos-channel-reflect, 2 correction-shape-v2-stop, 2 doorbell-pre-tool-use, 1 post-commit-auto-close, 1 promise-reach-detector). So the record knew; nobody was told until he saw it on screen.
+
+What is missing is the voice. A small watcher that reads that record and speaks at the next prompt when a check has missed its time, naming which one and how many times, so it is a chirp that names its battery and not one of twelve identical notices.
+- **Watcher, not repairer.** It knows and says; the repair stays mine, by hand, looking at what failed. An automatic restart can loop on a bad state, so if a restart is ever added it is once, then a loud line.
+- **Outside the crowd.** A buddy pair that shares the busy machine is slow together, so the watcher has its own small clock and is not one of the checks it watches. It also pats down its own heartbeat: if it has not run in a long while, that silence is itself the alarm (a dead man's switch).
+- **A chirp that is answered.** It repeats until a count it can see goes down; a line that nobody acts on is the twelve notices again.
+- **Its first test is to break it.** Stop it on purpose and confirm the silence is noticed (truth six).
+Owed: Aether's read (he built the timing record and `hook-budget`), the walk, tests first. It is also a candidate first piece of step 4 above, since a per-hook count is what it speaks from.
+
 ## What this does not do
 It does not decide for him which hooks are good. It gives each hook the sentence it has never had, so he and I can read the 25 sentences together and cut. Step 2 and 3 are the ones he cares about; step 1 is what makes them safe.
 

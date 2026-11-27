@@ -32,7 +32,8 @@ you checking. So this clones from the bundle it just wrote and counts what
 comes back, and opens every snapshot and runs integrity_check. If any of that
 fails, the run is a FAILURE even though every file was written.
 
-NOTHING PRE-EXISTING IS EVER DELETED. The drive may hold unrelated things
+NOTHING PRE-EXISTING IS EVER DELETED (the one exception is the tool's own earlier copy of the shared letters inside
+the same dated folder, which it replaces). The drive may hold unrelated things
 (this one has a music library on it). Everything lands under a dated directory.
 
 Usage:
@@ -43,13 +44,16 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
+import os
 import shutil
 import sqlite3
 import subprocess
 import sys
 import tempfile
 import time
+import zipfile
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -142,6 +146,273 @@ def snapshot_databases(dest: Path, sources: list[tuple[str, Path]], dry: bool) -
             raise SystemExit(f"INTEGRITY FAILURE on {src.name}: {row['integrity']}")
         rows.append(row)
     return rows
+
+
+SEAT_DIRS = (".divineos", ".divineos-aria")
+
+
+def seat_db_sources(home: Path, seat_dirs: tuple[str, ...] = SEAT_DIRS) -> list[tuple[str, Path]]:
+    """Every seat's databases, each in a group that names whose it is and where it lives.
+
+    The backup used to read only ~/.divineos/data: one seat. The other seat lives in ~/.divineos-aria (databases at
+    its top level and under data/), so a restore brought back nothing of hers, and a same-named file
+    (andrew_corrections.db) made the dry run look covered when it was a different, stale object (found by the
+    exit drill Dad asked for, 2026-11-24). Group names: ``home_<seat>`` for a seat's top-level databases and
+    ``home_<seat>_data`` for its data/ ones, where <seat> is the folder name without its dot. The first seat keeps
+    the old group name ``home_divineos_data`` so existing backups still restore.
+    """
+    out: list[tuple[str, Path]] = []
+    for seat in seat_dirs:
+        name = seat.lstrip(".")
+        out += [(f"home_{name}", p) for p in sorted((home / seat).glob("*.db"))]
+        out += [(f"home_{name}_data", p) for p in sorted((home / seat / "data").glob("*.db"))]
+    return out
+
+
+def _sha256(path: Path) -> str:
+    h = hashlib.sha256()
+    with path.open("rb") as f:
+        for block in iter(lambda: f.read(1 << 20), b""):
+            h.update(block)
+    return h.hexdigest()
+
+
+def uncovered_seat_dirs(
+    home: Path, seat_dirs: tuple[str, ...] = SEAT_DIRS
+) -> list[tuple[str, int]]:
+    """Directories that look like a seat's home but are not backed up, with how many databases each holds.
+
+    ``~/.divineos-aether`` is an empty twin today; the day it holds something it would be a silent hole. The
+    shared letters folder is copied separately and is not a seat. (Aether's attack, 2026-11-24.)
+    """
+    out: list[tuple[str, int]] = []
+    for p in sorted(home.glob(".divineos*")):
+        if p.is_dir() and p.name not in seat_dirs and p.name != ".divineos-shared":
+            out.append((p.name, sum(1 for _ in p.rglob("*.db"))))
+    return out
+
+
+def restore_databases(backup: Path, home: Path) -> list[str]:
+    """Put each snapshot back where its group says it belongs. Nothing is deleted.
+
+    The house must be quiet (nobody running) for a real restore. In order, so a failure cannot leave half a restore:
+    (1) every snapshot is copied to a ``.restoring`` file beside its target, byte-compared with the snapshot and
+    integrity-checked, before anything live is touched, so a damaged backup changes nothing; (2) each target is
+    swapped in, and a file being replaced is kept beside it as ``<name>.before-restore-<stamp>`` TOGETHER with its
+    ``-wal`` and ``-shm``, because SQLite reads a leftover -wal against the new file and silently brings back the
+    old history (Aether's finding, proved on fake files: 100 rows from a 10-row snapshot); (3) if any swap fails,
+    the ones already done are put back. Groups this function does not understand (``repo_family`` belongs in the
+    restored repository) are listed in ``restore_databases.last_skipped`` and not touched.
+    """
+    plan: list[tuple[str, Path, Path]] = []
+    skipped: list[str] = []
+    stamp = time.strftime("%Y%m%d%H%M%S", time.gmtime())
+    for group_dir in sorted((backup / "databases").glob("*")):
+        group = group_dir.name
+        if not group.startswith("home_"):
+            skipped += [f"{group}/{p.name}" for p in sorted(group_dir.glob("*.db"))]
+            continue
+        data = group.endswith("_data")
+        seat = group[len("home_") : -len("_data")] if data else group[len("home_") :]
+        target_dir = home / f".{seat}" / ("data" if data else "")
+        plan += [(group, snap, target_dir / snap.name) for snap in sorted(group_dir.glob("*.db"))]
+
+    staged: list[tuple[str, Path, Path]] = []
+    try:
+        for group, snap, target in plan:
+            target.parent.mkdir(parents=True, exist_ok=True)
+            staging = target.with_name(target.name + ".restoring")
+            shutil.copy2(snap, staging)
+            staged.append((group, staging, target))
+            if _sha256(staging) != _sha256(snap):
+                raise SystemExit(f"COPY DIFFERS from its snapshot: {group}/{snap.name}")
+            check = sqlite3.connect(f"file:{staging}?mode=ro", uri=True)
+            try:
+                verdict = check.execute("pragma integrity_check").fetchone()[0]
+            finally:
+                check.close()
+            if verdict != "ok":
+                raise SystemExit(f"INTEGRITY FAILURE in snapshot {group}/{snap.name}: {verdict}")
+    except BaseException:
+        for _, staging, _ in staged:
+            staging.unlink(missing_ok=True)
+        raise
+
+    done: list[dict] = []
+    restored: list[str] = []
+    try:
+        for group, staging, target in staged:
+            entry: dict = {"target": target, "moved": [], "placed": False}
+            done.append(entry)
+            for old in (target, Path(f"{target}-wal"), Path(f"{target}-shm")):
+                if old.exists():
+                    aside = old.with_name(f"{old.name}.before-restore-{stamp}")
+                    old.rename(aside)
+                    entry["moved"].append((old, aside))
+            staging.rename(target)
+            entry["placed"] = True
+            restored.append(f"{group}/{target.name}")
+    except BaseException:
+        for entry in reversed(done):
+            if entry["placed"] and entry["target"].exists():
+                entry["target"].unlink()  # our own restored copy of a snapshot, not data
+            for old, aside in entry["moved"]:
+                if aside.exists():
+                    aside.rename(old)
+        for _, staging, _ in staged:
+            staging.unlink(missing_ok=True)
+        raise
+    restore_databases.last_skipped = skipped  # type: ignore[attr-defined]
+    return restored
+
+
+restore_databases.last_skipped = []  # type: ignore[attr-defined]
+
+
+SKIP_DIRS = {
+    ".git", ".venv", "__pycache__", ".mypy_cache", ".ruff_cache", ".hypothesis", ".pytest_cache",
+    "node_modules", ".benchmarks", ".direnv", "tmp",
+}  # fmt: skip
+SKIP_PREFIXES = ("graphify-out",)
+DB_SUFFIXES = (".db", ".db-wal", ".db-shm")
+
+
+def file_sources(
+    home: Path, trees: list[Path], seat_dirs: tuple[str, ...] = SEAT_DIRS
+) -> list[tuple[str, Path]]:
+    """What is NOT a database: each seat's state files, the Claude memory notes, and the working trees.
+
+    Aether's 11-15 backup copied whole folders by hand, so it held all of this; the first version of this tool took
+    only databases, the repo bundle and the letters, and replacing the old backup with it would have lost the rest
+    (Dad: "everything in it"). A working tree matters beyond its bundle because uncommitted work (dreams, letters,
+    drafts) lives only there. Databases are never plain-copied here: they are snapshotted with ``VACUUM INTO``.
+    """
+    out: list[tuple[str, Path]] = []
+    for seat in seat_dirs:
+        if (home / seat).is_dir():
+            out.append((f"files_{seat.lstrip('.')}", home / seat))
+    for mem in sorted((home / ".claude" / "projects").glob("*/memory")):
+        out.append((f"claude-memory_{mem.parent.name}", mem))
+    out += [(f"tree_{t.name}", t) for t in trees if t.is_dir()]
+    return out
+
+
+def _walk_files(root: Path):
+    for d, dirs, names in os.walk(root):
+        dirs[:] = [x for x in dirs if x not in SKIP_DIRS and not x.startswith(SKIP_PREFIXES)]
+        for n in names:
+            if not n.endswith(DB_SUFFIXES):
+                yield Path(d) / n
+
+
+def copy_file_groups(dest: Path, sources: list[tuple[str, Path]], dry: bool) -> list[dict]:
+    """Plain-copy each group's files under ``dest/files/<group>/``, the count checked on the far side."""
+    rows: list[dict] = []
+    for group, src in sources:
+        files = list(_walk_files(src))
+        row = {"group": group, "source": str(src), "files": len(files)}
+        if not dry:
+            for p in files:
+                target = dest / "files" / group / p.relative_to(src)
+                target.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(p, target)
+            copied = (
+                sum(1 for _ in (dest / "files" / group).rglob("*") if _.is_file()) if files else 0
+            )
+            if copied != len(files):
+                raise SystemExit(f"COPY INCOMPLETE for {group}: {copied} of {len(files)}")
+        rows.append(row)
+    return rows
+
+
+def restore_files(backup: Path, home: Path) -> list[str]:
+    """Put each files group back. A file that differs is kept aside as ``<name>.before-restore-<stamp>``, an
+    identical one is left alone, nothing is deleted. Tree groups are listed in ``restore_files.last_skipped`` and
+    not touched: a working tree is rebuilt from the repo bundle and overlaid by hand."""
+    restored: list[str] = []
+    skipped: list[str] = []
+    stamp = time.strftime("%Y%m%d%H%M%S", time.gmtime())
+    for gdir in sorted((backup / "files").glob("*")):
+        group = gdir.name
+        if group.startswith("files_"):
+            target_root = home / f".{group[len('files_') :]}"
+        elif group.startswith("claude-memory_"):
+            target_root = home / ".claude" / "projects" / group[len("claude-memory_") :] / "memory"
+        else:
+            skipped.append(group)
+            continue
+        for src in sorted(p for p in gdir.rglob("*") if p.is_file()):
+            target = target_root / src.relative_to(gdir)
+            if target.exists():
+                if _sha256(target) == _sha256(src):
+                    continue
+                target.rename(target.with_name(f"{target.name}.before-restore-{stamp}"))
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(src, target)
+            restored.append(f"{group}/{src.relative_to(gdir).as_posix()}")
+    restore_files.last_skipped = skipped  # type: ignore[attr-defined]
+    return restored
+
+
+restore_files.last_skipped = []  # type: ignore[attr-defined]
+
+
+def pack_backup(folder: Path) -> Path:
+    """Put the whole dated folder into ONE file, and check the one file before calling it done.
+
+    Dad, 2026-11-24: the backup should be a single file containing everything, "otherwise youd have to piece it all
+    together". The file sits beside the folder as ``DivineOS-Backup-<stamp>.zip``. Checked here: every member's CRC
+    (testzip), and that the set of names inside is exactly the set of files in the folder, so nothing was left out.
+    """
+    files = sorted(p for p in folder.rglob("*") if p.is_file())
+    if not files:
+        raise SystemExit(f"NOTHING TO PACK in {folder}: an empty backup is not a backup")
+    archive = folder.parent / f"DivineOS-Backup-{folder.name}.zip"
+    archive.unlink(
+        missing_ok=True
+    )  # our own earlier attempt at this same stamp, never anything else
+    with zipfile.ZipFile(archive, "w", zipfile.ZIP_DEFLATED, allowZip64=True) as z:
+        for p in files:
+            z.write(p, p.relative_to(folder).as_posix())
+    with zipfile.ZipFile(archive) as z:
+        bad = z.testzip()
+        inside = set(z.namelist())
+    expected = {p.relative_to(folder).as_posix() for p in files}
+    if bad is not None or inside != expected:
+        raise SystemExit(
+            f"PACKED FILE FAILED ITS CHECK: first bad member {bad}, names match {inside == expected}"
+        )
+    return archive
+
+
+def unpack_backup(archive: Path, into: Path) -> Path:
+    """Extract an archive into ``into``, refusing any member that would land outside it."""
+    into.mkdir(parents=True, exist_ok=True)
+    root = into.resolve()
+    with zipfile.ZipFile(archive) as z:
+        bad = z.testzip()
+        if bad is not None:
+            raise SystemExit(
+                f"DAMAGED ARCHIVE: member {bad} fails its check; nothing was extracted"
+            )
+        for name in z.namelist():
+            if not (root / name).resolve().is_relative_to(root):
+                raise SystemExit(f"UNSAFE ARCHIVE: member {name!r} would land outside {into}")
+        z.extractall(root)
+    return root
+
+
+def restore_from_archive(archive: Path, home: Path) -> list[str]:
+    """Restore the home databases straight from the single file. The repo and letters are in the file too."""
+    scratch = Path(tempfile.mkdtemp(prefix="divineos-restore-"))
+    try:
+        unpack_backup(archive, scratch)
+        return restore_databases(scratch, home) + restore_files(scratch, home)
+    finally:
+        try:
+            shutil.rmtree(scratch)
+        except OSError as exc:
+            print(f"[restore] could not remove {scratch}: {exc}", file=sys.stderr)
 
 
 def copy_tree(src: Path, dest: Path, dry: bool) -> dict:
@@ -293,8 +564,19 @@ To check it before trusting it:
 The `databases/` folder has one subfolder per origin, and each one names where
 its contents belong:
 
-    databases/home_divineos_data/  ->  ~/.divineos/data/
-    databases/repo_family/         ->  the restored repo's family/ folder
+    databases/home_divineos_data/       ->  ~/.divineos/data/
+    databases/home_divineos-aria/       ->  ~/.divineos-aria/
+    databases/home_divineos-aria_data/  ->  ~/.divineos-aria/data/
+    databases/repo_family/              ->  the restored repo's family/ folder
+
+(Backups made before 2026-11-24 carry only the first group: the other seat was
+not backed up.) Or let the script do the home groups, keeping any file it
+replaces beside it (with its -wal and -shm, which would otherwise bring back
+the old history) as <name>.before-restore-<stamp>, deleting nothing. The house
+must be quiet for this: nobody running divineos. It checks every snapshot
+before touching anything and undoes a half-done swap:
+
+    python scripts/backup_substrate.py --restore-from <this folder>
 
 Copy each group to its matching destination. The grouping is not decoration:
 TWO different databases in this substrate are both called `family.db`, and a
@@ -302,6 +584,17 @@ flat folder would have silently kept only one of them.
 
 These are consistent snapshots, not raw copies, and each was integrity-checked
 when written.
+
+## 2b. The state files, the memory notes and the working trees
+
+The `files/` folder has one subfolder per origin: `files_divineos` and
+`files_divineos-aria` (each seat's non-database state: markers, registries,
+notes) go to `~/.divineos/` and `~/.divineos-aria/`; `claude-memory_<project>`
+goes to `~/.claude/projects/<project>/memory/`; `tree_<name>` is a working tree
+with everything uncommitted (dreams, letters, drafts), to be laid over a clone
+of the repo bundle by hand. `--restore-from` puts the first two kinds back and
+keeps any different file it replaces beside it. Databases are not in `files/`:
+they are snapshots, in `databases/`.
 
 ## 3. The letters
 
@@ -335,9 +628,39 @@ restore produces different ones, trust the manifest and investigate.
 
 def main() -> int:
     ap = argparse.ArgumentParser(description="Back up the DivineOS substrate.")
-    ap.add_argument("--dest", required=True, help="drive or folder, e.g. E:/")
+    ap.add_argument("--dest", help="drive or folder, e.g. E:/")
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument(
+        "--restore-from",
+        help="the single backup file (.zip) or a dated folder: put its home databases back under ~, "
+        "keeping any file it replaces beside it. Deletes nothing.",
+    )
+    ap.add_argument("--pack", help="put an existing dated backup folder into one checked .zip file")
+    ap.add_argument(
+        "--keep-folder",
+        action="store_true",
+        help="keep the dated folder after packing it into the single file (default: only the file stays)",
+    )
     args = ap.parse_args()
+
+    if args.pack:
+        archive = pack_backup(Path(args.pack))
+        print(f"[pack] {archive} ({human_mb(archive)} MB), every file checked inside it")
+        return 0
+    if args.restore_from:
+        src = Path(args.restore_from)
+        restored = (
+            restore_from_archive(src, Path.home())
+            if src.suffix == ".zip"
+            else restore_databases(src, Path.home())
+        )
+        for r in restored:
+            print(f"[restore] {r}")
+        for s in restore_databases.last_skipped:  # type: ignore[attr-defined]
+            print(f"[restore] SKIPPED (not a home group): {s}")
+        return 0
+    if not args.dest:
+        raise SystemExit("--dest is required unless --restore-from is given")
 
     root = Path(args.dest)
     if not root.is_dir():
@@ -352,18 +675,33 @@ def main() -> int:
     home = Path.home()
     # (group, path) — the group becomes a subdirectory, so two databases that
     # share a filename cannot collide and a restore knows where each belongs.
-    db_sources: list[tuple[str, Path]] = [
-        ("home_divineos_data", p) for p in sorted((home / ".divineos" / "data").glob("*.db"))
-    ] + [("repo_family", p) for p in sorted((REPO_ROOT / "family").glob("*.db"))]
+    db_sources: list[tuple[str, Path]] = seat_db_sources(home) + [
+        ("repo_family", p) for p in sorted((REPO_ROOT / "family").glob("*.db"))
+    ]
 
     print("[backup] bundling repository ...")
     repo = bundle_repo(dest, args.dry_run)
     print(f"         {repo['commits']} commits, {repo['refs']} refs, {repo['mb']} MB")
 
+    for name, count in uncovered_seat_dirs(home):
+        print(f"[backup] NOT COVERED: {home / name} ({count} databases) is not in SEAT_DIRS")
     print(f"[backup] snapshotting {len(db_sources)} databases ...")
     dbs = snapshot_databases(dest, db_sources, args.dry_run)
     for d in dbs:
-        print(f"         {d['name']}: {d.get('integrity', '(dry)')} {d.get('snapshot_mb', '')} MB")
+        # The group names whose it is: a file name alone made two different objects look like one.
+        print(
+            f"         {d['group']}/{d['name']}: {d.get('integrity', '(dry)')} "
+            f"{d.get('snapshot_mb', d['source_mb'])} MB"
+        )
+
+    trees = [REPO_ROOT]
+    twin_tree = REPO_ROOT.parent / "DivineOS-Experimental"
+    if twin_tree.is_dir() and twin_tree.resolve() != REPO_ROOT.resolve():
+        trees.append(twin_tree)
+    print(f"[backup] copying state files, memory notes and {len(trees)} working tree(s) ...")
+    file_rows = copy_file_groups(dest, file_sources(home, trees), args.dry_run)
+    for r in file_rows:
+        print(f"         {r['group']}: {r['files']} files")
 
     print("[backup] copying shared letters ...")
     shared = copy_tree(home / ".divineos-shared", dest, args.dry_run)
@@ -385,12 +723,19 @@ def main() -> int:
         "created_utc": stamp,
         "repo": repo,
         "databases": dbs,
+        "files": file_rows,
         "shared": shared,
         "restore_verified": restored,
     }
     (dest / "MANIFEST.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
     (dest / "RESTORE.md").write_text(RESTORE_DOC, encoding="utf-8")
-    print(f"\n[backup] complete and verified: {dest}")
+    print("[backup] packing everything into one file ...")
+    archive = pack_backup(dest)
+    print(f"         {archive} ({human_mb(archive)} MB), every file checked inside it")
+    if not args.keep_folder:
+        # Our own output of this very run, packed and verified a moment ago; never anything that was there before.
+        shutil.rmtree(dest)
+    print(f"\n[backup] complete and verified: {archive}")
     return 0
 
 

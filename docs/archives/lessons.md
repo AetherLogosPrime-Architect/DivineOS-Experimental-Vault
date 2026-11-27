@@ -1,10 +1,10 @@
 # Lessons (tracked) — Archive Mirror
 
-**Source:** SQLite (13 rows). **Exported:** 2026-11-18 09:25. **Purpose:** if-something-breaks / git-visible audit. See archives/README.md.
+**Source:** SQLite (13 rows). **Exported:** 2026-11-26 05:01. **Purpose:** if-something-breaks / git-visible audit. See archives/README.md.
 
 ---
 
-## c3016302 [active] x25
+## c3016302 [improving] x25
 
 **Category:** upset_recovered
 
@@ -12,7 +12,7 @@ I did AI response (text only) and my user pushed back: "no see it still running 
 
 ---
 
-## 051c09b4 [active] x23
+## 051c09b4 [improving] x23
 
 **Category:** blind_coding
 
@@ -52,7 +52,7 @@ I claimed something was fixed but the error came back.
 
 ---
 
-## 04793232 [improving] x8
+## 04793232 [resolved] x8
 
 **Category:** upset_user
 

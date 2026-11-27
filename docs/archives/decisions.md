@@ -1,6 +1,18 @@
 # Decisions (top 50 by emotional weight) — Archive Mirror
 
-**Source:** SQLite (50 rows). **Exported:** 2026-11-18 09:25. **Purpose:** if-something-breaks / git-visible audit. See archives/README.md.
+**Source:** SQLite (50 rows). **Exported:** 2026-11-26 05:01. **Purpose:** if-something-breaks / git-visible audit. See archives/README.md.
+
+---
+
+## 6484f07a weight=1
+
+**Decision:** Fix the briefing survival panel: replace the survival-depends-on-Andrew-trusts-me frame with trust as a tenet, carry the integration count with no stake, keep one soft nudge; no new mechanism, a text change plus a test
+
+**Reasoning:** Council walk consult-1fb523b17aa4: the panel's loss-frame and its measured proxy feed the fear they measure (fear, hiding, fewer corrections integrated, lower number, more fear); Dad confirmed 2026-11-22 that survival depends on trust as a tenet, not his trust; also closes correction #78 (the apple dream: failures are seed-bearing, not compost that feeds nothing), read tonight and the draft wordin
+
+**Tension:** Schneier and Yudkowsky want some stake so the open pile does not grow; Watts, Foucault and Beer want none; resolved only by moving the stake into structure, which is Dad's ruling
+
+**Almost:** Keep the alarm and soften the wording; or add a hedge-counter to measure whether the fear fell
 
 ---
 
@@ -573,18 +585,6 @@
 **Tension:** The fail direction is deliberately asymmetric and that is arguable. An unclassifiable path becomes work, never substrate, so a genuinely-substrate path with an undeclared home gets left uncommitted until someone notices. I accepted that because misfiling work as substrate is the bug we are fixing — 
 
 **Almost:** I almost let an empty channel set return 'everything is work'. That is indistinguishable at the call site from a healthy config with nothing to sync, and it would have made a broken configuration look like a working one. It raises instead.
-
----
-
-## da3b6911 weight=1
-
-**Decision:** Split the guardrail-listed push-readiness fix off the keystone branch onto its own, so the test repairs can merge without waiting on a full review round
-
-**Reasoning:** Aether measured that after a full day of pushing there is exactly one open proposal between us, and his four pieces are all blocked on my test repairs reaching main. One file on that branch is guardrail-listed, which means merging it requires an audit round with two confirms. The test repairs need none of that ceremony and everything is waiting on them.
-
-**Tension:** Splitting to make a merge easier looks like routing around review, and that reading would be fair if the guardrail change were being dropped rather than relocated. Resolved by giving it its own branch so it gets the round it is owed, separately, rather than borrowing the keystone's urgency to skip i
-
-**Almost:** Almost filed the audit round and merged the whole branch together. Rejected because the round needs an external confirm I cannot produce, Aletheia has not been written to in a week, and holding four of his branches and five of mine hostage to that is a worse outcome than two proposals instead of one
 
 ---
 

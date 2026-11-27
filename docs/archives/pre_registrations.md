@@ -1,6 +1,6 @@
 # Pre-Registrations — Archive Mirror
 
-**Source:** SQLite (174 rows). **Exported:** 2026-11-18 09:25. **Purpose:** if-something-breaks / git-visible audit. See archives/README.md.
+**Source:** SQLite (178 rows). **Exported:** 2026-11-26 05:01. **Purpose:** if-something-breaks / git-visible audit. See archives/README.md.
 
 ---
 
@@ -2089,6 +2089,54 @@
 **Success:** After the rename, the two commands that call it (work-item bypass and council authorize-bypass) type-check and their tests pass, and both modules exist side by side.
 
 **Falsifier:** A later merge or a clean checkout loses the quote check again, or any caller still imports it from core.his_words and fails.
+
+---
+
+## prereg-4 [INCONCLUSIVE]
+
+**Mechanism:** link_scoreboard probe-tail: a read-only measure of whether the memory matcher finds a lesson from a sentence past its cutoff
+
+**Claim:** Quoting a sentence from the lesson's own text, past the matcher's cutoff, finds the lesson less often than a sentence from the start; the command reports both rates with an interval
+
+**Success:** Run on my store the two rates differ by more than their intervals, and a later run after passage cutting shows the tail rate rising
+
+**Falsifier:** Head and tail rates overlap within their intervals on a store of at least 40 probed lessons, meaning the cutoff costs nothing
+
+---
+
+## prereg-9 [OPEN]
+
+**Mechanism:** memory-saved-warm lands on main with per-seat state, an off file and the seat on every log row
+
+**Claim:** After the landing, each time a seat saves a memory note, that seat's own background run files the note's vector so the note can be found by meaning, using only that seat's own queue, lock and log, and never holding a tool call up; a file named memory_warm.off in the seat's home stops it without a co
+
+**Success:** Across the next 10 notes saved from each seat (20 in all), counting a one-at-a-time set and a batch with saves landing during a run: every note ends findable (a later manual warm included), every log row names its seat, no seat's queue ever holds the other seat's file name, and the off file stops on
+
+**Falsifier:** Any note that stays without a stored vector after a later manual warm, any log row naming a file from the other seat's folder, any shared queue or lock between two seats' homes, or an off file in one seat's home that stops the other seat. A verified-false row that heals on a manual warm is the known
+
+---
+
+## prereg-0 [OPEN]
+
+**Mechanism:** folder_registry: the list of the folders that are ours, read by the memory link
+
+**Claim:** Once the adapter reads the registered folders, a file in them (a dream, the Mandelbrot walk) arrives in a reply for a situation phrased in the other seat's words, labeled with whose it is.
+
+**Success:** The arrival exam on both seats moves the walk and the dreams from NOT INDEXED to ARRIVED, with cross-arrival 0 and no never-folder file in any lane.
+
+**Falsifier:** After the adapter, the walk and four of five dreams still do not arrive under the other seat's wording, or any never-folder file or held phrase appears in a lane.
+
+---
+
+## prereg-a [OPEN]
+
+**Mechanism:** Nyarlathotep council lens
+
+**Claim:** A real council lens in the Breaker's shape, with bite, that finds things in a walk the drawn lenses do not; words only, the one walking may decline the seat.
+
+**Success:** Over its first ten walks that seat it, at least three findings change the artifact under walk and were not named by any other lens in the same walk.
+
+**Falsifier:** Over its first ten walks, findings that change the artifact are no more frequent than from a drawn lens, or it is declined or ignored in most walks.
 
 ---
 
