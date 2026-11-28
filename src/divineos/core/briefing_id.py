@@ -118,10 +118,16 @@ def _write_truth(d: dict) -> None:
 
 
 def current_tool_count() -> int:
-    """Live tool-use counter for gate wiring: the running TOOL_CALL total in
-    the ledger. Within a freshness window (25 uses) this is effectively
-    monotonic — pruning only touches old events, far behind the window — so
-    the issue→now delta is faithful.
+    """Live tool-use counter for gate wiring: the number of the newest TOOL_CALL
+    row in the tool logbook (``tool_logbook.tool_call_mark``), a mark that only
+    goes up, so the issue→now delta is faithful across pruning and across the
+    ten-use window (``DEFAULT_EXPIRY_TOOLS``, Andrew 2026-05-29).
+
+    2026-11-28 (walk-74f4cc372640): this used to read the running TOOL_CALL
+    total in the main ledger, which has held none since tool calls moved to the
+    logbook on 2026-05-05, so it read 0 for seven months and the window could
+    never expire. A count of the logbook would not do either (the logbook is
+    capped, so the count stops moving); the newest row's number does.
 
     Fable audit Round 8 fix (2026-07-03): PROPAGATE the exception on read
     failure instead of fail-soft-to-0. The old fail-soft returned 0, which
@@ -139,9 +145,9 @@ def current_tool_count() -> int:
     try/except catches it and correctly reports ``is_stale: True``.
     Per audit round-8524b60d9cf0 with Aletheia at the bridge.
     """
-    from divineos.core.ledger import count_events
+    from divineos.core.tool_logbook import tool_call_mark
 
-    return int(count_events().get("by_type", {}).get("TOOL_CALL", 0))
+    return int(tool_call_mark())
 
 
 def issue_briefing_id(tool_count: int, session_id: str | None = None) -> str:
