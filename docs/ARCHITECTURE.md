@@ -825,6 +825,7 @@ src/divineos/
     link_scoreboard.py         A scoreboard for the memory link: does the right lesson ARRIVE on the sentences I would really say.
     folder_registry.py         The registry of the folders that are ours.
     os_file_lock.py            One writer at a time on a small file, by the operating system's own lock.
+    memory_link_last_good.py   The memory link's last good result, kept so a late lookup is never silence.
 
   analysis/
     _session_types.py          Session analysis type definitions
