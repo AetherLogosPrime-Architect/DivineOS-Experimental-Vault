@@ -11,6 +11,8 @@ Continues [`hook_migration_tracker.md`](hook_migration_tracker.md), started
 > the decision happens where the contract is. Replace the decision with
 > structure so it makes the choice for you."*
 
+> **The shape, Dad 2026-11-28, the day the work restarted for good:** *"hooks are flimsy, structure is solid, and allows for flow through automation, a hook is a reminder to go manually dig coal for the furnace lol.. so you know what shape you want"*. So the end state is not 7 tidier hooks. It is the work done by structure inside the OS, with the seven doorbells as the only wires out. For each gate, before it moves behind the doorbell, ask the sharper question: can automation and a doorman make the right thing happen on its own, so the gate is never hit? **The gate itself stays, as the safety net** (Dad 2026-11-28, correcting my first draft of this note, which said gates could be retired; he has taught this at least twenty times: *"think of a gate as a safety net, we dont remove them but the goal is to never need them or land in them they stay there just in case but the automation and doormen are the trapeeze bars so you can fly across"*). So the work for each gate is two jobs: relocate it behind the one doorbell where it is cheap and cannot silently fail, AND build the channel (the automation and the doorman) so the net is never landed in. What may go is a shell hook that was only ever a reminder to do work by hand; a gate that refuses stays. Two gates that check each other is a feature, not a duplicate to remove (his 09-23 reason: the optimizer slowly games one gate).
+
 Everything below is measured this session, not recalled.
 
 ---
