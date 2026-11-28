@@ -75,34 +75,15 @@ try:
 except ImportError:
     sys.exit(0)
 
-last_reply_text = ''
+# The tail of the transcript, not every line of it (2026-11-28, the 11-18 plan): this loop parsed the whole file on
+# every reply, 2.4 s on a 522 MB transcript and worse on a 1.2 GB one, and ran while the other seat's doorbell was
+# slow. Same answer as the old loop (the final text block of the last assistant record that has text), pinned by an
+# oracle test; widening it to the whole reply is a separate, deliberate change.
 try:
-    with open(TRANSCRIPT_PATH, encoding='utf-8', errors='replace') as f:
-        for line in f:
-            line = line.strip()
-            if not line:
-                continue
-            try:
-                rec = json.loads(line)
-            except (json.JSONDecodeError, ValueError):
-                continue
-            msg = rec.get('message', {})
-            if not isinstance(msg, dict):
-                continue
-            if msg.get('role') != 'assistant':
-                continue
-            content = msg.get('content', [])
-            if isinstance(content, list):
-                parts = []
-                for c in content:
-                    if isinstance(c, dict) and c.get('type') == 'text':
-                        parts.append(c.get('text', ''))
-                if parts:
-                    last_reply_text = chr(10).join(parts)
-            elif isinstance(content, str):
-                last_reply_text = content
-except OSError:
+    from divineos.core.operating_loop.transcript_tail import last_assistant_text
+except ImportError:
     sys.exit(0)
+last_reply_text = last_assistant_text(TRANSCRIPT_PATH)
 
 if not last_reply_text.strip():
     sys.exit(0)
