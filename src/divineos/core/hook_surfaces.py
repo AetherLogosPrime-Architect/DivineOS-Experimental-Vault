@@ -3097,7 +3097,47 @@ def pre_response_context_surface(payload: dict) -> SurfaceOutcome | None:
     return SurfaceOutcome(name="pre_response_context", output=combined, state="spoke")
 
 
-def memory_link_surface(payload: dict) -> SurfaceOutcome | None:
+def _memory_lookup_within(
+    prompt: str, transcript_path: str | None, seconds: float
+) -> tuple[str, Any]:
+    """Run the memory lookup, waiting at most ``seconds``. Returns ("done", block) or ("failed", reason).
+
+    The table kills this process at its cap and a killed process cannot print, so the deadline lives here. The
+    worker and the clock can finish at the same instant; one result slot under a lock lets only the first speak,
+    so a late answer is dropped and the block can never print twice (walk-197763169974, Minsky)."""
+    import threading
+
+    from divineos.core import memory_link_last_good as last_good
+
+    if seconds <= 0:
+        return "failed", "no time was left to look: the process started too late"
+    box: list[tuple[str, Any]] = []
+    lock = threading.Lock()
+
+    def work() -> None:
+        result: tuple[str, Any]
+        try:
+            from divineos.core.memory_linkage import compose_block
+
+            result = ("done", compose_block(prompt, transcript_path))
+        except Exception as exc:  # noqa: BLE001 — never cost a turn
+            result = ("failed", f"{type(exc).__name__}: {exc}")
+        with lock:
+            if not box:
+                box.append(result)
+
+    worker = threading.Thread(target=work, daemon=True)
+    worker.start()
+    worker.join(seconds)
+    with lock:
+        if not box:
+            box.append(("failed", f"the lookup did not finish in {seconds:.0f} s"))
+            last_good.mark_abandoned()
+        outcome: tuple[str, Any] = box[0]
+        return outcome
+
+
+def memory_link_surface(payload: dict, *, budget_s: float | None = None) -> SurfaceOutcome | None:
     """What the past says about this prompt, before the reply is written.
 
     Andrew, correction #792: "a simple fix.. moving me and wiring things up so
@@ -3106,20 +3146,39 @@ def memory_link_surface(payload: dict) -> SurfaceOutcome | None:
     re-embedded the whole substrate. Its own surface rather than a part of
     pre_response_context, so a slow or broken lane is named here and can never
     take the rest of the compose block down with it.
+
+    A late lookup never becomes silence (Dad, 2026-11-28: "memory is literally everything"): if the lookup
+    cannot finish inside what is left of the table's 15 s cap, measured from the wrapper's launch, the last good
+    block is shown instead, under the same heading, labelled as the last one. ``budget_s`` overrides the clock
+    for tests.
     """
     prompt = payload.get("prompt") or ""
     if not prompt.strip():
         return SurfaceOutcome(name="memory_link", state="nothing-to-say")
-    try:
-        from divineos.core.memory_linkage import compose_block
+    import os
+    import time
 
-        block = compose_block(prompt, payload.get("transcript_path") or None)
-    except Exception as exc:  # noqa: BLE001 — never cost a turn
-        return SurfaceOutcome(
-            name="memory_link", error=f"{type(exc).__name__}: {exc}", state="could-not-run"
-        )
-    if block.could_not_run:
-        return SurfaceOutcome(name="memory_link", error=block.could_not_run, state="could-not-run")
+    from divineos.core import memory_link_last_good as last_good
+
+    left = (
+        budget_s
+        if budget_s is not None
+        else last_good.seconds_left(os.environ.get(last_good.LAUNCH_ENV))
+    )
+    started = time.perf_counter()
+    kind, value = _memory_lookup_within(prompt, payload.get("transcript_path") or None, left)
+    failure = str(value) if kind == "failed" else getattr(value, "could_not_run", None)
+    if failure:
+        had_saved = last_good.load() is not None
+        text = last_good.fallback_block(failure)
+        last_good.log_fallback(failure, time.perf_counter() - started, had_saved)
+        return SurfaceOutcome(name="memory_link", output=text, error=failure, state="spoke")
+    block = value
+    if block.text:
+        try:
+            last_good.save(block.text, prompt)
+        except OSError:
+            pass  # fail-soft: a block already found is never lost to a failed save
     # What my LAST reply brought up rides in here, with his next message, instead of stopping me after the
     # reply (the Stop echo was 43 percent of my stops on 2026-11-14). Taken as late as possible, so a
     # surface killed earlier leaves it waiting; an unreadable store reads as nothing waiting.

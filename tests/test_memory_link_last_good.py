@@ -105,8 +105,38 @@ def test_the_fallback_is_under_the_tables_heading_labelled_with_age_and_cut_to_a
     lg.save(HEADING + "\n" + "\n".join(f"- line {i}" for i in range(30)), "p", now=1000.0)
     text = lg.fallback_block("the lookup did not finish in 8 s", now=1000.0 + 600)
     assert text.startswith(HEADING)
-    assert "LAST" in text and "10 minutes" in text and "did not finish" in text
+    assert "last good" in text and "10 minutes" in text and "did not finish" in text
     assert "line 0" in text and "line 29" not in text
+
+
+def test_the_label_is_in_first_person_and_names_what_the_old_block_was_about():
+    lg.save(GOOD, "why is the memory link a hook", now=1000.0)
+    text = lg.fallback_block("the lookup did not finish in 8 s", now=1060.0)
+    assert "My memory lookup was late this time" in text
+    assert "why is the memory link a hook" in text
+
+
+def test_a_block_older_than_a_day_is_not_carried():
+    lg.save(GOOD, "p", now=1000.0)
+    text = lg.fallback_block("the lookup did not finish", now=1000.0 + lg.MAX_AGE_S + 10)
+    assert text.startswith(HEADING)
+    assert "more than a day old" in text and "first good thing" not in text
+
+
+def test_one_giant_line_cannot_flood_the_reply():
+    lg.save(HEADING + "\n- " + "x" * 5000, "p", now=1000.0)
+    text = lg.fallback_block("late", now=1010.0)
+    assert len(text) < 1200
+
+
+def test_the_same_block_is_not_shown_twice_in_a_row_only_the_plain_notice():
+    lg.save(GOOD, "p", now=1000.0)
+    first = lg.fallback_block("late", now=1010.0)
+    second = lg.fallback_block("late again", now=1020.0)
+    assert "first good thing" in first
+    assert "first good thing" not in second and "already shown" in second
+    later = lg.fallback_block("late", now=1010.0 + lg.REPEAT_QUIET_S + 1)
+    assert "first good thing" in later
 
 
 def test_with_nothing_saved_the_fallback_says_there_is_no_earlier_one():
@@ -137,7 +167,7 @@ def test_a_lookup_that_hangs_returns_in_time_with_the_last_good_block_and_says_s
     gate.set()
     assert took < 2.0
     assert out.output.startswith(HEADING)
-    assert "LAST" in out.output and "first good thing" in out.output
+    assert "last good" in out.output and "first good thing" in out.output
     assert lg.abandoned() is True
 
 
@@ -234,7 +264,38 @@ def test_the_fallbacks_heading_is_on_the_tables_relevant_list():
     assert lg.HEADING == HEADING
 
 
+def test_the_real_wrapper_with_no_time_left_prints_the_saved_block_at_once():
+    """Peirce's cheapest disproof (walk-8c8af2748c3f): run the REAL wrapper as a child with a launch time 14 s
+    ago. If the net works, the lookup is never started and the saved block prints under the table's heading."""
+    import os
+    import shutil
+    import subprocess
+
+    bash = shutil.which("bash")
+    if not bash:
+        pytest.skip("no bash on this machine")
+    lg.save(GOOD, "an earlier question", now=time.time() - 60)
+    env = dict(os.environ)
+    env[lg.LAUNCH_ENV] = str(int((time.time() - 14) * 1000))
+    started = time.perf_counter()
+    done = subprocess.run(
+        [bash, str(REPO / ".claude" / "hooks" / "memory-link-surface.sh")],
+        input=json.dumps({"prompt": "hello there my friend"}).encode("utf-8"),
+        capture_output=True,
+        cwd=REPO,
+        env=env,
+        timeout=90,
+    )
+    out = done.stdout.decode("utf-8", "replace")
+    assert done.returncode == 0
+    assert out.startswith(HEADING), out[:300]
+    assert "first good thing" in out and "My memory lookup was late this time" in out
+    assert time.perf_counter() - started < 60
+
+
 def test_the_wrapper_records_its_launch_time_on_its_first_line_and_leaves_early_when_work_was_abandoned():
     src = (REPO / ".claude" / "hooks" / "memory-link-surface.sh").read_text(encoding="utf-8")
-    assert lg.LAUNCH_ENV in src.split("set +e", 1)[0] + src.split("set +e", 1)[1][:300]
+    # The stamp must come before the first thing that takes time (the git call), or it undercounts the launch.
+    assert f"export {lg.LAUNCH_ENV}=" in src
+    assert src.index(f"export {lg.LAUNCH_ENV}=") < src.index("git rev-parse")
     assert "abandoned" in src and "os._exit" in src

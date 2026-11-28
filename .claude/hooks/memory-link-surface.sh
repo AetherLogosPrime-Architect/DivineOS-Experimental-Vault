@@ -10,6 +10,10 @@
 # Fail-soft: any error exits 0 with no output; it must never block him.
 
 set +e
+# The table kills this child at its cap counted from ITS launch, and the cold rebuild happens before the surface
+# starts, so the surface needs this stamp to work out what is left (walk-197763169974, Aria's point 2026-11-28).
+# Missing or wrong, the surface falls back to a fixed 10 s, never to no deadline.
+export MEMORY_LINK_LAUNCH_MS="${MEMORY_LINK_LAUNCH_MS:-$(date +%s%3N 2>/dev/null)}"
 REPO_ROOT="$(git rev-parse --show-toplevel 2>/dev/null)" || exit 0  # fail-soft: outside a checkout there is no link to run
 [ -z "$REPO_ROOT" ] && exit 0
 source "$REPO_ROOT/.claude/hooks/_lib.sh" 2>/dev/null || exit 0
@@ -40,5 +44,13 @@ if outcome is not None and outcome.output:
     print(outcome.output)
 elif outcome is not None and outcome.error:
     print(HEAD + '\n(could not run: ' + outcome.error + ')')
+# A lookup thread nobody waited for may still be running; leave now instead of waiting on work nobody will use.
+try:
+    from divineos.core import memory_link_last_good as _lg
+    if _lg.abandoned():
+        sys.stdout.flush()
+        os._exit(0)
+except Exception:
+    pass
 "
 exit 0

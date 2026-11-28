@@ -30,7 +30,16 @@ has to be a deadline inside the process, a little under the cut.
    of waiting for work nobody will use.
 6. The echo of my last reply is not taken on the fall-back path, so it stays waiting for the next message,
    as the existing comment says a cut surface leaves it.
-7. Each fall-back writes one line into the hook timing log, so how often it fires is counted.
+7. Each fall-back writes one line into its own file (`memory_link_fallbacks.jsonl` in the seat's data home),
+   not into the shared timing log whose format other tools parse, so how often it fires is counted.
+
+**Changes the walks made (walk-197763169974, walk-8c8af2748c3f, walk-856c8f7757f5):** the label is first
+person and plain ("My memory lookup was late this time"); it names what the old block was about; a block
+older than a day is not carried; each shown line is cut to 400 characters; the same saved block is not
+shown twice within five minutes; a failed save never loses a block already found; the wrapper accepts a
+launch time already set (so the table can one day hand over its own spawn time, the truer frame) and
+leaves at once when a lookup was abandoned. Next idea, not built: a degraded live lookup (top items by
+importance, no embedding) instead of replaying an old block.
 
 **What it does not do.** `own_words_link` (Stop, router, 6 s share) is a different case. It leaves hits
 for the next message about MY last reply; an older copy would be a statement about an older reply. Its
