@@ -276,6 +276,38 @@ def prune_logbook(*, cap: int = _DEFAULT_CAP, slack: int = _PRUNE_SLACK) -> int:
         conn.close()
 
 
+def tool_call_mark() -> int:
+    """The number of the newest TOOL_CALL row, or 0 for an empty log. A mark that only goes up.
+
+    Added 2026-11-28 for the briefing's re-prove-it window (walk-74f4cc372640). That window reads "tool uses
+    since the briefing was stamped", and it was reading a count of TOOL_CALL events in the main ledger, which has
+    held none since tool calls moved here on 2026-05-05: it read 0 for seven months, so the window could never
+    expire. A plain count of THIS table would fail the same way, because the table is capped and pruned
+    (``_DEFAULT_CAP``): its count sits near the cap and stops moving. What does move is a row's number: a new row
+    takes the largest number plus one and pruning removes the oldest, so the newest tool call's number keeps
+    rising however many rows have been pruned. In information terms: a count is destroyed by pruning, a
+    high-water mark is kept by it.
+
+    It is a PROXY for tool uses, not an exact count: result rows share the numbering (about one in ten), and calls
+    made by hooks and sub-agents on this seat are counted. Both err toward asking for the proof sooner.
+
+    A log that does not exist yet is an EMPTY log (0), not an unreadable one: the briefing command stamps through
+    this very function, so raising on a fresh database would break the gate's own remedy (a locked box). The
+    writers create the table when it is missing, and so does this. Raises ``sqlite3.Error`` when the log exists
+    but cannot be read. A caller deciding freshness must treat that as "cannot confirm", never as zero new tool
+    uses (Fable's round-8 finding).
+    """
+    init_tool_logbook_tables()
+    conn = get_connection()
+    try:
+        row = conn.execute(
+            "SELECT MAX(rowid) FROM tool_logbook WHERE event_type = 'TOOL_CALL'"
+        ).fetchone()
+    finally:
+        conn.close()
+    return int(row[0]) if row and row[0] is not None else 0
+
+
 def get_recent_events(
     *,
     since_ts: float,

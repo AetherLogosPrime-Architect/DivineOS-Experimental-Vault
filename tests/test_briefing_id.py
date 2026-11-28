@@ -154,11 +154,12 @@ class TestCurrentToolCount:
         def _boom():
             raise RuntimeError("ledger unreadable")
 
-        # count_events is imported inside the function, so patch at source.
-        import divineos.core.ledger as _ledger
+        # The counter is read from the tool logbook (2026-11-28; it used to be the main ledger's count, which
+        # held no tool calls). The mark is imported inside the function, so patch it at its source.
+        import divineos.core.tool_logbook as _logbook
         import pytest
 
-        monkeypatch.setattr(_ledger, "count_events", _boom)
+        monkeypatch.setattr(_logbook, "tool_call_mark", _boom)
         with pytest.raises(RuntimeError, match="ledger unreadable"):
             briefing_id.current_tool_count()
 

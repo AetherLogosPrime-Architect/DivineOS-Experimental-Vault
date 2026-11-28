@@ -88,10 +88,12 @@ def test_current_tool_count_propagates_ledger_exception(monkeypatch):
     upward where the outer guard can catch it and report stale.
     """
 
-    def broken_count_events():
+    def broken_tool_call_mark():
         raise RuntimeError("simulated ledger read failure")
 
-    monkeypatch.setattr("divineos.core.ledger.count_events", broken_count_events)
+    # 2026-11-28: the counter is read from the tool logbook now (the main ledger held no tool calls, so the
+    # old reader returned a stuck zero). The rule this test pins is unchanged: a read failure raises.
+    monkeypatch.setattr("divineos.core.tool_logbook.tool_call_mark", broken_tool_call_mark)
 
     # Must raise, not return 0.
     try:
