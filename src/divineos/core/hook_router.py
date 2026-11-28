@@ -558,6 +558,14 @@ COLLAPSE_POLICY: dict[str, CollapsePolicy] = {
             "never read as unchanged when it has moved toward the threshold."
         ),
     ),
+    "answer_at_the_table": CollapsePolicy(
+        kind="never",
+        why=(
+            "One short line that is empty unless a game table is live, telling me where "
+            "the answer goes. Dad had to say it three times, so a missed table is the cost of "
+            "collapsing it, and collapsing 190 characters saves nothing worth that."
+        ),
+    ),
     "stop_runs_killed": CollapsePolicy(
         kind="never",
         why=(
