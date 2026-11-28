@@ -12,6 +12,8 @@ The new fact they pin is the call count: the drawer is asked once for the lanes.
 
 from __future__ import annotations
 
+import copy
+
 import numpy as np
 import pytest
 
@@ -170,7 +172,7 @@ def test_a_loader_that_copies_its_vector_is_refused_out_loud_never_kept_as_a_zer
     vector_drawer.fill(FILED, encode_many=_fake_encode_many)
 
     def copying_loader():
-        return [_item(t, v1._embed_text_impl(t).copy()) for t in FILED[:3]]
+        return [_item(t, copy.copy(v1._embed_text_impl(t))) for t in FILED[:3]]
 
     monkeypatch.setattr(v1, "_load_corrections", copying_loader)
     for name in (
@@ -185,6 +187,113 @@ def test_a_loader_that_copies_its_vector_is_refused_out_loud_never_kept_as_a_zer
     v1._ensure_cache()
     assert v1._EMBEDDING_CACHE["correction"] == []
     assert "changed a deferred vector" in v1.lane_state()["drawer_error"]
+
+
+def _only_the_other_loaders_empty(monkeypatch, corrections_loader):
+    monkeypatch.setattr(v1, "_load_corrections", corrections_loader)
+    for name in (
+        "_load_knowledge",
+        "_load_wall",
+        "_load_memory_files",
+        "_load_exploration",
+        "_load_worklist",
+        "_load_writing",
+    ):
+        monkeypatch.setattr(v1, name, list)
+
+
+def test_a_loader_that_compares_its_deferred_vector_fails_loudly_never_quietly_as_zero(monkeypatch):
+    # The third shape in the family (Aether's cold read, 2026-11-28): on his seat a loader does arithmetic on an
+    # item's vector while it loads (a held-shelf near-copy check keeps a paraphrase of a held row out). Under
+    # defer the vector is a placeholder, and a one-number zeros array scored 0.0 against everything, so the check
+    # would answer "not near" every time with no error. It must raise instead.
+    vector_drawer.fill(FILED, encode_many=_fake_encode_many)
+    held = _fake_encode_many(["a held row"])[0]
+
+    def comparing_loader():
+        items = []
+        for text in FILED[:3]:
+            embedding = v1._embed_text_impl(text)
+            if v1._cosine(embedding, held) >= 0.9:  # a decision made from a vector, during the load
+                continue
+            items.append(_item(text, embedding))
+        return items
+
+    _only_the_other_loaders_empty(monkeypatch, comparing_loader)
+    with pytest.raises((TypeError, ValueError)):
+        v1._ensure_cache()
+    assert v1._EMBEDDING_CACHE == {}
+    assert v1._MODE == "drawer"
+
+
+@pytest.mark.parametrize(
+    "use",
+    [
+        lambda v: v * 2,
+        lambda v: v + 1,
+        lambda v: v @ v,
+        lambda v: np.dot(v, v),
+        lambda v: np.linalg.norm(v),
+        lambda v: np.asarray(v),
+        lambda v: float(v),
+        lambda v: v[0],
+        lambda v: list(v),
+        lambda v: bool(v),
+        lambda v: not v,
+        lambda v: v.sum(),
+    ],
+    ids=[
+        "multiply",
+        "add",
+        "matmul",
+        "dot",
+        "norm",
+        "asarray",
+        "float",
+        "index",
+        "iterate",
+        "bool",
+        "not",
+        "sum",
+    ],
+)
+def test_every_way_of_reading_a_deferred_vector_raises_never_returns_a_zero(monkeypatch, use):
+    # Knuth and Holmes in the walk: an ndarray subclass let indexing, float(), np.asarray() and truthiness through
+    # (and a size-one zeros array is falsy, so 'if not embedding' would have read a placeholder as missing).
+    # The placeholder is not an array at all.
+    seen = []
+
+    def loader():
+        embedding = v1._embed_text_impl(FILED[0])
+        seen.append(embedding)
+        use(embedding)
+        return []
+
+    _only_the_other_loaders_empty(monkeypatch, loader)
+    with pytest.raises((TypeError, ValueError, AttributeError)):
+        v1._ensure_cache()
+    assert seen, "the loader never ran"
+
+
+def test_a_deferred_vector_can_still_be_held_compared_by_identity_and_used_as_a_key(monkeypatch):
+    held_for_later = {}
+
+    def loader():
+        embedding = v1._embed_text_impl(FILED[0])
+        assert embedding is embedding
+        held_for_later[id(embedding)] = embedding
+        return [_item(FILED[0], embedding)]
+
+    vector_drawer.fill(FILED, encode_many=_fake_encode_many)
+    _only_the_other_loaders_empty(monkeypatch, loader)
+    v1._ensure_cache()
+    assert np.array_equal(v1._EMBEDDING_CACHE["correction"][0].embedding, REAL_GET(FILED[0]))
+
+
+def test_cosine_keeps_its_old_answers_for_a_missing_or_zero_vector():
+    real = _fake_encode_many(["anything"])[0]
+    assert v1._cosine(np.zeros(384, dtype=np.float32), real) == 0.0
+    assert v1._cosine(None, real) == 0.0
 
 
 def test_a_loader_that_raises_leaves_no_half_filled_cache_and_the_mode_restored(monkeypatch):

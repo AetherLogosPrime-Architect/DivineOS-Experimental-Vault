@@ -1701,9 +1701,9 @@ def _resolve_deferred(lanes: dict[MemoryLinkageSource, list[_CachedItem]]) -> No
         for item in items:
             asked = _DEFERRED.get(id(item.embedding))
             if asked is None:
-                if getattr(item.embedding, "shape", None) == (1,):
+                if isinstance(item.embedding, _DeferredVector):
                     # A loader copied the placeholder it was handed, so it can no longer be matched to a text.
-                    # Kept, it would score zero against everything with no error: refused out loud instead.
+                    # Kept, it would carry no vector into the ranking: refused out loud instead.
                     _LANE_STATE["drawer_error"] = (
                         "a loader changed a deferred vector, so its item was dropped"
                     )
@@ -1733,6 +1733,26 @@ def _resolve_deferred(lanes: dict[MemoryLinkageSource, list[_CachedItem]]) -> No
 # run as usual, and each text they ask about is recorded instead of looked up.
 _MODE = "drawer"
 _COLLECTED: list[str] = []
+
+
+class _DeferredVector:
+    """Stands in for an item's vector while the lanes load, until one drawer query has been answered.
+
+    Deliberately NOT an array: it has no arithmetic, no indexing, no iteration and no ``float()``, so every one of
+    those is already a TypeError, and ``__array__`` and ``__bool__`` raise so ``np.asarray``, ``np.linalg.norm``
+    and ``if not embedding`` cannot read it as a zero (a one-number zeros array did all three, silently: Aether's
+    cold read, 2026-11-28, found a loader that compares a vector during a load and would have scored every
+    comparison 0.0). Only its identity may be used."""
+
+    __slots__ = ()
+
+    def __array__(self, *_args: Any, **_kwargs: Any) -> Any:
+        raise ValueError("a deferred vector has no value until the drawer has been asked")
+
+    def __bool__(self) -> bool:
+        raise ValueError("a deferred vector has no value until the drawer has been asked")
+
+
 #: "defer" mode (inside _ensure_cache): id of each placeholder handed out -> (the placeholder, the text it stands for).
 _DEFERRED: dict[int, tuple[Any, str]] = {}
 _LANE_STATE: dict[str, Any] = {"missing": 0, "drawer_error": None, "held_unvectored": 0}
@@ -1766,9 +1786,7 @@ def _embed_text_impl(text: str) -> Any:
             _COLLECT_PLACEHOLDER = np.zeros(1, dtype=np.float32)
         return _COLLECT_PLACEHOLDER
     if _MODE == "defer":
-        import numpy as np
-
-        placeholder = np.zeros(1, dtype=np.float32)
+        placeholder = _DeferredVector()
         _DEFERRED[id(placeholder)] = (placeholder, text)
         return placeholder
     import sqlite3
@@ -1855,7 +1873,12 @@ def _cosine(a: Any, b: Any) -> float:
     Returns 0.0 for None inputs (defensive against missing embeddings)
     or for zero-norm vectors (which would produce NaN via 0/0).
     Clamps to [0.0, 1.0].
+
+    A deferred vector (a lane still loading) is refused BEFORE the catch-all below, which would otherwise turn the
+    refusal into a quiet 0.0: a comparison made during a load must fail where it is written.
     """
+    if isinstance(a, _DeferredVector) or isinstance(b, _DeferredVector):
+        raise ValueError("a deferred vector has no value until the drawer has been asked")
     if a is None or b is None:
         return 0.0
     try:
