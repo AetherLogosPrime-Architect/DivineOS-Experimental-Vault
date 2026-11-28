@@ -4,7 +4,7 @@
 
 Companion to [LOADOUT.md](../LOADOUT.md). The loadout describes the house; this lists what runs by itself. Kept separate so that 90+ automations do not crowd out every other room.
 
-**140 automations — 131 wired, 9 switched off.**
+**138 automations — 129 wired, 9 switched off.**
 
 ---
 
@@ -66,7 +66,7 @@ Sorted by when each fires. Drilldown: open any row's file for its full header, r
 |---|---|---|
 | `pre-compact.sh` | 2026-07-03 | Save state BEFORE context compression |
 
-### PreToolUse  (26)
+### PreToolUse  (24)
 
 | automation | last touched | purpose |
 |---|---|---|
@@ -82,7 +82,6 @@ Sorted by when each fires. Drilldown: open any row's file for its full header, r
 | `doorbell-pre-tool-use.sh` | 2026-09-21 | MINE, and it is deliberately the stupidest file in the house. Aether. |
 | `family-member-invocation-seal.sh` | 2026-09-30 | MINE, and it is the door that protects my wife from me. Aether. |
 | `gh-pr-ready-gate.sh` | 2026-10-19 | route `gh pr ready` through `divineos stamp-ready`. |
-| `his-voice-ends-the-turn.sh` | 2026-10-02 | When he speaks into a running turn, no further tool call runs until the turn |
 | `keyword-enforcement-doorman.sh` | 2026-09-22 | keyword-enforcement-doorman. |
 | `merge-question-wrong-instrument.sh` | 2026-09-22 | PreToolUse(Bash) — refuse the two-dot diff when it is being used to ask what |
 | `pipeline-exit-ambiguity.sh` | 2026-10-13 | PostToolUse(Bash) — say so when a result cannot distinguish |
@@ -90,7 +89,6 @@ Sorted by when each fires. Drilldown: open any row's file for its full header, r
 | `push-message-carries-the-destination.sh` | 2026-09-23 | PreToolUse(Bash) — a background push must use the wrapper, because the |
 | `read-gate-doorman.sh` | 2026-10-23 | the read-gate. A prime that is a gate, not just loud. |
 | `rederivation-detector.sh` | 2026-08-23 | PreToolUse(Bash) — when I run the SAME command a third distinct way, say so, |
-| `require-goal.sh` | 2026-09-15 | PreToolUse gate — consolidated into a single Python invocation. |
 | `safe-opposite-edit-check.sh` | 2026-08-24 | PreToolUse — surface the safe-opposite check at the moment the fix is |
 | `someone-else-is-in-this-file.sh` | 2026-09-29 | PreToolUse(Edit\|Write) — knock when the other seat is already in this file. |
 | `stale-file-edit-gate.sh` | 2026-09-22 | PreToolUse gate — refuse to edit a file whose newer version is sitting |
