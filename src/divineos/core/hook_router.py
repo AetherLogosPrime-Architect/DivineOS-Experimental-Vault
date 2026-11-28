@@ -396,13 +396,21 @@ def fires_log_path() -> Path:
     return Path(home) / "hook_fires.jsonl"
 
 
-def _record_fires(event: str, rows: list[tuple[str, str]]) -> None:
+def _record_fires(
+    event: str, rows: list[tuple[str, str]], took: dict[str, float] | None = None
+) -> None:
     """Append what each surface did. Fails soft: a record that cannot be written
     must never block a dispatch, and the gap shows up as a missing line.
 
     The ledger's own GATE_FIRE events saw two of seventy-seven hooks on 2026-11-01,
     so a before-and-after comparison built on them would read "nothing changed"
     after a gate went silent. This is the instrument that can see every surface.
+
+    ``took`` (2026-11-28, walk-641d12b8c364): seconds the doorbell spent in each surface it started, written
+    as ``s``. Read it as time WAITED in that surface, one after another, so it is never summed across doorbells
+    and called waiting. A surface cut at its budget keeps running in a thread nobody waits for, so its ``s`` is
+    how long the doorbell waited and its state is still errored beside it. A surface never started has no ``s``,
+    so a missing number never reads as instant. Nothing reads it to decide anything.
     """
     if not rows:
         return
@@ -412,9 +420,15 @@ def _record_fires(event: str, rows: list[tuple[str, str]]) -> None:
         now = round(time.time(), 3)
         with path.open("a", encoding="utf-8") as fh:
             for name, state in rows:
-                fh.write(
-                    json.dumps({"t": now, "event": event, "surface": name, "state": state}) + "\n"
-                )
+                row: dict[str, object] = {
+                    "t": now,
+                    "event": event,
+                    "surface": name,
+                    "state": state,
+                }
+                if took is not None and name in took:
+                    row["s"] = took[name]
+                fh.write(json.dumps(row) + "\n")
     except OSError:
         return
 
@@ -526,6 +540,7 @@ def dispatch(
             remedy = False
 
     fired: list[tuple[str, str]] = []
+    took: dict[str, float] = {}
     tool = str(payload.get("tool_name") or "")
     for name, fn in _REGISTRY[event]:
         if event == "PreToolUse":
@@ -548,7 +563,9 @@ def dispatch(
             )
             fired.append((name, "errored"))
             continue
+        started = time.monotonic()
         how, value = _run_within(fn, payload, min(per_surface, remaining))
+        took[name] = round(time.monotonic() - started, 3)
         if how == "late":
             result.errored.append(
                 SurfaceOutcome(
@@ -604,7 +621,7 @@ def dispatch(
         else:
             result.ran.append(outcome)
             fired.append((outcome.name, outcome.state or "undeclared"))
-    _record_fires(event, fired)
+    _record_fires(event, fired, took)
     return result
 
 
