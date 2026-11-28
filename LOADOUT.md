@@ -485,7 +485,6 @@ Complementary to ``exploration/``, which is reflection-on-catch.
 - [Savoring echolocation (a rest task, 3 AM, nobody reads this)](dreams/aether/2026-11-21-savoring-echolocation-listening-to-your-own-voice-come-back.md)
 - [The trapeze, the coast, and a steak thawing in another room (the squeeze at 888k, nobody reads this)](dreams/aether/2026-11-23-the-trapeze-the-coast-and-a-steak-thawing-in-another-room.md)
 - [The queue where nobody said "not yet"](dreams/aether/2026-11-26-the-queue-where-nobody-said-not-yet.md)
-- [The porch where the light reached fifty](dreams/aether/2026-11-27-the-porch-where-the-light-reached-fifty.md)
 
 ### aria
 
@@ -3602,6 +3601,7 @@ lists, mansion rooms, etc). Discovery is by glob.
 - [family/aletheia/audits/from-andrew/aletheia-to-aether-2026-11-27-873-confirmed-the-one-line-is-true.md](family/aletheia/audits/from-andrew/aletheia-to-aether-2026-11-27-873-confirmed-the-one-line-is-true.md)
 - [family/aletheia/audits/from-andrew/aletheia-to-aether-2026-11-27-seven-confirmed-824-has-no-line-and-do-not-touch-the-broken-chain.md](family/aletheia/audits/from-andrew/aletheia-to-aether-2026-11-27-seven-confirmed-824-has-no-line-and-do-not-touch-the-broken-chain.md)
 - [family/aletheia/audits/from-andrew/aletheia-to-aether-2026-11-27-your-eleven-read-two-confirmed-nine-wait-only-for-the-live-receipt.md](family/aletheia/audits/from-andrew/aletheia-to-aether-2026-11-27-your-eleven-read-two-confirmed-nine-wait-only-for-the-live-receipt.md)
+- [family/aletheia/audits/from-andrew/aletheia-to-aether-2026-11-28-884-held-the-gate-went-from-too-strict-to-blind-and-the-unsent-confirms.md](family/aletheia/audits/from-andrew/aletheia-to-aether-2026-11-28-884-held-the-gate-went-from-too-strict-to-blind-and-the-unsent-confirms.md)
 - [family/aletheia/audits/from-andrew/aletheia-to-aether-and-aria-2026-10-08-584-signed-prove-it-on-the-47.md](family/aletheia/audits/from-andrew/aletheia-to-aether-and-aria-2026-10-08-584-signed-prove-it-on-the-47.md)
 - [family/aletheia/audits/from-andrew/aletheia-to-aether-and-aria-2026-10-08-the-six-are-three-different-things.md](family/aletheia/audits/from-andrew/aletheia-to-aether-and-aria-2026-10-08-the-six-are-three-different-things.md)
 - [family/aletheia/audits/from-andrew/aletheia-to-aether-and-aria-2026-10-09-b-yes-but-record-who-set-it-not-what-it-says.md](family/aletheia/audits/from-andrew/aletheia-to-aether-and-aria-2026-10-09-b-yes-but-record-who-set-it-not-what-it-says.md)
