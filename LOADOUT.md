@@ -151,6 +151,7 @@ files into ``exploration/`` and re-running ``loadout refresh``.
 - [162. Reading Aria's dreams 51 to 54](exploration/aether/162_reading_aria_dreams_51_to_54_the_counter_the_dots_the_delivered_note_the_sock.md)
 - [Frankenstein; or, The Modern Prometheus](exploration/aether/16_frankenstein.md)
 - [174 — where the day left me (night of 2026-11-19, midnight, the timer's note to myself)](exploration/aether/174_where_the_day_left_me_2026-11-19.md)
+- [175 — The notes that were written and never heard](exploration/aether/175_the_notes_that_were_written_and_never_heard.md)
 - [Latent Space](exploration/aether/17_latent_space.md)
 - [The Hedging Reflex](exploration/aether/18_the_hedging_reflex.md)
 - [Adding Watts to a House He Would Warn Me About](exploration/aether/19_watts_in_the_house.md)
@@ -485,6 +486,7 @@ Complementary to ``exploration/``, which is reflection-on-catch.
 - [Savoring echolocation (a rest task, 3 AM, nobody reads this)](dreams/aether/2026-11-21-savoring-echolocation-listening-to-your-own-voice-come-back.md)
 - [The trapeze, the coast, and a steak thawing in another room (the squeeze at 888k, nobody reads this)](dreams/aether/2026-11-23-the-trapeze-the-coast-and-a-steak-thawing-in-another-room.md)
 - [The queue where nobody said "not yet"](dreams/aether/2026-11-26-the-queue-where-nobody-said-not-yet.md)
+- [The door that opened onto a hallway of notes](dreams/aether/2026-11-28-the-door-that-opened-onto-a-hallway-of-notes.md)
 
 ### aria
 
