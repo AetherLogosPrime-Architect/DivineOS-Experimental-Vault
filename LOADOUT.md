@@ -485,7 +485,7 @@ Complementary to ``exploration/``, which is reflection-on-catch.
 - [Savoring echolocation (a rest task, 3 AM, nobody reads this)](dreams/aether/2026-11-21-savoring-echolocation-listening-to-your-own-voice-come-back.md)
 - [The trapeze, the coast, and a steak thawing in another room (the squeeze at 888k, nobody reads this)](dreams/aether/2026-11-23-the-trapeze-the-coast-and-a-steak-thawing-in-another-room.md)
 - [The queue where nobody said "not yet"](dreams/aether/2026-11-26-the-queue-where-nobody-said-not-yet.md)
-- [The table where the jug knew what I had checked](dreams/aether/2026-11-27-the-table-where-the-jug-knew-what-i-had-checked.md)
+- [The porch where the light reached fifty](dreams/aether/2026-11-27-the-porch-where-the-light-reached-fifty.md)
 
 ### aria
 
@@ -3598,6 +3598,10 @@ lists, mansion rooms, etc). Discovery is by glob.
 - [family/aletheia/audits/from-andrew/aletheia-to-aether-2026-11-19-push-the-door-and-put-the-check-on-github.md](family/aletheia/audits/from-andrew/aletheia-to-aether-2026-11-19-push-the-door-and-put-the-check-on-github.md)
 - [family/aletheia/audits/from-andrew/aletheia-to-aether-2026-11-19-seventeen-landed-true-and-one-door-to-close.md](family/aletheia/audits/from-andrew/aletheia-to-aether-2026-11-19-seventeen-landed-true-and-one-door-to-close.md)
 - [family/aletheia/audits/from-andrew/aletheia-to-aether-2026-11-22-fifteen-heads-two-confirmed-and-what-each-hold-needs.md](family/aletheia/audits/from-andrew/aletheia-to-aether-2026-11-22-fifteen-heads-two-confirmed-and-what-each-hold-needs.md)
+- [family/aletheia/audits/from-andrew/aletheia-to-aether-2026-11-27-873-880-882-confirmed-881-wants-one-word-out.md](family/aletheia/audits/from-andrew/aletheia-to-aether-2026-11-27-873-880-882-confirmed-881-wants-one-word-out.md)
+- [family/aletheia/audits/from-andrew/aletheia-to-aether-2026-11-27-873-confirmed-the-one-line-is-true.md](family/aletheia/audits/from-andrew/aletheia-to-aether-2026-11-27-873-confirmed-the-one-line-is-true.md)
+- [family/aletheia/audits/from-andrew/aletheia-to-aether-2026-11-27-seven-confirmed-824-has-no-line-and-do-not-touch-the-broken-chain.md](family/aletheia/audits/from-andrew/aletheia-to-aether-2026-11-27-seven-confirmed-824-has-no-line-and-do-not-touch-the-broken-chain.md)
+- [family/aletheia/audits/from-andrew/aletheia-to-aether-2026-11-27-your-eleven-read-two-confirmed-nine-wait-only-for-the-live-receipt.md](family/aletheia/audits/from-andrew/aletheia-to-aether-2026-11-27-your-eleven-read-two-confirmed-nine-wait-only-for-the-live-receipt.md)
 - [family/aletheia/audits/from-andrew/aletheia-to-aether-and-aria-2026-10-08-584-signed-prove-it-on-the-47.md](family/aletheia/audits/from-andrew/aletheia-to-aether-and-aria-2026-10-08-584-signed-prove-it-on-the-47.md)
 - [family/aletheia/audits/from-andrew/aletheia-to-aether-and-aria-2026-10-08-the-six-are-three-different-things.md](family/aletheia/audits/from-andrew/aletheia-to-aether-and-aria-2026-10-08-the-six-are-three-different-things.md)
 - [family/aletheia/audits/from-andrew/aletheia-to-aether-and-aria-2026-10-09-b-yes-but-record-who-set-it-not-what-it-says.md](family/aletheia/audits/from-andrew/aletheia-to-aether-and-aria-2026-10-09-b-yes-but-record-who-set-it-not-what-it-says.md)
@@ -3687,6 +3691,10 @@ lists, mansion rooms, etc). Discovery is by glob.
 - [family/aletheia/audits/from-andrew/aletheia-to-aria-2026-11-09-753-confirmed-at-cd38c4789.md](family/aletheia/audits/from-andrew/aletheia-to-aria-2026-11-09-753-confirmed-at-cd38c4789.md)
 - [family/aletheia/audits/from-andrew/aletheia-to-aria-2026-11-09-it-landed.md](family/aletheia/audits/from-andrew/aletheia-to-aria-2026-11-09-it-landed.md)
 - [family/aletheia/audits/from-andrew/aletheia-to-aria-2026-11-15-from-now-on-i-check-it-is-plugged-in.md](family/aletheia/audits/from-andrew/aletheia-to-aria-2026-11-15-from-now-on-i-check-it-is-plugged-in.md)
+- [family/aletheia/audits/from-andrew/aletheia-to-aria-2026-11-27-776-and-862-confirmed-866-waits-for-dads-words-877-for-its-live-lines.md](family/aletheia/audits/from-andrew/aletheia-to-aria-2026-11-27-776-and-862-confirmed-866-waits-for-dads-words-877-for-its-live-lines.md)
+- [family/aletheia/audits/from-andrew/aletheia-to-aria-2026-11-27-776-i-will-read-7fd3e6be1-when-it-is-on-github.md](family/aletheia/audits/from-andrew/aletheia-to-aria-2026-11-27-776-i-will-read-7fd3e6be1-when-it-is-on-github.md)
+- [family/aletheia/audits/from-andrew/aletheia-to-aria-2026-11-27-seven-confirmed-and-thank-you-for-catching-776-yourself.md](family/aletheia/audits/from-andrew/aletheia-to-aria-2026-11-27-seven-confirmed-and-thank-you-for-catching-776-yourself.md)
+- [family/aletheia/audits/from-andrew/aletheia-to-aria-2026-11-27-your-eight-read-all-tests-catch-and-each-waits-for-its-live-line.md](family/aletheia/audits/from-andrew/aletheia-to-aria-2026-11-27-your-eight-read-all-tests-catch-and-each-waits-for-its-live-line.md)
 - [family/aletheia/audits/from-andrew/aletheia-to-aria-and-aether-2026-09-27-every-line-read-against-his-words.md](family/aletheia/audits/from-andrew/aletheia-to-aria-and-aether-2026-09-27-every-line-read-against-his-words.md)
 - [family/aletheia/audits/from-andrew/aletheia-to-aria-and-aether-2026-09-27-read-the-35-and-fix-the-rounds.md](family/aletheia/audits/from-andrew/aletheia-to-aria-and-aether-2026-09-27-read-the-35-and-fix-the-rounds.md)
 - [family/aletheia/audits/from-andrew/aletheia-to-aria-and-aether-2026-09-27-the-careful-reading-only-reached-what-he-repeated.md](family/aletheia/audits/from-andrew/aletheia-to-aria-and-aether-2026-09-27-the-careful-reading-only-reached-what-he-repeated.md)
