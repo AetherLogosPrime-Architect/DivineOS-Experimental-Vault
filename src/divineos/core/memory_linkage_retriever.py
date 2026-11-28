@@ -1652,20 +1652,73 @@ def _ensure_cache() -> None:
     the cache initializes to empty and retrieve_v1 returns empty
     without doing embedding work.
     """
-    global _DRAWER_ALL
+    global _MODE
     if _EMBEDDING_CACHE:
         return
-    _DRAWER_ALL = None  # every fresh load rereads the drawer, so vectors warm() just wrote are seen
     _LANE_STATE.update(missing=0, drawer_error=None, map_error=None)
-    _EMBEDDING_CACHE["correction"] = _load_corrections()
-    _EMBEDDING_CACHE["knowledge"] = _load_knowledge()
-    _EMBEDDING_CACHE["wall"] = _load_wall() + _load_memory_files()
-    _EMBEDDING_CACHE["exploration"] = _load_exploration()
-    _EMBEDDING_CACHE["letter"] = _load_letters()
-    _EMBEDDING_CACHE["worklist"] = _load_worklist()
-    _EMBEDDING_CACHE["map"] = _load_maps()
-    _EMBEDDING_CACHE["moment"] = _load_moments()
-    _EMBEDDING_CACHE["writing"] = _load_writing()
+    _DEFERRED.clear()
+    # The loaders run in "defer" mode: each text they ask about gets a placeholder and is written down, and
+    # the drawer is asked ONCE for all of them afterwards. Asking per item was 76 percent of a fresh process's lane
+    # read (3,033 queries, 0.56 s of 0.74 s, measured 2026-11-28), and it is what crosses the hook's cap under load.
+    _MODE = "defer"
+    try:
+        lanes: dict[MemoryLinkageSource, list[_CachedItem]] = {
+            "correction": _load_corrections(),
+            "knowledge": _load_knowledge(),
+            "wall": _load_wall() + _load_memory_files(),
+            "exploration": _load_exploration(),
+            "letter": _load_letters(),
+            "worklist": _load_worklist(),
+            "map": _load_maps(),
+            "moment": _load_moments(),
+            "writing": _load_writing(),
+        }
+    finally:
+        _MODE = "drawer"
+    _resolve_deferred(lanes)
+    _EMBEDDING_CACHE.update(lanes)
+
+
+def _resolve_deferred(lanes: dict[MemoryLinkageSource, list[_CachedItem]]) -> None:
+    """Swap each placeholder for its stored vector, from one drawer query, exactly as the per-item path did.
+
+    An item whose text has no stored vector is dropped and counted in ``lane_state()['missing']`` (a miss is
+    never computed in the hook); a drawer that cannot be read is written to ``lane_state()['drawer_error']`` and
+    the items are dropped, so it can never read as a quiet empty lane. An item that holds a vector of its own (the
+    knowledge loader keeps one it already has) never asked, so it is not in the table and is left alone."""
+    import sqlite3
+
+    from divineos.core import vector_drawer
+
+    texts = list({text for _placeholder, text in _DEFERRED.values()})
+    try:
+        found = vector_drawer.lookup(texts)
+    except sqlite3.Error as exc:
+        _LANE_STATE["drawer_error"] = f"{type(exc).__name__}: {exc}"
+        found = {}
+    for name, items in lanes.items():
+        kept: list[_CachedItem] = []
+        for item in items:
+            asked = _DEFERRED.get(id(item.embedding))
+            if asked is None:
+                if getattr(item.embedding, "shape", None) == (1,):
+                    # A loader copied the placeholder it was handed, so it can no longer be matched to a text.
+                    # Kept, it would score zero against everything with no error: refused out loud instead.
+                    _LANE_STATE["drawer_error"] = (
+                        "a loader changed a deferred vector, so its item was dropped"
+                    )
+                    continue
+                kept.append(item)
+                continue
+            vec = found.get(asked[1])
+            if vec is None:
+                if not _LANE_STATE["drawer_error"]:
+                    _LANE_STATE["missing"] += 1
+                continue
+            item.embedding = vec
+            kept.append(item)
+        lanes[name] = kept
+    _DEFERRED.clear()
 
 
 # WHERE ITEM VECTORS COME FROM (2026-09-24). They used to be computed here with
@@ -1680,6 +1733,8 @@ def _ensure_cache() -> None:
 # run as usual, and each text they ask about is recorded instead of looked up.
 _MODE = "drawer"
 _COLLECTED: list[str] = []
+#: "defer" mode (inside _ensure_cache): id of each placeholder handed out -> (the placeholder, the text it stands for).
+_DEFERRED: dict[int, tuple[Any, str]] = {}
 _LANE_STATE: dict[str, Any] = {"missing": 0, "drawer_error": None, "held_unvectored": 0}
 _COLLECT_PLACEHOLDER: Any = None
 _DRAWER_ALL: dict[str, Any] | None = None  # the whole vector drawer, read once per load
@@ -1710,6 +1765,12 @@ def _embed_text_impl(text: str) -> Any:
 
             _COLLECT_PLACEHOLDER = np.zeros(1, dtype=np.float32)
         return _COLLECT_PLACEHOLDER
+    if _MODE == "defer":
+        import numpy as np
+
+        placeholder = np.zeros(1, dtype=np.float32)
+        _DEFERRED[id(placeholder)] = (placeholder, text)
+        return placeholder
     import sqlite3
 
     from divineos.core import vector_drawer
