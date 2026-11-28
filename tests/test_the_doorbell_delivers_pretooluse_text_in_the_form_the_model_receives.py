@@ -25,7 +25,10 @@ PAYLOAD = {"tool_name": "Bash", "tool_input": {"command": "echo hi"}}
 
 
 @pytest.fixture(autouse=True)
-def _clean_registry():
+def _clean_registry(tmp_path, monkeypatch):
+    # The collapse memory is a real file keyed by surface name; a test that shares it would overwrite the
+    # live page's memory (the first version of these tests did, under the name refusal_stretch).
+    monkeypatch.setenv("DIVINEOS_CONTEXT_DEDUP_DIR", str(tmp_path / "dedup"))
     saved = {e: list(s) for e, s in hook_router._REGISTRY.items()}
     hook_router.clear()
     yield
@@ -94,6 +97,82 @@ def test_an_unchanged_posttooluse_page_collapses_to_a_pointer_and_a_changed_one_
     assert "THE SAME PAGE" in first
     assert "re-emit suppressed" in second and "THE SAME PAGE THE SAME PAGE" not in second
     assert "A CHANGED PAGE" in third
+
+
+def _page(count=147):
+    return (
+        "## REFUSALS THIS SESSION\n\n"
+        f"  {count} refusal(s) recorded, across 10 gate(s).\n\n"
+        "   32  build-door.sh\n   30  run-tests.sh\n   15  check-council-required.sh\n\n"
+        "  build-door.sh has refused 32 times. If that is the same refusal repeating, it is one cause\n"
+        "  wearing several faces.\n"
+    ) * 3
+
+
+def _speak_page(capsys, text):
+    hook_router.main("PostToolUse", PAYLOAD)
+    return capsys.readouterr().out
+
+
+def _register_page(text):
+    hook_router.register(
+        "PostToolUse",
+        "refusal_stretch",
+        lambda p: hook_router.SurfaceOutcome(
+            name="refusal_stretch", output=text["now"], state="spoke"
+        ),
+    )
+
+
+def test_the_one_line_says_what_the_page_said_so_the_hash_is_not_all_i_am_left_with(capsys):
+    """Aria 2026-11-28, point 3: 'the hash means nothing to me'. The collapsed line carries the count it
+    stands for and the worst gate, so the one line alone says what the page said."""
+    text = {"now": _page()}
+    _register_page(text)
+    _speak_page(capsys, text)
+    second = json.loads(_speak_page(capsys, text))["hookSpecificOutput"]["additionalContext"]
+    assert "re-emit suppressed" in second
+    assert "147 refusal(s) recorded" in second
+    assert "build-door.sh" in second
+    assert len(second) < 600
+
+
+def test_a_compaction_brings_the_whole_page_back(capsys):
+    """Aria 2026-11-28, point 1: after a compaction 'unchanged' is false for me even though the hash is.
+    The PostCompact hook calls context_dedup.on_compaction(), which forgets every suppression."""
+    from divineos.core.context_dedup import on_compaction
+
+    text = {"now": _page()}
+    _register_page(text)
+    first = _speak_page(capsys, text)
+    second = _speak_page(capsys, text)
+    on_compaction()
+    third = _speak_page(capsys, text)
+    assert "re-emit suppressed" not in first
+    assert "re-emit suppressed" in second
+    assert "re-emit suppressed" not in third and "build-door.sh" in third
+
+
+def test_an_unchanged_page_comes_back_whole_each_refresh_window_so_a_missed_one_is_not_lost(
+    capsys, monkeypatch
+):
+    """Aria 2026-11-28, point 2: the suppression refreshes its own clock on every repeat, so an unchanged
+    page would never return during continuous use, and a page that landed among tool output and went unread
+    would be gone for good. The policy names a refresh window; each new window re-emits whole."""
+    import time
+
+    clock = {"t": 1_000_000.0}
+    monkeypatch.setattr(time, "time", lambda: clock["t"])
+    text = {"now": _page()}
+    _register_page(text)
+    first = _speak_page(capsys, text)
+    clock["t"] += 60
+    second = _speak_page(capsys, text)
+    clock["t"] += 700
+    third = _speak_page(capsys, text)
+    assert "re-emit suppressed" not in first
+    assert "re-emit suppressed" in second
+    assert "re-emit suppressed" not in third
 
 
 def test_a_pretooluse_surface_with_nothing_to_say_prints_nothing(capsys):

@@ -477,7 +477,24 @@ class CollapsePolicy:
 
     kind: str
     why: str
-    residual: str = ""
+    # Either text that survives every collapse, or a function of the full text that picks what survives, for a
+    # page whose own numbers are the point (the refusal count a one-line pointer should still say).
+    residual: str | Callable[[str], str] = ""
+    # Seconds after which an UNCHANGED page returns whole anyway. context_dedup refreshes a suppression's own
+    # clock on every repeat, so without this a page that arrived once and went unread during a burst of tool
+    # output would never come back while work continues (Aria, 2026-11-28, point 2). 0 means never refresh.
+    refresh_seconds: int = 0
+
+
+def _refusal_headline(text: str) -> str:
+    """The two lines of the refusal page that carry its meaning: the count and the worst gate."""
+    lines = [line.strip() for line in text.splitlines() if line.strip()]
+    count = next((line for line in lines if "refusal(s) recorded" in line), "")
+    worst = next(
+        (line for line in lines if line.split(" ", 1)[0].isdigit() and "refusal(s)" not in line),
+        "",
+    )
+    return "\n".join(part for part in (count, f"worst gate: {worst}" if worst else "") if part)
 
 
 COLLAPSE_POLICY: dict[str, CollapsePolicy] = {
@@ -508,8 +525,13 @@ COLLAPSE_POLICY: dict[str, CollapsePolicy] = {
             "A count of this session's refusals, per gate. Information about recorded state that changes "
             "only when a refusal is added or an hour passes; unchanged it is the same page on every tool "
             "call, which is the wallpaper he named, so a repeat collapses to a pointer and a changed count "
-            "re-emits whole."
+            "re-emits whole. Two things from Aria's read (2026-11-28): the one line still says the count and "
+            "the worst gate, because a hash means nothing to the reader, and an unchanged page returns whole "
+            "every ten minutes, because a page that landed among tool output and went unread would otherwise "
+            "never come back."
         ),
+        residual=lambda text: _refusal_headline(text),
+        refresh_seconds=600,
     ),
     "operator_asks": CollapsePolicy(
         kind="info",
@@ -614,8 +636,13 @@ def _collapse_repeats(result: "RouterResult") -> None:
         text = outcome.output
         if not text.strip() or "re-emit suppressed" in text:
             continue
+        residual = policy.residual(text) if callable(policy.residual) else policy.residual
+        # A refresh window goes into the hash, so a new window counts as a changed page and returns whole.
+        window = (
+            (text, int(time.time() // policy.refresh_seconds)) if policy.refresh_seconds else None
+        )
         emit, pointer = should_emit(
-            f"router:{outcome.name}", text, residual=policy.residual or None
+            f"router:{outcome.name}", text, semantic_key=window, residual=residual or None
         )
         if not emit and pointer:
             outcome.output = pointer
