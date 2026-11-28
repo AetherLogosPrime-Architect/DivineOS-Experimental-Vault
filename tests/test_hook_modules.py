@@ -866,6 +866,38 @@ class TestPostToolUseContextWarnings:
         assert "additionalContext" not in payload, "the flat shape does not arrive"
 
 
+class TestPostToolUseNudgesDoNotRepeatEveryCall:
+    """Once PostToolUse text arrived (2026-11-28), the counting nudges showed themselves: 'Self-awareness
+    check: 100 tool calls', then 101, 102, 103 ... one per call, each different by one digit so no repeat
+    collapse could catch them. A nudge that says the same thing on every call is wallpaper; it speaks when it
+    first crosses its line and then every 25 calls."""
+
+    def _run(self, monkeypatch, capsys, tool_calls):
+        state = {
+            "edits": 0,
+            "tool_calls": tool_calls - 1,
+            "checkpoints_run": 0,
+            "last_checkpoint": 0,
+        }
+        post_hook._save_state(state)
+        monkeypatch.setattr(
+            "sys.stdin",
+            StringIO(json.dumps({"tool_name": "Bash", "tool_input": {"command": "ls"}})),
+        )
+        post_hook.main()
+        return capsys.readouterr().out
+
+    def test_it_speaks_at_the_threshold(self, monkeypatch, capsys):
+        assert "Context monitor" in self._run(monkeypatch, capsys, 100)
+
+    def test_it_stays_quiet_on_the_calls_between(self, monkeypatch, capsys):
+        for calls in (101, 102, 117, 124):
+            assert self._run(monkeypatch, capsys, calls) == "", calls
+
+    def test_it_speaks_again_every_twenty_five_calls(self, monkeypatch, capsys):
+        assert "Context monitor" in self._run(monkeypatch, capsys, 125)
+
+
 class TestLessonInterruptIntegration:
     """Lesson-interrupt check was folded into the consolidated checkpoint
     module in P3 (previously its own shell hook). Verify it only runs for

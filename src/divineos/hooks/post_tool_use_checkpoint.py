@@ -125,6 +125,8 @@ _AUTO_SESSION_END_THRESHOLD = 150
 # Pattern-anticipation runs on every Nth edit to avoid noise. Matches
 # the throttle the old pattern-anticipation.sh implemented.
 _ANTICIPATION_THROTTLE = 5
+# How often a counting nudge repeats after it first crosses its line (see main).
+_NUDGE_EVERY = 25
 
 # Keys used in the checkpoint state dict for anticipation tracking.
 # Separate from the main edit counter so anticipation and checkpoint
@@ -651,8 +653,16 @@ def main() -> int:
     if anticipation_msg:
         messages.append(anticipation_msg)
 
+    # These counting nudges began to ARRIVE on 2026-11-28 (the flat shape never did), and then showed that they
+    # said the same thing on every call, 100, 101, 102 ... A nudge that repeats each call is wallpaper, so the
+    # counting ones speak at the call that crosses their line and then every _NUDGE_EVERY calls.
+    speak_now = tool_calls % _NUDGE_EVERY == 0 or tool_calls in (
+        _CONTEXT_WARNING_THRESHOLD,
+        _AUTO_SESSION_END_THRESHOLD,
+    )
+
     practice = _check_self_awareness_practice(tool_calls)
-    if practice:
+    if practice and speak_now:
         messages.append(practice)
 
     # Write-count trigger (PR #2). Fires when accumulated writes since last
@@ -665,19 +675,21 @@ def main() -> int:
 
     if writes_since >= write_threshold:
         _auto_run_extract()
-        messages.append(
-            f"Consolidation auto-run: {writes_since} writes accumulated "
-            f"since last checkpoint. Knowledge saved; extraction pipeline ran."
-        )
+        if speak_now:
+            messages.append(
+                f"Consolidation auto-run: {writes_since} writes accumulated "
+                f"since last checkpoint. Knowledge saved; extraction pipeline ran."
+            )
     elif tool_calls >= _AUTO_SESSION_END_THRESHOLD:
         # Fallback: tool-call threshold (legacy context-pressure proxy).
         # Stays as a safety net in case write-count misses something.
         _auto_run_extract()
-        messages.append(
-            f"Consolidation auto-run at {tool_calls} tool calls "
-            "(tool-call fallback). Knowledge saved."
-        )
-    elif tool_calls >= _CONTEXT_WARNING_THRESHOLD:
+        if speak_now:
+            messages.append(
+                f"Consolidation auto-run at {tool_calls} tool calls "
+                "(tool-call fallback). Knowledge saved."
+            )
+    elif tool_calls >= _CONTEXT_WARNING_THRESHOLD and speak_now:
         messages.append(
             f"Context monitor: {tool_calls} tool calls, {edits} edits, "
             f"{writes_since}/{write_threshold} writes toward next consolidation."
