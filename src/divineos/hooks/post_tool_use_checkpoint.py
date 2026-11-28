@@ -684,7 +684,15 @@ def main() -> int:
         )
 
     if messages:
-        payload = {"additionalContext": " | ".join(messages)}
+        # The documented PostToolUse shape. The flat {"additionalContext": ...} this printed before was
+        # recorded as a hook that succeeded 821 times in one session and handed to the model 0 times
+        # (measured 2026-11-28 by record kind; see docs/drafts/posttooluse_text_never_arrives_...).
+        payload = {
+            "hookSpecificOutput": {
+                "hookEventName": "PostToolUse",
+                "additionalContext": " | ".join(messages),
+            }
+        }
         json.dump(payload, sys.stdout)
 
     return 0

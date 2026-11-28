@@ -855,9 +855,15 @@ class TestPostToolUseContextWarnings:
         out = capsys.readouterr().out
         # Should emit additionalContext with a warning
         assert out.strip(), "Expected a warning at context threshold"
+        # The documented PostToolUse shape is nested under hookSpecificOutput with the event name. The flat
+        # {"additionalContext": ...} this module used to print was recorded 821 times in one session
+        # (650 + 171 lesson interrupts) and arrived 0 times (measured 2026-11-28, record kind by record
+        # kind in a 522 MB transcript), so a test that pins the flat shape pins text that never arrives.
         payload = json.loads(out)
-        assert "additionalContext" in payload
-        assert "Context monitor" in payload["additionalContext"]
+        shape = payload["hookSpecificOutput"]
+        assert shape["hookEventName"] == "PostToolUse"
+        assert "Context monitor" in shape["additionalContext"]
+        assert "additionalContext" not in payload, "the flat shape does not arrive"
 
 
 class TestLessonInterruptIntegration:

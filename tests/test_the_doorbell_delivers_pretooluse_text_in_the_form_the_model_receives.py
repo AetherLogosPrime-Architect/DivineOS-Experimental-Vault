@@ -60,6 +60,42 @@ def test_pretooluse_text_is_delivered_as_additional_context_json(capsys):
     assert "permissionDecision" not in shape
 
 
+def test_posttooluse_text_is_delivered_as_additional_context_json_too(capsys):
+    """Measured 2026-11-28: the refusal-stretch page a PostToolUse surface speaks (meant for me) was recorded
+    as a hook that succeeded 9,730 times and handed to the model 0 times when it went out as plain stdout.
+    The hooks reference documents the nested additionalContext form for PostToolUse as well."""
+    hook_router.register("PostToolUse", "page", _speaker("page", "A PAGE FOR ME"))
+    code = hook_router.main("PostToolUse", PAYLOAD)
+    shape = json.loads(capsys.readouterr().out)["hookSpecificOutput"]
+    assert code == 0
+    assert shape["hookEventName"] == "PostToolUse"
+    assert "A PAGE FOR ME" in shape["additionalContext"]
+
+
+def test_an_unchanged_posttooluse_page_collapses_to_a_pointer_and_a_changed_one_returns_whole(
+    capsys, monkeypatch
+):
+    """Once its text arrives it would arrive on every tool call; unchanged text is the wallpaper he named."""
+    text = {"now": "THE SAME PAGE " * 60}
+    hook_router.register(
+        "PostToolUse",
+        "refusal_stretch",
+        lambda p: hook_router.SurfaceOutcome(
+            name="refusal_stretch", output=text["now"], state="spoke"
+        ),
+    )
+    hook_router.main("PostToolUse", PAYLOAD)
+    first = capsys.readouterr().out
+    hook_router.main("PostToolUse", PAYLOAD)
+    second = capsys.readouterr().out
+    text["now"] = "A CHANGED PAGE " * 60
+    hook_router.main("PostToolUse", PAYLOAD)
+    third = capsys.readouterr().out
+    assert "THE SAME PAGE" in first
+    assert "re-emit suppressed" in second and "THE SAME PAGE THE SAME PAGE" not in second
+    assert "A CHANGED PAGE" in third
+
+
 def test_a_pretooluse_surface_with_nothing_to_say_prints_nothing(capsys):
     hook_router.register("PreToolUse", "quiet", lambda p: None)
     assert hook_router.main("PreToolUse", PAYLOAD) == 0

@@ -502,6 +502,15 @@ COLLAPSE_POLICY: dict[str, CollapsePolicy] = {
         ),
         residual="His asks are still open in the ledger; the list re-emits whole when one changes.",
     ),
+    "refusal_stretch": CollapsePolicy(
+        kind="info",
+        why=(
+            "A count of this session's refusals, per gate. Information about recorded state that changes "
+            "only when a refusal is added or an hour passes; unchanged it is the same page on every tool "
+            "call, which is the wallpaper he named, so a repeat collapses to a pointer and a changed count "
+            "re-emits whole."
+        ),
+    ),
     "operator_asks": CollapsePolicy(
         kind="info",
         why=(
@@ -627,7 +636,9 @@ def main(event: str, payload: dict) -> int:
         print(traceback.format_exc()[:800], file=sys.stderr)
         return 0
 
-    if event == "UserPromptSubmit":
+    if event in ("UserPromptSubmit", "PostToolUse"):
+        # PostToolUse joined 2026-11-28, the hour its text first reached me: a page that arrives on every tool
+        # call and says the same thing is the wallpaper he has named, so unchanged text collapses to a pointer.
         _collapse_repeats(result)
     out, withheld = result.deliverable()
     # WHERE PLAIN STDOUT ARRIVES AND WHERE IT DOES NOT (measured 2026-11-28 in a 522 MB transcript: the
@@ -637,7 +648,9 @@ def main(event: str, payload: dict) -> int:
     # SessionStart and documents hookSpecificOutput.additionalContext for PreToolUse, and is silent on plain
     # stdout there. So PreToolUse text travels in the documented JSON; every other event is left as it was.
     # With an exit-2 refusal the harness ignores stdout, so the plain print stays for that one case.
-    as_context = event == "PreToolUse" and bool(out)
+    # PostToolUse is the same: its refusal-stretch page and letter-claims note, spoken as plain stdout, were
+    # recorded as succeeded 9,730 times and arrived 0 times, and the reference documents the nested form there too.
+    as_context = event in ("PreToolUse", "PostToolUse") and bool(out)
     exit_two_refusal = bool(result.refusals) and not any(o.json_deny for o in result.refusals)
     if as_context and not result.refusals:
         import json as _json
