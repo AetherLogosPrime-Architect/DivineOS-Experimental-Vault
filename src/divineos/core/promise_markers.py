@@ -28,6 +28,8 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
+from divineos.core.atomic_io import atomic_write_json
+
 #: How many turn starts a promise may stay open before it is due.
 DUE_AFTER_TURNS = 5
 
@@ -271,7 +273,9 @@ def close(
             )
         data["closed"] = {"kind": "false-alarm", "reason": detail, "at": now}
 
-    path.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+    # Whole or not at all: this used to rewrite the open marker in place, and a kill mid-write emptied a promise
+    # (walk-8520f74dbb89).
+    atomic_write_json(path, data)
     _log(
         folder,
         {"marker": path.name, "kind": kind, "detail": detail, "turn": current_turn, "at": now},

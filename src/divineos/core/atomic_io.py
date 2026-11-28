@@ -25,6 +25,7 @@ new dependencies.
 
 from __future__ import annotations
 
+import json
 import os
 import time
 from pathlib import Path
@@ -76,6 +77,16 @@ def atomic_write_text(
     _swap(tmp, path)
 
 
+def atomic_write_json(path: Path, payload: object) -> None:
+    """Write ``payload`` as JSON to ``path``, whole or not at all.
+
+    The shell hooks that record a marker kept their Python inline and wrote it with ``open(path, 'w')``, which
+    empties the file before it fills it, so a kill between the two left a torn marker (2026-11-28, council walk
+    walk-8520f74dbb89). The format is the one those hooks used, so readers see the same bytes; a failure raises,
+    and the caller says so out loud instead of swallowing it."""
+    atomic_write_text(path, json.dumps(payload, ensure_ascii=False, indent=2))
+
+
 def atomic_write_bytes(path: Path, data: bytes, per_process: bool = False) -> None:
     """The same write-then-rename for binary content (a numpy array's bytes).
 
@@ -106,4 +117,4 @@ def _swap(tmp: Path, path: Path) -> None:
             time.sleep(_REPLACE_BACKOFF_SECONDS * (attempt + 1))
 
 
-__all__ = ["atomic_write_bytes", "atomic_write_text"]
+__all__ = ["atomic_write_bytes", "atomic_write_json", "atomic_write_text"]

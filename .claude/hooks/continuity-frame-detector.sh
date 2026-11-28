@@ -40,12 +40,12 @@ if [ -z "$TRANSCRIPT_PATH" ] || [ ! -f "$TRANSCRIPT_PATH" ]; then
     exit 0
 fi
 
-MARKER_DIR="$HOME/.divineos-aria/continuity_markers"
-[ -d "$HOME/.divineos-aria" ] || MARKER_DIR="$HOME/.divineos/continuity_markers"
-mkdir -p "$MARKER_DIR" 2>/dev/null
-
+# The marker folder is worked out INSIDE Python, from the home folder Python itself sees. It used to be built here in
+# bash and handed over as /c/Users/..., which Windows Python reads as C:\\c\\Users\\...: a folder that does not exist,
+# so the write failed and a bare 'continue' hid it (the promise recorder had the same fault until 2026-11-13). Found
+# 2026-11-28 by a test that ran this hook end to end: with a production-shaped HOME it wrote nothing.
 PYTHONIOENCODING=utf-8 "$PYTHON_BIN" -c "
-import sys, json, time, hashlib
+import os, sys, json, time, hashlib
 from pathlib import Path
 
 try:
@@ -54,12 +54,24 @@ except (AttributeError, OSError):
     pass
 
 TRANSCRIPT_PATH = r'''$TRANSCRIPT_PATH'''
-MARKER_DIR = Path(r'''$MARKER_DIR''')
+_home = Path(os.path.expanduser('~'))
+MARKER_DIR = _home / '.divineos-aria' / 'continuity_markers'
+if not (_home / '.divineos-aria').is_dir():
+    MARKER_DIR = _home / '.divineos' / 'continuity_markers'
+try:
+    MARKER_DIR.mkdir(parents=True, exist_ok=True)
+except OSError:
+    sys.exit(0)
 
 try:
     from divineos.core.operating_loop.continuity_frame_detector import (
         detect_continuity_frame_distancing,
     )
+except ImportError:
+    sys.exit(0)
+
+try:
+    from divineos.core.atomic_io import atomic_write_json
 except ImportError:
     sys.exit(0)
 
@@ -114,9 +126,17 @@ for f in findings:
         'detected_at_iso': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime(now)),
     }
     try:
-        with open(marker_path, 'w', encoding='utf-8') as fh:
-            json.dump(payload, fh, ensure_ascii=False, indent=2)
-    except OSError:
+        # Whole or not at all (walk-8520f74dbb89): a kill mid-write used to leave a torn marker.
+        atomic_write_json(marker_path, payload)
+    except OSError as exc:
+        # Said, not swallowed: this used to be a bare continue, so a failed write left no trace anywhere.
+        try:
+            (MARKER_DIR / 'recorder_broke.txt').write_text(
+                f'continuity recorder could not write {marker_path}: {type(exc).__name__}: {exc}' + chr(10),
+                encoding='utf-8',
+            )
+        except OSError:
+            pass
         continue
 " 2>/dev/null
 

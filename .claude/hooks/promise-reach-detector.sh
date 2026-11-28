@@ -82,6 +82,12 @@ except ImportError as exc:
     print(f'promise recorder: cannot import the detector, so nothing is recorded: {exc}', file=sys.stderr)
     sys.exit(0)
 
+try:
+    from divineos.core.atomic_io import atomic_write_json
+except ImportError as exc:
+    print(f'promise recorder: cannot import the whole-or-nothing writer, so nothing is recorded: {exc}', file=sys.stderr)
+    sys.exit(0)
+
 # Read ONLY what was appended to the transcript since the last Stop (core/promise_transcript.py). It used to parse the
 # whole file at every reply: 2.0 s alone at 403 MB, 5.2 s median for this hook, growing with every turn. The logic
 # lives in the module so a test can argue with it; this is the thin caller. The bookmark is committed right after the
@@ -167,8 +173,9 @@ for f in findings:
         if _bad_lines:
             payload['turn_uncertain'] = _bad_lines
     try:
-        with open(marker_path, 'w', encoding='utf-8') as fh:
-            json.dump(payload, fh, ensure_ascii=False, indent=2)
+        # Whole or not at all: a kill mid-write used to leave a torn marker that the check above then skipped
+        # forever (walk-8520f74dbb89). A failed write still raises OSError and is said out loud just below.
+        atomic_write_json(marker_path, payload)
     except OSError as exc:
         # Loud, not silent: a failed write was the whole of the months-long outage.
         try:
@@ -182,7 +189,7 @@ for f in findings:
 # months-long outage stayed invisible). Nothing printed means it ran clean.
 if [ -n "$ERR" ]; then
     mkdir -p "$HOME/.divineos" 2>/dev/null
-    printf '%s\n' "$ERR" > "$HOME/.divineos/promise_recorder_broke.txt" 2>/dev/null
+    printf '%s\n' "$ERR" > "$HOME/.divineos/promise_recorder_broke.txt" 2>/dev/null  # fail-soft: this IS the loud note; if even it cannot be written the reply must still go through
 fi
 
 exit 0
