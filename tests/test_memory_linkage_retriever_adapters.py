@@ -87,8 +87,11 @@ def test_load_corrections_skips_empty_text(monkeypatch):
     import divineos.core.corrections as cmod
 
     monkeypatch.setattr(cmod, "corrections_with_status", fake_corrections)
-    # Also stub embedding so the test doesn't require sentence-transformers.
-    monkeypatch.setattr(mlr, "_embed_text_impl", lambda text: np.ones(4, dtype=np.float32))
+    # Also stub embedding so the test doesn't require sentence-transformers. The corrections lane asks for its
+    # vectors in one batch (it compares them to the held shelf while loading), so that is the seam to fake.
+    monkeypatch.setattr(
+        mlr, "_vectors_now", lambda texts: [np.ones(4, dtype=np.float32) for _ in texts]
+    )
 
     result = mlr._load_corrections()
     assert len(result) == 1
@@ -105,7 +108,9 @@ def test_load_corrections_assigns_constraint_tier(monkeypatch):
     import divineos.core.corrections as cmod
 
     monkeypatch.setattr(cmod, "corrections_with_status", fake_corrections)
-    monkeypatch.setattr(mlr, "_embed_text_impl", lambda text: np.ones(4, dtype=np.float32))
+    monkeypatch.setattr(
+        mlr, "_vectors_now", lambda texts: [np.ones(4, dtype=np.float32) for _ in texts]
+    )
 
     result = mlr._load_corrections()
     assert len(result) == 1
@@ -133,7 +138,7 @@ def test_load_corrections_skips_items_with_failed_embedding(monkeypatch):
         embed_calls["n"] += 1
         return None if "fail" in text else np.ones(4, dtype=np.float32)
 
-    monkeypatch.setattr(mlr, "_embed_text_impl", flaky_embed)
+    monkeypatch.setattr(mlr, "_vectors_now", lambda texts: [flaky_embed(t) for t in texts])
 
     result = mlr._load_corrections()
     assert embed_calls["n"] == 2

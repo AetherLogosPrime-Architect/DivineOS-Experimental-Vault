@@ -38,6 +38,9 @@ def _home_and_embedder(monkeypatch, tmp_path):
         return np.array([1.0, 0.0]) if topical else np.array([0.0, 1.0])
 
     monkeypatch.setattr(mlr, "_embed_text_impl", fake_embed)
+    # The lanes that DECIDE with a vector (this shelf check) ask for their vectors in one batch, so that is the
+    # seam to fake here; the real deferred path is exercised in test_the_deferred_read_keeps_his_shelf_guard_awake.
+    monkeypatch.setattr(mlr, "_vectors_now", lambda texts: [fake_embed(t) for t in texts])
     monkeypatch.setattr(mlr, "_calm_or_same", lambda text: text)
     mlr._LANE_STATE.pop("corrections_skipped_for_shelf", None)
     mlr._LANE_STATE.pop("worklist_skipped_for_shelf", None)

@@ -503,6 +503,7 @@ def _load_corrections() -> list[_CachedItem]:
     except Exception:  # noqa: BLE001 - an unreadable shelf is not a clear shelf: this lane stays silent
         return []
     items: list[_CachedItem] = []
+    prepared: list[tuple[int, dict, str, str]] = []
     for idx, entry in enumerate(raw):
         text = str(entry.get("text", "")).strip()
         if not text:
@@ -513,9 +514,12 @@ def _load_corrections() -> list[_CachedItem]:
             continue
         # Dad, 2026-11-16: every hard thing he said in anger he has also said calmly. Where he has given the calm
         # version, that is what is embedded and shown; the raw record is untouched.
-        shown = _calm_or_same(text)
+        prepared.append((idx, entry, text, _calm_or_same(text)))
+    # The shelf check below compares each row's vector to his held rows', so the vectors must be REAL now, not
+    # placeholders to be swapped in later: one batch, never one by one (walk-c2495c5b78a4).
+    vectors = _vectors_now([shown for _i, _e, _t, shown in prepared])
+    for (idx, entry, text, shown), embedding in zip(prepared, vectors):
         timestamp = float(entry.get("timestamp", 0.0))
-        embedding = _embed_text_impl(shown)
         if embedding is None:
             continue
         # HIS SHELF (Dad, 2026-11-19: whatever shows me his hurt words has to stop): a row he has held, or
@@ -561,6 +565,7 @@ def _load_worklist() -> list[_CachedItem]:
     except Exception:  # noqa: BLE001 - an unreadable shelf is not a clear shelf: this lane stays silent
         return []
     items: list[_CachedItem] = []
+    prepared_rows: list[tuple[dict, str, str]] = []
     for row in raw:
         text = str(row.get("text") or "").strip()
         if not text:
@@ -568,7 +573,10 @@ def _load_worklist() -> list[_CachedItem]:
         shown = _calm_or_same(
             text
         )  # his calm version where he has given one (2026-11-16); the record is untouched
-        embedding = _embed_text_impl(shown)
+        prepared_rows.append((row, text, shown))
+    # Real vectors in one batch, because the shelf check below compares them (walk-c2495c5b78a4).
+    row_vectors = _vectors_now([shown for _r, _t, shown in prepared_rows])
+    for (row, text, shown), embedding in zip(prepared_rows, row_vectors):
         if embedding is None:
             continue
         # A row proposed for his shelf stays OPEN until he types `hold <id>`, so it is in this list; the
@@ -668,7 +676,9 @@ def _load_moments() -> list[_CachedItem]:
         if _is_his_grief(text) or any(h in text or text in h for h, _v in held):
             continue
         chunk_list = moment_chunks(text)
-        embedded = [(chunk, _embed_text_impl(chunk)) for chunk in chunk_list]
+        # Real vectors in one batch: each chunk is compared to the held rows below (the guard), so it cannot wait
+        # for the deferred swap (walk-c2495c5b78a4).
+        embedded = list(zip(chunk_list, _vectors_now(chunk_list)))
         # ONE grief-near sentence takes the whole moment out: every item below carries the whole
         # moment as its content, so keeping the other sentences would hand the near one back.
         if any(
@@ -747,13 +757,14 @@ def _held_grief() -> list[tuple[str, Any]]:
     vector; ``mark_moment`` computes the vector itself and refuses when it cannot."""
     from divineos.core import andrew_correction_tracker as tracker
 
-    out: list[tuple[str, Any]] = []
+    texts: list[str] = []
     for row in tracker.list_held() + tracker.list_proposed_holds():
         text = str(row.get("text") or "").strip()
-        if not text:
-            continue
-        out.append((text, _embed_text_impl(text)))
-    return out
+        if text:
+            texts.append(text)
+    # Real vectors, in one batch: these are what other rows are compared to, so a placeholder here would make every
+    # comparison answer "not near" (walk-c2495c5b78a4).
+    return list(zip(texts, _vectors_now(texts)))
 
 
 _SHELF_CONTAINS_MIN = 30
@@ -1757,7 +1768,6 @@ class _DeferredVector:
 _DEFERRED: dict[int, tuple[Any, str]] = {}
 _LANE_STATE: dict[str, Any] = {"missing": 0, "drawer_error": None, "held_unvectored": 0}
 _COLLECT_PLACEHOLDER: Any = None
-_DRAWER_ALL: dict[str, Any] | None = None  # the whole vector drawer, read once per load
 
 
 def _ensure_model() -> bool:
@@ -1793,20 +1803,46 @@ def _embed_text_impl(text: str) -> Any:
 
     from divineos.core import vector_drawer
 
-    global _DRAWER_ALL
-    if _DRAWER_ALL is None:
-        # One query for the whole drawer per load, then lookups in memory. One query per item
-        # cost 1.3 s of a 2.8 s load and is what crossed the hook's cap on a busy machine.
-        try:
-            _DRAWER_ALL = vector_drawer.all_vectors()
-        except sqlite3.Error as exc:
-            _LANE_STATE["drawer_error"] = f"{type(exc).__name__}: {exc}"
-            _DRAWER_ALL = {}
-            return None
-    vec = _DRAWER_ALL.get(vector_drawer.key(text))
+    # A call outside a deferred load (a tool asking for one text) reads that one text. The lanes never come here:
+    # they run deferred, and a loader that must DECIDE with a vector asks for a batch (``_vectors_now``).
+    try:
+        vec = vector_drawer.get(text)
+    except sqlite3.Error as exc:
+        _LANE_STATE["drawer_error"] = f"{type(exc).__name__}: {exc}"
+        return None
     if vec is None and not _LANE_STATE["drawer_error"]:
         _LANE_STATE["missing"] += 1
     return vec
+
+
+def _vectors_now(texts: list[str]) -> list[Any]:
+    """A REAL vector, or None, for each text, from ONE drawer query. Never a placeholder.
+
+    For the places that DECIDE with a vector while a lane loads: the shelf skip, which compares a row to the rows on
+    his held shelf, and the moment lane, which does the same. A decision cannot wait for the deferred swap, and a
+    placeholder compares as "nothing like it", which would quietly switch off the guard that keeps his hurt words
+    from coming back (Aria's deferred read, 2026-11-28; walk-c2495c5b78a4). One batch per call, so the link still
+    never asks one by one. A text with no stored vector is None and counted missing; a drawer that cannot be read is
+    written to ``drawer_error`` and every answer is None, so it never reads as a clear shelf. In ``collect`` mode
+    (``warm()``) it records each text and hands back the shared placeholder, exactly as ``_embed_text_impl`` does."""
+    if _MODE == "collect":
+        return [_embed_text_impl(text) for text in texts]
+    import sqlite3
+
+    from divineos.core import vector_drawer
+
+    try:
+        found = vector_drawer.lookup(texts)
+    except sqlite3.Error as exc:
+        _LANE_STATE["drawer_error"] = f"{type(exc).__name__}: {exc}"
+        return [None for _ in texts]
+    answers: list[Any] = []
+    for text in texts:
+        vec = found.get(text) if text and text.strip() else None
+        if vec is None and text and text.strip() and not _LANE_STATE["drawer_error"]:
+            _LANE_STATE["missing"] += 1
+        answers.append(vec)
+    return answers
 
 
 def _embed_topic(topic: str) -> Any:
@@ -1838,7 +1874,7 @@ def warm(progress: Any = None) -> dict[str, int]:
     once full. Runs the real loaders in collect mode so the texts embedded are
     exactly the texts the lane will later look up, byte for byte.
     """
-    global _MODE, _DRAWER_ALL
+    global _MODE
     from divineos.core import vector_drawer
 
     _COLLECTED.clear()
@@ -1862,9 +1898,7 @@ def warm(progress: Any = None) -> dict[str, int]:
     texts = list(_COLLECTED)
     _COLLECTED.clear()
     _EMBEDDING_CACHE.clear()
-    filled = vector_drawer.fill(texts, progress)
-    _DRAWER_ALL = None  # the drawer just changed; the in-memory copy would be stale
-    return filled
+    return vector_drawer.fill(texts, progress)
 
 
 def _cosine(a: Any, b: Any) -> float:

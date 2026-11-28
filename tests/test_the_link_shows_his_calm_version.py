@@ -39,6 +39,8 @@ def _loaded(monkeypatch, texts):
         return np.ones(4, dtype=np.float32)
 
     monkeypatch.setattr(mlr, "_embed_text_impl", embed)
+    # The corrections lane asks for its vectors in one batch; the texts it asks about are what this records.
+    monkeypatch.setattr(mlr, "_vectors_now", lambda batch: [embed(t) for t in batch])
     return mlr._load_corrections(), seen
 
 
@@ -146,6 +148,11 @@ def test_his_open_worklist_rows_are_shown_as_his_calm_version_too(tmp_path, monk
     seen = []
     monkeypatch.setattr(
         mlr, "_embed_text_impl", lambda t: seen.append(t) or np.ones(4, dtype=np.float32)
+    )
+    monkeypatch.setattr(
+        mlr,
+        "_vectors_now",
+        lambda batch: [seen.append(t) or np.ones(4, dtype=np.float32) for t in batch],
     )
     items = mlr._load_worklist()
     assert CALM in items[0].content and "dismissal" not in items[0].content

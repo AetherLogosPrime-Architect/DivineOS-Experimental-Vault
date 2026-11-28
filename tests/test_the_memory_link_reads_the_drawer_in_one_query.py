@@ -42,13 +42,19 @@ def test_an_unreadable_drawer_raises_it_never_looks_empty(tmp_path: Path, monkey
         vd.all_vectors()
 
 
-def test_items_are_looked_up_in_memory_with_no_per_item_query(drawer: Path, monkeypatch) -> None:
-    def boom(text):
-        raise AssertionError("one query per item is the slow path")
+def test_the_link_never_reads_the_whole_drawer(drawer: Path, monkeypatch) -> None:
+    """2026-11-28: this used to pin the opposite (one read of the WHOLE drawer, then lookups in memory). Aria's
+    letter passages put 62,360 vectors (130 MB) in her drawer, so reading all of it would cost every hook process
+    that much; the lanes now ask only for the texts they need, in one batch (see
+    test_the_memory_link_reads_its_lanes_in_one_query.py). What is pinned here is that nothing reads it all."""
 
-    monkeypatch.setattr(vd, "get", boom)
+    def boom():
+        raise AssertionError("the whole drawer must not be read into every hook process")
+
+    monkeypatch.setattr(vd, "all_vectors", boom)
     assert mlr._embed_text_impl("alpha text") is not None
     assert mlr._embed_text_impl("beta text") is not None
+    assert mlr._vectors_now(["alpha text", "beta text"])[0] is not None
 
 
 def test_control_the_vector_is_identical_to_the_one_by_one_read(drawer: Path) -> None:
@@ -72,22 +78,10 @@ def test_an_unreadable_drawer_is_recorded_not_read_as_empty(tmp_path: Path, monk
     assert mlr._LANE_STATE["drawer_error"]
 
 
-def test_warm_drops_the_in_memory_copy_it_just_made_stale(drawer: Path, monkeypatch) -> None:
-    """The older warm test caught this: warm() fills the drawer, so a copy read before it is stale."""
-    mlr._embed_text_impl("alpha text")
-    assert mlr._DRAWER_ALL is not None
-    for name in (
-        "_load_corrections",
-        "_load_knowledge",
-        "_load_wall",
-        "_load_exploration",
-        "_load_letters",
-        "_load_worklist",
-        "_load_moments",
-    ):
-        monkeypatch.setattr(mlr, name, lambda: [])
-    mlr.warm()
-    assert mlr._DRAWER_ALL is None
+# RETIRED 2026-11-28 (reason written, not deleted quietly): test_warm_drops_the_in_memory_copy_it_just_made_stale.
+# It pinned that warm() clears the in-memory copy of the whole drawer. There is no such copy any more, so there is
+# nothing to go stale; what it protected (a load after warm() sees the vectors warm() just wrote) is pinned by
+# test_each_fresh_load_rereads_the_drawer below, which still runs.
 
 
 def test_each_fresh_load_rereads_the_drawer(drawer: Path, monkeypatch) -> None:

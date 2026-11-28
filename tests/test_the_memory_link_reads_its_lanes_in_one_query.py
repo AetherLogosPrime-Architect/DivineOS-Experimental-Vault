@@ -81,6 +81,11 @@ def _install_lane(monkeypatch, texts):
         "_load_exploration",
         "_load_worklist",
         "_load_writing",
+        # The three lanes this retriever has beyond Aria's: left real, they would read the real store and ask the
+        # drawer for their own texts, which these tests are not about.
+        "_load_letters",
+        "_load_maps",
+        "_load_moments",
     ):
         monkeypatch.setattr(v1, name, list)
 

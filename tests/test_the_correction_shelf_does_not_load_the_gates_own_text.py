@@ -29,6 +29,8 @@ def _rows(monkeypatch, texts):
         lambda: [{"text": t, "timestamp": 1.0} for t in texts],
     )
     monkeypatch.setattr(r, "_embed_text_impl", lambda text: np.array([1.0, 0.0]))
+    # The corrections lane asks for its vectors in one batch (it compares them to the held shelf while loading).
+    monkeypatch.setattr(r, "_vectors_now", lambda texts: [np.array([1.0, 0.0]) for _ in texts])
     monkeypatch.setattr(r, "_calm_or_same", lambda text: text)
     return r._load_corrections()
 
