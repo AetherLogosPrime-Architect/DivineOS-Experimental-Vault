@@ -84,28 +84,41 @@ if data.get('stop_hook_active'):
     sys.exit(0)
 
 transcript_path = data.get('transcript_path', '') or ''
-if not transcript_path or not os.path.exists(transcript_path):
+
+
+def _said(reason, detail):
+    # Nothing to read must not look like a clean reply (2026-11-28, walk-4fe6dc282849): one line in the liveness
+    # log this hook already owns, same shape as _pre_log above.
+    try:
+        import time as _t
+        from pathlib import Path as _P
+        _log = _P(os.path.expanduser('~')) / '.divineos' / 'hook-liveness.log'
+        _log.parent.mkdir(parents=True, exist_ok=True)
+        with _log.open('a', encoding='utf-8') as _f:
+            _f.write(json.dumps({'ts': _t.strftime('%Y-%m-%dT%H:%M:%SZ', _t.gmtime()),
+                                 'hook': 'correction-shape-v2-stop.sh',
+                                 'reason': reason, 'detail': detail}) + '\n')
+    except OSError:
+        pass
+
+
+if not transcript_path:
+    _said('no_transcript_path', 'the Stop payload named no transcript')
+    sys.exit(0)
+if not os.path.exists(transcript_path):
+    _said('transcript_not_found', transcript_path)
     sys.exit(0)
 
-# Read the last assistant message text from the transcript.
-last_text = ''
+# The last block of my reply, read from the TAIL through the router's reader instead of parsing every line of a
+# transcript that is over a gigabyte here. It still judges only the final block: this gate BLOCKS on a phrase layer
+# with a measured false-fire floor of a third, so it is not widened to the whole reply. A turn with no text at all
+# (tool-only) reads empty, so an earlier reply is no longer judged a second time.
 try:
-    with open(transcript_path, 'r', encoding='utf-8') as fh:
-        for line in fh:
-            try:
-                entry = json.loads(line)
-            except Exception:
-                continue
-            if entry.get('type') == 'assistant':
-                msg = entry.get('message', {}) or {}
-                content = msg.get('content', [])
-                if isinstance(content, list):
-                    parts = [c.get('text', '') for c in content if isinstance(c, dict) and c.get('type') == 'text']
-                    last_text = '\n'.join(parts)
-                elif isinstance(content, str):
-                    last_text = content
-except (OSError, ValueError):
+    from divineos.core.hook_surfaces import _last_assistant_blocks
+except ImportError:
     sys.exit(0)
+_blocks = _last_assistant_blocks({'transcript_path': transcript_path})
+last_text = _blocks[-1] if _blocks else ''
 
 if not last_text.strip():
     sys.exit(0)
