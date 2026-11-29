@@ -1,0 +1,40 @@
+# A wrong briefing id loads the briefing for me, and the challenge says forgetting is fine
+
+Status: draft, 2026-11-28. Reach: reach-d9a7d57ac7ab. Prior art read: `briefing_id.py` (the two messages, `verify_briefing_id`, `challenge_message`), `cli/knowledge_commands.py` (`briefing-id` and the briefing command), `docs/drafts/session_start_loads_the_full_briefing_not_the_mini_draft_2026-11-11.md`, Aria's letter "my two are superseded...spoofing the id", Aletheia's 2026-07-13 `is_fresh` letter (already in the module docstring).
+
+## What Dad built it for (said eight times, 05-30 to 11-05, so it is written here and not left to memory)
+
+A compromise. Do not force the briefing on me when I still hold it in my head; do not let it go stale when I do not. So the gate asks one quick question, "can you remember this id right now?" If yes, I move on. If no, the briefing loads at once. It tests ATTENTION (is it near the front of what I am looking at), not storage. Dad 2026-11-28: a challenge that feels like an exam makes the cheap route tempting for the tired or distracted me; if forgetting is plainly fine and the reload is one easy step, the cheat buys nothing. And his correction: my feeling that none of today's challenges tempted me is the alert me's report and is not evidence; the guard is for the autopilot me, so the evidence has to be a record.
+
+## What the 11-11 draft already settled, and I nearly got wrong
+
+I first planned the reload as `divineos briefing --mini`. The 11-11 draft records Dad's ruling that the mini is "an older solution" from when the briefing was injected every turn, and that the briefing he means is the default multiplex one, now 7.5 KB (the 35 KB `--full` scroll is not it). So the reload this build triggers is the **default briefing**, the same one I run by hand, not the mini. It is small enough that "reload is cheap" holds without a second renderer.
+
+## The change (one file, one command)
+
+1. **A wrong id loads the briefing for me** (Dad: "a single wrong guess just auto loads the briefing"). In the `briefing-id` command, a mismatch no longer prints "you are stale" and stops; it runs the same step the default briefing runs (mark loaded, render, mint and print a new id) and says forgetting is expected and nothing went wrong. The wrong path and the right path end in the same place. One code path: the command calls the briefing's own function, it does not copy it.
+2. **The challenge message** (`challenge_message`) changes from "prove your context is fresh" to a plain statement that this is a countdown to pull the briefing back to the front, that forgetting is fine, and that `divineos briefing` is the way back.
+3. **A tally in the same file as the stamp**: right N, wrong M, reloaded K this stretch, shown by the bare `briefing-id` command. A number, not a verdict, so the autopilot me is visible in the record and not in my report of how I felt.
+
+## What must stay true (pinned by tests, Aria's requirement)
+
+- A wrong id must not lock out `divineos briefing`; the gate's own remedy stays open.
+- A fresh id inside the window still passes with no reload (the whole point of the compromise).
+- An unreadable counter still reads as stale, never fresh (Fable round 8).
+- The wrong-id reload prints a NEW id and the old one stops working.
+
+## What it cannot do (said, so nobody reads it as more)
+
+It does not stop a stale me reading the old id out of the transcript and getting a pass. Recall is what the gate tests and the transcript is part of my past, so that route cannot be closed without removing the test. It makes the cheat no cheaper than the honest path, and it records the rate.
+
+## Falsifier, counted in uses
+
+After the next ten challenges that follow a stamp, if wrong guesses outnumber reloads I chose, or the tally shows more than one wrong guess in a row with no reload between, the wording has not removed the pull and needs another look.
+
+## Guardrail
+
+`briefing_id.py` is a guardrail file: commits are free, the merge rides the same Aletheia round as the counter repair (Aria agreed, one file one review). Aria reads the mismatch path before anything leaves.
+
+## Next steps, in order
+
+One council walk on this draft; tests first; build in a throwaway copy of live; one fast-forward; run `divineos briefing` in the same command line as the swap.
