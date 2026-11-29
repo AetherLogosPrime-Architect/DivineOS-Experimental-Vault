@@ -76,7 +76,15 @@ import time
 # unchallenged for up to 24 tool-uses (I lived exactly that: compacted, then
 # ran a dozen tool-uses narrating "everything's confirmed safe and real"
 # before anything asked). At 10 the worst-case blind stretch is 9 tool-uses.
-DEFAULT_EXPIRY_TOOLS = 10
+#
+# 2026-11-29: widened to a wide backstop. The count includes housekeeping rows
+# and results (about 1.5 log steps per real call), so ten closed the window
+# after six or seven real calls and caused 61 percent of the day's refusals,
+# most of them false alarms. Andrew: "even 10 may be too often.. its an
+# arbitrary number.. yours to adjust". The real check belongs at the
+# compaction (mandatory load); this number is only the backstop until that
+# exists. Walk walk-da8f935df0c8.
+DEFAULT_EXPIRY_TOOLS = 200
 
 
 def _hash_id(raw: str) -> str:

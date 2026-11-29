@@ -79,14 +79,19 @@ def test_a_log_that_cannot_be_read_raises_and_is_never_read_as_zero(monkeypatch)
         briefing_id.current_tool_count()
 
 
-def test_the_window_closes_exactly_ten_uses_after_a_stamp_and_not_before():
-    """Both sides of the boundary (Knuth): nine uses fresh, ten stale, eleven stale."""
+def test_the_window_closes_at_the_expiry_after_a_stamp_and_not_before():
+    """Both sides of the boundary (Knuth): expiry-1 uses fresh, expiry stale, one more stale.
+
+    Reads the constant so widening it never breaks the pin; the floor of ten
+    keeps the backstop from being narrowed below what it was.
+    """
+    expiry = briefing_id.DEFAULT_EXPIRY_TOOLS
+    assert expiry >= 10
     _calls(3)
     stamp = briefing_id.current_tool_count()
     briefing_id.issue_briefing_id(stamp)
-    assert briefing_id.DEFAULT_EXPIRY_TOOLS == 10
     assert briefing_id.is_fresh(briefing_id.current_tool_count()) is True
-    _calls(9)
+    _calls(expiry - 1)
     assert briefing_id.is_fresh(briefing_id.current_tool_count()) is True
     _calls(1)
     assert briefing_id.is_fresh(briefing_id.current_tool_count()) is False
@@ -98,7 +103,7 @@ def test_the_window_still_closes_after_the_log_has_been_pruned_down():
     """The seven-month failure, reproduced and shut: a pruned log must not freeze the window open."""
     _calls(30)
     briefing_id.issue_briefing_id(briefing_id.current_tool_count())
-    _calls(60)
+    _calls(briefing_id.DEFAULT_EXPIRY_TOOLS + 50)
     tl.prune_logbook(cap=20, slack=5)
     assert briefing_id.is_fresh(briefing_id.current_tool_count()) is False
 
@@ -106,7 +111,7 @@ def test_the_window_still_closes_after_the_log_has_been_pruned_down():
 def test_a_stamp_of_zero_against_a_live_counter_reads_stale_so_a_reload_is_forced():
     """The transition on the day this goes live: the old stamp is 0 and the counter is large."""
     briefing_id.issue_briefing_id(0)
-    _calls(12)
+    _calls(briefing_id.DEFAULT_EXPIRY_TOOLS + 2)
     assert briefing_id.is_fresh(briefing_id.current_tool_count()) is False
 
 
