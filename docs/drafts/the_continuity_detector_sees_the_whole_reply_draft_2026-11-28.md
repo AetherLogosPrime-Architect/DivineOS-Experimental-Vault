@@ -38,6 +38,16 @@ The hook currently exits silently when the payload has no transcript path or the
 
 If the new marker rate on my real replies is high and mostly wrong (phrases quoted or described, not used), the detector was reading the final block for a reason, and the right move is the meaning reader, not shrinking what it sees. Counted from the marker folder after a few hundred of my replies.
 
+## What was built (walk-839c4a776514 and walk-6949a491bb8f, both closed)
+
+- The hook's Python calls `hook_surfaces._last_assistant_text`; the bash pre-check that ended the hook silently on no path or no file is gone, and the Python says which one it was in `recorder_broke.txt` (appended, with the time).
+- Via negativa from the walk: `transcript_tail.last_assistant_text` and `_assistant_text_of` (written this morning for this hook) had no other caller and were removed; `last_user_text` and the rest of the module are untouched. The old oracle test file was deleted after `delete-justify`; its long-transcript case moved into `tests/test_the_continuity_detector_sees_the_whole_reply.py`. The old loop is in git history before this commit.
+- Tests: nine, all run the real hook with a production-shaped HOME. Four were red against the old hook for the right reasons (headline, no path, missing file, agreement with the router's reader), then green. Neighbouring files (transcript tail, marker atomicity, reply assembly, stop checks): 60 pass in all.
+
+## Measured on my real transcript (scoped: this one session's file, one pass, my own replies)
+
+3,930 replies, 944 of them in more than one text block. Final-block reading found a phrase in 21; whole-reply reading found one in 22. So one extra, not a flood: "so a future me can find this", a real use, found only because it sat in an opening block. The falsifier (a high, mostly wrong marker rate) did not trip on this count; the count is one session and says nothing about uses against mentions beyond that one example.
+
 ## Steps
 
 Draft (this), walk, tests first, build, used live, Aether carries it.

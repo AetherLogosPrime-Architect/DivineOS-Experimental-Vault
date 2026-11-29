@@ -36,9 +36,8 @@ except (json.JSONDecodeError, ValueError):
     print('')
 " 2>/dev/null)
 
-if [ -z "$TRANSCRIPT_PATH" ] || [ ! -f "$TRANSCRIPT_PATH" ]; then
-    exit 0
-fi
+# No path or no file used to end the hook here, silently, so "nothing to read" looked the same as "a clean reply". The
+# Python below says which one it was (2026-11-28, the say-so rule), because only it knows where the marker folder is.
 
 # The marker folder is worked out INSIDE Python, from the home folder Python itself sees. It used to be built here in
 # bash and handed over as /c/Users/..., which Windows Python reads as C:\\c\\Users\\...: a folder that does not exist,
@@ -75,15 +74,30 @@ try:
 except ImportError:
     sys.exit(0)
 
-# The tail of the transcript, not every line of it (2026-11-28, the 11-18 plan): this loop parsed the whole file on
-# every reply, 2.4 s on a 522 MB transcript and worse on a 1.2 GB one, and ran while the other seat's doorbell was
-# slow. Same answer as the old loop (the final text block of the last assistant record that has text), pinned by an
-# oracle test; widening it to the whole reply is a separate, deliberate change.
+def said(reason):
+    # Nothing to read must not look like a clean reply: one line, in the folder this hook owns, appended with the time.
+    try:
+        with open(MARKER_DIR / 'recorder_broke.txt', 'a', encoding='utf-8') as fh:
+            fh.write(time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()) + ' continuity detector: ' + reason + chr(10))
+    except OSError:
+        pass
+
+if not TRANSCRIPT_PATH.strip():
+    said('no transcript path in the payload')
+    sys.exit(0)
+if not os.path.isfile(TRANSCRIPT_PATH):
+    said('transcript file not found: ' + TRANSCRIPT_PATH)
+    sys.exit(0)
+
+# The WHOLE reply, by the one reader the router's Stop surfaces use (2026-11-28, walk-839c4a776514). This hook judged
+# the final text block of the last assistant record, so a phrase in an opening that had a tool call after it was never
+# seen, and a watcher that only sees endings teaches the phrase to move earlier. It reads the tail, not the whole file.
+# A reply with no text at all (a tool-only turn) is normal and stays silent.
 try:
-    from divineos.core.operating_loop.transcript_tail import last_assistant_text
+    from divineos.core.hook_surfaces import _last_assistant_text
 except ImportError:
     sys.exit(0)
-last_reply_text = last_assistant_text(TRANSCRIPT_PATH)
+last_reply_text = _last_assistant_text({'transcript_path': TRANSCRIPT_PATH})
 
 if not last_reply_text.strip():
     sys.exit(0)
