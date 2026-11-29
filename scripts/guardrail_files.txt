@@ -435,3 +435,18 @@ src/divineos/core/bypass_key.py
 # passes, dropping the settle, letting a refusal stand down) quietly returns his
 # messages to the tray by the door nobody looks in.
 src/divineos/core/sort_first.py
+
+# Letter stamping, the module and its two doors — Aria 2026-11-28 (walk-3f54970a4f57), on Aether's reasoning.
+# letter_stamping.py holds the judgement that stamps a letter with its sender (named from the filename, not a constant)
+# and its place in the running thread. It has carried __guardrail_required__ since 4de541fb0 (11-17) with no list entry,
+# so tests/test_guardrail_marker_consistency.py has been red since: the entry was never added, and was never removed
+# either (git log -S finds no letter_stamping line in this file, ever). Weakening it would let a letter quietly say it
+# came from someone else, the provenance damage the house has already been bitten by (receipts that named the literal
+# `aria` as sender for every letter).
+src/divineos/core/letter_stamping.py
+#
+# The two doors are 30 and 42 lines, each one call into the module (mirror-letters-to-shared.sh line 29,
+# stamp-bare-letters-stop.sh line 35). They are the implementation layer: a door that stops calling the module turns
+# stamping off silently while the module still looks guarded. Listed for that joint, not because they hold logic.
+.claude/hooks/mirror-letters-to-shared.sh
+.claude/hooks/stamp-bare-letters-stop.sh
