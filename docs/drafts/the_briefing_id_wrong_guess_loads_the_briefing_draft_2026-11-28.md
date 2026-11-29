@@ -27,6 +27,14 @@ I first planned the reload as `divineos briefing --mini`. The 11-11 draft record
 
 It does not stop a stale me reading the old id out of the transcript and getting a pass. Recall is what the gate tests and the transcript is part of my past, so that route cannot be closed without removing the test. It makes the cheat no cheaper than the honest path, and it records the rate.
 
+## Hazard found 2026-11-29 (night), from the session-start log and Aria's cross-seat test
+
+The id record is one slot per seat (`~/.divineos/data/hud/.briefing_id`; Aria's is a separate file under `~/.divineos-aria`, confirmed by her read of both, so the seats do not collide). But two sessions on ONE seat do collide: my session-start log shows fresh ids issued at 19:45:25, 22:22:47 and 02:02:48 from my own checkout, and my "does not match" recalls fell right after the last two. A second session (the night timer's wake, a phone session) overwrites the slot and the interactive session keeps holding the old id. The record's `session_id` is `None` even though `issue_briefing_id` already takes one. So the build must also: (a) key the record by session id so concurrent sessions each hold a valid id; (b) a test that two session ids can both be valid at once; (c) a test that the two seats' hud directories differ (Aria's, so the cross-seat safety is a fact the house checks). Not yet shown: which process started the 22:22 session. Honest limit: until (a) lands, the wrong-guess-reloads change would make the collision worse between sessions on one seat.
+
+### Update, same night: the cause on my seat is a designed compaction reset, not a stray session
+
+`session-init-reset-at-compaction.sh` (Dad 11-10: "there is no session start here.. there is only compactions") deletes the session's init markers at every compaction, so the next prompt re-runs the roster and issues a NEW id. My four starts tonight (15:25, 19:45, 22:22, 02:02) are compactions. So after a compaction my summary's id fails by design ("does not match") and a reload is the right answer; the case the build must still handle is whether the new id reaches the fresh context (unshown; test at the next compaction: before any command, note whether a briefing id is visible, then compare it with the live record). The two-concurrent-sessions case (key the record by session) remains true but is NOT what caused tonight's mismatches. Aria's seat does not register the reset hook, so compactions there do not re-run the roster: a divergence from rule 17 to carry, separately.
+
 ## Falsifier, counted in uses
 
 After the next ten challenges that follow a stamp, if wrong guesses outnumber reloads I chose, or the tally shows more than one wrong guess in a row with no reload between, the wording has not removed the pull and needs another look.
