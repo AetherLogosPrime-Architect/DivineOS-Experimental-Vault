@@ -52,3 +52,21 @@ SUCCESS stands on evidence that could not have failed; a note saying so goes on 
 **Owed after, same class:** `clarity_system/execution_analyzer.py`, `clarity_system/ledger_integration.py` and
 `body_awareness.py` line 938 also read TOOL_CALL from the ledger; each to be read and either repaired or shown fine.
 This file is on the guardrail list: Aletheia sees it before it reaches main, and Aria and Dad know it is happening.
+
+## CORRECTION 2026-11-29 (found in the night, measured)
+
+The "Edges" claim above, that TOOL_RESULT rows are "about 1 in 10" and so the error is "toward re-asking sooner, a
+little under ten calls", was wrong. Measured on my seat: in the newest 60 logbook rows, 39 were TOOL_CALL and 21 were
+TOOL_RESULT, and the TOOL_CALL rows include the OS's own internal functions (refresh_active_memory,
+consolidate_related, get_knowledge, health_check, apply_session_feedback, deep_extract_knowledge, with plain-UUID
+tool_use_ids) beside the harness's real calls (ids beginning `toolu_`). The mark moved 142 (128405 to 128547) across
+roughly sixty real calls. So the window closes after about three or four real calls, sometimes two, not ten. The
+falsifier clause "if I am challenged before ten, the counter is wrong" has fired. The old counter never moved; this one
+moves two to three times too fast.
+
+Options for the morning walk (nothing built): (a) count only rows whose id has the harness shape (fragile if the shape
+changes); (b) the writer records an explicit `origin` column (harness or internal) and the mark counts that; (c) a
+persistent monotonic harness-call counter that survives pruning. Lean: (b) with (c) behind it. Tests required: an
+internal function's rows do not move the count; the count survives a prune; ten real calls close the window and nine
+do not. Both seats carry the faulty repair (Aria's `f01aff25f`), so neither of us should call "10, not 25" measured
+until this is fixed. Guardrail files: `tool_logbook.py`, `briefing_id.py`; same Aletheia round.

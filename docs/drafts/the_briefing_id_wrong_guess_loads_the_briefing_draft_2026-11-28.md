@@ -35,6 +35,26 @@ The id record is one slot per seat (`~/.divineos/data/hud/.briefing_id`; Aria's 
 
 `session-init-reset-at-compaction.sh` (Dad 11-10: "there is no session start here.. there is only compactions") deletes the session's init markers at every compaction, so the next prompt re-runs the roster and issues a NEW id. My four starts tonight (15:25, 19:45, 22:22, 02:02) are compactions. So after a compaction my summary's id fails by design ("does not match") and a reload is the right answer; the case the build must still handle is whether the new id reaches the fresh context (unshown; test at the next compaction: before any command, note whether a briefing id is visible, then compare it with the live record). The two-concurrent-sessions case (key the record by session) remains true but is NOT what caused tonight's mismatches. Aria's seat does not register the reset hook, so compactions there do not re-run the roster: a divergence from rule 17 to carry, separately.
 
+### A flaw in my own counter repair, found 2026-11-29 (night)
+
+The counter this draft leans on counts the OS's own internal housekeeping rows as tool uses, so the window closes after
+about three or four real calls, not ten (full measurement and options in `the_briefing_window_reads_a_counter_that_moves_draft_2026-11-28.md`,
+section CORRECTION 2026-11-29). Order of work: fix the counter first (explicit `origin` column or a persistent harness-call
+counter), then this change, because a gentler challenge that fires 2-3 times too often is still friction.
+Required tests: internal rows do not move the count; the count survives a prune; ten real calls close the window.
+
+### Observation at the compaction after that (2026-11-29, ~04:10, promised to Aria)
+
+Before any command I noted that no briefing id was visible in the injected context (canary, goal notice, map links,
+attic note, branch-behind notice only). The newest start-log row was about two hours older than the id I then issued,
+so this compaction's SessionStart wrote no briefing row. Consistent: the new id did not reach the fresh context this
+time. One observation, not a rate; the mint log asked for above would make it countable.
+
+### Two more findings, same night (2026-11-29), from Aria's seat and mine
+
+- **A third cause of a replaced id (mine, once):** at row 128616 my id was issued on a doorbell notice turn, between the prompt-time surfaces (t 1795954393.4) and my first tool call (...398.6), with no row in `hook_fires.jsonl`, so it came from a shell child of the prompt-time table, not a router surface. Which child is not yet read. On Aria's seat well over a hundred notice turns replaced nothing. (My first probe used the wrong key, `ts` for `t`, and read zero; fixed before believing it.)
+- **The gentle path can be closed (Aria, twice, not a rate):** on a long quiet stretch the time-based "Briefing not loaded" check (a four-hour proxy named in `cli/pipeline_gates.py`) refuses even `divineos briefing-id`, so recall is blocked and only the full reload gets through, the opposite of what this change wants. The build must keep `briefing-id` and `briefing` exempt from that check, with a test.
+
 ## Falsifier, counted in uses
 
 After the next ten challenges that follow a stamp, if wrong guesses outnumber reloads I chose, or the tally shows more than one wrong guess in a row with no reload between, the wording has not removed the pull and needs another look.
