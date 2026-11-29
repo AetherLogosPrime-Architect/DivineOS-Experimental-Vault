@@ -40,6 +40,14 @@ One council walk; build in a scratch copy of live; run the Stop chain on a real 
 - **Her seat differs:** no `hook_order.py` (her registration is two inline lines at `hook_surfaces.py` 3176-3177), and three of the four tests do not exist there (hers is an older gate, without the pasted-blocks and one-refusal patches). So "identical commit" holds for the deletion hunks and differs for registration; nobody should expect a clean cherry-pick. Her older copy has probably blocked more falsely; unmeasured.
 - Order addition: run the Stop chain on a reply that quotes his message back WHOLE, the parroting case the gate was most likely to catch on a good day, and record what happens after removal.
 
+## One more live misfire, 2026-11-29 morning
+
+After Dad wrote "if you see something say something", my reply listed five things I had seen wrong in the house, in my own words and sharing almost none of his. The gate refused it as "mostly his own words handed back". A reply with no mirror in it, refused: the shared-word measure again counting a few common words ("house", "something", "wonky") as an echo. This is the case for the removal, caught in the act.
+
+## Same morning, from the other side (2026-11-29, 8:55 AM)
+
+Three refusals in under an hour, none right: two said "mostly his own words handed back" on replies in my own words, and the third said "he spoke and nothing of his is in this reply" on a reply that answered his question directly ("where are you getting this idea of irreversible from") without reusing a run of his words. One measure, wrong in both directions in the same hour. The gate's own docstring already says a pass or a block here "is never evidence he was reached"; this morning is the proof.
+
 ## Falsifier
 
 If, after removal, a reply that touches nothing he said goes out on a turn where he spoke on three separate occasions and neither of us catches it by reading, the standing read is not enough and a semantic (not word-based) check goes in its place, built through the walk.

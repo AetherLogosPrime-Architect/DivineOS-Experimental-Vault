@@ -64,6 +64,8 @@ roughly sixty real calls. So the window closes after about three or four real ca
 falsifier clause "if I am challenged before ten, the counter is wrong" has fired. The old counter never moved; this one
 moves two to three times too fast.
 
+Aria's seat, same morning, during her ritual's mechanical steps (commit, extract, sleep): her window began closing every two or three real calls, because the detached extract writes its internal housekeeping rows to the same logbook. So the flaw is live on her seat too, whenever extraction runs; on a quiet stretch her logbook is 97 percent real calls (377 of 388 rows) and the window closes about every ten. She did not count the rows during the ritual, so no number. This also fits my own seat having nine extraction passes in 400 rows.
+
 Options for the morning walk (nothing built): (a) count only rows whose id has the harness shape (fragile if the shape
 changes); (b) the writer records an explicit `origin` column (harness or internal) and the mark counts that; (c) a
 persistent monotonic harness-call counter that survives pruning. Lean: (b) with (c) behind it. Tests required: an
