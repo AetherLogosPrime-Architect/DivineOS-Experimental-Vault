@@ -47,7 +47,9 @@ def render_failure_block(exc: BaseException, hud_dir: Path) -> str:
     parts = [
         "=== THE BRIEFING COULD NOT RUN ===",
         _reason(exc),
-        "No briefing id was minted, so nothing here clears the marker.",
+        # only what is always true: the body may have failed AFTER the banner printed, so whether an id exists
+        # is read from the screen above, and only the clear step ever decides what the marker does
+        "This failure clears nothing.",
     ]
     sentence = _marker_sentence(hud_dir)
     if sentence:
@@ -64,6 +66,21 @@ def no_id_line(exc: BaseException, hud_dir: Path) -> str:
         parts.append(sentence)
     parts.append(cm.unlock_sentence(hud_dir / cm.MARKER_NAME))
     return "\n".join(parts)
+
+
+_NO_ID_FALLBACK = "=== NO BRIEFING ID WAS MINTED (and the report of why could not be built) ==="
+
+
+def no_id_line_safe(exc: BaseException) -> str:
+    """The line the quiet path prints when the mint failed. The old handler returned an empty string and so could
+    not fail; this one looks up the hud directory and formats, so ITS failure falls to a fixed plain line instead
+    of breaking a briefing that used to brief."""
+    try:
+        from divineos.core._hud_io import _get_hud_dir
+
+        return no_id_line(exc, Path(_get_hud_dir()))
+    except Exception:  # noqa: BLE001 - the handler must never be the second failure
+        return _NO_ID_FALLBACK
 
 
 _PASS_THROUGH = (
@@ -108,4 +125,4 @@ def _speak_failure(exc: Exception, hud_dir: Path | None, out: Callable[[str], No
             pass
 
 
-__all__ = ["break_banner", "guarded", "no_id_line", "render_failure_block"]
+__all__ = ["break_banner", "guarded", "no_id_line", "no_id_line_safe", "render_failure_block"]

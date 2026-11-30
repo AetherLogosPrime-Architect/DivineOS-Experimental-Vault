@@ -49,10 +49,50 @@ def test_a_failure_prints_a_named_block_with_the_reason_and_still_raises_the_ori
     assert "ValueError" in text and "the database is gone" in text
 
 
-def test_the_block_says_no_id_was_minted_and_names_the_unlock(hud):
+def test_the_block_says_only_what_is_always_true_and_names_the_unlock(hud):
     text = render_failure_block(RuntimeError("x"), hud)
-    assert "No briefing id was minted" in text
+    assert "This failure clears nothing." in text
     assert cm.unlock_sentence(hud / cm.MARKER_NAME) in text
+
+
+def test_a_failure_after_the_banner_printed_never_claims_that_no_id_was_minted(hud):
+    """Aria's hole 2: the banner prints late in the body. If the body fails after it, an id WAS minted, and the
+    block must not say otherwise. Only the clear step decides what the marker does."""
+    cm.write_marker(hud, "2026-11-29T22:26:40.488Z", "s")
+    said: list[str] = []
+
+    def prints_banner_then_fails():
+        said.append(BANNER)
+        raise RuntimeError("late failure")
+
+    with pytest.raises(RuntimeError):
+        guarded(prints_banner_then_fails, hud_dir=hud, out=_speak(said))
+    block = "\n".join(said[1:])
+    assert "no briefing id was minted" not in block.lower()
+    assert "This failure clears nothing." in block
+    assert (
+        hud / cm.MARKER_NAME
+    ).exists()  # the guard itself never clears; the clear step reads the banner
+
+
+def test_the_id_line_helper_never_raises_even_when_the_hud_lookup_itself_is_what_broke(
+    monkeypatch, tmp_path
+):
+    """Aria's hole 1: the old handler could not fail (it returned ''). The new one must not be able to either."""
+    from divineos.cli import knowledge_commands
+    from divineos.core import _hud_io, briefing_id
+
+    def boom(*_a, **_k):
+        raise RuntimeError("mint failed")
+
+    monkeypatch.setattr(briefing_id, "issue_briefing_id", boom)
+    monkeypatch.setattr(_hud_io, "_get_hud_dir", boom)
+    line = knowledge_commands._issue_briefing_id_line()
+    assert "NO BRIEFING ID WAS MINTED" in line
+    assert not cm._BANNER.search(line)
+    # and the fallback fed to the real clear clears nothing
+    cm.write_marker(tmp_path, "2026-11-29T22:26:40.488Z", "s")
+    assert cm.clear_if_loaded(tmp_path, "Bash", {"command": cm.ACCEPTED_COMMAND}, line) is False
 
 
 @pytest.mark.parametrize(

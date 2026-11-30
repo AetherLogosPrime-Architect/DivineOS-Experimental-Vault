@@ -46,12 +46,9 @@ def _issue_briefing_id_line() -> str:
             "from memory (do NOT look it up) via: divineos briefing-id <id>"
         )
     except Exception as exc:  # noqa: BLE001 — issuance is best-effort; never break briefing
-        from pathlib import Path as _P
+        from divineos.core.briefing_guard import no_id_line_safe
 
-        from divineos.core._hud_io import _get_hud_dir
-        from divineos.core.briefing_guard import no_id_line
-
-        return "\n" + no_id_line(exc, _P(_get_hud_dir()))
+        return "\n" + no_id_line_safe(exc)
 
 
 def register(cli: click.Group) -> None:
