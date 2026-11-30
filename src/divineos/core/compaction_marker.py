@@ -154,8 +154,14 @@ def boundary_from_transcript(
     latest = None
     for rec in records:
         if rec.get("type") == "system" and rec.get("subtype") == "compact_boundary":
-            stamp = rec.get("timestamp")
-            if isinstance(stamp, str) and stamp:
+            raw = rec.get("timestamp")
+            if not isinstance(raw, str):
+                continue
+            try:
+                stamp = canonical_boundary(raw)
+            except ValueError:
+                continue  # a garbled record must not hide a real compaction standing earlier in the file
+            if latest is None or stamp > latest:  # the latest INSTANT, not the last line
                 latest = stamp
     return latest
 

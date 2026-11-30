@@ -454,6 +454,52 @@ def test_the_gate_witness_raises_for_a_newer_compaction_after_an_older_clear(hud
     assert not allowed(hud, "Edit")
 
 
+def test_a_garbled_latest_record_does_not_hide_an_earlier_real_compaction(hud, tmp_path):
+    # BFBA second break: the latest record by position was garbage, so the witness saw no compaction at all and
+    # left the door open although a real, uncleared one stood earlier in the same file.
+    t = tmp_path / "s.jsonl"
+    t.write_text(_boundary(B1) + _boundary("not a time"), encoding="utf-8")
+    assert boundary_from_transcript(str(t)) == B1
+    assert raise_from_transcript(hud, _payload(t)) == "raised"
+    assert not allowed(hud, "Edit")
+
+
+def test_records_out_of_order_take_the_latest_instant_not_the_last_line(tmp_path):
+    t = tmp_path / "s.jsonl"
+    t.write_text(_boundary(B2) + _boundary(B1), encoding="utf-8")
+    assert boundary_from_transcript(str(t)) == B2
+
+
+def test_a_stamp_that_is_not_text_does_not_crash_the_reader_or_hide_a_real_one(tmp_path):
+    t = tmp_path / "s.jsonl"
+    t.write_text(
+        _boundary(B1)
+        + _line({"type": "system", "subtype": "compact_boundary", "timestamp": 12345})
+        + _line({"type": "system", "subtype": "compact_boundary", "timestamp": None})
+        + _line({"type": "system", "subtype": "compact_boundary"}),
+        encoding="utf-8",
+    )
+    assert boundary_from_transcript(str(t)) == B1
+
+
+def test_a_marker_for_another_session_still_binds_the_witness_to_this_transcript(hud, tmp_path):
+    t = tmp_path / "s.jsonl"
+    t.write_text(_boundary(B2), encoding="utf-8")
+    other = {"session_id": "another-session-key", "transcript_path": str(t)}
+    assert raise_from_transcript(hud, other) == "raised"
+    assert json.loads((hud / "compacted_not_reloaded.json").read_text(encoding="utf-8"))[
+        "session_key"
+    ] == ("another-session-key")
+
+
+def test_the_same_instant_in_two_spellings_is_one_compaction(tmp_path):
+    t = tmp_path / "s.jsonl"
+    t.write_text(
+        _boundary("2026-11-29T17:53:45Z") + _boundary("2026-11-29T17:53:45.000Z"), encoding="utf-8"
+    )
+    assert boundary_from_transcript(str(t)) == "2026-11-29T17:53:45.000Z"
+
+
 def test_the_gate_witness_agrees_with_the_start_hook_on_the_same_transcript(hud, tmp_path):
     t = tmp_path / "s.jsonl"
     t.write_text(_boundary(B1), encoding="utf-8")
