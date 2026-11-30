@@ -348,6 +348,56 @@ def test_the_session_key_falls_back_the_way_the_reset_hook_does(hud, tmp_path):
     assert got == "unknown"
 
 
+# ---- Aether's break (2026-11-29): boundaries are INSTANTS, not strings -------------------------------
+# '2026-11-29T17:53:45Z' sorts AFTER '2026-11-29T17:53:45.123Z' as text (Z after the dot), so the same moment written
+# without milliseconds re-raised a marker the reader had already cleared. Reproduced with a control before the fix.
+
+
+def test_the_same_instant_without_milliseconds_does_not_reraise_a_cleared_marker(hud):
+    write_marker(hud, "2026-11-29T17:53:45.123Z", KEY)
+    assert clear_if_loaded(hud, "Bash", {"command": ACCEPTED_COMMAND}, BANNER)
+    assert (
+        write_marker(hud, "2026-11-29T17:53:45Z", KEY) is False
+    )  # the same moment, another spelling
+    assert write_marker(hud, "2026-11-29T17:53:45.123+00:00", KEY) is False
+    assert allowed(hud, "Edit")
+
+
+def test_an_older_instant_in_the_same_format_is_still_ignored(hud):
+    write_marker(hud, "2026-11-29T17:53:45.123Z", KEY)
+    clear_if_loaded(hud, "Bash", {"command": ACCEPTED_COMMAND}, BANNER)
+    assert write_marker(hud, "2026-11-29T17:53:44.000Z", KEY) is False
+
+
+def test_a_later_instant_without_milliseconds_is_newer_and_raises(hud):
+    write_marker(hud, "2026-11-29T17:53:45.123Z", KEY)
+    clear_if_loaded(hud, "Bash", {"command": ACCEPTED_COMMAND}, BANNER)
+    assert write_marker(hud, "2026-11-29T17:53:46Z", KEY) is True
+    assert not allowed(hud, "Edit")
+
+
+def test_the_stored_boundary_is_one_canonical_spelling(hud):
+    write_marker(hud, "2026-11-29T17:53:45Z", KEY)
+    data = json.loads((hud / "compacted_not_reloaded.json").read_text(encoding="utf-8"))
+    assert data["boundary"] == "2026-11-29T17:53:45.000Z"
+
+
+def test_a_boundary_that_is_not_a_timestamp_is_refused_loudly_by_the_writer(hud):
+    with pytest.raises(ValueError):
+        write_marker(hud, "last tuesday", KEY)
+
+
+def test_a_garbage_boundary_in_the_transcript_falls_back_to_the_hooks_clock(hud, tmp_path):
+    t = tmp_path / "s.jsonl"
+    t.write_text(_boundary("not a time"), encoding="utf-8")
+    payload = {"source": "compact", "session_id": KEY, "transcript_path": str(t)}
+    assert raise_from_hook_payload(hud, payload, B2) == "raised"
+    assert (
+        json.loads((hud / "compacted_not_reloaded.json").read_text(encoding="utf-8"))["boundary"]
+        == B2
+    )
+
+
 def test_the_entry_point_raises_from_the_payload_text_a_hook_pipes_in(hud, tmp_path):
     t = tmp_path / "s.jsonl"
     t.write_text(_boundary(B1), encoding="utf-8")

@@ -21,6 +21,7 @@ import hashlib
 import json
 import os
 import re
+from datetime import datetime, timezone
 from pathlib import Path
 
 from divineos.core.operating_loop.transcript_tail import DEFAULT_TAIL_BYTES, read_tail_records
@@ -74,11 +75,28 @@ def _atomic_write(path: Path, data: dict) -> None:
     os.replace(tmp, path)
 
 
+def canonical_boundary(boundary: str) -> str:
+    """One spelling for one instant: UTC, milliseconds, a trailing Z. Boundaries are INSTANTS and are compared as
+    such. As bare text, '2026-11-29T17:53:45Z' sorts AFTER '2026-11-29T17:53:45.123Z' (the Z follows the dot), so
+    the same moment written without milliseconds re-raised a marker already cleared (Aether, 2026-11-29, with a
+    control; reproduced here before the fix). Raises ValueError for anything that is not an ISO timestamp."""
+    text = str(boundary or "").strip()
+    try:
+        moment = datetime.fromisoformat(text.replace("Z", "+00:00"))
+    except ValueError as exc:
+        raise ValueError(f"not an ISO timestamp: {boundary!r}") from exc
+    if moment.tzinfo is None:
+        moment = moment.replace(tzinfo=timezone.utc)
+    moment = moment.astimezone(timezone.utc)
+    return moment.strftime("%Y-%m-%dT%H:%M:%S.") + f"{moment.microsecond // 1000:03d}Z"
+
+
 def _cleared_through(hud_dir: Path) -> str:
     try:
-        return str(
+        stored = str(
             json.loads((hud_dir / CLEARED_NAME).read_text(encoding="utf-8")).get("boundary") or ""
         )
+        return canonical_boundary(stored) if stored else ""
     except (OSError, ValueError, AttributeError):
         return ""
 
