@@ -4,7 +4,7 @@
 
 Companion to [LOADOUT.md](../LOADOUT.md). The loadout describes the house; this lists what runs by itself. Kept separate so that 90+ automations do not crowd out every other room.
 
-**153 automations — 139 wired, 14 switched off.**
+**154 automations — 140 wired, 14 switched off.**
 
 ---
 
@@ -108,12 +108,13 @@ Sorted by when each fires. Drilldown: open any row's file for its full header, r
 | `work-item-doorman.sh` | 2026-09-25 | PreToolUse -- the build-flow doorman. The front of the flow, which until now |
 | `wwnd-tool-prime.sh` | 2026-10-31 | WWND surface at commit-time of a substrate-modifying |
 
-### SessionStart  (2)
+### SessionStart  (3)
 
 | automation | last touched | purpose |
 |---|---|---|
 | `goal-boundary-at-session-start.sh` | 2026-10-01 | A new stretch names its own work (2026-10-01, council-7666a3816f92). |
 | `load-character-sheet.sh` | 2026-10-28 | load Andrew's character sheet into the session |
+| `session-init-reset-at-compaction.sh` | not on main | SessionStart (fires on every compaction): clear this session's init markers so the |
 
 ### Stop  (18)
 
