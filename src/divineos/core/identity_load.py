@@ -69,6 +69,13 @@ _OCCUPANT_LOOKUP_ERRORS = (
 # must not produce the same empty string. See format_for_briefing.
 IDENTITY_DOCUMENT_FILENAME = "AETHER.md"
 
+# How many 600-character pieces of the identity document the briefing may show per turn. This surface declares its
+# own number (read by surface_bridge at speak-time) because the document is the one place that says who I am, and a
+# cap of two cut it off at the heading on both seats. It is a count of PIECES, not their size and not the 2400-character
+# always-essential budget (walk-1d584f21600f and walk-10bcd04b9042; docs/drafts/the_identity_surface_declares_its_own_
+# chunk_cap_and_the_header_notes_move_draft_2026-11-30.md). A second surface declaring one is a decision to make in a diff.
+MAX_CHUNKS = 4
+
 
 def _resolve_occupant() -> tuple[str | None, bool]:
     """Return (filename, lookup_failed) for whoever lives here.
@@ -268,12 +275,11 @@ def format_for_briefing() -> str:
         '"I am..." not "things to consider." Reflexes named below are '
         "what I do, not options I have.*",
         "",
-        "─" * 70,
-        "",
     ]
+    # No decorative rule line (a row of box-drawing dashes) before or after the document: the briefing's voice gate
+    # refuses a chunk containing one (rule 3), and the chunk it was packed into held the document's first paragraph,
+    # so my own name vanished from the briefing (2026-11-30, found by running the real briefing).
     footer_lines = [
-        "",
-        "─" * 70,
         "",
         "*Identity-load complete. The reflexes above are loaded; "
         "subsequent briefing surfaces (orientation, lessons, directives, "
