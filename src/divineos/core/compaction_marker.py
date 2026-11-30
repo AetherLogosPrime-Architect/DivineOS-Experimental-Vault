@@ -154,8 +154,14 @@ def boundary_from_transcript(
     latest = None
     for rec in records:
         if rec.get("type") == "system" and rec.get("subtype") == "compact_boundary":
-            stamp = rec.get("timestamp")
-            if isinstance(stamp, str) and stamp:
+            raw = rec.get("timestamp")
+            if not isinstance(raw, str):
+                continue
+            try:
+                stamp = canonical_boundary(raw)
+            except ValueError:
+                continue  # a garbled record must not hide a real compaction standing earlier in the file
+            if latest is None or stamp > latest:  # the latest INSTANT, not the last line
                 latest = stamp
     return latest
 
@@ -184,6 +190,22 @@ def raise_from_hook_payload(hud_dir: Path, payload: dict, now_iso: str) -> str:
         )
     except ValueError:
         boundary = canonical_boundary(now_iso)
+    if write_marker(hud_dir, boundary, _session_key(payload)):
+        return "raised"
+    return "already_cleared"
+
+
+def raise_from_transcript(hud_dir: Path, payload: dict) -> str:
+    """The second witness, for the gate to call lazily when no marker stands. It re-reads the transcript and raises
+    the marker when the latest compaction is newer than the last clear, so a start hook that never ran (or ran and
+    failed) does not leave the door open. Returns ``raised``, ``already_cleared`` or ``no_boundary``. It never uses a
+    clock of its own: with no compaction record in the transcript there is nothing to witness."""
+    try:
+        boundary = canonical_boundary(
+            boundary_from_transcript(payload.get("transcript_path")) or ""
+        )
+    except ValueError:
+        return "no_boundary"
     if write_marker(hud_dir, boundary, _session_key(payload)):
         return "raised"
     return "already_cleared"
