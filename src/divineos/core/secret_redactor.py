@@ -206,6 +206,63 @@ def _scan_string(value: str) -> tuple[str, list[str]]:
     return out, fired
 
 
+def _pem_spans(value: str) -> list[tuple[str, int, int]]:
+    """Where each PRIVATE KEY block (or unterminated header) sits, with the same pairing rule ``_redact_pem`` uses.
+
+    Kept beside ``_redact_pem`` and not folded into it, so the redaction path is untouched; a test pins that the span
+    covers exactly what ``_redact_pem`` replaces. Returns names and positions only, never text."""
+    begins = [(m.start(), m.end()) for m in _PEM_BEGIN.finditer(value)]
+    if not begins:
+        return []
+    ends = [(m.start(), m.end()) for m in _PEM_END.finditer(value)]
+    spans: list[tuple[str, int, int]] = []
+    pos = 0
+    nxt = 0
+    for b_start, b_end in begins:
+        if b_start < pos:
+            continue
+        while nxt < len(ends) and ends[nxt][0] < b_end:
+            nxt += 1
+        if nxt < len(ends):
+            spans.append((_PEM_NAME, b_start, ends[nxt][1]))
+            pos = ends[nxt][1]
+        else:
+            reach = b_end + _PEM_TRUNCATED_REACH
+            blank = _BLANK_LINE.search(value, b_end, reach)
+            pos = blank.start() if blank else min(reach, len(value))
+            spans.append((_PEM_TRUNCATED_NAME, b_start, pos))
+    return spans
+
+
+def secret_spans_in(text: str) -> list[tuple[str, int, int]]:
+    """Which credential SHAPES this text matches and where: (shape name, start, end), in order of position.
+
+    Read-only: the text is never changed and no matched value is returned, only names and positions, so a caller
+    that holds the text can mask what it prints. An empty list means only that no LISTED shape matched, never that
+    the text is safe. A hit is a shape, not a confirmed secret (a fixture is a shape too), and the list over-matches
+    some ordinary words exactly as redaction does (the openai shape is unanchored), so a caller that prints these to
+    a person filters that itself. Anything that is not text raises TypeError, so found-nothing and could-not-look are
+    never the same value."""
+    if not isinstance(text, str):
+        raise TypeError(f"secret_spans_in reads text, not {type(text).__name__}")
+    spans = _pem_spans(text)
+    for name, pattern in _SECRET_PATTERNS:
+        spans.extend((name, m.start(), m.end()) for m in pattern.finditer(text))
+    return sorted(spans, key=lambda s: (s[1], s[2], s[0]))
+
+
+def secret_shapes_in(text: str) -> list[str]:
+    """The names of the credential SHAPES this text matches, once each, in order of first appearance. Names only.
+
+    The same list ``_scan_string`` redacts by, read without rewriting anything. Empty means no LISTED shape matched,
+    never safe; non-text raises TypeError (see ``secret_spans_in``)."""
+    seen: list[str] = []
+    for name, _start, _end in secret_spans_in(text):
+        if name not in seen:
+            seen.append(name)
+    return seen
+
+
 def _walk(value: Any, depth: int, fired_log: list[str]) -> Any:
     """Recursively walk a payload value, redacting string leaves.
 

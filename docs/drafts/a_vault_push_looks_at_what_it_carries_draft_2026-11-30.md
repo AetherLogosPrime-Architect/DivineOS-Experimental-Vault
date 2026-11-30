@@ -46,6 +46,15 @@ Shapes nobody listed. Passwords with no prefix. Unlabeled tokens. Phone numbers 
 
 The next vault push from either seat prints the scan summary BEFORE the upload, the control found its own planted token, and a fixture-shaped fake (like `AKIAIOSFODNN7EXAMPLE`) is reported as a hit, not hidden. If a push goes out without the summary having been read first, the hook did not put it where the reader looks, and I read where it did not.
 
+## What the build walk changed (`walk-bdb38eef4335`, eight lenses, on the redactor functions)
+
+- **Feathers:** the new functions are sprouted beside `_scan_string`, never edited into it; a characterization test pins what `_scan_string` does today for each planted shape BEFORE anything is added, and the PEM span is checked against what `_redact_pem` replaces so the two pairing rules cannot drift.
+- **Hoare:** `secret_shapes_in` and `secret_spans_in` raise `TypeError` for anything that is not text, so an empty list always means found-nothing and could-not-look is never the same value; the script owns the third answer.
+- **Dillahunty and Wittgenstein:** the functions only ever make positive claims, name SHAPES (a fixture is a shape, not a secret), and an empty return means only that no LISTED shape matched, never safe. The script says "matched a shape", never "found a secret" and never "clean".
+- **Hofstadter:** the scan will read its own tests, so plants are built from parts and a test scans `tests/test_secret_shapes_in.py` with the function and expects no shape named.
+- **Feynman:** the first real run is over the tip of my branch and must name the same three files the two hand one-liners found; if fewer, the walk is blind.
+- **Beer and Godel:** the list cannot have the variety of everything a secret can look like and cannot prove its own completeness, so the header says what it cannot see on every run; the exporter's extra shapes (password and api-key assignments) are candidates for a later addition, not folded in now.
+
 ## Who found what, and Dad's answer
 
 *"Phone numbers no, but my email is fine as it will be added anyway if we go public for anyone to contact me about the OS"* (Dad, 2026-11-30). My reading, written so it can be corrected: a phone number should never be public, so it is counted; his own address is expected to be public, so that exact address is not; any other address is counted. Still open: Dad's confirmation of that reading, and a count, in pushes, of whether the summary was READ before the upload on the first real push.
