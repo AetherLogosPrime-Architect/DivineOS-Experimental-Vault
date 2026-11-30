@@ -4,7 +4,7 @@ Status: draft, nothing built. Aria's trap, found in her read of my three go-live
 
 ## What I measured, 2026-11-30, in a throwaway home
 
-`DIVINEOS_DB` and `DIVINEOS_HOME` pointed at a temp folder with the database file replaced by a line of text: `divineos briefing` exits 1, prints **zero bytes on stdout**, and ends in `sqlite3.DatabaseError: file is not a database` from `get_connection`. A bad database leaves the reader nothing.
+`DIVINEOS_DB` and `DIVINEOS_HOME` pointed at a temp folder with the database file replaced by a line of text: `divineos briefing` exits 1, prints **zero bytes on stdout**, and ends in `sqlite3.DatabaseError: file is not a database` from `get_connection`. CORRECTION (walk, Holmes): that is nothing on STDOUT. The Bash tool shows stderr in the result too, so the reader would see the traceback. What the traceback does not say is that a marker stands or how to unlock, which is what the reader needs. My first wording ("leaves the reader nothing", and "prints nothing at all" in my letter to Aria) overclaimed.
 
 ## Two paths, one by experiment and one by reading
 
@@ -34,6 +34,16 @@ Status: draft, nothing built. Aria's trap, found in her read of my three go-live
 5. **The loud lines are tested against the clear.** One test feeds each loud line, verbatim, to `clear_if_loaded` as a tool result with the exact command and asserts it clears nothing. That is the structural proof that the lines can never match the banner.
 
 Also agreed: `--mini` speaks the same failure (a person typing the wrong form hears the same thing). The shared unlock sentence is `compaction_marker.unlock_sentence(marker_path)`, and the briefing's two lines and the refusal all call it.
+
+## What the walk changed (`walk-b5299cd0cd29`, eight lenses and a Breaker; changes credited below)
+
+- **Breaker: the night has no human.** A lock-in at 2 AM leaves every tool of mine refused, including writing a letter to ask for help and re-arming the doorbell. The way out the draft must name is therefore three-fold: Dad, a plain terminal outside the hooks, or the OTHER seat, whose tools are not under my marker and who can delete the one file in my hud directory. Owed, a thing neither of us has: Aria's night check reads my hud directory for a standing marker (and mine hers), so a lock-in is noticed without anyone writing a letter from inside it.
+- **Holmes: corrected measurement** (see above): nothing on stdout, a traceback on stderr, no word about the marker.
+- **Kahneman: a base-rate fix.** I tested the clearest failure (a corrupt database) and not the likeliest. Add a LOCKED-database test (hold a write lock, short busy timeout) beside the corrupt one; the slow-call route is already tested.
+- **Minsky: the line must tell the truth about the marker.** The reporter asks the marker module, read-only, whether one stands, and words the line from the answer: standing, none, or could not be read. A line that claims a lock that is not there is a false alarm that teaches me to ignore the real one.
+- **Taleb and Watts: the guard sits in a failing path, so it is minimal and single-level.** A pure string function with no new dependency; if the hud directory cannot be resolved it still prints the unlock sentence without the path; if the formatter itself raises, a fixed plain line is printed and the original failure is never hidden; a failure inside the guard never triggers the guard again.
+- **Godel: the guard's own limit.** It covers failures that run inside the command. An import error or syntax error in the file that holds the guard, a missing interpreter, or a closed stdout happen beneath it. The outside system is the refusal's unlock sentence, which lives in Aria's module and not in the command.
+- **Dijkstra and Polya: the shape stays small.** One top-level handler and one formatter shared by both paths; invariants stated above (marker stands implies no changing tool passes, marker clears implies the banner reached the reader, guard output can never match the banner); the same corrupt-database run is the forward check after the build.
 
 ## What it must not do
 
