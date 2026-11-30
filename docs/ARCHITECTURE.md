@@ -826,6 +826,7 @@ src/divineos/
     folder_registry.py         The registry of the folders that are ours.
     os_file_lock.py            One writer at a time on a small file, by the operating system's own lock.
     memory_link_last_good.py   The memory link's last good result, kept so a late lookup is never silence.
+    compaction_marker.py       After a compaction, nothing that changes anything passes until the briefing has printed to the re...
 
   analysis/
     _session_types.py          Session analysis type definitions
