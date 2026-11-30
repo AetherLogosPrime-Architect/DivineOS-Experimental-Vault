@@ -138,8 +138,10 @@ def _merged_hits_for_line(text: str) -> tuple[list[tuple[list[str], int, int]], 
 
 
 def _mask(value: str) -> str:
-    """At most a quarter of the value, then asterisks: a short value is never shown half."""
-    keep = len(value) // 4
+    """At most a quarter of the value and never more than eight characters, then asterisks: a short value is never
+    shown half, and a long span (a truncated key header can run to a thousand characters) is never shown a quarter of.
+    Found by the first real run over the whole branch."""
+    keep = min(len(value) // 4, 8)
     return value[:keep] + "*" * min(len(value) - keep, 8)
 
 

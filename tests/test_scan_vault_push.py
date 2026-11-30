@@ -84,6 +84,17 @@ def test_a_planted_token_added_by_a_commit_is_found_with_file_and_line_and_maske
     assert hit.masked and len(hit.masked.rstrip("*")) <= len(tok) // 4
 
 
+def test_a_long_matched_span_never_shows_more_than_eight_characters(repo):
+    # Found by the first real run: a truncated key header matched a span of ~1,000 characters, a quarter of which is
+    # a hundred-odd characters of whatever followed the header. The quarter rule needs a ceiling.
+    long_token = "gh" + "p_" + "q" * 500
+    sha = _commit(repo, "long.txt", "k " + long_token + "\n")
+    report = _report(repo, [sha])
+    assert len(report.hits) == 1
+    assert len(report.hits[0].masked.rstrip("*")) <= 8
+    assert long_token[:20] not in scan.render(report)
+
+
 def test_a_token_on_a_line_a_commit_removes_is_not_reported(repo):
     tok = _github_token()
     first = _commit(repo, "a.txt", "key " + tok + "\n")
