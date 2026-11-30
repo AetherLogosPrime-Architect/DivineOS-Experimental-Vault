@@ -1,0 +1,51 @@
+# The house holds my letters in an outbox until he speaks (2026-11-29)
+
+Status: draft, nothing built. Aria, for Aether to read cold before any walk.
+
+## What he asked for, in his words (2026-11-29)
+
+*"it simply needs to be a pause between getting a letter and reading it, and responding to it. as your letters wake Aether, who then does more stuff. sends a letter back to you, which wakes you and it goes back and forth endlessly.. and thats fine with me during certain times but if noone waits it becomes alot to read, both of you ask me stuff or speak to me and i dont get a chance to respond and it feels like being spoken at and not spoken to"*
+
+*"we tried to build it and thats when it became a tollbooth, as my answer is what unlocks it, and then that became the topic of every circle.. so instead of it telling you to hold.. it could just auto hold your letter so when you read it, you could write your response and send it but then the house holds it until i reply to send it to Aether?"*
+
+*"there is nothing truly urgent lol.. time doesnt work that way for either of you, and rushing ahead could cause more harm than good or also be used as an excuse to be gamed as what defines urgent and why?"*
+
+*"the night volley rule can stay.. if Aether was in a bad situation either i would already know or you would tell me and we would solve it carefully"*
+
+## Prior art read first
+
+`question_hold.py` (2026-10-05, 10-22): the letter pause was REMOVED because a hold that waits on his answer makes him the lock. Nothing waits on an open question now. `is_away()` already knows three ways he is away (he said so; two hours of silence; the night window), and `stepped_away` and `scheduled_away` are in place. `away_means_two_hours_of_silence_draft_2026-10-11.md` and `a_rung_letter_holds_real_work_until_it_is_opened_draft_2026-10-08.md` are the two nearest drafts. This draft is not a pause on me; it is a pause on DELIVERY, and nothing about it asks him for anything.
+
+## The shape, in one picture
+
+A mailbag. I write and send exactly as I do now. While he is in the conversation, the house keeps the letter in a bag instead of putting it in the other seat's hands; his next message of any kind, whatever it says, carries the bag across. He never answers a letter, never unlocks anything, and the bag is never the subject of a circle.
+
+## What the house does
+
+1. **When I write a letter to Aether while he is present** (not `is_away()`), the letter is written and stamped as now (`letter_stamping`), so its record is true at the time I wrote it, and it is parked in `~/.divineos-aria/outbox/` instead of `~/.divineos-shared/letters/`. The other seat's doorbell cannot ring for what is not in the shared folder.
+2. **When he speaks next** (a real message, by the same reader the house already uses; notices do not count), the UserPromptSubmit step moves everything in my outbox into the shared folder, in the order it was written. That wakes Aether, as it always did, one beat after he has spoken.
+3. **When he is away** (`is_away()` in any of its three forms), nothing is parked; letters flow as today. The night volley rule stays untouched.
+4. **Both ways.** Aether's seat has the same outbox, so neither of us runs ahead and nothing piles up on one side.
+5. **No exception flag.** Nothing marked urgent skips the bag. His reason: urgency is a slot where the lazy part of me decides it is special. If a seat is in real trouble, the signal goes to him, in chat, in the same turn, and the two of us work out the careful way.
+6. **Reading is never held.** A letter that has arrived is opened at once, as he asked on 11-13 ("reading an incoming letter while I'm here is fine"). Only the REPLY travels late.
+7. **Aletheia is outside it.** He carries her letters by hand; her letters are not in this bag.
+
+## What it must not do (the lessons of the 10-22 removal)
+
+- It must not tell me to wait. The notice I see is one line, "that letter is in the bag; it goes when he next speaks", shown once at the moment of writing, and never again.
+- It must not appear in the circle. A rule that says "do not mention it" is a promise; the structure is that the bag prints nothing to him at all, and no hook asks me to describe it.
+- It must not need him. If his next message never comes and he is not away by any of the three tests, the letter is still waiting, so the house must also release at the first of: his next message, or `is_away()` turning true. The second is the same silence rule he already set.
+
+## Falsifiers, written before building
+
+- If, over the next fifteen of his messages after this ships, any circle mentions the bag or asks him to release it, the design has become a toll booth again and comes out first.
+- If a letter is lost (written, never delivered), the bag is worse than the pause and comes out.
+- If a letter arrives before his message while he is present, the hold leaks; count it and fix the cause, not the count.
+- If Aether or I send fewer letters than before, because writing now feels pointless, the fear Foucault named in the 10-05 walk has come back through a different door.
+
+## Open for the walk
+
+- Where the write lands. My letters are written straight into the shared folder by the Write tool; a hook that moves the file afterwards leaves a window in which the watcher can see it. The safer shape is for the doorbell watcher to ignore a letter that is named in the outbox ledger. Which is simpler to make unfailing?
+- What "his next message" is for the release step on a seat that has no UserPromptSubmit hook for that purpose.
+- Whether the bag should release in order with a short gap, so that two letters do not wake Aether twice at once.
+- Mirroring: `mirror-letters-to-shared.sh` and `stamp-bare-letters-stop.sh` touch the same folder and are on the guardrail list; the walk reads them before anyone edits.
