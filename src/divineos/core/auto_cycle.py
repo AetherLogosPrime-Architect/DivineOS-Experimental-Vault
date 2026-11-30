@@ -381,6 +381,25 @@ def _step_sleep() -> str:
     return f"sleep cycle complete: report={type(report).__name__}"
 
 
+def _step_linkage_warm() -> str:
+    """Fill the memory link's drawer so what was written today is findable after the squeeze.
+
+    Sleep warms at its end, but a sleep that fails or is cut short leaves the
+    link cold and the cycle only says "sleep failed". Andrew asked for this as
+    its own step four times (11-19, 11-23, 11-29, 11-30) because typing it by
+    hand gets skipped. Last, so the extract and sleep writes are in the drawer.
+
+    Asked-for-nothing is a failure: it means the loaders saw no folder, and a
+    clean zero would read as success (walk-5e1cb8a1c5b5, Dekker).
+    """
+    from divineos.core import memory_linkage_retriever
+
+    counts = memory_linkage_retriever.warm()
+    if not counts.get("asked"):
+        raise RuntimeError(f"warm was asked for nothing, the loaders saw no items: {counts}")
+    return "linkage warm complete: " + " ".join(f"{k}={v}" for k, v in counts.items())
+
+
 def _run_step_python(
     step_name: str,
     fn,
@@ -440,7 +459,7 @@ def run_phase1(
     steps: dict[str, StepResult] = {}
 
     if dry_run:
-        for name in ("archive", "commit", "extract", "sleep"):
+        for name in ("archive", "commit", "extract", "sleep", "linkage_warm"):
             steps[name] = StepResult(
                 ran=False,
                 succeeded=True,
@@ -485,6 +504,14 @@ def run_phase1(
             _step_sleep,
             step_arg=None,
             token_budget=25_000,
+        )
+        # Step 4: warm the memory link, last, so everything the steps above
+        # wrote is in the drawer before the squeeze.
+        steps["linkage_warm"] = _run_step_python(
+            "linkage_warm",
+            _step_linkage_warm,
+            step_arg=None,
+            token_budget=5_000,
         )
 
     total_used = sum(s.tokens_used_est for s in steps.values())

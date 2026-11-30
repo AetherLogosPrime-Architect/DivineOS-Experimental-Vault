@@ -117,11 +117,71 @@ def test_reset_defer_state_no_file_no_raise(tmp_path, monkeypatch):
 def test_run_phase1_dry_run_records_all_steps_would_run():
     result = run_phase1(context_pct=0.85, dry_run=True)
     assert isinstance(result, Phase1Result)
-    assert set(result.steps.keys()) == {"archive", "commit", "extract", "sleep"}
+    assert set(result.steps.keys()) == {"archive", "commit", "extract", "sleep", "linkage_warm"}
     for step in result.steps.values():
         assert step.ran is False  # dry-run
         assert step.succeeded is True  # would succeed
         assert "[dry-run]" in step.output_tail
+
+
+def test_linkage_warm_step_records_a_raising_warm_as_failed(monkeypatch):
+    from divineos.core import auto_cycle, memory_linkage_retriever
+
+    def boom(progress=None):
+        raise RuntimeError("embedder gone")
+
+    monkeypatch.setattr(memory_linkage_retriever, "warm", boom)
+    result = auto_cycle._run_step_python("linkage_warm", auto_cycle._step_linkage_warm, None, 5_000)
+    assert result.ran is True
+    assert result.succeeded is False
+    assert result.error_class == "RuntimeError"
+
+
+def test_linkage_warm_step_calls_warm_and_reports_its_counts(monkeypatch):
+    from divineos.core import auto_cycle, memory_linkage_retriever
+
+    calls = []
+
+    def fake(progress=None):
+        calls.append(1)
+        return {"asked": 7, "computed": 3, "letters": 2, "letter_passages": 5}
+
+    monkeypatch.setattr(memory_linkage_retriever, "warm", fake)
+    result = auto_cycle._run_step_python("linkage_warm", auto_cycle._step_linkage_warm, None, 5_000)
+    assert calls == [1]
+    assert result.succeeded is True
+    assert "computed=3" in result.output_tail
+
+
+def test_linkage_warm_step_fails_when_warm_was_asked_for_nothing(monkeypatch):
+    """A warm that saw no items is a wrong folder, not a clean success."""
+    from divineos.core import auto_cycle, memory_linkage_retriever
+
+    monkeypatch.setattr(
+        memory_linkage_retriever,
+        "warm",
+        lambda progress=None: {"asked": 0, "already": 0, "computed": 0, "letters": 0},
+    )
+    result = auto_cycle._run_step_python("linkage_warm", auto_cycle._step_linkage_warm, None, 5_000)
+    assert result.succeeded is False
+    assert result.error_class == "RuntimeError"
+
+
+def test_real_run_phase1_runs_linkage_warm_last_after_sleep(monkeypatch):
+    from divineos.core import auto_cycle
+
+    order = []
+    for fn_name, label in (
+        ("_step_archive", "archive"),
+        ("_step_commit", "commit"),
+        ("_step_extract", "extract"),
+        ("_step_sleep", "sleep"),
+        ("_step_linkage_warm", "linkage_warm"),
+    ):
+        monkeypatch.setattr(auto_cycle, fn_name, lambda *a, _l=label: order.append(_l) or _l)
+    result = auto_cycle.run_phase1(context_pct=0.85, dry_run=False)
+    assert order == ["archive", "commit", "extract", "sleep", "linkage_warm"]
+    assert result.steps["linkage_warm"].ran is True
 
 
 def test_run_phase1_dry_run_cycle_id_is_unique():
@@ -148,7 +208,13 @@ def test_write_and_read_handshake_marker_roundtrip(tmp_path, monkeypatch):
     assert payload["cycle_id"] == result.cycle_id
     assert payload["trigger_context_pct"] == 0.85
     assert payload["session_id"] == "test-session"
-    assert set(payload["steps"].keys()) == {"archive", "commit", "extract", "sleep"}
+    assert set(payload["steps"].keys()) == {
+        "archive",
+        "commit",
+        "extract",
+        "sleep",
+        "linkage_warm",
+    }
     # Per Aria's schema-confirm: both optional fields must be present.
     for step in payload["steps"].values():
         assert "duration_sec" in step
