@@ -309,10 +309,21 @@ def cli(ctx: click.Context) -> None:
         emit_install_warning()
     except (ImportError, OSError):
         pass  # check machinery unavailable ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â fail open
-    _ensure_db()
-    setup_cli_enforcement()
-    _enforce_operating_mode()
-    _enforce_briefing_gate()
+
+    def _startup() -> None:
+        _ensure_db()
+        setup_cli_enforcement()
+        _enforce_operating_mode()
+        _enforce_briefing_gate()
+
+    # The briefing is the one command whose silence locks me out after a compaction, and a bad database fails
+    # HERE, before the command's own body runs. For it alone, a startup failure speaks (briefing_guard).
+    if (ctx.invoked_subcommand or "") == "briefing":
+        from divineos.core.briefing_guard import guarded
+
+        guarded(_startup)
+    else:
+        _startup()
     if "pytest" not in sys.modules:
         capture_user_input(sys.argv[1:])
         # Self-enforcement: the OS manages its own lifecycle.

@@ -34,7 +34,8 @@ def _issue_briefing_id_line() -> str:
 
     The ID lives in my context (not in a marker I routinely cat), so later the
     gate can require me to recall it from context as a freshness proof. Fail-
-    soft to empty: a briefing that can't mint an ID still briefs."""
+    soft: a briefing that can't mint an ID still briefs, but it says so out loud
+    (a loud line, never the banner), because an empty line looks like a hang."""
     try:
         from divineos.core import briefing_id
 
@@ -44,8 +45,13 @@ def _issue_briefing_id_line() -> str:
             "Hold this in context. When the gate later challenges you, recall it "
             "from memory (do NOT look it up) via: divineos briefing-id <id>"
         )
-    except Exception:  # noqa: BLE001 — issuance is best-effort; never break briefing
-        return ""
+    except Exception as exc:  # noqa: BLE001 — issuance is best-effort; never break briefing
+        from pathlib import Path as _P
+
+        from divineos.core._hud_io import _get_hud_dir
+        from divineos.core.briefing_guard import no_id_line
+
+        return "\n" + no_id_line(exc, _P(_get_hud_dir()))
 
 
 def register(cli: click.Group) -> None:
@@ -822,6 +828,21 @@ def register(cli: click.Group) -> None:
         ),
     )
     def briefing_cmd(
+        max_items: int,
+        types: str,
+        topic: str,
+        deep: bool,
+        layer: str,
+        mini: bool,
+        full: bool,
+        legacy: bool,
+    ) -> None:
+        """Generate a session context briefing from stored knowledge."""
+        from divineos.core.briefing_guard import guarded
+
+        guarded(lambda: _briefing_body(max_items, types, topic, deep, layer, mini, full, legacy))
+
+    def _briefing_body(
         max_items: int,
         types: str,
         topic: str,
