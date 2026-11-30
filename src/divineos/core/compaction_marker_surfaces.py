@@ -53,6 +53,12 @@ def gate_surface(payload: dict) -> SurfaceOutcome | None:
     """Refuse while a compaction marker applies to this session; say nothing otherwise."""
     try:
         hud = _hud_dir()
+        # The second witness: if no hook raised a marker for a compaction that really happened (a start that was
+        # missed, a seat without the writer), the transcript says so. It runs BEFORE the decision, since raising it
+        # only helps the next check otherwise, and only when no marker stands, so a standing one costs no read. It
+        # never invents a compaction: no usable record in the transcript, no marker.
+        if not (hud / cm.MARKER_NAME).exists():
+            cm.raise_from_transcript(hud, payload)
         allowed, reason = cm.gate_decision(
             hud,
             cm._session_key(payload),

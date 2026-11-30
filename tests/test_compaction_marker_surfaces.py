@@ -13,6 +13,8 @@ the harness prefix ``set -o pipefail;``.
 
 from __future__ import annotations
 
+import json
+
 import pytest
 
 from divineos.core import compaction_marker as cm
@@ -250,6 +252,78 @@ def test_a_slow_call_for_any_other_command_does_not_name_a_file_that_can_clear(h
     _raise(hud)
     clear_surface(_post_bash("sleep 200", SLOW_NOTICE.format(path="C:/tmp/tasks/other.output")))
     clear_surface(_read_of("C:/tmp/tasks/other.output", BANNER))
+    assert (hud / cm.MARKER_NAME).exists()
+
+
+# ---- the second witness: the gate looks at the transcript when no marker stands ---------------------------
+
+
+def _transcript(tmp_path, *stamps):
+    """A transcript with one compaction record per stamp, and ordinary lines between them."""
+    lines = []
+    for stamp in stamps:
+        lines.append(json.dumps({"type": "user", "message": {"content": "hello"}}))
+        lines.append(
+            json.dumps({"type": "system", "subtype": "compact_boundary", "timestamp": stamp})
+        )
+    path = tmp_path / "transcript.jsonl"
+    path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    return str(path)
+
+
+def _pre_with_transcript(tool, transcript_path, **tool_input):
+    return {
+        "tool_name": tool,
+        "tool_input": tool_input,
+        "session_id": SESSION,
+        "transcript_path": transcript_path,
+    }
+
+
+def test_a_never_cleared_compaction_in_the_transcript_raises_the_marker_and_refuses_at_once(
+    hud, tmp_path
+):
+    """No hook raised the marker (a missed start, a seat without the writer): the gate itself notices."""
+    path = _transcript(tmp_path, "2026-11-29T22:26:40.488Z")
+    out = gate_surface(_pre_with_transcript("Edit", path, file_path="x.py"))
+    assert out is not None and out.refused is True
+    assert (hud / cm.MARKER_NAME).exists()
+
+
+def test_a_compaction_already_cleared_does_not_come_back_through_the_witness(hud, tmp_path):
+    path = _transcript(tmp_path, "2026-11-29T22:26:40.488Z")
+    _raise(hud, boundary="2026-11-29T22:26:40.488Z")
+    clear_surface(_post_bash("divineos briefing", BANNER))
+    assert gate_surface(_pre_with_transcript("Edit", path, file_path="x.py")) is None
+    assert not (hud / cm.MARKER_NAME).exists()
+
+
+def test_a_newer_compaction_than_the_last_clear_raises_it_again(hud, tmp_path):
+    _raise(hud, boundary="2026-11-29T12:09:43.169Z")
+    clear_surface(_post_bash("divineos briefing", BANNER))
+    path = _transcript(tmp_path, "2026-11-29T12:09:43.169Z", "2026-11-29T22:26:40.488Z")
+    out = gate_surface(_pre_with_transcript("Edit", path, file_path="x.py"))
+    assert out is not None and out.refused is True
+
+
+def test_a_transcript_with_no_compaction_raises_nothing_and_invents_nothing(hud, tmp_path):
+    path = _transcript(tmp_path)
+    assert gate_surface(_pre_with_transcript("Edit", path, file_path="x.py")) is None
+    assert not (hud / cm.MARKER_NAME).exists()
+
+
+def test_no_transcript_path_in_the_payload_is_not_a_reason_to_refuse(hud):
+    assert gate_surface(_pre("Edit", file_path="x.py")) is None
+
+
+def test_a_transcript_that_cannot_be_read_does_not_wall_me_in(hud, tmp_path):
+    missing = str(tmp_path / "missing.jsonl")
+    assert gate_surface(_pre_with_transcript("Edit", missing, file_path="x.py")) is None
+
+
+def test_the_witness_does_not_stop_the_command_that_clears_it(hud, tmp_path):
+    path = _transcript(tmp_path, "2026-11-29T22:26:40.488Z")
+    assert gate_surface(_pre_with_transcript("Bash", path, command="divineos briefing")) is None
     assert (hud / cm.MARKER_NAME).exists()
 
 
