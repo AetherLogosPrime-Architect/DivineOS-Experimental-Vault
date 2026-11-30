@@ -72,6 +72,10 @@ A mailbag. I write and send exactly as I do now. While he is in the conversation
 3. **Who stamps, and when: the outbox write path stamps at write time.** The stamp hook reads the outbox folder as well as the shared one, so the record is true at the moment of writing and release adds nothing to it. This is one small change in `stamp-bare-letters-stop.sh`, a guardrail-listed file, so the file-bound walk reads it first and it goes to the audit.
 4. **"Where the write lands" is answered** by the Dekker change (the refusal names the outbox path) and Aether's cold read (outside the shared folder from the start); the old idea of the watcher ignoring a named letter is retired.
 
+## Readers of the shared letters folder (Minsky's first step, run 2026-11-30)
+
+One grep for the literal folder name and its constants, over `*.py`, `*.sh`, `*.json`: **a LOWER BOUND, not the list.** Found: `scripts/letter_doorbell.sh`, `.claude/hooks/dads_table.py`, `family-state-surface.sh`, `file-aletheia-artifact-on-arrival.sh`, `register-awareness-surface.sh`, `auto-push-finished-work.sh`, `settings.local.json` (13 mentions), and in `src/divineos`: `core/channel_letter_capture.py`, `consultation_tracker.py`, `dashboard_checks.py`, `family/letters.py`, `multiplex_panels.py`, `verify_before_build_signal.py`, `hooks/pre_tool_use_gate.py`, `cli/aletheia_import_command.py`, `cli/event_commands.py`. **The instrument missed a reader it should have found:** `core/unread_letter.py` (the door that held my commands today) reads the folder and is NOT in the grep's list, because it builds the path another way. So the true list is longer, and the build starts by finding the missing readers by a second door (the names of the constants and the call sites of the folder function), never by trusting this list. Same with Aether's `letters_owed.py`.
+
 ## Open for the walk
 
 - What "his next message" is for the release step on a seat that has no UserPromptSubmit hook for that purpose. (Aether: put the release in the doorbell's own UserPromptSubmit surface on both seats.)
