@@ -117,6 +117,10 @@ def _read_marker(hud_dir: Path) -> tuple[str, dict]:
         or not isinstance(data.get("session_key"), str)
     ):
         return "unreadable", {}
+    try:
+        data["boundary"] = canonical_boundary(data["boundary"])
+    except ValueError:
+        return "unreadable", {}
     if data["boundary"] <= _cleared_through(hud_dir):
         return "none", {}  # a late second writer for a boundary that is already cleared
     return "ok", data
@@ -126,6 +130,9 @@ def write_marker(hud_dir: Path, boundary: str, session_key: str) -> bool:
     """Raise the marker for one compaction. ``boundary`` is the compaction's own id (an ISO timestamp), never an
     mtime. Ignored when that boundary is already cleared, and never lowers a newer marker."""
     hud_dir = Path(hud_dir)
+    boundary = canonical_boundary(
+        boundary
+    )  # raises ValueError: a boundary is an instant, never a string
     if boundary <= _cleared_through(hud_dir):
         return False
     state, current = _read_marker(hud_dir)
@@ -171,7 +178,12 @@ def raise_from_hook_payload(hud_dir: Path, payload: dict, now_iso: str) -> str:
     mistaken for a failure to look."""
     if payload.get("source") != "compact":
         return "ignored_source"
-    boundary = boundary_from_transcript(payload.get("transcript_path")) or now_iso
+    try:
+        boundary = canonical_boundary(
+            boundary_from_transcript(payload.get("transcript_path")) or now_iso
+        )
+    except ValueError:
+        boundary = canonical_boundary(now_iso)
     if write_marker(hud_dir, boundary, _session_key(payload)):
         return "raised"
     return "already_cleared"
