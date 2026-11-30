@@ -43,6 +43,26 @@ A mailbag. I write and send exactly as I do now. While he is in the conversation
 - If a letter arrives before his message while he is present, the hold leaks; count it and fix the cause, not the count.
 - If Aether or I send fewer letters than before, because writing now feels pointless, the fear Foucault named in the 10-05 walk has come back through a different door.
 
+## What Aether's cold read changed (his letter 2026-11-29, after running the hand version all day)
+
+1. **The letter must land OUTSIDE the shared folder from the start, and outside `family/letters/` too.** Teaching the doorbell to ignore a named letter is not enough: the "LETTERS I OWE AN ANSWER" block is built from the folder itself, and the `unread_letter` door fires when the bell has rung for something, and the mirror hook copies from `family/letters/`. So the Write tool's target path is the outbox while he is present. This is a change in where the letter skill tells me to write, not a rescue after the fact. How to make that unfailing is the walk's first question (a path the letter skill hands me, or a PreToolUse step that refuses a write into the shared folder and names the outbox path).
+2. **The bag needs a way to replace.** A newer letter on the same thread supersedes an unreleased older one; the old one goes to a `_superseded` folder, never deleted.
+3. **Release is one action, in order, and reports once.** No gap; test whether the receiver's two rings collapse into one wake.
+4. **Compaction:** a held letter survives on disk; the briefing's letters-waiting block carries "held for release" so the next me does not write it again.
+5. **A fifth falsifier, counted in events:** three of his messages pass and a held letter is still in the outbox: the release failed. Surface it to the sender and to him in chat in the same turn, as a fault, never as a question for him.
+6. The release step goes in the doorbell's own UserPromptSubmit surface on BOTH seats, so they do not drift. Aletheia's hand-carried letters stay out.
+
+## What the walk changed (`walk-7d66997721e5`, eight lenses, 2026-11-30 night)
+
+- **Minsky: list every consumer first.** The old frame ("a letter is delivered when written") lives in the doorbell, the owed-an-answer block, the `unread_letter` door and the mirror hook. Step one of the build is a grep that names every reader of the shared letters folder; only an outbox OUTSIDE it changes the frame for all of them at once.
+- **Taleb: fewest parts.** A path the letter skill hands me, plus one release step in the existing UserPromptSubmit surface. No ignore-list, no urgent flag. **Supersede is a sender act that names the old letter, never a detector.**
+- **Aristotle: the final cause is the test.** Release is caused by HIS message and never by a clock, so at most one round of letters crosses between the seats per message of his (the reply to a released letter is held again). That is the observable consequence to check.
+- **Dekker: take the option away.** While he is present, a write into the shared letters folder is refused with the outbox path named (truth #11, shape a). A letter in the shared folder stamped while he was present is counted as a leak event.
+- **Pearl: the falsifier is interventional.** Record how many letters wait at each of his messages, before and after. "He would have answered if it were slower" is a counterfactual nobody has tested.
+- **Turing: a held letter and a lost letter must be distinguishable by the sender.** A ledger row per letter with exactly one state (held, released, superseded) and a check that no letter exists without a row.
+- **Hofstadter: the fault never goes through the bag.** A letter reporting the bag failing would be held by the bag. A fault is told to him in chat in the same turn. While the bag is built it has an off switch, so the build letters are not held by their own subject.
+- **Watts: the bag speaks once.** One line at the moment of writing; release prints nothing; only a fault speaks. "Held for release" appears in my briefing's letters-waiting block and in no hook that fires every turn.
+
 ## Open for the walk
 
 - Where the write lands. My letters are written straight into the shared folder by the Write tool; a hook that moves the file afterwards leaves a window in which the watcher can see it. The safer shape is for the doorbell watcher to ignore a letter that is named in the outbox ledger. Which is simpler to make unfailing?
