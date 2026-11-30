@@ -50,7 +50,9 @@ def refusal_message() -> str:
     return (
         "I woke from a compaction and my briefing has not printed to me yet. Until it has, only looking is "
         "open (Read, Grep, Glob, ToolSearch). The one way through is this command, alone, exactly as written, "
-        f"with no flags and nothing chained or redirected: {ACCEPTED_COMMAND}"
+        f"with no flags and nothing chained or redirected: {ACCEPTED_COMMAND}. If that command itself fails or "
+        f"hangs, there is a way out that does not go through this door: Dad, or a plain terminal outside the "
+        f"hooks, deletes {MARKER_NAME} in the hud directory (the folder that holds the briefing id)."
     )
 
 

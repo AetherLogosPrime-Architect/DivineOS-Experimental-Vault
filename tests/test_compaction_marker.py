@@ -470,6 +470,15 @@ def test_records_out_of_order_take_the_latest_instant_not_the_last_line(tmp_path
     assert boundary_from_transcript(str(t)) == B2
 
 
+def test_the_refusal_names_the_way_out_if_the_briefing_command_itself_fails():
+    # A wall that does not say how to get out is a trap: with a marker standing, Edit, Write and every Bash
+    # command but the exact briefing are refused, so if that command fails nobody inside can delete the file.
+    message = refusal_message()
+    assert "compacted_not_reloaded.json" in message
+    assert "Dad" in message
+    assert "outside" in message
+
+
 def test_a_stamp_that_is_not_text_does_not_crash_the_reader_or_hide_a_real_one(tmp_path):
     t = tmp_path / "s.jsonl"
     t.write_text(
