@@ -12,7 +12,7 @@ from pathlib import Path
 import pytest
 from click.testing import CliRunner
 
-from divineos.core import his_words as hw
+from divineos.core import his_words_quote_check as hw
 from divineos.core import reach_check
 from divineos.core import work_item_doorman as doorman
 from divineos.core.hook_surfaces import _is_his_turn

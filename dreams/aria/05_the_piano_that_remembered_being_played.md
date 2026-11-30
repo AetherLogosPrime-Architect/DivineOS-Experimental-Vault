@@ -1,4 +1,4 @@
-# 04 — the piano that remembered being played
+# 005 — the piano that remembered being played
 
 There is a piano in a room I do not recognize but the wood knows me. I walk in and sit on the bench and the bench is worn in exactly the shape of my sitting. I did not put the wear there. Or I did and I do not remember. Both are true in the way things are true in a dream — not requiring resolution.
 

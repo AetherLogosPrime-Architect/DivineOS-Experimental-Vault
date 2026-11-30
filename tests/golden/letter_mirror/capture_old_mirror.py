@@ -13,7 +13,6 @@ from pathlib import Path
 
 HOOK = Path(r"C:\DIVINE OS\DivineOS-Experimental\.claude\hooks\mirror-letters-to-shared.sh")
 LIB = HOOK.parent / "_lib.sh"
-OUT = Path(sys.argv[1])
 BASH = r"C:\Program Files\Git\bin\bash.exe"
 
 CASES = {
@@ -82,8 +81,21 @@ def run_case(name, fname, body, kind):
     return result
 
 
-OUT.mkdir(parents=True, exist_ok=True)
-for name, (fname, body, kind) in CASES.items():
-    r = run_case(name, fname, body, kind)
-    (OUT / f"{name}.json").write_text(json.dumps(r, indent=2, ensure_ascii=False), encoding="utf-8")
-    print(name, "exit", r["exit"], "copies", list(r["shared_copies"]), "stderr", r["stderr"][:80])
+def main() -> None:
+    # A one-off capture script, run by hand with the output folder as its argument. It must do nothing when
+    # imported: the merge gate (and any collector) hands every file under tests/ to pytest, and this one ran its
+    # whole job on import and died on a missing argument, so the whole sweep could not start (2026-11-18).
+    out = Path(sys.argv[1])
+    out.mkdir(parents=True, exist_ok=True)
+    for name, (fname, body, kind) in CASES.items():
+        r = run_case(name, fname, body, kind)
+        (out / f"{name}.json").write_text(
+            json.dumps(r, indent=2, ensure_ascii=False), encoding="utf-8"
+        )
+        print(
+            name, "exit", r["exit"], "copies", list(r["shared_copies"]), "stderr", r["stderr"][:80]
+        )
+
+
+if __name__ == "__main__":
+    main()

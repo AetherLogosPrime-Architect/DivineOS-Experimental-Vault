@@ -65,7 +65,7 @@ def register(cli: click.Group) -> None:
                 "The reason is the whole point of the escape. Say what is actually "
                 "happening in a sentence someone could read back to you later."
             )
-        from divineos.core import his_words as hw
+        from divineos.core import his_words_quote_check as hw
 
         verified = ""
         if hw.invokes_him(reason) or his_words.strip():

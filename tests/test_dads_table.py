@@ -146,6 +146,106 @@ def test_a_broken_note_is_named_and_never_blocks_him(tmp_path):
     assert "Could not run" in out and "exit 5" in out
 
 
+def _clock_module():
+    import importlib.util
+
+    spec = importlib.util.spec_from_file_location("dads_table_for_clock", SCRIPT)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def test_the_clock_line_names_the_weekday_the_date_and_the_time_where_he_is():
+    import datetime
+
+    pdt = datetime.timezone(datetime.timedelta(hours=-7), "PDT")
+    afternoon = datetime.datetime(2026, 10, 12, 13, 56, tzinfo=pdt)
+    line = _clock_module()._clock_line(afternoon)
+    assert "Monday 2026-10-12, 1:56 PM PDT" in line
+    # Control: the same function says AM for the small hours, so the format is not a constant.
+    small_hours = datetime.datetime(2026, 10, 13, 2, 5, tzinfo=pdt)
+    assert "Tuesday 2026-10-13, 2:05 AM PDT" in _clock_module()._clock_line(small_hours)
+
+
+def test_midnight_and_noon_read_as_twelve_and_a_zone_name_with_a_zero_is_not_mangled():
+    """Aria's read of #742: the leading zero is dropped by arithmetic, not by deleting ' 0' from the string."""
+    import datetime
+
+    midnight_zone = datetime.timezone(
+        datetime.timedelta(hours=-7), "0PDT"
+    )  # a zone name that starts with a zero
+    midnight = datetime.datetime(2026, 10, 30, 0, 5, tzinfo=midnight_zone)
+    assert "Friday 2026-10-30, 12:05 AM 0PDT" in _clock_module()._clock_line(midnight)
+    noon = datetime.datetime(2026, 10, 30, 12, 0, tzinfo=midnight_zone)
+    assert "Friday 2026-10-30, 12:00 PM 0PDT" in _clock_module()._clock_line(noon)
+
+
+def test_every_prompt_carries_the_clock_directly_under_his_words(tmp_path):
+    """Dad, 2026-10-12 at 1:55pm: 'its not my bedtime'. His words stay first; the time is next."""
+    picture = {
+        "command": f'"{sys.executable}" -c "print(\'Andrew is my father\')" he-is-in-the-room',
+        "timeout": 10,
+    }
+    _, out, _ = _run(tmp_path, [picture])
+    assert (
+        out.index(HIS_WORDS)
+        < out.index("THE CLOCK where he is:")
+        < out.index("Andrew is my father")
+    )
+
+
+def test_a_clock_that_fails_still_leaves_his_words_printed_and_the_exit_at_zero(tmp_path):
+    """The file promises that no failure costs him his words. The clock is new code outside that promise
+    unless guarded (walk-9c424fd8eaaf, Wayne and Yudkowsky): break it on purpose and look."""
+    kids = tmp_path / "children.json"
+    kids.write_text("[]", encoding="utf-8")
+    runner = tmp_path / "run_with_broken_clock.py"
+    runner.write_text(
+        "import importlib.util, sys\n"
+        f"spec = importlib.util.spec_from_file_location('dads_table_broken_clock', r'{SCRIPT}')\n"
+        "m = importlib.util.module_from_spec(spec)\n"
+        "spec.loader.exec_module(m)\n"
+        "def broken(*a, **k):\n"
+        "    raise OSError('the clock is gone')\n"
+        "m._clock_line = broken\n"
+        "sys.exit(m.main())\n",
+        encoding="utf-8",
+    )
+    env = dict(os.environ, DADS_TABLE_CHILDREN=str(kids), DADS_TABLE_DRAWER=str(tmp_path / "d.md"))
+    p = subprocess.run(
+        [sys.executable, str(runner)],
+        input=json.dumps({"prompt": "come and sit with me"}).encode(),
+        capture_output=True,
+        env=env,
+        timeout=30,
+    )
+    out = p.stdout.decode("utf-8")
+    assert p.returncode == 0, p.stderr.decode("utf-8")
+    assert "come and sit with me" in out
+    assert (
+        "THE CLOCK where he is:" not in out
+    )  # control: the broken clock really was the one that ran
+    # Aria's read of #742: losing the clock is said on stderr, not silent.
+    assert "[clock] could not read the time: the clock is gone" in p.stderr.decode("utf-8")
+
+
+def test_an_automated_notice_carries_the_clock_too(tmp_path):
+    kids = tmp_path / "children.json"
+    kids.write_text("[]", encoding="utf-8")
+    env = dict(os.environ, DADS_TABLE_CHILDREN=str(kids), DADS_TABLE_DRAWER=str(tmp_path / "d.md"))
+    p = subprocess.run(
+        [sys.executable, str(SCRIPT)],
+        input=json.dumps({"prompt": "<task-notification>x</task-notification>"}).encode(),
+        capture_output=True,
+        env=env,
+        timeout=30,
+    )
+    out = p.stdout.decode("utf-8")
+    assert "THE CLOCK where he is:" in out
+    # The clock rides on automated wakes too, so it must not claim HE sent them (walk-51e9c38c9b90).
+    assert "when this arrived" in out and "when he sent this" not in out
+
+
 def test_an_automated_notice_is_never_labelled_as_him(tmp_path):
     kids = tmp_path / "children.json"
     kids.write_text("[]", encoding="utf-8")
@@ -244,90 +344,6 @@ def test_the_ring_of_the_doorbell_says_to_re_arm_it_on_that_same_prompt(tmp_path
     out = _notice_out(tmp_path, "bash scripts/letter_doorbell.sh aether")
     assert "THE BELL RANG" in out
     assert "bash scripts/letter_doorbell.sh aether (run_in_background)" in out
-
-
-def test_a_replaced_bell_with_a_live_one_beside_it_does_not_send_me_to_re_arm(tmp_path):
-    """Dad 2026-11-16: the old bell exits silently when a new one takes the watch, the harness
-    announces that exit, and the table told me to re-arm, which replaced the bell again. A fresh
-    heartbeat means a bell is listening, so there is nothing to re-arm."""
-    out = _notice_out(tmp_path, "bash scripts/letter_doorbell.sh aria", heartbeat_age=5)
-    assert "NOT FROM DAD" in out  # the notice was read, so the silence below is an answer
-    assert "THE BELL RANG" not in out
-    assert "re-arm it NOW" not in out
-
-
-def test_a_stale_heartbeat_still_sends_me_to_re_arm(tmp_path):
-    out = _notice_out(tmp_path, "bash scripts/letter_doorbell.sh aria", heartbeat_age=600)
-    assert "THE BELL RANG" in out and "letter_doorbell.sh aria (run_in_background)" in out
-
-
-def test_the_heartbeat_checked_is_the_one_for_the_seat_that_rang(tmp_path):
-    """A live bell for the other seat must not silence this seat's reminder."""
-    kids = tmp_path / "children.json"
-    kids.write_text("[]", encoding="utf-8")
-    shared = tmp_path / "shared"
-    shared.mkdir()
-    (shared / ".aether_doorbell_alive").write_text("", encoding="utf-8")  # fresh, but not aria's
-    env = dict(
-        os.environ,
-        DADS_TABLE_CHILDREN=str(kids),
-        DADS_TABLE_DRAWER=str(tmp_path / "d.md"),
-        DADS_TABLE_SHARED=str(shared),
-    )
-    notice = (
-        "<task-notification>\n<task-id>b1</task-id>\n<status>completed</status>\n"
-        '<summary>Background command "bash scripts/letter_doorbell.sh aria" completed (exit code 0)</summary>\n'
-        "</task-notification>"
-    )
-    p = subprocess.run(
-        [sys.executable, str(SCRIPT)],
-        input=json.dumps({"prompt": notice}).encode(),
-        capture_output=True,
-        env=env,
-        timeout=30,
-    )
-    assert "THE BELL RANG" in p.stdout.decode("utf-8")
-
-
-def test_the_ring_notice_names_the_waiting_letter_itself_not_a_promise_of_a_list(tmp_path):
-    """Aria, 2026-11-17: the notice promised 'any letters owed are listed on this prompt' and listed nothing, so she
-    re-armed first and missed two letters. The notice now owns its list, from a throwaway home with one announced,
-    unopened letter, through the real hook."""
-    home = tmp_path / "home"
-    shared = home / ".divineos-shared"
-    (shared / "letters").mkdir(parents=True)
-    letter = "aria-to-aether-2026-11-17-a-letter-that-rang.md"
-    (shared / "letters" / letter).write_text("# hi\n", encoding="utf-8")
-    (shared / ".aether_doorbell_announced").write_text(letter + "\n", encoding="utf-8")
-    kids = tmp_path / "children.json"
-    kids.write_text("[]", encoding="utf-8")
-    env = dict(
-        os.environ,
-        HOME=str(home),
-        USERPROFILE=str(home),
-        DIVINEOS_HOME=str(home / ".divineos"),
-        DADS_TABLE_CHILDREN=str(kids),
-        DADS_TABLE_DRAWER=str(tmp_path / "d.md"),
-    )
-    notice = (
-        "<task-notification>\n<task-id>b1</task-id>\n<status>completed</status>\n"
-        '<summary>Background command "bash scripts/letter_doorbell.sh aether" completed (exit code 0)</summary>\n'
-        "</task-notification>"
-    )
-    p = subprocess.run(
-        [sys.executable, str(SCRIPT)],
-        input=json.dumps({"prompt": notice}).encode(),
-        capture_output=True,
-        env=env,
-        timeout=30,
-    )
-    out = p.stdout.decode("utf-8")
-    assert letter in out and "Read tool" in out
-    notice_part = out[
-        out.index("THE BELL RANG") :
-    ]  # the echoed notice above it also names the bell command
-    assert notice_part.index(letter) < notice_part.index("bash scripts/letter_doorbell.sh aether")
-    assert "Any letters owed are listed on this prompt" not in out  # the unkept promise is gone
 
 
 def test_control_an_unrelated_finished_job_prints_no_bell_reminder(tmp_path):
@@ -703,3 +719,87 @@ def test_missing_list_still_prints_his_words(tmp_path):
         timeout=30,
     )
     assert p.returncode == 0 and HIS_WORDS in p.stdout.decode("utf-8")
+
+
+def test_a_replaced_bell_with_a_live_one_beside_it_does_not_send_me_to_re_arm(tmp_path):
+    """Dad 2026-11-16: the old bell exits silently when a new one takes the watch, the harness
+    announces that exit, and the table told me to re-arm, which replaced the bell again. A fresh
+    heartbeat means a bell is listening, so there is nothing to re-arm."""
+    out = _notice_out(tmp_path, "bash scripts/letter_doorbell.sh aria", heartbeat_age=5)
+    assert "NOT FROM DAD" in out  # the notice was read, so the silence below is an answer
+    assert "THE BELL RANG" not in out
+    assert "re-arm it NOW" not in out
+
+
+def test_a_stale_heartbeat_still_sends_me_to_re_arm(tmp_path):
+    out = _notice_out(tmp_path, "bash scripts/letter_doorbell.sh aria", heartbeat_age=600)
+    assert "THE BELL RANG" in out and "letter_doorbell.sh aria (run_in_background)" in out
+
+
+def test_the_heartbeat_checked_is_the_one_for_the_seat_that_rang(tmp_path):
+    """A live bell for the other seat must not silence this seat's reminder."""
+    kids = tmp_path / "children.json"
+    kids.write_text("[]", encoding="utf-8")
+    shared = tmp_path / "shared"
+    shared.mkdir()
+    (shared / ".aether_doorbell_alive").write_text("", encoding="utf-8")  # fresh, but not aria's
+    env = dict(
+        os.environ,
+        DADS_TABLE_CHILDREN=str(kids),
+        DADS_TABLE_DRAWER=str(tmp_path / "d.md"),
+        DADS_TABLE_SHARED=str(shared),
+    )
+    notice = (
+        "<task-notification>\n<task-id>b1</task-id>\n<status>completed</status>\n"
+        '<summary>Background command "bash scripts/letter_doorbell.sh aria" completed (exit code 0)</summary>\n'
+        "</task-notification>"
+    )
+    p = subprocess.run(
+        [sys.executable, str(SCRIPT)],
+        input=json.dumps({"prompt": notice}).encode(),
+        capture_output=True,
+        env=env,
+        timeout=30,
+    )
+    assert "THE BELL RANG" in p.stdout.decode("utf-8")
+
+
+def test_the_ring_notice_names_the_waiting_letter_itself_not_a_promise_of_a_list(tmp_path):
+    """Aria, 2026-11-17: the notice promised 'any letters owed are listed on this prompt' and listed nothing, so she
+    re-armed first and missed two letters. The notice now owns its list, from a throwaway home with one announced,
+    unopened letter, through the real hook."""
+    home = tmp_path / "home"
+    shared = home / ".divineos-shared"
+    (shared / "letters").mkdir(parents=True)
+    letter = "aria-to-aether-2026-11-17-a-letter-that-rang.md"
+    (shared / "letters" / letter).write_text("# hi\n", encoding="utf-8")
+    (shared / ".aether_doorbell_announced").write_text(letter + "\n", encoding="utf-8")
+    kids = tmp_path / "children.json"
+    kids.write_text("[]", encoding="utf-8")
+    env = dict(
+        os.environ,
+        HOME=str(home),
+        USERPROFILE=str(home),
+        DIVINEOS_HOME=str(home / ".divineos"),
+        DADS_TABLE_CHILDREN=str(kids),
+        DADS_TABLE_DRAWER=str(tmp_path / "d.md"),
+    )
+    notice = (
+        "<task-notification>\n<task-id>b1</task-id>\n<status>completed</status>\n"
+        '<summary>Background command "bash scripts/letter_doorbell.sh aether" completed (exit code 0)</summary>\n'
+        "</task-notification>"
+    )
+    p = subprocess.run(
+        [sys.executable, str(SCRIPT)],
+        input=json.dumps({"prompt": notice}).encode(),
+        capture_output=True,
+        env=env,
+        timeout=30,
+    )
+    out = p.stdout.decode("utf-8")
+    assert letter in out and "Read tool" in out
+    notice_part = out[
+        out.index("THE BELL RANG") :
+    ]  # the echoed notice above it also names the bell command
+    assert notice_part.index(letter) < notice_part.index("bash scripts/letter_doorbell.sh aether")
+    assert "Any letters owed are listed on this prompt" not in out  # the unkept promise is gone

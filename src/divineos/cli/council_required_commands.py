@@ -579,7 +579,7 @@ def register(cli: click.Group) -> None:
         """
         import hashlib
 
-        from divineos.core import his_words as hw
+        from divineos.core import his_words_quote_check as hw
 
         # THE QUOTE WAS NEVER CHECKED (2026-09-23). The help text above says the
         # quote "IS the trust anchor" because the model "cannot forge user-role
