@@ -20,6 +20,8 @@ from divineos.core.compaction_marker import (
     boundary_from_transcript,
     clear_if_loaded,
     gate_decision,
+    main,
+    peek_marker,
     raise_from_hook_payload,
     raise_from_transcript,
     refusal_message,
@@ -511,6 +513,111 @@ def test_the_unlock_sentence_never_looks_like_the_banner(hud):
 
     assert not _BANNER.search(unlock_sentence(hud / "compacted_not_reloaded.json"))
     assert not _BANNER.search(unlock_sentence(None))
+
+
+# --- the peek: the other seat (or a plain terminal) asks whether a marker stands, and it never writes ---
+
+
+def _snapshot(folder):
+    if not folder.exists():
+        return None
+    return {p.name: p.read_bytes() for p in sorted(folder.iterdir())}
+
+
+def test_peek_says_none_for_a_folder_with_no_marker(hud):
+    hud.mkdir(parents=True)
+    assert peek_marker(hud) == {"state": "none"}
+
+
+def test_peek_reports_a_standing_marker_the_real_writer_made(hud):
+    write_marker(hud, B1, KEY)
+    assert peek_marker(hud) == {"state": "standing", "boundary": B1, "session_key": KEY}
+
+
+def test_peek_says_none_after_the_real_clear_step_cleared_it(hud):
+    write_marker(hud, B1, KEY)
+    assert clear_if_loaded(hud, "Bash", {"command": ACCEPTED_COMMAND}, BANNER)
+    assert peek_marker(hud) == {"state": "none"}
+
+
+def test_peek_says_unreadable_for_a_marker_it_cannot_parse(hud):
+    hud.mkdir(parents=True)
+    (hud / "compacted_not_reloaded.json").write_text("{not json", encoding="utf-8")
+    assert peek_marker(hud) == {"state": "unreadable"}
+
+
+def test_peek_says_unreadable_for_an_empty_marker_file_and_for_a_null_boundary(hud):
+    hud.mkdir(parents=True)
+    (hud / "compacted_not_reloaded.json").write_text("", encoding="utf-8")
+    assert peek_marker(hud) == {"state": "unreadable"}
+    (hud / "compacted_not_reloaded.json").write_text(
+        '{"boundary": null, "session_key": "x"}', encoding="utf-8"
+    )
+    assert peek_marker(hud) == {"state": "unreadable"}
+
+
+def test_peek_says_cannot_look_for_a_folder_that_is_not_there_and_never_none(hud):
+    # Looking failed and nothing found are different states; the first must never read as the second.
+    assert not hud.exists()
+    assert peek_marker(hud) == {"state": "cannot_look"}
+
+
+def test_peek_says_cannot_look_when_the_path_is_a_file_not_a_folder(tmp_path):
+    not_a_folder = tmp_path / "hud"
+    not_a_folder.write_text("x", encoding="utf-8")
+    assert peek_marker(not_a_folder)["state"] == "cannot_look"
+
+
+def test_a_boundary_equal_to_the_cleared_through_instant_is_none_not_standing(hud):
+    write_marker(hud, B1, KEY)
+    clear_if_loaded(hud, "Bash", {"command": ACCEPTED_COMMAND}, BANNER)
+    (hud / "compacted_not_reloaded.json").write_text(
+        json.dumps({"boundary": "2026-11-29T17:53:45Z", "session_key": KEY}), encoding="utf-8"
+    )
+    # the same instant as the cleared one, written without milliseconds
+    assert peek_marker(hud) == {"state": "none"}
+
+
+def test_peek_never_writes_in_any_of_its_answers(hud, tmp_path):
+    # the invariant: the folder listing and every file's bytes are identical before and after
+    cases = []
+    cases.append(hud)  # absent folder
+    h2 = tmp_path / "h2"
+    h2.mkdir()
+    cases.append(h2)  # empty folder
+    h3 = tmp_path / "h3"
+    write_marker(h3, B1, KEY)
+    cases.append(h3)  # standing
+    h4 = tmp_path / "h4"
+    h4.mkdir()
+    (h4 / "compacted_not_reloaded.json").write_text("{not json", encoding="utf-8")
+    cases.append(h4)  # unreadable
+    for folder in cases:
+        before = _snapshot(folder)
+        peek_marker(folder)
+        assert _snapshot(folder) == before
+
+
+def test_the_peek_command_line_prints_the_state_word_and_never_clears(hud, capsys):
+    write_marker(hud, B1, KEY)
+    assert main(["--peek", str(hud)]) == 0
+    out = capsys.readouterr().out
+    assert "standing" in out
+    assert B1 in out
+    assert (hud / "compacted_not_reloaded.json").exists()
+
+
+def test_the_peek_command_line_names_the_folder_it_actually_looked_at(hud, capsys):
+    # Found 2026-11-30: a bash-style /tmp path was silently turned into another folder, the peek answered "none"
+    # for the wrong folder, and nothing in the answer said which folder it was. Prove the object you opened.
+    hud.mkdir(parents=True)
+    main(["--peek", str(hud)])
+    assert json.loads(capsys.readouterr().out)["looked_at"] == str(hud.resolve())
+
+
+def test_the_peek_command_line_says_cannot_look_for_a_missing_folder(hud, capsys):
+    main(["--peek", str(hud)])
+    assert "cannot_look" in capsys.readouterr().out
 
 
 def test_a_stamp_that_is_not_text_does_not_crash_the_reader_or_hide_a_real_one(tmp_path):
