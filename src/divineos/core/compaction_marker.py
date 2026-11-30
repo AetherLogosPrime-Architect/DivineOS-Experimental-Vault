@@ -17,10 +17,13 @@ harness adds next year is refused because it is not named, which is the safe dir
 
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import re
 from pathlib import Path
+
+from divineos.core.operating_loop.transcript_tail import DEFAULT_TAIL_BYTES, read_tail_records
 
 # One constant for every door (Breaker, walk-aa27125b8fda): the marker gate, the refusal message, the tests and
 # his_voice_ends_the_turn all hold THIS string, so a message can never teach a form the gate refuses.
@@ -114,6 +117,75 @@ def write_marker(hud_dir: Path, boundary: str, session_key: str) -> bool:
     return True
 
 
+def boundary_from_transcript(
+    transcript_path: str | None, tail_bytes: int = DEFAULT_TAIL_BYTES
+) -> str | None:
+    """The transcript's own latest compaction id: the timestamp of its last ``compact_boundary`` record, read from
+    the tail of the file. Every writer takes the boundary from here, so two writers cannot disagree about which
+    compaction this is. None when there is no path, no readable file, or no compaction in the tail."""
+    if not transcript_path:
+        return None
+    records, _truncated = read_tail_records(transcript_path, max_bytes=tail_bytes)
+    latest = None
+    for rec in records:
+        if rec.get("type") == "system" and rec.get("subtype") == "compact_boundary":
+            stamp = rec.get("timestamp")
+            if isinstance(stamp, str) and stamp:
+                latest = stamp
+    return latest
+
+
+def _session_key(payload: dict) -> str:
+    """The same key the compaction reset hook computes: the session id, else the first 12 hex characters of the
+    sha1 of the transcript path, else the word unknown."""
+    session_id = str(payload.get("session_id") or "").strip()
+    if session_id:
+        return session_id[:40]
+    transcript = str(payload.get("transcript_path") or "").strip()
+    if transcript:
+        return hashlib.sha1(transcript.encode()).hexdigest()[:12]
+    return _UNKNOWN_KEY
+
+
+def raise_from_hook_payload(hud_dir: Path, payload: dict, now_iso: str) -> str:
+    """What a SessionStart hook calls with its payload. Raises the marker only on a compaction start. Returns
+    ``raised``, ``ignored_source`` or ``already_cleared``, so a caller can log which, and a quiet no-op is never
+    mistaken for a failure to look."""
+    if payload.get("source") != "compact":
+        return "ignored_source"
+    boundary = boundary_from_transcript(payload.get("transcript_path")) or now_iso
+    if write_marker(hud_dir, boundary, _session_key(payload)):
+        return "raised"
+    return "already_cleared"
+
+
+def run_from_payload_text(text: str, hud_dir: Path, now_iso: str) -> str:
+    """The text a SessionStart hook pipes in, as the entry point reads it. A payload that cannot be read is
+    REPORTED (``unreadable_payload``) and raises nothing: looking failed, which is not the same as no compaction."""
+    try:
+        payload = json.loads(text or "")
+    except ValueError:
+        return "unreadable_payload"
+    if not isinstance(payload, dict):
+        return "unreadable_payload"
+    return raise_from_hook_payload(hud_dir, payload, now_iso)
+
+
+def main() -> int:
+    """``python -m divineos.core.compaction_marker`` with the SessionStart payload on stdin. Prints the outcome word
+    so the hook can log it. The hud directory is the one the briefing id lives in (``DIVINEOS_HOME`` routes it to a
+    throwaway home for a rehearsal)."""
+    import sys
+    from datetime import datetime, timezone
+
+    from divineos.core._hud_io import _get_hud_dir
+
+    now = datetime.now(timezone.utc)
+    now_iso = now.strftime("%Y-%m-%dT%H:%M:%S.") + f"{now.microsecond // 1000:03d}Z"
+    print(run_from_payload_text(sys.stdin.read(), _get_hud_dir(), now_iso))
+    return 0
+
+
 def _applies_to(marker_key: str, session_key: str) -> bool:
     """The key unknown (the reset hook's fallback when no session id arrives) matches any session and refuses."""
     return marker_key == session_key or _UNKNOWN_KEY in (marker_key, session_key)
@@ -176,3 +248,7 @@ def clear_if_loaded(
     except OSError:
         return False
     return True
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

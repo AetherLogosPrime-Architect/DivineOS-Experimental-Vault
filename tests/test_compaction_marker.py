@@ -17,9 +17,12 @@ import pytest
 
 from divineos.core.compaction_marker import (
     ACCEPTED_COMMAND,
+    boundary_from_transcript,
     clear_if_loaded,
     gate_decision,
+    raise_from_hook_payload,
     refusal_message,
+    run_from_payload_text,
     write_marker,
 )
 
@@ -234,3 +237,126 @@ def test_the_he_spoke_door_lets_the_accepted_command_through():
     from divineos.core.his_voice_ends_the_turn import let_through
 
     assert let_through("Bash", {"command": ACCEPTED_COMMAND})
+
+
+# ---- the writer: the compaction's OWN id, read from the transcript, so every writer agrees -----------
+# (Lamport: two writers that each stamp their own clock would disagree about which compaction this is, and
+# the later one could re-raise a marker the reader had already cleared.)
+
+
+def _line(obj):
+    return json.dumps(obj) + "\n"
+
+
+def _boundary(ts):
+    return _line({"type": "system", "subtype": "compact_boundary", "timestamp": ts})
+
+
+def test_the_boundary_is_the_transcripts_own_compaction_record(tmp_path):
+    t = tmp_path / "s.jsonl"
+    t.write_text(
+        _line({"type": "user", "timestamp": "2026-11-29T10:00:00.000Z"})
+        + _boundary(B1)
+        + _line({"type": "assistant", "timestamp": "2026-11-29T18:00:00.000Z"}),
+        encoding="utf-8",
+    )
+    assert boundary_from_transcript(str(t)) == B1
+
+
+def test_the_latest_of_several_boundaries_wins(tmp_path):
+    t = tmp_path / "s.jsonl"
+    t.write_text(
+        _boundary(B1) + _line({"type": "user"}) + _boundary(B2) + _line({"type": "user"}),
+        encoding="utf-8",
+    )
+    assert boundary_from_transcript(str(t)) == B2
+
+
+def test_a_transcript_with_no_compaction_has_no_boundary(tmp_path):
+    t = tmp_path / "s.jsonl"
+    t.write_text(_line({"type": "user"}) + _line({"type": "assistant"}), encoding="utf-8")
+    assert boundary_from_transcript(str(t)) is None
+
+
+def test_a_missing_transcript_is_none_not_a_crash(tmp_path):
+    assert boundary_from_transcript(str(tmp_path / "nope.jsonl")) is None
+    assert boundary_from_transcript("") is None
+    assert boundary_from_transcript(None) is None
+
+
+def test_only_the_tail_is_read_and_a_cut_first_line_is_skipped(tmp_path):
+    t = tmp_path / "s.jsonl"
+    filler = "".join(_line({"type": "user", "text": "x" * 80}) for _ in range(200))
+    t.write_text(filler + _boundary(B2) + _line({"type": "user"}), encoding="utf-8")
+    assert boundary_from_transcript(str(t), tail_bytes=600) == B2
+
+
+def test_a_compact_start_raises_the_marker_with_the_transcripts_boundary(hud, tmp_path):
+    t = tmp_path / "s.jsonl"
+    t.write_text(_boundary(B1), encoding="utf-8")
+    payload = {"source": "compact", "session_id": KEY, "transcript_path": str(t)}
+    assert raise_from_hook_payload(hud, payload, "2026-11-30T00:00:00.000Z") == "raised"
+    data = json.loads((hud / "compacted_not_reloaded.json").read_text(encoding="utf-8"))
+    assert data == {"boundary": B1, "session_key": KEY}
+
+
+def test_a_start_that_is_not_a_compaction_raises_nothing(hud, tmp_path):
+    t = tmp_path / "s.jsonl"
+    t.write_text(_boundary(B1), encoding="utf-8")
+    for source in ("startup", "resume", "clear", ""):
+        payload = {"source": source, "session_id": KEY, "transcript_path": str(t)}
+        assert raise_from_hook_payload(hud, payload, B2) == "ignored_source"
+    assert allowed(hud, "Edit")
+
+
+def test_with_no_boundary_in_the_transcript_the_hooks_own_clock_is_used(hud, tmp_path):
+    t = tmp_path / "s.jsonl"
+    t.write_text(_line({"type": "user"}), encoding="utf-8")
+    payload = {"source": "compact", "session_id": KEY, "transcript_path": str(t)}
+    assert raise_from_hook_payload(hud, payload, B2) == "raised"
+    assert (
+        json.loads((hud / "compacted_not_reloaded.json").read_text(encoding="utf-8"))["boundary"]
+        == B2
+    )
+
+
+def test_a_second_writer_for_a_boundary_already_cleared_is_reported_and_ignored(hud, tmp_path):
+    t = tmp_path / "s.jsonl"
+    t.write_text(_boundary(B1), encoding="utf-8")
+    payload = {"source": "compact", "session_id": KEY, "transcript_path": str(t)}
+    assert raise_from_hook_payload(hud, payload, B2) == "raised"
+    assert clear_if_loaded(hud, "Bash", {"command": ACCEPTED_COMMAND}, BANNER)
+    assert raise_from_hook_payload(hud, payload, B2) == "already_cleared"
+    assert allowed(hud, "Edit")
+
+
+def test_the_session_key_falls_back_the_way_the_reset_hook_does(hud, tmp_path):
+    import hashlib
+
+    t = tmp_path / "s.jsonl"
+    t.write_text(_boundary(B1), encoding="utf-8")
+    raise_from_hook_payload(hud, {"source": "compact", "transcript_path": str(t)}, B2)
+    want = hashlib.sha1(str(t).encode()).hexdigest()[:12]
+    got = json.loads((hud / "compacted_not_reloaded.json").read_text(encoding="utf-8"))[
+        "session_key"
+    ]
+    assert got == want
+    raise_from_hook_payload(hud, {"source": "compact"}, "2026-12-01T00:00:00.000Z")
+    got = json.loads((hud / "compacted_not_reloaded.json").read_text(encoding="utf-8"))[
+        "session_key"
+    ]
+    assert got == "unknown"
+
+
+def test_the_entry_point_raises_from_the_payload_text_a_hook_pipes_in(hud, tmp_path):
+    t = tmp_path / "s.jsonl"
+    t.write_text(_boundary(B1), encoding="utf-8")
+    text = json.dumps({"source": "compact", "session_id": KEY, "transcript_path": str(t)})
+    assert run_from_payload_text(text, hud, B2) == "raised"
+    assert not allowed(hud, "Edit")
+
+
+def test_unreadable_payload_text_is_reported_and_raises_nothing(hud):
+    assert run_from_payload_text("{not json", hud, B2) == "unreadable_payload"
+    assert run_from_payload_text("", hud, B2) == "unreadable_payload"
+    assert allowed(hud, "Edit")
