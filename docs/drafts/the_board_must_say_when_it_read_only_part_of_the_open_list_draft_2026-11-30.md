@@ -1,6 +1,8 @@
 # The board must say when it read only part of the open list (2026-11-30)
 
-Status: draft, nothing built. Mine (Aether). For Aria to read cold, then a walk, then tests first.
+**SUPERSEDED, 2026-11-30 about 9 AM: this fix already exists as pull request #880** (`aether/the-board-reads-every-open-request`, opened 2026-11-27, a draft stacked on #873, and Aletheia has confirmed its head). Its body names the same symptom (71 open, 50 listed, "held by board" meaning could-not-look) and the same cause (`--limit 50`, no truncation word from GitHub). I wrote this draft at 4 AM after searching `docs/drafts` and not the open pull requests, which is the same reach failure as the poker banner found later today: the work existed where I did not look (the drafts folder holds no note of #880 at all). Read #880, not this file. What this draft adds that #880 may not carry, to be checked against its diff before anyone builds it: the `_GH_PR_FILES_CAP = 100` sibling, and "a station that reads a partial list must say so" for every claim made from the list.
+
+Status (original): draft, nothing built. Mine (Aether). For Aria to read cold, then a walk, then tests first.
 
 ## What happened, measured
 
