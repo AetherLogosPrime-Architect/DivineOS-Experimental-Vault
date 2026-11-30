@@ -33,8 +33,7 @@ def _plant(name: str) -> str:
         "stripe-test-key": "sk_" + "test_" + "K" * 26,
         "huggingface-token": "h" + "f_" + "l" * 36,
         "url-embedded-credential": "https://user:" + "pass" + "@example.invalid",
-        "pem-private-key": "-----BEGIN RSA "
-        + "PRIVATE KEY-----\nabc\n-----END RSA PRIVATE KEY-----",
+        "pem-private-key": "-----BEGIN RSA " + "PRIVATE KEY-----\nabc\n-----END RSA PRIVATE KEY-----",
     }
     return table[name]
 
