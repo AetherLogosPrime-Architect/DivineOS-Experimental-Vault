@@ -39,8 +39,20 @@ Shapes nobody listed. Passwords with no prefix. Emails and phone numbers (the sn
 
 The next vault push from either seat prints the scan summary, the control found its own planted token, and a fixture-shaped fake (like `AKIAIOSFODNN7EXAMPLE`) is reported as a hit, not hidden. If a push goes out without the summary, the hook did not call the script and I read where it did not.
 
-## Open for the walk
+## Dad's answer on emails and phone numbers (2026-11-30, in chat)
 
-- Whether emails and phone numbers belong in the vault summary (Dad's call).
-- Whether the range for a NEW branch (no remote ref) is "every commit not on the vault's main", and what to do when the vault main moved.
-- Whether this scan should also run on a push to the main repo, where it would duplicate the existing exporter scrub, or stay vault-only.
+*"Phone numbers no, but my email is fine as it will be added anyway if we go public for anyone to contact me about the OS."* My reading, said so it can be corrected: **a phone number should never be public, so the scan reports one if it finds one; Dad's own email address is expected to be public, so the scan does not report that exact address; any other email address is still reported.** The scan takes Dad's address from one named place (not typed into the script), so changing it is one edit. Following Aether's suggestion, emails and phone numbers are printed as **counts by shape with names only, never values**, not as hits.
+
+## What Aether's cold read changed (his letter 2026-11-30, five points)
+
+1. **The summary must be read BEFORE the upload, not only after.** Both seats push in the background or through a tail, so a hook's summary can sit in a file nobody reads until the push has landed (his own sat 16 minutes), which makes a spyglass a smoke alarm by accident. Design: the scan is a separate command run first whose output the person sees, and the pre-push step prints its summary where the pushing session's reply must show it. Test: the summary appears in what the caller reads even when the push is backgrounded.
+2. **The control must prove the walk, not only the function.** Add one end-to-end control: a throwaway repo, one commit that adds the planted token, the script run over that range, the token's masked fragment in the output. If the walk is blind (wrong range, wrong diff) the function control would still pass and the scan would say nothing found.
+3. **Merge commits.** `git log -p` shows no diff for a merge by default, so lines added in the merge itself would not be walked. The walker names its form (`-m`, `--cc`, or the diff against each parent) and one test covers it. Both branches carry merges.
+4. **Masking.** First four characters is only a prefix for `ghp_` and `AKIA`; for anything short it would be half the secret. The masked fragment is at most the first quarter of the value's length, never more. One test with a short planted value.
+5. **Hollow each guard once.** Remove the added-lines filter and watch the removed-line test fail; empty the pattern list and watch the control refuse; remove the `exit 0` and watch the exit test fail.
+
+**The range for a new branch:** every commit not reachable from any vault ref (`git rev-list <refs being pushed> --not --remotes=vault` after a fetch). If the vault's main moved, fetch first; if the vault cannot be reached, scan the WHOLE branch and say so, never a short range that looks complete. **Main as well as the vault:** vault-only for now; the exporter already scrubs the main side.
+
+## Open for the walk
+- ~~The range for a new branch~~ and ~~vault-only or main too~~: both answered above (Aether's read); kept here struck through so the older question does not outlive the newer answer.
+- What is still open: the Pearl-style measure of whether the scan was READ before the upload on the first real push, counted in pushes; and Dad's confirmation of my reading of his email and phone-number answer.
