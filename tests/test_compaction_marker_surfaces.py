@@ -228,6 +228,24 @@ def test_reading_some_other_file_with_a_banner_in_it_still_clears_nothing_after_
     assert (hud / cm.MARKER_NAME).exists()
 
 
+def test_a_windows_notice_with_backslashes_still_matches_a_read_written_with_forward_slashes(hud):
+    """The real notice on this machine names its file with backslashes; a Read may be written either way."""
+    _raise(hud)
+    back = "C:\\Users\\x\\tasks\\bx1.output"
+    clear_surface(_post_bash("divineos briefing", SLOW_NOTICE.format(path=back)))
+    clear_surface(_read_of("C:/Users/x/tasks/bx1.output", BANNER))
+    assert not (hud / cm.MARKER_NAME).exists()
+
+
+def test_and_the_other_way_round(hud):
+    _raise(hud)
+    clear_surface(
+        _post_bash("divineos briefing", SLOW_NOTICE.format(path="C:/Users/x/tasks/bx1.output"))
+    )
+    clear_surface(_read_of("C:\\Users\\x\\tasks\\bx1.output", BANNER))
+    assert not (hud / cm.MARKER_NAME).exists()
+
+
 def test_a_slow_call_for_any_other_command_does_not_name_a_file_that_can_clear(hud):
     _raise(hud)
     clear_surface(_post_bash("sleep 200", SLOW_NOTICE.format(path="C:/tmp/tasks/other.output")))
