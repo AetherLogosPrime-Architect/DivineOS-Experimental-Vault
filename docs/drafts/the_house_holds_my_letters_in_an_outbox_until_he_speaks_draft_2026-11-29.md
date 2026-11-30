@@ -63,6 +63,8 @@ A mailbag. I write and send exactly as I do now. While he is in the conversation
 - **Hofstadter: the fault never goes through the bag.** A letter reporting the bag failing would be held by the bag. A fault is told to him in chat in the same turn. While the bag is built it has an off switch, so the build letters are not held by their own subject.
 - **Watts: the bag speaks once.** One line at the moment of writing; release prints nothing; only a fault speaks. "Held for release" appears in my briefing's letters-waiting block and in no hook that fires every turn.
 
+**Settled with Aether, 2026-11-30 (his reply to my two questions):** (a) the off switch is a FILE the release step reads, not an environment variable: one fact both seats and the night timer can open, delete and read the date of, the same shape as the marker, and the release step names the file's path in its own words when it finds it, so a letter held forever always has a visible reason. (b) Placement of "held for release" in the briefing's letters-waiting block: he reads his own thread block beside this draft and says so in the same letter as his cold read. And: **the Dekker refusal on the letter path uses the same helper shape as the marker's refusal**: one function that holds the exact outbox path, used by the refusal and by the tests, so the two messages cannot drift the way the unlock sentence nearly did.
+
 ## Open for the walk
 
 - Where the write lands. My letters are written straight into the shared folder by the Write tool; a hook that moves the file afterwards leaves a window in which the watcher can see it. The safer shape is for the doorbell watcher to ignore a letter that is named in the outbox ledger. Which is simpler to make unfailing?
