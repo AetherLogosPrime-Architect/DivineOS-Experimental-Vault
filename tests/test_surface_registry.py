@@ -198,6 +198,26 @@ def test_the_journal_surface_is_listed_live_only_while_the_briefing_really_calls
     assert "memory_journal" not in sr.dark_surfaces("divineos.core")
 
 
+def test_the_attic_and_ablation_surfaces_are_listed_live_only_while_the_briefing_calls_them():
+    """The journal's false line again, under two more names (2026-11-30).
+
+    attic_pointer and ablation_summary are not registered, and the briefing command imports and
+    calls each formatter by hand, so the dark list called two live surfaces unreachable. Each entry
+    is pinned to its call: if the briefing stops calling one, this fails rather than letting the list
+    silence a real dark surface (walk-721cd856fd96).
+    """
+    from pathlib import Path
+
+    from divineos.cli import knowledge_commands
+    from divineos.core.surface_bridge import ALREADY_LIVE
+
+    source = Path(knowledge_commands.__file__).read_text(encoding="utf-8")
+    for name in ("attic_pointer", "ablation_summary"):
+        assert name in ALREADY_LIVE
+        assert f"from divineos.core.{name} import format_for_briefing" in source
+        assert name not in sr.dark_surfaces("divineos.core")
+
+
 def test_an_unreadable_bridge_leaves_the_dark_list_longer_not_shorter():
     """Conservative direction, pinned.
 

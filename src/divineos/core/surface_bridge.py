@@ -93,7 +93,17 @@ _SURFACES: dict[str, tuple[str, ...]] = {
 # directly (cli/knowledge_commands.py). Without this line the readiness check called it
 # built and reachable by nothing on every code pull request at once (2026-11-01, the
 # same false line as 2026-09-12). A test keeps this honest: it fails if that call goes.
-ALREADY_LIVE = ("corrections", "component_register_surface", "memory_journal")
+# attic_pointer and ablation_summary: the same shape, found 2026-11-30 on a station-5 run.
+# The briefing command imports and calls each formatter by hand (cli/knowledge_commands.py;
+# attic_pointer also in multiplex_panels.py), so the dark list was calling live surfaces
+# unreachable. A test per name fails if its call goes.
+ALREADY_LIVE = (
+    "corrections",
+    "component_register_surface",
+    "memory_journal",
+    "attic_pointer",
+    "ablation_summary",
+)
 
 # Chunks emitted per surface per turn. Relevance is what limits volume here;
 # this cap only stops one talkative organ becoming the wall the registry was
