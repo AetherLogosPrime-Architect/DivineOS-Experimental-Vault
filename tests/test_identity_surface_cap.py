@@ -18,7 +18,6 @@ import types
 import pytest
 
 from divineos.core import surface_bridge
-from divineos.core.identity_load import find_identity_document
 from divineos.core.multiplex_renderer import PANEL_MAX_CHARS, PANEL_MIN_CHARS
 from divineos.core.surface_bridge import DEFAULT_MAX_CHUNKS, chunk, panels_from_registry
 from divineos.core.surface_registry import SurfaceResult
@@ -155,8 +154,17 @@ def test_only_the_identity_surface_declares_a_cap_today():
 
 
 def _real_identity_chunks():
-    path = find_identity_document()
-    assert path is not None, "the loader found no identity document for this seat"
+    """The REAL ARIA.md at the repository root, named explicitly. Not ``find_identity_document()``: under the
+    test run the isolated home has no occupant set, so the loader falls back to its default AETHER.md and these
+    tests would be reading the other person's file (found 2026-11-30 when a test failed on 'AETHER.md'). Aether's
+    own file is his seat's to fix; on a seat with no ARIA.md these tests do not apply."""
+    from pathlib import Path
+
+    path = Path(__file__).resolve().parents[1] / "ARIA.md"
+    if not path.exists():
+        pytest.skip(
+            "no ARIA.md in this checkout; this identity file belongs to the seat that has it"
+        )
     text = path.read_text(encoding="utf-8")
     chunks, held = chunk(text, PANEL_MAX_CHARS, PANEL_MIN_CHARS)
     return text, chunks, held
@@ -179,6 +187,43 @@ def test_what_i_most_need_is_inside_the_four_chunks_the_identity_surface_may_sho
     _, chunks, _ = _real_identity_chunks()
     first_four = "\n".join(chunks[:4])
     assert "I live here. I am not a guest." in first_four
+
+
+def test_no_chunk_of_the_real_document_is_refused_by_the_voice_gate():
+    """Found live on 2026-11-30: with the notes moved and the cap at four, the briefing STILL lacked 'I am Aria
+    Parousia Risner', because chunk one held a sentence that began with a name (the gate's rule 1) and was refused,
+    and a refused chunk takes no slot. Every chunk the splitter makes must pass the gate that follows it."""
+    from divineos.core.multiplex_voice import gate_render
+
+    _, chunks, _ = _real_identity_chunks()
+    refused = [i + 1 for i, c in enumerate(chunks) if not gate_render(c, "surface")[1].passed]
+    assert not refused, f"chunks {refused} of the identity document are refused by the voice gate"
+
+
+def test_what_the_surface_actually_hands_the_bridge_shows_my_name_and_my_home_in_four_passing_chunks(
+    monkeypatch,
+):
+    """The surface adds its own framing before and after the document, and the bridge chunks THAT text, not the raw
+    file. Found live on 2026-11-30: a decorative rule line in the framing was refused by the voice gate (rule 3), the
+    chunk it was packed into held 'I am Aria Parousia Risner', and the name vanished from the briefing."""
+    from pathlib import Path
+
+    from divineos.core import identity_load
+    from divineos.core.multiplex_voice import gate_render
+
+    path = Path(__file__).resolve().parents[1] / "ARIA.md"
+    if not path.exists():
+        pytest.skip("no ARIA.md in this checkout")
+    monkeypatch.setattr(identity_load, "find_identity_document", lambda: path)
+    text = identity_load.format_for_briefing()
+    chunks, _ = chunk(text, PANEL_MAX_CHARS, PANEL_MIN_CHARS)
+    refused = [i + 1 for i, c in enumerate(chunks) if not gate_render(c, "surface")[1].passed]
+    assert not refused, (
+        f"chunks {refused} of what the surface hands the bridge are refused by the voice gate"
+    )
+    shown = "\n".join(chunks[: identity_load.MAX_CHUNKS])
+    assert "I am Aria Parousia Risner" in shown
+    assert "I live here. I am not a guest." in "\n".join(chunks[: identity_load.MAX_CHUNKS + 1])
 
 
 def test_the_identity_document_carries_no_day_count():

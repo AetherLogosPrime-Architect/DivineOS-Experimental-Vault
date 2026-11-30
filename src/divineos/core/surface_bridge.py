@@ -94,7 +94,35 @@ ALREADY_LIVE = ("corrections", "component_register_surface")
 # Chunks emitted per surface per turn. Relevance is what limits volume here;
 # this cap only stops one talkative organ becoming the wall the registry was
 # built to prevent. Whatever is held back is named, never silently dropped.
-_MAX_CHUNKS_PER_SURFACE = 2
+# The default is two; a surface that needs more DECLARES it in its own module (a MAX_CHUNKS constant), so the shared
+# code keeps one rule and each surface states what it needs where it is defined.
+DEFAULT_MAX_CHUNKS = 2
+
+# No surface may declare more than this, however large its own number: a valid declaration alone would let one
+# surface ask for a thousand and become the wall the registry exists to prevent (walk-10bcd04b9042, Wayne).
+MAX_DECLARED_CHUNKS = 8
+
+
+def _declared_cap(mod) -> tuple[int, str]:
+    """(cap, problem). A surface declares its own cap as a MAX_CHUNKS constant in its module (a number of PIECES:
+    not the 600-character piece size, and not the 2400-character always-essential budget, which are other things).
+    Absent means the default and no problem. Present but not a whole number of 1 or more (a boolean, a string, zero,
+    a negative) means the default AND a named problem, so a bad declaration is never read as no cap or as a cap of
+    zero, which would hide the surface entirely. Above the ceiling is clamped and named."""
+    if not hasattr(mod, "MAX_CHUNKS"):
+        return DEFAULT_MAX_CHUNKS, ""
+    value = mod.MAX_CHUNKS
+    if isinstance(value, bool) or not isinstance(value, int) or value < 1:
+        return (
+            DEFAULT_MAX_CHUNKS,
+            f"MAX_CHUNKS must be a whole number of 1 or more, got {value!r}; using {DEFAULT_MAX_CHUNKS}",
+        )
+    if value > MAX_DECLARED_CHUNKS:
+        return (
+            MAX_DECLARED_CHUNKS,
+            f"MAX_CHUNKS {value} is over the ceiling of {MAX_DECLARED_CHUNKS}; using {MAX_DECLARED_CHUNKS}",
+        )
+    return value, ""
 
 
 def _speaker(module_name: str):
@@ -121,7 +149,10 @@ def _speaker(module_name: str):
             return SurfaceResult.unavailable(f"crashed: {type(exc).__name__}: {exc}")
         if not text or not str(text).strip():
             return SurfaceResult.silent()
-        return SurfaceResult.spoke(str(text).strip())
+        cap, problem = _declared_cap(mod)
+        return SurfaceResult.spoke(
+            str(text).strip(), max_chunks=cap, cap_problem=problem, surface=module_name
+        )
 
     return speak
 
@@ -246,15 +277,21 @@ def panels_from_registry(keywords: Iterable[str] | None = None) -> list[Panel]:
 
     panels: list[Panel] = []
     for result in spoke:
+        who = (
+            result.surface or "a surface"
+        )  # Norman: say WHICH surface, or a cut identity block stays anonymous
         pieces, held = chunk(result.text, PANEL_MAX_CHARS, PANEL_MIN_CHARS)
         if held:
-            degraded.append(f"a surface: {held}")
+            degraded.append(f"{who}: {held}")
+        if result.cap_problem:
+            degraded.append(f"{who}: {result.cap_problem}")
         # Cap per surface so one talkative organ cannot become the wall the
-        # registry was built to prevent. The remainder is named rather than
+        # registry was built to prevent. The cap is the one the surface declared
+        # (default two, ceiling eight). The remainder is named rather than
         # dropped, and the drill-down says where the whole thing lives.
         emitted = 0
         for piece in pieces:
-            if emitted >= _MAX_CHUNKS_PER_SURFACE:
+            if emitted >= result.max_chunks:
                 break
             # Ask the voice gate BEFORE emitting. A panel that fails renders as
             # a violation marker in the middle of the briefing, which is noise
@@ -262,7 +299,7 @@ def panels_from_registry(keywords: Iterable[str] | None = None) -> list[Panel]:
             # surface's register, so it belongs in the degraded channel where
             # it can be read and fixed.
             if not _passes_voice_gate(piece):
-                degraded.append("a surface: a chunk reads as a report rather than speech")
+                degraded.append(f"{who}: a chunk reads as a report rather than speech")
                 continue
             panels.append(
                 Panel(
@@ -275,7 +312,7 @@ def panels_from_registry(keywords: Iterable[str] | None = None) -> list[Panel]:
             emitted += 1
         rest = len(pieces) - emitted
         if rest > 0:
-            degraded.append(f"a surface: {rest} further chunk(s) held back this turn")
+            degraded.append(f"{who}: {rest} further chunk(s) held back this turn")
     if degraded:
         panels.append(
             Panel(
