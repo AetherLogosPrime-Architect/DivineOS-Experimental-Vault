@@ -51,6 +51,8 @@ Also agreed: `--mini` speaks the same failure (a person typing the wrong form he
 - Change the exit code of a failing briefing, or hide the traceback.
 - Run any new work in the failing path (it is already failing); the guard only formats what is known.
 - Print the banner pattern in a failure line.
+- Be taken for a lock-in detector. The marker sentence in the failure line looks at the guard's OWN seat through `peek_marker`; that is a courtesy to whoever reads the line, never a net. A seat cannot notice its own lock-in, so no one builds on this sentence: the other seat's peek, by hand at first, is the net (Aria's note, 2026-11-30).
+- Claim an id was or was not minted when the body fails late. The banner prints partway through the body, so the failure block says only "This failure clears nothing." and the screen above shows whether an id exists (hole 2 of Aria's cold read of `ed497a5d4`, fixed in `5d8c6be01`). The quiet-path handler is likewise a fixed fallback line if its own lookup fails (hole 1, same commit).
 
 ## Tests, written first
 
