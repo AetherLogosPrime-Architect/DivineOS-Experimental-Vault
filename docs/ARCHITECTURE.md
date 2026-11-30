@@ -847,6 +847,7 @@ src/divineos/
     closing_line_reader.py     Read the ending of a reply by meaning, and say whether it closes a door on Dad.
     hook_over_limit.py         Runs that went past their own time limit, which "started and never ended" cannot see.
     memory_link_last_good.py   The memory link's last good result, kept so a late lookup is never silence.
+    compaction_marker.py       After a compaction, nothing that changes anything passes until the briefing has printed to the re...
 
   analysis/
     _session_types.py          Session analysis type definitions
