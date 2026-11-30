@@ -93,10 +93,16 @@ class SurfaceResult:
     state: SurfaceState
     text: str = ""
     reason: str = ""
+    # How many chunks of this surface the bridge may show per turn. The surface declares it (a MAX_CHUNKS constant in
+    # its own module), so a cap one surface needs is held in the place that defines it and no other surface moves.
+    max_chunks: int = 2
+    # Set when the surface declared a cap that could not be used, so the bridge can name it and never read an invalid
+    # declaration as "no cap" or "a cap of zero".
+    cap_problem: str = ""
 
     @classmethod
-    def spoke(cls, text: str) -> "SurfaceResult":
-        return cls(SurfaceState.SPOKE, text=text)
+    def spoke(cls, text: str, max_chunks: int = 2, cap_problem: str = "") -> "SurfaceResult":
+        return cls(SurfaceState.SPOKE, text=text, max_chunks=max_chunks, cap_problem=cap_problem)
 
     @classmethod
     def silent(cls) -> "SurfaceResult":
