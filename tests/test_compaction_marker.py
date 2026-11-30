@@ -21,6 +21,7 @@ from divineos.core.compaction_marker import (
     clear_if_loaded,
     gate_decision,
     raise_from_hook_payload,
+    raise_from_transcript,
     refusal_message,
     run_from_payload_text,
     write_marker,
@@ -410,3 +411,53 @@ def test_unreadable_payload_text_is_reported_and_raises_nothing(hud):
     assert run_from_payload_text("{not json", hud, B2) == "unreadable_payload"
     assert run_from_payload_text("", hud, B2) == "unreadable_payload"
     assert allowed(hud, "Edit")
+
+
+# --- the lazy second witness: the gate re-reads the transcript when the start hook never raised the marker ---
+
+
+def _payload(t):
+    return {"session_id": KEY, "transcript_path": str(t)}
+
+
+def test_the_gate_witness_raises_when_the_transcript_holds_an_uncleared_compaction(hud, tmp_path):
+    t = tmp_path / "s.jsonl"
+    t.write_text(_boundary(B1), encoding="utf-8")
+    assert raise_from_transcript(hud, _payload(t)) == "raised"
+    assert not allowed(hud, "Edit")
+
+
+def test_the_gate_witness_ignores_a_compaction_already_cleared(hud, tmp_path):
+    t = tmp_path / "s.jsonl"
+    t.write_text(_boundary(B1), encoding="utf-8")
+    write_marker(hud, B1, KEY)
+    assert clear_if_loaded(hud, "Bash", {"command": ACCEPTED_COMMAND}, BANNER)
+    assert raise_from_transcript(hud, _payload(t)) == "already_cleared"
+    assert allowed(hud, "Edit")
+
+
+def test_the_gate_witness_never_invents_a_boundary_from_its_own_clock(hud, tmp_path):
+    t = tmp_path / "s.jsonl"
+    t.write_text(_line({"type": "user"}), encoding="utf-8")
+    assert raise_from_transcript(hud, _payload(t)) == "no_boundary"
+    assert raise_from_transcript(hud, {"session_id": KEY}) == "no_boundary"
+    assert allowed(hud, "Edit")
+
+
+def test_the_gate_witness_raises_for_a_newer_compaction_after_an_older_clear(hud, tmp_path):
+    t = tmp_path / "s.jsonl"
+    t.write_text(_boundary(B1), encoding="utf-8")
+    write_marker(hud, B1, KEY)
+    clear_if_loaded(hud, "Bash", {"command": ACCEPTED_COMMAND}, BANNER)
+    t.write_text(_boundary(B1) + _boundary(B2), encoding="utf-8")
+    assert raise_from_transcript(hud, _payload(t)) == "raised"
+    assert not allowed(hud, "Edit")
+
+
+def test_the_gate_witness_agrees_with_the_start_hook_on_the_same_transcript(hud, tmp_path):
+    t = tmp_path / "s.jsonl"
+    t.write_text(_boundary(B1), encoding="utf-8")
+    raise_from_hook_payload(hud, {"source": "compact", **_payload(t)}, B2)
+    first = (hud / "compacted_not_reloaded.json").read_text(encoding="utf-8")
+    raise_from_transcript(hud, _payload(t))
+    assert (hud / "compacted_not_reloaded.json").read_text(encoding="utf-8") == first

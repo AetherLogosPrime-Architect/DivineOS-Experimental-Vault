@@ -189,6 +189,22 @@ def raise_from_hook_payload(hud_dir: Path, payload: dict, now_iso: str) -> str:
     return "already_cleared"
 
 
+def raise_from_transcript(hud_dir: Path, payload: dict) -> str:
+    """The second witness, for the gate to call lazily when no marker stands. It re-reads the transcript and raises
+    the marker when the latest compaction is newer than the last clear, so a start hook that never ran (or ran and
+    failed) does not leave the door open. Returns ``raised``, ``already_cleared`` or ``no_boundary``. It never uses a
+    clock of its own: with no compaction record in the transcript there is nothing to witness."""
+    try:
+        boundary = canonical_boundary(
+            boundary_from_transcript(payload.get("transcript_path")) or ""
+        )
+    except ValueError:
+        return "no_boundary"
+    if write_marker(hud_dir, boundary, _session_key(payload)):
+        return "raised"
+    return "already_cleared"
+
+
 def run_from_payload_text(text: str, hud_dir: Path, now_iso: str) -> str:
     """The text a SessionStart hook pipes in, as the entry point reads it. A payload that cannot be read is
     REPORTED (``unreadable_payload``) and raises nothing: looking failed, which is not the same as no compaction."""
