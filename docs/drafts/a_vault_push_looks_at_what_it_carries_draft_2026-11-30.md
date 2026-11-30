@@ -55,6 +55,17 @@ The next vault push from either seat prints the scan summary BEFORE the upload, 
 - **Feynman:** the first real run is over the tip of my branch and must name the same three files the two hand one-liners found; if fewer, the walk is blind.
 - **Beer and Godel:** the list cannot have the variety of everything a secret can look like and cannot prove its own completeness, so the header says what it cannot see on every run; the exporter's extra shapes (password and api-key assignments) are candidates for a later addition, not folded in now.
 
+## What the script walk changed (`walk-5f10d81e4319`, eight lenses, on `scripts/scan_vault_push.py`)
+
+- **Aristotle:** the output is ordered for a person deciding before the upload: first what was examined, then the hits (likely-real shapes first), then what it cannot see, and a LAST line saying the push has not happened and the decision is theirs.
+- **Schneier:** no quiet flag and no ignore file. Known fixture files are named by path in one reviewed constant and still printed as known fixtures, never dropped.
+- **Meadows:** the summary counts what the walk did NOT read: binary files skipped, commits excluded as already in the vault, files it could not read. A boundary that is not printed reads as full coverage.
+- **Beer:** a visible budget; when it stops it says "looked at 400 of 570 commits", never a partial walk that reads as a whole one.
+- **Wayne:** git runs with path conversion off, quoting off and NUL-separated output, because this shell rewrites paths, git quotes non-ASCII names, and the repo path holds a space; tests use a file name with a space and a non-ASCII name.
+- **Yudkowsky:** no verdict word anywhere (never clean, ok or pass), and the output leads with what was examined, not with a count of hits, so "make it quiet" cannot become the target.
+- **Knuth:** boundary tests: an empty range ("nothing carried"), a one-commit range, a root commit (diffed against the empty tree), a megabyte line, a token at the very start and very end of a line; a token split across two lines is not seen, and says so.
+- **Polya:** the first real run, over my own branch against the vault's main, must name the same three files the two by-hand one-liners found; a second derivation checks a planted token's file and line against git's own answer.
+
 ## Who found what, and Dad's answer
 
 *"Phone numbers no, but my email is fine as it will be added anyway if we go public for anyone to contact me about the OS"* (Dad, 2026-11-30). My reading, written so it can be corrected: a phone number should never be public, so it is counted; his own address is expected to be public, so that exact address is not; any other address is counted. Still open: Dad's confirmation of that reading, and a count, in pushes, of whether the summary was READ before the upload on the first real push.
