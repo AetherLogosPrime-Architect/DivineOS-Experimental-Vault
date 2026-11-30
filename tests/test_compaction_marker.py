@@ -479,6 +479,22 @@ def test_the_refusal_names_the_way_out_if_the_briefing_command_itself_fails():
     assert "outside" in message
 
 
+def test_the_refusal_prints_the_exact_marker_path_from_the_real_hud_directory(hud):
+    # Aether, 2026-11-30: print the path the gate actually reads, never a typed one, so it is right on both seats.
+    write_marker(hud, B1, KEY)
+    ok, reason = gate_decision(hud, KEY, "Edit", {})
+    assert not ok
+    assert str(hud / "compacted_not_reloaded.json") in reason
+
+
+def test_an_unreadable_marker_refusal_also_prints_the_exact_path(hud):
+    hud.mkdir(parents=True)
+    (hud / "compacted_not_reloaded.json").write_text("{not json", encoding="utf-8")
+    ok, reason = gate_decision(hud, KEY, "Bash", {"command": "ls"})
+    assert not ok
+    assert str(hud / "compacted_not_reloaded.json") in reason
+
+
 def test_a_stamp_that_is_not_text_does_not_crash_the_reader_or_hide_a_real_one(tmp_path):
     t = tmp_path / "s.jsonl"
     t.write_text(
