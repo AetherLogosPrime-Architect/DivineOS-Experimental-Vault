@@ -235,14 +235,44 @@ def run_from_payload_text(text: str, hud_dir: Path, now_iso: str) -> str:
     return raise_from_hook_payload(hud_dir, payload, now_iso)
 
 
-def main() -> int:
+def peek_marker(hud_dir: Path) -> dict:
+    """Read-only: does a compaction marker stand in this hud directory? For the OTHER seat (or a plain terminal) to
+    notice a lock-in from outside it; a seat cannot notice its own, so no hook of the same seat calls this. It is a
+    net under the briefing command's own loud failure line, never a replacement for it. Four named answers and
+    nothing else: ``none`` (nothing stands, or what stood is already cleared), ``standing`` (with the boundary and
+    session key, so the reader does the age arithmetic), ``unreadable`` (a marker is there and cannot be read: a
+    lock-in suspect), ``cannot_look`` (the folder itself could not be read: NOT the same as ``none``). It never
+    writes, clears or judges age, and it never prints the file's text. A deletion on the strength of a peek needs
+    two peeks some minutes apart showing the SAME boundary still standing."""
+    hud_dir = Path(hud_dir)
+    if not hud_dir.is_dir():
+        return {"state": "cannot_look"}
+    state, data = _read_marker(hud_dir)
+    if state == "ok":
+        return {
+            "state": "standing",
+            "boundary": data["boundary"],
+            "session_key": data["session_key"],
+        }
+    return {"state": state}
+
+
+def main(argv: list[str] | None = None) -> int:
     """``python -m divineos.core.compaction_marker`` with the SessionStart payload on stdin. Prints the outcome word
     so the hook can log it. The hud directory is the one the briefing id lives in (``DIVINEOS_HOME`` routes it to a
-    throwaway home for a rehearsal)."""
+    throwaway home for a rehearsal). With ``--peek <hud>`` it only reports what stands there and touches nothing."""
     import sys
     from datetime import datetime, timezone
 
     from divineos.core._hud_io import _get_hud_dir
+
+    args = sys.argv[1:] if argv is None else argv
+    if len(args) == 2 and args[0] == "--peek":
+        folder = Path(args[1])
+        # the answer names the folder it actually opened: a path can be rewritten on its way in (bash turns a
+        # leading slash into another folder), and "none" for the wrong folder is a clean zero that agrees with you
+        print(json.dumps({"looked_at": str(folder.resolve()), **peek_marker(folder)}))
+        return 0
 
     now = datetime.now(timezone.utc)
     now_iso = now.strftime("%Y-%m-%dT%H:%M:%S.") + f"{now.microsecond // 1000:03d}Z"
