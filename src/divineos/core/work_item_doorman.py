@@ -569,7 +569,7 @@ def record_bypass(item_id: str, reason: str, his_words: str = "") -> None:
     its own fix is an edit it refuses.
 
     ``his_words`` is set only when the reason leans on Andrew and the words were
-    verified against his own recent messages (core/his_words.py). It is stored
+    verified against his own recent messages (core/his_name_gate.py). It is stored
     beside the reason so what I claimed he said can be read next to what he
     said. Empty means the bypass is mine.
     """

@@ -36,7 +36,7 @@ from pathlib import Path
 _FIRST_WORDS = 160
 
 #: The holds that write here. A name outside this list is refused (Schneier, Lovelace).
-HOLDS = ("room", "voice", "follow_through", "follow_through_old")
+HOLDS = ("room", "voice", "follow_through", "follow_through_old", "bell")
 
 #: Where a name off the list is recorded, instead of raising. Rows there are defects (see `record`).
 UNLISTED = "unlisted"

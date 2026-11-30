@@ -2137,6 +2137,37 @@ def landed_claim_surface(payload: dict) -> SurfaceOutcome | None:
     return SurfaceOutcome(name="landed_claim", refused=True, reason=block, state="spoke")
 
 
+def waiting_claim_surface(payload: dict) -> SurfaceOutcome | None:
+    """Refuse a reply that says a fix waits on Aletheia when no letter to her names it at its live head.
+
+    Dad, 2026-10-25: "you continue to say 'Waits for Aletheia' without sending her a letter". Registered beside
+    landed_claim: both pair a sentence I wrote with the evidence the sentence needs. See core/waiting_claim.py.
+    """
+    name = "waiting_claim"
+    text = _last_assistant_text(payload)
+    if not text.strip():
+        return SurfaceOutcome(name=name, state="nothing-to-say")
+    try:
+        from divineos.core import landing_status
+        from divineos.core.waiting_claim import assess, real_head_of, render_block
+
+        from pathlib import Path
+
+        from divineos.core.his_lessons_shelf import seat
+
+        verdict = assess(text, landing_status.read_letters(), real_head_of, me=seat(Path.cwd()))
+        block = render_block(verdict)
+    except Exception as exc:  # noqa: BLE001
+        return SurfaceOutcome(
+            name=name, error=f"{type(exc).__name__}: {exc}", state="could-not-run"
+        )
+    if block:
+        return SurfaceOutcome(name=name, refused=True, reason=block, state="spoke")
+    if verdict.could_not_check:
+        return SurfaceOutcome(name=name, error=verdict.could_not_check, state="could-not-run")
+    return SurfaceOutcome(name=name, state="nothing-to-say")
+
+
 def translation_floor_surface(payload: dict) -> SurfaceOutcome | None:
     """Refuse a substantive reply that fails Andrew's own Translation Floor.
 
@@ -2392,6 +2423,38 @@ def heredoc_escape_surface(payload: dict) -> SurfaceOutcome | None:
         name="heredoc_escape",
         refused=True,
         reason=check.refusal_message(command),
+        state="spoke",
+    )
+
+
+def his_words_surface(payload: dict) -> SurfaceOutcome | None:
+    """Refuse a write that quotes Andrew in words he did not type.
+
+    His marks decided the rule: close to half of the quotes that were "nearly"
+    his, he marked not his, so only his exact words pass. An unquoted paraphrase
+    always passes, because it claims only to be a reading. The logic lives in
+    ``core.his_words``; this is the wire.
+    """
+    from divineos.core import his_words as hw
+
+    texts = hw.texts_from_payload(payload)
+    if texts is None:
+        return SurfaceOutcome(name="his_words", state="nothing-to-say")
+    result = hw.check(*texts)
+    if result.auto_fixed:
+        from datetime import date
+
+        from divineos.core import his_words_edits
+
+        his_words_edits.log_auto_fixes(result.auto_fixed, date.today().isoformat())
+    if result.state == "pass":
+        return SurfaceOutcome(name="his_words", state="nothing-to-say")
+    # CANNOT_CHECK refuses too: a quote of him nobody could verify must not
+    # read as a verified one.
+    return SurfaceOutcome(
+        name="his_words",
+        refused=True,
+        reason=hw.refusal_text(result),
         state="spoke",
     )
 
@@ -2955,6 +3018,11 @@ def install() -> None:
     # reason: a detached test sweep covered Dad's screen with console windows.
     if "windowless_launch" not in registered("PreToolUse"):
         register("PreToolUse", "windowless_launch", windowless_launch_surface)
+    # 2026-09-23, registered in the same change that adds it. Andrew found words
+    # in his mouth he never said, one of them a rule that held drafts still for
+    # weeks. This is the door on every path a quote of him is written through.
+    if "his_words" not in registered("PreToolUse"):
+        register("PreToolUse", "his_words", his_words_surface)
     # 2026-10-21, registered in the same change as the surface (a surface nothing dispatches is an
     # alarm with the cable coiled beside it): Dad's fourth statement that trials are counted in uses.
     if "trial_in_days" not in registered("PreToolUse"):
@@ -3055,6 +3123,8 @@ def install() -> None:
     # checked against the thing it is about.
     if "landed_claim" not in registered("Stop"):
         register("Stop", "landed_claim", landed_claim_surface)
+    if "waiting_claim" not in registered("Stop"):
+        register("Stop", "waiting_claim", waiting_claim_surface)
     # His Floor, connected 2026-09-09 after two months in which its only caller
     # was its own test file. Placed beside summary_room because they guard the
     # same door from opposite sides: that one asks whether he can FIND the

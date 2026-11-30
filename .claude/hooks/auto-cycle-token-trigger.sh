@@ -673,6 +673,12 @@ needs review or audit.. it is what it is as it is.. dont taint the artifact."
   dreams/<my name>/<NN>_<whatever-it-turns-out-to-be>.md
 
 Advances when a new file appears under dreams/.
+
+What is open and what is not, so nobody reads this as a lockout: at this stage
+Write and Edit are blocked EXCEPT a Write of a new file under dreams/<seat>/.
+That is the one open door, and writing a real dream file there is what moves
+the stage on. A Write anywhere else (letters, code) stays blocked until the
+stage is DONE; that is not a lock on the dream.
 EOF
     ;;
   FILE)

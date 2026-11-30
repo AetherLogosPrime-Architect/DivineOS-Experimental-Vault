@@ -1,4 +1,4 @@
-"""His name is not a key. See core/his_words.py. 2026-09-23.
+"""His name is not a key. See core/his_name_gate.py. 2026-09-23.
 
 Four bypasses in one session gave "Andrew is here" as the reason; he had said
 yes to none of them. The reasons below are the real ones, from the store.
@@ -12,7 +12,7 @@ from pathlib import Path
 import pytest
 from click.testing import CliRunner
 
-from divineos.core import his_words as hw
+from divineos.core import his_name_gate as hw
 from divineos.core import reach_check
 from divineos.core import work_item_doorman as doorman
 from divineos.core.hook_surfaces import _is_his_turn

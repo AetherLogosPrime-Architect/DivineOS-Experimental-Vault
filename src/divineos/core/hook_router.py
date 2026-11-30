@@ -537,6 +537,14 @@ COLLAPSE_POLICY: dict[str, CollapsePolicy] = {
             "does not repeat, and collapsing an action notice could hide one."
         ),
     ),
+    "answer_at_the_table": CollapsePolicy(
+        kind="never",
+        why=(
+            "One short line that appears only while a game table is live, and it says where his answer "
+            "goes. Each time it appears the table is live right now, so it is never a repeat to fold away, "
+            "and a collapsed copy is how I forgot the table twice (Dad, 2026-10-29)."
+        ),
+    ),
     "correction_marker": CollapsePolicy(
         kind="never",
         why=(

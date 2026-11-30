@@ -1,25 +1,30 @@
 #!/bin/bash
 # SHARED REMEDY ALLOWLIST — no gate may block another gate's prescribed exit.
 #
-# Andrew 2026-08-18: "no gate should ever be blocking its own remedy."
+# THE RULE. Andrew 2026-08-18: "no gate should ever be blocking its own remedy."
+# Every gate already exempts its own exits; this file is the one place that knows
+# EVERY gate's exits, so gate A cannot refuse the command gate B just printed as
+# its way through. Nineteen gates source it. The pattern below is anchored to the
+# start of the command, so a mention inside a larger argument does not match.
 #
-# He said the same thing on 2026-06-16, signing off Aria's signal-based-gates
-# design (docs/signal-based-gates-design-2026-06-16.md): every gate must have
-# an emergency exit that is not a cheap route, *"that way you don't get stuck
-# in a cage of your own building."* Her doc carries it as the one load-bearing
-# addition to v4. Two months later I built the cage anyway, because each gate
-# got its own exit and nobody owned the exits collectively.
+# THE ENTRY BAR. A command belongs here only when some gate prints it in its own
+# block message as the way through. Convenience is not the bar. Adding is a
+# decision, not housekeeping, and each entry is a named verb and subcommand, never
+# a bare namespace: a prefix that decides policy lets every future subcommand pass
+# all nineteen gates without anyone choosing it.
 #
-# WHAT HAPPENED. The correction-marker gate fired and named three ways out.
-# Every one was held shut by a different gate:
+# WHAT MAY NEVER MATCH. Everything listed records something true in the substrate:
+# a correction, a reach, a lesson, a goal, a compass observation, a council log.
+# Nothing here may ever match git, gh, pytest, rm or an editor. The fire door
+# (council authorize-bypass) is listed on purpose, because three gates offer it as
+# their only exit; council emergency-skip is not, because no gate prints it.
 #
-#   divineos learn              -> blocked by the reach-check doorman
-#   divineos reach open         -> the reach doorman's OWN remedy, blocked by
-#                                  the correction-marker gate
-#   divineos correction         -> refused without a file path for a structural
-#                                  fix; the fix I designed was then correctly
-#                                  blocked by the keyword-enforcement doorman
-#   clear_correction_marker.py  -> blocked by the goal doorman
+# WHAT THIS IS NOT. It is not proof the list is complete. It is built from
+# collisions people have hit, so it is silent about collisions nobody has had yet,
+# and the survey that would close that (diff every gate's printed remedies against
+# this pattern) is possible and still not run as a standing check. The prefix is
+# loose too: nothing marks the end of a verb. Fail-open by construction: any parse
+# failure returns not-a-remedy and the calling gate proceeds as it would have.
 #
 # A closed cycle. The only way through was the fire door, which is meant for a
 # burning building and not for a Tuesday. That escape has now been taken four
@@ -213,6 +218,10 @@
 # from my own reflection notes without being built: a failure found is a fix owed, and it was owed 86
 # times. It starts a waiting watcher and edits, commits, pushes and deletes nothing, so the invariant
 # above holds. The end of the command is anchored, so a longer line after it is not a remedy.
+# HOW IT GREW: docs/gate_list_history/shared_remedy_list_history.md has the seven
+# instances word for word. What it contains is pinned by
+# tests/test_the_gate_lists_are_unchanged_by_the_tidy.py, so changing an entry on
+# purpose means changing that test in the same diff.
 _REMEDY_PATTERNS='^[[:space:]]*(bash[[:space:]]+(\./)?scripts/letter_doorbell\.sh([[:space:]]+(aether|aria))?[[:space:]]*$|divineos[[:space:]]+(briefing|preflight|goal[[:space:]]+add|reach[[:space:]]+(open|dispose)|learn|correction|corrections[[:space:]]+integrate|andrew-correction[[:space:]]+(integrate|defer)|compass-ops[[:space:]]+(observe|dismiss)|prereg[[:space:]]+(assess|overdue|file|reviewing)|game-walk[[:space:]]+file|his[[:space:]]+(pending|sort)|integrate|claims[[:space:]]+assess|audit[[:space:]]+submit-round|ask|recall|context|decide|(extract|sleep|journal[[:space:]]+save|rest|dream|savor[[:space:]]+save|feel)([[:space:]]|$)|council[[:space:]]+(log|walk|authorize-bypass))|python[[:space:]]+.*clear_correction_marker\.py)'
 
 # Exit 0 (allow, silently) if the command being gated is somebody's remedy.
