@@ -1,0 +1,49 @@
+# The briefing command fails loud when it cannot run or cannot mint its id (2026-11-30)
+
+Status: draft, nothing built. Aria's trap, found in her read of my three go-live points: while the compaction marker stands, the only thing the door lets through is the exact command `divineos briefing`, so if that command fails or hangs before printing its banner, nobody can clear the marker. She asked whether the briefing always prints its banner when its surfaces degrade; I ran it and it does not.
+
+## What I measured, 2026-11-30, in a throwaway home
+
+`DIVINEOS_DB` and `DIVINEOS_HOME` pointed at a temp folder with the database file replaced by a line of text: `divineos briefing` exits 1, prints **zero bytes on stdout**, and ends in `sqlite3.DatabaseError: file is not a database` from `get_connection`. A bad database leaves the reader nothing.
+
+## Two paths, one by experiment and one by reading
+
+1. **The crash before the banner.** In `cli/knowledge_commands.py`, `briefing_cmd` calls `_log_os_query(...)` (about line 883) with no try around it, then prints the banner (about line 913). The guarded steps catch `_KC_ERRORS` (ImportError, OperationalError, OSError, KeyError, TypeError, ValueError); `sqlite3.DatabaseError` is the parent of `OperationalError` and is not on the list, so it escapes. Measured above.
+2. **The quiet path, by reading only.** `_issue_briefing_id_line()` catches every exception and returns an empty string ("a briefing that can't mint an ID still briefs"). `briefing_id.current_tool_count()` raises on purpose when the logbook is unreadable (the fail-closed rule from audit round 8). So in that state the briefing prints everything else, mints no id, prints no banner, exits 0: a command that looks like success to the reader and leaves the marker standing. Not run, because it needs an unreadable logbook with a readable database.
+
+## Prior art
+
+- `the_briefing_id_wrong_guess_loads_the_briefing_draft_2026-11-28.md` (mine) covers who issues ids; it does not cover the id failing to issue.
+- Aria's refusal wording (`519eeac15`, `fbad7fec5`, carried as my `13d071d83`) already names the unlock and prints the exact marker path, from the hud directory the gate reads. This draft is the other half: the command itself speaks when it is the thing that failed.
+- Round 8 (my letter to Aletheia, 2026-07-02): the fail-closed side of `current_tool_count()` is deliberate. Nothing here changes it.
+
+## The change, small and with one rule
+
+**Neither case clears anything.** A marker that clears when the briefing fails is the wall with a hole in it (Aria's rule, agreed with no exceptions). The only unlock is a human act or a plain-terminal act, which the refusal already names. What changes is that the failure speaks, in the place the reader is already looking: stdout.
+
+1. **Crash path:** wrap the body of `briefing_cmd` so any exception that is not a click usage error prints a named block on stdout before the command exits with its original failure: `=== THE BRIEFING COULD NOT RUN ===`, the exception type and message in one line, "No briefing id was minted, so a compaction marker, if one stands, stays standing", and the unlock sentence with the exact marker path. Exit code stays 1. The traceback still goes to stderr as now.
+2. **Quiet path:** `_issue_briefing_id_line()` returns, instead of an empty string, a loud line carrying the reason: `=== NO BRIEFING ID WAS MINTED: <type>: <message> ===` plus the same sentence about the marker. It must NOT match the banner pattern `=== BRIEFING-ID: <32 hex> ===`, so no reader or hook can mistake it for a banner. The briefing goes on printing, as it does today.
+3. **One shared sentence.** The unlock sentence and the path come from one function in `core/compaction_marker.py`, used by the refusal message AND by these two lines, so the three messages cannot drift apart. That function does not exist as its own thing yet (the path and the wording live inside `refusal_message`); extracting it is a small change to Aria's module, hers to make or to agree.
+
+## What it must not do
+
+- Clear, soften or bypass the marker in any way, or read a failure as a reason to open the door.
+- Change the exit code of a failing briefing, or hide the traceback.
+- Run any new work in the failing path (it is already failing); the guard only formats what is known.
+- Print the banner pattern in a failure line.
+
+## Tests, written first
+
+- The exact scenario above, through the real command: a text file where the database should be. Asserts the named block on stdout, the exit code unchanged (1), and that a marker file beside it is untouched.
+- The quiet path: mint fails (the logbook read patched to raise), the briefing still prints, the loud NO-ID line is present, and the banner pattern is NOT present.
+- The loud line and the refusal message carry the same marker path, from the one shared function.
+- A successful briefing prints its banner exactly as today and neither loud line (so the guard costs a working run nothing).
+- Each guard hollowed once and watched fail: removing the wrapper, returning the old empty string.
+
+## Falsifier, counted in failures
+
+The next time `divineos briefing` fails on either seat for any reason, the reader sees a named line on stdout saying what failed and how to unlock, with no reading of stderr needed. If a failure ever again ends in silence on stdout, the guard missed a path and I read where it escaped before anything else.
+
+## Order
+
+This draft; Aria reads it cold; a walk with a Breaker (it touches a shared file); tests first; the shared-sentence function agreed with her; then the change in `w-marker` only; both seats carry the same hunks; one Aletheia round with the rest of the marker.
