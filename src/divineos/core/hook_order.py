@@ -123,7 +123,9 @@ ROWS: tuple[Row, ...] = tuple(
     # READ 2026-11-17: wwnd_tool_prime and pre_tool_context return `output=` and never `refused=`, so
     # neither can hold a call; they speak a prime or context and nothing is asked of me.
     + _rows("PreToolUse", RECORD_ONLY, ("wwnd_tool_prime", "pre_tool_context"), 60)
-    + _rows("PreToolUse", TOOL_CALL, ("require_briefing", "must_read"), 20)
+    # compaction_marker (2026-11-29): its refusal names the one command that clears it, and that command is a Bash
+    # call, so the way out is a tool call like the briefing gate's own.
+    + _rows("PreToolUse", TOOL_CALL, ("require_briefing", "compaction_marker", "must_read"), 20)
     # heredoc_escape: its way out is the Write tool, per Aria's reading of its text; cd_drift and
     # his_words: read as refusals handed to me (reissue without the cd; rewrite without the quote).
     + _rows("PreToolUse", TOOL_CALL, ("his_words", "cd_drift", "heredoc_escape"), 25)

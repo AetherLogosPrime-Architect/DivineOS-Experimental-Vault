@@ -3460,6 +3460,14 @@ def install() -> None:
     # every word; only the lock on my tools is gone.
     if "require_briefing" not in registered("PreToolUse"):
         register("PreToolUse", "require_briefing", require_briefing_surface)
+    # 2026-11-29: the compaction marker's refusal sits right after the briefing-id gate and before everything
+    # else, and watches EVERY tool ("*"), because it is a default-deny: a tool the harness adds next year is
+    # refused for not being named, which only works if the doorbell hands it over. Its clear is a PostToolUse
+    # surface below. Pure rules: divineos.core.compaction_marker; walk-aa27125b8fda.
+    if "compaction_marker" not in registered("PreToolUse"):
+        from divineos.core.compaction_marker_surfaces import gate_surface
+
+        register("PreToolUse", "compaction_marker", gate_surface, tools="*")
     if "must_read" not in registered("PreToolUse"):
         register("PreToolUse", "must_read", must_read_surface)
     # 2026-11-28, registered in the same change as the surface: moved from require-goal.sh, which ran this
@@ -3557,6 +3565,14 @@ def install() -> None:
     # happened rather than gating what is about to.
     if "letter_claims" not in registered("PostToolUse"):
         register("PostToolUse", "letter_claims", letter_claims_surface)
+
+    # The compaction marker's clear (2026-11-29): after a real `divineos briefing` call whose result carried the
+    # banner, never on the loader's say-so. Registered first among the PostToolUse surfaces so a refusal stretch
+    # reading later in the same call sees the marker already gone.
+    if "compaction_marker_clear" not in registered("PostToolUse"):
+        from divineos.core.compaction_marker_surfaces import clear_surface
+
+        register("PostToolUse", "compaction_marker_clear", clear_surface)
 
     # PostToolUse on purpose: the file is already written, and written is when a
     # hook goes live. Checking before the edit would check the old contents.

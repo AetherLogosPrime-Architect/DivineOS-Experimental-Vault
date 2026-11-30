@@ -848,6 +848,7 @@ src/divineos/
     hook_over_limit.py         Runs that went past their own time limit, which "started and never ended" cannot see.
     memory_link_last_good.py   The memory link's last good result, kept so a late lookup is never silence.
     compaction_marker.py       After a compaction, nothing that changes anything passes until the briefing has printed to the re...
+    compaction_marker_surfaces.py The refusal and the clear for the compaction marker, as router surfaces.
 
   analysis/
     _session_types.py          Session analysis type definitions
