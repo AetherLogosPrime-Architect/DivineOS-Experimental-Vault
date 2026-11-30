@@ -24,6 +24,7 @@ from divineos.core.compaction_marker import (
     raise_from_transcript,
     refusal_message,
     run_from_payload_text,
+    unlock_sentence,
     write_marker,
 )
 
@@ -493,6 +494,23 @@ def test_an_unreadable_marker_refusal_also_prints_the_exact_path(hud):
     ok, reason = gate_decision(hud, KEY, "Bash", {"command": "ls"})
     assert not ok
     assert str(hud / "compacted_not_reloaded.json") in reason
+
+
+def test_the_unlock_sentence_is_one_function_the_refusal_reuses(hud):
+    # Aether's briefing guard needs the same sentence and path; one function so the messages cannot drift apart.
+    path = hud / "compacted_not_reloaded.json"
+    sentence = unlock_sentence(path)
+    assert str(path) in sentence
+    assert "Dad" in sentence
+    assert "outside the hooks" in sentence
+    assert sentence in refusal_message(path)
+
+
+def test_the_unlock_sentence_never_looks_like_the_banner(hud):
+    from divineos.core.compaction_marker import _BANNER
+
+    assert not _BANNER.search(unlock_sentence(hud / "compacted_not_reloaded.json"))
+    assert not _BANNER.search(unlock_sentence(None))
 
 
 def test_a_stamp_that_is_not_text_does_not_crash_the_reader_or_hide_a_real_one(tmp_path):

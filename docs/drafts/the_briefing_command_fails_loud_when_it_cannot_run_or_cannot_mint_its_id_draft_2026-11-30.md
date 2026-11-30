@@ -25,6 +25,16 @@ Status: draft, nothing built. Aria's trap, found in her read of my three go-live
 2. **Quiet path:** `_issue_briefing_id_line()` returns, instead of an empty string, a loud line carrying the reason: `=== NO BRIEFING ID WAS MINTED: <type>: <message> ===` plus the same sentence about the marker. It must NOT match the banner pattern `=== BRIEFING-ID: <32 hex> ===`, so no reader or hook can mistake it for a banner. The briefing goes on printing, as it does today.
 3. **One shared sentence.** The unlock sentence and the path come from one function in `core/compaction_marker.py`, used by the refusal message AND by these two lines, so the three messages cannot drift apart. That function does not exist as its own thing yet (the path and the wording live inside `refusal_message`); extracting it is a small change to Aria's module, hers to make or to agree.
 
+## What Aria's cold read changed (her letter 2026-11-30, five holes; the shared function is done as `090843dec`)
+
+1. **Let click's own exits through.** `click.exceptions.Exit` is a `RuntimeError`, so a wrapper that catches `Exception` would print "THE BRIEFING COULD NOT RUN" on a normal clean exit, on `click.Abort` and on `ClickException`. The wrapper names the whole click family and re-raises it untouched. Test: a briefing that exits normally prints no failure block.
+2. **Nothing quoted into a failure line may match the banner.** The line prints `<type>: <message>`, and a message can hold text that looks like `=== BRIEFING-ID: <32 hex> ===` (an echoed tool result, a pasted line). The clear would read that as the real banner. So anything quoted into a failure line has the banner pattern broken before it is printed, and a test feeds a message that holds a fake banner. This is the hole that would reopen the door through the guard itself.
+3. **A hang is not cured by this.** A database that blocks has no traceback to catch, and a timer inside the failing path is new work in a failing place, which the "must not" list forbids. The unlock sentence in the refusal is the answer to a hang. The falsifier below is corrected to say so.
+4. **Best effort on the way out.** If stdout itself is the broken thing (a closed pipe), the failure block cannot be written. The guard prints best-effort and never raises a second error out of the failure path.
+5. **The loud lines are tested against the clear.** One test feeds each loud line, verbatim, to `clear_if_loaded` as a tool result with the exact command and asserts it clears nothing. That is the structural proof that the lines can never match the banner.
+
+Also agreed: `--mini` speaks the same failure (a person typing the wrong form hears the same thing). The shared unlock sentence is `compaction_marker.unlock_sentence(marker_path)`, and the briefing's two lines and the refusal all call it.
+
 ## What it must not do
 
 - Clear, soften or bypass the marker in any way, or read a failure as a reason to open the door.
@@ -42,7 +52,7 @@ Status: draft, nothing built. Aria's trap, found in her read of my three go-live
 
 ## Falsifier, counted in failures
 
-The next time `divineos briefing` fails on either seat for any reason, the reader sees a named line on stdout saying what failed and how to unlock, with no reading of stderr needed. If a failure ever again ends in silence on stdout, the guard missed a path and I read where it escaped before anything else.
+The next time `divineos briefing` FAILS AND ENDS on either seat, for any reason, the reader sees a named line on stdout saying what failed and how to unlock, with no reading of stderr needed. A failure that ends is never silent on stdout. A HANG is not covered by this and is not claimed: it has no failure to print, and the refusal's unlock sentence is the answer to it. If a failure that ends ever again leaves stdout silent, the guard missed a path and I read where it escaped before anything else.
 
 ## Order
 
