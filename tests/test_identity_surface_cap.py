@@ -87,13 +87,14 @@ def _prose_panels(panels):
     return [p for p in panels if p.name == "surface"]
 
 
-def test_a_surface_with_four_shows_four_and_the_rest_are_named(monkeypatch):
-    spoke = [SurfaceResult.spoke(_TEXT, max_chunks=4)]
+def test_a_surface_with_four_shows_four_and_the_rest_are_named_with_its_name(monkeypatch):
+    spoke = [SurfaceResult.spoke(_TEXT, max_chunks=4, surface="identity_load")]
     monkeypatch.setattr(surface_bridge, "consult", lambda kw: (spoke, []))
     panels = panels_from_registry()
     assert len(_prose_panels(panels)) == 4
     degraded = [p for p in panels if p.name == "surfaces_degraded"]
-    assert degraded and "2 further chunk(s) held back" in degraded[0].content
+    # Norman: the line must say WHICH surface was cut (it used to read "a surface: ...", which hid the identity block)
+    assert degraded and "identity_load: 2 further chunk(s) held back" in degraded[0].content
 
 
 def test_a_surface_with_the_default_still_shows_two(monkeypatch):
@@ -118,6 +119,36 @@ def test_an_invalid_cap_is_reported_in_the_degraded_channel(monkeypatch):
     panels = panels_from_registry()
     degraded = [p for p in panels if p.name == "surfaces_degraded"]
     assert degraded and "MAX_CHUNKS" in degraded[0].content
+
+
+def test_a_declaration_above_the_ceiling_is_clamped_and_named(fake_surface):
+    """Wayne: valid alone would let a surface declare a thousand and become the wall the registry exists to prevent."""
+    from divineos.core.surface_bridge import MAX_DECLARED_CHUNKS
+
+    assert MAX_DECLARED_CHUNKS == 8
+    result = fake_surface("fake_cap_huge", MAX_CHUNKS=1000)
+    assert result.max_chunks == MAX_DECLARED_CHUNKS
+    assert "ceiling" in result.cap_problem
+
+
+def test_the_result_carries_the_surfaces_name(fake_surface):
+    assert fake_surface("fake_cap_named").surface == "fake_cap_named"
+
+
+def test_only_the_identity_surface_declares_a_cap_today():
+    """Meadows: the reinforcing loop is every surface asking for more. A second declaration should be a visible
+    decision in a diff, so this ratchet names the one that declares today and fails when another appears."""
+    import importlib
+
+    declaring = set()
+    for name in surface_bridge._SURFACES:
+        try:
+            mod = importlib.import_module(f"divineos.core.{name}")
+        except Exception:  # noqa: BLE001 - an unimportable surface cannot declare; the registry names those elsewhere
+            continue
+        if hasattr(mod, "MAX_CHUNKS"):
+            declaring.add(name)
+    assert declaring == {"identity_load"}
 
 
 # ---- the REAL identity document, found by the REAL loader -------------------------------------------

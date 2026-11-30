@@ -99,10 +99,21 @@ class SurfaceResult:
     # Set when the surface declared a cap that could not be used, so the bridge can name it and never read an invalid
     # declaration as "no cap" or "a cap of zero".
     cap_problem: str = ""
+    # Which surface spoke, so a held-back or refused line can say so (it used to read "a surface", which hid the
+    # identity block being cut for a day).
+    surface: str = ""
 
     @classmethod
-    def spoke(cls, text: str, max_chunks: int = 2, cap_problem: str = "") -> "SurfaceResult":
-        return cls(SurfaceState.SPOKE, text=text, max_chunks=max_chunks, cap_problem=cap_problem)
+    def spoke(
+        cls, text: str, max_chunks: int = 2, cap_problem: str = "", surface: str = ""
+    ) -> "SurfaceResult":
+        return cls(
+            SurfaceState.SPOKE,
+            text=text,
+            max_chunks=max_chunks,
+            cap_problem=cap_problem,
+            surface=surface,
+        )
 
     @classmethod
     def silent(cls) -> "SurfaceResult":
