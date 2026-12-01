@@ -66,6 +66,9 @@ _NON_GATING_HOOKS: frozenset[str] = frozenset(
         # be the first thing someone turned off. Declared here with that reason stated
         # (prereg-7a0691d3eb8c), not slipped into the unexamined baseline.
         "session-start-verify-room.sh",
+        # Runs at the start after a compaction and clears two small marker files. Read exit-by-exit
+        # 2026-12-01: it logs, deletes, and exits 0 on every path ("never blocks a start"); it cannot refuse.
+        "session-init-reset-at-compaction.sh",
         # Gives a spent bypass key back when the push it was spent on never landed. Every
         # exit is zero and its only output is one line when it refunds; a failure leaves
         # the key spent, because could-not-tell must never mint one. Read exit-by-exit

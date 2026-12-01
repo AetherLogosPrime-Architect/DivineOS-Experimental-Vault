@@ -68,6 +68,8 @@ code=$?
 if grep -qE '^(LETTER ARRIVED:|[A-Z]+.S BELL IS NOT LISTENING)' "$OUT"; then
   log "end: ring, exit 2"
   cat "$OUT" >&2
+  # Every blocking Stop gate attaches the shared retry scope: this exit blocks the stop, so the reply I just sent must not be re-posted.
+  cat "$REPO/.claude/hooks/_retry_scope.txt" >&2 2>/dev/null || true  # fail-soft: a missing shared file must not stop the wake itself
   [ -e "$ONCE" ] && touch "$USED"
   rm -f "$OUT"
   exit 2
@@ -75,6 +77,7 @@ fi
 if grep -qE '^DOORBELL (FAULT|NOT ARMED)' "$OUT"; then
   log "end: fault (bell exit ${code}), exit 2"
   cat "$OUT" >&2
+  cat "$REPO/.claude/hooks/_retry_scope.txt" >&2 2>/dev/null || true  # fail-soft: a missing shared file must not stop the fault from showing
   rm -f "$OUT"
   exit 2
 fi

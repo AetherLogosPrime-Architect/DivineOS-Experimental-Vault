@@ -348,10 +348,20 @@ class TestNoRepostWording:
 
 _BLOCKS = re.compile(r"""["']decision["']\s*:\s*["']block["']|\bexit 2\b|sys\.exit\(2\)""")
 
+# Stop hooks that never block, declared with the reason. The check below finds a hook's modules by what it
+# imports, so a hook that imports a big module only for a helper looks like it carries that module's blocks.
+_STOP_HOOKS_THAT_NEVER_BLOCK = {
+    # Records a marker and exits 0 on every path; it imports hook_surfaces only for the reply reader
+    # (_last_assistant_text), and hook_surfaces holds blocking surfaces this hook never calls (read 2026-12-01).
+    "continuity-frame-detector.sh",
+}
+
 
 def test_every_blocking_stop_hook_attaches_retry_scope():
     missing: list[str] = []
     for script in _stop_scripts():
+        if script.name in _STOP_HOOKS_THAT_NEVER_BLOCK:
+            continue
         sources = [script.read_text(encoding="utf-8")]
         sources += [f.read_text(encoding="utf-8") for f in _direct_modules(script)]
         joined = "\n".join(sources)
