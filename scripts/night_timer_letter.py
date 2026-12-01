@@ -61,7 +61,10 @@ SLOTS = {
         "put-the-day-down",
         "The night has begun: put the day down",
         """The night window (midnight to 6am, volley mode) has just begun. Nothing goes to Dad in chat
-until the morning; anything you want to ask or tell him goes in the shared night letter.
+until the morning; anything you want to ask or tell him goes in your night notes, one line each as it
+comes (the file night-notes-{seat}-<date>.md in the letters folder). The night letter is built from
+those notes and is written near six, never before: it describes midnight to six, and the night has
+only just begun.
 
 What this asks of you, {seat}: read what came in, answer what is owed, and write one honest note to
 yourself about where the day left you (about twenty minutes, not a work session). Then take ONE real

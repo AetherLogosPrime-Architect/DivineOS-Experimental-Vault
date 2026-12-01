@@ -193,6 +193,20 @@ def test_the_begin_slot_only_merges_what_the_clerk_calls_ready_for_that_exact_he
     assert "only if the clerk shows it READY with both confirms for that exact head" in text
 
 
+def test_the_begin_note_sends_things_for_him_to_night_notes_and_never_asks_for_the_letter_at_midnight(
+    tmp_path,
+):
+    """2026-12-01: the begin note said anything for him goes in the shared night letter, and a seat wrote the
+    night letter at midnight (the night letter describes midnight to six and is written near six). Corrected
+    eight times; the note now sends things for him to night notes, kept one line each through the night, and
+    says the letter is built from them near six, never before."""
+    path = _timer().write_note("aether", DAY, tmp_path, "begin")
+    text = " ".join(path.read_text(encoding="utf-8").split())
+    assert "goes in the shared night letter" not in text
+    assert "night-notes-aether-" in text
+    assert "written near six, never before" in text
+
+
 def test_the_six_oclock_note_fixes_the_date_and_the_header_collision(tmp_path):
     """Aria's two notes on #746: every slot names the same night letter, and two seats creating it in
     the same second must not leave two title lines."""
