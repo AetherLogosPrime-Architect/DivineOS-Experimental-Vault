@@ -44,6 +44,8 @@ def run_case(name, fname, body, kind):
     (repo / ".claude" / "hooks").mkdir(parents=True)
     shutil.copy(LIB, repo / ".claude" / "hooks" / "_lib.sh")
     real_src = Path(r"C:\DIVINE OS\DivineOS-Experimental\src")
+    # link-target-outside-tmp: a hand-run capture script (not a test) that records the OLD mirror's output; it links the
+    # old checkout's src read-only and removes the junction itself with rmdir (never the target) before it deletes the temp tree.
     subprocess.run(
         ["cmd", "/c", "mklink", "/J", str(repo / "src"), str(real_src)],
         check=True,

@@ -43,6 +43,9 @@ def _link_src(project: Path) -> None:
     """The shell resolves its python from the project it runs in, which accepts the importable divineos only when
     that project's own src is the one imported; point it at this checkout's src."""
     link = project / "src"
+    # link-target-outside-tmp: points at this checkout's own src, read-only for the test, because the hook under
+    # test accepts the importable divineos only when it is the project's own src; _unlink_src removes the link
+    # itself (never the target) before pytest's temp cleanup can walk it.
     if os.name == "nt":
         subprocess.run(
             ["cmd", "/c", "mklink", "/J", str(link), str(ROOT / "src")],
@@ -50,6 +53,8 @@ def _link_src(project: Path) -> None:
             capture_output=True,
         )
     else:
+        # link-target-outside-tmp: same link as above on a platform with symlinks; _unlink_src removes the link
+        # itself and never the target before pytest's temp cleanup can walk it.
         link.symlink_to(ROOT / "src", target_is_directory=True)
 
 
