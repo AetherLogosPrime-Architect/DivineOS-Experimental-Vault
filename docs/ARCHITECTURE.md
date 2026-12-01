@@ -37,6 +37,7 @@ src/divineos/
     hud_commands.py            hud, goal, plan, checkpoint, context-status
     journal_commands.py        journal save/list/search/link
     work_item_commands.py      work-item open/show/bypass — the build-flow front door
+    live_line_commands.py      live-line check — is a branch's work already running in my own tree
     directive_commands.py      directive management
     knowledge_health_commands.py  health, distill, migrate, backfill
     claim_commands.py          Claims engine and affect log
@@ -837,6 +838,7 @@ src/divineos/
     map_pointer.py             The two maps, named on arrival, so a squeezed memory lands on them without searching.
     memory_link_last_good.py   The memory link's last good result, kept so a late lookup is never silence.
     os_file_lock.py            One writer at a time on a small file, by the operating system's own lock.
+    live_line.py               The live-line check: are a branch's changes already running in the author's own tree?
 
   analysis/
     _session_types.py          Session analysis type definitions
