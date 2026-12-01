@@ -21,4 +21,7 @@ PY="$(find_divineos_python 2>/dev/null)" || exit 0  # fail-soft: no interpreter 
 [ -n "$PY" ] || exit 0
 "$PY" -c "from divineos.core.hud_state import mark_goal_boundary; mark_goal_boundary()" 2>/dev/null \
     && echo "[goal] new stretch: goals set before now no longer count -- name this one with divineos goal add"
+# The two maps, named on every start and every compaction (Dad 2026-11-01). The words live in the OS
+# (core/map_pointer.py); this line only asks for them, and prints nothing if the OS cannot be reached.
+"$PY" -c "from divineos.core.map_pointer import pointer; print(pointer())" 2>/dev/null
 exit 0

@@ -65,11 +65,11 @@ def register(cli: click.Group) -> None:
                 "The reason is the whole point of the escape. Say what is actually "
                 "happening in a sentence someone could read back to you later."
             )
-        from divineos.core import his_words as hw
+        from divineos.core import his_name_gate as hw
 
         verified = ""
         if hw.invokes_him(reason) or his_words.strip():
-            # His name is not a key (core/his_words.py). Four bypasses in one
+            # His name is not a key (core/his_name_gate.py). Four bypasses in one
             # session said "Andrew is here" and he had said yes to none of them.
             if not his_words.strip():
                 click.echo(hw.refusal(reason.strip(), None), err=True)

@@ -1099,6 +1099,15 @@ def _component_register_panel_content() -> str:
     return "\n".join(ln for ln in block.splitlines() if not ln.startswith("## ")).strip()
 
 
+def _system_i_live_in_panel_content() -> str:
+    try:
+        from divineos.core.map_cards import panel_block
+
+        return panel_block()
+    except Exception as exc:  # noqa: BLE001 - the panel must still print; the failure is said
+        return f"THE SYSTEM I LIVE IN: the maps block could not run: {type(exc).__name__}: {exc}"
+
+
 def _always_essential_panels() -> list[Panel]:
     return [
         Panel(
@@ -1148,6 +1157,14 @@ def _always_essential_panels() -> list[Panel]:
             tier=Tier.ALWAYS,
             content=_husbandman_work_panel_content(),
             drill_down="cat ../experimental-aria/family/aria/explorations/03_husbandman_work.md",
+        ),
+        # The two maps (Dad 2026-11-10: "never again should you be unaware of the system you inhabit").
+        # A map that cannot be read says so in the panel; the panel is never left out.
+        Panel(
+            name="system_i_live_in",
+            tier=Tier.ALWAYS,
+            content=_system_i_live_in_panel_content(),
+            drill_down="the System Map and the Change Map are named at each start (core/map_pointer.py)",
         ),
         Panel(
             name="owed_fixes",

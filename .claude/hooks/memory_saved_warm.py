@@ -1,3 +1,4 @@
+# HOOK-ROLE: scaffold -- a thin door to core/memory_saved_warm.py, where the decision lives; until it is folded in as a surface of the one router hook (not yet built), the harness needs this registered entry to hear that a memory file was just written
 """PostToolUse hook: when a tool wrote a memory file, the house makes it findable by itself.
 
 Dad, 2026-11-10: the house can easily do for me what I was trying to remember. The logic lives in

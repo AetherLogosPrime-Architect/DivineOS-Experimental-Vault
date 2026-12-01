@@ -23,9 +23,9 @@ Live, and running every turn through the memory link:
 - Composite scoring, per-source threshold curves, recency decay, tier
   weighting, topic synthesis (``composite_score``, ``compute_threshold``,
   ``recency_multiplier``, ``tier_weight``, ``synthesize_topic``)
-- The five source loaders (``_load_corrections``, ``_load_knowledge``,
-  ``_load_wall``, ``_load_exploration``, ``_load_letters``) read the real
-  stores
+- The source loaders (``_load_corrections``, ``_load_knowledge``,
+  ``_load_wall``, ``_load_exploration`` and the others below) read the real
+  stores; letters are matched by passage in ``letter_passages``, not loaded here
 - The embedder (``_embed_topic``) encodes the query with ``light_embedder``,
   the same model as the vector drawer, and ``warm()`` fills the drawer
 - Install seam: ``install()`` binds ``retrieve_v1`` via
@@ -58,6 +58,7 @@ import re
 import time
 from dataclasses import dataclass
 from pathlib import Path
+from collections.abc import Callable
 from typing import Any
 
 from divineos.core.memory_linkage import (
@@ -97,6 +98,17 @@ _SOURCE_THRESHOLDS: dict[str, dict[str, Any]] = {
     # edit. Raising it hides nothing -- UNSURE still shows the guesses -- it
     # only stops calling weak matches sure.
     "worklist": {"target_k": 2, "floor": 0.45, "steepness": 0.0},
+    # Moments that changed the relationship and notes about who he is (2026-10-25). One, rarely,
+    # never a wall (Dad: noise is pointless). The floor is a starting value; it is set by the
+    # hand-written pairs that must match, not by feel, and moved only by them.
+    "moment": {"target_k": 1, "floor": 0.35, "steepness": 0.0},
+    # The two maps (System Map, Change Map), one card per system and per change (2026-11-10, Dad: "never
+    # again should you be unaware of the system you inhabit"). One card at most and a high floor: about
+    # 960 cards join about 6,800 items, so a low floor would be noise; raised or dropped by the live
+    # messages, not by feel.
+    # "cap" is a hard ceiling on how many of this lane's items one answer may carry (live use: four of
+    # five slots were map cards on a real sentence).
+    "map": {"target_k": 1, "floor": 0.45, "steepness": 0.0, "cap": 1},
     # The folders we write in (dreams, evenings, mantras, adventures). Starts where letters sit; the
     # arrival exam on both seats moves it, and only it (a fresh floor set by feel is the thing to avoid).
     "writing": {"target_k": 1, "floor": 0.40, "steepness": 0.30},
@@ -186,6 +198,79 @@ def composite_score(
         + recency_multiplier(recency_days) * 0.10
         + max(0.0, min(1.0, importance_score)) * 0.15
     )
+
+
+# --------------------------------------------------------------------
+# One slot per sentence (2026-11-19)
+# --------------------------------------------------------------------
+
+# Under this many characters two equal strings are too generic to be called the same sentence.
+_SAME_TEXT_MIN_CHARS = 40
+
+# Which shelf keeps the slot when two shelves hold the same sentence: the correction carries his
+# words, then the wall and knowledge, and the worklist is a mirror of the corrections.
+_SAME_TEXT_PREFERENCE = {"correction": 0, "wall": 1, "knowledge": 2, "worklist": 3}
+
+# A leading "Dad 2026-11-06 morning, verbatim:" / "Andrew 2026-08-11:" label, which differs between
+# the shelves while the words after it are the same.
+_SAME_TEXT_LABEL = re.compile(r"^(?:andrew|dad)\b[^:'\"\n]{0,60}:\s*", re.IGNORECASE)
+
+# How many slots the last retrieval gave back because the same sentence sat on two shelves.
+LAST_COLLAPSED = 0
+
+
+def same_text_key(content: str) -> str:
+    """The whole text, lower-cased, whitespace collapsed, a leading Dad/Andrew label removed.
+
+    The WHOLE text, not a prefix: two different items that merely open alike keep different keys,
+    which is the case a prefix rule would wrongly merge (Aria, 2026-11-19).
+    """
+    text = _SAME_TEXT_LABEL.sub("", content.strip(), count=1)
+    return " ".join(text.lower().split())
+
+
+def collapse_same_text(entries: Any, key_of: Any, source_of: Any) -> tuple[list[Any], int]:
+    """Keep one entry per sentence, in the order of first appearance, and count what collapsed.
+
+    ``entries`` arrive best-first. Where two share a key the one from the shelf that carries his
+    words wins the slot, whichever came first. A key shorter than ``_SAME_TEXT_MIN_CHARS`` is
+    never collapsed.
+    """
+    kept: list[Any] = []
+    slot: dict[str, int] = {}
+    collapsed = 0
+    for entry in entries:
+        key = key_of(entry)
+        if len(key) < _SAME_TEXT_MIN_CHARS:
+            kept.append(entry)
+            continue
+        if key not in slot:
+            slot[key] = len(kept)
+            kept.append(entry)
+            continue
+        collapsed += 1
+        i = slot[key]
+        if _SAME_TEXT_PREFERENCE.get(source_of(entry), 9) < _SAME_TEXT_PREFERENCE.get(
+            source_of(kept[i]), 9
+        ):
+            kept[i] = entry
+    return kept, collapsed
+
+
+def collapse_payloads(
+    candidates: list[MemoryLinkagePayload], keys: dict[tuple[str, str], str]
+) -> list[MemoryLinkagePayload]:
+    """``collapse_same_text`` over retrieval candidates; records how many collapsed.
+
+    ``keys`` maps (source, id) to the key of the item's RAW text. The payload's own content is
+    already shaped (a worklist row becomes a snippet ending in an ellipsis), so two copies of one
+    sentence would look different by then; the real-data measurement of 59 twins was on raw text.
+    """
+    global LAST_COLLAPSED
+    kept, LAST_COLLAPSED = collapse_same_text(
+        candidates, lambda p: keys.get((p.source, p.id), ""), lambda p: p.source
+    )
+    return kept
 
 
 # --------------------------------------------------------------------
@@ -376,11 +461,18 @@ def synthesize_topic(prompt: str, recent_context: str | None) -> str:
 
 
 # --------------------------------------------------------------------
-# Source loading + embedding (live; the stub note here was corrected 2026-10-07)
+# Source loading + embedding (STUBBED — next-turn work)
 # --------------------------------------------------------------------
 
 
 _EMBEDDING_CACHE: dict[MemoryLinkageSource, list[_CachedItem]] = {}
+
+
+def _calm_or_same(text: str) -> str:
+    """His calm version of a hard line when he has given one (his_words_door.softened), else the text unchanged."""
+    from divineos.core.his_words_door import softened
+
+    return softened(text) or text
 
 
 def _load_corrections() -> list[_CachedItem]:
@@ -402,15 +494,39 @@ def _load_corrections() -> list[_CachedItem]:
         raw = corrections_with_status()
     except Exception:  # noqa: BLE001 - observability boundary
         return []
+    from divineos.core.correction_marker import is_machine_origin_prompt
+
+    try:
+        on_the_shelf = _shelf_skipper("corrections")
+    except Exception:  # noqa: BLE001 - an unreadable shelf is not a clear shelf: this lane stays silent
+        return []
     items: list[_CachedItem] = []
+    prepared: list[tuple[int, dict, str, str]] = []
     for idx, entry in enumerate(raw):
         text = str(entry.get("text", "")).strip()
         if not text:
             continue
+        # A gate's own diagnostic filed as if he had said it (212 of 895 rows on 2026-11-19, one line 98
+        # times). The file is append-only and keeps them; the shelf is for what cost him something to say.
+        if is_machine_origin_prompt(text):
+            continue
+        # Dad, 2026-11-16: every hard thing he said in anger he has also said calmly. Where he has given the calm
+        # version, that is what is embedded and shown; the raw record is untouched.
+        prepared.append((idx, entry, text, _calm_or_same(text)))
+    # The shelf check below compares each row's vector to his held rows', so the vectors must be REAL now, not
+    # placeholders to be swapped in later: one batch, never one by one (walk-c2495c5b78a4).
+    vectors = _vectors_now([shown for _i, _e, _t, shown in prepared])
+    for (idx, entry, text, shown), embedding in zip(prepared, vectors):
         timestamp = float(entry.get("timestamp", 0.0))
-        embedding = _embed_text_impl(text)
         if embedding is None:
             continue
+        # HIS SHELF (Dad, 2026-11-19: whatever shows me his hurt words has to stop): a row he has held, or
+        # that waits on his word to be held, and its near copies, never load. Checked against the raw words
+        # as text and the shown version by meaning. The log and the tracker are different stores, so a row
+        # held in the tracker still sat in this log.
+        if on_the_shelf(text, shown, embedding):
+            continue
+        text = shown
         title = text[:60] + ("..." if len(text) > 60 else "")
         items.append(
             _CachedItem(
@@ -442,14 +558,30 @@ def _load_worklist() -> list[_CachedItem]:
         raw = list_open()
     except Exception:  # noqa: BLE001 - observability boundary, as the loaders above
         return []
+    try:
+        on_the_shelf = _shelf_skipper("worklist")
+    except Exception:  # noqa: BLE001 - an unreadable shelf is not a clear shelf: this lane stays silent
+        return []
     items: list[_CachedItem] = []
+    prepared_rows: list[tuple[dict, str, str]] = []
     for row in raw:
         text = str(row.get("text") or "").strip()
         if not text:
             continue
-        embedding = _embed_text_impl(text)
+        shown = _calm_or_same(
+            text
+        )  # his calm version where he has given one (2026-11-16); the record is untouched
+        prepared_rows.append((row, text, shown))
+    # Real vectors in one batch, because the shelf check below compares them (walk-c2495c5b78a4).
+    row_vectors = _vectors_now([shown for _r, _t, shown in prepared_rows])
+    for (row, text, shown), embedding in zip(prepared_rows, row_vectors):
         if embedding is None:
             continue
+        # A row proposed for his shelf stays OPEN until he types `hold <id>`, so it is in this list; the
+        # shelf check keeps it from reaching me meanwhile (Dad, 2026-11-19).
+        if on_the_shelf(text, shown, embedding):
+            continue
+        text = shown
         items.append(
             _CachedItem(
                 id=f"worklist-{row['id']}",
@@ -466,6 +598,382 @@ def _load_worklist() -> list[_CachedItem]:
     return items
 
 
+def _load_maps() -> list[_CachedItem]:
+    """The two maps as cards: one per system, one per change (2026-11-10).
+
+    The maps lived only inside two artifact pages, so I was unaware of the system I live in until Dad
+    pointed at them. ``scripts/extract_map_data.py`` writes their data to files; ``core/map_cards`` makes
+    the cards. A map file that cannot be read is recorded in the lane state, never read as an empty map.
+    """
+    from divineos.core import map_cards
+
+    cards: list[map_cards.Card] = []
+    try:
+        cards += map_cards.system_cards(map_cards.load_system())
+        cards += map_cards.change_cards(map_cards.load_change())
+    except map_cards.MapUnreadable as exc:
+        _LANE_STATE["map_error"] = str(exc)
+    items: list[_CachedItem] = []
+    for card in cards:
+        embedding = _embed_text_impl(card.text)
+        if embedding is None:
+            continue
+        items.append(
+            _CachedItem(
+                id=card.id,
+                source="map",
+                tier="topic",
+                title=card.title,
+                content=card.text,
+                path="",
+                filed_at_unix=0.0,
+                importance_score=0.3,
+                embedding=embedding,
+            )
+        )
+    return items
+
+
+def _load_moments() -> list[_CachedItem]:
+    """Moments I MARKED, on purpose, as ones to bring back (2026-10-25).
+
+    ``shared_history`` (written by ``divineos user-moment``) sat in the store with no lane
+    reading it. The lane reads only rows with ``surface = 1``: opt-in at filing or by marking,
+    never every row minus what a word net catches (Aletheia, 2026-10-25: the net guarded 3 of
+    14 ordinary ways of speaking about loss, so the guard was a promise about filing, kept by
+    minds that slip). ``relationship_notes`` are not moments and are not read here; the
+    lessons shelf already finds his words by meaning. The users table is keyed by NAME and a
+    real machine has several, so rows are never filtered by user.
+    """
+    try:
+        from divineos.core import user_model
+
+        user_model.init_user_model_table()
+        conn = user_model._get_connection()
+        try:
+            moments = conn.execute(
+                "SELECT moment_id, description, significance, occurred_at FROM shared_history "
+                "WHERE surface = 1"
+            ).fetchall()
+        finally:
+            conn.close()
+    except Exception:  # noqa: BLE001 - observability boundary, as the loaders above
+        return []
+    items: list[_CachedItem] = []
+    rows = [(mid, f"{desc} {sig}".strip(), ts) for mid, desc, sig, ts in moments]
+    try:
+        held = _held_grief()
+    except Exception:  # noqa: BLE001 - an unreadable shelf is not a clear shelf: this lane stays silent
+        return []
+    floor = _SOURCE_THRESHOLDS["moment"]["floor"]
+    # Held rows with no stored vector still get the same-text check below; only nearness cannot
+    # be checked for them here, and the compose hook may not compute. The count is written where
+    # `linkage status` shows it, so a shelf that has outgrown the drawer is loud (Kahneman, walk).
+    _LANE_STATE["held_unvectored"] = sum(1 for _h, hv in held if hv is None)
+    for row_id, text, ts in rows:
+        if _is_his_grief(text) or any(h in text or text in h for h, _v in held):
+            continue
+        chunk_list = moment_chunks(text)
+        # Real vectors in one batch: each chunk is compared to the held rows below (the guard), so it cannot wait
+        # for the deferred swap (walk-c2495c5b78a4).
+        embedded = list(zip(chunk_list, _vectors_now(chunk_list)))
+        # ONE grief-near sentence takes the whole moment out: every item below carries the whole
+        # moment as its content, so keeping the other sentences would hand the near one back.
+        if any(
+            emb is not None and hv is not None and _cosine(emb, hv) >= floor
+            for _chunk, emb in embedded
+            for _h, hv in held
+        ):
+            continue
+        for n, (chunk, embedding) in enumerate(embedded):
+            if embedding is None:
+                continue
+            items.append(
+                _CachedItem(
+                    id=f"moment-{row_id}-{n}",
+                    source="moment",
+                    tier="constraint",
+                    title=chunk[:60] + ("..." if len(chunk) > 60 else ""),
+                    content=text,
+                    path="",
+                    filed_at_unix=float(ts or 0.0),
+                    importance_score=0.5,
+                    embedding=embedding,
+                )
+            )
+    return items
+
+
+# HIS GRIEF IS KEPT, NEVER SURFACED (Dad, 2026-09-26, on the work list: kept on its own shelf,
+# "never surfaced as a task, a rule, or a reason"). This lane hands me stored text back as a
+# reason to act, so a row that names his grief or loss must never be loaded. It fails closed:
+# a category or a phrase that merely sounds like grief is also skipped, because a missed
+# moment costs one reminder and a surfaced grief costs him the one place it was safe
+# (Aether, #719). The words are a lexical net, not a classifier; the real guarantee is that
+# grief is filed on its own shelf and not in these tables.
+# Widened 2026-10-25 toward the twelve ways Aletheia's test found it missing (funeral, passed,
+# anniversary of losing, hospice, buried, "she's gone", lost a friend, cancer took, voicemail to
+# hear her, rest in peace, still miss her) and depression. This is the SECOND line, at marking
+# time; the first is that nothing unmarked is ever read.
+_GRIEF = re.compile(
+    r"\b(grie[fv]\w*|mourn\w*|bereave\w*|bereft|funeral\w*|hospice|buried|burial|cemetery|"
+    r"passed (?:away|on)|since (?:he|she|they|\w+) passed|passing of|"
+    r"anniversary of (?:losing|his|her|their)|rest in peace|\brip\b|"
+    r"(?:he|she|they|\w+)'?s gone|is gone and|(?:lost|losing) (?:a|my|his|her|our|the)\b[^.]{0,30}"
+    r"(?:child|son|daughter|children|friend|mother|father|mom|dad|wife|husband|brother|sister|"
+    r"him|her|them)|"
+    r"(?:the )?(?:cancer|illness|accident|overdose) (?:took|killed)|"
+    r"(?:still )?miss(?:ing)? (?:her|him|them)\b|"
+    # Aether's sample sentences that slipped through the first net (#719): "we lost her in March",
+    # "I miss my dad", "when grandma passed". A relation word with miss/passed, and lost + a pronoun.
+    r"(?:lost|losing) (?:her|him|them)\b|"
+    r"(?:still )?miss(?:ing)? (?:my|his|her|our|their) (?:mom|dad|mother|father|grand\w+|brother|"
+    r"sister|wife|husband|son|daughter|friend|uncle|aunt)\b|"
+    r"(?:mom|dad|mother|father|grand\w+|brother|sister|wife|husband|son|daughter|friend|uncle|"
+    r"aunt) passed\b|"
+    r"voicemail just to hear|"
+    r"stop(?:ped)? dying|children (?:to )?stop dying|died|death of|depress\w*|suicid\w*)\b",
+    re.I,
+)
+
+
+def _is_his_grief(text: str) -> bool:
+    return _GRIEF.search(text or "") is not None
+
+
+def _held_grief() -> list[tuple[str, Any]]:
+    """(text, vector) for every row on his grief shelf: HELD in his corrections store, and the
+    rows I have proposed for it that await his word (Aether, #719). A moment or note that is
+    the same as, or within this lane's own floor of, one of them is never loaded. Skipping too
+    much only makes the lane quieter; missing one hands his grief back to him as a reason. A
+    shelf that cannot be read is not a clear shelf, so an unreadable one raises here and the
+    caller keeps THIS lane silent (the other lanes are unaffected).
+
+    A row with no stored vector is KEPT with ``None`` for its vector (Aether, #719): it used to
+    be dropped here, which silently took it out of the same-text check too. The callers still
+    run the same-text check on it and skip only the nearness check they cannot do without a
+    vector; ``mark_moment`` computes the vector itself and refuses when it cannot."""
+    from divineos.core import andrew_correction_tracker as tracker
+
+    texts: list[str] = []
+    for row in tracker.list_held() + tracker.list_proposed_holds():
+        text = str(row.get("text") or "").strip()
+        if text:
+            texts.append(text)
+    # Real vectors, in one batch: these are what other rows are compared to, so a placeholder here would make every
+    # comparison answer "not near" (walk-c2495c5b78a4).
+    return list(zip(texts, _vectors_now(texts)))
+
+
+_SHELF_CONTAINS_MIN = 30
+# MEASURED, not borrowed (2026-11-19, the first real run): with the moment lane's floor (about 0.40) the skip
+# kept 540 of 684 correction rows and 55 of 61 worklist rows out, because long rows that all begin "Dad ...,
+# verbatim:" sit near each other. On the real store, 896 log rows against 10 shelf rows: the shelf rows'
+# own copies score 0.90 or more, and every other row scores 0.70 or less (highest 0.699). The bar sits inside
+# that gap: it keeps out a strong paraphrase of a shelf row and nothing that merely shares a night or a topic.
+_SHELF_NEAR_FLOOR = 0.75
+
+
+def _shelf_skipper(lane: str) -> Callable[[str, str, Any], bool]:
+    """A test for one loader: is this row on his held shelf, or the same as or near one?
+
+    Dad, 2026-11-19, through Aria: whatever shows me his hurt words has to stop. The moment lane already
+    refuses rows on his HELD shelf and rows proposed for it; the corrections lane (the whole log of his
+    messages, closed rows included) and the worklist lane (OPEN rows, and a proposed row stays open
+    until he types `hold <id>`) had no such check, so a row on the shelf still reached me through them.
+    The same two checks the moment lane makes, and the same rule: a row is skipped, never judged. Only
+    rows he or Aria have put on the shelf, and their near copies, go; the shelf is his call.
+
+    Same text, or contained in the other when the SHORTER of the two is at least 30 characters (a short
+    held row must not swallow every row that contains it); or within the moment lane's floor by meaning.
+    The same-text check runs on BOTH the raw row and the version that will be shown (the shelf holds the
+    raw words), and the meaning check runs on the shown version's embedding, which the loader makes
+    anyway: the angry version of a line is never embedded (test_the_link_shows_his_calm_version).
+    The number skipped is written to the lane state for `linkage status`, so a quiet lane never reads as
+    an empty one. Raises if the shelf cannot be read: an unreadable shelf is not a clear shelf, and the
+    caller keeps this lane silent (walk-d671f1fa7278).
+    """
+    held = _held_grief()
+    floor = _SHELF_NEAR_FLOOR
+    _LANE_STATE[f"{lane}_skipped_for_shelf"] = 0
+
+    def same_as(held_text: str, text: str) -> bool:
+        shorter = min(len(held_text), len(text))
+        return text == held_text or (
+            shorter >= _SHELF_CONTAINS_MIN and (held_text in text or text in held_text)
+        )
+
+    def skip(raw_text: str, shown_text: str, shown_embedding: Any) -> bool:
+        for held_text, held_vec in held:
+            near = (
+                shown_embedding is not None
+                and held_vec is not None
+                and _cosine(shown_embedding, held_vec) >= floor
+            )
+            if same_as(held_text, raw_text) or same_as(held_text, shown_text) or near:
+                _LANE_STATE[f"{lane}_skipped_for_shelf"] += 1
+                return True
+        return False
+
+    return skip
+
+
+def _without_his_shelf(rows: list[dict], reader: str) -> list[dict]:
+    """His open rows minus the ones on his shelf, for the readers that skip the lanes.
+
+    The state block that prints "his corrections for this" at every tool call, and the newest-correction
+    slot, read the open list directly (find_in_worklist, newest_in_worklist), not through the lane loader,
+    so a row proposed for the shelf (still OPEN until he types `hold <id>`) kept showing there (seen live,
+    2026-11-19, right after the first ten proposals). Same-text only: these rows ARE the tracker's rows.
+    Raises if the shelf cannot be read, and each caller already reports that as could-not-look or no slot.
+    """
+    on_the_shelf = _shelf_skipper(reader)
+    return [
+        r
+        for r in rows
+        if not on_the_shelf(str(r.get("text") or ""), str(r.get("text") or ""), None)
+    ]
+
+
+def moment_chunks(text: str) -> list[str]:
+    """One subject per chunk. Measured 2026-10-25 on six hand-written pairs: a whole moment
+    embedded as one vector found 2 of 6 (the subjects dilute each other); one sentence per
+    vector found 4 of 6 at a floor of 0.40 and 5 of 6 at 0.35, with ordinary messages never
+    above 0.25. The item carries the whole moment as its content, only the key is a chunk."""
+    parts = [p.strip() for p in re.split(r"(?<=[.!?])\s+", text.strip()) if p.strip()]
+    return parts or ([text.strip()] if text.strip() else [])
+
+
+@dataclass(frozen=True)
+class MarkResult:
+    ok: bool
+    reason: str = ""
+
+
+def mark_moment(moment_id: str) -> MarkResult:
+    """Mark a moment as one to bring back: the one deliberate act that lets the lane read it.
+
+    Aletheia's turned-round guard: the lane reads only marked rows, and the old guards run ONCE,
+    here, at the moment of intent. Refused, with the reason, when the text trips the grief net,
+    sits on or near his HELD shelf, or the shelf cannot be read (an unreadable shelf is not a
+    clear one)."""
+    from divineos.core import user_model
+
+    user_model.init_user_model_table()
+    conn = user_model._get_connection()
+    try:
+        row = conn.execute(
+            "SELECT description, significance FROM shared_history WHERE moment_id = ?",
+            (moment_id,),
+        ).fetchone()
+    finally:
+        conn.close()
+    if row is None:
+        return MarkResult(False, f"no such moment: {moment_id}")
+    text = f"{row[0]} {row[1]}".strip()
+    if _is_his_grief(text):
+        return _refuse(
+            moment_id,
+            "grief-net",
+            "it reads as grief or loss, which is kept on his shelf and never surfaced",
+        )
+    try:
+        held = _held_grief()
+    except Exception:  # noqa: BLE001 - an unreadable shelf is not a clear shelf
+        return _refuse(
+            moment_id, "shelf-unreadable", "his grief shelf could not be read, so nothing is marked"
+        )
+    floor = _SOURCE_THRESHOLDS["moment"]["floor"]
+    if any(h in text or text in h for h, _v in held):
+        return _refuse(moment_id, "held-shelf-same", "it is the same as a row on his held shelf")
+    if held:
+        # The nearness check COMPUTES its vectors here. Marking is a deliberate act at a command
+        # line, not the compose hook, so it can afford to; the drawer lookup used before returned
+        # None for a moment filed a minute ago and the check was skipped while the mark went
+        # through (Aether, #719). If a comparison cannot be made, nothing is marked.
+        from divineos.core import light_embedder
+
+        try:
+            # Sentence by sentence, as the lane itself reads it: one vector for a whole
+            # multi-sentence moment dilutes a single grief-near sentence (measured 2026-10-25:
+            # whole moments found 2 of 6, sentences 4 of 6), and the lane hands back the WHOLE
+            # moment through any one clean sentence.
+            held_vecs = [light_embedder.encode(h) for h, _v in held]
+            near = any(
+                _cosine(light_embedder.encode(chunk), hv) >= floor
+                for chunk in moment_chunks(text)
+                for hv in held_vecs
+            )
+        except Exception:  # noqa: BLE001 - a comparison that could not be made is not a clear one
+            return _refuse(
+                moment_id,
+                "shelf-not-compared",
+                "it could not be compared with his grief shelf (the embedder did not run), so nothing is marked",
+            )
+        if near:
+            return _refuse(moment_id, "held-shelf-near", "it sits near a row on his held shelf")
+    # The trail is written BEFORE the mark, so if it cannot be written nothing is marked: the
+    # safe direction. The flag changes in place, so the ledger is where its history lives.
+    _trail("MOMENT_LANE_MARKED", moment_id)
+    _set_surface(moment_id, 1)
+    return MarkResult(True)
+
+
+def unmark_moment(moment_id: str) -> bool:
+    """Take a moment out of the lane at once. Surfacing is reversible: whoever filed a hard day
+    can change their mind about it. The unmark is done first and the trail written after, so a
+    trail that cannot be written never stops a moment coming out of the lane. False, with no
+    trail written, when there is no such moment (Aether, #719: a typo'd id was told it worked)."""
+    if not _set_surface(moment_id, 0):
+        return False
+    _trail("MOMENT_LANE_UNMARKED", moment_id)
+    return True
+
+
+_REFUSED = "MOMENT_LANE_MARK_REFUSED"
+
+
+def _trail(kind: str, moment_id: str, why: str = "") -> None:
+    """One ledger event per mark, unmark and refusal: the id and the KIND of reason, never the
+    moment's words. Echoing a row's text into a log is surfacing it (walk-5fa33c17ed13, Watts)."""
+    from divineos.core.ledger import log_event
+
+    payload = {"moment_id": moment_id}
+    if why:
+        payload["kind"] = why
+    log_event(kind, "system", payload)
+
+
+def _refuse(moment_id: str, kind: str, message: str) -> MarkResult:
+    _trail(_REFUSED, moment_id, kind)
+    return MarkResult(False, message)
+
+
+def second_line_refusals() -> int:
+    """How many times the second line has refused a mark. A count that is always zero cannot be
+    told from a net that never fires, so this is shown beside the drawer's state (Beer, walk-
+    5fa33c17ed13); a nonzero count means somebody tried to mark something that reads as loss."""
+    from divineos.core.ledger import get_events
+
+    return len(get_events(limit=10000, event_type=_REFUSED, order="desc"))
+
+
+def _set_surface(moment_id: str, value: int) -> int:
+    """Set the mark; returns how many rows changed, so a typo'd id is not told it worked."""
+    from divineos.core import user_model
+
+    user_model.init_user_model_table()
+    conn = user_model._get_connection()
+    try:
+        changed = conn.execute(
+            "UPDATE shared_history SET surface = ? WHERE moment_id = ?", (value, moment_id)
+        ).rowcount
+        conn.commit()
+    finally:
+        conn.close()
+    return changed
+
+
 def newest_in_worklist() -> tuple[int, str] | None:
     """His most recently filed open correction, as (id, text), or None.
 
@@ -477,7 +985,7 @@ def newest_in_worklist() -> tuple[int, str] | None:
     try:
         from divineos.core.andrew_correction_tracker import list_open
 
-        rows = list_open()
+        rows = _without_his_shelf(list_open(), "newest")
     except Exception:  # noqa: BLE001 - no newest is reported as no slot, the search says the rest
         return None
     if not rows:
@@ -509,7 +1017,7 @@ def find_in_worklist(query: str, k: int = 2) -> tuple[str, list[tuple[int, str, 
         from divineos.core import light_embedder
         from divineos.core.andrew_correction_tracker import list_open
 
-        rows = list_open()
+        rows = _without_his_shelf(list_open(), "search")
     except Exception:  # noqa: BLE001 - reported as could-not-look, never as silence
         return "could-not-look", []
     if not rows:
@@ -586,6 +1094,34 @@ def knowledge_importance(
     return max(0.1, min(1.0, base))
 
 
+# HIS WARM WORDS ARE NOT A CLAIM, SO THEY CANNOT CLIMB THE MATURITY LADDER (Dad 2026-11-17, Aria's finding).
+# A note that he laughed at the pizza night is RAW and he does not say it again to confirm it, so it sat at 0.30
+# forever while his hurt, said many times, reached 0.76-0.96 (Aria's seat). The scale rewarded repeated pain and
+# had no way to reward a warm thing said once. The floor is the top of what his hurt reaches, so a warm note is
+# never ranked below his worst hour on this field. It is a DECISION, not a measurement, and it is his to change.
+WARM_IMPORTANCE_FLOOR = 0.96
+
+
+def warm_importance_floor(
+    tags_text: str | None, source: str | None, source_entity: str | None
+) -> float:
+    """WARM_IMPORTANCE_FLOOR for a note tagged dad-love that is his own STATED words, else 0.0.
+
+    Reads stored fields, never the words of the note. The tag alone is not enough (anyone can write a tag): the
+    note must also be his STATED words, so it needs both. A missing, empty or malformed tags cell is no floor and
+    never an error.
+    """
+    if source != "STATED" or source_entity != "andrew":
+        return 0.0
+    try:
+        tags = json.loads(tags_text or "[]")
+    except (TypeError, ValueError):
+        return 0.0
+    if isinstance(tags, list) and "dad-love" in tags:
+        return WARM_IMPORTANCE_FLOOR
+    return 0.0
+
+
 def _load_knowledge() -> list[_CachedItem]:
     """Load knowledge-store entries.
 
@@ -608,7 +1144,7 @@ def _load_knowledge() -> list[_CachedItem]:
         rows = conn.execute(
             "SELECT knowledge_id, knowledge_type, content, created_at, "
             "embedding, embedding_model, maturity, corroboration_count, "
-            "contradiction_count "
+            "contradiction_count, tags, source, source_entity "
             "FROM knowledge WHERE superseded_by IS NULL"
         ).fetchall()
     except Exception:  # noqa: BLE001 - observability boundary
@@ -618,9 +1154,20 @@ def _load_knowledge() -> list[_CachedItem]:
     import numpy as np
 
     for row in rows:
-        knowledge_id, ktype, content, created_at, stored_emb, emb_model, maturity, corro, contra = (
-            row
-        )
+        (
+            knowledge_id,
+            ktype,
+            content,
+            created_at,
+            stored_emb,
+            emb_model,
+            maturity,
+            corro,
+            contra,
+            tags_text,
+            source,
+            source_entity,
+        ) = row
         content = (content or "").strip()
         if not content:
             continue
@@ -650,7 +1197,10 @@ def _load_knowledge() -> list[_CachedItem]:
                 content=content,
                 path="",
                 filed_at_unix=float(created_at or 0.0),
-                importance_score=knowledge_importance(maturity, corro, contra),
+                importance_score=max(
+                    knowledge_importance(maturity, corro, contra),
+                    warm_importance_floor(tags_text, source, source_entity),
+                ),
                 embedding=embedding,
             )
         )
@@ -820,6 +1370,30 @@ def _load_wall() -> list[_CachedItem]:
     return items
 
 
+_EXPLORATION_HEAD_CHARS = 2000
+# The running checkout first. The old tuple put Aria's checkout ahead of mine,
+# so the first-found exploration folder was hers. Kept after it for letters,
+# which live in both and are shared by design (32a3ec50's ordering).
+_REPOSITORY_ROOT = Path(__file__).resolve().parents[3]
+_PROJECT_ROOTS = tuple(
+    dict.fromkeys(
+        (
+            _REPOSITORY_ROOT,
+            Path("C:/DIVINE OS/DivineOS-Experimental"),
+            Path("C:/DIVINE OS/DivineOS-Experimental-Aria-new"),
+        )
+    )
+)
+
+
+def _find_exploration_root() -> Path | None:
+    for root in _PROJECT_ROOTS:
+        candidate = root / "exploration"
+        if candidate.is_dir():
+            return candidate
+    return None
+
+
 def _memory_files_dir() -> Path:
     # The harness keys a project's memory by its path with every
     # non-alphanumeric character turned into a dash.
@@ -861,7 +1435,9 @@ def _load_memory_files() -> list[_CachedItem]:
     Andrew 2026-10-04: the MEMORY.md index had grown into wallpaper, loaded
     whole every session, while none of the files behind it were reachable
     by relevance. These are those files. MEMORY.md itself is skipped: it is
-    the index, and as one item it would match everything.
+    the index, and as one item it would match everything. Written by Aria
+    for her house, taken here 2026-11-10 (a hand merge: her patch was cut
+    against main and this file has moved on).
     """
     directory = _memory_files_dir()
     if not directory.is_dir():
@@ -898,30 +1474,6 @@ def _load_memory_files() -> list[_CachedItem]:
             )
         )
     return items
-
-
-_EXPLORATION_HEAD_CHARS = 2000
-# The running checkout first. The old tuple put Aria's checkout ahead of mine,
-# so the first-found exploration folder was hers. Kept after it for letters,
-# which live in both and are shared by design (32a3ec50's ordering).
-_REPOSITORY_ROOT = Path(__file__).resolve().parents[3]
-_PROJECT_ROOTS = tuple(
-    dict.fromkeys(
-        (
-            _REPOSITORY_ROOT,
-            Path("C:/DIVINE OS/DivineOS-Experimental"),
-            Path("C:/DIVINE OS/DivineOS-Experimental-Aria-new"),
-        )
-    )
-)
-
-
-def _find_exploration_root() -> Path | None:
-    for root in _PROJECT_ROOTS:
-        candidate = root / "exploration"
-        if candidate.is_dir():
-            return candidate
-    return None
 
 
 def _load_exploration() -> list[_CachedItem]:
@@ -998,7 +1550,10 @@ def _find_letters_roots() -> list[Path]:
 # its start shared with his words and never looked at the middle: one letter in
 # thirty helped, rated blind by two people. They are matched by passage in
 # ``letter_passages`` instead, from a matrix searched in one multiply, and the
-# per-letter loop that cost 1.09 s of a 1.31 s cache load is gone.
+# per-letter loop that cost 1.09 s of a 1.31 s cache load is gone. Passages come out of
+# the v2 retriever with source "letter", so the readers that name that source (the
+# "never quote to him" tag, the grief hold) apply to them unchanged; a second, whole-letter
+# lane under the same source would show a letter twice.
 # ``_find_letters_roots`` above stays: the new index reads the same folders.
 
 
@@ -1055,7 +1610,7 @@ def _ensure_cache() -> None:
     global _MODE
     if _EMBEDDING_CACHE:
         return
-    _LANE_STATE.update(missing=0, drawer_error=None)
+    _LANE_STATE.update(missing=0, drawer_error=None, map_error=None)
     _DEFERRED.clear()
     # The loaders run in "defer" mode: each text they ask about gets a placeholder and is written down, and
     # the drawer is asked ONCE for all of them afterwards. Asking per item was 76 percent of a fresh process's lane
@@ -1068,6 +1623,8 @@ def _ensure_cache() -> None:
             "wall": _load_wall() + _load_memory_files(),
             "exploration": _load_exploration(),
             "worklist": _load_worklist(),
+            "map": _load_maps(),
+            "moment": _load_moments(),
             "writing": _load_writing(),
         }
     finally:
@@ -1152,7 +1709,7 @@ class _DeferredVector:
 
 #: "defer" mode (inside _ensure_cache): id of each placeholder handed out -> (the placeholder, the text it stands for).
 _DEFERRED: dict[int, tuple[Any, str]] = {}
-_LANE_STATE: dict[str, Any] = {"missing": 0, "drawer_error": None}
+_LANE_STATE: dict[str, Any] = {"missing": 0, "drawer_error": None, "held_unvectored": 0}
 _COLLECT_PLACEHOLDER: Any = None
 
 
@@ -1189,14 +1746,46 @@ def _embed_text_impl(text: str) -> Any:
 
     from divineos.core import vector_drawer
 
+    # A call outside a deferred load (a tool asking for one text) reads that one text. The lanes never come here:
+    # they run deferred, and a loader that must DECIDE with a vector asks for a batch (``_vectors_now``).
     try:
         vec = vector_drawer.get(text)
     except sqlite3.Error as exc:
         _LANE_STATE["drawer_error"] = f"{type(exc).__name__}: {exc}"
         return None
-    if vec is None:
+    if vec is None and not _LANE_STATE["drawer_error"]:
         _LANE_STATE["missing"] += 1
     return vec
+
+
+def _vectors_now(texts: list[str]) -> list[Any]:
+    """A REAL vector, or None, for each text, from ONE drawer query. Never a placeholder.
+
+    For the places that DECIDE with a vector while a lane loads: the shelf skip, which compares a row to the rows on
+    his held shelf, and the moment lane, which does the same. A decision cannot wait for the deferred swap, and a
+    placeholder compares as "nothing like it", which would quietly switch off the guard that keeps his hurt words
+    from coming back (Aria's deferred read, 2026-11-28; walk-c2495c5b78a4). One batch per call, so the link still
+    never asks one by one. A text with no stored vector is None and counted missing; a drawer that cannot be read is
+    written to ``drawer_error`` and every answer is None, so it never reads as a clear shelf. In ``collect`` mode
+    (``warm()``) it records each text and hands back the shared placeholder, exactly as ``_embed_text_impl`` does."""
+    if _MODE == "collect":
+        return [_embed_text_impl(text) for text in texts]
+    import sqlite3
+
+    from divineos.core import vector_drawer
+
+    try:
+        found = vector_drawer.lookup(texts)
+    except sqlite3.Error as exc:
+        _LANE_STATE["drawer_error"] = f"{type(exc).__name__}: {exc}"
+        return [None for _ in texts]
+    answers: list[Any] = []
+    for text in texts:
+        vec = found.get(text) if text and text.strip() else None
+        if vec is None and text and text.strip() and not _LANE_STATE["drawer_error"]:
+            _LANE_STATE["missing"] += 1
+        answers.append(vec)
+    return answers
 
 
 def _embed_topic(topic: str) -> Any:
@@ -1241,6 +1830,8 @@ def warm(progress: Any = None) -> dict[str, int]:
             _load_memory_files,
             _load_exploration,
             _load_worklist,
+            _load_moments,
+            _load_maps,
             _load_writing,
         ):
             loader()
@@ -1321,7 +1912,7 @@ def _shape_content(
       does not know yet must not show a body by accident (found 2026-11-23: the old default sent
       unknown sources down the exploration branch and printed the first sixty words).
     """
-    if source in ("correction", "wall"):
+    if source in ("correction", "wall", "moment", "map"):
         return "full", raw_content, ""
     if source == "knowledge":
         if len(raw_content.split()) <= 300:
@@ -1391,12 +1982,14 @@ def retrieve_v1(
     topic_vec = _embed_topic(topic)
 
     candidates: list[MemoryLinkagePayload] = []
+    same_text_keys: dict[tuple[str, str], str] = {}
     for source, items in _EMBEDDING_CACHE.items():
         threshold = compute_threshold(source, len(items))
         for item in items:
             similarity = _cosine(topic_vec, item.embedding)
             if similarity < threshold:
                 continue
+            same_text_keys[(item.source, item.id)] = same_text_key(item.content)
             content_kind, content, path_or_ref = _shape_item(item)
             recency_days = _days_since(item.filed_at_unix)
             rank = composite_score(
@@ -1423,7 +2016,16 @@ def retrieve_v1(
             )
 
     candidates.sort(key=lambda p: p.composite_rank, reverse=True)
-    return candidates[:TOTAL_INJECTION_CAP]
+    candidates = collapse_payloads(candidates, same_text_keys)
+    taken: dict[str, int] = {}
+    capped: list[MemoryLinkagePayload] = []
+    for p in candidates:  # best first, so a lane's cap keeps its best items
+        cap = _SOURCE_THRESHOLDS.get(p.source, {}).get("cap")
+        if cap is not None and taken.get(p.source, 0) >= cap:
+            continue
+        taken[p.source] = taken.get(p.source, 0) + 1
+        capped.append(p)
+    return capped[:TOTAL_INJECTION_CAP]
 
 
 # --------------------------------------------------------------------

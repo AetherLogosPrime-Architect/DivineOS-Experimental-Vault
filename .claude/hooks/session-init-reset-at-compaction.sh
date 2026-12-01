@@ -1,4 +1,5 @@
 #!/bin/bash
+# HOOK-ROLE: permanent -- a compaction is an event only the harness sees, and only a registered hook can hear it; nothing inside the OS can know the context was emptied
 # SessionStart (fires on every compaction): clear this session's init markers so the
 # next prompt reruns the roster in session-init-once.sh.
 # Dad 2026-11-10: "there is no session start here.. there is only compactions". The roster

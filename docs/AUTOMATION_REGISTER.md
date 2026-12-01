@@ -4,7 +4,7 @@
 
 Companion to [LOADOUT.md](../LOADOUT.md). The loadout describes the house; this lists what runs by itself. Kept separate so that 90+ automations do not crowd out every other room.
 
-**154 automations — 140 wired, 14 switched off.**
+**153 automations — 140 wired, 13 switched off.**
 
 ---
 
@@ -14,7 +14,6 @@ Present, executable, invoked by nothing. This section is first on purpose. On 20
 
 | automation | last touched | purpose |
 |---|---|---|
-| `_probe_read_response_throwaway.sh` | not on main | THROWAWAY probe (Aria 2026-11-20). Answers one question for docs/drafts/the_walk_receipts_get_a_second_witness_draft_2026-11-20.md: |
 | `auto-goal-from-prompt.sh` | 2026-09-21 | SUPERSEDED 2026-09-08 by the router. The decision now lives in |
 | `carry-aletheia-across.sh` | not on main | SUPERSEDED 2026-10-20 by collect-aletheia-letters.sh: main carried this same carrier (#672) as a thin |
 | `detect-theater.sh` | 2026-09-21 | MINE. Aether, May 2026. Theatre is the failure where I perform having done |
@@ -60,7 +59,7 @@ Sorted by when each fires. Drilldown: open any row's file for its full header, r
 | `post-read-mark-letter-seen.sh` | 2026-09-25 | post-read-mark-letter-seen.sh — PostToolUse(Read) thin doorman. |
 | `post-tool-use-emit-to-logbook.sh` | 2026-07-27 | wire Claude Code tool invocations into tool_logbook. |
 | `record-wisdom-read.sh` | 2026-07-28 | record-wisdom-read.sh — PostToolUse hook (matcher: Read\|Grep\|Glob). |
-| `refund-bypass-key-if-push-failed.sh` | not on main | refund-bypass-key-if-push-failed.sh -- PostToolUse(Bash): a key is not spent by a push that never lands. |
+| `refund-bypass-key-if-push-failed.sh` | not on main | HOOK-ROLE: permanent -- no part of the OS is told when a push ends; only a hook that runs after the Bash command can see it finish and ask the remote  |
 | `run-tests.sh` | 2026-05-06 | Targeted post-edit test runner. |
 | `session-checkpoint.sh` | 2026-07-10 | PostToolUse checkpoint — consolidated into a single Python invocation. |
 | `verify-push-landed.sh` | 2026-08-31 | Observability only (2026-08-03). Sourcing _lib.sh registers this script in |
@@ -114,7 +113,7 @@ Sorted by when each fires. Drilldown: open any row's file for its full header, r
 |---|---|---|
 | `goal-boundary-at-session-start.sh` | 2026-10-01 | A new stretch names its own work (2026-10-01, council-7666a3816f92). |
 | `load-character-sheet.sh` | 2026-10-28 | load Andrew's character sheet into the session |
-| `session-init-reset-at-compaction.sh` | not on main | SessionStart (fires on every compaction): clear this session's init markers so the |
+| `session-init-reset-at-compaction.sh` | not on main | HOOK-ROLE: permanent -- a compaction is an event only the harness sees, and only a registered hook can hear it; nothing inside the OS can know the con |
 
 ### Stop  (18)
 

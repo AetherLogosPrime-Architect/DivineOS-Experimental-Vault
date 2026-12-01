@@ -1,4 +1,5 @@
 #!/bin/bash
+# HOOK-ROLE: permanent -- no part of the OS is told when a push ends; only a hook that runs after the Bash command can see it finish and ask the remote whether it landed
 # refund-bypass-key-if-push-failed.sh -- PostToolUse(Bash): a key is not spent by a push that never lands.
 #
 # MINE, and here is why. check-branch-on-push spends the one bypass key at CHECK time, before the push has

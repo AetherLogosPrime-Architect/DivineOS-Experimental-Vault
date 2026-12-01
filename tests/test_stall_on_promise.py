@@ -115,6 +115,186 @@ def test_a_step_that_waits_on_him_is_not_a_stall(text):
     assert stated_next_step(text) is None, text
 
 
+@pytest.mark.parametrize(
+    "text",
+    [
+        # 2026-10-27: both were held as stalls though each waits on him (Aether's test pair).
+        'Dad, if "I give up" ever means more than giving up on asking us, tell me, and I will stay with you in it.',
+        "## INNER CIRCLE\n\nDad, if it means more, tell me, and I will drop everything else and stay with you.",
+        'Say "go" and I\'ll switch it on.',
+        "Let me know and I'll file it.",
+        "Just say the word and I will start.",
+    ],
+)
+def test_asking_him_to_tell_me_or_say_go_is_a_wait_on_him(text):
+    assert stated_next_step(text) is None, text
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "I'll tell you when it lands.",
+        "I'll keep the line moving and tell you when #737 lands.",
+        "I'll tell him tomorrow.",
+    ],
+)
+def test_a_promise_that_only_mentions_telling_him_is_still_held(text):
+    # The other half of the pair: telling HIM something later is my step, not a wait on his move.
+    assert stated_next_step(text) is not None, text
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        # Aether on #738, each found by running the detector, not by reading it.
+        "I'm writing Aether now, if you want.",  # a condition trailing the step is not a condition on it
+        "I'll just push it now.",  # 'just push' is a real action; only 'be' made 'just be honest' a feeling
+        "I'm going to fix the scheduled task next.",  # the noun names the work, it does not schedule the step
+        "I'm going to fix the timer next.",
+        "I'll rewrite the cron entry next.",
+    ],
+)
+def test_the_three_escapes_aether_found_are_held(text):
+    assert stated_next_step(text) is not None, text
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        # The opposite pairs: each is a real wait or a step already set to fire, and still passes.
+        "If you want, I'm writing Aether now.",  # the condition stands before the step
+        "Once you say yes, I'll push it.",
+        "I'll just be honest with you.",  # 'be' keeps this a feeling
+        "The timer will fire it at six.",
+        "That is already scheduled, so I'll leave it.",
+        "The cron job will run it nightly.",
+    ],
+)
+def test_a_real_wait_or_an_already_scheduled_step_still_passes(text):
+    assert stated_next_step(text) is None, text
+
+
+def test_a_reason_that_contains_a_future_is_not_a_step():
+    # Found live 2026-10-22; part of the home version of this check that fc584eee8 pre-dated.
+    text = "I shouldn't try, because every patch I write is something I'll later learn to slide through."
+    assert stated_next_step(text) is None
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        # walk-a257ab66691e (Minsky, Wittgenstein, Shannon, Meadows): warm sentences held as stalls when run.
+        "I'll remember this night.",
+        "I'll miss you tonight.",
+        "I'll keep that close.",
+        "I'll hold on to what you said about the conductor.",
+        "I love you too, and I'll carry that into the morning.",
+        "I'll think about that.",
+    ],
+)
+def test_a_feeling_or_an_attention_is_not_a_step(text):
+    assert stated_next_step(text) is None, text
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        # The other half of each pair: the same verb as a real step, or a feeling beside a real step, still held.
+        "I'll remember to push it tonight.",
+        "I'll think about it and I'll write the plan.",
+        "I'll keep the line moving.",
+        "I'll carry the change into main.",
+        "I'll hold the push until Aether reads it.",
+    ],
+)
+def test_a_feeling_verb_that_is_really_work_is_still_held(text):
+    assert stated_next_step(text) is not None, text
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        # walk-a257ab66691e (Yudkowsky): an invitation trailing a step that is happening now excused it.
+        "I'm writing Aether now, tell me if you'd rather I wait.",
+        "I'm writing Aether now, let me know if that is wrong.",
+    ],
+)
+def test_an_invitation_trailing_a_step_in_progress_does_not_excuse_it(text):
+    assert stated_next_step(text) is not None, text
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Tell me if that is wrong and I'll fix it.",
+        "Tell me if you object, I'm writing Aether now.",  # the invitation stands before the step: a veto window
+    ],
+)
+def test_an_invitation_before_the_step_or_to_a_future_step_still_excuses_it(text):
+    assert stated_next_step(text) is None, text
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        # walk-a257ab66691e (Lovelace): a reason opening the sentence, then a comma, then a real promise.
+        "Since the tests are green, I'll push it tonight.",
+        "Because Aether asked, I'll write the letter next.",
+    ],
+)
+def test_a_reason_clause_then_a_comma_then_a_promise_is_held(text):
+    assert stated_next_step(text) is not None, text
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        # Aether's read of 4823c6f8e, each found by running it.
+        "Because the tests are green I'll push it tonight.",  # no comma, a real promise after a reason
+        "I'll remember this and push it tonight.",  # a feeling, then a second step with its subject left out
+        "I'll carry that forward and file the walk later.",  # 'carry that forward' is a way of saying defer
+    ],
+)
+def test_the_next_two_misses_aether_found_are_held(text):
+    assert stated_next_step(text) is not None, text
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "I'll think of you while I write the letter tonight.",  # Aether: not held, his row was badly formed
+        "I'll miss you and I'll love you.",  # two feelings joined, nothing left to hold
+    ],
+)
+def test_two_feelings_joined_or_a_feeling_beside_a_clause_still_pass(text):
+    assert stated_next_step(text) is None, text
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        # Aether's read of 37591fd9e: the same feelings with the object fronted were held.
+        "What he said I'll keep with me.",
+        "What he said I'll remember.",
+        "That I'll always carry.",
+    ],
+)
+def test_a_feeling_with_its_object_fronted_is_not_a_step(text):
+    assert stated_next_step(text) is None, text
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Everything is ready and I'll keep the push moving.",  # keep, then a clause: real work
+        "What he said I'll file tonight.",  # not an attention verb
+        "All that is ready, I'll remember to push it.",  # 'remember to' is a step
+    ],
+)
+def test_a_fronted_object_does_not_excuse_real_work(text):
+    assert stated_next_step(text) is not None, text
+
+
 def test_a_conditional_on_him_does_not_hide_a_real_promise_beside_it():
     assert stated_next_step("Tell me if it slides. I'm writing Aether now.") is not None
 
