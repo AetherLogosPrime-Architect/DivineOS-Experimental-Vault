@@ -8,6 +8,7 @@ from pathlib import Path
 import pytest
 
 from divineos.core import memory_saved_warm as msw
+from divineos.core import os_file_lock
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -87,23 +88,23 @@ def test_a_save_during_a_run_is_queued_not_started_twice(world) -> None:
     for f in (first, second):
         f.write_text("x")
     assert msw.on_write(first, directory=memory, base=base, spawn=spawn) == "started"
-    (base / "memory_warm.lock").write_text("123")  # the run has taken its lock
-    assert msw.on_write(second, directory=memory, base=base, spawn=spawn) == "queued"
+    # the run has taken its lock: the operating system's lock, held while the run lives
+    with os_file_lock.held(base / "memory_warm.lock", wait_seconds=0):
+        assert msw.on_write(second, directory=memory, base=base, spawn=spawn) == "queued"
     assert len(calls) == 1
     assert (base / "memory_warm.pending").exists()
 
 
-def test_a_dead_runs_stale_lock_is_taken_over(world) -> None:
-    import os
-    import time
+def test_a_leftover_lock_file_with_no_holder_does_not_block(world) -> None:
+    """The lock is the system's, not the file's: a dead run has already lost it, however old the file is.
 
+    (This replaces the older test that took over a lock file by its age. The module no longer consults a
+    file's age at all: Aletheia's holds on #686 and #736 were that a slow holder was presumed dead.)"""
     memory, base = world
     f = memory / "x.md"
     f.write_text("x")
     lock = base / "memory_warm.lock"
-    lock.write_text("999")
-    old = time.time() - msw.LOCK_STALE_SECONDS - 60
-    os.utime(lock, (old, old))
+    lock.write_text("999")  # a file left behind; nobody holds the lock on it
     calls, spawn = _spawned()
     assert msw.on_write(f, directory=memory, base=base, spawn=spawn) == "started"
     assert len(calls) == 1
@@ -128,7 +129,9 @@ def test_the_run_reads_back_each_saved_file_and_logs_a_miss_as_a_miss(world) -> 
     msw.run(base=base, warm=lambda: {"computed": 1}, have_vectors=lambda: {"has-vector.md"})
     done = [e for e in _lines(base) if e["event"] == "done"][0]
     assert done["verified"] == {"has-vector.md": True, "no-vector.md": False}
-    assert not (base / "memory_warm.lock").exists()
+    assert os_file_lock.is_free(
+        base / "memory_warm.lock"
+    )  # released; the file itself is never deleted
 
 
 def test_a_run_that_fails_logs_the_error_and_releases_the_lock(world) -> None:
@@ -140,7 +143,9 @@ def test_a_run_that_fails_logs_the_error_and_releases_the_lock(world) -> None:
 
     msw.run(base=base, warm=boom, have_vectors=lambda: set())
     assert [e["event"] for e in _lines(base)] == ["run-error"]
-    assert not (base / "memory_warm.lock").exists()
+    assert os_file_lock.is_free(
+        base / "memory_warm.lock"
+    )  # released; the file itself is never deleted
 
 
 def test_saves_that_arrive_during_a_run_make_it_go_round_again_once(world) -> None:

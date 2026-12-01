@@ -62,7 +62,10 @@ def _item(text, embedding):
 
 
 def _install_lane(monkeypatch, texts):
-    """One real-shaped loader (ask the drawer per text, skip a miss, build the item) and six empty ones."""
+    """One real-shaped loader (ask the drawer per text, skip a miss, build the item) and every other lane empty.
+
+    The maps and moments lanes came after these tests were written; left unstubbed, the maps lane read this
+    seat's real map data (987 items) into a test that counts missing vectors."""
 
     def loader():
         items = []
@@ -81,6 +84,8 @@ def _install_lane(monkeypatch, texts):
         "_load_exploration",
         "_load_worklist",
         "_load_writing",
+        "_load_maps",
+        "_load_moments",
     ):
         monkeypatch.setattr(v1, name, list)
 
@@ -182,6 +187,8 @@ def test_a_loader_that_copies_its_vector_is_refused_out_loud_never_kept_as_a_zer
         "_load_exploration",
         "_load_worklist",
         "_load_writing",
+        "_load_maps",
+        "_load_moments",
     ):
         monkeypatch.setattr(v1, name, list)
     v1._ensure_cache()
@@ -198,6 +205,8 @@ def _only_the_other_loaders_empty(monkeypatch, corrections_loader):
         "_load_exploration",
         "_load_worklist",
         "_load_writing",
+        "_load_maps",
+        "_load_moments",
     ):
         monkeypatch.setattr(v1, name, list)
 
