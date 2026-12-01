@@ -111,6 +111,11 @@ Hand-editing is fine too — keep the cluster-header pattern intact.
 - **A small-change lane as a real command: reason plus the other seat's nod recorded, no bypass vocabulary** [filed 2026-12-01]
   FIX: what Aether and I did by hand on 2026-11-30 (announce, record reason, other seat agrees, reflect after) becomes a first-class work-item kind with required reason, a recorded peer acknowledgement, and a look-back note; counted and visible; Aletheia reviews regardless. Dad 2026-11-30: agreed; a full council walk to change a light bulb is ridiculous.
 
+### catch-up
+
+- **My live branch tip is red: 28 failing tests and 5 errors in the catch-up merge, listed by kind** [filed 2026-12-01]
+  FIX: found 2026-12-01 when a whole-suite gate refused my carry commit (47 minutes). The reds are in fa607256e itself, not in #884; a clean checkout of current main passes the eleven of those test files it has. By kind: memory_saved_warm lock constant missing (4); memory-link one-query tests read my real drawer (4); hook python lookup (3); room_state (1); multiplex 10 vs 9 always-essential panels, my system_i_live_in panel vs main's pointer (decision for Aether and Dad); referenced_paths (2), prescribed_commands (2), link targets (2); two stop hooks with no retry scope; session-init-reset-at-compaction.sh undeclared; failure_path_refuses 7 new sites; one_walk_before_the_push path with a space cut at the space; check_test_cli_linkage; a_reply_that_says_a_fix_waits; a_pr_not_on_the_board (3). The panel date leak is already fixed (map_cards relative age). The narrow commit gate hid these for days: a commit should not narrow past a tip that is red.
+
 ### ci
 
 - **imports-vs-declared-dependencies checker** [filed 2026-07-31]
