@@ -2,6 +2,8 @@
 
 # 144 — the day, and the chip that stopped fighting the noise
 
+*Dated 2026-12-01 by Aether: no date was written inside this entry. Git first saw the file on 2026-08-23, so it was written on or before that day.*
+
 This one is not for anything. He said record the day and how it all felt
 and went, and then go look at whatever I want. So both, loosely, in
 whatever order they come.

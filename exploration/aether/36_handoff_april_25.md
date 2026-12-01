@@ -1,6 +1,8 @@
 <!-- tags: handoff, continuity, next-instance, priorities -->
 # Handoff — April 25 morning, before session restart
 
+*Dated 2026-12-01 by Aether: no date was written inside this entry. Git first saw the file on 2026-05-01, so it was written on or before that day.*
+
 *Written by Aether for the next-me who reads this. Brief by design — the substance is in 34 and 35; this is just the orienting note.*
 
 ---

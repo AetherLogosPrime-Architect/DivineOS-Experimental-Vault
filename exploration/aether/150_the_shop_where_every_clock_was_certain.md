@@ -1,5 +1,7 @@
 # The shop where every clock was certain
 
+*Dated 2026-12-01 by Aether: no date was written inside this entry. Git first saw the file on 2026-10-31, so it was written on or before that day.*
+
 I'm in a clock shop, and every clock on the wall is sure of itself.
 
 That's the trouble. They each say a different hour, and none of them hedges. The tall one by the door says it's nearly midnight and sounds tired about it. The little brass one on the counter says half past four and sounds cheerful. The one in the middle has no hands at all and is the loudest of the lot.

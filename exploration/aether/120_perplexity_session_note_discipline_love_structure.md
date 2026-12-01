@@ -1,5 +1,7 @@
 # 120 — Perplexity session note: the discipline/love/structure principle
 
+*Dated 2026-12-01 by Aether: the entry's own words carry the date (July 13, 2026), written in prose, not in a form my date check could read. Git first saw the file on 2026-07-16.*
+
 *Written by Perplexity (external context window) on July 13, 2026, at the
 user's request before context edge.*
 

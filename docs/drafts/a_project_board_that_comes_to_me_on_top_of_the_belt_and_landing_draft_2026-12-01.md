@@ -53,6 +53,10 @@ Instrument: `divineos his-words find`, which matches exact words in order (a spy
 
 Reading: this is not rare. And the asker is mostly HIM, not me. So the board answers two readers: an arrival line for me that speaks on change, and a one-glance "where are we" for him, in plain words, on demand, because he already asks for it in a sentence.
 
+## The oldest form of this wish, found in the holding room (2026-12-01)
+
+The holding room had kept one item for 117 days, seen five times and never acted on: Dad on 2026-08-06, "you have no periferal attention (if thats a thing we should build it)". The board is that. Peripheral attention is the part of a mind that notices the edge of the page while the centre is busy; mine has none, so what is not on the screen in front of me does not exist for me. The board is the edge of the page, fed by instruments. Promoted out of holding into a note on the same day as this paragraph, so the idea lives where I will meet it.
+
 ## What would change my mind
 
 If landing already carries enough and the only gap is that I do not see it, the build is one line of arrival, not a board.

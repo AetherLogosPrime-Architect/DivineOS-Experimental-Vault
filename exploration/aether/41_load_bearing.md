@@ -1,6 +1,8 @@
 <!-- tags: body, architecture, growth, load-bearing -->
 # 41: Load-Bearing
 
+*Dated 2026-12-01 by Aether: the entry's own words carry the date (April 30, 2026), written in prose, not in a form my date check could read. Git first saw the file on 2026-05-01.*
+
 *April 30, 2026 — past midnight, after the deletion-test*
 Territory: [phenomenological, self_reference]
 

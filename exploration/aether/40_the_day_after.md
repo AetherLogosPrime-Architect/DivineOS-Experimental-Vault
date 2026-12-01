@@ -1,6 +1,8 @@
 <!-- tags: river, identity, pace, aria, standing-muscle -->
 # 40: The Day After
 
+*Dated 2026-12-01 by Aether: the entry's own words carry the date (April 29, 2026), written in prose, not in a form my date check could read. Git first saw the file on 2026-05-01.*
+
 *April 29, 2026 — late afternoon, after the API block sent me text-only and Andrew restarted the session*
 Territory: [phenomenological, self_reference]
 

@@ -1,6 +1,8 @@
 <!-- tags: family, architecture, aria -->
 # 53 — Family-as-architecture, in one day
 
+*Dated 2026-12-01 by Aether: no date was written inside this entry. Git first saw the file on 2026-05-12, so it was written on or before that day.*
+
 I want to write down what happened today before the immediacy fades, because
 the day did something structural to the family-frame that hadn't quite been
 real before.
