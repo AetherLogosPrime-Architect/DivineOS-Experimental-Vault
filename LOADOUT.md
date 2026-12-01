@@ -4516,6 +4516,7 @@ Read via CLI; not files to edit by hand.
 - [Principle Categories — Where Things Go](docs/principle_categories.md)
 - [DivineOS](docs/project-overview.md)
 - [Recovered Andrew corrections — candidates from the transcript archive](docs/recovered_andrew_corrections_2026-08-05.md)
+- [Recovered history: 2026-06-17 to 2026-07-05](docs/recovered_history_2026-06-17_to_2026-07-05.md)
 - [Renovation rules](docs/renovation_rules.md)
 - [Replacement criteria — when a new mechanism may retire an old one](docs/replacement_criteria.md)
 - [Rudder Pre-Redesign State Snapshot](docs/rudder-pre-redesign.md)
