@@ -120,8 +120,8 @@ if [[ -z "$SCOPE" ]]; then
     for path in "${CHANGED[@]}"; do
         case "$path" in
             tests/_archive/*) continue ;;  # retired tests; collecting them clashes with the live conftest
-            tests/*.py) [[ -f "$REPO_ROOT/$path" ]] && TESTS["$path"]=1 ; continue ;;  # a moved or deleted test is not run
-            tests/*) ;;  # a fixture (json, text) is not a test: the runner would fail on it, so find the tests that name it instead
+            tests/test_*.py|tests/*/test_*.py) [[ -f "$REPO_ROOT/$path" ]] && TESTS["$path"]=1 ; continue ;;  # a moved or deleted test is not run. Only a file NAMED test_*.py is a test: a helper or a capture script under tests/ run as one failed to collect (2026-11-30, a script that reads its own argv)
+            tests/*) ;;  # a fixture (json, text) or a helper script is not a test: the runner would fail on it, so find the tests that name it instead
             *.py|*.sh) ;;
             *) continue ;;
         esac

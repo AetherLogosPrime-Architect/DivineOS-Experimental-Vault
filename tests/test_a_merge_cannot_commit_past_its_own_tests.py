@@ -221,3 +221,85 @@ def test_no_covering_test_is_reported_as_absence_not_as_a_pass(tmp_path: Path):
     assert "NOT a pass" in result.stderr, (
         "the guard went quiet on an uncovered merge, which reads as approval"
     )
+
+
+def _side_branch_then_back(repo: Path) -> None:
+    """A base with a module and its test; a branch `side` cut from it; back on main."""
+    (repo / "mod.py").write_text("VALUE = 1\n", encoding="utf-8")
+    (repo / "tests" / "test_mod.py").write_text(
+        "from mod import VALUE\n\n\ndef test_value():\n    assert VALUE == 1\n", encoding="utf-8"
+    )
+    _commit(repo, "base")
+    _git("checkout", "-b", "side", cwd=repo)
+
+
+def _merge_side_in(repo: Path) -> None:
+    merge = _git("merge", "--no-commit", "--no-ff", "side", cwd=repo)
+    assert merge.returncode == 0, merge.stdout + merge.stderr
+    assert (repo / ".git" / "MERGE_HEAD").exists(), "no live merge to check"
+
+
+def test_a_script_under_tests_is_not_run_as_a_test(tmp_path: Path):
+    """2026-11-30: a merge refused to commit because a capture script that lives under tests/ was run as a test.
+
+    The wide fallback took any `tests/*.py` in the changed set to be a test, so pytest was handed a script that
+    reads `sys.argv[1]` as an output folder, and the folder was the argument file's own name. Only files named
+    test_*.py are tests; anything else under tests/ is a helper or a fixture, handled like one (find the tests
+    that name it). The fallback stays WIDE on purpose: a failure of the narrowing is wide, never narrow.
+    """
+    repo = _repo(tmp_path)
+    _side_branch_then_back(repo)
+    (repo / "notes.md").write_text(
+        "the side adds a note, nothing that any test names\n", encoding="utf-8"
+    )
+    _commit(repo, "side adds prose")
+    _git("checkout", "main", cwd=repo)
+    (repo / "tests" / "capture_script.py").write_text(
+        "import sys\nfrom pathlib import Path\n\nPath(sys.argv[1]).mkdir(parents=True)\n",
+        encoding="utf-8",
+    )
+    _commit(repo, "main holds a script under tests that is not a test")
+    _merge_side_in(repo)
+
+    result = _run_guard(repo)
+    assert result.returncode == 0, result.stdout + result.stderr
+    assert "REFUSED" not in result.stderr, result.stderr
+    assert "capture_script" not in result.stdout + result.stderr
+
+
+def test_a_red_test_the_merge_brings_still_refuses(tmp_path: Path):
+    """CONVERSE (Aether, 2026-11-30): narrowing to what the merge brought must not let a red test the merge
+    brings go by. Without this the case above only proves the guard got quieter."""
+    repo = _repo(tmp_path)
+    _side_branch_then_back(repo)
+    (repo / "tests" / "test_side_is_red.py").write_text(
+        "def test_side():\n    assert False, 'the merge brought a failing test'\n", encoding="utf-8"
+    )
+    _commit(repo, "side adds a red test")
+    _git("checkout", "main", cwd=repo)
+    (repo / "elsewhere.md").write_text("main moves on\n", encoding="utf-8")
+    _commit(repo, "main moves")
+    _merge_side_in(repo)
+
+    result = _run_guard(repo)
+    assert result.returncode == 1, result.stdout + result.stderr
+    assert "REFUSED" in result.stderr or "failed" in (result.stdout + result.stderr).lower()
+
+
+def test_a_source_change_the_merge_brings_that_breaks_an_untouched_test_still_refuses(
+    tmp_path: Path,
+):
+    """CONVERSE, the shape Aether named: the merge changes a source file and an existing, unchanged test that
+    names it goes red. The guard must still map the changed source to that test."""
+    repo = _repo(tmp_path)
+    _side_branch_then_back(repo)
+    (repo / "mod.py").write_text("VALUE = 2\n", encoding="utf-8")
+    _commit(repo, "side changes the module")
+    _git("checkout", "main", cwd=repo)
+    (repo / "elsewhere.md").write_text("main moves on\n", encoding="utf-8")
+    _commit(repo, "main moves")
+    _merge_side_in(repo)
+
+    result = _run_guard(repo)
+    assert result.returncode == 1, result.stdout + result.stderr
+    assert "test_mod" in result.stdout + result.stderr
