@@ -25,12 +25,12 @@ from divineos.core import tool_trust
 GOOD = "compared the reading with the real command output and they agreed"
 
 
-def _run(*args: str):
+def _trust(*args: str):
     return CliRunner().invoke(cli, ["trust", *args])
 
 
 def test_register_creates_and_a_second_register_says_it_already_exists() -> None:
-    first = _run(
+    first = _trust(
         "register",
         "orphan-check",
         "--kind",
@@ -40,7 +40,7 @@ def test_register_creates_and_a_second_register_says_it_already_exists() -> None
     )
     assert first.exit_code == 0, first.output
     assert "registered" in first.output
-    second = _run(
+    second = _trust(
         "register",
         "orphan-check",
         "--kind",
@@ -52,7 +52,7 @@ def test_register_creates_and_a_second_register_says_it_already_exists() -> None
 
 
 def test_a_check_with_bare_evidence_is_refused_and_records_nothing() -> None:
-    _run(
+    _trust(
         "register",
         "orphan-check",
         "--kind",
@@ -60,38 +60,40 @@ def test_a_check_with_bare_evidence_is_refused_and_records_nothing() -> None:
         "--description",
         "lists modules with no caller",
     )
-    result = _run("check", "orphan-check", "--outcome", "truthful", "--evidence", "ok")
+    result = _trust("check", "orphan-check", "--outcome", "truthful", "--evidence", "ok")
     assert result.exit_code != 0
     assert "20 characters" in result.output
     assert tool_trust.list_all()[0].checks_total == 0
 
 
 def test_a_check_on_an_unknown_instrument_is_refused() -> None:
-    result = _run("check", "never-registered", "--outcome", "truthful", "--evidence", GOOD)
+    result = _trust("check", "never-registered", "--outcome", "truthful", "--evidence", GOOD)
     assert result.exit_code != 0
     assert "register it first" in result.output
     assert tool_trust.list_all() == []
 
 
 def test_an_empty_store_says_empty_and_says_that_is_not_trust() -> None:
-    result = _run("list")
+    result = _trust("list")
     assert result.exit_code == 0, result.output
     assert "EMPTY" in result.output and "not the same" in result.output
 
 
 def test_a_truthful_and_a_contradicted_check_give_different_scores() -> None:
-    _run("register", "good-tool", "--kind", "script", "--description", "reads what it says")
-    _run("register", "bad-tool", "--kind", "script", "--description", "said something false")
-    assert _run("check", "good-tool", "--outcome", "truthful", "--evidence", GOOD).exit_code == 0
-    assert _run("check", "bad-tool", "--outcome", "contradicted", "--evidence", GOOD).exit_code == 0
+    _trust("register", "good-tool", "--kind", "script", "--description", "reads what it says")
+    _trust("register", "bad-tool", "--kind", "script", "--description", "said something false")
+    assert _trust("check", "good-tool", "--outcome", "truthful", "--evidence", GOOD).exit_code == 0
+    assert (
+        _trust("check", "bad-tool", "--outcome", "contradicted", "--evidence", GOOD).exit_code == 0
+    )
     good, bad = tool_trust.trust_score("good-tool"), tool_trust.trust_score("bad-tool")
     assert good is not None and bad is not None and good > bad
 
 
 def test_the_list_says_the_record_is_self_graded_and_shows_the_counts() -> None:
-    _run("register", "good-tool", "--kind", "script", "--description", "reads what it says")
-    _run("check", "good-tool", "--outcome", "truthful", "--evidence", GOOD)
-    result = _run("list")
+    _trust("register", "good-tool", "--kind", "script", "--description", "reads what it says")
+    _trust("check", "good-tool", "--outcome", "truthful", "--evidence", GOOD)
+    result = _trust("list")
     assert result.exit_code == 0, result.output
     assert "graded myself" in result.output and "not an audit" in result.output
     assert "good-tool" in result.output and "1 check" in result.output

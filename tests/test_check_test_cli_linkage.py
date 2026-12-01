@@ -9,6 +9,7 @@ don't.
 from __future__ import annotations
 
 import importlib.util
+import sys
 from pathlib import Path
 
 import pytest
@@ -17,7 +18,12 @@ _SCRIPTS_DIR = Path(__file__).parent.parent / "scripts"
 
 
 def _load_module():
-    """Import the check script as a module without running its main()."""
+    """Import the check script as a module without running its main().
+
+    The script imports a sibling helper (``_repo_import``) that is only importable when scripts/ is on the
+    path, which other tests happened to arrange first; this file failed alone for that reason (found 2026-12-01)."""
+    if str(_SCRIPTS_DIR) not in sys.path:
+        sys.path.insert(0, str(_SCRIPTS_DIR))
     spec = importlib.util.spec_from_file_location(
         "check_test_cli_linkage",
         _SCRIPTS_DIR / "check_test_cli_linkage.py",
