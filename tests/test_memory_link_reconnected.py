@@ -147,6 +147,11 @@ def test_warm_embeds_exactly_the_texts_the_loaders_will_look_up(monkeypatch):
         "_load_memory_files",
         "_load_exploration",
         "_load_worklist",
+        # The later lanes read real stores (the maps files, the moments table, the registry of folders we
+        # write in), so they are stubbed too or the test counts texts that are not its own.
+        "_load_moments",
+        "_load_maps",
+        "_load_writing",
     ):
         monkeypatch.setattr(v1, name, fake_loader if name == "_load_corrections" else list)
     monkeypatch.setattr(vector_drawer, "_bulk_encoder", lambda: _fake_encode_many)

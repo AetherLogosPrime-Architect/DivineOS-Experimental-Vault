@@ -63,9 +63,13 @@ MemoryLinkageSource = Literal[
     # "correction" log above. Added 2026-10-05: the 265 had never been findable
     # by meaning, only shown by age (walk-4d8b06a54e67).
     "worklist",
+    # Moments that changed the relationship and notes about who he is (shared_history and
+    # relationship_notes). Added 2026-10-25: the table had zero readers.
+    "moment",
+    # The two maps (System Map, Change Map): a card per system and per change. Added 2026-11-10.
+    "map",
     # The folders we write in (dreams, evenings, mantras, adventures), read through the registry of
     # folders (folder_registry.py). Added 2026-11-23: the Mandelbrot night sat in a folder no lane read.
-    # (This live branch has no "moment" lane yet; only "writing" is added here.)
     "writing",
 ]
 
@@ -262,15 +266,32 @@ def compose_block(prompt: str, transcript_path: str | None = None) -> ComposeBlo
             seconds=time.perf_counter() - started,
         )
     if len(re.findall(r"[a-zA-Z']+", prompt)) < MIN_SIGNAL_WORDS:
+        # Only HIS message is too short to search on. My own last reply is a different query and is still
+        # searched and shown (a one-word "ok" must not hide what I said last turn); met when main's
+        # own-words block and this branch's short-message floor first landed together.
+        tail = ""
+        try:
+            from divineos.core.memory_linkage_own_words import own_words_block
+
+            mine = own_words_block(transcript_path, set())
+            if mine.lines:
+                tail = (
+                    "\n\n## CLOSE TO WHAT I SAID LAST TURN (my own words, searched apart from his)\n"
+                    + "\n".join(mine.lines)
+                )
+        except Exception as exc:  # noqa: BLE001 - never cost a turn
+            tail = f"\n\n[memory link] my own words were not searched: {type(exc).__name__}: {exc}"
         return ComposeBlock(
-            text=head + "Not searched this turn: his message is too short to search on by itself.",
+            text=head
+            + "Not searched this turn: his message is too short to search on by itself."
+            + tail,
             seconds=time.perf_counter() - started,
         )
     install()
     payloads = retrieve_for_context(prompt, None)
     state = retriever.lane_state()
     seconds = time.perf_counter() - started
-    for problem in ("drawer_error", "embedder_error"):
+    for problem in ("drawer_error", "embedder_error", "map_error"):
         if state.get(problem):
             return ComposeBlock(could_not_run=f"{problem}: {state[problem]}", seconds=seconds)
 
@@ -290,6 +311,23 @@ def compose_block(prompt: str, transcript_path: str | None = None) -> ComposeBlo
         lines.append(f"- [{tag}] {gist}{where}")
     blocks = ["## THE PAST ON THIS (memory link)\n" + "\n".join(lines)] if lines else []
     notes = []
+    # My own last reply, searched sentence by sentence and shown apart from his
+    # message's finds (never mixed in, never before them). A search that broke is
+    # said, because an empty block that broke looks exactly like one that found nothing.
+    try:
+        from divineos.core.memory_linkage_own_words import own_words_block
+
+        mine = own_words_block(transcript_path, {payload.id for payload in payloads})
+    except Exception as exc:  # noqa: BLE001 - never cost a turn
+        notes.append(f"[memory link] my own words were not searched: {type(exc).__name__}: {exc}")
+    else:
+        if mine.could_not_run:
+            notes.append(f"[memory link] {mine.could_not_run}")
+        elif mine.lines:
+            blocks.append(
+                "## CLOSE TO WHAT I SAID LAST TURN (my own words, searched apart from his)\n"
+                + "\n".join(mine.lines)
+            )
     if state.get("missing", 0) >= _STALE_AFTER:
         notes.append(
             f"[memory link] {state['missing']} items have no stored vector yet and were "
