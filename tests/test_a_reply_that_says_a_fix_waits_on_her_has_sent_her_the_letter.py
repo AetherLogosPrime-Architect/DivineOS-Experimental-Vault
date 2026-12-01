@@ -103,8 +103,11 @@ def test_the_surface_is_registered_on_stop():
 
 def test_the_real_surface_refuses_a_waiting_claim_and_passes_a_told_one(monkeypatch):
     from divineos.core import hook_surfaces as hs
-    from divineos.core import landing_status, waiting_claim
+    from divineos.core import his_lessons_shelf, landing_status, waiting_claim
 
+    # The surface asks whose seat this checkout is; this test's claim is about the aether side, so pin it
+    # (it passed only on Aether's own checkout and failed on Aria's, found 2026-12-01).
+    monkeypatch.setattr(his_lessons_shelf, "seat", lambda _path: "aether")
     monkeypatch.setattr(hs, "_last_assistant_text", lambda payload: "#722 waits on Aletheia.")
     monkeypatch.setattr(waiting_claim, "real_head_of", heads(OPEN))
     monkeypatch.setattr(landing_status, "read_letters", lambda: {})
