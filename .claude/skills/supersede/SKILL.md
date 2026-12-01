@@ -29,7 +29,7 @@ When I learn I was wrong, the old knowledge doesn't become noise — it becomes 
    First-person, specific, and explicitly name the supersession in the content if material:
    > "I used to file [old framing]. The correction: [new framing]. [What changed]. See superseded entry [ID]."
 
-3. **File the new entry, linked to the old one, then mark the old one superseded by it** (two commands; `learn` has no `--supersedes` option, checked 2026-11-09 against `divineos learn --help`):
+3. **File the new entry, linked to the old one, then mark the old one superseded by it** (two commands; the `learn` command has no `--supersedes` option, checked 2026-11-09 against its own help text):
    ```bash
    divineos learn --type principle --related <old-id> --content "<new content>"
    divineos forget <old-id> --reason "Superseded by <new-id>: <why this overturns or refines>"

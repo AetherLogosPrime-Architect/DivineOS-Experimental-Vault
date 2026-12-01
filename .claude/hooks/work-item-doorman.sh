@@ -51,7 +51,7 @@ if [ -z "$INPUT" ]; then
 fi
 
 if ! command -v divineos >/dev/null 2>&1; then
-    say_unchecked "the divineos command is not on the path"
+    say_unchecked "the house's command-line program is not on the path"
     exit 0
 fi
 
