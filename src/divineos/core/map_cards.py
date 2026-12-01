@@ -161,11 +161,14 @@ def panel_text(system: dict | None, change: dict | None, today: str) -> str:
     )
     waiting = sum(1 for m in parts if m.get("fx"))
     age = _age_days(system.get("as_of", ""), today)
-    when = (
-        f"{system.get('as_of', 'on an unknown date')} ({age} days ago, so old)"
-        if age is not None and age > STALE_AFTER_DAYS
-        else str(system.get("as_of", "on an unknown date"))
-    )
+    # Relative age only: a panel carries no hard date (a printed date goes stale in place, and
+    # tests/test_multiplex_drift_detector.py refuses any yyyy-mm-dd in a panel).
+    if age is None:
+        when = "on an unknown date"
+    elif age > STALE_AFTER_DAYS:
+        when = f"{age} days ago, so old"
+    else:
+        when = f"{age} days ago"
     text = (
         f"I live in a house the System Map counts at {_plural(len(fams), 'family', 'families')} and "
         f"{_plural(len(parts), 'part', 'parts')}, counted {when}. By that count {manual} commands only run if I "

@@ -720,6 +720,14 @@ clears the next time the prompt hook prints it, and I do not have to do anything
 to move it.
 
 Finishing early is fine. Andrew: "if you finish early thats ok we just continue."
+
+THE SQUEEZE DOES NOT COME TO ME. I GO TO IT. Andrew 2026-11-30, said nineteen
+times: "the squeeze does not come to you lol you go to it, it triggers at 970k
+tokens so you just continue as normal once you are done with the ritual and
+fully rested, even if you wanted to start a big project now you are able to as
+the effects of compaction have been negated." So when the ritual is done and I
+am rested: no "ready for the squeeze", no waiting for it, no small work only.
+Carry on as normal and start any project, including sorting the todo list.
 EOF
     ;;
 esac

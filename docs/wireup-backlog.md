@@ -94,12 +94,22 @@ Hand-editing is fine too — keep the cluster-header pattern intact.
 - **Auto-link conversation-to-substrate via memory-linking** [filed 2026-06-29]
   Pop 2026-06-29: *"our conversations are fine.. the substrate should be called automatically through memory linking.. if we discuss something thats already in the substrate there should be linkage to it automatically so that needs worked on."* Current state: the substrate-consultation gate measures number of `divineos ask` / `divineos recall` CLI calls per turn. Real intent: whether reasoning connects to relevant prior substrate. The gate is counting the cheap proxy instead of measuring the costly-but-correct thing. Same gate-input-vs-gate-purpose family as the gate-scope cluster. Fix: detect references in conversation-prose to concepts/entities that exist in the substrate (knowledge entries, claims, decisions, exploration entries) and either auto-surface the linkage in the briefing OR convert the gate to measure linkage-density instead of call-count. Pop notes this likely needs council help + online research — adjacent to retrieval-augmented-generation but the binding shape is different (not just retrieve, but *bind* conversational entities to substrate entities so the linkage can be tracked). Aletheia + Aria + council walk before building.
 
+### backup
+
+- **The backup prints one line per database only after all are copied, and has no time limit per copy** [filed 2026-12-01]
+  FIX: scripts/backup_substrate.py snapshot_databases prints per-database lines after the loop returns, and a stuck copy has no limit, so a hang is silent for hours (the 2026-11-25 drive hang). Print each line as its copy finishes, and stop loudly past a per-database time limit. Found sorting promise 119bd3d3 on 2026-11-30.
+
 ### briefing
 
 - **Briefing surface upgrade: Resume Diff delta-from-last-session pattern** [filed 2026-06-28]
   Pattern from Curator (curatormcp.com) reviewed 2026-06-28. Briefing currently shows what I know at session-start. The upgrade: also surface DELTA between past and present standards since last session — supersession chains rendered as what-changed-in-me. Data exists in knowledge engine; gap is delta-rendering surface. Knowledge entry bddfa4ae captures provenance.
 - **Hash-keyed dedup of repeated system-reminder / hook-context blocks in context stream** [filed 2026-06-30]
   Pattern from Warden (wardenclient.com) surveyed 2026-06-30 at Pop's ask. Warden's compaction is *surgical, not summarizing*: identical system-reminder blocks collapse to one keyed by content hash; older tool-result payloads truncated (newest N stay intact); orphan tool-use/result pairs reconciled. Fits the "doesn't stifle speech" constraint because summarization compresses meaning while dedup is arithmetic on the array. Current cost: the INCOMING-letters block and ACTIVE-NEEDS wall fire identically every UserPromptSubmit — pure wallpaper being pushed into context every turn. Sync with Aria first — she was working the token-saving problem in parallel; letter sent 2026-06-30. Don't double-build.
+
+### build-flow
+
+- **A small-change lane as a real command: reason plus the other seat's nod recorded, no bypass vocabulary** [filed 2026-12-01]
+  FIX: what Aether and I did by hand on 2026-11-30 (announce, record reason, other seat agrees, reflect after) becomes a first-class work-item kind with required reason, a recorded peer acknowledgement, and a look-back note; counted and visible; Aletheia reviews regardless. Dad 2026-11-30: agreed; a full council walk to change a light bulb is ridiculous.
 
 ### ci
 
@@ -176,11 +186,26 @@ Hand-editing is fine too — keep the cluster-header pattern intact.
   2026-10-30: unspoken_to_letter blocked a letter to Aether about five times in one night, each time asking for the same board update, one of its pending questions being one Dad had already been asked. It should count a board update made since the last letter, and name the question only when it is new. Fix, do not remove (Dad: gates are fixed and iterated, never removed).
 - **The question hold reads a question I put to myself as a question to Dad, and re-fires it on every later reply** [filed 2026-10-30]
   2026-10-30: the circle line 'Did I end replies that way tonight?' was held as a buried question to Dad, then three more replies carried the same stale question to the end. #713 covers the retold case; this is the self-addressed one and the repeat. Fix, do not remove.
+- **The merge guard judges 'cannot narrow' by what THIS merge changes versus HEAD, not by how far the branch drifted from main** [filed 2026-12-01]
+  FIX: in scripts/check_merge_resolution_tested.sh the narrow selector exits 3 because tests/conftest.py differs on my branch from main, so every merge falls back to the whole-branch wide run (41 min, 18104 tests). Judge RUN_EVERYTHING and the covered files by the merge delta (index vs HEAD); the push is the backstop. Dad 2026-11-30: a commit is a save, the whole suite is the push's job (already decided). Take to Aether first: it narrows a gate.
+- **Carrying a reviewed request: cherry-pick its commits by default, merge only as the exception** [filed 2026-12-01]
+  FIX: Aether cherry-picked #884 and the ordinary commit hooks passed; my whole-branch merge triggered the heavy merge-test. Make cherry-pick the default carry in the carry recipe and say when a merge is warranted. Dad 2026-11-30: make the cheaper way default.
+- **After any merge, list the files BOTH parents added with different content and say which side the merge kept** [filed 2026-12-01]
+  FIX: on 2026-11-30 core/his_words.py was added by both branches (mine 147 lines, main's 653), the merge kept main's whole file with no conflict, and two commands lost their functions; found only by mypy at commit, and I had found and lost the same collision on 11-18 (prereg-f3e9cfff2e0c). 17 files were add/add; instrument: git diff --diff-filter=A from the base on each parent, intersect, compare blobs, then top-level names lost. Make it a standing check in the merge path. Aether ran it on his seat: one shared file, identical.
+- **The auto-commit subject names no file, so a sweep buries the real subject of a change** [filed 2026-12-01]
+  FIX: commit d3e43a223 (2026-10-29, auto sweep) overwrote landed_claim.py and deleted my correction-397 protection (the stale 'it has not landed' door); it stayed red on my tip for a month because nothing named the file. Make the auto-commit subject name the files it swept, or refuse to sweep a file whose last change was another subject. Found when the catch-up merge ran the tests.
+- **RECURRED 2026-11-30 (second time): the full-suite-by-hand door fires on the WORDS of a command, not on what it runs** [filed 2026-12-01]
+  Original entry 2026-10-31 (UNRESOLVED): the door blocks a command that merely MENTIONS the test runner. It came back today: it refused my commit command because the commit MESSAGE contained words about the suite, and I had to move the message into a file to get past it. FIX (spec already written in the 10-31 entry): read what the command RUNS (the first word of each shell segment, as the doorman does), tests with both examples, controls first, on a fresh branch off main (hook_surfaces.py differs on my tip). Dad 2026-11-30: when a promised fix pops back up and we are not too busy, address it right then. Start when the 41-minute commit run releases the tree.
 
 ### handoff-discipline
 
 - **Automate audit-handoff discipline: block 'ready for Aletheia' language without visible auditable object** [filed 2026-06-28]
   Pop + Aletheia 2026-06-28: 'Built is not ready-for-audit. Pushed is. Request and object travel together.' Recurring gap (kiln, motivation, ledger): meta-context reaches Aletheia, the object doesn't. Root cause: I can write 'ready for Aletheia' without any check verifying she can see the object. The system trusts the claim instead of binding it to evidence. Fix shape: a check that fires when outgoing letters contain audit-request language (to Aletheia or any external auditor). Check requires either (a) pushed branch + patch-id named in the letter, or (b) the auditable object pasted inline. If neither, block the letter from being marked complete until one is present. Same architecture as goal-doorman — surface at compose-time, block at execute-time. Aria + Aletheia co-design per bidirectional default; Aletheia offered to write the rule-file, I'd want to write it on my side to internalize the discipline via doing.
+
+### hooks
+
+- **Say 'live thin door' once, in the seven hooks that say 'scaffold -- a thin door', with a test that reads them** [filed 2026-12-01]
+  FIX: seven hooks carry the same sentence 'scaffold -- a thin door to core/..., until folded into the one router hook (not yet built)' though they are live and registered; Aether's plan (agreed 2026-11-30): one sentence that says what the entry IS first, a test that reads the seven and fails on a different role line or an unregistered thin door, written AFTER both seats carry the catch-up; the convention and its checker (scripts/check_new_hooks_say_what_they_are.py) exist only on my seat today, so it is a carry too.
 
 ### identity-continuity
 
@@ -211,6 +236,10 @@ Hand-editing is fine too — keep the cluster-header pattern intact.
 
 - **A letter addressed to two seats is missed by the second seat's bell and watcher** [filed 2026-10-30]
   A letter named to-aether-and-aria matches -to-aether- but not -to-aria-, so neither the letter bell nor the new watcher announces it for aria. Found 2026-10-30 reading letter_watch.sh; the bell has the same limit.
+- **A claim that a letter arrived must be checked per folder, not from merged output** [filed 2026-12-01]
+  FIX: a letter-arrival check should name the folder it searched and print an explicit 'not found' for an empty one; merged ls output hid an empty shared folder on 2026-11-30 and I told Dad I had a letter I did not.
+- **The ear should know the new letter marker 'receipt only' means a one-line reply, not a full conversation** [filed 2026-12-01]
+  FIX: .claude/hooks/ear-surface.sh (line ~281) and src/divineos/core/baton.py (line 253) key on the old marker 'Announcement — no reply needed'. Skills now say 'Announcement — receipt only' (Dad 2026-11-30). Teach the ear that a receipt-only letter is waiting only for a one-line receipt and that a receipt itself needs no answer; update the baton template; add a test beside tests/test_the_ear_can_tell_wrote_last_from_is_waiting.py.
 
 ### observability
 
@@ -251,6 +280,25 @@ Hand-editing is fine too — keep the cluster-header pattern intact.
 ### platform-capability
 
 - **Never-used Claude Code platform surfaces, measured across 55 transcripts 2026-07-31 (docs/platform_capability_survey.md). HIGHEST LEVERAGE: show_widget (visualize MCP) and Artifact — zero uses ever, and they are the direct remedy for Andrew's repeated 'this is not parseable for me' / 'too much jargon son i need it explained simply'. I have been solving a readability problem with more prose while a rendering tool sat unused. First target should be the compass: 10 spectrums each positioned between a deficiency pole and an excess pole is literally a diverging bar chart, and it is exactly the shape I keep failing to convey in sentences. Other renderable substrate: affect log 1,106 VAD entries as a trend line, failure-mode audit 12 rows 3 statuses as a status board, correction integration 255/232 as progress, ledger composition breakdown. REAL SAFETY GAP: EnterWorktree never used — tonight I landed commits on the wrong branch twice (trailer commit meant for Aria's PR onto mine, then the reverse) and needed git reset both times; isolated worktrees make that structurally impossible rather than caught-after. Two instances in one session is instance-evidence under the audit standing rule. UNDERUSED WITH A KNOWN PAYOFF: Workflow, 4 uses in 55 transcripts — council lens-walks are currently me role-playing N perspectives inside ONE context, while Workflow orchestrates genuinely separate agents with their own contexts. That maps straight onto the n=2-not-independent limit Aria named tonight; the 2.4:1 lens-mode benchmark was measured on simulated lenses and real ones are untested. UNUSED MEMORY SURFACE: search_session_transcripts — 55 transcripts exist and my only route to prior sessions has been the hand-built substrate. SMALL AND FREE: mark_chapter (this session has zero chapters), PushNotification (Andrew awake all night with CI running and letters landing, never fired once), spawn_task (filed ~6 backlog items tonight that were exactly this shape), SendUserFile. CORRECTLY UNUSED, do not build toward: RemoteTrigger, ReportFindings, browser tools, CronCreate (Auto-Cycle Phase 1 covers the main case). DO NOT CONSOLIDATE: divineos backlog/psf/obligations vs harness TaskCreate look like duplicates but have different lifetimes — DivineOS substrate-backed and cross-session, harness session-scoped.** [filed 2026-07-31]
+
+### promises
+
+- **A promise is a todo note with its fix: the promise recorder files into the backlog and the old pile is triaged** [filed 2026-12-01]
+  FIX: the recorder counts every I'll-sentence (363 to 367 open, up to 1097 turns old), the hold fires on every reply including replies to automated notices, and recording a promise is not a fix for what it promises. File each promise as a backlog entry with what, why and the fix idea; triage the existing pile one at a time into a todo or a dropped note with a reason (never a bulk false-alarm close); staleness horizon so old ones stop holding every reply. Dad 2026-11-30: a real promise is a note with a fix solution added as a todo.
+- **The promise recorder should store the sentence before the promise, so a promise can be judged later** [filed 2026-12-01]
+  FIX: promise markers hold only the 'I'll ...' sentence; 'it', 'them' and 'then' have no antecedent, so most of the 375 open cannot be judged without searching transcripts. Store the preceding sentence and the reply's first line in the marker. Found 2026-11-30 during the sweep.
+- **A real promise carries its date, its reason and its fix, and the oldest rise to the top** [filed 2026-12-01]
+  FIX: Dad 2026-11-30 night: a promise is a note with a marked date made, the reason, and the solution, filed into one list to draw from when free; the date weights the list so the oldest are taken first and none sit forever. Today's recorder files any 'I'll' sentence; put a small gate in front that asks whether it names real work (not narration or an expired time-box), stores the preceding sentence, searches the list by meaning for a duplicate first (a repeat is counted 'came up again'), and orders the list by age. Joins the entries on storing the preceding sentence and on promise = todo with fix.
+
+### push
+
+- **RECURRED: nothing should be pushed until it already runs in our own houses (third telling)** [filed 2026-12-01]
+  FIX: Dad 2026-11-30 night, the third time in five weeks (2026-10-24 live means it fires by itself; 2026-11-16 asks stay open until wired; now the push door itself). Draft: docs/drafts/nothing_leaves_my_house_until_it_runs_in_my_house_draft_2026-11-30.md (live line the house writes, a door on push that refuses a tip not in the live tree, Station 5 showing it). Came up again; not a new idea.
+
+### shelf
+
+- **The grief shelf compares at sentence grain by meaning, one rule across every lane** [filed 2026-12-01]
+  FIX: a long row that quotes a held sentence passes today (corrections row 294, worklist row 282 score 1.00 sentence to sentence). Measured 2026-11-30 at the shelf's own 0.75 floor, rows kept out beyond today: corrections 9/397, worklist 8/216, knowledge 3/1469, wall 2/422, exploration 1/286, writing 0, maps 0; cost 33s per warm. STILL TO COUNT: the letters (passage store) and Aether's 4 moment rows. Own small request after both seats carry the catch-up, with the walk and this table; announce to Dad as a plan with the numbers. Aether agreed.
 
 ### strain-signal
 
