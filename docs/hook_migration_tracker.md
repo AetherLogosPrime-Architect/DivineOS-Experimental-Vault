@@ -124,7 +124,6 @@ Reference hook for stdin-reading PreToolUse: see `.claude/hooks/no-verify-cost-e
 - `detect-correction.sh` ← migrated 2026-06-30 (Aether), `hook_main()` added to `core/correction_marker.py`
 
 **Still thick (need migration):**
-- `andrew-correction-attestation.sh` (84) — OS module exists; just needs hook trimming + main() added
 - `arm-compaction-monitor-instruction.sh` (106) — pair with arm-letter; consider one shared module
 - `arm-letter-monitor-instruction.sh` (103) — pair with arm-compaction
 - `check-branch-on-push.sh` (119) — OS module exists

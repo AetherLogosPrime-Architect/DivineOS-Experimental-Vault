@@ -152,7 +152,6 @@ src/divineos/core/bypass_telemetry.py
 src/divineos/cli/consumer_status_commands.py
 src/divineos/core/operating_loop/tool_output_truncation_detector.py
 scripts/check_prereg_for_new_infra.py
-.claude/hooks/andrew-correction-attestation.sh
 tests/test_no_agent_settable_bypasses.py
 src/divineos/core/gravity_classifier.py
 .claude/hooks/state-gravity-surface.sh

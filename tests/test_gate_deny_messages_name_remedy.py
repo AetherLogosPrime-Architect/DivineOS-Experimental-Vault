@@ -561,7 +561,6 @@ def test_meta_check_finds_known_gates():
         # one reason it is NOT meant to detect.
         "require-briefing.sh",
         "check-pending-obligations.sh",
-        "andrew-correction-attestation.sh",
     }
     missing = expected_present - inspected
     assert not missing, (

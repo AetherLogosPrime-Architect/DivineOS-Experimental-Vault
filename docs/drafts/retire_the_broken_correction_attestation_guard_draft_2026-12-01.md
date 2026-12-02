@@ -19,5 +19,9 @@ What none of them can prove: that the stated root cause is TRUE. They show the q
 - the comment in `src/divineos/cli/__init__.py` (line 73) that describes it, plus any test that names it (`tests/test_gate_remedy_reachability.py` first, to look at)
 - Order: carry Aether's retirement as ONE change with its tests, then run the neighbours, then his CARRIED line, then it goes up.
 
+## The real list of places that name the guard (searched 2026-12-02 3 AM, whole tree, source and scripts and docs and tests; backups excluded)
+Hook file; `.claude/settings.json:173` (registration); `.claude/hooks/resolver-health-check.sh:33` (expects it); `src/divineos/cli/__init__.py:73` (a comment); `scripts/guardrail_files.txt:155`; `scripts/hook_bypass_commands.txt:8` (a comment); `scripts/refusal_behind_failsoft_baseline.txt:86`; `docs/AUTOMATION_REGISTER.md:78`; `docs/hook_migration_tracker.md:127`; and three tests that list the hook by name (`test_every_refusing_hook_says_what_did_not_run.py:184`, `test_gate_deny_message_has_remedy.py:60`, `test_gate_deny_messages_name_remedy.py:564`). Four `.bak` copies of settings files also name it; backups are for Dad and Aether to rule on, not mine. Baseline before any change: the three tests plus `test_gate_remedy_reachability.py` give 128 passed, 89 skipped.
+Order (Lamport, walk-712a506ffc00): replacement verified live; registration out of settings.json; THEN the hook moves to `archive/superseded/` with its ledger row; then the lists, the health check, the comment, the docs, the three tests; then the same four tests again and the resolver health check.
+
 ## Not decided
 Whether to keep a working replacement for the intent "a correction must change something". Dad says the guard can go if the root-cause rule is held, and it is held at the three points above; I do not propose a replacement.

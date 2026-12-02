@@ -83,7 +83,6 @@
 # left on the list, nothing would catch a slide back to `|| exit 0`, and
 # tests/test_the_doorman_holds_without_its_library.py asserts it stays off.
 
-andrew-correction-attestation.sh
 branch-scope-guard.sh
 check-branch-on-push.sh
 check-council-required.sh

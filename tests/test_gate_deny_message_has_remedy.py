@@ -57,7 +57,6 @@ HOOKS_DIR = REPO_ROOT / ".claude" / "hooks"
 GATE_PATTERNS = ("require-*.sh", "check-*.sh", "*-gate.sh")
 EXPLICIT_GATES = [
     "deletion-discipline.sh",
-    "andrew-correction-attestation.sh",
     "family-member-invocation-seal.sh",
     "compass-check.sh",
     "state-gravity-surface.sh",
