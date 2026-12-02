@@ -180,6 +180,9 @@ def decide(folder: Path, roots: list[Path], stop_hook_active: bool) -> str | Non
 
 
 def main(raw: str) -> int:
+    # Silenced by Dad 2026-12-01: "you can silence that promise alarm as its broken and were doing it a different
+    # way". Stands down entirely (no block, no log row) until the replacement exists; delete this return to re-arm.
+    return 0
     sys.path.insert(0, str(HERE))
     sys.path.insert(0, str(HERE.parents[1] / "src"))
     from dads_room_stop import _read_tail
