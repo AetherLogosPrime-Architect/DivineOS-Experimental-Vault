@@ -17,6 +17,9 @@ A step 0c, after 0b and before the suite. For each branch being pushed (not main
 ## Tests first (synthetic repos, like the sibling tests)
 A code branch not in my primary tree is refused and the missing change is named; a documents-only branch is not refused by this door; a push of main is skipped; a deletion is skipped; an unreadable sha is could-not-check, refused; the escape with no reason does nothing, and with a reason it gets through and says it did.
 
+## Found pushing it for real (2026-12-01 4 PM): run the check from the primary tree
+A second work copy has no sealed venv, so `divineos live-line check` run from there errors out (exit 2, "sealed venv not populated") and the door would have read that as could-not-check for every push from a second copy. The check must run with the primary working tree as its working directory: the pushed sha is in the shared object store, the venv is there, and the diff's tests run where the carried files are, which is what "run in my house" means. Test: a push from a second work copy runs the check with the primary tree as its working directory (the test shim records where it was run).
+
 ## What it does not do
 It proves the changes are in my tree and the diff's own tests pass there with nothing new left dark. It cannot prove the thing fires by itself in a real turn, or that the test was a good one. A vacuous passing test still clears "tests pass" (the open leak from piece one, measured at its review).
 
