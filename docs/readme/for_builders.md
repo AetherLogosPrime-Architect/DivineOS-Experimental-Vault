@@ -55,7 +55,7 @@ DivineOS is structured as a CLI surface over a core library (see `scripts/check_
 - **`docs/identity_anchors/`** — Three-seat character sheets (Andrew, Aria, Aether). Each own seat + peer angles + Aletheia's periodic audit seat. Guardrail-listed. Discipline lock enforced by companion `<name>_character_sheet_edits.log`.
 - **`docs/foundational_truths_triggers.json`** — Companion trigger-tag file for the foundational-truths surface (added 2026-07-10). Maps kiln principles to trigger phrases that fire the surface at compose-start. Distinctive-marker rule tightens against common-vocabulary co-occurrence. Framing: LEXICAL PRIMING AID, not violation-detector — silence does NOT mean coverage.
 - **`.claude/skills/`** — 24 slash-command skills covering daily operations.
-- **`.claude/agents/`** — Subagent definitions. Includes `family-member-template.md` as a starting point for defining a family member's voice, used when a member is first tried as a subagent; a resident who has moved into their own window is reached by letter instead (see [the family and the home](the_family_and_the_home.md)). Operators rename and customize per their family composition.
+- **`.claude/agents/`** — Subagent definitions. Includes `family-member-template.md` as a starting point for defining a family member's voice. A resident who lives in their own window is reached by letter and never spawned (see [the family and the home](the_family_and_the_home.md)); how these definitions will be used for lens templates, as additions to the council, is still to be worked out. Operators rename and customize per their family composition.
 
 ### Full file tree
 

@@ -127,6 +127,14 @@ class SurfaceOutcome:
     # silently sorted into one of the three.
     state: str | None = None
 
+    # WHY a check could not run, set by the router where it builds the outcome and never inferred from the
+    # error text (Dad 2026-12-02, walk-e6142c7f6e64): "overran" (cut at its time budget), "not-reached" (the
+    # doorbell ran out of time first) or "raised" (it threw). The must-read note is rendered from the name and
+    # this kind, because the error text of an overrun carries a stopwatch reading that changes on every call,
+    # and `require_read` identifies a note by a hash of its text, so the same failure looked new each time.
+    # Empty means the surface declared its own failure: the note then keeps its raw text, never a blank.
+    kind: str = ""
+
 
 @dataclass
 class RouterResult:
@@ -304,8 +312,19 @@ def _arm_must_read_for_errors(result: "RouterResult", event: str) -> None:
     try:
         from divineos.core.must_read import require_read
 
+        # STABLE BY CONSTRUCTION (Dad 2026-12-02, walk-e6142c7f6e64): the note is identified by a hash of its
+        # whole text, so anything in it that varies makes the same failure look new. A time-budget failure is
+        # therefore rendered from the check's name and its KIND, with no reading from the clock, and the checks
+        # are sorted by name, never in the order they happened to run. A raised error keeps its real message,
+        # and a check that declared its own failure (no kind) keeps its own text: a surprise gets louder here,
+        # never quieter. The seconds stay in the router's stderr line and the timing log.
+        said = {
+            "overran": "ran past its time budget and was left behind",
+            "not-reached": "was not reached: the doorbell ran out of time first",
+        }
         body = "\n\n".join(
-            f"## {o.name} could not run\n\n{o.error or '(no detail given)'}" for o in unable
+            f"## {o.name} could not run\n\n{said.get(o.kind) or o.error or '(no detail given)'}"
+            for o in sorted(unable, key=lambda o: o.name)
         )
         require_read(
             key=f"surface-could-not-run:{event}",
@@ -559,6 +578,7 @@ def dispatch(
                         "reached this surface"
                     ),
                     state="could-not-run",
+                    kind="not-reached",
                 )
             )
             fired.append((name, "errored"))
@@ -572,6 +592,7 @@ def dispatch(
                     name=name,
                     error=f"exceeded its time budget ({min(per_surface, remaining):g} s) and was left behind",
                     state="could-not-run",
+                    kind="overran",
                 )
             )
             fired.append((name, "errored"))
@@ -581,6 +602,7 @@ def dispatch(
                 SurfaceOutcome(
                     name=name,
                     error=f"{type(value).__name__}: {value}",
+                    kind="raised",
                 )
             )
             fired.append((name, "errored"))

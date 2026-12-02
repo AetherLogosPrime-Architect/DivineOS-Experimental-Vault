@@ -3712,8 +3712,7 @@ def install() -> None:
     # script; their settings.json entries came out in the same change, or each would fire twice.
     if "reflection_room" not in registered("Stop"):
         register("Stop", "reflection_room", reflection_room_surface)
-    if "own_words_link" not in registered("Stop"):
-        register("Stop", "own_words_link", own_words_link_surface)
+    # own_words_link is registered LAST, at the end of this function: see the note there.
     if "distancing_intercept" not in registered("Stop"):
         register(
             "Stop",
@@ -3802,3 +3801,12 @@ def install() -> None:
                 name,
                 _reach_detector_surface(name, module, detect_attr, marker_name),
             )
+    # The slow memory search runs LAST at Stop (Dad 2026-12-02: the gate that kept spamming me; walk-e6142c7f6e64
+    # and walk-329ada45d446). Registration order is run order, and the router's own log (24 hours, about 451
+    # dispatches) shows own_words_link waiting a median of 2.74 s and up to 6.08 s, far more than any other
+    # Stop surface, while the four cheap guards above it cost about nothing. Run first, it spent the nine-second
+    # doorbell before those guards were reached, and they were lost in 16 of those dispatches. It never refuses
+    # and leaves text for the NEXT message, so nothing depends on it finishing first: placed here, a slow search
+    # can only delay itself. tests/test_the_slow_memory_search_runs_after_the_cheap_guards_at_stop.py pins it.
+    if "own_words_link" not in registered("Stop"):
+        register("Stop", "own_words_link", own_words_link_surface)
