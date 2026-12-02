@@ -74,11 +74,15 @@ def _commit(repo: Path, rel: str, text: str, message: str) -> None:
 
 @pytest.fixture
 def repo(tmp_path: Path) -> Path:
-    root = tmp_path / "repo"
-    root.mkdir()
+    # A space in the directory name on purpose: the real primary tree is "C:/DIVINE OS/...", so an unquoted path fails.
+    root = tmp_path / "my house" / "repo"
+    root.mkdir(parents=True)
+    (root / ".sealed").write_text("the primary tree holds the sealed venv\n", encoding="utf-8")
     _git(root, "init", "-q", "-b", "main")
     _git(root, "config", "user.email", "test@example.invalid")
     _git(root, "config", "user.name", "test")
+    # Untracked, so a second work copy made from a commit does NOT have it, like a real second copy has no venv.
+    (root / ".git" / "info" / "exclude").write_text(".sealed\n", encoding="utf-8")
     (root / "scripts").mkdir()
     for name in _NEEDED:
         shutil.copy2(_SCRIPTS / name, root / "scripts" / name)
@@ -96,8 +100,12 @@ def shim_dir(tmp_path: Path) -> Path:
     bin_dir.mkdir()
     shim = bin_dir / "divineos"
     python = Path(sys.executable).as_posix()
+    # Behaves like the real wrapper: outside a tree that holds the sealed venv it refuses with exit 2, which is what
+    # the real `divineos` did from a second work copy on 2026-12-01 ("sealed venv not populated").
     shim.write_text(
-        f'#!/bin/bash\nexec "{python}" -c "from divineos.cli import cli; cli()" "$@"\n',
+        "#!/bin/bash\n"
+        'if [[ ! -f "$PWD/.sealed" ]]; then echo "divineos: sealed venv not populated" >&2; exit 2; fi\n'
+        f'exec "{python}" -c "from divineos.cli import cli; cli()" "$@"\n',
         encoding="utf-8",
     )
     return bin_dir
@@ -144,6 +152,30 @@ def test_a_code_branch_not_in_my_primary_tree_is_refused_and_named(repo, shim_di
     assert result.returncode == 26, _said(result)[-2500:]
     assert _REFUSAL in _said(result)
     assert "not in your own tree" in _said(result)
+
+
+def test_a_push_from_a_second_work_copy_runs_the_check_in_the_primary_tree(
+    repo, shim_dir, tmp_path
+):
+    """Found pushing for real 2026-12-01: a second work copy has no sealed venv, so the check run from there died
+    with exit 2 and every push from a second copy read as could-not-check. The check runs in the primary tree, the
+    one that holds the venv and the carried files, whatever directory the push was made from."""
+    sha = _code_branch_not_carried(repo)
+    second = tmp_path / "second copy"
+    _git(repo, "worktree", "add", "-q", "--detach", str(second), "main")
+    assert not (second / ".sealed").exists()
+    result = subprocess.run(
+        [_BASH, str(second / "scripts" / "check_push_readiness.sh")],
+        input=f"refs/heads/work {sha} refs/heads/work {_ZERO}\n",
+        capture_output=True,
+        text=True,
+        timeout=420,
+        cwd=str(second),
+        env=_env(shim_dir),
+    )
+    assert "sealed venv not populated" not in _said(result), _said(result)[-2500:]
+    assert result.returncode == 26, _said(result)[-2500:]
+    assert _REFUSAL in _said(result)
 
 
 def test_the_refusal_says_which_tree_it_used_as_live(repo, shim_dir):
