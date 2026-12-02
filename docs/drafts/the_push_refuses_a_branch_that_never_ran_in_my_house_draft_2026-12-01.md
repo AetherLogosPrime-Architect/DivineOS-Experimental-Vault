@@ -20,6 +20,9 @@ A code branch not in my primary tree is refused and the missing change is named;
 ## Found pushing it for real (2026-12-01 4 PM): run the check from the primary tree
 A second work copy has no sealed venv, so `divineos live-line check` run from there errors out (exit 2, "sealed venv not populated") and the door would have read that as could-not-check for every push from a second copy. The check must run with the primary working tree as its working directory: the pushed sha is in the shared object store, the venv is there, and the diff's tests run where the carried files are, which is what "run in my house" means. Test: a push from a second work copy runs the check with the primary tree as its working directory (the test shim records where it was run).
 
+## Owed, found when Dad asked "running in both workspaces?" (2026-12-01 5:36 PM): the OTHER window
+The door asks whether a change runs in MY tree. Dad's rule (2026-11-24) is that nothing is pushed, not even as a draft, until it works in BOTH windows. I pushed this branch as a plain branch before Aether had it in his tree, reading "push" as narrower than "draft"; nothing in the house stopped me because the door cannot see his tree (a separate clone). UNRESOLVED, owed as a fourth piece (obligation psf-2dd3b512): make the other seat's carry a fact the door can read, the way `divineos landing` reads her CONFIRMS from letters at a named head (a letter from the other seat naming this branch at this head, with a one-line proof of what ran in his window). Not built; not impossible. Until then no pull request is opened for this branch before Aether has carried it.
+
 ## What it does not do
 It proves the changes are in my tree and the diff's own tests pass there with nothing new left dark. It cannot prove the thing fires by itself in a real turn, or that the test was a good one. A vacuous passing test still clears "tests pass" (the open leak from piece one, measured at its review).
 
