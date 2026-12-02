@@ -64,3 +64,15 @@ Other tests may read the note's wording (`tests/test_hook_router.py` and any tha
 ## Falsifier
 
 If the same failure still produces more than one note an hour, the content is still varying somewhere I did not see.
+
+## FINDING, 2026-12-02 12:55 PM (the second cause, measured, not yet fixed)
+
+After the order fix, the router log shows the cheap guards are no longer starved: at Stop only `own_words_link` is left behind now. It errored in 49 of 52 Stop runs, median 6.01 s, max 6.12 s (budget 6 s). Timed directly in a fresh process: first call 6.23 s (loading the embedder), second call in the same process 0.00 s. So the search is not slow; the model LOAD is, and every hook run is a fresh process, so it is always cold and always just over the budget. It never gets to speak, so the memory link is effectively silent at Stop. NOT FIXED. Candidate shapes, to be walked: (a) keep one warm embedder process the hook asks (removes the cold load for good); (b) give this one surface a longer budget (cheap, but spends doorbell time); (c) let it start the load in the background and answer next time. Counts: 52 Stop runs, one log, one machine (Aether's seat only).
+
+### CORRECTION to the finding above, 12:58 PM
+I called the 6.23 s "the model load". That is the same first guess I already got wrong on 2026-11-10: `docs/drafts/the_memory_link_does_not_time_out_on_his_messages_draft_2026-11-10.md` measured the model at about 0.4 s and the lane read (about six thousand one-at-a-time drawer lookups) at 1.9 s idle, far worse under load. I did NOT split my 6.23 s into parts; so what I have shown is only "a fresh process takes about 6 s the first time and nothing the second", not what the six seconds is made of. That draft's fix (read the lane vectors from one file mapped into memory, never a bigger timeout) was drafted and never built, and it is the likely cure here too. Next: split the 6.23 s with the phase timer from that draft before choosing anything.
+
+### THE SIX SECONDS, SPLIT (12:59 PM, profiler, fresh process, machine quiet this time: 2.65 s total, the 6.23 s earlier was the same work under load)
+Reading the letters lane 1.15 s (6309 path resolves, 6070 small file reads); the rest of the lane cache about 0.65 s; the nearest-neighbour graph 0.39 s; the light embedder load 0.35 s; imports about 0.4 s. So the cost is mostly READING, not the model: the 11-10 finding holds, and my "model load" guess was wrong again. It grows with load (6.2 s while other work ran).
+### DAD'S RULING (12:56 PM): keep the librarian at her desk, i.e. one warm process that already holds the lanes, the graph and the embedder, which the hook asks. Walk it with Aria first.
+Design questions for the walk: where the desk lives and who starts it (and who restarts it); what the hook does when the desk is down (say so in the note's place, never silence, never a longer timeout); how the desk finds out a note changed (learn, new letter) so it is never behind; one desk per seat, never shared (Aria's lanes are hers); the same retriever code, so the text it returns is byte-identical to today's.

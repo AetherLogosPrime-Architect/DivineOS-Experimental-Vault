@@ -1,6 +1,6 @@
 # The night letter in chat is each seat's own side only
 
-**Draft, 2026-12-02.** Status: DRAFT, NOT WALKED, NOT BUILT. Aria has not read it.
+**Draft, 2026-12-02.** Status: BUILT in Aether's house (test first, 21 pass in test_night_timer_letter.py), Dad approved the wording 12:43 PM, letter sent to Aria for her read and carry. NOT WALKED. Not committed by me, not pushed.
 **Asked by:** Dad, 2026-12-02 morning: when the night letter comes, each of us says only our own side; Aria says hers when he messages her; just like now but each seat posting only its own.
 
 ## What is wrong today

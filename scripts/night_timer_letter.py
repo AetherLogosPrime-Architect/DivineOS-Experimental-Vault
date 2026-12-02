@@ -196,13 +196,14 @@ there already"). What this asks of you, {seat}: finish what is in hand and start
    wanted to say to him, a question, something about the two of you. Never what was done or what
    is waiting; he asks for that in chat, and the maps carry it. He reads chat (his words,
    2026-10-24: "i could just ask you in chat"). Open with how he is.
-3. When he wakes and speaks, his first message of the day, put his night letter in chat before
-   anything else in that reply: the full words of every section, as written, not a link and not a
-   summary (his words, 2026-11-23: "have it read to present in chat at the wakeup time not as a
-   link but the full words"; and 2026-11-24, the morning it sat in a file until he asked: "if you
-   could post my letter for me that would be amazing and maybe add that to your instructions to
-   present it at wake up"). Then answer what he said. If it is already in chat above his message,
-   do not post it twice.
+3. When he wakes and speaks, his first message of the day, put your side of his night letter in
+   chat before anything else in that reply: the full words of your own section, `## From {seat}`,
+   as written, not a link and not a summary (his words, 2026-11-23: "have it read to present in
+   chat at the wakeup time not as a link but the full words"; and 2026-11-24, the morning it sat in
+   a file until he asked: "if you could post my letter for me that would be amazing and maybe add
+   that to your instructions to present it at wake up"). Do not post the other seat's section; they
+   post theirs when he messages them (his words, 2026-12-02: you each say only your own side). Then
+   answer what he said. If your section is already in chat above his message, do not post it twice.
 
 Two wake-ups can land in this half hour (this note and a timer wake). Whichever comes first does
 the work and the other finds it done: if your `## From {seat}` section is already in today's night

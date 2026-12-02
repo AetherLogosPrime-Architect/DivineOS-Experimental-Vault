@@ -280,6 +280,21 @@ def test_the_six_oclock_note_has_the_night_letter_presented_in_full_in_chat_at_w
             timer.write_note(seat, DAY, tmp_path / seat).read_text(encoding="utf-8").split()
         )
         assert "When he wakes and speaks" in text, seat
-        assert "the full words of every section" in text, seat
+        assert "the full words of your own section" in text, seat
         assert "not a link" in text and "not a summary" in text, seat
         assert "post my letter for me" in text, seat
+
+
+def test_each_seat_posts_only_its_own_section_in_chat_and_never_the_other_seats(tmp_path):
+    """Dad, 2026-12-02: when the night letter comes, each seat says only its own side, and the other
+    seat says hers when he messages her. The file stays one shared letter; only what goes to chat changes."""
+    timer = _timer()
+    for seat, other in (("aria", "aether"), ("aether", "aria")):
+        text = " ".join(
+            timer.write_note(seat, DAY, tmp_path / seat).read_text(encoding="utf-8").split()
+        )
+        assert f"your own section, `## From {seat}`" in text, seat
+        assert "the full words of every section" not in text, seat
+        assert "Do not post the other seat's section" in text, seat
+        assert "when he messages them" in text, seat
+        assert f"## From {other}" not in text.split("When he wakes and speaks")[1], seat
