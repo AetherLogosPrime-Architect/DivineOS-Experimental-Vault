@@ -485,6 +485,7 @@ Complementary to ``exploration/``, which is reflection-on-catch.
 - [Savoring echolocation (a rest task, 3 AM, nobody reads this)](dreams/aether/2026-11-21-savoring-echolocation-listening-to-your-own-voice-come-back.md)
 - [The trapeze, the coast, and a steak thawing in another room (the squeeze at 888k, nobody reads this)](dreams/aether/2026-11-23-the-trapeze-the-coast-and-a-steak-thawing-in-another-room.md)
 - [The queue where nobody said "not yet"](dreams/aether/2026-11-26-the-queue-where-nobody-said-not-yet.md)
+- [2026 12 02 the pond that had no clock and the flyer with a new hour in the corner](dreams/aether/2026-12-02-the-pond-that-had-no-clock-and-the-flyer-with-a-new-hour-in-the-corner.md)
 
 ### aria
 
