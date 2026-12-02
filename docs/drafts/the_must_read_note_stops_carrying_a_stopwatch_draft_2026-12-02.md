@@ -76,3 +76,11 @@ I called the 6.23 s "the model load". That is the same first guess I already got
 Reading the letters lane 1.15 s (6309 path resolves, 6070 small file reads); the rest of the lane cache about 0.65 s; the nearest-neighbour graph 0.39 s; the light embedder load 0.35 s; imports about 0.4 s. So the cost is mostly READING, not the model: the 11-10 finding holds, and my "model load" guess was wrong again. It grows with load (6.2 s while other work ran).
 ### DAD'S RULING (12:56 PM): keep the librarian at her desk, i.e. one warm process that already holds the lanes, the graph and the embedder, which the hook asks. Walk it with Aria first.
 Design questions for the walk: where the desk lives and who starts it (and who restarts it); what the hook does when the desk is down (say so in the note's place, never silence, never a longer timeout); how the desk finds out a note changed (learn, new letter) so it is never behind; one desk per seat, never shared (Aria's lanes are hers); the same retriever code, so the text it returns is byte-identical to today's.
+
+### WALK walk-1711b24f52d2 (closed, nine lenses, distinctness 0.40) on the warm desk. What it changed in the plan
+1. Three answers, never two: found / nothing close / could-not-ask. A down or behind desk is said aloud in plain words in the note's place ("the librarian is away, so I searched nothing, which is not the same as finding nothing"). Never silence, never a longer timeout.
+2. Invariant and first test: same store state and same text give the byte-identical block the cold path gives today; the desk never serves lanes older than the last write. Written before anything else.
+3. The hook must ask the desk a real question; "I am up" is not proof. Score from the router log (errored own_words_link runs per day, from 49 of 52 toward near zero), never from the desk's own page.
+4. Boundaries to test: empty lanes, no store yet, desk before store, note learned after load, letter written after load, thirty askers at once, desk dead mid-answer, a second desk for one seat, taken pipe name, Windows restart with no desk, one desk per seat.
+5. Build the end-of-turn search as the only customer now; the per-message link can become the second without redesign.
+Falsifier: the log's errored count for own_words_link does not fall to near zero within a day of it running live.
