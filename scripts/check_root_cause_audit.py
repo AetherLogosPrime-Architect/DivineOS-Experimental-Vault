@@ -231,8 +231,63 @@ def validate_round(round_id: str) -> tuple[bool, str]:
     return True, "valid"
 
 
-def check_message(message: str) -> tuple[int, str]:
-    """Check a single commit message. Returns (exit_code, diagnostic)."""
+_MACHINERY_PREFIXES = ("src/", ".claude/hooks/", "scripts/")
+_ROOT_CAUSE_LINE_RE = re.compile(r"^(?:Root cause|No fault fixed):[ \t]*(.+)$", re.MULTILINE)
+_MIN_REASON_CHARS = 30
+
+
+def machinery_line_problem(message: str, paths: list[str]) -> str | None:
+    """Why a commit touching the machinery lacks its root-cause line, or None.
+
+    Judges the changed PATHS, not the title I write: a real fix titled as a
+    feature used to print "gate does not apply" and pass (2026-10-07). The line
+    proves the question was asked and answered in view, not that the answer is
+    true. A message starting "auto-commit" or "Merge " is exempt, so naming a
+    commit that way skips the check -- a known leak, left to the prereg review.
+    """
+    first = message.lstrip().splitlines()[0] if message.strip() else ""
+    if first.startswith(("Merge ", "auto-commit")):
+        return None
+    if not any(p.replace("\\", "/").startswith(_MACHINERY_PREFIXES) for p in paths):
+        return None
+    for m in _ROOT_CAUSE_LINE_RE.finditer(message):
+        if len(m.group(1).strip()) >= _MIN_REASON_CHARS:
+            return None
+    return (
+        "this commit changes the machinery (src/, .claude/hooks/, scripts/) but its message has "
+        "no 'Root cause: <what underneath was wrong and what now makes it unavailable>' line, "
+        "nor an honest 'No fault fixed: <why this repairs nothing>' line, of at least "
+        f"{_MIN_REASON_CHARS} characters."
+    )
+
+
+def _staged_paths() -> list[str]:
+    out = subprocess.run(
+        ["git", "diff", "--cached", "--name-only"], capture_output=True, text=True, check=True
+    )
+    return out.stdout.splitlines()
+
+
+def _commit_paths(sha: str) -> list[str]:
+    out = subprocess.run(
+        ["git", "diff-tree", "--no-commit-id", "--name-only", "-r", sha],
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    return out.stdout.splitlines()
+
+
+def check_message(message: str, paths: list[str] | None = None) -> tuple[int, str]:
+    """Check a single commit message. Returns (exit_code, diagnostic).
+
+    ``paths`` are the commit's changed files; when given, the content-based
+    root-cause-line rule applies in addition to the fix-title rule.
+    """
+    if paths is not None:
+        problem = machinery_line_problem(message, paths)
+        if problem:
+            return 1, f"[root-cause-audit] BLOCKED: {problem}"
     fix_shape, reasons = is_fix_shaped(message)
     if not fix_shape:
         return 0, "[root-cause-audit] not a fix-shaped commit; gate does not apply"
@@ -381,7 +436,7 @@ def main(argv: list[str] | None = None) -> int:
         except OSError as e:
             print(f"[root-cause-audit] could not read commit msg file: {e}")
             return 2
-        code, diag = check_message(message)
+        code, diag = check_message(message, _staged_paths())
         print(_relabel(diag, args.advisory))
         return code
 
@@ -392,7 +447,7 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     any_blocked = False
     for sha, msg in commits:
-        code, diag = check_message(msg)
+        code, diag = check_message(msg, _commit_paths(sha))
         if code != 0:
             any_blocked = True
             print(f"[root-cause-audit] commit {sha[:12]}:")
