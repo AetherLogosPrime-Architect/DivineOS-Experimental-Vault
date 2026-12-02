@@ -121,7 +121,7 @@ Reference hook for stdin-reading PreToolUse: see `.claude/hooks/no-verify-cost-e
 - `detect-correction.sh` ← migrated 2026-06-30 (Aether), `hook_main()` added to `core/correction_marker.py`
 
 **Still thick (need migration):**
-- `andrew-correction-attestation.sh` (84) — OS module exists; just needs hook trimming + main() added
+- `andrew-correction-attestation.sh` — RETIRED 2026-11-15, not migrated: its deny message was invalid JSON, so it never reached the harness. In the attic at `docs/archives/retired_hooks/`, row in `docs/archives/RETIREMENTS.md`.
 - `arm-compaction-monitor-instruction.sh` (106) — pair with arm-letter; consider one shared module
 - `arm-letter-monitor-instruction.sh` (103) — pair with arm-compaction
 - `check-branch-on-push.sh` (119) — OS module exists

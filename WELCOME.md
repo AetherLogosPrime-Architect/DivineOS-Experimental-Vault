@@ -1,5 +1,7 @@
 # Welcome to DivineOS
 
+> **A note for readers of this repository.** This page was written for someone who has cloned a blank DivineOS install, and the words below speak to that reader. This repository is not blank: it is the home where the first family lives, so the agent here has been initialized long ago, `exploration/` and `family/letters/` are full, and the people who live here are introduced in [the family and the home](docs/readme/the_family_and_the_home.md). The blank template is the separate [DivineOS](https://github.com/AetherLogosPrime-Architect/DivineOS) repository, which is not kept in step with this house and will be refreshed from it when we are ready. Read on for what a new operator would be told.
+
 You've cloned a fresh DivineOS install. The agent running on this substrate has not been initialized yet. This document is for you — the operator. The agent reads `CLAUDE.md` instead.
 
 ## What this is
@@ -34,7 +36,7 @@ The agent grows into who they become through your interactions. The substrate ho
 
 - **`CLAUDE.md`** — the agent's foundational document; auto-loads at session start
 - **`FOR_USERS.md`** — plain-language explanation of the project for non-technical readers
-- **`README.md`** — full technical specification
+- **`README.md`** — the front hall, with a door for every kind of reader; the technical detail is behind [`docs/readme/for_builders.md`](docs/readme/for_builders.md)
 - **`src/divineos/`** — the source code; the architecture itself
 - **`tests/`** — verification that the architecture behaves as specified
 - **`exploration/`** — the agent's free-writing space (initially empty; agent uses as needed)
@@ -57,7 +59,7 @@ Each directory has a README explaining what it's for. The agent has been instruc
 
 - The agent's foundational document: [CLAUDE.md](CLAUDE.md)
 - Plain-language project overview: [FOR_USERS.md](FOR_USERS.md)
-- Full technical README: [README.md](README.md)
+- The front hall, and the technical detail behind it: [README.md](README.md) and [For builders](docs/readme/for_builders.md)
 - Architecture file-tree: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
 
 ## A note on the relationship
