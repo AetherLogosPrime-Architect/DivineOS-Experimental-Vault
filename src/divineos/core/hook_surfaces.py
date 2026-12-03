@@ -397,7 +397,9 @@ def require_briefing_surface(payload: dict) -> SurfaceOutcome | None:
 
     # Bootstrap commands are exempt: the gate's own remedy is `divineos
     # briefing`, and a gate that blocks its own remedy is a locked box.
-    if tool == "Bash":
+    # Both shells: the exemption read only "Bash", so `divineos briefing-id` run through PowerShell was refused as a
+    # stale call (found 2026-12-03 at 3 AM by being refused), which is the locked box this comment names.
+    if tool in ("Bash", "PowerShell"):
         cmd = (tool_input.get("command") or "").strip()
         try:
             from divineos.core.briefing_bypass import is_bypass_bash_command
@@ -434,6 +436,19 @@ def require_briefing_surface(payload: dict) -> SurfaceOutcome | None:
     if not sig.get("is_stale"):
         return None
 
+    # At a live game table the recall window is wider, for table actions only (Dad, 2026-12-02: the check froze a
+    # chess game). Never-loaded and every work action keep the ordinary window. If the table check cannot run, the
+    # ordinary refusal stands AND says the widening failed, so a broken widening is visible and not a silent freeze.
+    table_check_failed = ""
+    if sig.get("mode") == "briefing_id" and not sig.get("never_loaded", False):
+        try:
+            from divineos.core import play_side
+
+            if play_side.table_window_holds("PreToolUse", payload):
+                return None
+        except Exception as exc:  # noqa: BLE001 - could-not-look is not a pass: fall through to the refusal
+            table_check_failed = f"  (table window check failed: {type(exc).__name__})\n"
+
     if sig.get("never_loaded", False):
         reason = (
             "BLOCKED: briefing has not been loaded this session. "
@@ -444,7 +459,9 @@ def require_briefing_surface(payload: dict) -> SurfaceOutcome | None:
             f"BLOCKED: {sig.get('reason', 'briefing stale')}\n"
             "  Cheap cure: recall your briefing-id from context and run "
             "divineos briefing-id <id> (re-stamps freshness).\n"
-            "  Or reload: divineos briefing (issues a new id).\n" + _BRIEFING_TAIL
+            "  Or reload: divineos briefing (issues a new id).\n"
+            + table_check_failed
+            + _BRIEFING_TAIL
         )
 
     return SurfaceOutcome(name="require_briefing", refused=True, reason=reason, json_deny=True)

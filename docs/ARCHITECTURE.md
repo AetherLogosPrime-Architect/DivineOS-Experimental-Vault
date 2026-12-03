@@ -839,6 +839,7 @@ src/divineos/
     memory_link_last_good.py   The memory link's last good result, kept so a late lookup is never silence.
     os_file_lock.py            One writer at a time on a small file, by the operating system's own lock.
     live_line.py               The live-line check: are a branch's changes already running in the author's own tree?
+    play_side.py               The play side and the work side: which checks go quiet while a game table is live.
 
   analysis/
     _session_types.py          Session analysis type definitions
