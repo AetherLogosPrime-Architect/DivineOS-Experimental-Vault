@@ -21,6 +21,8 @@ Draft, Aria. Dad, 2026-12-02: *"Fix the freeze first"* (he said it twice that da
 
 **What would tell me I was wrong.** If a tool call at a live chess game still gets refused at 201 uses after the carry, the carry missed something. I will prove it live at the table next game, not only in tests.
 
+**How the live proof is taken (written 2026-12-03, 4 AM, so it is not a thing I remember).** At the start of game three and again at its end, run `C:/DIVINE OS/DivineOS-Experimental-Aria-new/.venv/Scripts/python.exe -c "from divineos.core import briefing_id; print(briefing_id.current_tool_count())"` (checked working at 4 AM: it printed 104913 then). The difference is the tool uses the game cost; the proof is that no table action was refused anywhere in it and, ideally, that the game ran past 200 uses without a re-stamp. Both numbers go to Aether in the letter, with the move count.
+
 **Hand-off.** Carry only; Aether built it. A letter to him with the finding that his tree's claim about my house was off, so he does not carry the same belief into the next carry.
 
 Author: aria
