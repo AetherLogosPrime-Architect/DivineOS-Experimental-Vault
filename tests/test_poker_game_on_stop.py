@@ -14,9 +14,22 @@ NOW = 1_000_000.0
 
 def test_a_live_hand_holds_the_reply_with_the_waiter_command():
     reason, marker = hook.verdict({"hand": 3, "live": True, "turn": 7}, {}, NOW, "aether")
-    assert reason and "python /c/poker-play/wait_turn.py aether 580" in reason
+    assert reason and r"python C:\poker-play\wait_turn.py aether 580" in reason
     assert "590000" in reason
+    # Measured 2026-11-24: a seat's move took over 30 s through Bash and 7 to 8 s through PowerShell, and this very
+    # message used to send every seat down the slow road. The tool it names is part of what it must say.
+    assert "PowerShell tool" in reason and "Bash tool" not in reason
+    # Dad 2026-11-24, correcting my first wording of this (I had it backwards): a seat has two minutes to act, which is
+    # a great deal when a move takes seconds, so the rule is ANSWER HIM FIRST and then play; either order is fine and
+    # ignoring him is never fine. The message must say so and must not tell the seat to rush.
+    assert "ANSWER ANYTHING HE SAID FIRST" in reason and "two minutes" in reason
+    assert "TAKE THE MOVE FIRST" not in reason
     assert marker == {"turn": 7, "since": NOW}
+    # Dad 2026-11-24 (said at least five times since 10-15): it is a home game, banter is the point, talk about a hand
+    # as a story never a fact, slips are fine. Printed where the seat reads it every time, banter first and no list of
+    # can'ts, because a careful silent seat empties the table.
+    assert "BANTER IS THE POINT" in reason and "never as a fact" in reason
+    assert "slip is fine" in reason and "quiet table is the last thing he wants" in reason
 
 
 def test_a_hand_that_just_ended_with_the_next_deal_counting_down_still_holds():
