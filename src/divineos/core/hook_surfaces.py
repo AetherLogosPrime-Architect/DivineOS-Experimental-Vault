@@ -435,8 +435,9 @@ def require_briefing_surface(payload: dict) -> SurfaceOutcome | None:
     tool_input = payload.get("tool_input") or {}
 
     # Bootstrap commands are exempt: the gate's own remedy is `divineos
-    # briefing`, and a gate that blocks its own remedy is a locked box.
-    if tool == "Bash":
+    # briefing`, and a gate that blocks its own remedy is a locked box. Both shells run it: the line said Bash alone
+    # until 2026-12-03, so the cure was refused in PowerShell (Aria found it at the table).
+    if tool in ("Bash", "PowerShell"):
         cmd = (tool_input.get("command") or "").strip()
         try:
             from divineos.core.briefing_bypass import is_bypass_bash_command
@@ -472,6 +473,18 @@ def require_briefing_surface(payload: dict) -> SurfaceOutcome | None:
 
     if not sig.get("is_stale"):
         return None
+
+    # At a live game table the recall window is wider, for table actions only (Dad, 2026-12-02: the check froze a
+    # chess game). Never-loaded and every work action keep the ordinary window; if the table check cannot run, the
+    # ordinary refusal stands.
+    if sig.get("mode") == "briefing_id" and not sig.get("never_loaded", False):
+        try:
+            from divineos.core import play_side
+
+            if play_side.table_window_holds("PreToolUse", payload):
+                return None
+        except Exception:  # noqa: BLE001 - could-not-look is not a pass: fall through to the refusal
+            pass
 
     if sig.get("never_loaded", False):
         reason = (

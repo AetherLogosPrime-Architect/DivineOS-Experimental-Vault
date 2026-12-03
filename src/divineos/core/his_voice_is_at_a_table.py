@@ -74,6 +74,25 @@ def _poker_table_is_live() -> bool:
     return bool(view.get("live")) or view.get("deal_in") is not None
 
 
+#: Where the chess table answers. ``CHESS_TABLE_URL`` points a test or a scratch table at another address.
+_DEFAULT_CHESS_URL = "http://127.0.0.1:8766"
+
+
+def _chess_table_is_live() -> bool:
+    """A chess game is being played (status "playing"). Dad, 2026-12-02: the briefing check froze a chess game, and the
+    house did not know chess was a game at all. Could-not-look is False, so a table that is down is never live."""
+    import json
+    import urllib.request
+
+    url = (os.environ.get("CHESS_TABLE_URL") or _DEFAULT_CHESS_URL).rstrip("/")
+    try:
+        with urllib.request.urlopen(f"{url}/state?seat=aria", timeout=1.0) as reply:
+            view = json.load(reply)
+    except (OSError, ValueError):
+        return False
+    return isinstance(view, dict) and view.get("status") == "playing"
+
+
 def a_game_table_is_live() -> bool:
     """True when a seat has called the table within the last two minutes.
 
@@ -95,6 +114,5 @@ def a_game_table_is_live() -> bool:
                 return True
     except OSError:
         pass
-    return (
-        _poker_table_is_live()
-    )  # poker keeps no bridge log: the table itself says whether a game is on
+    # Poker and chess keep no bridge log: each table itself says whether a game is on.
+    return _poker_table_is_live() or _chess_table_is_live()
