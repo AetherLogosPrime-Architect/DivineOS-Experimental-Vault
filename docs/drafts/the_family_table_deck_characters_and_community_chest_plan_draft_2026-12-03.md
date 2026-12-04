@@ -358,3 +358,20 @@ His notes (paraphrased): the whole caption is wrong, because it reads as the lan
 2. The 19 plain money cards: turn the "collect" ones into good news that includes the whole table (a town party everyone shares in), and keep a few "pay" ones as honest bad luck.
 3. Reach: aim for a quarter or more of the deck to affect everyone, up from about 7 now.
 4. Check the lean last: roughly four good for every one bad.
+
+---
+
+## Friday 2026-12-04, 11:48 PM to 12:00 AM: the first five gold Shenanigans (slots 49 to 53), Dad's rulings
+
+Dad: "we probably need a few more no cards as well to balance it out, but i feel the captions could be better". On the Bulls: "i feel the bulls one is missing the mark what does it have to do with bulls getting into espresso? i know it means bull market but it should be funny and make sense to its title". On the Bears: "the bear one makes more sense maybe add a bit more to it lol". On the horse: "i have a way to make the horse one funnier.. "You put it all on a horse named "And you". And you won"". On the cap: "yes the market can blow past the cap.. although we may want to cap investments at some limit or it would get crazy and the game may never end just due to cash flow so it will all need balanced".
+
+Then, after my options: "the bulls one needs work as its not as funny the second bear one is hilarious", and on the horse "And you, was the horses name And you won.. is like you played a game and you won it, so the And you is the horses name, and you won the money because And you won the race.. if that makes more sense? its like a word play lol", and "the nice try Gary is great but should say Gary has tried this before, he will try this again", and "also no 1000 is too small should be closer to 10-25k as rent in this game can be no joke, also you could lose all of it in a single card lol and you need to land specifically to withdraw it,". Finally, at midnight: "for the bulls yes A is perfect also just keep my original horse joke as it was lol".
+
+Applied (nothing pushed):
+- The Bulls Got Into the Espresso: "The bulls had a quad shot and ran straight through the china shop. Your investments are up 50%. The china is a learning experience."
+- The Bears Got Into the Pie: "Someone left a pie on the windowsill. The bears have been in. Your investments are now half a pie, and the bear is asleep on the other half." (Dad: "the second bear one is hilarious")
+- The Gamble Paid, Somehow: his own line, "You put it all on a horse named "And you". And you won."
+- NEW held card, Nice Try, Gary: "Gary has tried this before. He will try this again." Same effect as every Just Say NO. It fills one of the open Shenanigans slots (the deck is now 99 of 100). Open for Aether: how many NO cards in total, and who gets the last word when two NOs meet (my suggestion: the player the card was aimed at).
+- "How about?.. no" and "Not today Satan" keep their captions (Dad's titles).
+
+For Aether to balance (Dad's rulings, not mine): market cards may blow past the $300 investment cap, but total investment needs a ceiling of about $10,000 to $25,000 (my first number to test: $15,000, three starting bankrolls). Dad's reasons: dearest rent is $6,500, a single card can wipe the whole investment out, and you have to land on the investment square to withdraw it.
