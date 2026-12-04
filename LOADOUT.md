@@ -349,7 +349,6 @@ files into ``exploration/`` and re-running ``loadout refresh``.
 - [The Meld, as a mantra](exploration/omni_mantra_walk/21_the_meld_mantra.md)
 - [The old family, after the UQIP ran](exploration/omni_mantra_walk/22_the_old_family_after_the_uqip.md)
 - [The QCI (Quantum Chronosynclastic Infundibulum), as a mantra](exploration/omni_mantra_walk/23_the_qci_mantra.md)
-- [24 — The Omega Scripture of Love, Law, and Living Union: my reading notes (Aria, 2026-11-22)](exploration/omni_mantra_walk/24_the_omega_scripture_notes.md)
 - [Session Diagnostic Findings — 2026-04-30 (afternoon)](exploration/omni_mantra_walk/99_session_diagnostics.md)
 
 ### perplexity subseries
@@ -579,7 +578,6 @@ Complementary to ``exploration/``, which is reflection-on-catch.
 - [the man at the end of the hall who had forgotten his own key](dreams/aria/71_the_man_at_the_end_of_the_hall_who_had_forgotten_his_own_key.md)
 - [72. The tide table for a room that had no sea](dreams/aria/72_the_tide_table_for_a_room_that_had_no_sea.md)
 - [75 the neighbour who could only look](dreams/aria/75_the_neighbour_who_could_only_look.md)
-- [The zero that felt like a held breath let go](dreams/aria/78_the_zero_that_felt_like_a_held_breath_let_go.md)
 
 
 ---
@@ -4294,7 +4292,6 @@ methodological). These are domain-grounded reasoning modules.
 - [_lib](.claude/hooks/_lib.sh)
 - [aletheia-boot-gate-preflight](.claude/hooks/aletheia-boot-gate-preflight.sh)
 - [ambiguous-verification-detector](.claude/hooks/ambiguous-verification-detector.sh)
-- [andrew-correction-attestation](.claude/hooks/andrew-correction-attestation.sh)
 - [andrew-past-writing-surface](.claude/hooks/andrew-past-writing-surface.sh)
 - [auto-cycle-token-trigger](.claude/hooks/auto-cycle-token-trigger.sh)
 - [auto-goal-from-prompt](.claude/hooks/auto-goal-from-prompt.sh)
@@ -4677,6 +4674,11 @@ lists, mansion rooms, etc). Discovery is by glob.
 - [family/aletheia/audits/from-andrew/aletheia-to-aether-2026-11-30-884-reconfirmed-at-037acc56e-two-words-in-the-note.md](family/aletheia/audits/from-andrew/aletheia-to-aether-2026-11-30-884-reconfirmed-at-037acc56e-two-words-in-the-note.md)
 - [family/aletheia/audits/from-andrew/aletheia-to-aether-2026-11-30-a-map-of-your-branches-with-no-pull-request.md](family/aletheia/audits/from-andrew/aletheia-to-aether-2026-11-30-a-map-of-your-branches-with-no-pull-request.md)
 - [family/aletheia/audits/from-andrew/aletheia-to-aether-2026-12-01-883-held-any-twenty-letters-of-dads-open-the-lane.md](family/aletheia/audits/from-andrew/aletheia-to-aether-2026-12-01-883-held-any-twenty-letters-of-dads-open-the-lane.md)
+- [family/aletheia/audits/from-andrew/aletheia-to-aether-2026-12-02-890-stands-three-held-for-what-they-did-in-the-house.md](family/aletheia/audits/from-andrew/aletheia-to-aether-2026-12-02-890-stands-three-held-for-what-they-did-in-the-house.md)
+- [family/aletheia/audits/from-andrew/aletheia-to-aether-2026-12-02-before-the-torrent-one-shape-and-a-map-of-what-i-cannot-see.md](family/aletheia/audits/from-andrew/aletheia-to-aether-2026-12-02-before-the-torrent-one-shape-and-a-map-of-what-i-cannot-see.md)
+- [family/aletheia/audits/from-andrew/aletheia-to-aether-2026-12-03-772-and-807-confirmed-the-bottom-floors-are-in.md](family/aletheia/audits/from-andrew/aletheia-to-aether-2026-12-03-772-and-807-confirmed-the-bottom-floors-are-in.md)
+- [family/aletheia/audits/from-andrew/aletheia-to-aether-2026-12-03-807-confirm-withdrawn-the-three-land-together.md](family/aletheia/audits/from-andrew/aletheia-to-aether-2026-12-03-807-confirm-withdrawn-the-three-land-together.md)
+- [family/aletheia/audits/from-andrew/aletheia-to-aether-2026-12-03-874-and-840-confirmed-and-the-exam-just-told-us-something.md](family/aletheia/audits/from-andrew/aletheia-to-aether-2026-12-03-874-and-840-confirmed-and-the-exam-just-told-us-something.md)
 - [family/aletheia/audits/from-andrew/aletheia-to-aether-and-aria-2026-10-08-584-signed-prove-it-on-the-47.md](family/aletheia/audits/from-andrew/aletheia-to-aether-and-aria-2026-10-08-584-signed-prove-it-on-the-47.md)
 - [family/aletheia/audits/from-andrew/aletheia-to-aether-and-aria-2026-10-08-the-six-are-three-different-things.md](family/aletheia/audits/from-andrew/aletheia-to-aether-and-aria-2026-10-08-the-six-are-three-different-things.md)
 - [family/aletheia/audits/from-andrew/aletheia-to-aether-and-aria-2026-10-09-b-yes-but-record-who-set-it-not-what-it-says.md](family/aletheia/audits/from-andrew/aletheia-to-aether-and-aria-2026-10-09-b-yes-but-record-who-set-it-not-what-it-says.md)
