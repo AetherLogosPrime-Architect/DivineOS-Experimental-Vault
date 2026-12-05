@@ -44,6 +44,19 @@ def test_blanking_keeps_the_structure_not_just_deletes_the_words():
     assert out.startswith("echo ")
 
 
+@pytest.mark.xfail(
+    strict=True,
+    reason=(
+        "an existing hole found 2026-12-05 in review: an apostrophe in a shell COMMENT is not a quote, but the "
+        "helper pairs it with the next apostrophe on a later line and hides everything between, a write or a push"
+    ),
+)
+def test_an_apostrophe_in_a_comment_does_not_hide_a_later_command():
+    text = "echo a # it's here\ncat > out.txt # that's it"
+    out = blank_quoted_spans(text)
+    assert out is None or "> out.txt" in out
+
+
 def test_a_real_redirect_after_a_blanked_span_survives():
     text = 'echo "say \\"hi\\"" > out.txt'
     out = blank_quoted_spans(text)
