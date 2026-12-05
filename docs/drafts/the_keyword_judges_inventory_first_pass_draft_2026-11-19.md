@@ -106,3 +106,9 @@ No replacing, retiring or editing of any module on this list in this pass. The i
 ## Falsifier
 
 If, after reading the first 20 modules, more than a quarter turn out to be classifiers or recall helps rather than judges, then the pattern-list name was a poor signal and the survey needs a better instrument (for example, a graph of which modules a hook or gate actually calls and uses the result of to block), and I will say so before reading further.
+
+## Correction, 2026-12-05: `landed_claim` is NOT "already the right shape"
+
+I wrote above that `landed_claim_surface` was already the right shape ("a phrase is allowed to NOTICE; only a fact may DECIDE") and the pattern worth copying. Dad's question on 2026-12-05 ("did you just add a phrase to a phrase detector?") shows the label was too generous and it cost a morning: that sentence made extending the gate's phrase list feel allowed. The phrase list is what TRIGGERS the refusal; a false notice refuses an honest sentence (seven times in one night on "nothing is pushed"), so it is an enforcement path and the whole rule applies to it, not only to the half that decides. Dad: "all keyword detectors need fixed if they are enforcing anything." The notice half is allowed to find; it is not allowed to be what refuses. Re-sort: `landed_claim` moves to the group that needs a structural replacement (the house reads the remote itself and puts the fact in front of me), and the "pattern worth copying" line should read "a fact decides, and the phrase may only point at where to look."
+
+The same day I found the doorman built to stop exactly this edit (`keyword-enforcement-doorman.sh`) had crashed silently on every Edit since 2026-08-25 (a variable set on one of its two paths), see `the_keyword_doorman_has_been_failing_open_on_every_edit_draft_2026-12-05.md`.
