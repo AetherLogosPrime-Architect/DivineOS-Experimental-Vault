@@ -434,6 +434,19 @@ Place-card inventory (a name match between the 212 streets on both boards in dat
 
 ---
 
+## Friday 2026-12-04, 6:16 PM to 11:50 PM: decks, unique vouchers, Stock Exchange, holidays (Dad's rulings, saved)
+
+- Community Chest leans toward good things, and every card must affect more than just the player who drew it (Dad: "it must effect more than just yourself"). He wants nothing removed yet: "keep them there even if its over 100 as we can trim afterwards". `build_sheets.py` no longer drops plain official cards (`DROP_PLAIN_OFFICIAL_CARDS = False`) and now prints any card printed in more than one copy.
+- Every official "advance to a square" card leaves the four decks for the travel side ("any and all advance cards from any deck aside from the travel deck can be moved to the travel deck"): 145 cards, 125 different. Place cards: one famous place per color group; Dad remembered 33 groups and my notes say 47 (22 main board, 25 second board), and he accepted 47.
+- Travel vouchers: every forced cab and bus is now its own card (53 vouchers, so 47 slots are left for places). Seven new cards: The Duck Crossing, The Premium Car, The Express, The Chicken Had a Ticket, The Wheels Go Round, We'll See, Not In Service. Correction #471 logged; the sheet builder flags repeats.
+- Stock Exchange: five per deck, 20 in all. New: The Mascot Got Out (Shenanigans), The Ordering Fee (Shady Business), The Group Chat, The Staff Party, The Photo at the Bell (Community Chest), The Quiet Floor (Chance). The Trading Floor Tango moved to Community Chest as an optional swap; The Landing Party became FREE PIZZA!!. Dividend Day Picnic and A Friend at the Exchange have Dad's captions.
+- Five plain Stock Exchange cards (deck "Stock Tip") got captions Dad picked or wrote (the uncle card reads "your wedding"). Open: they only move you and land you at the Exchange; ask Dad whether each gets a small effect.
+- Holidays, saved as proposals in Community Chest: The Gift Exchange (Christmas), Cupid Has a Seating Chart, Top of the Morning, One Brave Soul, Trick or Treat, The Egg Hunt, The Feast, Red Envelopes, The Festival of Lights, Mask On, Fresh Start, Welcome Home (Day of the Dead: everyone collects $500 for each player freed, free players $200 extra), and The Inheritance as its own card. All dollar amounts are for Aether to balance.
+- How a joke works, in Dad's account (a mismatch sets an expectation, a twist changes its meaning, harmless) and his two engines (flip versus recognition plus audacity) are in my card-notes memory.
+- Still owed: Shady Business and Chance fixes Dad approved but I have not saved (Broker's Fee, The Quiet Floor half-price only, Staff Party caption); Shenanigans slots from #85 on; Union Fees Due; the place cards.
+
+---
+
 ## Friday 2026-12-04, 12:39 PM to 12:50 PM: the first five new place cards (Central Park, Beacon Street, Jackson Square, Downing Street, the Embarcadero)
 
 Dad: "the only one id change is the embarcadero from the owner went to the ferry to the market was on the ferry (hence why you were still charged for the ferry ride lol) also the dice rolls feel very samey". Picks: Central Park original and the doubles roll; Beacon Street caption B (the GPS), and "the 2 dice rollers should be you and the owner not a neighbor"; Jackson Square original and the name-a-number roll; Downing Street original, "reverse the dice weights" (read here as: rent on 1-2, saved on 3-6; to flip if he meant otherwise); the Embarcadero original with his change, and the choose-to-board roll. Also asked: "doubles is what? 44% chance or something?" Answer given: with two dice, doubles is 1 in 6 (about 17%); 44% is the figure for doubles among THREE dice, i.e. for a Car owner, so the Central Park roll says "your two regular dice".
