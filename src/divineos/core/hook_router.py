@@ -219,7 +219,14 @@ class RouterResult:
     def exit_code(self) -> int:
         """2 blocks the tool call; 0 allows. Errors never block.
 
-        STOP REFUSALS ARE ADVISORY AS OF 2026-09-22, by Andrew, twice. First:
+        SUPERSEDED 2026-12-04: a Stop refusal BLOCKS again, the same as main and as Aether's seat. Dad, 3:06 PM:
+        it is block, or do not block and build an automated channel; a warning does nothing ("you cannot warn
+        water"). The 2026-09-22 reason for making Stop advisory was the second copy of a reply; main now answers that
+        another way: a Stop refusal asks for an addition only (retry_scope, #671), and the no-fix gate no longer
+        re-judges a sentence it already refused (Aether's bound). The history below is kept, and it is no longer
+        what this function does.
+
+        (HISTORY) STOP REFUSALS WERE ADVISORY AS OF 2026-09-22, by Andrew, twice. First:
         *"whatever guard that is? deactivate it until we can fix it."* Then,
         after I disabled one guard and it happened again through a different
         one: *"i told you to deactivate the guard.. so this is half of the
@@ -252,8 +259,6 @@ class RouterResult:
         narrow on purpose: the fault is not that gates refuse, it is that
         refusing AFTER the words exist has no exit that does not charge him.
         """
-        if self.event == "Stop":
-            return 0
         return 2 if self.refusals else 0
 
 

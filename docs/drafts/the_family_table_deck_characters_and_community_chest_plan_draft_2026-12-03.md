@@ -375,3 +375,171 @@ Applied (nothing pushed):
 - "How about?.. no" and "Not today Satan" keep their captions (Dad's titles).
 
 For Aether to balance (Dad's rulings, not mine): market cards may blow past the $300 investment cap, but total investment needs a ceiling of about $10,000 to $25,000 (my first number to test: $15,000, three starting bankrolls). Dad's reasons: dearest rent is $6,500, a single card can wipe the whole investment out, and you have to land on the investment square to withdraw it.
+
+---
+
+## Friday 2026-12-04, 8:12 AM to 9:03 AM: the gold Shenanigans, slots 56 to 71, picks and a rule about variety
+
+Dad's picks (all applied to the cards, phone page version 45, nothing pushed): Probably Did Not Win ("You bet it all on a horse named "Probably". They had a clear lead until the butterfly. The horse "Probably" has no regrets. You have several."); Objection! (the "it was me?" line, and the rule now says you can only point at a free player, who may answer with a NO card); Gone Fishin' keeps its original; A Light-Fingered Banker (magician's hands, hat, then the original); The Bank Teller Sneezed ("Gary said 'bless me' and pressed Enter..."); Slow, Steady and Smug (his "every single day, three times a day, since Tuesday"); Champagne Fountain B; It Was a Pyramid C (the tomb); Grandma's Savings Bond B plus his "you spent it all in one place"; A Rising Tide B; Coin Flip A; A Bad Week A; Pitch Night B; The Great Whoopsie A plus his Gary tag; the Day Trader A with his "He is legally blind."
+
+Dad on how he writes, 9:00 AM: "I just run it through my head, its called wit, playing off others words and scenarios and thinking what would be hilarious here to say". And, on variety, in his words: "Its not that detail is wrong its more of just having variety, different jokes, different types of humor and setup, sometimes the details are funny othertimes its best to leave it up to the imagination, its the same thing with your "nobody" stuff.. the vast majority of them were funny, sharp, snarky lol its just it was too much of one thing so its about mixing it up lol". The rule for the rest of the cards: mix the registers (a detail that is funny, a line that leaves the rest to the imagination, a wordplay, a callback, a snark), so the deck does not run in one voice.
+
+Still open for Aether: the total-investment ceiling (Dad: about $10,000 to $25,000, first number to test $15,000), whether the $50 on the banker is too small, how many NO cards, who has the last word when two NOs meet, and the odds on Pitch Night (they lean against the player). Still open for Dad: the coin-flip rule says "flip a coin", and I suggested a die, odd or even.
+
+---
+
+## Friday 2026-12-04, 11:03 AM to 11:20 AM: the first of the not-yet-reviewed official cards (Planning Permission, Dividends, Streetlights, Rent Dodge, Retrial)
+
+Correction found 10:50 AM: the label "Dad: all good as is" had been a default I put on every untouched official Shenanigans card (the line `REVIEWED_DECKS = {"Shenanigans"}` in build_sheets.py), not his ruling; Dad: "you said you skipped 65 and 69 but we never went over them". Now `REVIEWED_DECKS = set()`, and those cards show "not yet reviewed" until he reads them.
+
+Dad's picks and rulings, in his words: Planning Permission: "the triplicate joke we need to use this here, as its an infinite loop joke "You filled out the form in triplicate they sent you a confirmation letter in triplicate and requested a confirmation letter of each confirmation letter.. in triplicate"" (applied, with the title "Planning Permission, in Triplicate"), and "Also we may need more of these cards as well" (more Public Works cards). Investment Pays Dividends: "I love A", "its a dividend so the investment stays untouched and you collect 50% of its value from the bank and yes its powerful which is why its rare so either leave it as is as a rare card or we can add more of these types of cards and lower the dividend payout to like 10% or something more realistic" (applied as The Check Came in the Mail; the rare-or-more-at-10% choice goes to Aether). Streetlights: "I like B but its not that funny maybe add "every stockholder now has a yacht"", and "we also need more of these type cards so that all the stocks are covered" (applied as A Very Bright Idea; more stock cards are owed). Rent Dodge: "we should probably do all 3 as different cards all of these are good captions and a rent dodge shouldnt be that rare" (the official card became Sorry, I'm Between Checks; The Dog Ate My Rent and I Was Just Passing Through are new held cards). Retrial: "same with retrial probably need all 3", his own version of A ("It was a very small loophole. Your lawyer was also a small houseplant. It charged you $100 for the oxygen") applied; B and C wait for new alternatives. "Also to solve this make them held cards."
+
+Count: the Shenanigans deck is now 101 against 100 (over by one) because two new Rent Dodges went in and the official cards left in the drop order are used up; two more Retrials would make it 103. The cut comes out of the not-yet-reviewed official cards as Dad goes through them (he picks which), and nothing has been cut yet.
+
+Owed to Aether: the dividend card (rare at 50%, or common at about 10%); more stock cards so every stock is covered; more Public Works cards; the count of Rent Dodge and Retrial cards against how often rent and court fees come up.
+
+---
+
+## Friday 2026-12-04, 11:40 AM: Rent Dodge and Retrial go to Chance; four Retrials in all
+
+Dad: "them being in the shenannigans deck doesnt make them shennanigans they may belong in chance". His three Retrial captions: "You asked for a retrial. The judge looked at the clock, then at you, then at his lunch, then at the clock again, then back at you", "You built up an elaborate defense for all of your crimes, and the judge only brought up an old parking ticket", and "You began citing Thompson v. Smith, 154 S.E. 579 (1930), by the end of your trial they were basically paying you to leave", with "for that one it can be special and give you +$100".
+
+Applied (nothing pushed): the official RENT DODGE! and Retrial! and the two new Rent Dodges moved to Chance; Retrials in Chance are now Your Lawyer Found a Loophole (his houseplant, pay $100, clear Court Fees), The Judge Is Thinking About Lunch, The Parking Ticket Defense (both pay $100, clear Court Fees), and Thompson v. Smith (1930) (the special one: clears Court Fees and the Bank pays YOU $100). Held, all.
+
+Cost, to tell Dad: Chance had no room, so seven official Chance cards left it by the rule that drops the plainest first: Advance to Avenue Princesse Grace, Advance to Kalku Street, Advance to Lago Sul, Advance to Rua Garrett, Purchase Opportunity!, Ride on the Central, and Tunnel Vision. He can swap any back. Shenanigans is now 97 of 100 (three open slots, for more NO cards, more stock cards and more Public Works cards).
+
+---
+
+## Friday 2026-12-04, 12:01 PM to 12:15 PM: travel cards, the Stock Exchange cards, a cell phone item, and the rule for arriving by card
+
+Dad: "just mark all the travel type cards we made as travel and we can go over the travel vouchers as it has 48 cards but we can always add more". Marked travel: Cake Day, Wild Card Wednesday, Passport Control, The Rubber Ducks, The Investment Police, Between Eight and Five, Treasure in the Trash, The Squeeze, Rung Too Hard (nine). Then: "we dont want to leave anything stock, we can keep the stock exchange advance cards but they should all get funny captions and could do other things as well", so all 21 Stock Exchange advance cards (five Stock Tip, sixteen themed) are marked travel too: 30 travel cards in all. The seven official "Advance to" cards that left Chance, and the question of mixing travel cards into the 48 Travel Vouchers or giving them a deck, are still open.
+
+Dad's new ideas: a CELL PHONE item ("the cell phone would allow you to use the stock exchange when drawing the card without traveling there"), and maybe a stock broker Employee (none exists today). And the rule to settle, in his words: "we need rules to be clear whether when you advance to that property you pay the rent or just the action of the card occurs or if there is some stipulation or dice roll chance to avoid the rent to make it a bit more fair". Aria's recommendation for Dad to rule on: arriving by a card is a normal landing (buy it if it is free, rent is due if it is owned, never doubled) with one die roll first: on a 5 or 6 the owner is out and no rent is due; Aether tunes the number. Not applied, no rule changed yet.
+
+---
+
+## Friday 2026-12-04, 12:22 PM: the Cell Phone item, and the rule for arriving by a card is approved
+
+Dad: "for the cellphone i love A as it also explains what it does and the flashlight joke is good :)" (the Cell Phone item is added, price a placeholder at $200 for Aether). On the arrival rule: "as far as your advance rules? i love it and for the higher value properties the dice can be weighted accordingly but every place should tell a story about it related to the place about your roll.. and also i wanted alot of the places to be places that have a famous landmark or something they are known for and add random effects related to it.. like what you did with the Eixo Monumental or the other loop one i forget".
+
+The rule as ruled: arriving by a card is a normal landing (buy it if it is free; rent is due if it is owned, never doubled), with one die roll first on which the owner may be out and no rent due; the number is weighted by how dear the property is (Aether tunes it); and each place's roll comes with a short story about that place. The ~48 place cards already written ("Advance as normal; ...") carry this shape, so they are the model; the places that have no place card yet need one with a landmark or a thing the place is known for. Not yet built: the inventory of which properties have a place card and which do not.
+
+---
+
+## Friday 2026-12-04, 12:31 PM to 12:45 PM: Cell Phone is permanent at $1000; Pickpocket takes an item; the place-card inventory
+
+Dad: "the cellphone can be a permanent item like the car so you get a choice to travel or not, and it would be $1000 like a real smart phone and we would need to add cards to steal.. actually we can add this to pickpocket take 20% of cash or an item from a player, also we could have cards that make you lose an item or multiple items as well as finding them but yes add that and then we can work on the list and some of these places ive never heard of so if you need the internet then you can use it". Applied: Cell Phone is a permanent $1000 item (travel or use the phone on each Stock Exchange draw); Pickpocket now takes 20% of cash OR an item. Owed, not built: cards that make you lose an item or several, and cards that let you find one.
+
+Place-card inventory (a name match between the 212 streets on both boards in data/color_groups_by_sheet.json and the 48 place cards; a first pass, the matches are by street name): 44 of the 212 have a place card, 168 do not. At five a time that is about 34 rounds, so the order matters: famous landmarks first, and Dad may decide that plain names (Baltic Avenue and the like) need no card. Each new place card follows the pattern of the old ones: advance as normal, roll before rent with a story about the place, and the dearest places are saved only by a 6.
+
+---
+
+## Friday 2026-12-04, 12:39 PM to 12:50 PM: the first five new place cards (Central Park, Beacon Street, Jackson Square, Downing Street, the Embarcadero)
+
+Dad: "the only one id change is the embarcadero from the owner went to the ferry to the market was on the ferry (hence why you were still charged for the ferry ride lol) also the dice rolls feel very samey". Picks: Central Park original and the doubles roll; Beacon Street caption B (the GPS), and "the 2 dice rollers should be you and the owner not a neighbor"; Jackson Square original and the name-a-number roll; Downing Street original, "reverse the dice weights" (read here as: rent on 1-2, saved on 3-6; to flip if he meant otherwise); the Embarcadero original with his change, and the choose-to-board roll. Also asked: "doubles is what? 44% chance or something?" Answer given: with two dice, doubles is 1 in 6 (about 17%); 44% is the figure for doubles among THREE dice, i.e. for a Car owner, so the Central Park roll says "your two regular dice".
+
+Added as place cards (kind place_card, deck unassigned, nothing pushed). The facts about each real place are unchecked.
+
+---
+
+## Friday 2026-12-04, 12:53 PM to 1:15 PM: the second five new place cards, and the toolbox of roll kinds
+
+Dad: "downing street is fine then as its weighted towards the cat not moving lol also i hope this isnt hell to codify lol but yes lets keep going". Answer: every place card uses one of a small set of roll kinds, tagged on each card as roll_type, so Aether builds each kind once: doubles, duel, named_number, range, choice, odd_even_wager, traffic_light, roll_twice_keep_lower.
+
+Picks: Pritzker Pavilion caption A ("You came for the free concert..."). Place du Casino: "it can be more special you place a wager, up to $2000, ($100 minimum) and win you double your money and leave 20% as a tip if you lose you lose the money wagered but the room is comped lol" (applied; Aria's reading is that a win does not waive the rent, only a loss comps the room; to confirm; the caption is A by default, not picked). Potsdam Square caption A, "also id add that you pay half and lose a turn as you are stuck at the light" (applied to the yellow outcome: half rent and lose a turn). Paseo del Prado caption A. Madison Avenue: "we can combine the original and C" (applied). Ten place cards made today; 158 of the 212 places still have none.
+
+---
+
+## Friday 2026-12-04, 1:21 PM to 1:50 PM: the Travel Vouchers, forced against held, and the Energy Drink
+
+Counts found (assets_original/Duplicate Cards Pyramid Scheme.txt, the Pyramid Scheme edition, 60 vouchers plus 6 Rideshares): Free Cab Fare 1/2/3 ahead and back, 3 of each (18); Bus Ticket 13; Bus Ticket that makes the other vouchers expire 3; Transit Token 6; Bridge Crossing 5; Plane Ticket 3; Ferry Ticket 3; Greyhound 3; Private Jet 3; Monorail Pass 3; Rideshare back up to 5 x3, ahead up to 5 x2 (and one that expires the others). The base-game rulebook says 48 Travel Vouchers with no per-kind count found. Open for Dad: which edition we build around (66, or 48); the deck limit is 100 including the place cards.
+
+Dad's rulings in his words: "personally i would remove the expiring vouchers and just make the ride forced, as we already have dice roll items that act as a held taxi and we can have different dice cards to add to the item pile including things like a energy drink which could literally replace the cab with the rideshares being more powerful"; then "we dont need to take the cabs out as they are part of the game.. they just are not held, only the item versions so cabs can be more chaotic vs controlled.. or we can have special cabs that can be held vs just move you, idk its all up for balancing, even the ride share can be a forced roll and some held and used"; and "this helps to decide the funny titles and captions as well whether chosen or forced". Design axis: forced = the world does it to you (chaos); held = you chose it (control); the caption voice follows. He loved all the samples, and changed the Energy Drink to "And for a brief moment, you could hear colors".
+
+Applied (nothing pushed): six forced cabs (3 copies each), three forced Buses (one caption each, replacing the three expiring Bus Tickets), and the Energy Drink item ($100 placeholder, +2 to your next roll). New deck label "Travel Voucher" on the sheets. Still to do: the other vouchers' captions, the Rideshare split, the dice items beyond the Energy Drink, and the count/edition question.
+
+---
+
+## Friday 2026-12-04, 2:01 PM to 2:25 PM: the voucher plan (58 cards) and the held cabs and buses
+
+Dad: "some of the cabs and buses and rideshares were to be held but make them rarer and we can trim some like 4/16 taxis are held the rest forced and the bus make 3/12 held to balance it out and removing one bus card so thats 3 less cards from 66 also we can add another rideshare ahead to balance that expiring one out so we would be at 64 if my math is correct". Then: "there would be 12 buses total, 3 held 9 forced, also the rideshares would still be six. you are turning the expiring one into another ahead one so there is 3 back 3 ahead", "transit tokens should be half and half lol 3 you can hold and 3 that are forced at the next crossing, still your choice which way to go or to go straight but you cant use it when you want", and "we can also remove one private jet and one greyhound as they are rarer".
+
+The arithmetic, checked by Aria against the real counts: cabs 16 + buses 12 + Rideshares 6 + Transit Tokens 6 + Bridge Crossing 5 + Plane 3 + Ferry 3 + Greyhound 2 + Private Jet 2 + Monorail 3 = 58 (Dad's first count of 64 predates the Rideshares staying at six and the forced buses sitting inside the 12). That leaves 42 of the 100 for place cards. Saved as data/travel_voucher_plan_2026-12-04.json.
+
+Held captions, Dad's picks: Ahead 3 held gets "You raised one finger and the cab stopped. You have never felt more powerful." and, moved to it from the Back card, "You told the driver 'go back.' He asked if you were sure. You were not."; Back 3 held gets "You remembered you left the stove on..." and, moved to it, his version "You paid extra for the cab with the good seats, it still arrived with normal seats..". All three held bus captions stand ("all of these are hilarious"). Still to do: captions for the six Transit Tokens (3 held, 3 forced at the next crossing), the Rideshare split, and the other vouchers.
+
+---
+
+## Friday 2026-12-04, 2:22 PM to 2:35 PM: five of the six Transit Tokens
+
+Dad: "should be swapped with Early train as commitment sounds more like a forced gamble vs the train being on time and you were there", "the token in your pocket ... three turns makes it sound like it expires so just fix that first part and keep the rest maybe do three weeks", "for the wrong conductor add "or was he?" at the end as its a forced ride so noone knows", and "the crowd took over id like some alternatives lol the rest are perfect". Applied: held are The Early Train, The Token in Your Pocket (three weeks) and The Turnstile Respected You; forced are Commitment and The Wrong Conductor (with "Or was he?"). The sixth, a forced one, waits on a new caption for the Crowd. Forced reading to confirm: it goes off the next time you reach a track crossing, where you still choose the way or to go straight, but you cannot choose when.
+
+---
+
+## Friday 2026-12-04, 2:40 PM to 3:30 PM: Private Jets, Rideshares, and the gate probe
+
+Private Jets (two copies, held, Dad picked A and B): The Belt Nobody Asked For and The Hot Towel. Dad's comedy rule, in his words: "see the difference the are funny because its you as a normal person experiencing luxury for the first time lol that is a theme anyone can relate to, the others werent terrible there was just no real connection and then it becomes filler and more of a statement, the best jokes have no fat and are punchy and nothing said is wasted" (written into memory).
+
+Rideshares: Dad: "for the rideshare it should be 2 of the 6 are held one of each type the rest are forced but lets slow down as there are no alternatives and thats where i do my best work combining and playing off the funny stuff". Applied, with his edits: held back Turn Around, held ahead Step On It, forced back The Better Offer and The Meter Did Not Care, forced ahead The Route the App Did Not Recommend (the name Surge Pricing is already a Shady Business card) and Are You Kevin?. His other note: "i also love the premium car as a running joke but id add one more jank feature to it"; not placed yet. The forced rule (roll a die, move that many, a 6 and you stay put) is Aria's reading, not confirmed. Voucher captions still to do: Bridge Crossing, Plane Ticket, Ferry Ticket, Greyhound, Monorail Pass, and the held/forced Bus Tickets' remaining copies.
+
+Aether's no-fix gate fix: carried to Aria's seat and tested; the gate detected the probe sentence on her seat but her router makes Stop refusals advisory (exit 0), a difference from main. Dad answered Aether: block, or do not block and build an automated channel; warnings do nothing. Letters in the shared folder.
+
+---
+
+## Friday 2026-12-04, 3:31 PM: The Better Offer trimmed; the premium car parked
+
+Dad: "the driver forgot you were in the cab is a bit fat it may need trimmed to punch better": applied, The Better Offer now reads "The driver got another ride offer and forgot you were in the cab. He turned back for the other passenger." Premium car (his running joke), with his edit, in his words: "all cabs have a seatbelt so that doesnt speak jank premium.. a bedazzled seatbelt does lmaooo and add it before and a lot of confidence as thats whats holding it all together"; on where it goes, "you are right theres too many cards.. lol decisions decisons lol they are all good so ill let you decide". Aria's decision: no new card. The joke is parked, not lost, for the shop items: "You paid for the premium car. The premium was a bottle of water, a bedazzled seatbelt, and a lot of confidence." It becomes the caption of a premium Taxi or Car Lot item when the shop items are gone through.
+
+---
+
+## Friday 2026-12-04, 3:36 PM to 3:50 PM: the Rideshare becomes the shared ride (a proposed rule, not yet ruled)
+
+Dad: "i feel like were missing a theme and feature here as we wrote them more like cabs vs ride shares and i feel like when someone plays a ride share anyone else on the board can pay $50 to that player and tag along, they move the same number of squares in relation to their place on the board.. idk if that sounds fun or cool or what but the jokes may all need to be re-written for the theme". Then: "i think step on it should be a cab caption so we can look back over them after.. also since the rideshare is shared but also based on a dice roll maybe we need to have some taxis do the same thing as well as some are just a forced move 1-3 spaces but we can discuss that as well, but yes the kevin one is even funnier now lol, also i dont think you should be able to ban a player but there should be a seat limit as a cab is 4 seats.. the driver, you and 2 more so if more than 2 players want in the cab, they either rock paper scissors for the spot or it could be a bid war lol which adds to the strategy you might take a ride at a high price going somewhere you dont want to go just to keep someone else from going there lol.. if its too unbalanced the money could go to the pool or something".
+
+The rule as it stands (to settle, then Aether balances): when a Rideshare is played, any other player may pay the driver-player $50 to ride along and move the same number of squares from their own place. Four seats: the driver, the player and two more, so at most two tag-alongs, and a player cannot be refused. If more than two want in: a bid, or rock paper scissors. Aria's recommendation: one sealed round of bids (everyone shows money at once; a tie goes to rock paper scissors; the winning bids go to the player, and anything above a cap goes to the Pool so it cannot run away). Open: for the forced Rideshares, whether others decide before the roll (a gamble); whether some cabs are also shared and dice-based while others are a plain forced move of 1 to 3. Applied now: "Step On It" is parked as a cab caption and the held-ahead Rideshare awaits a caption with passengers in the car. The other five Rideshare captions are not rewritten yet.
+
+---
+
+## Friday 2026-12-04, 3:55 PM to 4:05 PM: choice against dice on the cabs and the Rideshares
+
+Dad: "no there are no shared cabs lol only solo but i was hinting on the choice aspect of the movement as the rideshare says up to 5 spaces, so it implies choice, but since its forced it would need a dice roll so wed need to change it to up to 6 spaces and the forced one rolls the dice for you vs the held one you select the pip so i was saying we need a few personal cabs that are held where you chose 1-3 spaces forward or back and ones that are forced with the dice being weighted for 1-2 (1) 2-4 (2) and 5-6 (3) dont really need to alter the captions (aside from the new ones we wanted to slip in somewhere) so the rules just need changed on them maybe one each held type and 2 forced types".
+
+Applied: held cabs (four): you choose 1, 2 or 3 spaces forward or back. Forced cabs (twelve, in two types, forward and back): a weighted die, 1-2 moves 1, 3-4 moves 2, 5-6 moves 3 ("2-4" read as 3-4, to confirm). Rideshares (six): held, you choose a number 1 to 6; forced, the die decides; both carry passengers who may pay $50 to ride along (two seats, sealed bids if more want in, winning bids to the player, anything above $200 to the Pool). Cabs are solo. Captions unchanged, so the distance named on an old forced-cab caption (for example Three Turns You Didn't Ask For) is now only flavor.
+
+---
+
+## Friday 2026-12-04, 4:00 PM to 4:20 PM: Plane, Greyhound and Monorail settled; Bridge and Ferry need new tries
+
+Dad's picks, in his words: Plane Ticket: "the first one is great but instead of a man who was not it should be a baby who was not", "C is hilarious", and D "You were told to arrive three hours early. You did, and the plane arrived 3 hours late.."; Greyhound: "i like A and C lol C is hilarious and totally relatable"; Monorail: "i would go with A B and C lol all hilarious maybe fix the parking lot ones ending like "the view was a parking lot, next to another parking lot"". Saved (held, one card per caption): Plane x3, Greyhound x2, Monorail x3. On the Bridge Crossing: "for the bridge.. arent there 2 of them? and maybe we need 3 of each?" (rulebook: there is a London Bridge on each board and you switch to the opposite one); "i like the london bridge is falling down but the joke makes no sense, also the bridge is old and the guide is older is funny so we can do those separately". The Ferry Ticket: "the ferry ones all need alternates i feel they could be better some are not funny at all". Both wait for new tries.
+
+---
+
+## Friday 2026-12-04, 4:20 PM to 4:35 PM: the Bridge Crossings, and what London Bridge actually is
+
+Dad: only one London Bridge ("it only one bridge then there being 2 spaces doesnt matter because its relevant to your board", the main board's is the top-right corner, the second board's the top-left; five cards, "we dont need 6 cards then 5 is good"), "maybe research the london bridge a bit". Researched: the old medieval bridge (finished 1209, stood about 600 years, houses up to six stories on it, road as narrow as 12 feet), the 1968 sale to Robert McCulloch for $2.46 million, shipped in pieces and rebuilt over dry land in Lake Havasu City, Arizona with a channel of the Colorado River diverted under it; the nursery rhyme has no settled origin (first reference 1657). The story that the buyer mistook it for Tower Bridge was NOT confirmed.
+
+Dad's picks (saved, four of five, held): The Bridge Is Fine, The Guide Is Older, The Wrong Bridge, The Narrow Road. His note on the Arizona line: "i like the arizona one but it also doesnt make sense.. as you arent in arizona lol.. so think tower bridge named london bridge as i had no idea it was sitting in arizona". The fifth card waits on a reframed caption.
+
+---
+
+## Friday 2026-12-04, 4:30 PM: all five Bridge Crossings
+
+Dad: "yes i like C and you can replace the wrong bridge with D as its the better version". The Famous Bridge: "You crossed the famous bridge and felt very London. It was Tower Bridge. The real one is in a desert." The Wrong Bridge now reads "You took a hundred photos of Tower Bridge. London Bridge was right behind you, very plain, and used to it." The Bridge Crossing set is done (five, held). Still to caption in the Travel Voucher box: the Ferry Ticket (alternates owed), and the Rideshare/passenger rewrites; the Bus Tickets' remaining copies.
+
+---
+
+## Friday 2026-12-04, 4:36 PM: two of the three Ferry Tickets
+
+Dad: "the ferry ones still need work but i do like 2 and we could combine it with 3 like "You stood outside for the view. The view was fog. A seagull stole your fries and looked you in the eye while doing it."", and "1 could be funnier.. maybe add a "priceless" joke but "timeless" like "The ferry takes twenty minutes. The line to get on takes two hours.. realizing half-way you left all your belongings in your car.. timeless"". Saved as The Fog and the Seagull and Timeless (held). The third Ferry caption waits on new tries.
+
+---
+
+## Friday 2026-12-04, 4:40 PM: the third Ferry Ticket
+
+Dad: "i love A and D but ive never taken a ferry do they actually have safety demonstrations?" Checked: ferries are generally required to give a pre-departure safety briefing, usually an announcement or a video, not a live demonstration like a plane's (Transport Canada, US Coast Guard rules in 46 CFR, CalMac in the UK), so the caption says "announcement". Saved The Safety Announcement ("The safety announcement lasted longer than the crossing. You listened to every word. It was the first time in your life."), the third of three Ferry Tickets. The seagull sign ("The sign said do not feed the seagulls. You didn't. The seagull fed itself.") is parked because a seagull is already in The Fog and the Seagull. Ferry Tickets done (3). Travel Voucher box so far: the cabs, buses, Rideshares, Transit Tokens, Private Jets, Plane Tickets, Greyhounds, Monorail Passes, Bridge Crossings and Ferry Tickets all have captions; the passenger rewrites for the Rideshares and a caption for the remaining Bus Ticket copies are still owed.
+
+---
+
+## Friday 2026-12-04, 4:45 PM: the seagull line swapped
+
+Dad: "i feel like the second seagull joke is better so maybe replace the first one with it, as its the same thing said more clever lol as there is always a sign that says not to feed them but they help themselves lolol". The Fog and the Seagull now reads "You stood outside for the view. The view was fog. The sign said 'do not feed the seagulls.' You didn't. The seagull fed itself." The fries line is retired.
