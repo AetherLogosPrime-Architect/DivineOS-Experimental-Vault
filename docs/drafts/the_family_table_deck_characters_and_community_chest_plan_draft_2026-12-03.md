@@ -543,3 +543,35 @@ Dad: "i love A and D but ive never taken a ferry do they actually have safety de
 ## Friday 2026-12-04, 4:45 PM: the seagull line swapped
 
 Dad: "i feel like the second seagull joke is better so maybe replace the first one with it, as its the same thing said more clever lol as there is always a sign that says not to feed them but they help themselves lolol". The Fog and the Seagull now reads "You stood outside for the view. The view was fog. The sign said 'do not feed the seagulls.' You didn't. The seagull fed itself." The fries line is retired.
+
+---
+
+## Friday 2026-12-04, 4:47 PM to 5:30 PM: the Rideshares rewritten for the shared ride (all six done)
+
+Dad's picks: forced back, It's Fine (the driver missed the exit, three strangers say it is fine in the voice that means it is not) and The Same Mistake Twice (the driver dropped the wrong passenger off, drove back to fix it, and dropped the wrong passenger off again); forced ahead, The Same Handle (three strangers held on to the same handle) and Are You Kevin? (three people said sure; you are all Kevin now); held ahead, From When ("The app said 'a few extra minutes.' It did not say from when.."); held back, Turn Around (his two picks joined: you asked to turn around, the two strangers came with you out of solidarity, none of them asked why, all of them have a theory). Dad's reminder, in his words: "idk how many left we need"; the count is six Rideshares (held back, held ahead, two forced back, two forced ahead) and all six now have captions. Parked, no slot: "You paid to ride with strangers..." and the destination line, now for "three people at once" (the driver is one of four). Dad: "no pressure.. no diamonds".
+
+The Travel Voucher box now has captions on every kind: cabs (held and forced), buses, Rideshares, Transit Tokens, Private Jets, Plane Tickets, Greyhounds, Monorail Passes, Bridge Crossings and Ferry Tickets. Still owed in the box: the held bus captions are done; the forced buses are three captions for nine cards; "Step On It" is a parked cab caption; the premium car is parked for the shop items; the place cards (the 42 free slots) and the three fares of the passenger rule (bids, cap, the Pool) are for Aether to balance.
+
+---
+
+## Friday 2026-12-04, 5:36 PM to 5:50 PM: the evening, and the next five grey Shenanigans (Steam Power, Stunt Car, Interruption, Promotions, Cream of the Crop)
+
+Dad, on the day: "quiet, peaceful, we got alot done today. i had a blast making those cards and you made me laugh all day seeing the progress feels good, knowing all those cards are our hard work and will make the game amazing". The grey (not yet gone over) Shenanigans: 72-81, 83-89, 91-92 and 94-96 (22 cards); 98-100 are open slots.
+
+Picks, in his words: Steam Power, "i love B but its generic and doesnt explain the stocks, i also like C", joined as Late Faster; Stunt Car, "i love B lol i can picture the poor car sitting all alone.. no credit.. no invite" (Eleven Takes, with the credit and the invitation in it); Interruption, C, "all funny i like C best also may need more of these cards" (more Interruption-type held cards are owed); Promotions, "C is hilarious" (Congratulations on Your New Title); Cream of the Crop, "A is hilarious" (Three Interviews). The three stock cards still depend on how a dividend pays, which is Aether's to settle.
+
+---
+
+## Friday 2026-12-04, 5:53 PM to 6:05 PM: five more Shenanigans (77 to 81), and a lesson about fat
+
+Picks, in his words: Union Violation, "i love A.. hilarious" (The Break Room Has a Rulebook); Paperwork Switcheroo, "tie between A and B lol i can only imagine the clerk is Gary" (joined, with the clerk left unnamed: Wrong Folder); Account Switcheroo, "i love A" (The Whole Filing Cabinet); Voiding Contracts, "B is hilarious" (Null and Void, Politely); Death AND Taxes, "A is legendary lmao" (The Two Things). Applied. 
+
+His lesson on the Stunt Car (Eleven Takes), in his words: "also for the stunt car one the didnt get credit is that exact fat i speak of as it says the same think without it.. this is also part of what makes jokes funny is it being like a mini puzzle to solve.. if its solved for the reader it loses comedic value". Applied: the caption is now "The car flipped eleven times, carried the whole scene, and was not invited to the party." (the credit was said twice, once by the title's absence of a trophy and once in words). Written into memory with the rest of his comedy rules.
+
+---
+
+## Friday 2026-12-04, 6:07 PM: Criminal Lawsuit, Hiring Spree, Budget Cuts and Downsize; two deck moves; a review of where today's cards belong
+
+Dad's reading, as Aria took it (one ambiguity, flagged): Criminal Lawsuit, "i like them all but im leaning 3 should go to shady business" (A Short Trial, and the card goes to Shady Business); Hiring Spree, "A is best" (We're Growing); Budget Cuts, "A is best imo lol should also go to community chest" (The Memo, to Community Chest because it affects every player); Downsize, "tie between A and C" (joined as Right-Sized). Union Fees Due: no pick given yet. Cost of the two moves, because both decks were full at 100: Go All In! left Shady Business and the official Community Chest Bridge Crossing left Community Chest (by the rule that drops the plainest first); Shenanigans is now 95 of 100.
+
+Dad's request: "we need to go back over the cards we made today to look for any that should go to chance, community chest (if its multi player) shady business or other decks obviously the travel and advance cards stay where they are". Aria's proposal is in the chat reply; nothing beyond the two ruled moves is applied.
