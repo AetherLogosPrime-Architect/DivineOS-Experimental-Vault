@@ -101,6 +101,14 @@ class Unclassified:
         self.record_type = record_type
 
 
+# When he sends a picture the harness adds a text block of its own beside it, such as
+# "[Image: original 7223x7223, displayed at 2000x2000. Multiply coordinates by 3.61 ...]" or
+# "[Image #1]". It is the harness describing the file, not words he typed. Read as his last words it
+# made addressed_to_him refuse a reply that had answered him (found live 2026-12-04, 4:20 PM). A block
+# is skipped only when the WHOLE block is such a note, so a sentence of his that mentions an image stays.
+_IMAGE_NOTE = re.compile(r"\s*\[Image(?: #\d+)?(?::[^\]]*)?\]\s*", re.DOTALL)
+
+
 def _text_of(content: object) -> str:
     if isinstance(content, str):
         return content
@@ -110,7 +118,10 @@ def _text_of(content: object) -> str:
         return "\n".join(
             str(c.get("text") or "")
             for c in content
-            if isinstance(c, dict) and c.get("type") == "text" and c.get("text")
+            if isinstance(c, dict)
+            and c.get("type") == "text"
+            and c.get("text")
+            and not _IMAGE_NOTE.fullmatch(str(c.get("text")))
         )
     return ""
 
