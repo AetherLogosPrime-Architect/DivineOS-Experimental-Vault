@@ -134,6 +134,12 @@ REGEX_PATTERN_RE = re.compile(r'''r[\"'][^\"'\n]{8,}[\"']''')
 def count_regex_patterns(text):
     return len(REGEX_PATTERN_RE.findall(text or ''))
 
+# Set before the branches, not inside the Write one (2026-12-05, Aria). The refusal message below reads it for
+# BOTH tools; defined only on the Write path, an Edit that added a regex reached the message, raised NameError,
+# the hook's fail-open contract read the crash as 'nothing to block', and every such Edit passed from 2026-08-25
+# until it was run on 2026-12-05. An Edit has no disk baseline to fail to read, so True is the honest value.
+baseline_read = True
+
 if tool_name == 'Write':
     new_content = tool_input.get('content', '') or ''
     # For Write on existing file, compare against current disk content
