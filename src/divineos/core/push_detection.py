@@ -42,13 +42,52 @@ _PUSH_START_RE = re.compile(r"(?:^|&&|;|\|\||[({])\s*git\s+(?P<c>(?:-C\s+\S+\s+)
 _DASH_C_RE = re.compile(r"-C\s+(\S+)")
 
 
+_HEREDOC_OPEN_RE = re.compile(r"<<-?\s*(['\"]?)(?P<w>[A-Za-z_][A-Za-z0-9_]*)\1")
+
+
+def _blank_heredoc_bodies(command: str, structure: str) -> str:
+    """``structure`` with every CLOSED heredoc body blanked to filler of the same length.
+
+    A heredoc body is data whether its delimiter is quoted or not, so it must not be read as
+    a push once a newline separates commands (2026-12-05, Aria's tests). The opening is read
+    from the original ``command`` because quote-blanking has already erased a quoted delimiter
+    in ``structure``; an opening that sits inside a blanked quoted span is not a heredoc, and
+    ``<<<`` is a here-string, not one. A heredoc whose terminator never appears is left to be
+    scanned as shell: the conservative reading, so a push after it is still seen.
+    """
+    out = list(structure)
+    for m in _HEREDOC_OPEN_RE.finditer(command):
+        if (
+            structure[m.start() : m.start() + 2] != "<<"
+            or command[m.start() - 1 : m.start()] == "<"
+        ):
+            continue
+        eol = command.find("\n", m.end())
+        if eol == -1:
+            continue
+        terminator = re.compile(rf"^[ \t]*{re.escape(m.group('w'))}[ \t]*\r?$", re.MULTILINE)
+        end = terminator.search(command, eol + 1)
+        if end is None:
+            continue
+        for i in range(eol + 1, end.end()):
+            out[i] = "_"
+    return "".join(out)
+
+
 def _structure(command: str) -> str:
-    """The command with quoted arguments blanked to filler of the SAME length, so an
-    offset here indexes the original; or the command itself when that cannot be done
-    safely. A quoted argument is data: splitting inside it judged a walk note that
-    merely mentioned a semicolon and the push words as a real push (2026-10-26)."""
-    blanked = blank_quoted_spans(command or "")
-    return blanked if blanked is not None else (command or "")
+    """The command with quoted arguments and heredoc bodies blanked to filler of the SAME
+    length, and a newline made a command separator, so an offset here indexes the original;
+    or the command with only the newlines changed when quote-blanking cannot be done safely.
+
+    A quoted argument is data: splitting inside it judged a walk note that merely mentioned
+    a semicolon and the push words as a real push (2026-10-26). A newline is a separator to
+    the shell exactly as ``;`` is, unless a backslash joins the lines (2026-12-05: a push on
+    a later line of a multi-line command was not seen at all)."""
+    command = command or ""
+    blanked = blank_quoted_spans(command)
+    structure = blanked if blanked is not None else command
+    structure = _blank_heredoc_bodies(command, structure)
+    return re.sub(r"(?<!\\)\n", ";", structure)
 
 
 def is_git_push_command(command: str) -> bool:
