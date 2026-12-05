@@ -141,6 +141,37 @@ def test_a_remote_that_cannot_be_read_is_not_the_vault() -> None:
     assert not pushes_only_to_vault("git push vault x", url_of=lambda remote: None)
 
 
+# Aria's two holes, 2026-12-05 (her letter aria-to-aether-2026-12-05-my-reading-of-the-vault-skip-and-two-holes):
+# a glob destination reaches every branch including the Vault's own main, and a remote with two push
+# urls was read by its first only. Control in each: a plain branch to the Vault still passes.
+@pytest.mark.parametrize(
+    "command",
+    [
+        "git push vault 'refs/heads/*:refs/heads/*'",
+        "git push vault '*:*'",
+        "git push vault 'feature-*'",
+    ],
+)
+def test_a_glob_refspec_could_reach_the_vaults_main_so_it_stays_checked(command: str) -> None:
+    assert pushes_only_to_vault("git push vault feature-x", url_of=_url_of)  # control: alive
+    assert not pushes_only_to_vault(command, url_of=_url_of)
+
+
+def test_a_remote_with_a_second_push_url_is_read_whole_not_by_its_first(tmp_path: Path) -> None:
+    repo = _repo(tmp_path / "repo", vault=VAULT_URL)
+    only_vault = pushes_only_to_vault("git push vault feature-x", cwd=str(repo))
+    assert only_vault  # control: one push url, the Vault, passes
+    subprocess.run(
+        ["git", "-C", str(repo), "remote", "set-url", "--add", "--push", "vault", VAULT_URL],
+        check=True,
+    )
+    subprocess.run(
+        ["git", "-C", str(repo), "remote", "set-url", "--add", "--push", "vault", MAIN_URL],
+        check=True,
+    )
+    assert not pushes_only_to_vault("git push vault feature-x", cwd=str(repo))
+
+
 # The hook itself, run for real. A reasonless kill-switch marker in a throwaway home refuses EVERY
 # push that reaches the check, so a push that must be checked is refused (the control) and a push to
 # the Vault must not be, because it never gets there.

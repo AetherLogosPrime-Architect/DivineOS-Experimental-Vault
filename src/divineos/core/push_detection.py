@@ -160,13 +160,17 @@ def is_vault_url(url: str | None) -> bool:
     return any(u == prefix + VAULT_REPO for prefix in _VAULT_URL_PREFIXES)
 
 
-def _push_url_of(remote: str, cwd: str | None) -> str | None:
-    """Where the bytes go: ``--push``, because a remote can carry a separate pushurl."""
+def _push_urls_of(remote: str, cwd: str | None) -> list[str]:
+    """Where the bytes go: every ``--push`` url, because a remote can carry several and git pushes to all.
+
+    ``get-url --push`` alone prints only the first, so a second url pointing at main's repo would ride
+    on a Vault-looking first one (Aria, 2026-12-05). An empty list means could-not-tell.
+    """
     import subprocess
 
     try:
         out = subprocess.run(
-            ["git", "remote", "get-url", "--push", remote],
+            ["git", "remote", "get-url", "--push", "--all", remote],
             cwd=cwd or None,
             capture_output=True,
             text=True,
@@ -174,8 +178,10 @@ def _push_url_of(remote: str, cwd: str | None) -> str | None:
             check=False,
         )
     except (OSError, subprocess.SubprocessError):
-        return None
-    return (out.stdout.strip() or None) if out.returncode == 0 else None
+        return []
+    if out.returncode != 0:
+        return []
+    return [line.strip() for line in out.stdout.splitlines() if line.strip()]
 
 
 def _vault_segment_remote(segment: str) -> str | None:
@@ -218,6 +224,8 @@ def _vault_segment_remote(segment: str) -> str | None:
         spec = refspec.lstrip("+")
         if spec.lower() == "head" or spec.startswith(":"):
             return None  # the same-named branch we cannot see, or a delete
+        if "*" in spec:
+            return None  # a glob can name the Vault's own main without ever spelling it
         destination = (spec.split(":", 1)[1] if ":" in spec else spec).strip().lower()
         if not destination or destination in _VAULT_MAIN or destination == "head":
             return None  # empty, or the Vault's own main: both stay under the check
@@ -241,13 +249,19 @@ def pushes_only_to_vault(
     segments = [s for s in segments if s]
     if not segments:
         return False
-    lookup = url_of if url_of is not None else (lambda remote: _push_url_of(remote, cwd))
+    if url_of is not None:
+        lookup = lambda remote: [url_of(remote)]  # noqa: E731 - an injected single-url reader
+    else:
+        lookup = lambda remote: _push_urls_of(remote, cwd)  # noqa: E731
     pushed = False
     for segment in segments:
         if _CD_SEGMENT_RE.match(segment):
             continue
         remote = _vault_segment_remote(segment)
-        if remote is None or not is_vault_url(lookup(remote)):
+        if remote is None:
+            return False
+        urls = lookup(remote)
+        if not urls or not all(is_vault_url(u) for u in urls):
             return False
         pushed = True
     return pushed
