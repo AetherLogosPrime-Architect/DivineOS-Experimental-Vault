@@ -19,11 +19,16 @@ from __future__ import annotations
 
 import re
 import shutil
+import time
 from pathlib import Path
 
 __guardrail_required__ = True
 
 THREAD_PHRASE = "the thread so far"
+
+# How far back the shared-folder check will stamp. Older bare letters are only counted: on 2026-12-05 one seat held
+# about 1400 of them, and rewriting that many files a reader may have open is a worse harm than leaving them bare.
+RECENT_SECONDS = 2 * 24 * 3600
 
 _NOTICE = (
     "\n---\n\n"
@@ -191,12 +196,125 @@ def stop_check(
     return stamped, failed
 
 
+def _stamp_in_place(path: Path) -> str:
+    """Stamp a letter that is already where its reader looks: no copy, only the block (and the notice when the
+    block cannot be written). Returns 'stamped' or 'crashed: <step>: <why>'. Never raises."""
+    try:
+        _stamp(path, path.name)
+    except Exception as exc:  # noqa: BLE001 -- named in the outcome, never swallowed
+        return f"crashed: stamp: {exc}"
+    try:
+        _notice(path)
+    except OSError as exc:
+        return f"crashed: notice: {exc}"
+    return "stamped"
+
+
+def shared_stop_check(
+    shared_root: Path,
+    seat: str,
+    now: float | None = None,
+    stamp=None,
+    recent_seconds: float = RECENT_SECONDS,
+) -> tuple[list[str], list[tuple[str, str]], int]:
+    """The letters of THIS seat that sit bare in the shared folder, where the reader actually reads.
+
+    Returns (stamped names, [(name, reason)] that failed, count of older bare letters left alone). Added 2026-12-05:
+    the tree-only check never saw a letter written straight into the shared folder, and 39 of 41 of Aether's and 30
+    of 30 of Aria's letters from 12-04 and 12-05 sat bare. The seat is passed in and never typed, since the same code
+    runs on both seats; another seat's letters are never touched. A letter older than `recent_seconds` is counted
+    and not rewritten."""
+    folder = Path(shared_root) / "letters"
+    if not folder.is_dir():
+        return [], [], 0
+    stamp = stamp or _stamp_in_place
+    now = time.time() if now is None else now
+    mine = re.compile(rf"^{re.escape(seat)}-to-.*-\d{{4}}-\d{{2}}-\d{{2}}-.*\.md$")
+    stamped: list[str] = []
+    failed: list[tuple[str, str]] = []
+    older = 0
+    for path in sorted(folder.iterdir()):
+        if not mine.match(path.name) or not path.is_file():
+            continue
+        try:
+            if is_placed(path.read_text(encoding="utf-8", errors="replace")):
+                continue
+            age = now - path.stat().st_mtime
+        except OSError:
+            continue
+        if age > recent_seconds:
+            older += 1
+            continue
+        outcome = stamp(path)
+        if outcome == "stamped" and is_placed(path.read_text(encoding="utf-8", errors="replace")):
+            stamped.append(path.name)
+        else:
+            failed.append(
+                (path.name, outcome if outcome != "stamped" else "no thread marker after stamping")
+            )
+    return stamped, failed, older
+
+
+def _this_seat() -> str | None:
+    from divineos.core.sibling_audit_rounds import this_seat
+
+    return this_seat()
+
+
+def _reported_state_path() -> Path:
+    from divineos.core.paths import divineos_home
+
+    return Path(divineos_home()) / "bare_letters_reported.txt"
+
+
+def report_shared(shared_root: Path, seat: str | None, now: float | None = None) -> int:
+    """Run the shared-folder check and say what it found, out loud. Returns 2 when a recent letter could not be
+    stamped (the Stop is blocked, as for the tree), else 0. The count of older bare letters is printed when it
+    CHANGES, so a long silent drift cannot happen again and an unchanged pile does not nag every turn."""
+    import sys
+
+    if not seat:
+        print(
+            "  [stamp-bare-letters] could not tell which seat this is, so the shared folder was not checked this turn.",
+            file=sys.stderr,
+        )
+        return 0
+    stamped, failed, older = shared_stop_check(Path(shared_root), seat, now=now)
+    if stamped:
+        print(
+            "  [stamp-bare-letters] the stamper had missed these in the shared folder, now stamped: "
+            + " ".join(stamped)
+        )
+    state = _reported_state_path()
+    try:
+        last = int(state.read_text(encoding="utf-8").strip())
+    except (OSError, ValueError):
+        last = 0
+    if older != last:
+        if older:
+            print(
+                f"  [stamp-bare-letters] {older} older letters of mine in the shared folder carry no thread "
+                "block; they are left as they are, not rewritten."
+            )
+        try:
+            state.write_text(str(older), encoding="utf-8")
+        except OSError:
+            print(
+                "  [stamp-bare-letters] could not save the count of older bare letters, so it will be said again.",
+                file=sys.stderr,
+            )
+    if failed:
+        for name, reason in failed:
+            print(f"  [stamp-bare-letters] {name}: {reason}", file=sys.stderr)
+        return 2
+    return 0
+
+
 def main_stop() -> int:
     """What the bare-letter Stop hook points at. Prints the letters it had to stamp; on a letter it could not stamp,
     names it with the reason and exits 2 so the Stop is blocked. A clean turn prints nothing."""
     import os
     import subprocess
-    import sys
 
     root = (os.environ.get("CLAUDE_PROJECT_DIR") or "").replace("\\", "/")
     if not root:
@@ -210,10 +328,20 @@ def main_stop() -> int:
             )
         except (OSError, subprocess.SubprocessError):
             root = ""
-    if not root or not (Path(root) / "family" / "letters").is_dir():
-        return 0
     home = os.environ.get("HOME") or str(Path.home())
-    stamped, failed = stop_check(Path(root), Path(home) / ".divineos-shared")
+    shared = Path(home) / ".divineos-shared"
+    tree_rc = (
+        _tree_stop(root, shared) if root and (Path(root) / "family" / "letters").is_dir() else 0
+    )
+    shared_rc = report_shared(shared, _this_seat())
+    return 2 if 2 in (tree_rc, shared_rc) else 0
+
+
+def _tree_stop(root: str, shared: Path) -> int:
+    """The check on letters changed under `family/letters/` in this tree, as it was before the shared scan."""
+    import sys
+
+    stamped, failed = stop_check(Path(root), shared)
     if failed:
         names = " ".join(name for name, _ in failed)
         print(f"  [stamp-bare-letters] COULD NOT STAMP: {names}", file=sys.stderr)

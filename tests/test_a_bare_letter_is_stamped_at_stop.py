@@ -89,6 +89,9 @@ def _run(tmp_path: Path, project: Path, with_shared: bool = True):
     env = {k: v for k, v in os.environ.items() if k != "CLAUDE_PROJECT_DIR"}
     env["CLAUDE_PROJECT_DIR"] = project.as_posix()
     env["HOME"] = home.as_posix()
+    env["USERPROFILE"] = str(
+        home
+    )  # so "~/.divineos" in the seat table resolves here and the seat is told
     env["DIVINEOS_HOME"] = str(home / ".divineos")
     return subprocess.run(
         [BASH, str(project / ".claude" / "hooks" / "stamp-bare-letters-stop.sh")],
