@@ -116,6 +116,34 @@ def tail_windows(path: str | Path, *, start_bytes: int, max_bytes: int):
     yield path.read_text(encoding="utf-8", errors="replace"), True
 
 
+# Wide on purpose: a tool-heavy turn holds very large results. Still under two percent of an 874 MB transcript.
+BOUNDED_TAIL_BYTES = 16 * 1024 * 1024
+
+
+def tail_lines(path: str | Path, *, max_bytes: int = BOUNDED_TAIL_BYTES) -> list[str]:
+    """The lines of the LAST ``max_bytes`` of a transcript, and never more than that is read.
+
+    For an advisory hook that needs only the latest turn. Unlike ``tail_windows`` it has no whole-file fallback:
+    that fallback is the read that held 5 GB and froze Dad's computer on 2026-12-05 (two end-of-reply hooks
+    read an 874 MB transcript whole, each, at the end of every reply). A file smaller than the window is read
+    whole; a larger one is read from a seek, and the first line, which the seek cut in the middle, is dropped.
+    A transcript that cannot be read gives an empty list, so the hook stays quiet and does not crash.
+    """
+    path = Path(path)
+    try:
+        size = path.stat().st_size
+        with open(path, "rb") as fh:
+            if size > max_bytes:
+                fh.seek(size - max_bytes)
+                raw = fh.read(max_bytes)
+                raw = raw.partition(b"\n")[2]
+            else:
+                raw = fh.read(max_bytes)
+    except OSError:
+        return []
+    return raw.decode("utf-8", errors="replace").splitlines()
+
+
 def read_tail_records(
     transcript_path: str | Path,
     *,
