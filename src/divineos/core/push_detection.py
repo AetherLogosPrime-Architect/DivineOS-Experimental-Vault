@@ -38,7 +38,7 @@ from divineos.core.command_parsing import blank_quoted_spans
 # `git -C dir status` is not (the cd-drift doorman prescribes `git -C`, so the push
 # check has to read it; Aria, 2026-10-26, walk-fb1339722adc).
 _GIT_PUSH_RE = re.compile(r"^\s*git\s+push\b")  # still what pushes_only_tags reads
-_PUSH_START_RE = re.compile(r"(?:^|&&|;|\|\||[({])\s*git\s+(?P<c>(?:-C\s+\S+\s+)*)push\b")
+_PUSH_START_RE = re.compile(r"(?:^|&&|;|\|\||[({`])\s*git\s+(?P<c>(?:-C\s+\S+\s+)*)push\b")
 _DASH_C_RE = re.compile(r"-C\s+(\S+)")
 
 
@@ -76,9 +76,40 @@ def _blank_heredoc_bodies(command: str, structure: str) -> str:
         end = terminator.search(command, eol + 1)
         if end is None:
             continue
+        kept = set() if m.group(1) else _substitution_positions(command, eol + 1, end.end())
         for i in range(eol + 1, end.end()):
-            out[i] = "_"
+            out[i] = command[i] if i in kept else "_"
     return "".join(out)
+
+
+def _substitution_positions(command: str, start: int, end: int) -> set[int]:
+    """Positions inside ``command[start:end]`` that sit in a ``$( )`` or backtick substitution.
+
+    An UNQUOTED heredoc expands these, so a push written there really runs; a quoted one does
+    not (Aria, 2026-12-05, by running it). Those spans are kept visible and everything else
+    in the body stays data.
+    """
+    kept: set[int] = set()
+    depth = 0
+    tick = False
+    i = start
+    while i < end:
+        ch = command[i]
+        if tick:
+            kept.add(i)
+            tick = ch != "`"
+        elif depth:
+            kept.add(i)
+            depth += (ch == "(") - (ch == ")")
+        elif command.startswith("$(", i):
+            kept.update((i, i + 1))
+            depth = 1
+            i += 1
+        elif ch == "`":
+            kept.add(i)
+            tick = True
+        i += 1
+    return kept
 
 
 def _structure(command: str) -> str:

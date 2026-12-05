@@ -45,6 +45,18 @@ def test_a_lookalike_opener_does_not_hide_a_real_push() -> None:
     assert is_git_push_command("(( x = 1<<n ))\ngit push origin main\nn") is True
 
 
+def test_an_unquoted_heredoc_runs_a_substitution_so_a_push_inside_it_is_seen() -> None:
+    """Aria, 2026-12-05: an unquoted heredoc expands $( ) and backticks, so a push there RUNS.
+    The line between data and runs is a quoted versus an unquoted delimiter. Controls first."""
+    assert is_git_push_command("cat <<'EOF'\n$(git push origin main)\nEOF") is False  # quoted: data
+    assert is_git_push_command("cat <<EOF\ngit push origin main\nEOF") is False  # plain text only
+    assert is_git_push_command("cat <<EOF\n$(echo hi)\ngit push origin main\nEOF") is False
+    assert is_git_push_command("cat <<EOF\n$(git push origin main)\nEOF") is True
+    assert is_git_push_command("cat <<EOF\n`git push origin main`\nEOF") is True
+    assert is_git_push_command("cat <<EOF\nfirst\nx $(cd a && git push origin main) y\nEOF") is True
+    assert is_git_push_command("echo `git push origin main`") is True  # a bare substitution too
+
+
 def test_a_real_heredoc_after_a_lookalike_still_blanks_its_body() -> None:
     command = "echo hi # see <<EOF\ncat <<EOF\ngit push origin main\nEOF"
     assert is_git_push_command(command) is False
