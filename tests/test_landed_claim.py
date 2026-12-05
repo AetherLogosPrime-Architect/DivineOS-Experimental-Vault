@@ -269,6 +269,31 @@ def test_a_negation_is_not_an_arrival_claim_even_in_a_push_turn() -> None:
     ).refuses  # control: the plain claim still refuses
 
 
+def test_nothing_is_pushed_is_a_negation_and_its_neighbours_still_refuse() -> None:
+    """The gate refused seven replies in one night (2026-12-05) on "...committed on my own branch and nothing is
+    pushed." The list freed "has not been pushed" (main, 2026-10-31) and "nothing is live/up/out/shipped/deployed",
+    but not "nothing is pushed". Only the word PUSHED is added: "not landed" is a statement about the remote and
+    stays refused (correction 397), and a nothing that governs a different word frees nothing.
+    """
+    for sentence in (
+        "My image-note fix is committed on my own branch and nothing is pushed.",
+        "Nothing has been pushed.",
+        "Nothing of mine is pushed.",
+        "None of it is pushed yet.",
+        "None of my commits have been pushed.",
+    ):
+        assert not assess(sentence, PUSH_TURN).refuses, sentence
+        assert claim_spans(sentence) == (), sentence
+    for still_refused in (
+        "It is pushed.",  # control: the plain claim refuses
+        "Nothing is wrong and the work is pushed.",  # nothing governs a different word
+        "Nothing is live yet but the branch is pushed.",
+        "Nothing has landed on origin.",  # landed is deliberately not freed (correction 397)
+        "It is pushed to origin and nothing is out of date.",
+    ):
+        assert assess(still_refused, PUSH_TURN).refuses, still_refused
+
+
 def test_a_push_turn_that_read_the_remote_is_clear_and_the_waiting_sentence_is_free() -> None:
     assert not assess("The fix went live.", PUSH_TURN + "\n" + READ_THE_REMOTE).refuses
     assert not assess("It will be live once the push finishes.", PUSH_TURN).refuses

@@ -142,6 +142,11 @@ _NOT_YET = re.compile(
     r"\b(will|when|once|if|until|still\s+(?:running|going)"
     r"|nothing\s+(?:\w+\s+)?(?:is|was)\s+(?:\w+\s+)?(?:live|up|out|shipped|deployed)"
     r"|none\s+of\s+(?:\w+\s+){1,3}?(?:is|are|was|were)\s+(?:\w+\s+)?(?:live|up|out|shipped|deployed)"
+    # "nothing is pushed" and "none of it is pushed" are the same negation as "has not been pushed" (2026-12-05: the
+    # gate refused seven replies on "...and nothing is pushed"). PUSHED only: "landed" stays out, because "has not
+    # landed" is a statement about the remote and needs a read of it (correction 397).
+    r"|nothing\s+(?:\w+\s+){0,3}?(?:is|was|has\s+been|have\s+been)\s+(?:\w+\s+)?pushed"
+    r"|none\s+of\s+(?:\w+\s+){1,3}?(?:is|are|was|were|has\s+been|have\s+been)\s+(?:\w+\s+)?pushed"
     r"|(?:is|are|was|were|has|have)\s*(?:not|n't)\s+(?:\w+\s+)?(?:live|up|out|shipped|deployed|pushed)"
     r"|isn't\s+(?:\w+\s+)?(?:live|up|out)|aren't\s+(?:\w+\s+)?(?:live|up|out))\b",
     re.IGNORECASE,
