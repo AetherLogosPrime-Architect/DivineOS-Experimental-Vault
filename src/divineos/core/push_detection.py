@@ -62,6 +62,13 @@ def _blank_heredoc_bodies(command: str, structure: str) -> str:
             or command[m.start() - 1 : m.start()] == "<"
         ):
             continue
+        # The part of this line before the opener, read from the quote-blanked text so a '#' or a
+        # '((' inside quotes is not counted. A '<<WORD' after a comment mark is comment text, and
+        # one inside '$(( ))' or '(( ))' is a left shift: neither opens a heredoc, and treating
+        # either as one would blank a REAL push on a later line (Aria, 2026-12-05, by running it).
+        before = structure[structure.rfind("\n", 0, m.start()) + 1 : m.start()]
+        if re.search(r"(?:^|\s)#", before) or before.rfind("((") > before.rfind("))"):
+            continue
         eol = command.find("\n", m.end())
         if eol == -1:
             continue
