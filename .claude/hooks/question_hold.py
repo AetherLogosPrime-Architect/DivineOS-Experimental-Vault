@@ -41,11 +41,27 @@ def main() -> int:
                 print(overnight)
         # The shared fridge: shown, never held (Dad, 2026-10-01).
         waiting = qh.others_waiting()
-        if waiting:
-            print("## ON THE SHARED FRIDGE (seen, not holding me)")
-            for line in waiting:
+        answered = qh.new_answers()
+        if waiting or answered:
+            print("## ON THE SHARED FRIDGE (for the two of us, never to be repeated to him)")
+            for line in waiting + answered:
                 print(line)
             print()
+        # Letters I have not answered, read off the folder every turn (Dad, 2026-10-07).
+        from divineos.core import letters_owed as lo
+        from divineos.core.channel_letter_capture import shared_letters_dir
+        from divineos.core.paths import divineos_home
+
+        folder = shared_letters_dir()
+        home_name = divineos_home().name
+        seat = lo.seat_of(home_name)  # this hook runs in both seats' windows
+        if seat is None:
+            print(lo.render_unknown_seat(home_name), end="")
+        else:
+            try:
+                print(lo.render(lo.owed(folder, seat)), end="")
+            except OSError:
+                print(lo.render_unreadable(folder), end="")
         state = qh.is_open()
         if not state:
             return 0
@@ -53,8 +69,9 @@ def main() -> int:
             print(
                 "## STILL WAITING FOR DAD\n"
                 f"I asked him: {state['question']}\n"
-                "Something else arrived. I tell him it came and that I am waiting for\n"
-                "his answer; I do not open it or act on it until he speaks.\n"
+                "Something else arrived. I read it at once, so nothing sits unopened, and\n"
+                "I hold only my reply to it until he speaks, and then I answer it and carry\n"
+                "on with him. Waiting is shown by stopping, never by announcing it.\n"
             )
             return 0
         from divineos.core.his_message import _his_part
@@ -63,12 +80,22 @@ def main() -> int:
         return 0
 
     if event == "Stop":
-        from divineos.core.hook_surfaces import _last_assistant_text
+        from divineos.core.hook_surfaces import _last_assistant_blocks
 
-        reply = _last_assistant_text(data)
+        # THE REPLY BEING ENDED, never the pile since his last message (2026-11-15). The joined text
+        # runs back to his last REAL message, so after one of his, every notice-driven turn joined it
+        # and an old circle's question was judged buried by every later short reply: nine blocks in
+        # four hours on one question. The last piece is the stretch just written; a question in an
+        # earlier piece was asked and settled in its own reply.
+        blocks = _last_assistant_blocks(data)
+        reply = blocks[-1] if blocks else ""
         if not reply:
             return 0
         if not data.get("stop_hook_active"):
+            recital = qh.recites_other_seat(reply)
+            if recital:
+                print(json.dumps({"decision": "block", "reason": recital}))
+                return 0
             buried = qh.question_not_last(reply)
             if buried:
                 print(json.dumps({"decision": "block", "reason": buried}))

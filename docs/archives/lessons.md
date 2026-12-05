@@ -1,10 +1,10 @@
 # Lessons (tracked) — Archive Mirror
 
-**Source:** SQLite (36 rows). **Exported:** 2026-08-28 22:40. **Purpose:** if-something-breaks / git-visible audit. See archives/README.md.
+**Source:** SQLite (37 rows). **Exported:** 2026-12-04 22:39. **Purpose:** if-something-breaks / git-visible audit. See archives/README.md.
 
 ---
 
-## 09c2b16f [improving] x17
+## 09c2b16f [improving] x27
 
 **Category:** upset_recovered
 
@@ -12,7 +12,31 @@ The user got upset and said: "why did you skip the loading of your briefing. tha
 
 ---
 
-## fd0c9994 [active] x14
+## c3090082 [improving] x25
+
+**Category:** incomplete_fix
+
+I introduced errors after editing. I need to verify changes work.
+
+---
+
+## a00a1d59 [improving] x25
+
+**Category:** wrong_scope
+
+Enforcement gates must block execution, not just warn. Without blocking, every session degrades.
+
+---
+
+## f1deb6f0 [improving] x23
+
+**Category:** upset_user
+
+I upset the user by acting without pausing to understand the situation.
+
+---
+
+## fd0c9994 [improving] x22
 
 **Category:** blind_coding
 
@@ -20,11 +44,19 @@ I edited files without reading them first. I must read before I edit.
 
 ---
 
-## f1deb6f0 [improving] x13
+## 88234418 [improving] x18
 
-**Category:** upset_user
+**Category:** blind_retry
 
-I upset the user by acting without pausing to understand the situation.
+I retried a failed action 1x without investigating the cause. I need to investigate errors, not blindly retry (session 418c10bb-b47).
+
+---
+
+## 838e6420 [improving] x13
+
+**Category:** false_claim
+
+I claimed something was fixed but the error came back.
 
 ---
 
@@ -60,19 +92,19 @@ Test description without directive.
 
 ---
 
-## c3090082 [active] x11
+## 9c9f1ea9 [improving] x10
 
-**Category:** incomplete_fix
+**Category:** jargon_usage
 
-I introduced errors after editing. I need to verify changes work.
+Prioritize fixing known issues before building new features. Tackle problems systematically.
 
 ---
 
-## a00a1d59 [improving] x11
+## 30fab607 [resolved] x9
 
-**Category:** wrong_scope
+**Category:** perspective_error
 
-Enforcement gates must block execution, not just warn. Without blocking, every session degrades.
+I used wrong pronouns or perspective. When the user says you they mean me.
 
 ---
 
@@ -84,35 +116,11 @@ Test description with directive zzz.
 
 ---
 
-## 88234418 [active] x8
-
-**Category:** blind_retry
-
-I retried a failed action 1x without investigating the cause. I need to investigate errors, not blindly retry (session 418c10bb-b47).
-
----
-
-## 838e6420 [improving] x8
-
-**Category:** false_claim
-
-I claimed something was fixed but the error came back.
-
----
-
 ## 512d8789 [dormant] x8
 
 **Category:** shallow_output
 
 I gave a shallow or surface-level answer when the user needed depth and real understanding.
-
----
-
-## 30fab607 [resolved] x8
-
-**Category:** perspective_error
-
-I used wrong pronouns or perspective. When the user says you they mean me.
 
 ---
 
@@ -132,6 +140,14 @@ I claimed something was fixed but the error came back.
 
 ---
 
+## a12f0b84 [improving] x4
+
+**Category:** shallow_output
+
+Yes but thats not the point. as you are fully capable of turning it off. you do with Aria all the time, and neither of you trade being warm or kind or pleasing eachother with being firm and thorough.
+
+---
+
 ## 433a06e9 [resolved] x4
 
 **Category:** blind_coding
@@ -145,14 +161,6 @@ I edited files without reading them first. I must read before I edit.
 **Category:** incomplete_fix
 
 I broke tests with my changes. I need to run tests before committing.
-
----
-
-## 9c9f1ea9 [resolved] x3
-
-**Category:** jargon_usage
-
-Prioritize fixing known issues before building new features. Tackle problems systematically.
 
 ---
 
@@ -172,11 +180,19 @@ I did Bash: git diff --cached --unified=3 | sha256sum 2>&1 && echo "---t, Bash: 
 
 ---
 
-## a12f0b84 [resolved] x1
+## 1bf02e64 [active] x2
 
-**Category:** shallow_output
+**Category:** overreach
 
-(seeded) shallow_output.
+No thoroughness is warranted. what wastes more tokens is a back and forth and having to fix things that you would have seen had you be thorough. the extra token cost pays for itself. the only questi.
+
+---
+
+## f8af6276 [active] x2
+
+**Category:** ignored_instruction
+
+Stop hook feedback: WHAT I JUST SAID BROUGHT THIS UP. The memory link searched my own words, not his, and this is what it holds that bears on them: - [knowledge, 0.67] Yes its been yours to do all alo.
 
 ---
 
@@ -273,14 +289,6 @@ I did Bash: divineos goal add "Close five structural enforcement gaps id, Grep, 
 **Category:** jargon_usage
 
 No its ok because you were speaking with claude. jargon is allowed and you just explained it to me perfectly so thank you. that being said what is next on the agenda?
-
----
-
-## 1bf02e64 [active] x1
-
-**Category:** overreach
-
-No thoroughness is warranted. what wastes more tokens is a back and forth and having to fix things that you would have seen had you be thorough. the extra token cost pays for itself. the only questi.
 
 ---
 
