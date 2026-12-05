@@ -791,6 +791,7 @@ src/divineos/
     stall_on_promise.py        A promise to act is followed by the act, when no one is there to push.
     memory_linkage_own_words.py The memory link, read through what I said last turn, apart from what he said.
     letter_stamping.py         Stamp a letter with its place in the thread, copy it where the other seat looks, and record the h...
+    memory_guard.py            A heavy job does not start while memory is already near the ceiling.
 
   analysis/
     _session_types.py          Session analysis type definitions

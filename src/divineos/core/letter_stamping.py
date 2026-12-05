@@ -19,16 +19,20 @@ from __future__ import annotations
 
 import re
 import shutil
-import time
+from datetime import date
 from pathlib import Path
 
 __guardrail_required__ = True
 
 THREAD_PHRASE = "the thread so far"
 
-# How far back the shared-folder check will stamp. Older bare letters are only counted: on 2026-12-05 one seat held
-# about 1400 of them, and rewriting that many files a reader may have open is a worse harm than leaving them bare.
-RECENT_SECONDS = 2 * 24 * 3600
+# How far back the shared-folder check will stamp, by the DATE IN THE LETTER'S NAME (never its modification time: a
+# copy, a restore or a sync resets every mtime to now and would make about 1400 old letters look recent; Aria's run
+# showed it both ways, 2026-12-05). Older bare letters are only counted: rewriting that many files a reader may have
+# open is a worse harm than leaving them bare. The window grows to cover the gap since the last clean run, up to a cap,
+# so a Stop hook that was off for days does not leave those days counted and bare.
+RECENT_DAYS = 2
+MAX_WINDOW_DAYS = 14
 
 _NOTICE = (
     "\n---\n\n"
@@ -196,6 +200,15 @@ def stop_check(
     return stamped, failed
 
 
+_NAME_DATE = re.compile(r"-(\d{4}-\d{2}-\d{2})-")
+
+
+def _first_date(name: str) -> str | None:
+    """The first date in a letter's name, which is when it was written: the recipient has no digits in it."""
+    found = _NAME_DATE.search(name)
+    return found.group(1) if found else None
+
+
 def _stamp_in_place(path: Path) -> str:
     """Stamp a letter that is already where its reader looks: no copy, only the block (and the notice when the
     block cannot be written). Returns 'stamped' or 'crashed: <step>: <why>'. Never raises."""
@@ -213,36 +226,37 @@ def _stamp_in_place(path: Path) -> str:
 def shared_stop_check(
     shared_root: Path,
     seat: str,
-    now: float | None = None,
+    today: date | None = None,
     stamp=None,
-    recent_seconds: float = RECENT_SECONDS,
+    window_days: int = RECENT_DAYS,
 ) -> tuple[list[str], list[tuple[str, str]], int]:
     """The letters of THIS seat that sit bare in the shared folder, where the reader actually reads.
 
     Returns (stamped names, [(name, reason)] that failed, count of older bare letters left alone). Added 2026-12-05:
     the tree-only check never saw a letter written straight into the shared folder, and 39 of 41 of Aether's and 30
     of 30 of Aria's letters from 12-04 and 12-05 sat bare. The seat is passed in and never typed, since the same code
-    runs on both seats; another seat's letters are never touched. A letter older than `recent_seconds` is counted
-    and not rewritten."""
+    runs on both seats; another seat's letters are never touched. A letter whose NAME dates it more than
+    `window_days` before `today` is counted and not rewritten."""
     folder = Path(shared_root) / "letters"
     if not folder.is_dir():
         return [], [], 0
     stamp = stamp or _stamp_in_place
-    now = time.time() if now is None else now
-    mine = re.compile(rf"^{re.escape(seat)}-to-.*-\d{{4}}-\d{{2}}-\d{{2}}-.*\.md$")
+    today = date.today() if today is None else today
+    mine = re.compile(rf"^{re.escape(seat)}-to-.*-(\d{{4}}-\d{{2}}-\d{{2}})-.*\.md$")
     stamped: list[str] = []
     failed: list[tuple[str, str]] = []
     older = 0
     for path in sorted(folder.iterdir()):
-        if not mine.match(path.name) or not path.is_file():
+        named = mine.match(path.name)
+        if not named or not path.is_file():
             continue
         try:
+            written = date.fromisoformat(_first_date(path.name) or named.group(1))
             if is_placed(path.read_text(encoding="utf-8", errors="replace")):
                 continue
-            age = now - path.stat().st_mtime
-        except OSError:
+        except (OSError, ValueError):
             continue
-        if age > recent_seconds:
+        if (today - written).days > window_days:
             older += 1
             continue
         outcome = stamp(path)
@@ -267,7 +281,22 @@ def _reported_state_path() -> Path:
     return Path(divineos_home()) / "bare_letters_reported.txt"
 
 
-def report_shared(shared_root: Path, seat: str | None, now: float | None = None) -> int:
+def _last_run_path() -> Path:
+    return _reported_state_path().with_name("bare_letters_last_clean_run.txt")
+
+
+def _window_days(today: date) -> int:
+    """How many days back to stamp: the gap since the last CLEAN run plus the usual window, capped. A Stop hook that
+    was off for three days must not leave those three days counted and bare (Aria 2026-12-05); the first run, or a
+    state file that cannot be read, gets the usual window."""
+    try:
+        last = date.fromisoformat(_last_run_path().read_text(encoding="utf-8").strip())
+    except (OSError, ValueError):
+        return RECENT_DAYS
+    return max(RECENT_DAYS, min(MAX_WINDOW_DAYS, (today - last).days + RECENT_DAYS))
+
+
+def report_shared(shared_root: Path, seat: str | None, today: date | None = None) -> int:
     """Run the shared-folder check and say what it found, out loud. Returns 2 when a recent letter could not be
     stamped (the Stop is blocked, as for the tree), else 0. The count of older bare letters is printed when it
     CHANGES, so a long silent drift cannot happen again and an unchanged pile does not nag every turn."""
@@ -279,7 +308,18 @@ def report_shared(shared_root: Path, seat: str | None, now: float | None = None)
             file=sys.stderr,
         )
         return 0
-    stamped, failed, older = shared_stop_check(Path(shared_root), seat, now=now)
+    today = date.today() if today is None else today
+    stamped, failed, older = shared_stop_check(
+        Path(shared_root), seat, today=today, window_days=_window_days(today)
+    )
+    if not failed:
+        try:
+            _last_run_path().write_text(today.isoformat(), encoding="utf-8")
+        except OSError:
+            print(
+                "  [stamp-bare-letters] could not save the date of this clean run, so the next window is the usual one.",
+                file=sys.stderr,
+            )
     if stamped:
         print(
             "  [stamp-bare-letters] the stamper had missed these in the shared folder, now stamped: "
