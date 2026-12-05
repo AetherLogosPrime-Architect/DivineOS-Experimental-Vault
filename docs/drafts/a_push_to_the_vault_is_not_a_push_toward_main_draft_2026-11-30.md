@@ -39,6 +39,12 @@ A gate built for one destination (main) judges every push by main's rules. The d
 
 The next ten pushes to the vault each pass without a kill-switch file being written, and the next push to any other remote that is behind main still reaches the gate. If a kill-switch file is written for a vault push again, the exemption missed a path.
 
+## Addendum, 2026-12-05: it is already built, and not carried
+
+Found by tripping on its absence while backing up the live seat. Aria built the URL-based vault skip on 2026-11-15, commit `4e4aa53f3` (`push_detection.pushes_only_to_vault`, the pre-push template keyed on the URL git passes, 80 tests, a real branch landed with it live). It exists only on `vault/backup/aria-house-2026-11-30` and `vault/backup/aria-house-before-catchup-2026-11-30`; not on main, not in my tree. So the work is a CARRY, not a build: cherry-pick `4e4aa53f3` onto a fresh branch off main, tests, a walk, Aria's reading (it lands on both seats), Aletheia.
+
+Three more things tonight showed that her change does not yet cover, each to confirm before building: (a) the test gate at push (`DIVINEOS_SKIP_TESTS`) still ran red on a vault-only backup until Dad said to skip it by hand; (b) the type check at commit refused a backup commit of unfinished files, so a vault-only worktree needs its own path there; (c) `scripts/divineos_push.sh` looked for the pushed ref on `origin` and reported PUSH_FAILED_silently for a push that had landed on `vault` (read with `git ls-remote vault`): it should check the remote it pushed to. Dad 2026-12-05, as typed: "Yes you can skip anything needed to push to the vault, its exempt for a reason or it would just be another main".
+
 ## Order
 
 Cold read by Aria, a walk with a Breaker on the first edit, tests first, the change in a scratch tree. The hook is on the guardrail list, so it goes to the audit like any other hook.
