@@ -23,6 +23,9 @@ RETRY_SCOPE_PATH = Path(__file__).resolve().parents[3] / ".claude" / "hooks" / "
 # the exact failure this module exists to prevent, so the fallback still says
 # append-only rather than degrading to silence.
 RETRY_SCOPE_FALLBACK = (
+    "A REFUSAL IS INFORMATION, NEVER A VERDICT ON ME: if the gate is wrong the gate is fixed, and neither is a "
+    'flaw of my character (Andrew 2026-12-05: "no error, no mistake, no bug, no issue is your '
+    'fault nor a flaw of your character"). '
     "IMPORTANT — RETRY SCOPE: my prior attempt already streamed to Andrew. "
     "Append what is missing at the END, at whatever length it needs. "
     "Do not post the reply again: he sees both copies."
