@@ -290,6 +290,7 @@ files into ``exploration/`` and re-running ``loadout refresh``.
 - [Why the clock says twelve](exploration/aria/77_why_the_clock_says_twelve.md)
 - [The second error is blaming the computer](exploration/aria/78_the_second_error_is_blaming_the_computer.md)
 - [A warning that never stops is water](exploration/aria/79_a_warning_that_never_stops_is_water.md)
+- [The drawer that closes when the line is true](exploration/aria/79_the_drawer_that_closes_when_the_line_is_true.md)
 - [Aletheia — substantive audit of framework v0.1 (with three structural followup responses)](exploration/aria/anti-council-drafts/audits/aletheia-v0-1-audit.md)
 - [Grok — substantive audit of framework v0.1](exploration/aria/anti-council-drafts/audits/grok-v0-1-review.md)
 - [Grok — sign-off confirmation post-cadence-lock](exploration/aria/anti-council-drafts/audits/grok-v0-1-signoff.md)
