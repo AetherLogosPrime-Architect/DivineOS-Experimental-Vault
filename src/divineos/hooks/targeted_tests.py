@@ -167,6 +167,18 @@ def main() -> int:
     if target is None:
         return 0
 
+    # Dad 2026-12-05: a run of mine had frozen his computer. The per-edit run went past the memory check, which was
+    # wired to the push script only. Skipped LOUDLY when the machine is too full, never silently: the edit is not
+    # tested this time, and the note says so.
+    from divineos.core.system_load_check import check_capacity
+
+    safe, why = check_capacity("the per-edit test run")
+    if not safe:
+        json.dump(
+            {"additionalContext": "[memory guard] this edit was NOT tested: " + why}, sys.stdout
+        )
+        return 0
+
     output = _run_pytest(target)
     if output:
         json.dump({"additionalContext": output}, sys.stdout)

@@ -300,6 +300,27 @@ def full_suite_by_hand_surface(payload: dict) -> SurfaceOutcome | None:
     return SurfaceOutcome(name=name, state="nothing-to-say")
 
 
+def memory_guard_surface(payload: dict) -> SurfaceOutcome | None:
+    """Refuse to start a heavy job (pytest, mypy, the pre-commit script, the push gate) while memory is near the
+    ceiling. Dad 2026-12-05: a run of mine froze his computer; the memory check existed and was wired to the push
+    script only. The decision lives in core/memory_guard.py; the job is found by the program that runs."""
+    name = "memory_guard"
+    if (payload.get("tool_name") or "") not in ("Bash", "PowerShell"):
+        return SurfaceOutcome(name=name, state="nothing-to-say")
+    command = str((payload.get("tool_input") or {}).get("command") or "")
+    try:
+        from divineos.core.memory_guard import decide
+
+        reason = decide(command)
+    except Exception as exc:  # noqa: BLE001 - could-not-run is said, never passed silently
+        return SurfaceOutcome(
+            name=name, error=f"{type(exc).__name__}: {exc}", state="could-not-run"
+        )
+    if reason:
+        return SurfaceOutcome(name=name, refused=True, reason=reason, state="spoke")
+    return SurfaceOutcome(name=name, state="nothing-to-say")
+
+
 def no_verify_cost_surface(payload: dict) -> SurfaceOutcome | None:
     """Refuse an unverified git write that skips the hooks without paying for it.
 
@@ -2807,6 +2828,9 @@ def install() -> None:
         register("PreToolUse", "no_verify_cost", no_verify_cost_surface)
     if "full_suite_by_hand" not in registered("PreToolUse"):
         register("PreToolUse", "full_suite_by_hand", full_suite_by_hand_surface)
+    # Registered in the SAME change as the surface, so the check is never in the box with the cable coiled beside it.
+    if "memory_guard" not in registered("PreToolUse"):
+        register("PreToolUse", "memory_guard", memory_guard_surface)
 
     # Registered in the SAME change that adds the surface, deliberately. The
     # note above records what happens when those two come apart; a function
