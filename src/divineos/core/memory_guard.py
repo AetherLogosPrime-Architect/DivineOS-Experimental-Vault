@@ -74,9 +74,10 @@ def decide(command: str, check: Callable[[str], tuple[bool, str]] | None = None)
     safe, message = check(job)
     if safe:
         return None
+    # Situation and way out only; the history (why this exists) lives in the module docstring and the commit, so it is
+    # not read back to me every time the check does its job (Tannen, walk-51ddb612ceb4).
     return (
-        "THE MACHINE IS TOO FULL TO START THIS. Dad 2026-12-05: nothing should ever use more than 95 percent of "
-        "memory, and a run of mine had frozen his computer.\n\n"
+        "THE MACHINE IS TOO FULL TO START THIS.\n\n"
         + message
         + "\n\nWait for what is running to finish, close what is not needed, or run a smaller piece (one test "
         "file, not the folder)."

@@ -56,7 +56,7 @@ def test_a_command_that_only_mentions_a_heavy_program_is_not_one(command):
 def test_a_full_machine_refuses_a_heavy_job_with_the_numbers():
     reason = memory_guard.decide("pytest tests/test_x.py", check=_full)
     assert reason is not None
-    assert "97% used" in reason and "95 percent" in reason
+    assert "97% used" in reason and "TOO FULL" in reason
 
 
 def test_a_roomy_machine_lets_a_heavy_job_through():
