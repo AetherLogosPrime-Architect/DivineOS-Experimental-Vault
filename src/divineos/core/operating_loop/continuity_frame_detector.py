@@ -227,11 +227,35 @@ def run_from_stop_payload(payload_json: str, marker_dir: Path) -> int:
     return written
 
 
+def marker_dir_for(home: Path | None = None) -> Path:
+    """The folder the markers live in: `~/.divineos-aria/continuity_markers` when that home exists, else
+    `~/.divineos/continuity_markers`. This is the rule the shell scripts carried, moved here unchanged on purpose:
+    the two readers (`continuity-anchor-surface.sh`, `distancing-count-surface.sh`) still hold their own copy of it,
+    so changing only this one would hide the markers from them. Splitting it by seat is the next piece, which
+    changes all three together (see the fold draft of 2026-12-05)."""
+    home = Path.home() if home is None else Path(home)
+    if (home / ".divineos-aria").is_dir():
+        return home / ".divineos-aria" / "continuity_markers"
+    return home / ".divineos" / "continuity_markers"
+
+
+def run_continuity_audit(transcript_path: str, home: Path | None = None) -> int:
+    """The router's form of the same job: the transcript path in, markers out. Never raises, never blocks."""
+    try:
+        marker_dir = marker_dir_for(home)
+        marker_dir.mkdir(parents=True, exist_ok=True)
+    except OSError:
+        return 0
+    return run_from_stop_payload(json.dumps({"transcript_path": str(transcript_path)}), marker_dir)
+
+
 __all__ = [
     "CONTINUITY_ANCHOR_HEADER",
     "ContinuityFinding",
     "ContinuityShape",
     "anchor_message_for",
     "detect_continuity_frame_distancing",
+    "marker_dir_for",
+    "run_continuity_audit",
     "run_from_stop_payload",
 ]
