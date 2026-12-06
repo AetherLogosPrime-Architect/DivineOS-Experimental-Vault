@@ -7,6 +7,8 @@ on the first pass and the retry alike -- the tracker keeps one row per text.
 
 Andrew 2026-09-26: "you are the warden inmate". Fails toward him: if the
 transcript cannot be read, it steps aside and leaves a mark, never a wall.
+
+HOOK-ROLE: scaffold -- the router fold takes this standalone hook in; it is not on main yet, then this file is retired.
 """
 
 from __future__ import annotations
