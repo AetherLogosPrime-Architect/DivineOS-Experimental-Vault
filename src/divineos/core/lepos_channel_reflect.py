@@ -529,6 +529,10 @@ def note_unreadable() -> None:
     silence with a sentence nobody reads). The next prompt's render reads this file, the way it already reads the
     pending reflection. One file that is overwritten, never appended, so an unreadable transcript on three replies
     in a row is one line and not three. Fails soft: a note that cannot be staged must not break the reply.
+
+    THE ONE DELIBERATE FLOOR of this chain (Aria's reading, 2026-12-06): if the note itself cannot be written, that
+    failure is swallowed, because no further channel exists to report it through and a reply that broke over a note
+    would be the worse harm. Everything above this point says "could not look"; this is where it stops.
     """
     try:
         path = unreadable_note_path()
@@ -543,7 +547,7 @@ def read_and_consume_unreadable_note() -> str:
     path = unreadable_note_path()
     try:
         text = path.read_text(encoding="utf-8").strip()
-    except (FileNotFoundError, OSError):
+    except OSError:  # includes a note not staged: nothing to show
         return ""
     try:
         path.unlink()
