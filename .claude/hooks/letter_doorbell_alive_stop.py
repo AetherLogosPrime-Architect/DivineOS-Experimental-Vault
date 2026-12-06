@@ -24,6 +24,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 STALE_SECONDS = 60
+RANG_GRACE_SECONDS = 180  # how long a ring stands the check aside: three heartbeats' worth, then the bell is down
 
 #: A watcher that stopped within this long ago is "expired", not "never run": three hours.
 WATCHER_RECENT_SECONDS = 3 * 3600
@@ -133,6 +134,14 @@ def verdict(beat: Path, now: float, also: tuple[Path, ...] = ()) -> str | None:
     # heartbeat (Aether 2026-10-30), because a bell dies with every letter by design and a watcher
     # does not. Any one fresh heartbeat is enough; a stale watcher beside a live bell is not a fault.
     if _fresh(beat, now) or any(_fresh(other, now) for other in also):
+        return None
+    # A bell that RANG is not a bell that died. The ring deletes the heartbeat and leaves this mark, and the
+    # notice that it rang arrives on my next prompt, so holding this reply would be a second copy of a note that
+    # is guaranteed to come (2026-11-01). Arming clears the mark, so a bell that dies silently later is still held.
+    # Only for a short grace after the ring (2026-11-02): the mark stays until the bell is re-armed, so without a
+    # limit this stood aside forever and nothing held me to re-arming it (Dad saw the bell off).
+    rang = beat.with_name(beat.name.replace("_alive", "_rang"))
+    if rang.exists() and now - rang.stat().st_mtime <= RANG_GRACE_SECONDS:
         return None
     who = beat.name.split("_")[0].lstrip(".")
     if any(_recently_stopped(other, now) for other in also):
