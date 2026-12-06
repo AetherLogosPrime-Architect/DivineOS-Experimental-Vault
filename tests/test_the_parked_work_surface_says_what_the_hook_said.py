@@ -141,11 +141,48 @@ def test_the_oldest_is_named_only_after_thirty_days() -> None:
         assert again is not None and "has waited" not in again
 
 
-def test_outside_a_repository_it_is_silent() -> None:
+def test_outside_a_repository_git_cannot_say_so_the_note_says_it_could_not_look() -> None:
+    # Changed 2026-12-06 (Aria's "silence is not the same as none"): git failing used to read as "nothing parked".
+    # Now `news` raises, and the SURFACE (which never hands it a non-repository: it finds the repo root first) turns
+    # that into could-not-run. The surface test below keeps the quiet answer for a path that is no repository.
     with tempfile.TemporaryDirectory() as tmp:
         plain = Path(tmp) / "not_a_repo"
         plain.mkdir()
-        assert parked_work.news(plain) is None
+        with pytest.raises(parked_work.StashUnreadable):
+            parked_work.news(plain)
+
+
+def test_a_git_that_cannot_run_is_could_not_run_never_nothing_parked(monkeypatch) -> None:
+    with tempfile.TemporaryDirectory() as tmp:
+        repo = _repo(tmp)
+        _park(repo, "new_one.txt")
+        control = hook_surfaces.parked_work_surface({"cwd": str(repo)})
+        assert control.state == "spoke", (
+            "the control must speak, or this test could pass for a surface that never does"
+        )
+
+        def cannot_run(*args, **kwargs):
+            raise FileNotFoundError("git")
+
+        monkeypatch.setattr(parked_work.subprocess, "run", cannot_run)
+        out = hook_surfaces.parked_work_surface({"cwd": str(repo)})
+        assert out.state == "could-not-run", f"git could not run and the note said {out.state!r}"
+        assert out.error and "could not run" in out.error and not out.refused
+
+
+def test_a_git_that_ran_and_failed_is_could_not_run_too(monkeypatch) -> None:
+    with tempfile.TemporaryDirectory() as tmp:
+        repo = _repo(tmp)
+        real_run = parked_work.subprocess.run
+
+        def fails(cmd, **kwargs):
+            done = real_run(cmd, **kwargs)
+            done.returncode = 128
+            return done
+
+        monkeypatch.setattr(parked_work.subprocess, "run", fails)
+        out = hook_surfaces.parked_work_surface({"cwd": str(repo)})
+        assert out.state == "could-not-run"
 
 
 def test_the_surface_speaks_with_a_fresh_stash_and_says_nothing_otherwise() -> None:
