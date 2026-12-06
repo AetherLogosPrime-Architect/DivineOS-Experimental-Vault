@@ -16,6 +16,12 @@ A phrase may only point at where to look; a fact decides. So the house reads the
 2. The Stop-side `landed_claim` gate stops refusing on sentences. What stays is a quiet note, never a block: "the remote read above says X". If a reply contradicts the fact printed that turn, the contradiction is shown to me, not enforced.
 3. The phrase lists in `landed_claim.py` keep one job, recall: they may say "this reply makes an arrival claim" so the fact is shown near it. They decide nothing.
 
+## Found while starting the build (2026-12-05, 5:55 PM): half of the design already exists
+- `.claude/hooks/verify-push-landed.sh` is registered in `settings.json` (line 380) and calls `scripts/verify_push_landed.py` after a push, so the house already reads the remote's own answer and prints it. (The gate text says that script "has had no callers since June"; the registration says otherwise, which is itself a stale sentence worth checking against the hook's own timing log.)
+- `divineos push` already writes PUSH_QUEUED / RUNNING / DONE / FAILED to the ledger for pushes it ran.
+- So the missing half is only the removal: the Stop-side `landed_claim` refusal judging my sentences. On 2026-12-05 it refused me five times, every time wrongly (a joke about a drive, "not pushed", "pushed there not landing there"), and I know of no true catch today.
+- Revised plan: do not build a new fact line. (1) Count the true catches the refusal ever made (its firing record and the labels I have filed), so the cost of removing it is known. (2) Check that the existing post-push hook's output reaches me where I read. (3) Retire the Stop-side refusal, archive its text in `docs/retired_rules/` with why it died, the same way as the addressed-to-him door, and keep the sensor as the verified fact the hook already prints.
+
 ## Acceptance (tests first, with controls)
 - A turn with a real push in command position gets the fact line; a turn whose only push words are inside a probe script, a commit message or a letter does not (control).
 - A reply that says "nothing is pushed" or "has not reached the shared copy" is never refused, whatever its wording (the false-fire class).
