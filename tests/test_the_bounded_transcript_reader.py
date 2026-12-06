@@ -23,6 +23,21 @@ def test_an_empty_file_gives_no_lines(tmp_path):
 
 
 def test_a_missing_file_gives_no_lines_and_does_not_raise(tmp_path):
+    # A brand-new session has not written its transcript yet: that is "read, nothing there", not a failure.
+    assert tail_lines(tmp_path / "nowhere.jsonl") == []
+
+
+def test_a_file_that_exists_and_cannot_be_read_says_so_with_none_not_an_empty_list(tmp_path):
+    # A directory where the transcript should be: it exists, and opening it fails. "Could not look" must never
+    # wear the clothes of "there is nothing there" (Aria, 2026-12-06). Never raises either: the two hooks run
+    # at the end of every reply.
+    unreadable = tmp_path / "t.jsonl"
+    unreadable.mkdir()
+    assert tail_lines(unreadable) is None
+    # The controls, so this cannot pass by returning None for everything:
+    empty = tmp_path / "empty.jsonl"
+    empty.write_text("", encoding="utf-8")
+    assert tail_lines(empty) == []
     assert tail_lines(tmp_path / "nowhere.jsonl") == []
 
 

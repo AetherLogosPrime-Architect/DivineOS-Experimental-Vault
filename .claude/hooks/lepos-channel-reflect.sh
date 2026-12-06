@@ -43,6 +43,11 @@ if not transcript_path:
 # (measured 2026-12-05 on an 874 MB file) and froze the machine. tail_lines never reads more than 16 MB.
 from divineos.core.operating_loop.transcript_tail import tail_lines
 lines = tail_lines(transcript_path)
+if lines is None:
+    # The file is there and could not be read: say so ONCE (this hook is the one that speaks; retrieval-tally-check
+    # stays silent on the same file) instead of passing over it as if the reply had been empty.
+    print('I could not read the transcript, so the channel reminder did not run.')
+    sys.exit(0)
 
 # Walk backward: find the last assistant text, then the last user text
 # that appears BEFORE it in the transcript.

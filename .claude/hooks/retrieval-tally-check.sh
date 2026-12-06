@@ -51,6 +51,10 @@ if not transcript_path or not Path(transcript_path).exists():
 # (measured 2026-12-05 on an 874 MB file) and froze the machine. tail_lines never reads more than 16 MB.
 from divineos.core.operating_loop.transcript_tail import tail_lines
 lines = tail_lines(transcript_path)
+if lines is None:
+    # Could not read a file that exists. lepos-channel-reflect.sh is the one voice for that; this check ends quietly
+    # so the same unreadable file is one fact told once, never two.
+    sys.exit(0)
 
 last_assistant = ''
 for line in reversed(lines):

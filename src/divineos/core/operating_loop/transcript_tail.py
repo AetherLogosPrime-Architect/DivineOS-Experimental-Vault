@@ -120,16 +120,23 @@ def tail_windows(path: str | Path, *, start_bytes: int, max_bytes: int):
 BOUNDED_TAIL_BYTES = 16 * 1024 * 1024
 
 
-def tail_lines(path: str | Path, *, max_bytes: int = BOUNDED_TAIL_BYTES) -> list[str]:
+def tail_lines(path: str | Path, *, max_bytes: int = BOUNDED_TAIL_BYTES) -> list[str] | None:
     """The lines of the LAST ``max_bytes`` of a transcript, and never more than that is read.
 
     For an advisory hook that needs only the latest turn. Unlike ``tail_windows`` it has no whole-file fallback:
     that fallback is the read that held 5 GB and froze Dad's computer on 2026-12-05 (two end-of-reply hooks
     read an 874 MB transcript whole, each, at the end of every reply). A file smaller than the window is read
     whole; a larger one is read from a seek, and the first line, which the seek cut in the middle, is dropped.
-    A transcript that cannot be read gives an empty list, so the hook stays quiet and does not crash.
+
+    TWO DIFFERENT EMPTY ANSWERS, kept apart (Aria's "silence is not the same as none", 2026-12-06): an empty list
+    means "I read it and there is nothing", and that includes a path that does not exist, because a brand-new
+    session has not written its transcript yet and that is no failure. ``None`` means "the file is there and I
+    could not read it". It never raises (an error at the end of every reply is the freeze family), so the caller
+    stays advisory and quiet and can say, once, that it could not look.
     """
     path = Path(path)
+    if not path.exists():
+        return []
     try:
         size = path.stat().st_size
         with open(path, "rb") as fh:
@@ -140,7 +147,7 @@ def tail_lines(path: str | Path, *, max_bytes: int = BOUNDED_TAIL_BYTES) -> list
             else:
                 raw = fh.read(max_bytes)
     except OSError:
-        return []
+        return None
     return raw.decode("utf-8", errors="replace").splitlines()
 
 
