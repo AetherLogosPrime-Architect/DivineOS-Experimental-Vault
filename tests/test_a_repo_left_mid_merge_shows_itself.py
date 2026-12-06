@@ -80,6 +80,114 @@ def test_a_worktree_stopped_on_a_conflict_is_named_too(tmp_path):
     assert line is not None and "cherry-pick" in line and "mod.py" in line
 
 
+def _stopped_work_copy(main: Path, other: str, tmp_path: Path, name: str) -> Path:
+    work = tmp_path / name
+    _git(main, "worktree", "add", "-q", "-b", name, str(work), "main")
+    _stop_on_conflict(work, other)
+    return work
+
+
+def test_a_stopped_work_copy_is_named_from_a_clean_main_checkout(tmp_path):
+    """Aether, 2026-12-05: every stop happened in a work copy while the session's own checkout was clean."""
+    main, other = _repo_with_a_side_branch(tmp_path)
+    _stopped_work_copy(main, other, tmp_path, "w-stamp")
+    line = mid_operation.line_for(main)
+    assert line is not None
+    assert "w-stamp" in line and "cherry-pick" in line and "mod.py" in line
+
+
+def test_two_stopped_work_copies_are_both_named(tmp_path):
+    main, other = _repo_with_a_side_branch(tmp_path)
+    _stopped_work_copy(main, other, tmp_path, "w-one")
+    _stopped_work_copy(main, other, tmp_path, "w-two")
+    line = mid_operation.line_for(main)
+    assert line is not None and "w-one" in line and "w-two" in line
+
+
+def test_a_clean_main_with_a_clean_work_copy_says_nothing(tmp_path):
+    main, _other = _repo_with_a_side_branch(tmp_path)
+    _git(main, "worktree", "add", "-q", "-b", "w-clean", str(tmp_path / "w-clean"), "main")
+    assert mid_operation.line_for(main) is None
+
+
+def test_a_session_inside_a_work_copy_sees_the_main_checkout_stopping_too(tmp_path):
+    main, other = _repo_with_a_side_branch(tmp_path)
+    work = tmp_path / "w-clean"
+    _git(main, "worktree", "add", "-q", "-b", "w-clean", str(work), "main")
+    _stop_on_conflict(main, other)
+    line = mid_operation.line_for(work)
+    assert line is not None and "cherry-pick" in line and "mod.py" in line
+
+
+def test_a_file_added_with_its_markers_still_in_it_is_named(tmp_path):
+    """After `git add` git stops counting the file as unmerged, so the diff names nothing; the text search still shows it."""
+    repo = _conflicted_repo(tmp_path)
+    _git(repo, "add", "mod.py")
+    assert (repo / "mod.py").read_text(encoding="utf-8").count("<<<<<<<") == 1, (
+        "the control needs markers left in"
+    )
+    line = mid_operation.line_for(repo)
+    assert line is not None and "mod.py" in line
+
+
+def test_a_work_copy_whose_folder_is_gone_does_not_crash_the_line(tmp_path):
+    import shutil
+
+    main, other = _repo_with_a_side_branch(tmp_path)
+    work = _stopped_work_copy(main, other, tmp_path, "w-gone")
+    shutil.rmtree(work)
+    mid_operation.line_for(
+        main
+    )  # must not raise; whether it names the leftover admin folder is not asserted
+
+
+def _age_the_marker(main: Path, name: str, days: float) -> None:
+    import os
+    import time
+
+    marker = main / ".git" / "worktrees" / name / "CHERRY_PICK_HEAD"
+    assert marker.exists(), "the control needs the work copy's real marker file"
+    old = time.time() - days * 86400
+    os.utime(marker, (old, old))
+
+
+def test_old_stopped_work_copies_are_counted_not_listed(tmp_path):
+    """Run on my real folder 2026-12-05: 13 old scratch copies sat stopped on a merge from days ago. Naming all of them on
+    every tool call would be wallpaper, so old ones are one count; nothing else is lost."""
+    main, other = _repo_with_a_side_branch(tmp_path)
+    for name in ("w-old-one", "w-old-two"):
+        _stopped_work_copy(main, other, tmp_path, name)
+        _age_the_marker(main, name, 5)
+    line = mid_operation.line_for(main)
+    assert line is not None, (
+        "old stopped copies must still be said once, silence is not the same as clean"
+    )
+    assert "w-old-one" not in line and "w-old-two" not in line
+    assert "2 older" in line
+
+
+def test_a_fresh_stopped_copy_is_named_beside_old_ones(tmp_path):
+    main, other = _repo_with_a_side_branch(tmp_path)
+    _stopped_work_copy(main, other, tmp_path, "w-old")
+    _age_the_marker(main, "w-old", 5)
+    _stopped_work_copy(main, other, tmp_path, "w-fresh")
+    line = mid_operation.line_for(main)
+    assert "w-fresh" in line and "w-old" not in line and "1 older" in line
+
+
+def test_the_line_costs_no_git_call_for_old_copies(tmp_path, monkeypatch):
+    main, other = _repo_with_a_side_branch(tmp_path)
+    _stopped_work_copy(main, other, tmp_path, "w-old")
+    _age_the_marker(main, "w-old", 5)
+    calls = []
+    real = mid_operation._git_lines
+    monkeypatch.setattr(
+        mid_operation, "_git_lines", lambda *a, **k: calls.append(a) or real(*a, **k)
+    )
+    mid_operation.line_for(main)
+    assert calls == [], "an old copy is counted from its marker file alone, with no git call"
+
+
 def test_a_clean_repo_says_nothing(tmp_path):
     repo = tmp_path / "clean"
     repo.mkdir()
