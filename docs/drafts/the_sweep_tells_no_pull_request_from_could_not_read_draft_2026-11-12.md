@@ -21,3 +21,16 @@ A branch with no PR reads as "never had a pull request" and not as "could not re
 
 ## Falsifier
 After the change, run the dry-run sweep on this machine: if the nineteen still all read "could not read", or any of them became removable, the change is wrong.
+
+## Walk (walk-18c6b3630142, 8 lenses, every finding quotes its lens) and what it changed
+- Lamport: a specification table first (the comment above the new tests, one row per case).
+- Knuth: a boundary the draft missed, a row with a missing or empty `state`, which today fell into "pull request state is , not finished"; it is now unreadable, with a test.
+- Feathers: pin what it does today first (the 41-copy dry run: 40 need a word, could not read 19).
+- Meadows, Foucault, Deming: break the loop at the count, name the class so a person can decide about it, and do not loosen any verdict; the new tests pin that a no-PR copy is never REMOVE.
+- Taleb, Dijkstra: remove the ambiguity and add no rule; the lookup returns an outcome, the assessor alone turns it into a reason.
+
+## Result
+`gh_pr_info` returns `NO_PULL_REQUEST = ("NONE", "")` when the lookup worked and no PR exists, `None` only for a real failure or an unusable row. New reason: "this branch has never had a pull request, so nothing says it landed (not finished)". 47 tests in tests/test_work_copy_sweep.py pass (10 new, red first: 6 failed before the change, the 4 that already passed pin the unchanged behaviour). Dry run on this machine after the change: 13 work copies, 0 removable, 11 need a word, 2 in use, and no "could not read" clause; five copies now say they never had a pull request. Nothing became removable.
+
+## Not decided here
+Whether a clean, published branch with no pull request should be removable automatically is Aether's open question to Dad.
