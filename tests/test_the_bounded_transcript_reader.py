@@ -41,6 +41,21 @@ def test_a_file_that_exists_and_cannot_be_read_says_so_with_none_not_an_empty_li
     assert tail_lines(tmp_path / "nowhere.jsonl") == []
 
 
+def test_a_path_that_may_not_be_statted_gives_none_and_never_raises(tmp_path, monkeypatch):
+    # Aria measured this on a copy of the first version: a permission error on the path itself escaped, because the
+    # "does it exist" check sat OUTSIDE the try, so the failure the function names crashed the end of the reply.
+    path = tmp_path / "t.jsonl"
+    path.write_text('{"a": 1}\n', encoding="utf-8")
+
+    def denied(self, *args, **kwargs):
+        raise PermissionError(13, "Permission denied", str(self))
+
+    monkeypatch.setattr("pathlib.Path.stat", denied)
+    assert tail_lines(path) is None
+    monkeypatch.undo()
+    assert tail_lines(path) == ['{"a": 1}']  # control: the same file, readable, gives its line
+
+
 def test_a_file_smaller_than_the_window_is_read_whole(tmp_path):
     path = tmp_path / "t.jsonl"
     _write(path, [{"n": i} for i in range(5)])

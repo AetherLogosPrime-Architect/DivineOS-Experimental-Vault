@@ -135,8 +135,10 @@ def tail_lines(path: str | Path, *, max_bytes: int = BOUNDED_TAIL_BYTES) -> list
     stays advisory and quiet and can say, once, that it could not look.
     """
     path = Path(path)
-    if not path.exists():
-        return []
+    # Both answers live INSIDE the try. A check made before it ("does this exist?") can itself raise on a path the
+    # process may not stat (Aria measured PermissionError there, 2026-12-06), which would make the very failure this
+    # function names crash the end of the reply; and a check made before the open leaves a gap between looking and
+    # opening. So: not there yet is the empty list, there and could not be read is None, and nothing escapes.
     try:
         size = path.stat().st_size
         with open(path, "rb") as fh:
@@ -146,6 +148,8 @@ def tail_lines(path: str | Path, *, max_bytes: int = BOUNDED_TAIL_BYTES) -> list
                 raw = raw.partition(b"\n")[2]
             else:
                 raw = fh.read(max_bytes)
+    except FileNotFoundError:
+        return []
     except OSError:
         return None
     return raw.decode("utf-8", errors="replace").splitlines()
