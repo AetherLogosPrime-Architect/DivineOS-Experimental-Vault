@@ -1,7 +1,5 @@
 """Stop hook -- what stumbled this work turn (divineos.core.reflection_room).
 
-HOOK-ROLE: scaffold -- the Stop router's own reflection-room surface (Aether's commit 43615abca folds this standalone hook into the router; it is not on main yet), then this file is retired.
-
 After a work turn, the stumbles the transcript recorded are handed to the
 REFLECTION: each must end 'fixed by structure: ...' or 'owed: ...'. Holds once
 per reply (stop_hook_active). Every 'owed:' line is filed as a structural fix,
@@ -9,6 +7,8 @@ on the first pass and the retry alike -- the tracker keeps one row per text.
 
 Andrew 2026-09-26: "you are the warden inmate". Fails toward him: if the
 transcript cannot be read, it steps aside and leaves a mark, never a wall.
+
+HOOK-ROLE: scaffold -- the router fold takes this standalone hook in; it is not on main yet, then this file is retired.
 """
 
 from __future__ import annotations
