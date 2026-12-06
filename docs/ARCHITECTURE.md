@@ -849,6 +849,8 @@ src/divineos/
     memory_link_last_good.py   The memory link's last good result, kept so a late lookup is never silence.
     warm_desk.py               The warm desk: one process that keeps the memory link's lanes loaded and answers the end-of-turn ...
     play_side.py               The play side and the work side: which checks go quiet while a game table is live.
+    memory_guard.py            A heavy job does not start while memory is already near the ceiling.
+    parked_work.py             Say, at a reply's end, when a change-set was just parked in a stash (what the old hook said).
 
   analysis/
     _session_types.py          Session analysis type definitions
