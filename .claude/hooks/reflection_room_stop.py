@@ -1,4 +1,6 @@
-"""Stop hook -- the warden reads the log (divineos.core.reflection_room).
+"""Stop hook -- what stumbled this work turn (divineos.core.reflection_room).
+
+HOOK-ROLE: scaffold -- the Stop router's own reflection-room surface (Aether's commit 43615abca folds this standalone hook into the router; it is not on main yet), then this file is retired.
 
 After a work turn, the stumbles the transcript recorded are handed to the
 REFLECTION: each must end 'fixed by structure: ...' or 'owed: ...'. Holds once
@@ -28,7 +30,9 @@ def main() -> int:
         return 0
     from divineos.core import reflection_room as room
 
-    worked, stumbles, reply = room.this_turn(room.read_tail(Path(path)))
+    records = room.read_tail(Path(path))
+    worked, stumbles, reply = room.this_turn(records)
+    reply = room.with_filed_notes(reply, room.filed_notes_this_turn(records))
     owed = room.owed_lines(reply)
     if owed:
         room.file_owed(owed, stumbles)

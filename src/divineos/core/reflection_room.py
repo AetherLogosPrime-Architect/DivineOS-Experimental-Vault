@@ -1,4 +1,4 @@
-"""The warden reads the log: a work turn's stumbles, taken up in the REFLECTION.
+"""What stumbled this work turn: read from the log and taken up in the REFLECTION.
 
 Andrew 2026-09-26: *"after a long post of work, you dont just reflect on the
 situation you reread the entire post.. look at every failure you encountered
@@ -28,15 +28,20 @@ from __future__ import annotations
 import json
 import re
 from dataclasses import dataclass
+from datetime import datetime, timezone
 from pathlib import Path
 
-ROOM_MARK = "THE WARDEN READS THE LOG"
+from divineos.core.his_message import Heard, hear
+
+ROOM_MARK = "WHAT STUMBLED THIS WORK TURN"
+# The wording this hold used until 2026-11-01 (Dad: it sounded like a prison). Old transcripts and stored rows
+# still carry it, so every reader that recognises the hold's own text must recognise both.
+OLD_ROOM_MARK = "THE WARDEN READS THE LOG"
 REFLECTION_RE = re.compile(r"^#+\s*REFLECTION\b", re.IGNORECASE | re.MULTILINE)
 NEXT_ROOM_RE = re.compile(r"^#+\s*(INNER CIRCLE|WORK)\b", re.IGNORECASE | re.MULTILINE)
 ENDING_RE = re.compile(r"\b(fixed by structure|owed)\s*:", re.IGNORECASE)
 OWED_RE = re.compile(r"\bowed\s*:\s*(.+)", re.IGNORECASE)
 HOOK_RE = re.compile(r"\[(?:bash |python )?\.claude/hooks/([\w.-]+)\]|hooks/([\w.-]+\.(?:sh|py))")
-NOTICE_PREFIXES = ("<task-notification", "<system-reminder", "<ci-monitor-event", "<local-command")
 
 
 GENERIC_WORDS = {
@@ -77,7 +82,12 @@ class Stumble:
         for word in words:
             if word.lower() not in GENERIC_WORDS:
                 return word.lower()
-        return self.key.lower()[:20]
+        # The key is digit-normalised, so an error that is only "Exit code 2" is "Exit code #". Keeping the
+        # placeholder made the token "exit code #", which no note contains, so that stumble could never be
+        # named and the hold re-listed it on every post until he spoke (2026-11-14). Without the # a note
+        # that says "exit code" names it, as the floor intends.
+        plain = re.sub(r"[\s#]+", " ", self.key).strip().lower()
+        return (plain or self.key.lower())[:20]
 
 
 def _text(content) -> str:
@@ -91,11 +101,9 @@ def _text(content) -> str:
 def _his_message(rec: dict) -> str | None:
     """His genuine message, including one he typed while I was busy.
 
-    Asked of the one shared reader (2026-10-04): this used to judge the record
-    itself, a second definition of what counts as him beside his_message.
+    Asked of the one reader of his words (his_message.hear), never re-decided here: a private copy of
+    that judgement is what the private-reader check refuses, and it drifts from the real one.
     """
-    from divineos.core.his_message import Heard, hear
-
     heard = hear(rec)
     return heard.text if isinstance(heard, Heard) else None
 
@@ -129,10 +137,9 @@ def _key(text: str) -> str:
     return first[:80]
 
 
-def this_turn(records: list[dict]) -> tuple[bool, list[Stumble], str]:
-    """(worked, stumbles, my reply text) since his last genuine message."""
+def _turn_start(records: list[dict]) -> int | None:
     # The latest thing he said -- then the FIRST record carrying it. The harness
-    # re-writes a queued message as a bookmark again and again through the
+    # re-writes a queued message as a bookmark copy again and again through the
     # turn; taking the last copy moved the turn's start forward and dropped the
     # stumbles before it (replay 2026-09-26: 1 of 23 turns held, measured wrong).
     start, his = None, ""
@@ -142,7 +149,7 @@ def this_turn(records: list[dict]) -> tuple[bool, list[Stumble], str]:
             start, his = i, t
             break
     if start is None:
-        return False, [], ""
+        return None
     same = " ".join(his.split())
     for i in range(start - 1, -1, -1):
         t = _his_message(records[i])
@@ -151,6 +158,78 @@ def this_turn(records: list[dict]) -> tuple[bool, list[Stumble], str]:
         if " ".join(t.split()) != same:
             break
         start = i
+    return start
+
+
+#: Keys whose variation IS the identity (which door refused, which exception crashed, which sentence was held).
+_STRUCTURED_KEYS = ("refused by ", "crashed: ", "held at Stop: ")
+#: A key is cut at 80 characters (_key), so a key this long may end in a word cut short.
+_CUT_AT = 78
+
+
+def group_one_word_variants(stumbles: list[Stumble]) -> list[Stumble]:
+    """Stumbles whose error text is the same except for ONE word are one kind (Aether, 2026-11-15).
+
+    A council lens refusal carries the lens name in its error ("Error: Einstein had not been delivered to you..."),
+    so eighteen lens names were eighteen kinds, and the hold, which asks one ending per kind, listed about thirty
+    lines on five posts in a row. Two keys merge when they have the same number of words (at least four) and differ
+    at exactly one position; the merged key shows that position as ``*``, the counts add, and the first example is
+    kept. The word at the cut (a key of 78+ characters) is not compared, since a longer name cuts it earlier.
+
+    A structural reducer, not a list of words and not a judge: it changes how many lines the listing shows and
+    never whether a stumble is taken up (the floor, taken_up and still_open, is untouched). Structured names are
+    left alone, and a key joins at most one group (the largest shared pattern first), so a chain of near-misses
+    cannot merge two keys that differ in two words.
+    """
+    if len(stumbles) < 2:
+        return list(stumbles)
+
+    # Keys cut at 80 characters end in a word cut short, and a longer name moves the cut earlier, so cut keys are
+    # compared on the words they all still have in common (one fewer than the shortest cut key's, to drop its own
+    # cut word). Keys that were not cut keep every word.
+    cut_words = min((len(s.key.split()) for s in stumbles if len(s.key) >= _CUT_AT), default=0) - 1
+
+    def words_of(s: Stumble) -> list[str]:
+        w = s.key.split()
+        return w[:cut_words] if len(s.key) >= _CUT_AT and cut_words > 0 else w
+
+    patterns: dict[tuple, list[int]] = {}
+    for i, s in enumerate(stumbles):
+        if s.key.startswith(_STRUCTURED_KEYS):
+            continue
+        w = words_of(s)
+        if len(w) < 4:
+            continue
+        for pos in range(len(w)):
+            patterns.setdefault((len(w), pos, (*w[:pos], "*", *w[pos + 1 :])), []).append(i)
+
+    group_of: dict[int, tuple] = {}
+    for pat, members in sorted(patterns.items(), key=lambda kv: -len(kv[1])):
+        free = [i for i in members if i not in group_of]
+        if len(free) >= 2:
+            for i in free:
+                group_of[i] = pat
+
+    merged: list[Stumble] = []
+    placed: dict[tuple, int] = {}
+    for i, s in enumerate(stumbles):
+        grp = group_of.get(i)
+        if grp is None:
+            merged.append(s)
+        elif grp not in placed:
+            placed[grp] = len(merged)
+            merged.append(Stumble(" ".join(grp[2]), s.count, s.example))
+        else:
+            first = merged[placed[grp]]
+            merged[placed[grp]] = Stumble(first.key, first.count + s.count, first.example)
+    return merged
+
+
+def this_turn(records: list[dict]) -> tuple[bool, list[Stumble], str]:
+    """(worked, stumbles, my reply text) since his last genuine message."""
+    start = _turn_start(records)
+    if start is None:
+        return False, [], ""
     worked = False
     reply: list[str] = []
     counts: dict[str, int] = {}
@@ -175,13 +254,15 @@ def this_turn(records: list[dict]) -> tuple[bool, list[Stumble], str]:
                         counts[k] = counts.get(k, 0) + 1
                         examples.setdefault(k, t.strip().splitlines()[0][:160] if t.strip() else "")
             t = _text(content)
-            if t.startswith("Stop hook feedback") and ROOM_MARK not in t:
+            if t.startswith("Stop hook feedback") and ROOM_MARK not in t and OLD_ROOM_MARK not in t:
                 k = "held at Stop: " + _key(t.split(":", 1)[-1])
                 counts[k] = counts.get(k, 0) + 1
                 examples.setdefault(
                     k, t.strip().splitlines()[1][:160] if len(t.strip().splitlines()) > 1 else ""
                 )
-    stumbles = [Stumble(k, n, examples.get(k, "")) for k, n in counts.items()]
+    stumbles = group_one_word_variants(
+        [Stumble(k, n, examples.get(k, "")) for k, n in counts.items()]
+    )
     return worked, stumbles, "\n\n".join(reply)
 
 
@@ -212,7 +293,10 @@ def taken_up(reply: str, stumbles: list[Stumble]) -> bool:
     """
     all_rooms = "\n".join(_rooms(reply))
     named = all(s.token in all_rooms.lower() for s in stumbles)
-    return named and len(ENDING_RE.findall(all_rooms)) >= len(stumbles)
+    # One ending per DISTINCT stumble kind, not per entry: four refusals that share the name "command" are
+    # one thing to take up, and counting entries made a long list impossible to clear with a sensible note
+    # (2026-11-14: the same hold repeated on every post of a stretch).
+    return named and len(ENDING_RE.findall(all_rooms)) >= len({s.token for s in stumbles})
 
 
 def still_open(reply: str, stumbles: list[Stumble]) -> list[Stumble]:
@@ -226,8 +310,13 @@ def still_open(reply: str, stumbles: list[Stumble]) -> list[Stumble]:
 
 
 def owed_lines(reply: str) -> list[str]:
+    # Every reflection, not only the last: a filed note rides after the reply's own
+    # reflection, and the tracker keeps one row per text, so re-reading is safe.
     return [
-        m.group(1).strip() for m in OWED_RE.finditer(reflection_of(reply)) if m.group(1).strip()
+        m.group(1).strip()
+        for room in _rooms(reply)
+        for m in OWED_RE.finditer(room)
+        if m.group(1).strip()
     ]
 
 
@@ -246,6 +335,56 @@ def file_owed(lines: list[str], stumbles: list[Stumble] | None = None) -> list[s
     ]
 
 
+def _notes_path() -> Path:
+    from divineos.core.paths import divineos_home
+
+    return divineos_home() / "reflection_notes.jsonl"
+
+
+def file_note(text: str, ts: str | None = None) -> None:
+    """File a reflection in my own place, so his reply need not carry it.
+
+    Andrew 2026-10-08: *"this is hard to follow son"* -- the technical block
+    appended to a reply lands where he reads last and buries the plain part.
+    """
+    if ts is None:
+        ts = datetime.now(timezone.utc).isoformat(timespec="milliseconds").replace("+00:00", "Z")
+    path = _notes_path()
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("a", encoding="utf-8") as f:
+        f.write(json.dumps({"ts": ts, "text": text}) + "\n")
+
+
+def filed_notes_this_turn(records: list[dict]) -> list[str]:
+    """Notes filed at or after the start of his turn, oldest first.
+
+    A missing store is the honest first run. A row that cannot be read raises:
+    a corrupt store reading as empty would clear a stumble by accident.
+    """
+    start = _turn_start(records)
+    if start is None:
+        return []
+    since = next((r["timestamp"] for r in records[start:] if r.get("timestamp")), "")
+    path = _notes_path()
+    if not path.exists():
+        return []
+    notes = []
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if not line.strip():
+            continue
+        row = json.loads(line)
+        if row["ts"] >= since:
+            notes.append(row["text"])
+    return notes
+
+
+def with_filed_notes(reply: str, notes: list[str]) -> str:
+    """The text the floor judges: the reply, then my filed notes as one reflection."""
+    if not notes:
+        return reply
+    return reply + "\n\n## REFLECTION\n" + "\n".join(notes)
+
+
 def hold_reason(stumbles: list[Stumble]) -> str:
     listing = "\n".join(
         f"  - [{s.token}] {s.key}"
@@ -257,10 +396,12 @@ def hold_reason(stumbles: list[Stumble]) -> str:
         f"{ROOM_MARK}. This work turn stumbled, and the transcript recorded it -- "
         "not your memory:\n"
         f"{listing}\n\n"
-        "In ## REFLECTION take up each one by its [name]: why it happened, then end it with "
-        "'fixed by structure: <what now holds it>' or 'owed: <the build that "
-        "would>'. Owed lines are filed as structural fixes automatically. A place "
-        "to build, never an apology. Append only; do not re-post the reply."
+        "File the reflection in your own place, so his reply stays only the plain part: "
+        'divineos reflection-note "<each one by its [name]: why it happened, then '
+        "'fixed by structure: <what now holds it>' or 'owed: <the build that would>'>\". "
+        "Appending a ## REFLECTION to the reply still counts, but it lands where he reads. "
+        "Owed lines are filed as structural fixes automatically. A place "
+        "to build, never an apology. Do not re-post the reply."
     )
 
 

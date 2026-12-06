@@ -9,8 +9,7 @@ REFUSAL = (
 
 
 def _his(text):
-    # Shaped like a real record, role included: the room asks the one shared
-    # reader of him, which checks it (2026-10-04).
+    # A real record carries the role; the one reader of his words requires it (his_message.hear).
     return {"type": "user", "message": {"role": "user", "content": text}}
 
 
@@ -117,7 +116,10 @@ def test_the_rooms_own_hold_is_not_a_stumble():
         _tool(),
         {
             "type": "user",
-            "message": {"content": "Stop hook feedback:\n" + room.ROOM_MARK + ". held"},
+            "message": {
+                "role": "user",
+                "content": "Stop hook feedback:\n" + room.ROOM_MARK + ". held",
+            },
         },
     ]
     _, stumbles, _ = room.this_turn(recs)
@@ -135,3 +137,12 @@ def test_the_hold_names_only_what_is_still_unanswered():
 def test_talking_with_no_tools_is_never_held():
     worked, _, _ = room.this_turn([_his("how was your day"), _say("lovely")])
     assert not worked
+
+
+def test_the_hold_no_longer_calls_itself_a_warden_but_still_knows_its_old_words():
+    from divineos.core import reflection_room as rr
+
+    assert "WARDEN" not in rr.ROOM_MARK
+    assert rr.OLD_ROOM_MARK == "THE WARDEN READS THE LOG"
+    text = rr.hold_reason([rr.Stumble("x", 1, "e")])
+    assert text.startswith(rr.ROOM_MARK) and "WARDEN" not in text
