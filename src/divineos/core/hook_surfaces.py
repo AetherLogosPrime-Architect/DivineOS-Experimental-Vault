@@ -143,6 +143,33 @@ def unread_letter_surface(payload: dict) -> SurfaceOutcome | None:
     )
 
 
+def _checkout_root() -> Path:
+    """The checkout this code is running from (src/divineos/core/hook_surfaces.py is three levels below it).
+
+    Not the shell's current folder: that moves, and the thing being watched is the checkout the house runs from."""
+    return Path(__file__).resolve().parents[3]
+
+
+def mid_operation_surface(payload: dict) -> SurfaceOutcome | None:
+    """Say so when a merge, cherry-pick, revert or rebase is stopped in this checkout. Never refuses.
+
+    2026-12-05, correction 474: I left conflict markers in a Python file for ten minutes and fifteen Stop surfaces could
+    not import it, because nothing told me the repository was mid-operation. The check is files under the git folder,
+    so it is cheap on every tool call; the router suppresses an identical re-emit, so it speaks again only when its
+    text changes. See core/mid_operation.py for why it imports nothing from the repository."""
+    try:
+        from divineos.core import mid_operation
+
+        line = mid_operation.line_for(_checkout_root())
+    except Exception as exc:  # noqa: BLE001 - a surface that cannot look says so, it never takes a turn down
+        return SurfaceOutcome(
+            name="mid_operation", error=f"{type(exc).__name__}: {exc}", state="could-not-run"
+        )
+    if not line:
+        return None
+    return SurfaceOutcome(name="mid_operation", output=line, state="spoke")
+
+
 _BRIEFING_TAIL = (
     "(Plain-chat responses are still allowed; this gate only blocks tool use. "
     "The OS does the rendering — this hook is just the doorman.)"
@@ -3082,6 +3109,10 @@ def install() -> None:
     # this one holds it for a letter the bell rang for (prereg-4ae408966aed).
     if "unread_letter" not in registered("PreToolUse"):
         register("PreToolUse", "unread_letter", unread_letter_surface)
+    # Correction 474 (2026-12-05): a stopped merge or cherry-pick says so on every tool call, so a half-resolved
+    # conflict cannot sit unseen while other work goes on. Never refuses.
+    if "mid_operation" not in registered("PreToolUse"):
+        register("PreToolUse", "mid_operation", mid_operation_surface)
 
     # WIRED 2026-08-25. Seventy-six minutes passed between the surface above
     # being written and this line existing, because the ritual hard-stopped my

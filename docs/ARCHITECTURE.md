@@ -840,6 +840,7 @@ src/divineos/
     os_file_lock.py            One writer at a time on a small file, by the operating system's own lock.
     live_line.py               The live-line check: are a branch's changes already running in the author's own tree?
     play_side.py               The play side and the work side: which checks go quiet while a game table is live.
+    mid_operation.py           Say so, plainly, when a merge, cherry-pick, revert or rebase is stopped in this checkout.
 
   analysis/
     _session_types.py          Session analysis type definitions
