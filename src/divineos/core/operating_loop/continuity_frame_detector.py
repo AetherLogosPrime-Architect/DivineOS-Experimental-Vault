@@ -242,12 +242,15 @@ def marker_dir_for(data_home: Path | None = None) -> Path:
 
 
 def run_continuity_audit(transcript_path: str, data_home: Path | None = None) -> int:
-    """The router's form of the same job: the transcript path in, markers out. Never raises, never blocks."""
-    try:
-        marker_dir = marker_dir_for(data_home)
-        marker_dir.mkdir(parents=True, exist_ok=True)
-    except OSError:
-        return 0
+    """The router's form of the same job: the transcript path in, markers out. Never blocks a reply.
+
+    If the marker folder cannot be made this RAISES `OSError` and does not return 0: "I could not write the markers"
+    and "there was nothing to mark" were the same answer (Aria's "silence is not the same as none", 2026-12-06).
+    The router's audit adapter (`_transcript_audit_surface`) catches any exception and reports `could-not-run`, so
+    nothing breaks and the failure is said. An unreadable transcript is a different case and still returns 0
+    quietly: `run_from_stop_payload` is the fail-soft reader and the marker writer's own contract."""
+    marker_dir = marker_dir_for(data_home)
+    marker_dir.mkdir(parents=True, exist_ok=True)
     return run_from_stop_payload(json.dumps({"transcript_path": str(transcript_path)}), marker_dir)
 
 
