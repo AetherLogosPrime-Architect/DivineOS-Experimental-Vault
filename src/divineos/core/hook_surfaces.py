@@ -1100,6 +1100,11 @@ def _recent_assistant_texts(payload: dict, count: int = 2) -> list[str]:
 _TRANSCRIPT_AUDITS: tuple[tuple[str, str, str], ...] = (
     ("hedge_audit", "divineos.core.hedge_audit", "run_hedge_audit"),
     ("theater_audit", "divineos.core.theater_audit", "run_theater_audit"),
+    (
+        "continuity_frame_detector",
+        "divineos.core.operating_loop.continuity_frame_detector",
+        "run_continuity_audit",
+    ),
 )
 
 
