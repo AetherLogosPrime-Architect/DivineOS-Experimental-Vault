@@ -23,18 +23,34 @@ OLD_AFTER_DAYS = 30
 _GIT_TIMEOUT_SECONDS = 10
 
 
+class StashUnreadable(RuntimeError):
+    """Git could not say what is parked. Never the same answer as "nothing is parked".
+
+    An empty list used to stand for both, so the one note whose whole job is to say that parked work exists went
+    quiet exactly when git was broken (Aria's "silence is not the same as none", 2026-12-06). The router already has
+    the honest word for it, `could-not-run`: `parked_work_surface` turns any raise into that state, so the failure
+    only has to stop being swallowed here.
+    """
+
+
 def _stash_times(repo_root: Path) -> list[int]:
-    """The creation time (seconds since the epoch) of every stash, newest first. Empty when there are none or git cannot say."""
+    """The creation time (seconds since the epoch) of every stash, newest first.
+
+    An empty list means git ran and there are none. If git could not run, or ran and failed, it raises
+    `StashUnreadable`: one path, no fallback."""
     try:
-        out = subprocess.run(
+        done = subprocess.run(
             ["git", "stash", "list", "--format=%ct"],
             cwd=repo_root,
             capture_output=True,
             text=True,
             timeout=_GIT_TIMEOUT_SECONDS,
-        ).stdout
-    except (OSError, subprocess.SubprocessError):
-        return []
+        )
+    except (OSError, subprocess.SubprocessError) as exc:
+        raise StashUnreadable(f"git could not run: {type(exc).__name__}") from exc
+    if done.returncode != 0:
+        raise StashUnreadable(f"git stash list failed with status {done.returncode}")
+    out = done.stdout
     times = []
     for line in out.splitlines():
         line = line.strip()
