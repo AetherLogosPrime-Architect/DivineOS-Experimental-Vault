@@ -47,10 +47,10 @@ if not transcript_path or not Path(transcript_path).exists():
     sys.exit(0)
 
 # Extract the last assistant message text from the transcript.
-try:
-    lines = Path(transcript_path).read_text(encoding='utf-8', errors='ignore').splitlines()
-except Exception:
-    sys.exit(0)
+# Only the end of the transcript: reading the whole file held over 5 GB at the end of every reply
+# (measured 2026-12-05 on an 874 MB file) and froze the machine. tail_lines never reads more than 16 MB.
+from divineos.core.operating_loop.transcript_tail import tail_lines
+lines = tail_lines(transcript_path)
 
 last_assistant = ''
 for line in reversed(lines):

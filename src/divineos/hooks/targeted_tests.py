@@ -172,6 +172,16 @@ def main() -> int:
     if target is None:
         return 0
 
+    # Dad 2026-12-05: a run of mine had frozen his computer, and the memory check was wired to the push script only.
+    # When the machine is too full this edit is NOT tested, and that is said (exit 2 is the wake here): a skipped
+    # run that says nothing would read as a pass.
+    from divineos.core.system_load_check import check_capacity
+
+    safe, why = check_capacity("the per-edit test run")
+    if not safe:
+        print("[memory guard] this edit was NOT tested: " + why, file=sys.stderr)
+        return 2
+
     code, output = _run_pytest(target)
     if code in _FAILED_EXIT_CODES and output:
         # asyncRewake: this hook runs in the background, its stdout is not delivered, and exit 2 with its stderr is
