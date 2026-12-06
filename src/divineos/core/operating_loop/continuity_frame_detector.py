@@ -227,22 +227,24 @@ def run_from_stop_payload(payload_json: str, marker_dir: Path) -> int:
     return written
 
 
-def marker_dir_for(home: Path | None = None) -> Path:
-    """The folder the markers live in: `~/.divineos-aria/continuity_markers` when that home exists, else
-    `~/.divineos/continuity_markers`. This is the rule the shell scripts carried, moved here unchanged on purpose:
-    the two readers (`continuity-anchor-surface.sh`, `distancing-count-surface.sh`) still hold their own copy of it,
-    so changing only this one would hide the markers from them. Splitting it by seat is the next piece, which
-    changes all three together (see the fold draft of 2026-12-05)."""
-    home = Path.home() if home is None else Path(home)
-    if (home / ".divineos-aria").is_dir():
-        return home / ".divineos-aria" / "continuity_markers"
-    return home / ".divineos" / "continuity_markers"
+def marker_dir_for(data_home: Path | None = None) -> Path:
+    """The folder this seat's markers live in: the seat's own data home, then `continuity_markers`.
+
+    The writer and both readers (`continuity-anchor-surface.sh`, `distancing-count-surface.sh`) ask THIS, so none of
+    them keeps a rule of its own. The old rule ("use the aria home if it exists") sent my markers into Aria's folder,
+    mixed with hers, once both seats shared a machine (observed 2026-12-05: 98 markers in her home, none anywhere
+    else). `divineos_home()` is the house's one answer to whose home this is. `data_home` is for tests."""
+    if data_home is None:
+        from divineos.core.paths import divineos_home
+
+        data_home = divineos_home()
+    return Path(data_home) / "continuity_markers"
 
 
-def run_continuity_audit(transcript_path: str, home: Path | None = None) -> int:
+def run_continuity_audit(transcript_path: str, data_home: Path | None = None) -> int:
     """The router's form of the same job: the transcript path in, markers out. Never raises, never blocks."""
     try:
-        marker_dir = marker_dir_for(home)
+        marker_dir = marker_dir_for(data_home)
         marker_dir.mkdir(parents=True, exist_ok=True)
     except OSError:
         return 0
