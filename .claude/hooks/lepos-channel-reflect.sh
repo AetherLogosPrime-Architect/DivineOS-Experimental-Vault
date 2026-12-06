@@ -45,8 +45,11 @@ from divineos.core.operating_loop.transcript_tail import tail_lines
 lines = tail_lines(transcript_path)
 if lines is None:
     # The file is there and could not be read: say so ONCE (this hook is the one that speaks; retrieval-tally-check
-    # stays silent on the same file) instead of passing over it as if the reply had been empty.
-    print('I could not read the transcript, so the channel reminder did not run.')
+    # stays silent on the same file) instead of passing over it as if the reply had been empty. A Stop hook's plain
+    # stdout reaches nobody (Aria 2026-12-06), so the line is staged for the NEXT prompt, the channel this hook
+    # already uses for its reflection.
+    from divineos.core.lepos_channel_reflect import note_unreadable
+    note_unreadable()
     sys.exit(0)
 
 # Walk backward: find the last assistant text, then the last user text

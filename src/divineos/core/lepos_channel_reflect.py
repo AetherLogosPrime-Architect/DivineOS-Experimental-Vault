@@ -512,24 +512,73 @@ def read_and_consume_pending() -> Reflection | None:
         return None
 
 
+UNREADABLE_LINE = (
+    "I could not read the transcript, so the channel reminder did not run for my last reply."
+)
+
+
+def unreadable_note_path() -> Path:
+    return divineos_home() / "lepos_channel_unreadable_note.txt"
+
+
+def note_unreadable() -> None:
+    """Stage ONE line for the next prompt: the transcript was there and could not be read.
+
+    Staged here, not printed by the Stop hook, because a Stop hook's ordinary stdout is shown only in the
+    transcript view and reaches neither of us (Aria, 2026-12-06: the first version printed it, which replaced one
+    silence with a sentence nobody reads). The next prompt's render reads this file, the way it already reads the
+    pending reflection. One file that is overwritten, never appended, so an unreadable transcript on three replies
+    in a row is one line and not three. Fails soft: a note that cannot be staged must not break the reply.
+    """
+    try:
+        path = unreadable_note_path()
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(UNREADABLE_LINE, encoding="utf-8")
+    except OSError:
+        pass
+
+
+def read_and_consume_unreadable_note() -> str:
+    """The staged could-not-read line, once, then gone. Empty when nothing was staged."""
+    path = unreadable_note_path()
+    try:
+        text = path.read_text(encoding="utf-8").strip()
+    except (FileNotFoundError, OSError):
+        return ""
+    try:
+        path.unlink()
+    except OSError:
+        pass
+    return text
+
+
 def render_pending_or_empty() -> str:
     """UserPromptSubmit-hook-facing entry point.
 
     Returns the reflection block for injection at compose-start, or
-    an empty string if no reflection is pending. Empty return means
+    an empty string if nothing is pending. Empty return means
     the hook produces no output for this turn — silence when nothing
     to surface, exactly what the channel-not-wallpaper design calls for.
+    A staged could-not-read line comes first and is shown once.
     """
+    parts: list[str] = []
+    note = read_and_consume_unreadable_note()
+    if note:
+        parts.append(note)
     r = read_and_consume_pending()
-    if r is None:
-        return ""
-    return r.markdown()
+    if r is not None:
+        parts.append(r.markdown())
+    return "\n\n".join(parts)
 
 
 __all__ = [
     "Reflection",
     "reflect",
     "pending_surface_path",
+    "note_unreadable",
+    "read_and_consume_unreadable_note",
+    "unreadable_note_path",
+    "UNREADABLE_LINE",
     "counter_path",
     "read_counter",
     "bump_counter",
