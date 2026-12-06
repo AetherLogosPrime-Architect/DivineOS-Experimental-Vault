@@ -613,6 +613,11 @@ def _fake_gh(monkeypatch, *, returncode=0, stdout="[]", raises=None):
     "kwargs, expected",
     [
         ({"returncode": 1, "stdout": ""}, None),
+        (
+            {"stdout": ""},
+            None,
+        ),  # exit 0 and nothing printed is not "no pull request": gh prints [] for that
+        ({"stdout": "   \n"}, None),
         ({"stdout": "not json"}, None),
         ({"raises": subprocess.TimeoutExpired("gh", 60)}, None),
         ({"stdout": "[]"}, ("NONE", "")),
