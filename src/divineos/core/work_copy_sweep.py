@@ -111,7 +111,7 @@ def gh_pr_info(branch: str) -> tuple[str, str] | None:
         )
         if done.returncode != 0:
             return None
-        rows = json.loads(done.stdout or "[]")
+        rows = json.loads(done.stdout)  # empty output raises: gh prints [] when there is none
     except (OSError, ValueError, subprocess.TimeoutExpired):
         return None
     if not rows:

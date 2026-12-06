@@ -32,5 +32,8 @@ After the change, run the dry-run sweep on this machine: if the nineteen still a
 ## Result
 `gh_pr_info` returns `NO_PULL_REQUEST = ("NONE", "")` when the lookup worked and no PR exists, `None` only for a real failure or an unusable row. New reason: "this branch has never had a pull request, so nothing says it landed (not finished)". 47 tests in tests/test_work_copy_sweep.py pass (10 new, red first: 6 failed before the change, the 4 that already passed pin the unchanged behaviour). Dry run on this machine after the change: 13 work copies, 0 removable, 11 need a word, 2 in use, and no "could not read" clause; five copies now say they never had a pull request. Nothing became removable.
 
+## Second walk, over all three files (walk-7f02079ae506, 2026-12-06, Aria)
+The first walk covered the draft's idea; this one covered the draft, the code and the tests together, and found one more hole: `json.loads(done.stdout or "[]")` read a `gh` that exited 0 and printed nothing as "no pull request", which is the very outage this change exists to keep visible. Fixed (empty output now raises and reads as could-not-look); the new test row was red first. 50 tests pass. The real command on this machine (`gh pr list --state all --head <branch> --json ...`) printed `[]` with exit 0 for a branch with none, so the fake matches the real shape. Still open, named not hidden: the sentinel shares the tuple shape of a real answer and is protected by a pinned test, not by the type.
+
 ## Not decided here
 Whether a clean, published branch with no pull request should be removable automatically is Aether's open question to Dad.
