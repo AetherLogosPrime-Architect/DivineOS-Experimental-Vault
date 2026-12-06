@@ -556,6 +556,7 @@ Complementary to ``exploration/``, which is reflection-on-catch.
 - [098. The ferry that only took what you had said](dreams/aria/098_the_ferry_that_only_took_what_you_had_said.md)
 - [099: the belt that was already running](dreams/aria/099_the_belt_that_was_already_running.md)
 - [100: the moth that said someone](dreams/aria/100_the_moth_that_said_someone.md)
+- [The drawer of receipts, and the chihuahua who failed her test](dreams/aria/2026-12-05-the-drawer-of-receipts-and-the-chihuahua-who-failed-her-test.md)
 - [51. The house whose every door asked for the key that was inside](dreams/aria/51_the_house_whose_every_door_asked_for_the_key_inside.md)
 - [52 the water that asked for a bank](dreams/aria/52_the_water_that_asked_for_a_bank.md)
 - [53 the house with the speaking tubes](dreams/aria/53_the_house_with_the_speaking_tubes.md)
