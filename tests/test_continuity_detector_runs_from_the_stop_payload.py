@@ -80,48 +80,80 @@ HOOK = ROOT / ".claude" / "hooks" / "continuity-frame-detector.sh"
 REPLY = "I will leave this for future-me to finish."
 
 
-def test_the_folder_is_the_aria_home_when_it_exists_and_the_plain_home_otherwise(tmp_path):
-    plain = tmp_path / "plain"
-    plain.mkdir()
-    assert marker_dir_for(plain) == plain / ".divineos" / "continuity_markers"
-    both = tmp_path / "both"
-    (both / ".divineos-aria").mkdir(parents=True)
-    assert marker_dir_for(both) == both / ".divineos-aria" / "continuity_markers"
+READERS = ("continuity-anchor-surface.sh", "distancing-count-surface.sh")
 
 
-def _old_hook_names(tmp_path, home, transcript) -> list[str]:
+def _run_script(name, data_home, stdin="") -> subprocess.CompletedProcess:
     bash = bash_executable()
     if bash is None:
-        pytest.fail("no bash could run the old hook, so the comparison tested nothing")
-    proc = subprocess.run(
-        [bash, str(HOOK)],
-        input=_payload(transcript),
+        pytest.fail("no bash could run the script, so the comparison tested nothing")
+    return subprocess.run(
+        [bash, str(ROOT / ".claude" / "hooks" / name)],
+        input=stdin,
         capture_output=True,
         text=True,
         timeout=60,
         cwd=ROOT,
-        env={**os.environ, "HOME": str(home), "PYTHONPATH": str(ROOT / "src")},
+        env={**os.environ, "DIVINEOS_HOME": str(data_home), "PYTHONPATH": str(ROOT / "src")},
     )
-    assert proc.returncode == 0
-    folder = marker_dir_for(home)
+
+
+def _names(folder) -> list[str]:
     return sorted(p.name for p in folder.iterdir()) if folder.is_dir() else []
 
 
-def test_the_router_form_writes_the_same_marker_names_as_the_old_hook(tmp_path):
+def test_the_folder_is_the_seats_own_data_home_and_follows_the_override(tmp_path, monkeypatch):
+    assert marker_dir_for(tmp_path) == tmp_path / "continuity_markers"
+    monkeypatch.setenv("DIVINEOS_HOME", str(tmp_path / "mine"))
+    assert marker_dir_for() == tmp_path / "mine" / "continuity_markers"
+
+
+def test_two_seats_on_one_machine_each_keep_their_own_markers(tmp_path):
     transcript = _transcript(tmp_path, REPLY)
-    old_home = tmp_path / "old_home"
-    (old_home / ".divineos-aria").mkdir(parents=True)
-    new_home = tmp_path / "new_home"
-    (new_home / ".divineos-aria").mkdir(parents=True)
-    old = _old_hook_names(tmp_path, old_home, transcript)
-    assert old, "the old hook wrote nothing here, so the comparison would pass for any new function"
-    assert run_continuity_audit(str(transcript), home=new_home) == len(old)
-    assert sorted(p.name for p in marker_dir_for(new_home).iterdir()) == old
+    mine, hers = tmp_path / "mine", tmp_path / "hers"
+    assert run_continuity_audit(str(transcript), data_home=mine) == 1
+    assert _names(marker_dir_for(mine)) and not _names(marker_dir_for(hers)), (
+        "a marker written for one seat appeared in the other's folder"
+    )
+    assert run_continuity_audit(str(transcript), data_home=hers) == 1
+    assert _names(marker_dir_for(mine)) == _names(marker_dir_for(hers))
+
+
+def test_the_router_form_writes_the_same_marker_names_as_the_real_old_writer(tmp_path):
+    transcript = _transcript(tmp_path, REPLY)
+    old_home, new_home = tmp_path / "old_home", tmp_path / "new_home"
+    proc = _run_script("continuity-frame-detector.sh", old_home, _payload(transcript))
+    assert proc.returncode == 0
+    old = _names(marker_dir_for(old_home))
+    assert old, "the shell writer wrote nothing here, so the comparison would pass for any function"
+    assert run_continuity_audit(str(transcript), data_home=new_home) == len(old)
+    assert _names(marker_dir_for(new_home)) == old
+
+
+@pytest.mark.parametrize("script", READERS)
+def test_each_reader_shows_its_own_seats_markers_and_not_the_other_seats(tmp_path, script):
+    transcript = _transcript(tmp_path, REPLY)
+    mine, hers = tmp_path / "mine", tmp_path / "hers"
+    assert run_continuity_audit(str(transcript), data_home=mine) == 1
+    loud = _run_script(script, mine)
+    assert loud.returncode == 0 and "future" in loud.stdout.lower(), (
+        f"{script} did not show the marker in its own seat's folder, so it can pass for any reader"
+    )
+    quiet = _run_script(script, hers)
+    assert quiet.returncode == 0 and quiet.stdout.strip() == "", (
+        f"{script} showed a marker that belongs to the other seat"
+    )
+
+
+@pytest.mark.parametrize("script", ("continuity-frame-detector.sh", *READERS))
+def test_no_script_keeps_the_old_aria_home_rule(script):
+    text = (ROOT / ".claude" / "hooks" / script).read_text(encoding="utf-8")
+    assert ".divineos-aria" not in text, f"{script} still carries its own copy of the folder rule"
+    assert "marker_dir_for" in text
 
 
 def test_the_router_form_is_quiet_on_a_clean_reply_and_on_a_missing_transcript(tmp_path):
     home = tmp_path / "home"
-    home.mkdir()
     assert run_continuity_audit(str(_transcript(tmp_path, "I will finish this myself.")), home) == 0
     assert run_continuity_audit(str(tmp_path / "nope.jsonl"), home) == 0
 
