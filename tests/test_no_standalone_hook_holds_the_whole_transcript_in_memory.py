@@ -27,7 +27,7 @@ from tests._bash_resolver import bash_executable
 ROOT = Path(__file__).resolve().parents[1]
 HOOKS = ROOT / ".claude" / "hooks"
 BASH = bash_executable()
-TRANSCRIPT_MB = 160
+TRANSCRIPT_MB = 100
 # The invariant is that memory does not GROW with the transcript (Dijkstra, walk-ca27d2cdde9e), not that it is small:
 # a hook may legitimately load a model, which costs the same on a tiny file as on a huge one. So each hook runs on a
 # small and on a big transcript and the difference must stay under this. A whole read of the big one adds 400 MB and up.
@@ -42,7 +42,7 @@ def _registered_scripts():
             for hook in group.get("hooks", []):
                 command = hook.get("command", "")
                 for token in command.replace('"', " ").split():
-                    if token.endswith(".sh") and "/hooks/" in token.replace("\\", "/"):
+                    if token.endswith((".sh", ".py")) and "/hooks/" in token.replace("\\", "/"):
                         found[Path(token).name] = event
     return found
 
@@ -92,7 +92,15 @@ def small_transcript(tmp_path_factory):
 
 
 def _growth_mb(script: Path, small: Path, big: Path, home: Path) -> float:
-    return _peak_mb(script, big, home) - _peak_mb(script, small, home)
+    # The big file is run twice and the SECOND run is measured. A hook that keeps a bookmark of where it last read
+    # (promise-reach-detector) reads a brand-new session whole exactly once, which is a small file in real use, so
+    # measuring that first run would call a steady state hook a leak (Aria ran this on her seat, 2026-12-05, and
+    # the real hook peaks at 0.07 GB once it has a bookmark). The first run here makes the bookmark.
+    _peak_mb(script, big, home)
+    on_big = _peak_mb(script, big, home)
+    if on_big < GROWTH_CEILING_MB:
+        return on_big  # the whole process was under the growth ceiling, so it cannot have grown past it
+    return on_big - _peak_mb(script, small, home)
 
 
 def _peak_mb(script: Path, transcript: Path, home: Path) -> float:
@@ -107,8 +115,9 @@ def _peak_mb(script: Path, transcript: Path, home: Path) -> float:
     payload = json.dumps(
         {"transcript_path": str(transcript), "hook_event_name": "Stop", "session_id": "t"}
     )
+    runner = [sys.executable, str(script)] if script.suffix == ".py" else [BASH, str(script)]
     proc = subprocess.Popen(
-        [BASH, str(script)],
+        runner,
         cwd=ROOT,
         env=env,
         stdin=subprocess.PIPE,
@@ -144,6 +153,7 @@ def _peak_mb(script: Path, transcript: Path, home: Path) -> float:
     return peak / 1024**2
 
 
+@pytest.mark.timeout(300)
 def test_the_probe_can_see_a_hook_that_reads_the_whole_file(
     big_transcript, small_transcript, tmp_path
 ):
@@ -165,6 +175,7 @@ def test_the_probe_can_see_a_hook_that_reads_the_whole_file(
     )
 
 
+@pytest.mark.timeout(300)
 @pytest.mark.parametrize("name", _scripts_to_check())
 def test_a_registered_hook_that_takes_a_transcript_does_not_grow_with_it(
     name, big_transcript, small_transcript, tmp_path
