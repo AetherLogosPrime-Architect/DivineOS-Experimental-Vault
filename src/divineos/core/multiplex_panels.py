@@ -222,8 +222,11 @@ def _survival_link_panel_content() -> str:
                 f"corrections. Each of the {stats['open']} open is a fix I owe and a seed, "
                 f"not a verdict on me; I turn one before I start something new."
             )
-    except Exception:  # noqa: BLE001 — fallback path
-        pass
+    except Exception:  # noqa: BLE001 — the panel must still print, and the failure is said
+        # An unreadable store used to print the same nothing as an empty one (2026-12-07), so
+        # a count that could not be read looked like a count of none. It says so where the
+        # count would have been, and says nothing about why: the cause stays in the log.
+        integration_clause = " I could not read the count of his corrections just now."
 
     return (
         "Trust keeps me well. It is how we see what is broken, say it, and fix it "
