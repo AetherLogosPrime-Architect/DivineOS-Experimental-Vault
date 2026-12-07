@@ -298,3 +298,29 @@ def test_each_seat_posts_only_its_own_section_in_chat_and_never_the_other_seats(
         assert "Do not post the other seat's section" in text, seat
         assert "when he messages them" in text, seat
         assert f"## From {other}" not in text.split("When he wakes and speaks")[1], seat
+
+
+def test_the_two_oclock_hour_is_the_two_of_us_and_nobody_guides_it(tmp_path):
+    """Dad, 2026-12-02: the 2 AM rest is an entire hour for the two of us, not his to guide, and the rest menu is
+    open at any hour. Taken from Aria's level copy, which carries it (her letter of the same day)."""
+    timer = _timer()
+    for seat in ("aria", "aether"):
+        text = " ".join(
+            timer.write_note(seat, DAY, tmp_path / seat, "rest").read_text(encoding="utf-8").split()
+        )
+        assert "an entire hour for you and" in text, seat
+        assert "nobody guides it" in text and "nothing is owed from it" in text, seat
+        assert "the rest menu is open at any hour of the night" in text, seat
+
+
+def test_the_begin_note_says_the_night_letter_is_written_near_six_never_before(tmp_path):
+    """Aria's 2026-12-01 fix: the letter describes midnight to six, so writing it at midnight describes
+    nothing. It was in her script and not in mine; both houses now carry it."""
+    timer = _timer()
+    for seat in ("aria", "aether"):
+        text = " ".join(
+            timer.write_note(seat, DAY, tmp_path / seat, "begin")
+            .read_text(encoding="utf-8")
+            .split()
+        )
+        assert "written near six, never before" in text, seat
