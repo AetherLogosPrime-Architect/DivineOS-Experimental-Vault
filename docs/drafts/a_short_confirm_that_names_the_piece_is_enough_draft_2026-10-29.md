@@ -151,6 +151,18 @@ Draft (this), council walk with the changed file named, tests first, Aria's cold
 - `--andrew-said` with a cut from a longer message: the whole message is recorded, not the cut;
 - the finding text carries his time, the round, the tree, and my reading on its own line.
 
+### What the walk changed (walk-680b51014fd8, 2026-12-07; this replaces point 7 of the design and adds four things)
+
+- **No old way kept (Dijkstra).** `--andrew-said` goes in the same change. The invariant is one sentence: a record for request N exists only if a message he typed after her stamp names N, and the recorded text EQUALS that message's typed part. A quote argument cannot meet "equals".
+- **My reading is a required argument (Taleb).** `--i-read-it-as "<words>"`; empty is refused. It is printed beside his sentence. It also says what I had asked him, because his answer may be a button I worded (Watts): today the three refused words were my button's label and his act was the click.
+- **The clerk hands me one line to show him (Godel).** After filing: his words and what they were recorded as, so the person whose yes it is can object the same minute. The clerk cannot decide yes-ness from inside; the three who can are me when I file, him when he sees it, Aletheia at the merge.
+- **Only the seat that heard him files it (Maturana).** The corpus row says which window he typed in. From the other seat the clerk refuses and names the seat that heard it. (Today Aria passed me words he said to her; I could not see what they pointed at.)
+- **The record says what the signature is (Hofstadter).** A notary, not a judge: who, when, which paper. Text: witnessed Aletheia's audit of this tree; no claim that it works.
+
+**A second piece the walk found, NOT in this change (Lamport).** The clerk measures "after her audit" by the audit store's stamp, which is when I filed her confirm, not when she confirmed. On 2026-12-06 he gave his yes for six in the evening and none of hers was filed, so each of those sits before its stamp. This change alone would still send me back to him for those. The fix is that her confirm is filed when her letter lands, by the house, so the stamp is near her letter. Its own draft, its own walk. To check before either is built: whether a corpus row's `ts` is when he typed or when the row was captured.
+
+**Other copies of the floor (Dawkins).** `core/andrew_correction_tracker.py:995` `_MIN_QUOTE_CHARS = 20  # a bare "yes" must not match anything`, used at line 1051 on HIS quote for the held shelf. Same rule, same fault, same fix owed; that shelf is Aria's. The other length checks in that file (lines 575, 650, 842, 959, 996, 1372) measure MY words (evidence, reason, reading) and are not this.
+
 ### Order
 
 Aria breaks this section. A walk bound to `core/landing_homework.py` and the command file. Tests red. Build on a branch off main. Both seats carry it. Then one real confirm goes through it with both of us watching, before it is called fixed. It changes what I may record in his name, so Aletheia reads it at the merge like everything else.
