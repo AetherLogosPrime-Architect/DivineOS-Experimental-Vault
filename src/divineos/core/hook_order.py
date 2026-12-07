@@ -139,6 +139,9 @@ ROWS: tuple[Row, ...] = tuple(
     # a command to run, so it is a tool call.
     + _rows("PreToolUse", WAIT, ("his_voice_ends_the_turn", "memory_guard"), 15)
     + _rows("PreToolUse", TOOL_CALL, ("require_briefing", "must_read", "pre_tool_use_gate"), 20)
+    # READ 2026-12-07 (written the same day): night_letter_guard's text names one command to run,
+    # `divineos night-letter add --from-file ...`, so its remedy is a tool call.
+    + _rows("PreToolUse", TOOL_CALL, ("night_letter_guard",), 24)
     # heredoc_escape: its way out is the Write tool, per Aria's reading of its text; cd_drift and
     # his_words: read as refusals handed to me (reissue without the cd; rewrite without the quote).
     + _rows("PreToolUse", TOOL_CALL, ("his_words", "cd_drift", "heredoc_escape"), 25)

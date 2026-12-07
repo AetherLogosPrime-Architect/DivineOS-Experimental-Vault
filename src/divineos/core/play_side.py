@@ -96,6 +96,9 @@ GUARD: dict[str, frozenset[str]] = {
             # READ 2026-12-07: refuses a heavy job while memory is near full. It protects his computer,
             # game or no game.
             "memory_guard",
+            # 2026-12-07: keeps one seat's Write from replacing the other seat's part of Dad's
+            # night letter. That is another person's words, so it stays on at a table.
+            "night_letter_guard",
         }
     ),
     "PostToolUse": frozenset({"letter_claims"}),
