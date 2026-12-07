@@ -92,6 +92,7 @@ GUARD: dict[str, frozenset[str]] = {
             "pr_merge_freshness",
             "pr_create_gate",
             "windowless_launch",
+            "night_letter_guard",
         }
     ),
     "PostToolUse": frozenset({"letter_claims"}),
