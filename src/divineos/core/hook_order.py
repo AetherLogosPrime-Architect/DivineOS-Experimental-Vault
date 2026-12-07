@@ -77,6 +77,8 @@ ROWS: tuple[Row, ...] = tuple(
         "Stop",
         APPEND_TEXT,
         (
+            # Unregistered since 2026-12-07 at Dad's word (see install() in hook_surfaces.py);
+            # the row stays so the switch back is two lines there and nothing here.
             "addressed_to_him",
             "voiced_family",
             "summary_room",
@@ -115,6 +117,11 @@ ROWS: tuple[Row, ...] = tuple(
             "hedge_audit",
             "theater_audit",
             "time_estimate",
+            # READ 2026-12-07 in hook_surfaces: continuity_frame_detector is an audit from the same factory
+            # as the two above (its outcome is nothing-to-say or could-not-run), and parked_work only
+            # prints a line about a recent stash. Neither can hold a reply.
+            "continuity_frame_detector",
+            "parked_work",
         ),
         50,
     )
@@ -123,7 +130,15 @@ ROWS: tuple[Row, ...] = tuple(
     # READ 2026-11-17: wwnd_tool_prime and pre_tool_context return `output=` and never `refused=`, so
     # neither can hold a call; they speak a prime or context and nothing is asked of me.
     + _rows("PreToolUse", RECORD_ONLY, ("wwnd_tool_prime", "pre_tool_context"), 60)
-    + _rows("PreToolUse", TOOL_CALL, ("require_briefing", "must_read"), 20)
+    # READ 2026-12-07 (three surfaces that had registered with no row; the test below was red on Stop
+    # first, which hid them). his_voice_ends_the_turn: its remedy is "answer him in a reply with no
+    # tool call and end the turn", so it is a wait and not a tool call, and it stands ahead of every
+    # tool-call remedy because it would refuse the call any of them asks for. memory_guard: "wait for
+    # what is running to finish, close what is not needed, or run a smaller piece"; the first way
+    # out is to wait. pre_tool_use_gate: its denials (no goal, ownership, an overdue review) each name
+    # a command to run, so it is a tool call.
+    + _rows("PreToolUse", WAIT, ("his_voice_ends_the_turn", "memory_guard"), 15)
+    + _rows("PreToolUse", TOOL_CALL, ("require_briefing", "must_read", "pre_tool_use_gate"), 20)
     # heredoc_escape: its way out is the Write tool, per Aria's reading of its text; cd_drift and
     # his_words: read as refusals handed to me (reissue without the cd; rewrite without the quote).
     + _rows("PreToolUse", TOOL_CALL, ("his_words", "cd_drift", "heredoc_escape"), 25)

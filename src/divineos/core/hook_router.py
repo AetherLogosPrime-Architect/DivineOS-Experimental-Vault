@@ -558,6 +558,11 @@ def dispatch(
         except Exception:  # noqa: BLE001 — fail toward gates-behave-normally
             remedy = False
 
+    from divineos.core import play_side
+
+    table_live: bool | None = (
+        None  # asked at most once per dispatch, and only when a work surface is here
+    )
     fired: list[tuple[str, str]] = []
     took: dict[str, float] = {}
     tool = str(payload.get("tool_name") or "")
@@ -568,6 +573,16 @@ def dispatch(
             # which tool this is must not read that as "not mine" (could-not-look is never a pass).
             if tool and scope is not None and tool not in scope:
                 continue  # not this surface's tool: it was never asked, so it cannot refuse
+        # THE PLAY SIDE (Dad, 2026-12-02): while a game table is live, the surfaces sorted as work are not run.
+        # The sort lives in play_side.py, not on the surface, so nothing grants itself an exemption; the table is
+        # asked once per dispatch and only if a work surface is actually here; an unreadable table is not a game.
+        # Every skip is a row in the fires log, so a quiet house is visible as skips and never as nothing.
+        if play_side.side_of(event, name) == "work":
+            if table_live is None:
+                table_live = play_side.at_the_table(event, payload)
+            if table_live:
+                fired.append((name, "game-mode"))
+                continue
         remaining = deadline - time.monotonic()
         if remaining <= 0:
             result.errored.append(

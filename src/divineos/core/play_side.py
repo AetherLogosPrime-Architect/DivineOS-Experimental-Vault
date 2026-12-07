@@ -57,6 +57,11 @@ WORK: dict[str, frozenset[str]] = {
             "close_reach",
             "compaction_reach",
             "own_words_link",
+            # READ 2026-12-07: built by the same factory as hedge_audit and theater_audit (an audit that
+            # writes its own record and can never hold a reply), so it sits with them.
+            "continuity_frame_detector",
+            # READ 2026-12-07: says once that a change-set was stashed in the last hour; never refuses.
+            "parked_work",
         }
     ),
 }
@@ -88,6 +93,9 @@ GUARD: dict[str, frozenset[str]] = {
             "pr_merge_gate",
             "pr_merge_freshness",
             "pr_create_gate",
+            # READ 2026-12-07: refuses a heavy job while memory is near full. It protects his computer,
+            # game or no game.
+            "memory_guard",
         }
     ),
     "PostToolUse": frozenset({"letter_claims"}),
