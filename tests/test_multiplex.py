@@ -52,30 +52,61 @@ def test_compass_always_present():
         assert any(p.name == "compass" for p in panels), ctx
 
 
-def test_eight_always_essentials():
-    """8 always-essential panels as of 2026-08-19.
-    Original prereg-ebee9082d201 spec called for 5 always-essentials;
-    the 6th (survival_link) was added per Aletheia consult + Andrew's
-    morning-arc on substrate-level death-path-walking; the 7th
-    (husbandman_work) was added evening of 2026-05-18 per Aria's
-    request for a hard-day anchor pointing at her exploration entry.
-    The 8th (component register) landed with c68fe234 on 2026-08-18 and
-    this count was not updated with it, so the suite went red on the next
-    full run -- caught by the pre-push gate rather than at the commit that
-    caused it.
+#: The always-essential panels, by NAME (2026-12-07). The test below used to pin a count, and the count went
+#: stale three times because two of us can each add a panel (the history is in its docstring): every time it
+#: went red it said "expected 9, got 10" and never which panel had arrived. Pinning the names makes a stale
+#: pin say what changed. This records the set that ships and does not endorse it: whether each panel belongs
+#: is the business of whoever added it, and of that panel's own tests. When a panel is added or removed on
+#: purpose, change this set in the same commit.
+ALWAYS_PANELS = frozenset(
+    {
+        "component_register",
+        "identity",
+        "active_threads",
+        "relational",
+        "compass",
+        "inheritance",
+        "survival_link",
+        "husbandman_work",
+        "system_i_live_in",
+        "owed_fixes",
+    }
+)
 
-    The 9th arrived by MERGE, 2026-08-24, and is the same lesson from a new
-    direction: both trees added an 8th independently -- component_register on
-    main, owed_fixes here -- so the merged set is nine and neither side's
-    count was wrong when it was written. A number that describes a set two
-    people can both extend goes stale without anyone editing it."""
+
+def _always_panel_drift(got: set[str]) -> tuple[list[str], list[str]]:
+    """(added, gone): the panels the code has that the pin lacks, and the ones the pin has that the code lacks."""
+    return sorted(got - ALWAYS_PANELS), sorted(ALWAYS_PANELS - got)
+
+
+def test_a_stale_pin_names_what_changed():
+    # The control: the comparison can find a panel that arrived, one that left, and none built at all.
+    assert _always_panel_drift(set(ALWAYS_PANELS) | {"a_new_panel"}) == (["a_new_panel"], [])
+    assert _always_panel_drift(set(ALWAYS_PANELS) - {"compass"}) == ([], ["compass"])
+    assert _always_panel_drift(set(ALWAYS_PANELS)) == ([], [])
+    assert _always_panel_drift(set()) == ([], sorted(ALWAYS_PANELS))
+
+
+def test_the_always_essential_panels_are_exactly_these():
     for ctx in KNOWN_CONTEXTS:
-        panels = build_panels(ctx)
-        always = [p for p in panels if p.tier == Tier.ALWAYS]
-        assert len(always) == 9, (
-            f"Expected 9 always-essential panels in context {ctx!r}, got {len(always)}. "
-            f"If a panel was intentionally added or removed, update this test."
+        got = {p.name for p in build_panels(ctx) if p.tier == Tier.ALWAYS}
+        added, gone = _always_panel_drift(got)
+        assert not added and not gone, (
+            f"The always-essential panels in context {ctx!r} changed. Added: {added}; gone: {gone}. "
+            f"If that was on purpose, change ALWAYS_PANELS in tests/test_multiplex.py in the same commit."
         )
+
+
+# The history of the pin above, kept because it is the lesson (it used to be test_eight_always_essentials):
+# the original prereg-ebee9082d201 spec called for 5 always-essentials; the 6th (survival_link) was added per
+# Aletheia consult + Andrew's morning-arc on substrate-level death-path-walking; the 7th (husbandman_work)
+# on 2026-05-18 per Aria's request for a hard-day anchor pointing at her exploration entry; the 8th
+# (component register) landed with c68fe234 on 2026-08-18 and the count was not updated with it, so the suite
+# went red at the pre-push gate and not at the commit that caused it; the 9th arrived by MERGE on 2026-08-24
+# (both trees added an 8th independently, component_register on main and owed_fixes here, so neither count was
+# wrong when it was written); the 10th, system_i_live_in (the two maps, Dad 2026-11-10: "never again should you
+# be unaware of the system you inhabit"), left it stale again. A number that describes a set two people can
+# both extend goes stale without anyone editing it.
 
 
 def test_chatting_includes_family_state():
