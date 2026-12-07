@@ -84,3 +84,12 @@ Design questions for the walk: where the desk lives and who starts it (and who r
 4. Boundaries to test: empty lanes, no store yet, desk before store, note learned after load, letter written after load, thirty askers at once, desk dead mid-answer, a second desk for one seat, taken pipe name, Windows restart with no desk, one desk per seat.
 5. Build the end-of-turn search as the only customer now; the per-message link can become the second without redesign.
 Falsifier: the log's errored count for own_words_link does not fall to near zero within a day of it running live.
+
+### BUILT 1:25 PM (Aether's house, live, not committed by me, nothing pushed)
+`src/divineos/core/warm_desk.py` (new), `own_words_stop.run_for_stop` asks the desk and never cold-loads, `drop_warm_lanes()` public in `memory_linkage_retriever_v2.py`, tests in `tests/test_warm_desk.py` (11) plus three older tests re-pointed at the desk. 88 pass across the related tests; full suite not run. Walks: walk-1711b24f52d2 (design), walk-94336eeaa46b and walk-aafa7b086d63 (build gate). Live: away 0.31 s; first ask after start 3.15 s (warm-up); second 0.06 s. Windows quirk found by a test: a refused local connect takes ~2 s, so a 0.3 s probe comes first.
+Baseline for tomorrow: 49 of 52 Stop runs of own_words_link errored at about 6 s before the desk. Expect near zero. If not, the cause named is wrong.
+Aria's read: letters sent at 1:00 and 1:25 PM; her router has no own_words_link surface, so her carry rides the room fold.
+
+### 1:45 PM: a desk whose source files changed retires after answering (fingerprint of six files), so an edit reaches her at the next ask; the first turn after an edit reads "away" once. 13 desk tests pass. Old-code desk stopped by hand once; new one live: up in 1 s of waiting, first ask 3.27 s, next 0.57 s.
+
+### 1:35 PM: Aria cold read changed it: the desk address hashes data home AND code location (two checkouts never share a desk). Her falsifier added: if the router log shows own_words_link reading "away" on the first turn every morning, start the desk at session start instead. Her read is otherwise recorded in her letter aria-to-aether-2026-12-02-cold-read-of-the-warm-librarian.md.
