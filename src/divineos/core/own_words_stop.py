@@ -313,7 +313,14 @@ def run_for_stop(data: dict) -> list[str]:
     session = str(data.get("session_id") or "no-session")
     problems: list[str] = []
     parts: list[str] = []
-    state, message = hand_back(text, session)
+    # The warm desk answers; this hook never cold-loads the lanes itself (that cost 2.7 to 6.2 s every turn and
+    # was cut off in 49 of 52 runs, 2026-12-02). A desk that is away is said so, and started for the next turn.
+    from divineos.core import warm_desk
+
+    state, message = warm_desk.ask_the_desk(text, session)
+    if state == "could-not-ask":
+        warm_desk.start_detached()
+        state = "could-not-look"
     if state == "could-not-look":
         problems.append(f"[own-words link] COULD NOT LOOK: {message}")
     elif message:

@@ -780,18 +780,22 @@ def explain_turn(
 # --------------------------------------------------------------------
 
 
-def _reset_v2_state_for_tests() -> None:
-    """Clear all v2 module state — for test isolation only.
+def drop_warm_lanes() -> None:
+    """Forget the loaded lanes and the neighbour graph, so the next retrieval rebuilds them from the stores.
 
-    Not part of the public API. Test files import and call this
-    to guarantee clean state per test. Not used at runtime.
-    """
+    The warm desk calls this when its lanes are older than its limit (walk-94336eeaa46b); the tests call it for
+    clean state per test."""
     _KNN_GRAPH.clear()
     _KNN_INDEGREE.clear()
     _ITEM_INDEX.clear()
     _PRIMED_STATE.clear()
     # v1's cache too, so k-NN builds fresh on next retrieve
     _EMBEDDING_CACHE.clear()
+
+
+def _reset_v2_state_for_tests() -> None:
+    """Clear all v2 module state, for test isolation (same as ``drop_warm_lanes``)."""
+    drop_warm_lanes()
 
 
 def _inject_test_cache(items_by_source: dict[str, list[_CachedItem]]) -> None:

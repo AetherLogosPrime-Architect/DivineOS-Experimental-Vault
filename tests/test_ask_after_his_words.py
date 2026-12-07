@@ -81,7 +81,7 @@ def test_hook_runs_both_searches_in_the_one_door() -> None:
     from divineos.core import own_words_stop
 
     text = inspect.getsource(own_words_stop.run_for_stop)
-    assert "ask_after_his_words" in text and "hand_back" in text
+    assert "ask_after_his_words" in text and "ask_the_desk" in text
     # A find is said aloud, not only logged (Dad 2026-11-11: a log nobody reads is a shelf), and both
     # searches feed one list so neither silences the other. Since 2026-11-14 the list is LEFT for the
     # next message (the Stop block was 43 percent of my stops) and the door never blocks.

@@ -175,7 +175,17 @@ def test_the_floor_surfaces_the_right_moment_and_stays_quiet_on_an_ordinary_day(
     assert loud == [], f"ordinary messages that surfaced a moment: {loud}"
 
 
-def test_the_cache_and_the_warm_up_both_read_the_lane():
+def test_the_cache_and_the_warm_up_both_read_the_lane(monkeypatch):
+    """The cache read asks the vector drawer once for every text and DROPS an item the drawer has no vector for
+    (a miss is never computed in the hook), so the drawer is given a vector for each text here, the way
+    `warm()` gives it one in the house. Without that this asserted a state the lane no longer produces."""
+    import numpy as np
+
+    from divineos.core import vector_drawer
+
+    monkeypatch.setattr(
+        vector_drawer, "lookup", lambda texts: {t: np.array([1.0, 0.0]) for t in texts}
+    )
     user_model.record_moment(
         "A moment.", "It mattered.", user_name="Andrew", _mark_without_guards=True
     )

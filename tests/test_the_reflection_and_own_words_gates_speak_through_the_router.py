@@ -115,8 +115,10 @@ def test_the_own_words_surface_never_refuses_and_a_problem_is_could_not_run(tmp_
 
     _armed(tmp_path, monkeypatch)
     monkeypatch.setattr(own_words_stop, "my_words", lambda records: "some of my own words")
+    from divineos.core import warm_desk
+
     monkeypatch.setattr(
-        own_words_stop, "hand_back", lambda text, session: ("could-not-look", "the store is locked")
+        warm_desk, "ask_the_desk", lambda text, session: ("could-not-look", "the store is locked")
     )
     result = hook_router.dispatch("Stop", _payload(tmp_path, "Done."))
     assert _named(result, "own_words_link") == []
@@ -129,9 +131,11 @@ def test_the_own_words_surface_leaves_what_it_found_for_the_next_message(tmp_pat
     _armed(tmp_path, monkeypatch)
     left = []
     monkeypatch.setattr(own_words_stop, "my_words", lambda records: "some of my own words")
+    from divineos.core import warm_desk
+
     monkeypatch.setattr(
-        own_words_stop,
-        "hand_back",
+        warm_desk,
+        "ask_the_desk",
         lambda text, session: ("found", "WHAT I JUST SAID BROUGHT THIS UP"),
     )
     monkeypatch.setattr(
