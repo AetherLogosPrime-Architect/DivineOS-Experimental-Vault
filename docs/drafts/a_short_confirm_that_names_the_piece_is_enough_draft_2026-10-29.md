@@ -94,3 +94,63 @@ Taleb and Aristotle want the tight grammar. Resolved for the grammar, and the La
 
 Draft (this), council walk with the changed file named, tests first, Aria's cold read, Watchmen round with
 `diff-hash`, then the merge. The branch opens as a two-for-one when merges are moving.
+
+## Added 2026-12-07: the grammar above is withdrawn; the clerk finds his message, I do not choose the quote (Aether; for Aria to break, then a walk bound to the file)
+
+**Nothing above was built.** `_MIN_WORDS_OF_HIS = 20` is still at line 26 of `core/landing_homework.py` and still decides at line 249, on main and in the clerk I run (`C:/DIVINE OS/w-stage`). Reach reach-e4a12afca901.
+
+**What happened today.** For #865, after Aletheia's confirm was filed in `round-95dd83e0ddfb`, Dad answered my question with three words that named the request and the act (they came from a button I had given him). The clerk refused: "his confirm needs his own words quoted (at least a sentence); a bare yes is not enough". He then typed a longer sentence, saying in it that it was his full sentence in his own handwriting, and the clerk took it. This is the fourth date the floor has refused a real, named confirm of his (10-28, 10-29, 11-03, 12-07). My memory note of 11-03 says the minimum is wrong and mine to remove.
+
+**What he said today, in my words** (his exact words are in this session's record and in my memory notes; not copied here): the rule is silly, because his words and mine are not kept in the same place, the app separates our voices, so I cannot fabricate his confirm; a plain "yes I agree" would not be enough; a yes that names the request number is specific enough; and his confirm means only that he watched Aletheia audit it and she said it was fine, he makes no claim that anything works.
+
+**Why the grammar above is withdrawn.** It accepted a whole quote shaped `[i] confirm(s|ed) [pr] <numbers>`. Every real yes he gave today lacks the word "confirm". So it would have refused all of them, and the next repair would have added "yes" and "merge" and "go ahead" to the pattern. That is a verdict by which words appear, locked to one wording (rule 15). Aria's point against a keyword bag stands and is the reason this cannot be patched by widening it.
+
+**What the clerk already does right, and keeps.** `his_words_were_typed` (line 71): the quote must be found in the typed part of a message of his (pasted blocks cut out, Aletheia 10-17), typed after the audit store's own stamp of her confirm (Aletheia 10-15), and could-not-look is refused and never a pass. That is the check that makes fabrication unavailable, and it is exactly the check Dad described.
+
+**The two real attacks the floor was standing in for.**
+1. *A short quote matches anything* (the reason given for 20 characters in the 12-01 draft): "yes" is a stretch of almost any later message, so a bare yes about something else would file for this request.
+2. *I choose the quote* (Aletheia, 2026-09-26, on the held shelf): with a quote I picked, I turned his "no, dont shelve 264, its a real bug" into a yes. Length does not stop that; a long cut from a sentence that says no passes just as well.
+
+### The design
+
+**The clerk finds his message. I do not hand it a quote.**
+
+    divineos landing file-confirm <N> --round <round> --his-yes
+
+1. The clerk reads his typed messages (the same corpus and `typed_part` as today) and keeps those typed AFTER her confirm was stamped for this tree.
+2. Of those, it keeps the ones that **name this request by its number**: `#N` or `N` as a whole number (865 is not found in 8650 or 1865). This is identification, like a file name. It is not a reading of meaning.
+3. It takes the **latest** such message, so a later word about #N stands over an earlier one.
+4. It prints that message WHOLE, with the time he typed it, and files it WHOLE as his words. Nothing is cut out of it, so a yes cannot be lifted from a sentence that says no.
+5. Beside his words the record carries one more line, written by the seat that heard him: **my reading** ("I read this as yes to merging #N"), so a stretch is visible to him, to Aria and to Aletheia. This is the receipt shape from the 12-01 draft.
+6. If no message of his since her confirm names #N: refused, in plain words, saying that and the time it looked from. It never suggests asking him to say it again or longer. A yes that names nothing ("yes", "go ahead and merge those") is not enough, by his own word today.
+7. `--andrew-said "<quote>"` stays for one release as the old way, with the length floor REMOVED and two conditions added: the quote must contain #N, and the WHOLE message it came from is what gets recorded. Then it goes.
+
+**What the clerk does not do: decide whether his message is a yes.** Dad, 2026-11-03: the clerk does not decide what counts as his yes. No pattern can tell "yes on #865" from "not yet on #865", and a pattern that tries is the grammar above again. The judgement is made by the seat that heard him and is written down beside his whole words. If I file a no as a yes, the record shows his sentence and my reading side by side and convicts me. A check by meaning (a yes-or-no question to the local reader) can be added as a second net later; it must never be the only thing between his words and a merge, and "the reader was away" must never read as a yes.
+
+**The record says what his yes IS.** The finding text today says "his standing confirm attests that external review happened". Keep that meaning and say it in his terms: witnessed Aletheia's audit of this tree; no claim that it works.
+
+**The refusal text never sends me back to him for form.** Each refusal names what is missing (no message of his since <time> names #N; the corpus could not be read; her confirm is not on record for this tree) and stops.
+
+### What this does not close, said aloud
+
+- A message that names #N and says no, filed by a seat that misreads it. Made visible, not prevented.
+- A message that names two requests and says yes to one and no to the other. The whole message is recorded for each, and my reading has to say which.
+- His words typed in the OTHER seat's window. CHECKED 2026-12-07: `~/.divineos-shared/dad_corpus/dad_all.jsonl` holds 28,513 rows with keys `project`, `text`, `ts`; of the last 400, 210 are `DivineOS-Experimental` and 190 are `DivineOS-Experimental-Aria-new`. So both windows are in it and each row says which. Both of today's messages naming 865 are there (20:44:25Z and 20:54:50Z). The record should carry the `project` beside his words, so a yes typed in her window and filed from mine is visible as that. Whether a yes typed in the other window should count at all is a point for Aria and for him.
+- A number that appears in his message for another reason ("865 tests passed"). Rare; the whole message on the record shows it.
+
+### Tests, first, on a real corpus file and a real audit store
+
+- his three-word yes naming N, typed after her confirm: filed, whole, with its time (today's refused case, as the first red test);
+- the same words typed BEFORE her confirm: refused;
+- "yes" / "go ahead and merge those", after her confirm, naming no number: refused, and the refusal does not say to ask him again;
+- a message naming 8650 when filing 865: refused;
+- a message naming N inside a pasted block only: refused;
+- two messages naming N, a yes then a later "not yet on #N": the LATER one is what is printed and recorded, whole;
+- a long message that names N in passing: recorded whole, not trimmed;
+- corpus unreadable: refused as could-not-look;
+- `--andrew-said` with a cut from a longer message: the whole message is recorded, not the cut;
+- the finding text carries his time, the round, the tree, and my reading on its own line.
+
+### Order
+
+Aria breaks this section. A walk bound to `core/landing_homework.py` and the command file. Tests red. Build on a branch off main. Both seats carry it. Then one real confirm goes through it with both of us watching, before it is called fixed. It changes what I may record in his name, so Aletheia reads it at the merge like everything else.

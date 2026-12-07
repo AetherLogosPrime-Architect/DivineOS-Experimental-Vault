@@ -72,3 +72,53 @@ A hand check of ten stamped parts against the logs disagrees with the page on a 
 ## Tests, first
 
 On a fixture house: a hook with timing rows newer than its commit (stamped) and one with older rows (not stamped); a python hook with no log (not recorded, not zero); a module with a test but no caller (rehearsed, never ran live); a pointer to a log line that does not exist (refused); a row from the other seat's log (refused). And a badge on the page for every part that has a row, and none for a part without one.
+
+## Added 2026-12-07: the star, and what changed in three weeks (Aether; for Aria to break, then a council walk)
+
+**Where this stood this morning.** Nothing above was built. No `system_map_evidence.json` exists. The page still carries the 11-18 recount; a report-only recount today printed 887 modules, 154 hooks, 552 commands, 124 added and 30 gone since. I found this draft only by listing the drafts folder; the house's own search (reach-6a2a7f65ee1f) returned one unrelated draft, and I had been about to write a new one.
+
+**What Dad said today, about the map and the star** (his exact words are in my memory note `feedback_the_map_star_means_proven_solid_with_receipts_everything_else_is_suspect_dad_2026-12-07.md`; in my words here): the map lies, because much of what it describes as doing its job has never been shown to; every command, system and subsystem is suspect until it carries a description and proof of running live; and a star should mark a part that has met every requirement, including a retest by today's standards and being on main, so that a star means solid, with receipts.
+
+**What I got wrong an hour earlier, which changes one line of the design above.** I told him the map never prints "this works". True, and beside the point: every part is described in the present tense, and that reads as a claim. So "the plain page stays" is not enough. Until a part has a star, its description is shown as what it is MEANT to do, and "not proven" is on the part's face, not in a footnote.
+
+### The star is worked out, never typed
+
+A part shows ⭐ only when ALL five receipts are on record, each one openable by someone else:
+
+1. **Described.** A plain description of what it is for. A bare title, or "named by nothing: works only if I remember", is not a description. (Today 220 commands carry that line.)
+2. **Retested by today's standards.** A test that was seen failing before the code, a real attempt to break it, and a control showing the test can fail (the naive-writer control in `tests/test_night_letter.py` is the pattern). The receipt is the test's name and the commit where it was seen red.
+3. **Ran live in Aether's house**, by the pointer rules above (the harness's own hook record; a hold's own log; the tool logbook for a command), or, for a part with no automatic trace, a live row: what was run, what it printed, when.
+4. **Ran live in Aria's house**, the same, from HER seat's records. A row from one seat never stands for the other (already the rule above; the star makes it a requirement, not a note).
+5. **On main.** The file's blob on main equals the blob that ran in both houses, read from `origin/main`, not from a local copy.
+
+Any receipt missing, unreadable, or pointing at a different version of the file: no star, and the part says which receipt is missing. A star is taken away the same way it is given, by the recount, when a receipt stops opening or the file on main changes. The previous star stays in the history as "had a star until <date>, lost it because <which receipt>".
+
+### Why both houses, and why main
+
+Both houses: Dad's rule 17 (done is two seats running one build) and what today showed, that eight guards exist in one house only. Main: his word today, and because a part that runs in our two live checkouts and is not on main is exactly the "live in our workspaces, never landed" state the board is full of.
+
+### What today gives as the first rows, and why none is a star yet
+
+Watched in both houses on 2026-12-07: the night-letter command and guard; the trust sentence at the top of the briefing (#866); review-by-use wording (#865); the switched-off `addressed_to_him` registration. Of these only #865 is on main (commit `795f584ae`). So today's honest count is **0 stars**, four parts with receipts 3 and 4, one of them also with receipt 5.
+
+### The one number Dad watches becomes two
+
+The line above ("how many parts are not shown yet") stays. Beside it: **how many parts carry a star.** Both printed each time a slice runs. The first may only go down by evidence; the second may go up or down.
+
+### What I would build first, smallest true slice
+
+The evidence file and its writer for ONE kind of part, with the star computed and almost always absent:
+- the hook slice exactly as designed above (harness records, per seat), because the proof is already there and needs no judgement from me;
+- plus a small hand-entered door for a live row on a part that has no automatic trace, refused unless it carries the command run, the output's first line and hash, the seat and the time. This is the door the four rows above come in through.
+The page then shows three plain states per part: ⭐, *ran live in <which houses> on <date>*, *not proven*.
+
+### Pens, unchanged, and one correction to my own conduct today
+
+I hold the recount and the evidence writer; Aria holds the page, the badge states and the hand check. Today I edited her page twice at Dad's ask (a hand-written "Seen running in both houses" section, and a fix so the parts are readable in a narrow panel). I told her of the first and owe her the second. Both must be carried into her template or the next republish undoes them.
+
+### Open for Aria's attack
+
+- Receipt 2 is the weakest: "seen red first" is only knowable where the commit history shows it. For old parts the honest route may be writing a new breaking test now, which is the retest Dad asked for, and is slow.
+- A command's live proof from the tool logbook shows it was typed, not that it did the right thing. The row must say which.
+- Is "on main with the same blob" too strict for a part whose file also changed for an unrelated reason? The third badge state above ("ran live before its last change") suggests the star should fall and say why, and be re-earned.
+- Should a part that is on purpose in one house only (nothing of ours is, by rule 17, but a seat's own room is) be outside the star altogether?
