@@ -6,8 +6,9 @@ without a count still falls due by its date, so a sentence may say that, truthfu
 patterns below key on the retired phrasings and never on the word date alone.
 
 These are the seven lines a scan of the checker's own surface list found on 2026-12-07 once
-the wording fix of #865 had landed. The belt (task_belt._is_due) is a behaviour gap kept as
-its own piece: until it asks the store, its comment must say what it really does.
+the wording fix of #865 had landed. The belt (task_belt._is_due) was first
+thought to be a behaviour gap kept as its own piece; measured the same night, it agrees with the
+store for both kinds of row, and its comment says so.
 """
 
 import re
@@ -64,18 +65,23 @@ def test_no_scanned_surface_says_a_review_is_set_by_a_date():
     assert not found, "retired wording still taught:\n" + "\n".join(found)
 
 
-def test_the_belt_comment_says_what_the_belt_really_does_and_names_the_gap():
+def test_the_belt_comment_says_the_belt_agrees_with_the_store_and_why():
+    # 2026-12-07: this comment once called the belt's date check a known gap against use-counted
+    # rows. Measured with real rows (test_the_belt_and_the_store_agree_on_which_reviews_are_due),
+    # the store resolves a counted row's date when it reads the row, so there is no gap.
     import inspect
 
     from divineos.core.task_belt import _is_due
 
     flat = " ".join((inspect.getdoc(_is_due) or "").split()).lower()
-    assert "date" in flat and "known gap" in flat
+    assert "known gap" not in flat
+    assert "agree" in flat and "use count" in flat
 
 
-def test_the_belt_still_decides_by_the_date_so_its_comment_is_true():
-    # Characterization, on purpose: when the belt is fixed to ask the store, this test is
-    # changed in the same commit as the comment, so the two cannot part again.
+def test_the_belt_decides_by_the_resolved_date_the_store_hands_it():
+    # Characterization, on purpose: the belt's check is a date check, and it is right for both
+    # kinds of row only because the store resolves a counted row's date before the belt sees it.
+    # If that resolution ever moves, the agreement test next door is the one that fails.
     from divineos.core.task_belt import _is_due
     from divineos.core.unified_todos import TodoItem
 

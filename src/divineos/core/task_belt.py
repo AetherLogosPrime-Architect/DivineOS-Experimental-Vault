@@ -131,10 +131,13 @@ def rank(item: TodoItem) -> tuple[int, int, float, str]:
 def _is_due(item: TodoItem) -> bool:
     """Is this pile item a task right now?
 
-    A pre-registration once its date has passed, for every row. KNOWN GAP: a
-    row filed with a use count is due by uses in the store
-    (``get_overdue_pre_registrations``), so this belt and the store disagree
-    about those rows until the belt asks the store. An INFO audit
+    A pre-registration once its date has passed. A row filed with a
+    use count is due by uses in the store, and the belt and the store agree on
+    it: the store resolves that row's date when it reads it (the moment of the
+    use that reached the count, or a date far in the future until then), so a
+    date check on what the store hands back is right for both kinds of row
+    (measured with real rows, tests/test_the_belt_and_the_store_agree_on_which_reviews_are_due.py;
+    an earlier version of this comment called it a gap and was wrong). An INFO audit
     finding never: the audit system files received CONFIRMs and status notes at
     INFO, which are acknowledgements, not work (the old next-task surface's
     calibration, 2026-06-20, carried forward).
