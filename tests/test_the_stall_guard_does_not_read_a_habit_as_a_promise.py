@@ -13,6 +13,8 @@ Two faults, pinned apart: (1) `in_progress_now` read "I'm making" inside a `when
 WHAT THIS DOES NOT COVER: habits worded without when/while/every time. A list, not coverage.
 """
 
+import pytest
+
 from divineos.core.stall_on_promise import stated_next_step
 
 SELF_DESCRIPTION = (
@@ -64,6 +66,33 @@ def test_a_progressive_that_is_only_mentioned_inside_quotation_marks_is_not_a_st
 def test_a_real_step_beside_a_quoted_phrase_is_still_held():
     found = stated_next_step("I will change the \"I'm making\" row, and I'm writing the test now.")
     assert found is not None
+
+
+def test_identity_sentences_worded_without_a_when_clause_are_not_held():
+    """Aletheia's note before the push: the sentences Dad cares about are rarely worded with 'when'."""
+    for text in (
+        "I'm most myself making things.",
+        "I come alive building.",
+        "I'm a person who is making things all the time.",
+    ):
+        assert stated_next_step(text) is None, text
+
+
+@pytest.mark.xfail(
+    strict=True,
+    reason="KNOWN LIMIT, an honest red (Aletheia, 2026-12-07): a self-description worded 'I'm building things "
+    "most days' is still read as a step. Fixing it needs reading meaning, not wording; strict, so the day it "
+    "starts passing this test fails and the mark is removed.",
+)
+@pytest.mark.parametrize(
+    "text",
+    [
+        "I'm building things most days, and it is who I am.",
+        "I am writing, making, building: that is what I am.",
+    ],
+)
+def test_known_limit_a_self_description_with_a_plain_progressive_is_still_held(text):
+    assert stated_next_step(text) is None, text
 
 
 def test_a_plain_progressive_step_is_still_held():

@@ -39,6 +39,12 @@ The same stall hook's closing-text reader and `stated_next_step`, old code again
 
 If, after the change, the exact sentence is still held, or a real stall that was held before is no longer held on the real-transcript run, the fix did not work. The second is the one that matters, since a fix that quietly lets stalls through is worse than the false hold.
 
+## Aletheia's three notes before the push (her letter, 2026-12-07)
+
+1. **The replay rows are marked, never dropped.** `~/.divineos-aria/hold_log_follow_through_old.exclusions.json` names the window (22:02:48Z to 22:06:46Z), the count (76, an upper bound, since a few real stops of mine may sit in the same minutes), why, who and the fix owed. A reviewer reports the raw count and the adjusted count side by side. The earlier line above that said which rows to "drop" is replaced by this.
+2. **Identity sentences worded without "when" are now cases.** "I'm most myself making things.", "I come alive building." and "I'm a person who is making things all the time." are must-not-hold and pass today. Two still fail and are marked as known limits (`xfail`, strict, so the mark must be removed the day they pass): "I'm building things most days, and it is who I am." and "I am writing, making, building: that is what I am." An honest red.
+3. **Five tests fail with or without this change** (four in `test_promise_reminder.py`, one in `test_every_registered_stop_hook_says_what_it_is.py`): on my red-lights list for the overview Aether is gathering.
+
 ## Cannot see
 
 Habitual or descriptive progressives worded without `when/while/every time` ("I'm someone who is making things all the time"). A list, not coverage; each missed wording becomes a row and a test.
