@@ -30,3 +30,20 @@ After the change, replay the 2026-12-06 night transcript through the eight surfa
 
 ## Not decided here
 Whether to build it as one change to `_last_assistant_blocks` or as eight small ones; I lean to one.
+
+## Reconciled with Aether's 2026-11-18 draft (read 2026-12-06, afternoon)
+
+His draft and mine are the same factory seen from two sides. One real disagreement, and it decides the design.
+
+**His bound: each surface's OWN last refusal** (the router adds `BLOCKED by <name>` for that surface; "another surface's refusal does not reset this one's window" is pinned in the family-words tests). **Mine: the last Stop-feedback record from ANY gate.**
+
+Where they differ: a surface that was dormant, or that fires once per message, has not yet judged the text before another surface's refusal. Under mine it would never see that text, so a first-time true catch can be lost. Aether named this edge in his 12-06 letter ("a first-time true catch in the delta must still be caught"), and his per-surface bound handles it where mine does not. Under his, the stale-night case I met (a surface judging a whole night joined together because it had no refusal of its own to bound it) is still open for a surface that never refused.
+
+**Proposed single design (to walk, not built):**
+1. Default bound per surface = its own last refusal, supplied by the router (his).
+2. A second, outer bound for a surface with no refusal of its own in the stretch: the start of the most recent assistant reply, not the whole run back to his last genuine message. That closes the night-long join without hiding anything the surface has never seen in the current reply.
+3. Gate signature for a real refusal record: type `user`, `isMeta` true, role user, content starts with "Stop hook feedback" (counted on both seats, 130 and 59 in the last 64 MB; the look-alikes are notices, request-blob copies and my own quoting).
+
+**Falsifier:** a repair line that is clean must clear every refusing surface on its first try, AND a slip placed in a reply no surface has yet refused must still be caught by the surface it belongs to. Both are tests, red first.
+
+**Open:** whether "start of the most recent assistant reply" can be read from the transcript reliably when notices interleave; to measure on both seats before building.
