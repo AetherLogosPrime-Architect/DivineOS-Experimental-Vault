@@ -69,9 +69,9 @@ def main() -> int:
             print(
                 "## STILL WAITING FOR DAD\n"
                 f"I asked him: {state['question']}\n"
-                "Something else arrived. I read it now, so nothing sits unopened. I tell him\n"
-                "it came and that I am waiting for his answer; I do not answer it or act on\n"
-                "it until he speaks, and then I answer it and carry on with him.\n"
+                "Something else arrived. I read it at once, so nothing sits unopened, and\n"
+                "I hold only my reply to it until he speaks, and then I answer it and carry\n"
+                "on with him. Waiting is shown by stopping, never by announcing it.\n"
             )
             return 0
         from divineos.core.his_message import _his_part
