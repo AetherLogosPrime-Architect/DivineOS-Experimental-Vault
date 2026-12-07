@@ -3831,8 +3831,18 @@ def install() -> None:
     # same evening. That one catches me telling him there is no fix; this one
     # catches me talking at him about anything at all when he did not speak, or
     # answering him without answering him.
-    if "addressed_to_him" not in registered("Stop"):
-        register("Stop", "addressed_to_him", addressed_to_him_surface)
+    # SWITCHED OFF 2026-12-06 at Andrew's word, after it refused three replies that
+    # had answered him: *"yes and its wrong.. so you should just disable it for now
+    # its not enforcing anything"*. It matches a run of his words and cannot see
+    # whether he was reached, so it refuses true replies and passes quoted ones.
+    # Unregistered, not deleted: ``addressed_to_him_surface`` stays defined above so
+    # the work in it is kept, and the way back is the two lines that stood here
+    # (``if "addressed_to_him" not in registered("Stop"):`` then
+    # ``register("Stop", "addressed_to_him", addressed_to_him_surface)``).
+    # Its replacement is a reader that judges by meaning, not a phrase match
+    # (council walks walk-cef198b01b3e and walk-2efe4b4a3cdb on Aria's seat, where
+    # this was made first as dfed9ccd2; walk-9a54e81004dd for the carry to this one).
+    # Pinned by tests/test_addressed_to_him_is_switched_off_at_his_word.py.
     # sort_first_stop removed with sort_first, 2026-10-03, at his word.
     # his_standing_verdict is registered last, so his reading is the last
     # thing said on a turn where the other door passed me. Andrew 2026-09-10: *"why
