@@ -1376,6 +1376,12 @@
     "first recording of the floors, 2026-10-08, after the plugin stopped cutting itself"
    ]
   },
+  "tests/test_the_teaching_surfaces_do_not_teach_review_by_date.py": {
+   "DISCONNECTED": 2,
+   "reasons": [
+    "Two of the three tests check wording in comments and one docstring of seven source and page files; cutting a function body cannot change a comment, so they are disconnected by their nature and are honest: the point is that the wording is gone, which only reading the text can show. The third test pins the code the belt comment describes and is connected."
+   ]
+  },
   "tests/test_tier_override_surface.py": {
    "DISCONNECTED": 1,
    "reasons": [

@@ -59,7 +59,7 @@ def format_open_pre_regs(limit: int = 4) -> str:
     """Return a briefing block for currently-OPEN pre-registrations.
 
     Distinct from ``format_overdue_warning``: that fires only when a
-    review date has passed. This surface fires from filing-day forward,
+    a review is due. This surface fires from filing-day forward,
     so the discipline-architecture established by an active pre-reg
     operates on the substrate-occupant from the moment it is filed,
     not just at the review date.

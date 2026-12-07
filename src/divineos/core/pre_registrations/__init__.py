@@ -3,8 +3,9 @@
 Popper's requirement, applied structurally: every new detector, mechanism,
 or instrumentation claim must file a written prediction BEFORE it runs long
 enough to produce evidence. The prediction includes a specific falsifier and
-a ledger-scheduled review date. Review dates fire independent of agent
-memory; a mechanism cannot silently drift into "the number went up, ship it"
+a review that falls due after a named number of uses of a named ledger event
+(older rows filed without a count fall due by their date). Reviews fire
+independent of agent memory; a mechanism cannot silently drift into "the number went up, ship it"
 without the pre-registered evidence being reconciled.
 
 Public API:
@@ -12,7 +13,7 @@ Public API:
 * ``file_pre_registration(...)`` — file a new prediction
 * ``list_pre_registrations(...)`` — query by outcome/actor/mechanism
 * ``get_pre_registration(id)`` — fetch a specific one
-* ``get_overdue_pre_registrations()`` — reviews whose date has passed
+* ``get_overdue_pre_registrations()`` — reviews now due (named uses reached; older rows by date)
 * ``record_outcome(id, actor, outcome, notes)`` — close a pre-registration
     (external actors only; outcomes are one-way)
 * ``count_by_outcome()`` — summary counts

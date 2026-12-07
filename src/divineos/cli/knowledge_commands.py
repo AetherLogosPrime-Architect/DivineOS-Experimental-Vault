@@ -1078,8 +1078,9 @@ def register(cli: click.Group) -> None:
         if corrections_block:
             _safe_echo(corrections_block)
 
-        # Overdue pre-registrations — any mechanism whose ledger-scheduled
-        # review date has passed surfaces here. Goodhart-prevention depends
+        # Overdue pre-registrations — any mechanism whose review is due (its
+        # named number of uses reached; older rows without a count, by their
+        # date) surfaces here. Goodhart-prevention depends
         # on reviews firing independent of agent memory; this is the surface
         # that makes them impossible to miss at session start.
         try:

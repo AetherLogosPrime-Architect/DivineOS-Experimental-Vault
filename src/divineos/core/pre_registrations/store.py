@@ -2,7 +2,8 @@
 
 Pre-registrations are the Goodhart-prevention layer: every new detector,
 mechanism, or instrumentation claim must file a written prediction with a
-specific falsifier and a ledger-scheduled review date. Review dates fire
+specific falsifier and a review that falls due after a named number of uses
+(older rows filed without a count fall due by their date). Reviews fire
 independent of agent memory, so a mechanism cannot silently drift into
 "the number went up, ship it" without the pre-registered evidence being
 reconciled.
