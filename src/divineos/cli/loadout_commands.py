@@ -577,7 +577,7 @@ For the *now* of substrate state. Run any of these to see where things are.
 - `divineos compass` / `compass-ops summary` — virtue spectrum drift
 - `divineos hold list` — pre-categorical holding room
 - `divineos prereg list --outcome OPEN` — open pre-registrations
-- `divineos prereg overdue` — pre-regs whose review date has passed
+- `divineos prereg overdue` — pre-regs due for review: named number of uses reached (older rows without a count, by date)
 - `divineos decisions list --limit 10` — decision journal
 - `divineos goal` — current goals
 - `divineos affect summary` — affect log over time

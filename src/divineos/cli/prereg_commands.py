@@ -287,7 +287,7 @@ def register(cli: click.Group) -> None:
 
     @prereg_group.command("overdue")
     def prereg_overdue_cmd() -> None:
-        """List pre-registrations whose review date has passed."""
+        """List pre-registrations due for review: the named number of uses reached (older rows filed without a count fall due by their date)."""
         import time as _time
 
         from divineos.core.pre_registrations import get_overdue_pre_registrations

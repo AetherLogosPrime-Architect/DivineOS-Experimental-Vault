@@ -29,6 +29,10 @@ One small piece: the wording in the surfaces a reader is taught from (the help t
 
 After it lands, a grep of the teaching surfaces (the help text of every `prereg` command, the loadout generator and `LOADOUT.md`, the skills, `CLAUDE.md`, the readme pages) for the date wordings (`review date`, `review-days`, `date has passed`, `over 30 days`) finds only the register entry itself. Code comments in `core/pre_registrations/`, the `prereg_commands.py` module docstring, and historical drafts and letters are outside it. If a live teaching surface still carries it, the fix is incomplete. The control: the same grep before the change finds the four surfaces above, so it can see them.
 
+## Status at midnight, 2026-12-07 (night shift)
+
+Reach open: reach-8551c0ec9e64 (no prior art on the code and git axis; the prior art on the prose axis is #865 itself, which this follows). Council walk walk-a5e7a3f115d8 closed, eight lenses; its findings that shaped the plan: fix the generator and not the generated page (Dawkins, Lovelace), prove "wording only" with a test that pins the listing path (Dillahunty, Feathers), and name the real option in the help line (Dennett). Test file first, then the edits to `prereg_commands.py` line 290 and `loadout_commands.py` line 580, then the one `LOADOUT.md` line that the generator writes.
+
 ## Not done
 
-Nothing built. Needs the reach (done for #865, prior art is #865), the council walk, the tests: the help text, and the guard catching a planted copy.
+Nothing built yet. The tests: the help text, the generator line, the page matching the generator, the listing path unchanged; and the register entry, which is Aether's.
