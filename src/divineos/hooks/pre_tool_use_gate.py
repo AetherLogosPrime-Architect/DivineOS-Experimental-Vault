@@ -797,6 +797,34 @@ _ENGAGEMENT_CLEARING_RE = re.compile(
 )
 
 
+def _as_bare_divineos(segment: str) -> str:
+    """The same command with a leading `python -m divineos` spelling turned into `divineos`.
+
+    Another gate in the house tells me to use the repo's own python, so
+    `.venv/Scripts/python.exe -m divineos goal add` is a spelling I really type, and it used
+    to be refused while the bare spelling was accepted (measured 2026-12-07; a structural-fix
+    row blamed a cd and a pipe twenty-three times and was wrong, those are accepted). Both
+    spellings are right now, so there is no wrong shape left to type. This reads the shape of
+    the segment and adds no pattern: what is left of ``-m divineos`` must be exactly one
+    python interpreter, quoted or not, so a mention of the words (an echo) or another module
+    is still not the command.
+    """
+    head, sep, tail = segment.partition(" -m divineos")
+    if not sep or (tail and not tail[0].isspace()):
+        return segment
+    head = head.strip()
+    if len(head) >= 2 and head[0] == head[-1] == '"' and head.count('"') == 2:
+        path = head[1:-1]
+    elif head and not any(ch.isspace() for ch in head):
+        path = head
+    else:
+        return segment
+    name = path.replace("\\", "/").rsplit("/", 1)[-1].lower().removesuffix(".exe")
+    if name.rstrip("0123456789.") != "python":
+        return segment
+    return "divineos" + tail
+
+
 def _is_engagement_clearing_command(command: str) -> bool:
     """True if any pipeline segment of the shell command is a consult CLI.
 
@@ -806,7 +834,7 @@ def _is_engagement_clearing_command(command: str) -> bool:
     if not command:
         return False
     for segment in re.split(r"\s*(?:&&|\|\||;|\|)\s*", command):
-        if _ENGAGEMENT_CLEARING_RE.match(segment.strip()):
+        if _ENGAGEMENT_CLEARING_RE.match(_as_bare_divineos(segment.strip())):
             return True
     return False
 
