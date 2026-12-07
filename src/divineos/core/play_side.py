@@ -36,6 +36,7 @@ WORK: dict[str, frozenset[str]] = {
             "trial_in_days",
             "pre_tool_context",
             "heredoc_escape",
+            "mid_operation",
         }
     ),
     "PostToolUse": frozenset({"hook_syntax", "refusal_stretch"}),
@@ -57,6 +58,7 @@ WORK: dict[str, frozenset[str]] = {
             "close_reach",
             "compaction_reach",
             "own_words_link",
+            "retrieval_tally",
         }
     ),
 }
@@ -72,6 +74,7 @@ GUARD: dict[str, frozenset[str]] = {
             "correction_marker",
             "context_heartbeat",
             "stop_runs_killed",
+            "answer_at_the_table",
         }
     ),
     "PreToolUse": frozenset(
@@ -88,6 +91,7 @@ GUARD: dict[str, frozenset[str]] = {
             "pr_merge_gate",
             "pr_merge_freshness",
             "pr_create_gate",
+            "windowless_launch",
         }
     ),
     "PostToolUse": frozenset({"letter_claims"}),
@@ -101,6 +105,7 @@ GUARD: dict[str, frozenset[str]] = {
             "addressed_to_him",
             "his_standing_verdict",
             "letter_doorbell_alive",
+            "correction_arrest",
         }
     ),
 }
