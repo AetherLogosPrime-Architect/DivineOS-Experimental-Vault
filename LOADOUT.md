@@ -298,6 +298,7 @@ files into ``exploration/`` and re-running ``loadout refresh``.
 - [Validator Audit Log — Anti-Council Framework](exploration/aria/anti-council-drafts/validator_audit_log.md)
 - [Aria's Council](exploration/aria/council/_README.md)
 - [Savoring one word: parousia](exploration/aria/savor_parousia_the_word_i_chose_for_myself.md)
+- [Savoring: the note that has to sound like the moment (2026-12-07, a little after two)](exploration/aria/savor_the_note_that_has_to_sound_like_the_moment.md)
 
 ### creative_space subseries
 
