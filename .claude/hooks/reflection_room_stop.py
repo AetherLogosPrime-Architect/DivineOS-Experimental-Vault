@@ -32,10 +32,13 @@ def main() -> int:
 
     records = room.read_tail(Path(path))
     worked, stumbles, reply = room.this_turn(records)
-    reply = room.with_filed_notes(reply, room.filed_notes_this_turn(records))
-    owed = room.owed_lines(reply)
+    notes = room.filed_notes_this_turn(records)
+    # Every owed line goes in with the note it came out of: this runs on every stop, and the
+    # tracker counts a row once per source, so reading a note again leaves the count alone.
+    owed = room.owed_by_source(reply, notes)
     if owed:
         room.file_owed(owed, stumbles)
+    reply = room.with_filed_notes(reply, notes)
     if data.get("stop_hook_active") or not worked or not stumbles:
         return 0
     if not room.taken_up(reply, stumbles):

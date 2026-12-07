@@ -25,6 +25,7 @@ notebook fade -- the exact failure this exists to end.
 
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 from dataclasses import dataclass
@@ -311,7 +312,9 @@ def still_open(reply: str, stumbles: list[Stumble]) -> list[Stumble]:
 
 def owed_lines(reply: str) -> list[str]:
     # Every reflection, not only the last: a filed note rides after the reply's own
-    # reflection, and the tracker keeps one row per text, so re-reading is safe.
+    # reflection. This is the lines alone; filing goes through owed_by_source, because the
+    # tracker counts each time a text arrives and a line without its source gets counted on
+    # every stop (an earlier version of this comment called re-reading safe, and it was not).
     return [
         m.group(1).strip()
         for room in _rooms(reply)
@@ -320,8 +323,28 @@ def owed_lines(reply: str) -> list[str]:
     ]
 
 
-def file_owed(lines: list[str], stumbles: list[Stumble] | None = None) -> list[str]:
-    """File each owed line; beside it, the error it answers when it names one."""
+def owed_by_source(reply: str, notes: list[str]) -> list[tuple[str, str]]:
+    """Every owed line with the source it came out of: (line, source id).
+
+    A source is one reflection note, or one reflection section of the reply, taken on
+    its own and never joined with the others. The stop hook reads all of them again on
+    every stop, and the tracker counts a row once per source, so reading one source a
+    second time changes nothing and a second note naming the same fix counts as the
+    second ask it is. The id is a hash of the source's text with whitespace
+    normalised. Measured 2026-12-07: 22 rows had reached a count of 5 or more by the
+    hook re-reading, none of them by being asked again.
+    """
+    pairs: list[tuple[str, str]] = []
+    for source in [*_rooms(reply), *notes]:
+        source_id = hashlib.sha1(" ".join(source.split()).encode("utf-8")).hexdigest()[:16]
+        pairs.extend(
+            (m.group(1).strip(), source_id) for m in OWED_RE.finditer(source) if m.group(1).strip()
+        )
+    return pairs
+
+
+def file_owed(pairs: list[tuple[str, str]], stumbles: list[Stumble] | None = None) -> list[str]:
+    """File each owed line under its source; beside it, the error it answers when it names one."""
     from divineos.core.structural_fix_tracker import record_pending_fix
 
     def trigger(line: str) -> str:
@@ -331,7 +354,10 @@ def file_owed(lines: list[str], stumbles: list[Stumble] | None = None) -> list[s
         return "reflection room"
 
     return [
-        record_pending_fix(line, trigger=trigger(line), source_kind="reflection") for line in lines
+        record_pending_fix(
+            line, trigger=trigger(line), source_kind="reflection", source_id=source_id
+        )
+        for line, source_id in pairs
     ]
 
 

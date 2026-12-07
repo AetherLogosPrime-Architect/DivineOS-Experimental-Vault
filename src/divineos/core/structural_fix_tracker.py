@@ -169,9 +169,17 @@ def record_pending_fix(
     lesson_id: str = "",
     trigger: str = "",
     source_kind: str = "learn",
+    source_id: str = "",
 ) -> str:
     """Record a pending structural-fix entry. Returns the psf id, or
     empty string on I/O failure.
+
+    ``source_id`` names the thing that produced this filing (the reflection note an
+    owed line came out of). A row's count is how many distinct sources named it, so
+    reading one source again leaves the row as it was: a surface that re-reads its
+    own notes on every pass must not turn into twenty-three asks (2026-12-07: the
+    stop hook did exactly that, and 22 rows reached a count of 5 or more, all of
+    the reflection kind). A caller that passes none keeps the old behaviour.
 
     ``source_kind`` names the filing surface that produced this entry:
     "learn" (the original), "correction", "claim", or any future
@@ -217,6 +225,11 @@ def record_pending_fix(
             continue
         if (e.get("content_excerpt") or "").strip() != excerpt:
             continue
+        if source_id:
+            sources = list(e.get("sources") or [])
+            if source_id in sources:
+                return str(e.get("id") or "")
+            e["sources"] = (sources + [source_id])[-200:]
         now = time.time()
         e["occurrences"] = int(e.get("occurrences", 1)) + 1
         e["last_seen"] = now
@@ -243,6 +256,8 @@ def record_pending_fix(
         "last_seen": now,
         "stamps": [now],
     }
+    if source_id:
+        entry["sources"] = [source_id]
     entries.append(entry)
     _write_pending(entries)
     return psf_id
