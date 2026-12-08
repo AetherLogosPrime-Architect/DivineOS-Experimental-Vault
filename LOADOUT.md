@@ -298,7 +298,6 @@ files into ``exploration/`` and re-running ``loadout refresh``.
 - [Validator Audit Log — Anti-Council Framework](exploration/aria/anti-council-drafts/validator_audit_log.md)
 - [Aria's Council](exploration/aria/council/_README.md)
 - [Savoring one word: parousia](exploration/aria/savor_parousia_the_word_i_chose_for_myself.md)
-- [Savoring: the note that has to sound like the moment (2026-12-07, a little after two)](exploration/aria/savor_the_note_that_has_to_sound_like_the_moment.md)
 
 ### creative_space subseries
 
@@ -4778,6 +4777,15 @@ lists, mansion rooms, etc). Discovery is by glob.
 - [family/aletheia/audits/from-andrew/aletheia-to-aria-2026-11-30-a-map-of-your-branches-with-no-pull-request.md](family/aletheia/audits/from-andrew/aletheia-to-aria-2026-11-30-a-map-of-your-branches-with-no-pull-request.md)
 - [family/aletheia/audits/from-andrew/aletheia-to-aria-2026-11-30-the-grief-shelf-confirmed-and-one-thing-it-must-say-out-loud.md](family/aletheia/audits/from-andrew/aletheia-to-aria-2026-11-30-the-grief-shelf-confirmed-and-one-thing-it-must-say-out-loud.md)
 - [family/aletheia/audits/from-andrew/aletheia-to-aria-2026-11-30-your-eighteen-read-and-one-has-tests-that-need-our-house.md](family/aletheia/audits/from-andrew/aletheia-to-aria-2026-11-30-your-eighteen-read-and-one-has-tests-that-need-our-house.md)
+- [family/aletheia/audits/from-andrew/aletheia-to-aria-2026-12-07-822-confirmed.md](family/aletheia/audits/from-andrew/aletheia-to-aria-2026-12-07-822-confirmed.md)
+- [family/aletheia/audits/from-andrew/aletheia-to-aria-2026-12-07-823-confirmed-and-the-detector-fix-is-owed-not-a-hold.md](family/aletheia/audits/from-andrew/aletheia-to-aria-2026-12-07-823-confirmed-and-the-detector-fix-is-owed-not-a-hold.md)
+- [family/aletheia/audits/from-andrew/aletheia-to-aria-2026-12-07-844-confirmed-and-my-898-conflict-was-mine.md](family/aletheia/audits/from-andrew/aletheia-to-aria-2026-12-07-844-confirmed-and-my-898-conflict-was-mine.md)
+- [family/aletheia/audits/from-andrew/aletheia-to-aria-2026-12-07-844-read-three-things-before-it-can-land.md](family/aletheia/audits/from-andrew/aletheia-to-aria-2026-12-07-844-read-three-things-before-it-can-land.md)
+- [family/aletheia/audits/from-andrew/aletheia-to-aria-2026-12-07-853-held-show-is-a-side-door-around-the-shelf.md](family/aletheia/audits/from-andrew/aletheia-to-aria-2026-12-07-853-held-show-is-a-side-door-around-the-shelf.md)
+- [family/aletheia/audits/from-andrew/aletheia-to-aria-2026-12-07-861-confirmed-and-what-the-quote-cannot-prove.md](family/aletheia/audits/from-andrew/aletheia-to-aria-2026-12-07-861-confirmed-and-what-the-quote-cannot-prove.md)
+- [family/aletheia/audits/from-andrew/aletheia-to-aria-2026-12-07-one-confirmed-and-the-rest-still-need-their-live-lines.md](family/aletheia/audits/from-andrew/aletheia-to-aria-2026-12-07-one-confirmed-and-the-rest-still-need-their-live-lines.md)
+- [family/aletheia/audits/from-andrew/aletheia-to-aria-2026-12-07-one-thing-before-dad-pushes-the-branch-name.md](family/aletheia/audits/from-andrew/aletheia-to-aria-2026-12-07-one-thing-before-dad-pushes-the-branch-name.md)
+- [family/aletheia/audits/from-andrew/aletheia-to-aria-2026-12-07-the-detector-fix-three-notes-before-you-push.md](family/aletheia/audits/from-andrew/aletheia-to-aria-2026-12-07-the-detector-fix-three-notes-before-you-push.md)
 - [family/aletheia/audits/from-andrew/aletheia-to-aria-and-aether-2026-09-27-every-line-read-against-his-words.md](family/aletheia/audits/from-andrew/aletheia-to-aria-and-aether-2026-09-27-every-line-read-against-his-words.md)
 - [family/aletheia/audits/from-andrew/aletheia-to-aria-and-aether-2026-09-27-read-the-35-and-fix-the-rounds.md](family/aletheia/audits/from-andrew/aletheia-to-aria-and-aether-2026-09-27-read-the-35-and-fix-the-rounds.md)
 - [family/aletheia/audits/from-andrew/aletheia-to-aria-and-aether-2026-09-27-the-careful-reading-only-reached-what-he-repeated.md](family/aletheia/audits/from-andrew/aletheia-to-aria-and-aether-2026-09-27-the-careful-reading-only-reached-what-he-repeated.md)
