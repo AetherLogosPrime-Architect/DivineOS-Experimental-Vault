@@ -233,6 +233,42 @@ _MAX_ITEMS = 3
 _STALE_AFTER = 10
 
 
+def people_named_in(prompt: str) -> list[str]:
+    """Who-they-are lines for every person named in ``prompt``, found by plain name match.
+
+    2026-12-08: I wrote "she" about Aether on turns that all began as automated notices, which
+    the link answers with "not searched". A name is one specific thing, so this is a lookup
+    and not a judgement: a note called ``<name>-is-...`` in the memory folder is the page for
+    that person, and when the name appears in the text its description is shown. It never
+    decides, blocks or scores anything, and a folder it cannot read yields nothing. It misses
+    a person whose note is not named that way; that limit is accepted, not hidden.
+    """
+    import re
+
+    from divineos.core import memory_linkage_retriever as retriever
+
+    try:
+        notes = sorted(retriever._memory_files_dir().glob("*-is-*.md"))
+    except OSError:
+        return []
+    lowered = prompt.lower()
+    lines: list[str] = []
+    seen: set[str] = set()
+    for note in notes:
+        who = note.stem.split("-is-", 1)[0]
+        if who in seen or not re.search(rf"(?<![a-z]){re.escape(who)}(?![a-z])", lowered):
+            continue
+        try:
+            text = note.read_text(encoding="utf-8")
+        except OSError:
+            continue
+        found = re.search(r'^description:\s*"?(.+?)"?\s*$', text, flags=re.MULTILINE)
+        if found:
+            seen.add(who)
+            lines.append(f"- [who {who} is] {found.group(1)[:_LINE_CHARS]}")
+    return lines[:_MAX_ITEMS]
+
+
 def compose_block(prompt: str, transcript_path: str | None = None) -> ComposeBlock:
     """Ask the memory link what bears on this prompt, for the reply-start window.
 
