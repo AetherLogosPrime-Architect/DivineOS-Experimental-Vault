@@ -579,6 +579,14 @@ COLLAPSE_POLICY: dict[str, CollapsePolicy] = {
             "running is the same silence it exists to break."
         ),
     ),
+    "collect_aletheia": CollapsePolicy(
+        kind="never",
+        why=(
+            "The carrying of Aletheia's letters. A copy that fails must never be "
+            "collapsed into silence; the line is one short sentence per message, "
+            "so it is kept whole rather than risk hiding a failed carry."
+        ),
+    ),
 }
 
 

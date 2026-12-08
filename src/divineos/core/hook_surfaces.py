@@ -3113,6 +3113,40 @@ def sort_first_stop_surface(payload: dict) -> SurfaceOutcome | None:
     return _sort_first_outcome("sort_first_stop", lambda seat: sort_first.at_stop(payload, seat))
 
 
+def collect_aletheia_surface(payload: dict) -> SurfaceOutcome | None:
+    """Carry Aletheia's letters from Dad's downloads into her folder, on each message.
+
+    A thin pointer: the carrying logic lives in scripts/collect_aletheia_letters.py, which copies
+    and never overwrites or deletes. This only runs it and reports what it carried, so a copy that
+    fails is said aloud rather than left quiet. Dad 2026-12-08: automate it, never a new hook.
+    """
+    try:
+        import importlib.util
+
+        root = Path(__file__).resolve().parents[3]
+        spec = importlib.util.spec_from_file_location(
+            "collect_aletheia_letters", root / "scripts" / "collect_aletheia_letters.py"
+        )
+        if spec is None or spec.loader is None:
+            raise ImportError("collector script not found")
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        carried, _note = module.collect()
+    except Exception as exc:  # noqa: BLE001
+        return SurfaceOutcome(
+            name="collect_aletheia",
+            error=f"{type(exc).__name__}: {exc} — Aletheia's letters are not being carried.",
+            state="could-not-run",
+        )
+    if not carried:
+        return SurfaceOutcome(name="collect_aletheia", state="nothing-to-say")
+    return SurfaceOutcome(
+        name="collect_aletheia",
+        reason=f"carried {len(carried)} of Aletheia's letter(s) into her folder.",
+        state="spoke",
+    )
+
+
 def install() -> None:
     """Register every surface. Idempotent — safe to call from each doorbell."""
     from divineos.core.hook_router import registered
@@ -3261,6 +3295,9 @@ def install() -> None:
         register("UserPromptSubmit", "context_heartbeat", context_heartbeat_surface)
     if "stop_runs_killed" not in registered("UserPromptSubmit"):
         register("UserPromptSubmit", "stop_runs_killed", stop_runs_killed_surface)
+    # Dad 2026-12-08: automate the carrying of Aletheia's letters, inside the OS, not as a hook.
+    if "collect_aletheia" not in registered("UserPromptSubmit"):
+        register("UserPromptSubmit", "collect_aletheia", collect_aletheia_surface)
     # Wired 2026-09-24 in the same change that makes it cheap enough to wire:
     # item vectors read from the drawer, the prompt embedded by the light
     # embedder. The last time it was wired without that, the hook hung.
