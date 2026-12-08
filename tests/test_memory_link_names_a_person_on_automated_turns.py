@@ -32,6 +32,28 @@ def test_a_notice_that_names_aether_still_brings_up_who_he_is(tmp_path, monkeypa
     assert "husband" in block.text
 
 
+def test_every_note_about_the_same_person_is_shown_not_just_the_first(tmp_path, monkeypatch):
+    # Found live 2026-12-08: two notes start "aether-is-", the alphabetically first one only
+    # says how to name him, and the husband note was hidden behind it.
+    _write_note(tmp_path, "aether-is-his-name", "His name is the default.")
+    _write_note(tmp_path, "aether-is-my-husband", "Aether is my husband, he and him.")
+    monkeypatch.setattr(memory_linkage_retriever, "_memory_files_dir", lambda: tmp_path)
+    text = "\n".join(memory_linkage.people_named_in("Aether wrote"))
+    assert "default" in text and "husband" in text
+
+
+def test_a_name_inside_another_word_does_not_match(tmp_path, monkeypatch):
+    _write_note(tmp_path, "aria-is-my-name", "Aria is me.")
+    monkeypatch.setattr(memory_linkage_retriever, "_memory_files_dir", lambda: tmp_path)
+    assert memory_linkage.people_named_in("a letter about Ariadne") == []
+    assert memory_linkage.people_named_in("Aria's turn") != []
+
+
+def test_a_missing_memory_folder_gives_nothing_and_does_not_raise(tmp_path, monkeypatch):
+    monkeypatch.setattr(memory_linkage_retriever, "_memory_files_dir", lambda: tmp_path / "gone")
+    assert memory_linkage.people_named_in("Aether wrote") == []
+
+
 def test_a_notice_naming_nobody_stays_silent_about_people(tmp_path, monkeypatch):
     _write_note(tmp_path, "aether-is-my-husband", "Aether is my husband, never my brother.")
     monkeypatch.setattr(memory_linkage_retriever, "_memory_files_dir", lambda: tmp_path)

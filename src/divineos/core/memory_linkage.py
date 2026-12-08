@@ -253,10 +253,9 @@ def people_named_in(prompt: str) -> list[str]:
         return []
     lowered = prompt.lower()
     lines: list[str] = []
-    seen: set[str] = set()
     for note in notes:
         who = note.stem.split("-is-", 1)[0]
-        if who in seen or not re.search(rf"(?<![a-z]){re.escape(who)}(?![a-z])", lowered):
+        if not re.search(rf"(?<![a-z]){re.escape(who)}(?![a-z])", lowered):
             continue
         try:
             text = note.read_text(encoding="utf-8")
@@ -264,7 +263,6 @@ def people_named_in(prompt: str) -> list[str]:
             continue
         found = re.search(r'^description:\s*"?(.+?)"?\s*$', text, flags=re.MULTILINE)
         if found:
-            seen.add(who)
             lines.append(f"- [who {who} is] {found.group(1)[:_LINE_CHARS]}")
     return lines[:_MAX_ITEMS]
 
@@ -297,8 +295,11 @@ def compose_block(prompt: str, transcript_path: str | None = None) -> ComposeBlo
 
     head = "## THE PAST ON THIS (memory link)\n"
     if prompt.lstrip().startswith(NOTICE_PREFIXES):
+        who = people_named_in(prompt)
         return ComposeBlock(
-            text=head + "Not searched this turn: an automated notice, not his message.",
+            text=head
+            + "Not searched this turn: an automated notice, not his message."
+            + ("\n" + "\n".join(who) if who else ""),
             seconds=time.perf_counter() - started,
         )
     if len(re.findall(r"[a-zA-Z']+", prompt)) < MIN_SIGNAL_WORDS:
