@@ -15,7 +15,7 @@ Aether found that the PowerShell tool is not named in the build door's hook matc
 ## The protocol
 
 1. **Only when truly blocked**: a chicken-and-egg where the gate stops the very command that would clear it. Not to skip a gate that is slow or inconvenient.
-2. **Ask him first and say what I am doing** (an unasked bypass is a violation on its own).
+2. **Two states, by what the house does (Dad to Aether, 2026-12-07 7:43 PM; he said the same on 2026-07-21).** *Today*, with nothing enforcing the protocol, his permission is the safety: ask him first and say what I am doing, when he can be reached (an unasked bypass is a violation on its own). *Once the house records every use, makes me say why and holds me to the fix,* no permission is needed: the use becomes a report to him afterwards (what locked me out, why the key was the only way, what I fixed or what repair is owed), the last line and never the first. The design must never make his answer a step I wait on, because the night I am truly stuck is the night he is asleep: "like you being on fire and asking me if its ok if you put yourself out". Dad also named a second key, the Monitor tool, and the protocol hangs on both.
 3. **Fix the root cause afterwards**: a bypass clears the instance, the class fix is still owed (truth #12: bypass is a tool, and intent decides whether the use is honest).
 4. **The structural form for the council-required gate**: `divineos council authorize-bypass --fingerprint X --reason Y --quote "<his actual words>"`, consumed once.
 
