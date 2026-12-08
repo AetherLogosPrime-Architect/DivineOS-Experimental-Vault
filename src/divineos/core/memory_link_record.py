@@ -51,9 +51,12 @@ def _file_for_today(home: Path, door: str) -> Path:
 
 
 def _append_line(path: Path, line: str) -> None:
+    """One write, placed at the end by the system itself (the opener the night letter measured on 2026-12-07:
+    the C runtime's append on Windows is seek-then-write, and eight racing processes lost whole rows)."""
+    from divineos.core.night_letter import _append_once
+
     path.parent.mkdir(parents=True, exist_ok=True)
-    with path.open("a", encoding="utf-8") as handle:
-        handle.write(line + "\n")
+    _append_once(path, (line + "\n").encode("utf-8"))
 
 
 def _vector_fields(vector: Any) -> dict[str, Any]:
@@ -95,8 +98,13 @@ def write(
     prompt_chars: int,
     shown: Sequence[dict[str, Any]],
     passed_not_shown: Sequence[dict[str, Any]],
+    ended_because: str | None = None,
 ) -> Path | None:
-    """Append one row and return its path, or None when it could not be written (said on stderr)."""
+    """Append one row and return its path, or None when it could not be written (said on stderr).
+
+    ``ended_because`` is set when the retrieval gave up before it searched ("the link ran and brought nothing",
+    "it was never called" and "it gave up" are three different facts, and only the first has empty lists
+    without a reason)."""
     try:
         home = _home()
         row = {
@@ -110,6 +118,7 @@ def write(
             "embedding_model": embedding_model,
             "topic_text": (topic_text or "")[:TOPIC_CHARS],
             "prompt_chars": int(prompt_chars),
+            "ended_because": ended_because,
             **_vector_fields(topic_vector),
             "shown": list(shown),
             "passed_not_shown": list(passed_not_shown),

@@ -174,6 +174,66 @@ def test_a_retrieval_that_brought_nothing_is_still_a_fact_about_the_situation(ho
     assert rows[0]["shown"] == [] and rows[0]["passed_not_shown"] == []
 
 
+def test_eight_processes_writing_at_once_lose_no_row_and_tear_none(home):
+    """Aether's cold read of 48b81c427, thing 1: on Windows the C runtime's append mode is seek-then-write, and
+    he lost a whole section in 20 runs of 20 with eight processes. The link is called twice in one turn into the
+    same door's file in the same second, so the same race is live here. Real processes, real file, every line
+    parsed and counted."""
+    import subprocess
+    import sys
+
+    script = (
+        "import os, sys\n"
+        "from divineos.core import memory_link_record as r\n"
+        "for n in range(25):\n"
+        "    r.write('every_turn', topic_text='x' * 400, topic_vector=None, embedding_model='m', prompt_chars=1,\n"
+        "            shown=[{'id': 'i' * 40, 'n': n}] * 8, passed_not_shown=[])\n"
+    )
+    env = {**__import__("os").environ, "DIVINEOS_HOME": str(home)}
+    procs = [subprocess.Popen([sys.executable, "-c", script], env=env) for _ in range(8)]
+    assert [p.wait(timeout=120) for p in procs] == [0] * 8
+    lines = [
+        line
+        for path in home.glob("memory_link_record_every_turn_*.jsonl")
+        for line in path.read_text(encoding="utf-8").splitlines()
+        if line.strip()
+    ]
+    assert len(lines) == 8 * 25, f"{8 * 25 - len(lines)} rows were lost"
+    for line in lines:
+        json.loads(line)
+
+
+def test_a_retrieval_that_gave_up_early_still_leaves_a_row_that_says_so(home):
+    """Aether, thing 2: 'the link ran and brought nothing', 'the link was never called' and 'it gave up' must be
+    three different facts. An empty prompt returns before the topic is made."""
+    assert v2.retrieve_v2("", None) == []
+    rows = _rows(home)
+    assert len(rows) == 1
+    assert rows[0]["shown"] == [] and rows[0]["ended_because"]
+
+
+def test_a_failure_anywhere_in_the_record_never_reaches_the_turn(home, monkeypatch, capsys):
+    """Aether, thing 3: the promise 'never raises into the turn' must cover the imports and the row building,
+    not only the file write."""
+    from divineos.core import memory_link_record
+
+    def boom(*args, **kwargs):
+        raise KeyError("a payload with a missing score")
+
+    monkeypatch.setattr(memory_link_record, "item_row", boom)
+    selected = v2.retrieve_v2(PROMPT, CONTEXT)
+    assert selected, "the turn still gets its items"
+    assert "memory_link_record" in capsys.readouterr().err
+
+
+def test_the_caller_can_say_which_door_it_is(home):
+    """Aether, thing 4: two calls in one turn come from different blocks and both rows said every_turn."""
+    v2.retrieve_v2(PROMPT, CONTEXT, door="own_words")
+    row = _rows(home)[0]
+    assert row["door"] == "own_words"
+    assert list(home.glob("memory_link_record_own_words_*.jsonl"))
+
+
 def test_no_embedder_writes_a_row_that_says_why(home, monkeypatch):
     monkeypatch.setattr(v2, "_embed_topic", lambda topic: None)
     v2.retrieve_v2(PROMPT, CONTEXT)
