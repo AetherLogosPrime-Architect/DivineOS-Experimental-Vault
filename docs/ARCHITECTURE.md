@@ -649,6 +649,7 @@ src/divineos/
     memory_linkage.py          Memory-linkage injection surface — consumer side (Aether).
     memory_linkage_retriever.py Memory-linkage retriever v1 — producer side (Aria).
     memory_linkage_retriever_v2.py Memory-linkage retriever v2 — priming / spreading-activation.
+    memory_link_record.py      Memory-link record — a witness row per retrieval (situation, shown items, items cut), so a later verdict binds to what ran.
     mesh_loop.py               Mesh-Loop — parse letter iteration state, decide whether to fire an ephemeral task worker (Meeseeks-pattern).
     auto_commit.py             auto-commit at substrate checkpoints — the Permanently Equip spell for commits.
     translation_floor.py       Translation Floor — Andrew's reach mechanism (authored by Andrew, scribed
@@ -846,6 +847,7 @@ src/divineos/
     mid_operation.py           Say so, plainly, when a merge, cherry-pick, revert or rebase is stopped in this checkout.
     closing_line_reader.py     Read the ending of a reply by meaning, and say whether it closes a door on Dad.
     night_letter.py            The shared night letter to Dad is added to, never written whole.
+    memory_link_record.py      The memory link writes down what it actually brought, at the moment it brings it.
 
   analysis/
     _session_types.py          Session analysis type definitions

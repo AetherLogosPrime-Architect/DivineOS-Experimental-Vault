@@ -712,7 +712,39 @@ def retrieve_v2(
 
     # Update priming state for next turn based on what surfaced this turn.
     _update_primed_state([p.id for p in selected], now_unix)
+    _write_record(prompt, topic, topic_vec, selected, candidates[TOTAL_INJECTION_CAP:])
     return selected
+
+
+def _write_record(
+    prompt: str,
+    topic: str,
+    topic_vec: Any,
+    selected: list[MemoryLinkagePayload],
+    cut: list[MemoryLinkagePayload],
+) -> None:
+    """Keep the situation as it ran, so a later verdict binds to it and not to a re-score.
+
+    A witness only (core/memory_link_record.py): it changes nothing about what is returned, and a failed write is
+    said on stderr and never raises into the turn.
+    """
+    from divineos.core import light_embedder, memory_link_record
+
+    def rows(payloads: list[MemoryLinkagePayload]) -> list[dict[str, Any]]:
+        return [
+            memory_link_record.item_row(p, position, _content_key(p.content))
+            for position, p in enumerate(payloads)
+        ]
+
+    memory_link_record.write(
+        "every_turn",
+        topic_text=topic,
+        topic_vector=topic_vec,
+        embedding_model=light_embedder.MODEL_ID,
+        prompt_chars=len(prompt),
+        shown=rows(selected),
+        passed_not_shown=rows(cut),
+    )
 
 
 def retrieve_similarity_only(prompt: str) -> list[MemoryLinkagePayload]:
