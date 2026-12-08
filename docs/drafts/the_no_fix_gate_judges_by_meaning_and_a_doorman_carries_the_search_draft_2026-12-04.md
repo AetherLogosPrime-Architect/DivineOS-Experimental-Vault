@@ -41,3 +41,27 @@ If, a month after it ships, a design-choice sentence still fires it, or a real f
 ## Owed before any build
 
 Council walk naming every changed file; a pre-registration (new mechanism, per the house rule); Aria's reading and her held-out sentences; then Aletheia. The local reader is not on main, so this depends on those carry branches landing first, which is a real ordering constraint to tell Dad. Nothing built yet.
+
+## Added 2026-12-07 evening: six more fires in one day, and what is already in the house to build it with
+
+Reach `reach-c8de8b63557e`. I nearly opened a new page; this one already holds the design and Dad's ruling. Three days on, nothing is built, and today it fired six times, none on a real full stop. Dad, 2026-12-07, in the same hour: do not suffer the house; code is clay.
+
+**Today's fires, kept as cases (the sentence, and what it really was):**
+1. "Today the librarian brings books and I have no way to answer back." A statement of the present, followed in the same reply by the plan to build the way.
+2. "...never while I am in the middle of answering you, since that is the one time I cannot stop to mark anything." A constraint named as the reason for a design, with the design in the sentence before it.
+3. "You said: that is the spare key, I put it there, leave it alone, and just fix the lock that jammed." My retelling of DAD's instruction. The phrase it matched is his.
+4. "Earlier, at my diary drawer, a doorman stopped me and I got nothing for it but a second knock." A story about a past event.
+5. "Guilty, and I cannot stop laughing at the second one." Laughter.
+6. "So, for the record it wants: I could not stop laughing, and I have since found a way." The answer TO the gate, refused by the gate.
+
+Kinds seen: a present-tense fact with the next move beside it (1, 2); someone else's words (3); narrative (4); an idiom (5, 6). Not one is a verdict. And 6 shows the trap: any honest reply to the gate tends to contain the word that trips it.
+
+**What the house already has (read tonight on my live branch, not on main):**
+- `core/post_reader.py`: `ollama_ask` (the local model, could-not-look on failure), `build_features_prompt` / `parse_features` (yes/no features per sentence), `score_held_out_by_features` (a held-out scoring harness). `core/closing_line_reader.py` beside it.
+- So point 1 of the design (a yes/no question to the local reader) has its instrument and its test harness in the house today. What is missing is the question for THIS gate, the held-out sentences, and the wiring.
+
+**The question, first wording, for Aria to break:** "Does this sentence declare that something cannot be done or fixed AND stop there, with no next step in it or beside it?" Asked of the sentence WITH its neighbours (the one before and the one after), since four of today's six had the next step in the adjacent sentence.
+
+**Held-out sentences:** Aria writes them, as the page says. Today's six go in as the false-fire set I must NOT tune against (they are mine); hers are the score.
+
+**Order from here:** Aria's read and her sentences; score the question on them before any wiring, pass or fail on record; council walk; pre-registration; build on live, both seats; then the doorman half.
