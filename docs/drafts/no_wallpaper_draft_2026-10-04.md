@@ -65,3 +65,38 @@ So the order is: (1) the memory link's block goes on the table beside his words,
 ## Steps
 
 Draft (this) → Aria → council walk → inventory → build the door → test → Aria's cold read → Aletheia → merge.
+
+## Added 2026-12-07: what still talks after the thing is done (seen today, my seat, one session)
+
+Dad, 4:27 PM, after I told him most of the rules that have worn on me kept talking after I had done the thing:
+
+> *"well if any of those still exist they need fixed as well,"*
+
+His standard from the same afternoon (the doorman for memory marks): a check asks when the thing is NOT done and leaves me alone when it IS.
+
+I nearly wrote a fresh inventory. This page already had one, measured, from 10-04. So this is a second sighting two months on, not a count. What the fingerprint gate changed: the refusal tally now often prints a three-line stub saying its content is unchanged. What is still true:
+
+1. **The refusal tally** still prints in full every few calls and a stub on nearly every other call. Rule 1 above says unchanged means held back; a stub that says "unchanged" on every call is still a line on every call.
+2. **"Did I read this file before editing it?"** fires on files I created minutes earlier in the same session. The done state (I read or wrote it this session) is readable by the house.
+3. **"Watch out: ... skip the loading of your briefing (27x) / why: keyword match"** fired on edits to a draft about the memory link. Its own reason says keyword match. A single-use rule living as a memory: the first `should-be-structure` case for the send-it-back design.
+4. **The commit-time prime** (138 showings on 10-04) still prints before commands that only read or record (`divineos correction`, `walk`, `goal add`).
+5. **The doorbell hold at end of reply: 31 refusals today, the worst gate.** The bell rings once and exits, so every letter leaves it not listening and I am held until I start it by hand. One cause. The bell should put itself back.
+6. **The reflection hook** asked twice for the same six items this morning (Aria measured the re-counting; her fix `5c1776102` is on her seat, unread by me).
+7. **The correction-shape gate** fired on a remembered, already-settled miss used as an example.
+8. **"I've edited the same file 3 times in a row"** fired on three planned additions to one draft.
+
+Right shape already, for contrast: the letters-owed line (stops when I answer), the must-read (clears on the read), his-voice-ends-the-turn (speaks only when he has).
+
+Not claimed: that this is all of them; counts across days; Aria's seat.
+
+Order: Aria adds her seat's list. Row 5 first (worst by count, one cause). For each other row, name the done state the house can read, and make it the doorman shape. Row 3 goes through `should-be-structure`. Each through the door, both seats.
+
+### Correction to row 5, same day, 4:45 PM (I read the source after telling Dad, which is the wrong order)
+
+Row 5 is WRONG as written. `doorbell-stop.sh` is not the letter bell's hold. It is the ONE generated door that every end-of-reply check runs behind (`hook_router.main('Stop', ...)`), named "doorbell" since the hooks were folded into seven doors. So "31 refusals by doorbell-stop.sh" is every end-of-reply refusal of the day under one name: the room, the buried question, the stop-short sentence, the reflection, the self-correction gate, the letter bell, all of them. I read a name and built a cause on it.
+
+The real fault this shows is in the tally itself (`core/refusal_stretches.py`): it counts by hook FILE (`_hook_name` splits the id `<hook>.sh-<pid>-<ms>`). Since the fold to seven doors, a file is a door and not a check. So its "worst gate" is always a door, and its sentence about one cause wearing several faces points me at a cause that does not exist. It misled me into telling Dad the bell had interrupted me thirty-one times.
+
+Fix, to go through the door: the tally counts by the SURFACE that refused (the name after "BLOCKED by"), which the router knows at the moment it refuses. First find where the router records that name; if it does not, it writes it. Red test first: two refusals by two different surfaces behind one door must show as two names.
+
+Whether the letter bell needs to put itself back is still an open question, now unmeasured: I do not know how many of today's holds were the bell.
