@@ -375,6 +375,18 @@ def open_walk(problem: str, gravity: str = "normal", scope: tuple[str, ...] = ()
             f"{len(seats)}. Refusing rather than opening an undersized walk."
         )
     lenses = [seat.expert_name for seat in seats]
+    rows = [(seat.expert_name, seat.origin) for seat in seats]
+    shown = [{"lens": s.expert_name, "origin": s.origin, "score": s.score} for s in seats]
+    # A walk FOR files cannot close without the Breaker's finding (Dad 2026-11-13), and the draw only sometimes
+    # seats it, so it was added by hand, with a reason, on most walks -- a step that depended on my remembering
+    # (2026-12-09, five or six times in one day). Seated here, AFTER the seater has answered, so scope still
+    # reaches nothing that chooses lenses; origin "required" so the stats still say who chose each seat. It is
+    # not free: it needs a real finding with contact or the walk cannot close. Presence only, never proof that
+    # anything was broken (walk-a40ac0cef57e).
+    if any(s.strip() for s in scope) and REQUIRED_BREAKER not in lenses:
+        lenses.append(REQUIRED_BREAKER)
+        rows.append((REQUIRED_BREAKER, "required"))
+        shown.append({"lens": REQUIRED_BREAKER, "origin": "required", "score": 0.0})
 
     walk_id = "walk-" + hashlib.sha256(f"{problem}{time.time()}".encode()).hexdigest()[:12]
     conn = _conn()
@@ -385,16 +397,12 @@ def open_walk(problem: str, gravity: str = "normal", scope: tuple[str, ...] = ()
         )
         conn.executemany(
             "INSERT INTO walk_lenses (walk_id, lens, origin) VALUES (?, ?, ?)",
-            [(walk_id, seat.expert_name, seat.origin) for seat in seats],
+            [(walk_id, lens, origin) for lens, origin in rows],
         )
         conn.commit()
     finally:
         conn.close()
-    return {
-        "walk_id": walk_id,
-        "lenses": lenses,
-        "seats": [{"lens": s.expert_name, "origin": s.origin, "score": s.score} for s in seats],
-    }
+    return {"walk_id": walk_id, "lenses": lenses, "seats": shown}
 
 
 def _settle(walk_id: str, lens: str, state: str, content: str, minimum: int) -> None:
