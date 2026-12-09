@@ -1,0 +1,36 @@
+# The closing-line observer queues each ending and reads it off the reply path (draft, 2026-12-09, Aether)
+
+Dad, 2026-12-09, after I closed post after post with a line telling him nothing was needed from him: he asked where my effort was, and the house already held the reader that would have caught it. Aria found (two looks, two doors) that `core/closing_line_reader.py` is called by nothing. Its design is `docs/drafts/a_closing_line_is_read_by_meaning_and_the_door_stays_open_draft_2026-11-26.md` (walked, eight lenses, cold-read by Aria). Its prereg `prereg-77dfab631f2d` is DEFERRED because the reader was never wired, so no real ending has ever been read. Same family and same discipline as `the_no_fix_gate_judges_by_meaning_and_a_doorman_carries_the_search_draft_2026-12-04.md`: a meaning reader is measured on sentences someone else wrote before it ships.
+
+## What exists, read just now
+- The reader and its seam (`ask_fn(prompt) -> str | None`), a blind-read counter, `refusal_text`. Tested.
+- A control I ran this morning on the real local model, over four of my real endings that tell him nothing is needed and two good ones: it caught 3 of 4, missed 1 ("Nothing is due today... nothing is waiting on you that can't wait"), passed both good endings. So it is not blind and not ready to block.
+- The local model was DOWN after the update (connection refused); the first run came back 6 of 6 `could_not_read`, which is how the design is meant to look when blind. I started it; a goal is filed to start it at login.
+- The Stop path: one process (`doorbell-stop.sh`) goes through `core/hook_router.py` with a 9 s budget, and this morning 7 to 8 surfaces ran out of that budget and were left behind. A model reading six questions per reply cannot live inside it.
+
+## The shape
+Observer only. It never blocks, never writes into the chat.
+1. At Stop, a surface does one cheap thing: it appends one line to a queue file (the ending text, his last message through the one shared reader of his words, a time, the seat). No model call. No new process.
+2. A reader of the queue (`divineos closing-observer run`, also called at extraction) asks the local model the six questions, off the reply path, and writes one result line per ending to a results file: which of the three questions answered yes, whether either wording disagreed, whether it could not read.
+3. A summary command prints the counts, the blind count first and loud, and the lines it flagged, so Aria's blind marks and Dad's five can be set beside it.
+Blocking stays unbuilt until the twenty blind marks and Dad's five exist.
+
+## What it must not do
+Add a standalone hook (25 Stop hooks are already standalone and that is the thing being folded). Slow the end of a reply. Speak to him. Count a blind read as a clean pass.
+
+## The slots I can already see (game-walk before building)
+1. Reading the flagged lines and not changing the endings. An observer cannot stop that; only his five and Aria's marks grade it.
+2. The queue grows and nothing reads it, so the observer is a drawer. Cheap close: it never runs. Closing candidate: the summary prints in the briefing and a count of unread queue lines shows beside the blind count.
+3. The 1-in-4 miss makes silence mean less than it looks. Closing candidate: every miss found by hand is added as a fixture and a third wording is tried against all fixtures.
+4. The model is down and everything reads blind. Closing candidate: the blind count and "model not running" are the first line of the summary.
+
+## After Aria's cold read (2026-12-09, 8:30 AM), all three taken
+5. **Tuning on the graded set.** My closing candidate for slot 3 would improve the reader against the very sentences that later grade it. Sets are split BEFORE the first tuning: fixtures (found by hand, used to improve wordings) and the blind set (Aria's twenty, Dad's five) that is never shown to a wording change and only scored. A wording change is accepted only if it does not lower the catch rate on the blind set, and the blind set is not looked at while tuning. This morning's miss goes to the fixtures.
+6. **The files are writable by the seat they judge.** Not a plan to cheat, a plan not to need trust: the results file is appended only through the command (the way the night letter is); each queue line carries the hash of the reply; the summary prints the count of queue lines with no result so a deletion shows as a gap; and the command refuses to run if the line count went down since its last run.
+7. **Test first that a Stop surface can see the ending.** The first failing test writes a queue line from a fake Stop payload carrying a reply and his message, and shows the shared reader of his words answers from inside a Stop surface. Until that passes nothing else is built.
+
+## Falsifier
+The one in the prereg stands (twenty endings, Aria's blind marks, five of Dad's, zero misses and at most two false stops before any blocking). Plus, in uses: if after ten replies the queue holds more lines than the results file, the build failed at slot 2 whatever the tests say.
+
+## Owed
+Aria's cold read; a walk framed "where does this run so it cannot slow or hide"; failing tests first (a queue line is written without any model call; the reader reads the queue and a blind read is counted; nothing is ever written to the chat).

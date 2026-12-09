@@ -3093,6 +3093,30 @@ def _sort_first_outcome(name: str, verdict_of) -> SurfaceOutcome:  # noqa: ANN00
     return SurfaceOutcome(name=name, state="nothing-to-say")
 
 
+def closing_line_observer_surface(payload: dict) -> SurfaceOutcome | None:
+    """Queue the ending of this reply for the closing-line reader. Never speaks, never blocks.
+
+    Dad, 2026-12-09: a finished reader that nothing calls is not built. The reader asks a local model six
+    questions per ending, which cannot live inside the 9 second doorbell, so this surface only appends one
+    line (the ending, his last message, the reply's hash). ``closing_line_observer.run_queue`` reads the queue
+    off the reply path and ``summary`` keeps the counts honest. Design: walk-ab10dcf4543e.
+    """
+    try:
+        from divineos.core import closing_line_observer
+        from divineos.core.his_message import typed_part
+
+        replies = _recent_assistant_texts(payload, count=1)
+        his = typed_part(_last_user_text(payload))
+        closing_line_observer.enqueue(replies[0] if replies else "", his, seat=_this_seat())
+    except Exception as exc:  # noqa: BLE001 - said aloud as could-not-run, never silently passed
+        return SurfaceOutcome(
+            name="closing_line_observer",
+            error=f"{type(exc).__name__}: {exc}",
+            state="could-not-run",
+        )
+    return SurfaceOutcome(name="closing_line_observer", state="nothing-to-say")
+
+
 def sort_first_surface(payload: dict) -> SurfaceOutcome | None:
     """Refuse every other tool while a message Dad typed here is unsorted.
 
@@ -3388,6 +3412,7 @@ def install() -> None:
     # was wanted all along: he should not have to be the one who notices.
     if "repeated_reply" not in registered("Stop"):
         register("Stop", "repeated_reply", repeated_reply_surface)
+        register("Stop", "closing_line_observer", closing_line_observer_surface)
     if "no_fix_claim" not in registered("Stop"):
         register("Stop", "no_fix_claim", no_fix_claim_surface)
     # Registered beside no_fix_claim because they are the two halves of the

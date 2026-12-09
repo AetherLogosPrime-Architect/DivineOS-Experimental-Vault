@@ -848,6 +848,7 @@ src/divineos/
     closing_line_reader.py     Read the ending of a reply by meaning, and say whether it closes a door on Dad.
     night_letter.py            The shared night letter to Dad is added to, never written whole.
     memory_link_record.py      The memory link writes down what it actually brought, at the moment it brings it.
+    closing_line_observer.py   Queue each reply ending at Stop, read it off the reply path, and keep the counts honest.
 
   analysis/
     _session_types.py          Session analysis type definitions
