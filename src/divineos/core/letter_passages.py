@@ -211,7 +211,66 @@ def db_path() -> Path:
     return _dir() / "letter_passages.db"
 
 
-def build(progress: Any = None, roots: list[Path] | None = None) -> dict[str, int]:
+_LOCK_MAX_AGE_S = 1800.0  # well above the ~4 minutes a whole sleep took on 2026-12-09
+
+
+def _lock_path() -> Path:
+    return _dir() / "letter_passages.lock"
+
+
+def _claim_lock() -> bool:
+    """Take the one-builder lock, atomically. False when another builder holds it and is still alive.
+
+    Two builders in one seat collided on the same `.new` files on 2026-12-09 (a sleep phase got "table passages
+    already exists", the next step lost the final swap to an open handle). The lock file is created exclusively with
+    the process id inside. A lock whose process is gone, or that is older than the limit, is reclaimed so a crash
+    never strands every later build; a lock that cannot be read counts as HELD unless it is old, never as free
+    (walk-25055d091ab2).
+    """
+    from divineos.core.subprocess_jobs import _pid_alive
+
+    path = _lock_path()
+    path.parent.mkdir(parents=True, exist_ok=True)
+    for _ in range(2):
+        try:
+            fd = os.open(str(path), os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+        except FileExistsError:
+            try:
+                age = time.time() - path.stat().st_mtime
+                holder = int(path.read_text(encoding="utf-8").strip())
+            except (OSError, ValueError):
+                holder, age = None, 0.0
+            try:
+                age = time.time() - path.stat().st_mtime
+            except OSError:
+                continue  # vanished between the two looks: try to claim again
+            stale = age > _LOCK_MAX_AGE_S or (holder is not None and not _pid_alive(holder))
+            if not stale:
+                return False
+            path.unlink(missing_ok=True)
+            continue
+        with os.fdopen(fd, "w", encoding="utf-8") as handle:
+            handle.write(str(os.getpid()))
+        return True
+    return False
+
+
+def _release_lock() -> None:
+    _lock_path().unlink(missing_ok=True)
+
+
+def build(progress: Any = None, roots: list[Path] | None = None) -> dict[str, Any]:
+    """One rebuild at a time per seat. A second finds the lock held and SAYS it skipped; it never runs and never
+    fails, and the skip is a named result so it cannot read as a clean rebuild."""
+    if not _claim_lock():
+        return {"skipped": "another build is running in this seat; this one did not run"}
+    try:
+        return _build_locked(progress, roots)
+    finally:
+        _release_lock()
+
+
+def _build_locked(progress: Any = None, roots: list[Path] | None = None) -> dict[str, int]:
     """Cut every letter into passages, make sure each has a vector in the drawer
     (computing only the missing ones), and write the matrix and the text database.
 
