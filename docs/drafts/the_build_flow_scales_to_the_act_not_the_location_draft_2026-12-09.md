@@ -1,0 +1,51 @@
+# The build flow scales to the act, not the location (draft, 2026-12-09)
+
+Status: OPEN. A design draft. Nothing is built, nothing is changed.
+
+## What he said, and when
+Dad has asked for this "for a long time" (2026-12-09, 8:45 AM, after I could not mark a module with a three-line comment without a search, a draft and a council walk). The same design question reached me earlier as a skill argument: *the gravity assessor scores WHERE a change lands but Andrew needs it to assess WHAT is being done, so the build flow scales to the act rather than the location. A two-line registration in core and a rewrite of core decision logic currently score identically and owe the same council walk. What should an act-shaped gravity assessor measure, given its inputs must be facts about the diff rather than claims about the author's thinking, and given that the author can choose what to include in a change to make it score low.*
+
+## What exists (read, not remembered)
+- `core/gravity_classifier.py`: scores features of WHERE and WHICH COMMAND (six or seven binary features: a git commit, an edit under `src/divineos/`, a hook, a guardrail-listed file, a kiln file...). Threshold set to 1 by Dad on 2026-09-16: *a change to one area of code now owes a walk. That costs all three seats more interruptions and he chose it knowing that.* Its own honesty note says the council-required tier is a measurement and no pre-edit gate reads it.
+- `core/work_item_doorman.py`: refuses a code edit until the piece of work has a search, a draft and a closed walk. Its exemption is a PATH list (`scripts/work_item_exempt_paths.txt`), "no cleverness": every non-exempt path counts the same.
+- Hook 32 already computes an AST decision-delta on the old and new text of an edit ("this edit adds or removes a decision in `<file>` (4)") and asks for a walk naming the file only when the delta is nonzero. So the house already has one act-shaped fact; the doorman does not use it.
+
+## The finding
+The disproportion is in the doorman, not only in the classifier. For a comment-only edit hook 32's own delta is zero, yet the doorman still opens a work item and holds the edit for a reach, a draft and a walk. Two gates in the same house answer "how heavy is this edit" with two different instruments, and the heavier one is the path-shaped one.
+
+## What an act-shaped assessor should measure (facts about the diff only)
+1. **Inert or not**: parse old and new, drop comments and docstrings, compare the trees. Identical = the edit changes no behaviour (a comment, a docstring, a marker, formatting). Computed, never declared.
+2. **Decision delta**: the count hook 32 already computes (branches, returns, raises, new calls). More decisions, heavier.
+3. **Data changed, logic unchanged**: constants and strings that differ while the logic tree is the same. Not inert (a changed threshold is a changed behaviour: the 2026-09-16 threshold change was one digit), but light on the delta.
+4. **Reach of the change**: how many callers the touched function has (the import graph the orphan check already builds). A rewrite of a function nothing calls is lighter than one-line change to a function everything calls.
+5. **Cumulative, not per-edit**: the same measures summed over the whole piece of work (the work item) and, at commit, over the branch diff against the merge-base.
+
+## How the author games it, and what closes each (walk these)
+1. **Slicing**: split a heavy change into many light edits so each scores low. Closed by 5: the obligation attaches to the cumulative delta of the piece of work and is re-measured at commit from `git diff`, so slicing only delays the walk to the commit, it does not remove it.
+2. **Padding to look inert**: wrap new logic in an unreachable branch or a string executed later. Unreachable code is still a tree change (not inert). Executing a string (`eval`, `exec`, a template) is itself a flagged call, heavy by 2 and 4.
+3. **Declaring lightness**: the author states "this is only a comment". Closed by never reading the author's claim; every input is parsed from the text.
+4. **Choosing which file to put the logic in**: move logic from a heavy-scored file to a light one. Closed by measuring the diff and not the location; a path list may stay as a floor for kiln and guardrail files only.
+5. **A tool that cannot read the edit**: unparseable text (syntax error, a non-Python file). Falls toward scrutiny and says so, never toward a silent pass (the rule the classifier already keeps).
+
+## What it should change, in order (proposed, not built)
+- An **inert** edit needs no new work item and no walk: it is logged with its computed reason (what was stripped, the two tree hashes equal), so it is visible and auditable.
+- A **light** edit (small decision delta, one file, few callers) needs the reach and a draft line but a short walk (the ladder already has a normal floor of 5 lenses).
+- A **heavy** edit keeps the full flow.
+- The thresholds are Dad's to set, in a file, with the numbers printed beside the decision each time (so a wrong number is seen at the moment it costs someone).
+
+## What it does not do
+It does not decide the work was good. It only decides how much ceremony the act owes before it starts. The merge-time review (Aletheia's audit) is unchanged and still sees everything.
+
+## What the walk changed (walk-fb330ce0f487, nine lenses plus the Breaker, 2026-12-09)
+- **Build on the one instrument that exists** (Meadows): the doorman reads hook 32's decision delta instead of a new classifier. The smallest change, and it ends two gates disagreeing about how heavy one edit is.
+- **Measure tree delta, not lines** (Shannon): line count is noise; it is printed and never weighed.
+- **The cumulative total is computed BEFORE the edit applies** (Lamport): the edit that crosses the line is the one held, not the next one.
+- **Assume the slicer** (Dennett): design for the agent that cuts a heavy change into light edits, so the obligation is cumulative per piece of work and re-measured from git at commit.
+- **A docstring is inert only when no code reads that object's `__doc__`** (Schneier): click prints docstrings as help. Otherwise it is light. Recorded as a known residual with the check named, not claimed closed.
+- **Non-Python executable files** (Breaker, open): trees cannot see them, so they fall toward scrutiny and say why. This slot is open.
+- **Do not tamper** (Deming): my own three-line comment is one annoying case; no number moves because of it. The inert tier goes in small first and the numbers come from the share of inert and light edits among the real held edits.
+- **Both of his rulings stand** (Hawking): the 2026-09-16 floor (one area of code owes a walk) was about logic written without a walk, and inert means no logic, so the carve-out does not touch what he protected.
+- **The falsifier is the first thing built** (Popper): measure the inert share on the real held edits; and a test that a one-digit threshold change (what the 2026-09-16 change was) comes out NOT inert.
+
+## Owed before any building
+A walk on this question with the full lens set; a pre-registration for the inert tier (claim: inert edits are a large share of what the doorman holds today; falsifier: measure the share on the last 200 held edits, and if inert is under a few percent the whole tier is not worth building); a failing test that scores the comment marker I tried to add as inert and a one-digit threshold change as not inert.
