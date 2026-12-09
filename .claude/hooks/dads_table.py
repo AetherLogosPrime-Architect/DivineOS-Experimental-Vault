@@ -365,6 +365,20 @@ def main() -> int:
     except Exception as exc:  # noqa: BLE001 -- losing the clock must never cost him his words
         # Said, not swallowed: a dead clock would otherwise look the same as no clock being needed.
         print(f"[clock] could not read the time: {exc}", file=sys.stderr)
+    # A count of my own posts since his last real message (walk-60485cd4f39c): numbers only, in front of me
+    # at the moment I choose to speak. Its own guard for the same reason as the clock: it must never cost him
+    # his words. A failure is said on stderr, not a quiet nothing. The table is a thin door onto one function.
+    try:
+        if transcript:
+            sys.path.insert(0, str(ROOT / "src"))
+            from divineos.core.my_posts_since_his_last import table_text
+
+            # The same decision the table already made above about who opened this turn: _HIS_TURN is False
+            # for a notice or a scheduled wake, including the case where the record carried no stamp.
+            print(table_text(str(transcript), began_from=opened if _HIS_TURN else "notice"))
+            print()
+    except Exception as exc:  # noqa: BLE001 -- losing the count must never cost him his words
+        print(f"[my posts since his last message] could not count: {exc}", file=sys.stderr)
     sys.stdout.flush()
 
     try:
