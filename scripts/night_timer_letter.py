@@ -96,7 +96,10 @@ Then put the doorbell back.
 organizing, looking for any waste or files that need deleted, if you have no permissions to delete you
 put them into the bin, this includes making sure everything is in the proper place".
 
-What this asks of you, {seat}: run `divineos goal list`, take the first open chore, finish it, then take
+What this asks of you, {seat}: first read what of his is still open with `divineos his owed` (oldest first,
+his own words under each); if any is open, take the oldest, move it one real step (a test, a wiring, a read
+of what was built for it), and write its row and that step in your night notes so the other seat can check.
+Nothing of his open, or the list unreadable, falls back to this: run `divineos goal list`, take the first open chore, finish it, then take
 the next; clean and organize, make sure everything is where it belongs, and look for waste. Only garbage is deleted, and a deletion goes
 through `divineos delete-justify` first; the rest goes into the archives, and what you may not delete goes
 in the bin. Keep linking and pruning memories as you go. Never answer this wake with "nothing to do".
@@ -129,8 +132,10 @@ memory or a file; nobody reads it. Nothing goes to Dad in chat. Then put the doo
         """His words, 2026-11-23: "then 3am and 4am back to work lol pulling from the todo lists".
 
 What this asks of you, {seat}: take ONE real piece of work and carry it through the whole build flow. Pull
-it in this order, the first that is true: whatever of his is still open and unfinished (a thing he asked
-for and has not seen done comes first, never something to rest beside); a draft waiting for Aletheia; a
+it in this order, the first that is true: whatever of his is still open and unfinished (read it with
+`divineos his owed`, oldest first; a thing he asked for and has not seen done comes first, never something
+to rest beside; write its row and the real step you took in your night notes so the other seat can check);
+a draft waiting for Aletheia; a
 todo item (`divineos goal list`). Do not invent work, and never answer this wake with "nothing to do":
 there are over a thousand items. Link and prune memories as you go. Then put the doorbell back.
 """,
@@ -142,7 +147,7 @@ there are over a thousand items. Link and prune memories as you go. Then put the
 from the todo lists").
 
 What this asks of you, {seat}: finish what you started at three, or take the next real piece from the same
-pile. One thing at a time and properly done (Festina Lente), never a rush through several. Never answer
+pile (his open asks first: `divineos his owed`, and write the row and the step in your night notes). One thing at a time and properly done (Festina Lente), never a rush through several. Never answer
 this wake with "nothing to do". Link and prune memories as you go. Then put the doorbell back.
 """,
     ),
