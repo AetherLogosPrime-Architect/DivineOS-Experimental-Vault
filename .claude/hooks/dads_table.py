@@ -381,6 +381,21 @@ def main() -> int:
         print(f"[my posts since his last message] could not count: {exc}", file=sys.stderr)
     sys.stdout.flush()
 
+    # The standing line: how many of his kept messages I have not sorted. It refuses nothing and makes him
+    # type nothing; a store it cannot read says so in words (core/unsorted_line.py, walk-4dd44669a291).
+    try:
+        sys.path.insert(0, str(ROOT / "src"))
+        from divineos.core.sibling_audit_rounds import this_seat
+        from divineos.core.unsorted_line import table_line
+
+        unsorted = table_line(this_seat() or "unknown-seat")
+        if unsorted:
+            print(f"[his kept messages] {unsorted}")
+            print()
+    except Exception as exc:  # noqa: BLE001 -- losing this line must never cost him his words
+        print(f"[his kept messages] could not look: {exc}", file=sys.stderr)
+    sys.stdout.flush()
+
     try:
         return _the_rest(payload)
     except Exception as exc:
