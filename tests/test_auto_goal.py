@@ -160,6 +160,53 @@ def test_a_stale_goal_does_not_count_and_is_never_copied_forward(goals):
     assert "Old plan" not in goal
 
 
+# -- a machine notice is never filed as his goal (2026-12-09, walk-9a4c272c5b2b) ----------------------------
+# Goals 1 and 2 on Aria's list and goal 6 on Aether's were Stop-hook notices filed "from his message".
+
+_NOTICE = (
+    "<task-notification>\n<summary>Stop hook feedback</summary>\n</task-notification>\n"
+    "<system-reminder>\nStop hook blocking error from command Stop: doorbell armed\n</system-reminder>"
+)
+
+
+def test_a_notice_that_opens_a_turn_is_never_filed_as_a_goal(goals):
+    _, read = goals
+    assert derive_and_set_goal_from_prompt(_NOTICE) is None
+    assert read() == []
+
+
+def test_a_machine_opener_with_no_envelope_is_never_filed_as_a_goal(goals):
+    _, read = goals
+    assert derive_and_set_goal_from_prompt("Stop hook feedback: doorbell armed for aria") is None
+    assert read() == []
+
+
+def test_his_real_words_after_an_envelope_are_still_his_goal(goals):
+    """The case that would break the fix: dropping a real ask because a notice sat in front of it."""
+    _, read = goals
+    goal = derive_and_set_goal_from_prompt(_NOTICE + "\nPlease fix the letter monitor tonight")
+    assert goal is not None
+    assert "letter monitor" in read()[0]["text"]
+
+
+def test_a_real_ask_that_mentions_a_tag_in_a_sentence_is_still_his(goals):
+    _, read = goals
+    goal = derive_and_set_goal_from_prompt("Fix the way a <system-reminder> tag is shown to me")
+    assert goal is not None
+    assert len(read()) == 1
+
+
+def test_an_envelope_that_never_closes_then_his_words_is_not_derived_a_known_edge(goals):
+    """Characterised, not fixed: the shared list strips an unclosed envelope to the end of the text, so his
+    words after a truncated notice are read as part of it. Pinned so nobody thinks this case works."""
+    _, read = goals
+    assert (
+        derive_and_set_goal_from_prompt("<task-notification>cut off here\nPlease fix the monitor")
+        is None
+    )
+    assert read() == []
+
+
 def test_an_empty_message_names_nothing(goals):
     _, read = goals
     assert derive_and_set_goal_from_prompt("   ") is None
