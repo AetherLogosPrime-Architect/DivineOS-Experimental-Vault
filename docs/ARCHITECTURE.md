@@ -828,7 +828,7 @@ src/divineos/
     promise_transcript.py      The promise recorder reads only what was appended to the transcript since its last Stop.
     hook_lock.py               The lock on new hooks: a registration added to the harness settings needs a reason.
     bell_net.py                When the bell's safety net may retire itself, decided from the re-arm log and nothing else.
-    his_room_meaning.py        Judge the circle by what it says, not only that it exists (Dad 2026-11-16).
+    his_room_meaning.py        The circle's one structural floor: at least two paragraphs, counted by plain code; no model (Dad 2026-11-17).
     moment_links.py            A moment is linked to the lessons of his it belongs to, and comes back when one of them does.
     waiting_claim.py           A reply may not say a fix waits on Aletheia until a letter to her names it at its live head.
     hold_log.py                A record of each time the room hold and the follow-through hold stopped a reply or let one pass.

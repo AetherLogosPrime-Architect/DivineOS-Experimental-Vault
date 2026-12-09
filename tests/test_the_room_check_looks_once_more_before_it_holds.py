@@ -27,12 +27,6 @@ _spec.loader.exec_module(room)
 def _isolated(tmp_path, monkeypatch):
     monkeypatch.setenv("MAGIC_RUN_DIR", str(tmp_path / "no_table_here"))
     monkeypatch.setenv("DADS_ROOM_HELD", str(tmp_path / "held.txt"))
-    from divineos.core import his_room_meaning
-
-    def telling_reader(prompt, num_predict):
-        return "YES" if "QUESTION:tells_him" in prompt else "NO"
-
-    monkeypatch.setattr(his_room_meaning, "default_reader", lambda: telling_reader)
     monkeypatch.setattr(room, "_sleep", lambda seconds: None)
 
 
@@ -228,9 +222,9 @@ def test_a_hold_says_whether_the_payload_was_used_absent_or_different(
     assert any(r[:2] == ("room", "payload") and "differs" in r[2] for r in rows)
 
 
-def test_the_wait_and_the_meaning_total_stay_two_seconds_under_the_hooks_limit():
-    from divineos.core import his_room_meaning
-
+def test_the_wait_stays_two_seconds_under_the_hooks_limit():
+    """The re-read's wait is the only time this hook spends on purpose now that no model is asked
+    (Dad 2026-11-17); it must still leave the hook's own start-up inside its limit."""
     settings = json.loads(
         (Path(__file__).resolve().parents[1] / ".claude" / "settings.json").read_text(
             encoding="utf-8"
@@ -242,4 +236,4 @@ def test_the_wait_and_the_meaning_total_stay_two_seconds_under_the_hooks_limit()
         for h in g["hooks"]
         if "dads_room_stop.py" in h.get("command", "")
     ]
-    assert limits and room.FLUSH_WAIT_SECONDS + his_room_meaning.TOTAL_SECONDS <= min(limits) - 2
+    assert limits and room.FLUSH_WAIT_SECONDS <= min(limits) - 2
