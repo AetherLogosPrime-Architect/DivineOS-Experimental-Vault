@@ -155,6 +155,72 @@ def test_blind_reads_are_said_and_never_called_passes():
     assert "could not read" in out.lower() and "not passes" in out.lower()
 
 
+def test_a_torn_last_line_is_left_for_next_time_and_does_not_crash_the_read():
+    """Lamport (Aria's walk): the Stop surface appends while a drain reads, so the last line can be half written."""
+    obs.enqueue(GOOD, "tell me", seat="aether")
+    with obs.queue_path().open("a", encoding="utf-8") as handle:
+        handle.write('{"key": "half')  # no newline, not JSON: a write in flight
+    result = obs.drain(_ask(True))
+    assert result is not None and result.read == 1
+    results = obs.results_path().read_text(encoding="utf-8").splitlines()
+    assert len([line for line in results if line]) == 1
+
+
+def test_a_broken_line_in_the_middle_is_not_forgiven():
+    """Only a torn FINAL line is a write in flight; damage elsewhere is something removed or changed."""
+    obs.enqueue(GOOD, "tell me", seat="aether")
+    with obs.queue_path().open("a", encoding="utf-8") as handle:
+        handle.write("not json\n")
+    obs.enqueue(GOOD, "again", seat="aether")
+    with pytest.raises(ValueError):
+        obs.run_queue(_ask(True))
+
+
+def test_the_same_half_line_followed_by_a_newline_is_damage_and_raises():
+    """Knuth, both sides of the newline: a torn final line has no newline yet; with one it is a real broken line."""
+    obs.enqueue(GOOD, "tell me", seat="aether")
+    with obs.queue_path().open("a", encoding="utf-8") as handle:
+        handle.write('{"key": "half\n')
+    with pytest.raises(ValueError):
+        obs.run_queue(_ask(True))
+
+
+def test_a_queue_holding_only_a_torn_line_reads_nothing_and_does_not_crash():
+    obs.queue_path().parent.mkdir(parents=True, exist_ok=True)
+    obs.queue_path().write_text('{"key": "half', encoding="utf-8")
+    result = obs.run_queue(_ask(True))
+    assert result.read == 0
+
+
+def test_the_table_text_says_so_in_words_when_the_reader_cannot_start(monkeypatch):
+    """Dennett (Aria's walk): an empty line reads as a clean pass, so a failure in the table block is never empty."""
+
+    def boom(*args, **kwargs):
+        raise RuntimeError("no runner python")
+
+    monkeypatch.setattr(obs, "spawn_reader", boom)
+    obs.enqueue(DOOR, "proceed", seat="aether")
+    text = obs.table_text()
+    assert "could not" in text.lower() and "closing-line reader" in text.lower()
+
+
+def test_the_table_text_keeps_the_flagged_line_when_only_the_spawn_fails(monkeypatch):
+    def boom(*args, **kwargs):
+        raise RuntimeError("x")
+
+    monkeypatch.setattr(obs, "spawn_reader", boom)
+    obs.enqueue(DOOR, "proceed", seat="aether")
+    obs.drain(_ask(True))
+    text = obs.table_text()
+    assert "flagged" in text and "could not start" in text.lower()
+
+
+def test_the_table_text_is_the_line_when_all_is_well():
+    obs.enqueue(DOOR, "proceed", seat="aether")
+    obs.drain(_ask(True))
+    assert "flagged" in obs.table_text()
+
+
 def test_a_drain_with_the_model_down_reads_nothing_so_the_endings_stay_unread_and_can_be_retried():
     obs.enqueue(DOOR, "proceed", seat="aether")
     assert obs.drain(_ask(False)) is None

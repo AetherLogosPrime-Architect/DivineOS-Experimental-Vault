@@ -54,6 +54,29 @@ def _lines(path) -> list[str]:
     return path.read_text(encoding="utf-8").splitlines() if path.is_file() else []
 
 
+def _rows(path) -> list[dict]:
+    """Every row of an append-only file. A torn FINAL line (no newline yet, not JSON) is a write in flight and is
+    left for next time; a broken line anywhere else raises, because that is something removed or changed.
+
+    Ported from Aria's 31beeb4ca (her walk-8df969fb1204) so both seats read the queue the same way.
+    """
+    if not path.is_file():
+        return []
+    text = path.read_text(encoding="utf-8")
+    lines = text.split("\n")
+    rows: list[dict] = []
+    for number, line in enumerate(lines):
+        if not line.strip():
+            continue
+        try:
+            rows.append(json.loads(line))
+        except ValueError:
+            if number == len(lines) - 1 and not text.endswith("\n"):
+                continue
+            raise
+    return rows
+
+
 def _append(path, row: dict) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("a", encoding="utf-8") as handle:
@@ -89,12 +112,12 @@ class RunResult:
 
 
 def _done_keys() -> set[str]:
-    return {json.loads(line)["key"] for line in _lines(results_path()) if line.strip()}
+    return {row["key"] for row in _rows(results_path())}
 
 
 def run_queue(ask_fn) -> RunResult:
     """Read every queued ending that has no result yet. Refuses if the queue shrank since the last run."""
-    queue = [json.loads(line) for line in _lines(queue_path()) if line.strip()]
+    queue = _rows(queue_path())
     seen_file = _seen_path()
     seen = int(seen_file.read_text(encoding="utf-8").strip()) if seen_file.is_file() else 0
     if len(queue) < seen:
@@ -137,8 +160,7 @@ def _shown_path():
 
 
 def _unread() -> int:
-    queued = len([line for line in _lines(queue_path()) if line.strip()])
-    return queued - len([line for line in _lines(results_path()) if line.strip()])
+    return len(_rows(queue_path())) - len(_rows(results_path()))
 
 
 def drain(ask_fn) -> RunResult | None:
@@ -200,7 +222,7 @@ def table_line() -> str:
     Said as what was found, never as a verdict: the reader false-alarmed on a good ending the morning it was built.
     An empty string means nothing new to say, and only ever that.
     """
-    results = [json.loads(line) for line in _lines(results_path()) if line.strip()]
+    results = _rows(results_path())
     shown_path = _shown_path()
     shown = json.loads(shown_path.read_text(encoding="utf-8")) if shown_path.is_file() else {}
     parts: list[str] = []
@@ -226,10 +248,31 @@ def table_line() -> str:
     return " ".join(parts)
 
 
+def table_text() -> str:
+    """What the table prints: start the reader if something is unread, then say what it found.
+
+    Each half has its own guard and a failure is said in words. An empty line would read as a clean pass, so the
+    only empty result is a line with nothing new in it. Ported from Aria's 31beeb4ca (walk-8df969fb1204, Dennett).
+    """
+    problems: list[str] = []
+    try:
+        spawn_reader()
+    except Exception as exc:  # noqa: BLE001 - said aloud, never silently passed
+        problems.append(f"could not start the closing-line reader ({type(exc).__name__}: {exc})")
+    try:
+        line = table_line()
+    except Exception as exc:  # noqa: BLE001 - said aloud, never silently passed
+        problems.append(
+            f"could not read what the closing-line reader found ({type(exc).__name__}: {exc})"
+        )
+        line = ""
+    return " ".join(p for p in [line, *problems] if p)
+
+
 def summary() -> str:
     """The counts, with what could not be read first. A line with no result is shown as unread, never as passed."""
-    queued = len([line for line in _lines(queue_path()) if line.strip()])
-    results = [json.loads(line) for line in _lines(results_path()) if line.strip()]
+    queued = len(_rows(queue_path()))
+    results = _rows(results_path())
     blind = sum(1 for r in results if r["blind"])
     parts = []
     if blind:

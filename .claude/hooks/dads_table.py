@@ -403,8 +403,7 @@ def main() -> int:
         sys.path.insert(0, str(ROOT / "src"))
         from divineos.core import closing_line_observer
 
-        closing_line_observer.spawn_reader()
-        reader_line = closing_line_observer.table_line()
+        reader_line = closing_line_observer.table_text()
         if reader_line:
             print(f"[my endings] {reader_line}")
             print()
