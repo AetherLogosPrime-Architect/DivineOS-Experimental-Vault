@@ -235,6 +235,19 @@ CREATE TABLE IF NOT EXISTS work_item_bypasses (
     at          REAL NOT NULL,
     reason      TEXT NOT NULL
 );
+-- Every hold the door makes (2026-12-09, walk-de7b96ab8e69): it could say how often it was bypassed and never how
+-- often it REFUSED, so it could not be tuned. lines is NULL when the call carries no line count (a shell write).
+CREATE TABLE IF NOT EXISTS work_item_holds (
+    id          INTEGER PRIMARY KEY,
+    at          REAL NOT NULL,
+    item_id     TEXT NOT NULL,
+    tool        TEXT NOT NULL,
+    paths       TEXT NOT NULL,
+    place       TEXT NOT NULL,
+    state       TEXT NOT NULL,
+    missing     TEXT NOT NULL DEFAULT '',
+    lines       INTEGER
+);
 """
 
 
@@ -1159,6 +1172,132 @@ def render_status(session: str = "") -> str:
     return "\n".join(lines)
 
 
+def _place_of(path: str) -> str:
+    norm = (path or "").replace("\\", "/")
+    for place, marker in (
+        ("tests", "tests/"),
+        ("src", "src/divineos/"),
+        (".claude", ".claude/"),
+        ("docs", "docs/"),
+        ("scripts", "scripts/"),
+    ):
+        if norm.startswith(marker) or f"/{marker}" in norm:
+            return place
+    return "other"
+
+
+def _lines_of(tool_name: str, tool_input: dict) -> int | None:
+    """Non-empty lines of the larger side of an edit, or of what a write holds. None when the call has no count."""
+
+    def count(text: object) -> int:
+        return sum(1 for line in str(text or "").splitlines() if line.strip())
+
+    if tool_name == "Edit":
+        return max(count(tool_input.get("old_string")), count(tool_input.get("new_string")))
+    if tool_name == "Write":
+        return count(tool_input.get("content"))
+    return None
+
+
+def _failures_file() -> Path:
+    return Path(_get_db_path()).parent / "work_item_hold_failures.txt"
+
+
+def record_hold(tool_name: str, tool_input: dict, decision: Decision) -> bool:
+    """Write down a hold the door just made. Never raises and never stops the door.
+
+    A hold is the door working, so this is bookkeeping for tuning it, not a verdict. A write that fails is
+    counted in a sidecar file where ``hold_summary`` shows it, because a recorder that silently never writes
+    reads as a quiet door (walk-de7b96ab8e69, Schneier). The count it feeds is a FLOOR: a crash before the write
+    leaves no row (Godel).
+    """
+    if decision.state is State.OPEN:
+        return False
+    try:
+        paths = paths_from_tool_call(tool_name, tool_input)
+        lines = _lines_of(tool_name, tool_input)
+        with _connect() as conn:
+            conn.execute(
+                "INSERT INTO work_item_holds(at, item_id, tool, paths, place, state, missing, lines) "
+                "VALUES (?,?,?,?,?,?,?,?)",
+                (
+                    time.time(),
+                    decision.item_id or "",
+                    tool_name,
+                    "\n".join(paths),
+                    _place_of(paths[0]) if paths else "other",
+                    decision.state.name,
+                    ",".join(decision.missing),
+                    lines,
+                ),
+            )
+        return True
+    except Exception:  # noqa: BLE001 - the door must never be stopped by its own bookkeeping; the miss is counted below
+        try:
+            with _failures_file().open("a", encoding="utf-8") as fh:
+                fh.write(f"{time.time()}\n")
+        except OSError:
+            pass
+        return False
+
+
+@dataclass(frozen=True)
+class HoldSummary:
+    total: int
+    distinct: int
+    by_decision: dict[str, int]
+    by_place: dict[str, int]
+    by_size: dict[str, int]
+    newest_at: float | None
+    failed_writes: int
+
+
+def _size_bucket(lines: int | None) -> str:
+    if lines is None:
+        return "unknown"
+    if lines <= 3:
+        return "<=3"
+    if lines <= 10:
+        return "<=10"
+    return ">10"
+
+
+def hold_summary() -> HoldSummary | None:
+    """What the door has refused, by decision, place and size. None when the store cannot be read: an unreadable
+    record is not a record of no holds."""
+    try:
+        with _connect() as conn:
+            rows = conn.execute(
+                "SELECT at, item_id, paths, place, state, lines FROM work_item_holds"
+            ).fetchall()
+    except Exception:  # noqa: BLE001 - unreadable must be said, never shown as zero
+        return None
+    failures = 0
+    try:
+        failures = sum(
+            1 for line in _failures_file().read_text(encoding="utf-8").splitlines() if line
+        )
+    except OSError:
+        pass
+    by_decision: dict[str, int] = {}
+    by_place: dict[str, int] = {}
+    by_size: dict[str, int] = {}
+    for _at, _item, _paths, place, state, lines in rows:
+        by_decision[state] = by_decision.get(state, 0) + 1
+        by_place[place] = by_place.get(place, 0) + 1
+        bucket = _size_bucket(lines)
+        by_size[bucket] = by_size.get(bucket, 0) + 1
+    return HoldSummary(
+        total=len(rows),
+        distinct=len({(item, paths) for _at, item, paths, *_rest in rows}),
+        by_decision=by_decision,
+        by_place=by_place,
+        by_size=by_size,
+        newest_at=max((r[0] for r in rows), default=None),
+        failed_writes=failures,
+    )
+
+
 def gate_from_stdin(raw: str) -> Decision:
     """Entry point for the hook. Malformed input must not hold the tool call.
 
@@ -1188,6 +1327,9 @@ def gate_from_stdin(raw: str) -> Decision:
         session=str(payload.get("session_id") or ""),
         transcript_path=str(payload.get("transcript_path") or ""),
     )
+    # Every hold is written down, so the door can be tuned (walk-de7b96ab8e69). Never raises, never changes the
+    # decision, and counts its own failed writes where hold_summary shows them.
+    record_hold(tool_name, tool_input, decision)
     # NO FIX WITHOUT A ROOT CAUSE (Dad 2026-11-10; walk-ef0a5826cba2). A refusal of a build-flow step IS the failure
     # fact, written here at the moment of refusal and tied to the file; a decision edit to a file with an open fact is
     # held until a root-cause record cites something read after it. Infrastructure failure stands aside and says so.

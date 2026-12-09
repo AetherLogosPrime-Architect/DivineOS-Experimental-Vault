@@ -41,6 +41,41 @@ def register(cli: click.Group) -> None:
         """What is open on this branch and which marks it still lacks."""
         click.echo(doorman.render_status())
 
+    @work_item_cmd.command("holds")
+    def holds() -> None:
+        """How often the door has refused an edit, on what, and how large. Read-only.
+
+        The door could say how often it was bypassed and never how often it refused, so it could not be tuned
+        (walk-de7b96ab8e69). A hold is the door working; this asks whether it is proportionate, not who failed.
+        """
+        import time as _time
+
+        summary = doorman.hold_summary()
+        if summary is None:
+            click.echo(
+                "The record of holds could not be read. That is not the same as there being none."
+            )
+            return
+        noun = "hold" if summary.total == 1 else "holds"
+        click.echo(
+            f"{summary.total} {noun} recorded (at least: a crash before the write leaves no row), "
+            f"{summary.distinct} distinct (work item, path) pairs."
+        )
+        for title, counts in (
+            ("by decision", summary.by_decision),
+            ("by place", summary.by_place),
+            ("by edit size (lines)", summary.by_size),
+        ):
+            if counts:
+                click.echo(
+                    f"  {title}: " + ", ".join(f"{k} {v}" for k, v in sorted(counts.items()))
+                )
+        if summary.newest_at is not None:
+            click.echo(
+                f"  newest hold: {_time.strftime('%Y-%m-%d %H:%M', _time.localtime(summary.newest_at))}"
+            )
+        click.echo(f"  failed writes of this record: {summary.failed_writes}")
+
     @work_item_cmd.command("bypass")
     @click.argument("item_id")
     @click.option("--reason", required=True, help="Why, in a sentence. Recorded, not hidden.")
