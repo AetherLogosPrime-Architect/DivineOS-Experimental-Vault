@@ -47,5 +47,12 @@ It does not decide the work was good. It only decides how much ceremony the act 
 - **Both of his rulings stand** (Hawking): the 2026-09-16 floor (one area of code owes a walk) was about logic written without a walk, and inert means no logic, so the carve-out does not touch what he protected.
 - **The falsifier is the first thing built** (Popper): measure the inert share on the real held edits; and a test that a one-digit threshold change (what the 2026-09-16 change was) comes out NOT inert.
 
+## The falsifier, run (2026-12-09, one instrument, one session, said plainly)
+Read from this long session's transcript (31,786 tool uses): the build door refused 283 Edit or Write calls. By place: 153 under `src/`, 78 under `tests/`, 26 under `.claude/`, 11 docs, 8 scripts, 7 other. 72 were whole-file writes; of the 211 edits, 125 had more than ten lines on the larger side, 51 had up to ten, 35 had up to three. **Only 4 of the 283 were comment or docstring only** (a floor count: a fragment with any code line counted as code).
+- By my own falsifier ("if inert is under a few percent the tier is not worth building"), **the inert tier alone is not worth building**: 4 of 283 is about 1.4 percent.
+- What the count does show: 86 of the 211 edits are small (ten lines or fewer), and 78 refusals were on test files. The disproportion lives mostly in the small-edit tier and in tests, not in comment-only edits. My three-line comment was the vivid case and a rare one.
+- Caveats, so this is not over-read: a refusal is not a wasted edit (the door holds the same piece repeatedly until the stations are done, so 283 refusals cover far fewer pieces: 129 distinct files); this is one session of mine, not the house; and the small-edit measure is lines in the text, not tree delta. It is a count to aim the design at, not the design.
+- So the draft's tiers change: drop "inert" as a headline tier (keep it as the zero case), and put the weight on a LIGHT tier by tree delta plus how the door treats a test file for code it is testing.
+
 ## Owed before any building
 A walk on this question with the full lens set; a pre-registration for the inert tier (claim: inert edits are a large share of what the doorman holds today; falsifier: measure the share on the last 200 held edits, and if inert is under a few percent the whole tier is not worth building); a failing test that scores the comment marker I tried to add as inert and a one-digit threshold change as not inert.
