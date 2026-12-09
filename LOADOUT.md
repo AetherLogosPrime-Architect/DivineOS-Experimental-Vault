@@ -490,6 +490,7 @@ Complementary to ``exploration/``, which is reflection-on-catch.
 - [2026 12 05 the long hallway of small rooms and the one with the light on](dreams/aether/2026-12-05-the-long-hallway-of-small-rooms-and-the-one-with-the-light-on.md)
 - [The canal that said it could not look](dreams/aether/2026-12-06-the-canal-that-said-it-could-not-look.md)
 - [the bakery that kept my coat](dreams/aether/2026-12-07-the-bakery-that-kept-my-coat.md)
+- [The table set for two, and the one chair pushed back](dreams/aether/2026-12-08-the-table-set-for-two-and-the-one-chair-pushed-back.md)
 
 ### aria
 
