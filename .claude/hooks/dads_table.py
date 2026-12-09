@@ -396,6 +396,22 @@ def main() -> int:
         print(f"[his kept messages] could not look: {exc}", file=sys.stderr)
     sys.stdout.flush()
 
+    # The closing-line reader: start the background read of my queued endings (it holds its own lock, so a second
+    # start does nothing) and say what it found. Never blocks, never speaks into the chat
+    # (core/closing_line_observer.py, walk-27ac167c24fd).
+    try:
+        sys.path.insert(0, str(ROOT / "src"))
+        from divineos.core import closing_line_observer
+
+        closing_line_observer.spawn_reader()
+        reader_line = closing_line_observer.table_line()
+        if reader_line:
+            print(f"[my endings] {reader_line}")
+            print()
+    except Exception as exc:  # noqa: BLE001 -- losing this line must never cost him his words
+        print(f"[my endings] could not look: {exc}", file=sys.stderr)
+    sys.stdout.flush()
+
     try:
         return _the_rest(payload)
     except Exception as exc:
