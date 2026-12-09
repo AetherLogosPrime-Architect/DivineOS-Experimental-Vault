@@ -96,6 +96,73 @@ def test_the_observer_runs_first_so_a_busy_doorbell_cannot_drop_it():
     assert first.index("closing_line_observer") == 2
 
 
+# --- The reader plugged in (draft section "The reader plugged in", walk-27ac167c24fd) ---------------------------
+
+
+def test_drain_reads_the_queue_under_the_lock_and_a_second_drain_finds_the_lock_busy():
+    from divineos.core import os_file_lock
+
+    obs.enqueue(DOOR, "proceed", seat="aether")
+    with os_file_lock.held(obs.reader_lock_path(), wait_seconds=0):
+        assert (
+            obs.drain(_ask(True)) is None
+        )  # another reader holds it: nothing is read, nothing is written
+    assert not obs.results_path().exists()
+    result = obs.drain(_ask(True))
+    assert result is not None and result.read == 1
+
+
+def test_spawn_reader_starts_a_run_only_when_something_is_unread_and_no_reader_holds_the_lock():
+    from divineos.core import os_file_lock
+
+    started: list[int] = []
+    assert (
+        obs.spawn_reader(spawn=lambda: started.append(0)) is False
+    )  # nothing queued, nothing to read
+    obs.enqueue(DOOR, "proceed", seat="aether")
+    assert obs.spawn_reader(spawn=lambda: started.append(1)) is True
+    with os_file_lock.held(obs.reader_lock_path(), wait_seconds=0):
+        assert obs.spawn_reader(spawn=lambda: started.append(2)) is False
+    obs.drain(_ask(True))
+    assert obs.spawn_reader(spawn=lambda: started.append(3)) is False  # all read now
+    assert started == [1]
+
+
+def test_the_table_line_is_empty_when_nothing_is_queued_and_nothing_flagged():
+    assert obs.table_line() == ""
+
+
+def test_a_flagged_ending_is_told_to_me_once_in_plain_words_and_not_again():
+    obs.enqueue(DOOR, "proceed", seat="aether")
+    obs.drain(_ask(True))
+    first = obs.table_line()
+    assert "flagged" in first and "needs you" in first
+    assert "may be wrong" in first
+    assert obs.table_line() == ""  # shown once per flagged ending
+
+
+def test_a_big_unread_backlog_is_said_and_not_left_looking_like_a_clean_zero():
+    for _ in range(6):
+        obs.enqueue(GOOD, "tell me", seat="aether")
+    out = obs.table_line()
+    assert "6" in out and "unread" in out
+
+
+def test_blind_reads_are_said_and_never_called_passes():
+    obs.enqueue(DOOR, "proceed", seat="aether")
+    obs.run_queue(_ask(False))
+    out = obs.table_line()
+    assert "could not read" in out.lower() and "not passes" in out.lower()
+
+
+def test_a_drain_with_the_model_down_reads_nothing_so_the_endings_stay_unread_and_can_be_retried():
+    obs.enqueue(DOOR, "proceed", seat="aether")
+    assert obs.drain(_ask(False)) is None
+    assert not obs.results_path().exists()
+    again = obs.drain(_ask(True))
+    assert again is not None and again.read == 1 and again.blind == 0
+
+
 def test_the_stop_surface_queues_the_reply_and_says_nothing(monkeypatch):
     from divineos.core import hook_surfaces as hs
 

@@ -17,9 +17,13 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
+import subprocess
+import sys
 import time
 from dataclasses import dataclass
 
+from divineos.core import os_file_lock
 from divineos.core.closing_line_reader import QUESTIONS, ending_of, read_closing_line
 from divineos.core.paths import state_dir
 
@@ -124,6 +128,104 @@ def run_queue(ask_fn) -> RunResult:
     return RunResult(read=read, blind=blind, flagged=flagged)
 
 
+def reader_lock_path():
+    return _dir() / "reader.lock"
+
+
+def _shown_path():
+    return _dir() / "shown.json"
+
+
+def _unread() -> int:
+    queued = len([line for line in _lines(queue_path()) if line.strip()])
+    return queued - len([line for line in _lines(results_path()) if line.strip()])
+
+
+def drain(ask_fn) -> RunResult | None:
+    """Read what is unread, once, holding the reader lock. None means nothing was read.
+
+    Two cases return None and both leave the endings unread and visibly counted: another reader holds the lock, or
+    the model does not answer a trivial question. A down model must not stamp every ending "could not read" for
+    good, because a stamped ending is never read again (walk-27ac167c24fd, Schneier and Hoare).
+    """
+    try:
+        with os_file_lock.held(reader_lock_path(), wait_seconds=0):
+            if ask_fn("Answer with the single word yes.") is None:
+                return None
+            return run_queue(ask_fn)
+    except os_file_lock.LockBusy:
+        return None
+
+
+def _runner_command() -> list[str]:
+    from divineos.core.memory_saved_warm import _runner_python
+
+    return [_runner_python(), "-m", "divineos.core.closing_line_observer", "--run"]
+
+
+def _spawn_runner() -> None:
+    """Start the reader in the background with no window, so the table never waits on a model."""
+    flags = 0
+    if os.name == "nt":
+        flags = subprocess.CREATE_NO_WINDOW | subprocess.CREATE_NEW_PROCESS_GROUP  # type: ignore[attr-defined]
+    _dir().mkdir(parents=True, exist_ok=True)
+    out = (_dir() / "reader.out").open("ab")
+    subprocess.Popen(  # noqa: S603 - fixed argument list, our own module
+        _runner_command(),
+        stdout=out,
+        stderr=out,
+        stdin=subprocess.DEVNULL,
+        creationflags=flags,
+        close_fds=True,
+    )
+
+
+def spawn_reader(spawn=_spawn_runner) -> bool:
+    """Start a background read when something is unread and no reader holds the lock. True means one was started.
+
+    The lock question can be stale by the next line, which is harmless: a runner that cannot take the lock exits.
+    """
+    if _unread() <= 0 or not os_file_lock.is_free(reader_lock_path()):
+        return False
+    spawn()
+    return True
+
+
+_BACKLOG = 5
+
+
+def table_line() -> str:
+    """One plain line for my table: blind reads and flagged endings once each, and a backlog while it lasts.
+
+    Said as what was found, never as a verdict: the reader false-alarmed on a good ending the morning it was built.
+    An empty string means nothing new to say, and only ever that.
+    """
+    results = [json.loads(line) for line in _lines(results_path()) if line.strip()]
+    shown_path = _shown_path()
+    shown = json.loads(shown_path.read_text(encoding="utf-8")) if shown_path.is_file() else {}
+    parts: list[str] = []
+    blind = sum(1 for r in results if r["blind"])
+    if blind > shown.get("blind", 0):
+        parts.append(
+            f"The closing-line reader could not read {blind} of my endings (the model did not answer); "
+            "those are NOT passes."
+        )
+    flagged = [r for r in results if r["stops"]]
+    for r in flagged[shown.get("flagged", 0) :]:
+        parts.append(
+            f'The reader flagged an ending of mine ({", ".join(r["yes"])}): "{r["ending"][:160]}". '
+            "It may be wrong; Dad and Aria judge it, not the reader."
+        )
+    unread = _unread()
+    if unread >= _BACKLOG:
+        parts.append(
+            f"{unread} of my endings are still unread (the reader is working in the background, or the model is down)."
+        )
+    shown_path.parent.mkdir(parents=True, exist_ok=True)
+    shown_path.write_text(json.dumps({"blind": blind, "flagged": len(flagged)}), encoding="utf-8")
+    return " ".join(parts)
+
+
 def summary() -> str:
     """The counts, with what could not be read first. A line with no result is shown as unread, never as passed."""
     queued = len([line for line in _lines(queue_path()) if line.strip()])
@@ -147,9 +249,20 @@ __all__ = [
     "QUESTIONS",
     "QueueShrank",
     "RunResult",
+    "drain",
     "enqueue",
     "queue_path",
+    "reader_lock_path",
     "results_path",
     "run_queue",
+    "spawn_reader",
     "summary",
+    "table_line",
 ]
+
+
+if __name__ == "__main__":
+    if "--run" in sys.argv:
+        from divineos.core.post_reader import ollama_ask
+
+        drain(ollama_ask)
