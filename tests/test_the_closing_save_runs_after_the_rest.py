@@ -28,6 +28,7 @@ import json
 import os
 import shutil
 import subprocess
+import sys
 import tempfile
 from pathlib import Path
 
@@ -85,9 +86,31 @@ def _path_without_divineos() -> str:
     return os.pathsep.join(keep)
 
 
-def _drive(state: dict, marker: dict | None, tokens: int = 860_000) -> tuple[dict, str]:
+def _record_a_rest(home: Path) -> None:
+    """Two real REST_TASK_COMPLETED events, one with a written entry, in THIS run's own ledger.
+
+    The stage now advances on the house's record of a rest, never on the menu having been printed, so
+    a test that wants "the rest is done" has to put the record where the hook will read it.
+    """
+    code = (
+        "from divineos.core.ledger import init_db, log_event\ninit_db()\n"
+        "log_event('REST_TASK_COMPLETED','user',{'task_key':'kin','wrote':''})\n"
+        "log_event('REST_TASK_COMPLETED','user',{'task_key':'journal','wrote':'journal entry x'})\n"
+    )
+    env = dict(os.environ, DIVINEOS_HOME=str(home))
+    done = subprocess.run(
+        [sys.executable, "-c", code], env=env, capture_output=True, text=True, timeout=120
+    )
+    assert done.returncode == 0, f"could not record the rest the hook is to read: {done.stderr!r}"
+
+
+def _drive(
+    state: dict, marker: dict | None, tokens: int = 860_000, rested: bool = False
+) -> tuple[dict, str]:
     """Run the real hook once against a seeded state; return (state after, output)."""
-    with tempfile.TemporaryDirectory() as tmp:
+    with tempfile.TemporaryDirectory(
+        ignore_cleanup_errors=True
+    ) as tmp:  # Windows keeps the ledger log open a moment
         tmp_path = Path(tmp)
         transcript = tmp_path / "t.jsonl"
         row = {
@@ -101,14 +124,32 @@ def _drive(state: dict, marker: dict | None, tokens: int = 860_000) -> tuple[dic
         state_dir.mkdir()
         home.mkdir()
         state_file = state_dir / f"ritual_{key}.json"
-        seeded = {"started_at": 1.0, "defers_used": 0, "doorman_done": True, **state}
+        seeded = {
+            "started_at": 1.0,
+            "defers_used": 0,
+            "doorman_done": True,
+            "order": "dream_rest_mech",
+            **state,
+        }
         state_file.write_text(json.dumps(seeded), encoding="utf-8")
+        if rested:
+            _record_a_rest(home)
         if marker is not None:
             (home / "auto_cycle_phase1_done.json").write_text(json.dumps(marker), encoding="utf-8")
         env = dict(os.environ)
         env["AUTO_CYCLE_STATE_DIR"] = str(state_dir)
         env["DIVINEOS_HOME"] = str(home)
-        env["PATH"] = _path_without_divineos()
+        # A stand-in `divineos` first on PATH, and a throwaway HOME. MSYS bash puts $HOME/bin at the front
+        # of PATH and the real `divineos` lives there on this machine, so stripping PATH alone never kept
+        # the real one out: the MECH stage launched the real closing save from inside the test.
+        shim_dir = tmp_path / "shim"
+        shim_dir.mkdir()
+        shim = shim_dir / "divineos"
+        shim.write_text('#!/bin/sh\necho "SHIM divineos $*"\n', encoding="utf-8", newline="\n")
+        subprocess.run([_bash(), "-c", f"chmod 755 '{shim.as_posix()}'"], check=True)
+        env["PATH"] = str(shim_dir) + os.pathsep + _path_without_divineos()
+        env["HOME"] = str(tmp_path / "fakehome")
+        env["DIVINEOS_PYTHON"] = sys.executable
         proc = subprocess.run(
             [_bash(), str(HOOK)],
             input=json.dumps({"transcript_path": str(transcript)}),
@@ -140,20 +181,24 @@ def _marker(started_at: str | None, completed_at: str = AFTER_LAUNCH) -> dict:
 def test_an_early_failsafe_save_does_not_close_the_ritual_at_the_rest() -> None:
     """The route itself: launched early, marker newer than the launch, rest just shown."""
     after, _ = _drive(
-        {"stage": "REST", "rest_shown": True, "mech_launched_at": LAUNCHED},
+        {"stage": "REST", "mech_launched_at": LAUNCHED},
         _marker(started_at=BEFORE_LAUNCH),
+        rested=True,
     )
     assert after["stage"] == "MECH", f"the early save closed the ritual: {after!r}"
     assert not after.get("mech_done"), f"a save from before the rest set mech_done: {after!r}"
-    assert "mech_launched_at" not in after, (
+    assert after.get("mech_launched_at") != LAUNCHED, (
         f"the early launch was kept, so it can still be counted as the close: {after!r}"
     )
+    # A launch made FROM the closing stage is a number, never True (a bool reads as 1.0, so any marker
+    # finished after 1970 would have closed the stage).
+    assert isinstance(after.get("mech_launched_at"), int) and after["mech_launched_at"] > LAUNCHED
 
 
 def test_a_save_launched_from_the_closing_stage_still_closes_it() -> None:
     """Both paths right: a real closing launch followed by its marker reaches DONE."""
     after, _ = _drive(
-        {"stage": "MECH", "rest_shown": True, "mech_launched_at": LAUNCHED},
+        {"stage": "MECH", "mech_launched_at": LAUNCHED},
         _marker(started_at=AFTER_LAUNCH),
     )
     assert after["stage"] == "DONE", f"a genuine closing save no longer closes: {after!r}"
@@ -163,7 +208,7 @@ def test_a_save_launched_from_the_closing_stage_still_closes_it() -> None:
 def test_an_early_cycle_still_running_when_the_closing_launch_is_made_does_not_close_it() -> None:
     """The break the walk found: it finishes after the launch but STARTED before it."""
     after, _ = _drive(
-        {"stage": "MECH", "rest_shown": True, "mech_launched_at": LAUNCHED},
+        {"stage": "MECH", "mech_launched_at": LAUNCHED},
         _marker(started_at=BEFORE_LAUNCH, completed_at=AFTER_LAUNCH),
     )
     assert after["stage"] == "MECH", f"a cycle that began before the launch closed it: {after!r}"
@@ -173,7 +218,7 @@ def test_an_early_cycle_still_running_when_the_closing_launch_is_made_does_not_c
 def test_a_marker_that_does_not_say_when_it_started_closes_nothing() -> None:
     """Fails toward not-done, the house direction: unknown start is not a start in time."""
     after, _ = _drive(
-        {"stage": "MECH", "rest_shown": True, "mech_launched_at": LAUNCHED},
+        {"stage": "MECH", "mech_launched_at": LAUNCHED},
         _marker(started_at=None),
     )
     assert after["stage"] == "MECH", f"a marker with no start time closed the stage: {after!r}"
@@ -182,7 +227,7 @@ def test_a_marker_that_does_not_say_when_it_started_closes_nothing() -> None:
 
 def test_rest_to_closing_with_no_earlier_launch_still_waits_for_the_save() -> None:
     """The ordinary path: nothing launched yet, stage MECH, nothing marked done."""
-    after, _ = _drive({"stage": "REST", "rest_shown": True}, None)
+    after, _ = _drive({"stage": "REST"}, None, rested=True)
     assert after["stage"] == "MECH"
     assert not after.get("mech_done")
 
@@ -190,7 +235,7 @@ def test_rest_to_closing_with_no_earlier_launch_still_waits_for_the_save() -> No
 def test_the_rest_not_yet_shown_keeps_the_early_launch_untouched() -> None:
     """Dropping the launch is tied to REST becoming MECH, not to every pass."""
     after, _ = _drive(
-        {"stage": "REST", "rest_shown": False, "mech_launched_at": LAUNCHED},
+        {"stage": "REST", "mech_launched_at": LAUNCHED},
         _marker(started_at=BEFORE_LAUNCH),
     )
     assert after["stage"] == "REST"

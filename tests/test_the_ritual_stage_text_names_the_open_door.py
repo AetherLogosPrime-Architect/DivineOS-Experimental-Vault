@@ -27,7 +27,14 @@ def test_dream_text_names_the_open_door() -> None:
     assert "stays blocked until the\nstage is DONE" in text
 
 
-def test_rest_text_says_nothing_is_owed() -> None:
-    text = _stage_text("REST")
-    assert "Nothing is owed" in text
-    assert "clears the next time" in text
+def test_rest_stage_hands_the_menu_and_says_what_advances_it() -> None:
+    """Replaces the old "Nothing is owed" pin (Dad 2026-11-11): that sentence was the bug.
+
+    The stage named rest and handed nothing. It now runs the real menu and says what moves it on.
+    """
+    src = HOOK.read_text(encoding="utf-8")
+    start = src.index("\n  REST)\n")
+    case = src[start : src.index("\n    ;;", start)]
+    assert "divineos rest menu" in case
+    assert "Nothing is owed" not in case
+    assert "two completions and a written" in case
