@@ -402,6 +402,22 @@ def main() -> int:
         print(f"[clock] could not read the time: {exc}", file=sys.stderr)
     sys.stdout.flush()
 
+    # The closing-line reader (core/closing_line_observer.py, walk-8df969fb1204): start a background read when
+    # endings are unread, then say what it found once. It reads off the reply path, never here, and it sits behind
+    # its own guard so a fault in it can never cost him his words. A failure is said in words on the table, since
+    # an empty line would read as a clean pass.
+    try:
+        from divineos.core import closing_line_observer
+
+        reader_line = closing_line_observer.table_text()
+        if reader_line:
+            print(reader_line)
+            print()
+    except Exception as exc:  # noqa: BLE001 -- said aloud, never silent
+        print(f"[closing-line reader] could not run: {type(exc).__name__}: {exc}")
+        print()
+    sys.stdout.flush()
+
     try:
         return _the_rest(payload)
     except Exception as exc:
