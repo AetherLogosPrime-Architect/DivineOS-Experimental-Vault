@@ -854,6 +854,7 @@ src/divineos/
     parked_work.py             Say, at a reply's end, when a change-set was just parked in a stash (what the old hook said).
     night_letter.py            The shared night letter to Dad is added to, never written whole.
     my_posts_since_his_last.py A count of my own posts since his last real message, put in front of me at the start of every turn.
+    closing_line_observer.py   Queue each reply ending at Stop, read it off the reply path, and keep the counts honest.
 
   analysis/
     _session_types.py          Session analysis type definitions
