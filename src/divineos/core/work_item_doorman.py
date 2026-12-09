@@ -342,7 +342,20 @@ def open_item(trigger: str, branch: str | None = None, session: str = "") -> str
                 json.dumps(sorted(dirty)) if dirty is not None else "",
             ),
         )
+    # The item's mark folder is made here, with the row, so the two stores agree from the first moment. The
+    # bind command needs the folder and nothing else created it, so the line this door prints for me to run
+    # ("work-item bind <id>") failed on every item the door opened (walk-4999f546ebaf, found 2026-12-09).
+    from divineos.core import station_marks
+
+    station_marks.open_item(item_id)
     return item_id
+
+
+def knows_item(item_id: str) -> bool:
+    """Whether this door's own record holds an item with that id, open or not."""
+    with _connect() as conn:
+        row = conn.execute("SELECT 1 FROM work_items WHERE item_id = ?", (item_id,)).fetchone()
+    return row is not None
 
 
 _NOT_A_LANDING = "auto-commit"

@@ -146,6 +146,15 @@ def register(cli: click.Group) -> None:
         if row is None:
             raise click.ClickException(f"there is no ask of his numbered {request_id}")
         try:
+            # An item the door holds but whose folder was never made (every one opened before the door began
+            # making it) gets its folder now. An id the door never held is never made into an item.
+            if not marks.opened(item_id):
+                if not doorman.knows_item(item_id):
+                    raise click.ClickException(
+                        f"the door has no record of a work item called {item_id}, so nothing was tied. "
+                        "`divineos work-item status` shows the one that is open."
+                    )
+                marks.open_item(item_id)
             current = marks.bound_request_of(item_id)
             if current is not None and current != request_id:
                 raise click.ClickException(
