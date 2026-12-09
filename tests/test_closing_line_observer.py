@@ -84,6 +84,18 @@ def test_the_run_refuses_when_the_queue_shrank_since_its_last_run():
         obs.run_queue(_ask(True))
 
 
+def test_the_observer_runs_first_so_a_busy_doorbell_cannot_drop_it():
+    """The first live proof queued one line in about four replies: a surface registered last is the first a busy
+    machine drops (the router's own note on RUN_FIRST). Third in line, behind the two checks whose silence costs
+    him most, and ahead of everything else."""
+    from divineos.core import hook_router
+
+    first = hook_router.RUN_FIRST["Stop"]
+    assert first[:2] == ("dads_room", "summary_room")
+    assert "closing_line_observer" in first
+    assert first.index("closing_line_observer") == 2
+
+
 def test_the_stop_surface_queues_the_reply_and_says_nothing(monkeypatch):
     from divineos.core import hook_surfaces as hs
 

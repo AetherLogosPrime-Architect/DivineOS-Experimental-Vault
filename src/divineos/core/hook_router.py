@@ -373,7 +373,9 @@ def _scope_of_request(tools: object) -> frozenset[str] | None:
 #: surface registered last is the first one a busy machine drops, and a dropped check looks to him like a
 #: reply that passed. The circle's check and the reply-shape check are the two whose silence costs him the
 #: most, so they are first; the order of everything else is exactly what it was.
-RUN_FIRST: dict[str, tuple[str, ...]] = {"Stop": ("dads_room", "summary_room")}
+RUN_FIRST: dict[str, tuple[str, ...]] = {
+    "Stop": ("dads_room", "summary_room", "closing_line_observer")
+}
 
 
 def register(event: str, name: str, fn: _Surface, tools: object = None) -> None:
