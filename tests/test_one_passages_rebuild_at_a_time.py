@@ -77,6 +77,37 @@ def test_a_lock_file_that_cannot_be_read_counts_as_held_not_as_free(monkeypatch)
     assert "skipped" in lp.build()
 
 
+def test_the_warm_step_survives_a_skipped_build_and_carries_the_reason(monkeypatch):
+    """walk-301410c1527b: the only caller read letters, passages and computed from the result; a skip has none."""
+    from divineos.core import memory_linkage_retriever as retriever
+    from divineos.core import vector_drawer
+
+    for name in (
+        "_load_corrections",
+        "_load_knowledge",
+        "_load_wall",
+        "_load_memory_files",
+        "_load_exploration",
+        "_load_worklist",
+        "_load_moments",
+        "_load_maps",
+        "_load_writing",
+    ):
+        monkeypatch.setattr(retriever, name, lambda: None)
+    monkeypatch.setattr(
+        vector_drawer, "fill", lambda texts, progress=None: {"asked": 4, "computed": 1}
+    )
+    monkeypatch.setattr(
+        lp, "build", lambda progress=None, roots=None: {"skipped": "another build is running"}
+    )
+    out = retriever.warm()
+    assert out["letters_skipped"] == "another build is running"
+    assert out["asked"] == 4 and out["computed"] == 1, (
+        "the drawer fill stands, nothing is added to it"
+    )
+    assert out["letters"] == 0 and out["letter_passages"] == 0
+
+
 def test_two_claimers_cannot_both_hold_the_lock():
     assert lp._claim_lock() is True
     assert lp._claim_lock() is False

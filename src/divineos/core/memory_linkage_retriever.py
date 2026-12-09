@@ -1867,6 +1867,14 @@ def warm(progress: Any = None) -> dict[str, int]:
     from divineos.core import letter_passages
 
     built = letter_passages.build(progress)
+    if "skipped" in built:
+        # Another build holds the lock (walk-301410c1527b). A skip is not a count: the drawer fill above stands,
+        # the letters lane is reported as not rebuilt by THIS call (zero here, with the reason beside it), and
+        # nothing reads keys a skipped build never produced.
+        out["letters"] = 0
+        out["letter_passages"] = 0
+        out["letters_skipped"] = built["skipped"]
+        return out
     out["letters"] = built["letters"]
     out["letter_passages"] = built["passages"]
     out["computed"] += built["computed"]
