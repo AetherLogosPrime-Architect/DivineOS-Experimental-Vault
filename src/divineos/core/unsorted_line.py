@@ -16,8 +16,6 @@ never look like zero.
 
 from __future__ import annotations
 
-from datetime import datetime, timezone
-
 from divineos.core import his_asks
 from divineos.core.paths import state_dir
 
@@ -30,16 +28,11 @@ def cutoff_path():
 
 
 def cutoff() -> str:
-    """The moment this line began for this seat. Written once, never moved."""
-    path = cutoff_path()
-    if path.is_file():
-        text = path.read_text(encoding="utf-8").strip()
-        if text:
-            return str(text)
-    stamp = datetime.now(timezone.utc).isoformat(timespec="milliseconds")
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(stamp, encoding="utf-8")
-    return stamp
+    """When new begins: the one file both seats and the sort lock read (his_asks.new_since).
+
+    This seat's own file, written the morning the line was built, becomes the shared value if no shared file
+    exists yet, so what the line has been counting stays counted and the line and the lock never disagree."""
+    return his_asks.new_since(legacy=cutoff_path())
 
 
 def _said(kept) -> str:

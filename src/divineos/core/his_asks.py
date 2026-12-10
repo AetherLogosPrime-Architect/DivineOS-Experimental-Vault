@@ -37,6 +37,7 @@ import os
 import sqlite3
 import time
 from dataclasses import dataclass
+from datetime import datetime, timezone
 from pathlib import Path
 
 from divineos.core.harness_envelopes import nothing_of_his
@@ -90,6 +91,36 @@ def his_asks_path() -> Path:
 
 def _real_path() -> Path:
     return Path.home() / ".divineos-shared" / "his" / "asks.db"
+
+
+def new_since(legacy: Path | None = None) -> str:
+    """When "new" begins for his messages, one file for both seats, beside the store where Dad can read and move it.
+
+    Written once, the first time anything asks, and never moved by code. The standing line (core/unsorted_line.py)
+    and the sort lock (core/sort_first.py) both read it, so they can never disagree about what counts as new
+    (walk-5525293fcb61, Lovelace; Aria's letter of 2026-12-09). When this seat's standing line already has its own
+    cutoff file, that value becomes the shared one, so what the line has been counting stays counted. Messages from
+    before it are outside the lock: the old pile is a separate sweep, never a lockout.
+    """
+    path = his_asks_path().parent / "cutoff.txt"
+    if os.environ.get("PYTEST_CURRENT_TEST") and path.resolve() == (
+        _real_path().parent / "cutoff.txt"
+    ):
+        raise HisAsksRefused(
+            "a test tried to write the real shared cutoff; point DIVINEOS_HIS_ASKS_DB at a temp file"
+        )
+    if path.is_file():
+        text = path.read_text(encoding="utf-8").strip()
+        if text:
+            return text
+    value = ""
+    if legacy is not None and legacy.is_file():
+        value = legacy.read_text(encoding="utf-8").strip()
+    if not value:
+        value = datetime.now(timezone.utc).isoformat(timespec="milliseconds")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(value, encoding="utf-8")
+    return value
 
 
 def _conn() -> sqlite3.Connection:

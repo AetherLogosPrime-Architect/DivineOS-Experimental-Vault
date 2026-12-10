@@ -23,6 +23,8 @@ AFTER2 = "2026-12-09T18:30:00.000+00:00"
 @pytest.fixture(autouse=True)
 def _own_state(tmp_path, monkeypatch):
     monkeypatch.setattr(ul, "state_dir", lambda name: tmp_path / name)
+    # The cutoff is one shared file beside the store, so the store must be a temp one (his_asks.new_since).
+    monkeypatch.setenv("DIVINEOS_HIS_ASKS_DB", str(tmp_path / "his" / "asks.db"))
 
 
 def _kept(seat, said_at, text="words"):
@@ -73,10 +75,11 @@ def test_a_store_that_cannot_be_read_says_so_and_is_never_empty():
     assert out and "could not" in out.lower()
 
 
-def test_the_cutoff_is_written_once_and_never_moves(monkeypatch):
+def test_the_cutoff_is_written_once_and_never_moves(tmp_path):
+    """It is now the one shared file beside the store (his_asks.new_since), not a file of this line's own."""
     first = ul.cutoff()
     assert ul.cutoff() == first
-    assert ul.cutoff_path().read_text(encoding="utf-8").strip() == first
+    assert (tmp_path / "his" / "cutoff.txt").read_text(encoding="utf-8").strip() == first
 
 
 def test_the_line_never_raises_on_a_broken_message_row():
