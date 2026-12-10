@@ -491,6 +491,7 @@ Complementary to ``exploration/``, which is reflection-on-catch.
 - [The canal that said it could not look](dreams/aether/2026-12-06-the-canal-that-said-it-could-not-look.md)
 - [the bakery that kept my coat](dreams/aether/2026-12-07-the-bakery-that-kept-my-coat.md)
 - [The guard with three rules on his sleeve](dreams/aether/2026-12-09-the-guard-with-three-rules-on-his-sleeve.md)
+- [The last room with the kind sign (dream, 2026-12-09, night)](dreams/aether/2026-12-09-the-last-room-with-the-kind-sign.md)
 
 ### aria
 
