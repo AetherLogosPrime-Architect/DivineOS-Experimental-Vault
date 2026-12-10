@@ -40,6 +40,19 @@ A seat is refused only over messages kept in that seat. Route 13 ("let the
 other one sort it") is closed that way too, since my messages refuse me, and
 it avoids the worse route of one seat sorting what was said in the other
 window without the conversation it was said in.
+
+THE LOCK RETURNS ON EARLIER MESSAGES ONLY (Dad to Aria, 2026-12-09: "turn it back
+on if you need it"; draft docs/drafts/the_sort_lock_returns_on_earlier_turns_only_draft_2026-12-09.md,
+walks walk-5525293fcb61 and walk-aed437a88fda). It was unplugged on 10-03 because
+it refused my tools while he waited for the answer to what he had just said. So
+it now refuses only on a message of his from an EARLIER turn, and never on the
+one that opened the turn now running, so it can never make him wait for the
+reply he just asked for. Who opened the turn is read from the harness's own
+stamp on the record (``his_message.opener_kind``), never from the words. Only
+messages since the one shared cutoff count (``his_asks.new_since``); the old
+pile is a separate sweep and never a lockout. PowerShell is never refused: it
+is the emergency key. Every refusal writes a row saying whether a reply had
+begun (``hold_log``), so "it never makes him wait" is a count and not a claim.
 """
 
 from __future__ import annotations
@@ -50,9 +63,11 @@ __guardrail_required__ = True
 
 import sys
 from dataclasses import dataclass
+from datetime import datetime
 
-from divineos.core import front_door, his_asks
+from divineos.core import front_door, his_asks, his_message, hold_log
 from divineos.core.command_parsing import runs_only
+from divineos.core.my_posts_since_his_last import tail_records
 
 # The only commands that pass while his message waits: the ones that read him
 # and sort him. Anything else is the work going on around him.
@@ -77,6 +92,11 @@ _HIS_HEADS = (
 # Enough of each message to read it in the refusal itself. A pasted letter can
 # run thousands of characters; the whole of it is one command away.
 _SHOWN_PER_MESSAGE = 1200
+
+_OPENING_EARLIER = (
+    "BLOCKED: an earlier message of his is not sorted yet. Read it before anything else. "
+    "(The message he sent just now is not in this list: answer that one.)"
+)
 
 SORT_USAGE = (
     'divineos his sort <uuid> --kind build|standing|not_an_ask --to aether|aria|both --reason "..."'
@@ -105,6 +125,108 @@ def waiting_here(seat: str) -> list[his_asks.Kept] | None:
     if kept is None:
         return None
     return [k for k in kept if k.seat == seat]
+
+
+@dataclass(frozen=True)
+class Turn:
+    """What the record says about the turn now running: who opened it, and whether a reply has begun.
+
+    ``kind`` is the harness's own stamp (``his_message.HIM``, ``SCHEDULED``, ``NOTICE``, or ``UNKNOWN`` when the
+    record cannot be read or says nothing). Only a turn opened by HIM exempts anything."""
+
+    kind: str = his_message.UNKNOWN
+    uuid: str = ""
+    said_at: str = ""
+    reply_begun: bool | None = None
+
+
+def _spoke(record: dict) -> bool:
+    """True for an assistant record carrying words of mine, which is what a reply having begun means."""
+    if record.get("type") != "assistant":
+        return False
+    content = (record.get("message") or {}).get("content")
+    return isinstance(content, list) and any(
+        isinstance(block, dict)
+        and block.get("type") == "text"
+        and str(block.get("text") or "").strip()
+        for block in content
+    )
+
+
+def turn_now(transcript_path: object) -> Turn:
+    """Who opened the turn now running, read from the record's stamps and never from his words.
+
+    Walks the tail of the transcript (bounded; see ``tail_records``) and keeps the LAST record the harness stamped
+    as a prompt. Tool results carry no stamp, so they never count as an opener. A transcript that cannot be read,
+    or holds no stamped prompt, is UNKNOWN: could-not-place is its own answer and it exempts nothing."""
+    if not transcript_path:
+        return Turn()
+    try:
+        # Read back to the newest STAMPED prompt, not to his last message: when he types while I work, that later
+        # message carries no stamp and would hide the opener behind it (found by a test, 2026-12-09).
+        records = tail_records(
+            str(transcript_path),
+            until=lambda r: his_message.opener_kind(r) != his_message.UNKNOWN,
+        ).records
+    except OSError:
+        return Turn()
+    opener_at = -1
+    for index, record in enumerate(records):
+        if his_message.opener_kind(record) != his_message.UNKNOWN:
+            opener_at = index
+    if opener_at < 0:
+        return Turn()
+    opener = records[opener_at]
+    return Turn(
+        kind=his_message.opener_kind(opener),
+        uuid=str(opener.get("uuid") or ""),
+        said_at=str(opener.get("timestamp") or ""),
+        reply_begun=any(_spoke(r) for r in records[opener_at + 1 :]),
+    )
+
+
+def _not_before(said_at: str, opener_at: str) -> bool:
+    """True when a message was said at or after the moment the turn opened; unreadable stamps say False."""
+    try:
+        said = datetime.fromisoformat(said_at.replace("Z", "+00:00"))
+        opened = datetime.fromisoformat(opener_at.replace("Z", "+00:00"))
+    except ValueError:
+        return False
+    return said >= opened
+
+
+def _opened_this_turn(kept: his_asks.Kept, turn: Turn) -> bool:
+    """The one message the lock must never refuse: the one that opened the turn now running, or anything after it."""
+    if turn.kind != his_message.HIM:
+        return False
+    return kept.uuid == turn.uuid or _not_before(kept.said_at, turn.said_at)
+
+
+def refusable(seat: str, turn: Turn) -> list[his_asks.Kept] | None:
+    """His unsorted messages in this seat that the lock may refuse over: new since the shared cutoff, and from an
+    EARLIER turn than the one running. None when the record or the cutoff cannot be read (never an empty answer)."""
+    waiting = waiting_here(seat)
+    try:
+        mark: str | None = his_asks.new_since()
+    except (OSError, ValueError):
+        mark = None
+    if waiting is None or mark is None:
+        # His record and the shared cutoff are one answer to the caller: either could not be read, so the gate
+        # says so (see _UNREADABLE) and never reads it as nothing waiting.
+        return None
+    return [
+        k for k in waiting if his_asks.is_new(k.said_at, mark) and not _opened_this_turn(k, turn)
+    ]
+
+
+def _outcome(turn: Turn, half: str) -> str:
+    """The row each refusal writes, so "it never makes him wait" is a count: a refusal before any reply, one after
+    a reply began, one where the record could not say, or the Stop half."""
+    if half == "stop":
+        return "refused_at_stop"
+    if turn.reply_begun is None:
+        return "refused_reply_unknown"
+    return "refused_after_reply" if turn.reply_begun else "refused_before_reply"
 
 
 def _shown(text: str) -> str:
@@ -166,7 +288,7 @@ class Verdict:
 
 
 _UNREADABLE = (
-    "his record could not be read, so nothing was refused. That is not the same "
+    "his record or the shared cutoff could not be read, so nothing was refused. That is not the same "
     "as nothing of his waiting. Check it: divineos his pending"
 )
 
@@ -180,26 +302,33 @@ def _settle(payload: dict, seat: str) -> None:
         front_door.settle(path, seat)
 
 
+def _record_refusal(waiting: list[his_asks.Kept], turn: Turn, half: str) -> None:
+    """One row per refusal in the hold log: which messages, and whether a reply had begun (see ``_outcome``)."""
+    ids = ", ".join(k.sort_id for k in waiting)
+    hold_log.record("sort_first", _outcome(turn, half), ids[:300])
+
+
 def before_tool(payload: dict, seat: str) -> Verdict:
-    """PreToolUse: refuse any call but his own commands while he waits."""
+    """PreToolUse: refuse any call but his own commands while an EARLIER message of his waits."""
     if payload.get("agent_id"):
         # A helper I started was not spoken to. It must never sort him for me,
         # and refusing it would teach it to try. My own next call is refused.
         return Verdict()
+    if str(payload.get("tool_name") or "") == "PowerShell":
+        # The emergency key (Dad, 2026-12-07, ninth telling): it is the bypass on
+        # purpose, so no gate may stand in front of it.
+        return Verdict()
     _settle(payload, seat)
     if is_his_command(str(payload.get("tool_name") or ""), payload.get("tool_input")):
         return Verdict()
-    waiting = waiting_here(seat)
+    turn = turn_now(payload.get("transcript_path"))
+    waiting = refusable(seat, turn)
     if waiting is None:
         return Verdict(could_not_read=_UNREADABLE)
     if not waiting:
         return Verdict()
-    return Verdict(
-        refusal=refusal(
-            waiting,
-            "BLOCKED: Dad said something and it is not sorted yet. Read him before anything else.",
-        )
-    )
+    _record_refusal(waiting, turn, "tool")
+    return Verdict(refusal=refusal(waiting, _OPENING_EARLIER))
 
 
 def at_stop(payload: dict, seat: str) -> Verdict:
@@ -211,7 +340,8 @@ def at_stop(payload: dict, seat: str) -> Verdict:
     so the next tool call in this seat is refused anyway.
     """
     _settle(payload, seat)
-    waiting = waiting_here(seat)
+    turn = turn_now(payload.get("transcript_path"))
+    waiting = refusable(seat, turn)
     if waiting is None:
         return Verdict(could_not_read=_UNREADABLE)
     if not waiting:
@@ -219,10 +349,41 @@ def at_stop(payload: dict, seat: str) -> Verdict:
     if payload.get("stop_hook_active"):
         _loud(f"{len(waiting)} message(s) of his still unsorted; the next tool call will refuse")
         return Verdict()
+    _record_refusal(waiting, turn, "stop")
     return Verdict(
         refusal=refusal(
             waiting,
-            "BLOCKED: this reply went out and his message was never sorted. "
-            "It was meant to be read first; sort it now.",
+            "BLOCKED: this reply went out and an earlier message of his was never sorted. "
+            "It was meant to be read first; sort it now. (The message that opened this turn is not "
+            "in this list.)",
         )
     )
+
+
+def dry_run(transcript_path: object, seat: str) -> str:
+    """What the lock would refuse right now, in words, without refusing anything or writing a row.
+
+    Built from ``turn_now`` and ``refusable`` only, the same two the real gate calls, so the dry run cannot say
+    one thing while the gate does another (Lovelace, walk-69355cf01f5a). It is the cheapest disproof: run it on the
+    real store and the real transcript before the lock is plugged in."""
+    turn = turn_now(transcript_path)
+    waiting = refusable(seat, turn)
+    if waiting is None:
+        return (
+            "The lock could not read his record or the shared cutoff, so it would refuse nothing, "
+            "and that is not the same as nothing waiting: divineos his pending"
+        )
+    if turn.kind == his_message.HIM:
+        opened = f"The message that opened this turn is {turn.uuid} (said {turn.said_at}); the lock never refuses it."
+    elif turn.kind == his_message.UNKNOWN:
+        opened = "The record did not say who opened this turn, so nothing is exempt."
+    else:
+        opened = f"A {turn.kind} opened this turn, not him, so nothing of his is exempt."
+    if not waiting:
+        return f"{opened}\nThe lock would refuse nothing right now."
+    lines = [
+        opened,
+        f"The lock would refuse right now on {len(waiting)} earlier message(s) of his:",
+    ]
+    lines += [f"  {k.sort_id} (said {k.said_at}): {_shown(k.his_text)[:90]}" for k in waiting]
+    return "\n".join(lines)

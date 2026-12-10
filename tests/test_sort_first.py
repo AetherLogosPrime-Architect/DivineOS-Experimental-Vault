@@ -27,6 +27,12 @@ HIS = "make it so you read what i say before you do anything else"
 def temp_store(monkeypatch, tmp_path):
     db = tmp_path / "shared" / "his" / "asks.db"
     monkeypatch.setenv("DIVINEOS_HIS_ASKS_DB", str(db))
+    # These tests file messages dated 2026-09-24 and check what the lock does about them. The lock now refuses
+    # only messages since one shared cutoff (his_asks.new_since), so this file sets that cutoff far back to keep
+    # testing what it was written for. The cutoff rule itself is pinned in
+    # tests/test_the_sort_lock_returns_on_earlier_turns_only.py.
+    db.parent.mkdir(parents=True, exist_ok=True)
+    (db.parent / "cutoff.txt").write_text("2000-01-01T00:00:00.000Z", encoding="utf-8")
     return db
 
 
@@ -164,12 +170,21 @@ def test_an_unreadable_record_is_said_out_loud_and_never_read_as_clear(monkeypat
 def _his_turn_record(text, uuid):
     rec = copy.deepcopy(REAL_TURN_RECORD)
     rec.update(promptId="p-live", uuid=uuid, timestamp="2099-01-01T00:00:00.000Z")
+    # The captured record is from September and carries the older stamp (origin.kind). Every human prompt in a real
+    # transcript read on 2026-12-09 (8 of 8) carries the current stamp the lock reads, turnOrigin, so the record is
+    # given it here. A record with only the older stamp is UNKNOWN to the lock and exempts nothing; the refusal row
+    # says refused_reply_unknown, so if the harness ever went back to it the log would show it.
+    rec["turnOrigin"] = "human"
     rec["message"]["content"] = text
     return rec
 
 
 def test_it_files_his_message_itself_before_checking(tmp_path):
-    """Hooks on one event run side by side: the front door's settle may not have run."""
+    """Hooks on one event run side by side: the front door's settle may not have run.
+
+    Changed 2026-12-09 with the lock's return: this message opened the turn, so the lock never refuses it. What
+    this test still pins is the settle: the gate files his message itself, so it is found and kept (and would be
+    refused on a later turn) even when the front door's own hook had not run."""
     fd.keep({"prompt_id": "p-live", "prompt": HIS}, SEAT)
     transcript = tmp_path / "t.jsonl"
     transcript.write_text(json.dumps(_his_turn_record(HIS, "u-live")) + "\n", encoding="utf-8")
@@ -177,7 +192,9 @@ def test_it_files_his_message_itself_before_checking(tmp_path):
         {"tool_name": "Bash", "tool_input": {"command": "ls"}, "transcript_path": str(transcript)},
         SEAT,
     )
-    assert verdict.refusal and "u-live" in verdict.refusal
+    assert verdict.refusal is None
+    kept = ha.pending()
+    assert kept is not None and any(k.uuid == "u-live" for k in kept)
 
 
 # ------------------------------------------------------------ the Stop backstop

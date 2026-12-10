@@ -123,6 +123,15 @@ def new_since(legacy: Path | None = None) -> str:
     return value
 
 
+def is_new(said_at: str, mark: str) -> bool:
+    """True when a message said at ``said_at`` counts as new against the shared cutoff ``mark``.
+
+    The one definition: the standing line counts with it and the sort lock refuses with it, so the two can never
+    disagree about what new means. Both are ISO stamps from the same store; an empty stamp is never new, because a
+    message with no time on it cannot be placed after anything."""
+    return bool(said_at) and said_at >= mark
+
+
 def _conn() -> sqlite3.Connection:
     path = his_asks_path()
     if os.environ.get("PYTEST_CURRENT_TEST") and path.resolve() == _real_path().resolve():

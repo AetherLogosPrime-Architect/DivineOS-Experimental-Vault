@@ -325,3 +325,106 @@ def test_the_dry_run_names_what_the_lock_would_refuse_right_now(tmp_path):
     )
     text = sort_first.dry_run(path, "aether")
     assert "u0" in text and "would refuse" in text and "u1" in text and "this turn" in text
+
+
+# ---- tests the second walk (walk-69355cf01f5a) asked for, shaped like the real transcript file ----
+# Read 2026-12-09: tool results are user records with NO stamp; only prompts carry turnOrigin.
+
+
+def _tool_result():
+    return {
+        "type": "user",
+        "uuid": "tr",
+        "timestamp": T2,
+        "message": {"role": "user", "content": [{"type": "tool_result", "content": "ok"}]},
+    }
+
+
+def _later_unstamped_message(uuid, text, when):
+    """A message of his that arrives mid-turn: a user record carrying no turnOrigin."""
+    return {
+        "type": "user",
+        "uuid": uuid,
+        "timestamp": when,
+        "message": {"role": "user", "content": text},
+    }
+
+
+def _unmatched(text, when, seat="aether"):
+    """A kept message whose record the door never found: its sort id is a candidate id, not a transcript uuid."""
+    cid = ha.mint_candidate_id("p", text, when + "never")
+    ha.file_candidate(cid, "p", text, when, seat)
+    assert ha.give_up(cid, "the door never found his record for these words") == ha.UNMATCHED
+    return cid
+
+
+def test_tool_results_between_the_opener_and_now_do_not_move_the_opener(tmp_path):
+    _kept("c0", "the thing I said before", "u0", T1)
+    _kept("c1", "the thing I say now", "u1", T2)
+    records = [
+        _his("u0", "the thing I said before", T1),
+        _reply(),
+        _his("u1", "the thing I say now", T2),
+    ]
+    records += [_tool_call(), _tool_result(), _tool_call(), _tool_result(), _reply("working")]
+    verdict = sort_first.before_tool(_bash(_transcript(tmp_path, records)), "aether")
+    assert verdict.refusal is not None
+    assert "u0" in verdict.refusal and "u1" not in verdict.refusal
+
+
+def test_a_later_unstamped_message_in_the_same_turn_is_not_refused(tmp_path):
+    """He types again while I work: that message belongs to this turn, so the clock clause keeps it exempt."""
+    _kept("c1", "the thing I say now", "u1", T1)
+    _kept("c2", "and one more thing", "u2", T3)
+    records = [
+        _his("u1", "the thing I say now", T1),
+        _tool_call(),
+        _tool_result(),
+        _later_unstamped_message("u2", "and one more thing", T3),
+    ]
+    verdict = sort_first.before_tool(_bash(_transcript(tmp_path, records)), "aether")
+    assert verdict.refusal is None and verdict.could_not_read is None
+
+
+def test_a_kept_message_the_door_never_matched_that_opened_the_turn_is_exempt_by_its_clock(
+    tmp_path,
+):
+    cid = _unmatched("the thing I say now", T2)
+    records = [_his("some-record-uuid", "the thing I say now", T2), _tool_call()]
+    verdict = sort_first.before_tool(_bash(_transcript(tmp_path, records)), "aether")
+    assert verdict.refusal is None, (
+        f"the unmatched message {cid} opened this turn and must not refuse"
+    )
+
+
+def test_a_kept_message_with_a_stamp_that_will_not_parse_refuses_and_leaves_a_row(tmp_path):
+    """Said aloud, never silent: an unplaceable stamp cannot be proven to be this turn's, so it refuses and is counted."""
+    bad = "2026-12-09T25:99:99Z"
+    _unmatched("a message with a broken clock", bad)
+    records = [_his("u1", "the thing I say now", T2), _tool_call()]
+    verdict = sort_first.before_tool(_bash(_transcript(tmp_path, records)), "aether")
+    assert verdict.refusal is not None
+    rows = [r for r in hold_log.read_all() if r["hold"] == "sort_first"]
+    assert rows and rows[-1]["outcome"] == "refused_before_reply"
+
+
+def test_a_refusal_when_no_opener_can_be_placed_writes_its_own_outcome(tmp_path):
+    _kept("c1", "the thing I said", "u1", T1)
+    records = [_tool_call(), _tool_result()]
+    sort_first.before_tool(_bash(_transcript(tmp_path, records)), "aether")
+    rows = [r for r in hold_log.read_all() if r["hold"] == "sort_first"]
+    assert rows[-1]["outcome"] == "refused_reply_unknown"
+
+
+def test_the_stop_half_writes_its_own_outcome(tmp_path):
+    _kept("c0", "the thing I said before", "u0", T1)
+    _kept("c1", "the thing I say now", "u1", T2)
+    records = [
+        _his("u0", "the thing I said before", T1),
+        _reply(),
+        _his("u1", "the thing I say now", T2),
+        _reply(),
+    ]
+    sort_first.at_stop({"transcript_path": _transcript(tmp_path, records)}, "aether")
+    rows = [r for r in hold_log.read_all() if r["hold"] == "sort_first"]
+    assert rows[-1]["outcome"] == "refused_at_stop"

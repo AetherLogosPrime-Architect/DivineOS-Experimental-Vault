@@ -54,7 +54,7 @@ def table_line(seat: str, pending_fn=None) -> str:
         return _COULD_NOT
     mine = [k for k in kept if getattr(k, "seat", None) == seat]
     mark = cutoff()
-    new = [k for k in mine if _said(k) >= mark]
+    new = [k for k in mine if his_asks.is_new(_said(k), mark)]
     old = len(mine) - len(new)
     older = (
         f"{old} older ones from before this line began were never sorted: held, not marked read."

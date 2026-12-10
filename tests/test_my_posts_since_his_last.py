@@ -124,6 +124,33 @@ def test_reading_the_end_finds_his_message_without_reading_the_whole_file(tmp_pa
     )  # his message and my one circle, nothing older read into the answer
 
 
+def test_until_names_a_different_place_to_stop_and_the_default_is_unchanged(tmp_path):
+    """The sort lock stops at the newest record the harness STAMPED as a prompt, which can sit before a later
+    unstamped message of his; the default still stops at his last real message (walk-93d9c9dfb377)."""
+    stamped = {
+        **_his("the message that opened the turn", "2026-12-08T10:00:00Z", "u1"),
+        "turnOrigin": "human",
+    }
+    later = _his("typed while I was working", "2026-12-08T10:05:00Z", "u2")  # no stamp
+    records = [
+        _his("an old message", "2026-12-08T08:00:00Z", "u0"),
+        stamped,
+        _mine("on it", "2026-12-08T10:02:00Z", "a1"),
+        later,
+    ]
+    path = _write(tmp_path / "t.jsonl", records)
+    # The default stops at his last real message, which is the later unstamped one.
+    default = mine.tail_records(path)
+    assert [r["uuid"] for r in default.records] == ["u2"]
+    # Told to stop at a stamped prompt, it reads back past the unstamped message and finds the opener.
+    stamped_only = mine.tail_records(path, until=lambda r: r.get("turnOrigin") is not None)
+    assert stamped_only.found_his_message
+    assert [r["uuid"] for r in stamped_only.records] == ["u1", "a1", "u2"]
+    # When nothing matches, the whole file is read and it says so, never "found".
+    none = mine.tail_records(path, until=lambda r: False)
+    assert not none.found_his_message and none.reached_start_of_file
+
+
 def test_three_different_absences_say_three_different_things(tmp_path):
     # 1. the whole file read, none of his: "no message of his found"
     only_mine = _write(tmp_path / "a.jsonl", [_mine(CIRCLE, "2026-12-08T10:05:00Z", "a1")])

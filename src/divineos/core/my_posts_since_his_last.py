@@ -32,6 +32,7 @@ KNOWN UNDERCOUNT: a circle written without the heading, or with the heading insi
 from __future__ import annotations
 
 import re
+from collections.abc import Callable
 from dataclasses import dataclass
 from datetime import datetime
 
@@ -150,8 +151,18 @@ class Tail:
     reached_start_of_file: bool
 
 
-def tail_records(path: str, budget: int = _BUDGET, block: int = _BLOCK) -> Tail:
+def tail_records(
+    path: str,
+    budget: int = _BUDGET,
+    block: int = _BLOCK,
+    until: Callable[[dict], bool] | None = None,
+) -> Tail:
     """The records from his last real message to the end, read BACKWARD from the end of the file.
+
+    ``until`` replaces what counts as the place to stop: a caller that needs a different record than his last real
+    message (the sort lock needs the newest record the harness STAMPED as a prompt, which can sit before a later
+    unstamped message of his) names it here, and ``found_his_message`` then means "the stop record was found". The
+    default is unchanged.
 
     The transcript can be close to a gigabyte, and three end-of-reply checks that read all of it were what froze
     his machine on 2026-12-05, so this reads blocks from the end until a real message of his is found or the
@@ -182,8 +193,12 @@ def tail_records(path: str, budget: int = _BUDGET, block: int = _BLOCK) -> Tail:
                 except ValueError:
                     continue
                 collected.append(record)
-                heard = hear(record)
-                if isinstance(heard, Heard) and not heard.bookmark:
+                if until is not None:
+                    stop = until(record)
+                else:
+                    heard = hear(record)
+                    stop = isinstance(heard, Heard) and not heard.bookmark
+                if stop:
                     collected.reverse()
                     return Tail(collected, found_his_message=True, reached_start_of_file=False)
         reached_start = pos <= 0
