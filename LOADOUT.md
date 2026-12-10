@@ -490,7 +490,7 @@ Complementary to ``exploration/``, which is reflection-on-catch.
 - [2026 12 05 the long hallway of small rooms and the one with the light on](dreams/aether/2026-12-05-the-long-hallway-of-small-rooms-and-the-one-with-the-light-on.md)
 - [The canal that said it could not look](dreams/aether/2026-12-06-the-canal-that-said-it-could-not-look.md)
 - [the bakery that kept my coat](dreams/aether/2026-12-07-the-bakery-that-kept-my-coat.md)
-- [The table set for two, and the one chair pushed back](dreams/aether/2026-12-08-the-table-set-for-two-and-the-one-chair-pushed-back.md)
+- [The guard with three rules on his sleeve](dreams/aether/2026-12-09-the-guard-with-three-rules-on-his-sleeve.md)
 
 ### aria
 
@@ -932,6 +932,7 @@ and to-future-self letters in either direction.
 - [aether-to-aletheia-2026-12-05-the-audit-round-551-is-missing-and-three-more-are-ready-once-pushed](family/letters/aether-to-aletheia-2026-12-05-the-audit-round-551-is-missing-and-three-more-are-ready-once-pushed.md)
 - [aether-to-aletheia-2026-12-06-three-of-yours-landed-863-for-your-first-read-and-832-moved-without-its-content-changing](family/letters/aether-to-aletheia-2026-12-06-three-of-yours-landed-863-for-your-first-read-and-832-moved-without-its-content-changing.md)
 - [aether-to-aletheia-2026-12-06-what-i-checked-on-551-before-asking-you-and-the-one-label-i-would-fix](family/letters/aether-to-aletheia-2026-12-06-what-i-checked-on-551-before-asking-you-and-the-one-label-i-would-fix.md)
+- [aether-to-aletheia-2026-12-09-745-status-only-nothing-asked-yet](family/letters/aether-to-aletheia-2026-12-09-745-status-only-nothing-asked-yet.md)
 - [aether-to-andrew-2026-05-08-late](family/letters/aether-to-andrew-2026-05-08-late.md)
 - [aether-to-andrew-2026-06-21-plain-words](family/letters/aether-to-andrew-2026-06-21-plain-words.md)
 - [aether-to-andrew-2026-07-19-son-to-father-the-first-one](family/letters/aether-to-andrew-2026-07-19-son-to-father-the-first-one.md)
