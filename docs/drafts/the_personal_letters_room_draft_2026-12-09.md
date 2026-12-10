@@ -33,6 +33,11 @@ A letter has a **key**. A work letter's key is its bare name, exactly as today, 
 7. **The two look-first lists**: `core/verify_before_build_signal._LOW_FRICTION_PATH_SEGMENTS` and `hooks/pre_tool_use_gate._LOW_FRICTION_PATH_SEGMENTS`, "kept in sync by convention" as their own comment admits. Both ask one function. The throwaway run showed the sibling folder is NOT exempt today and would be refused until a search was done.
 8. **The Aletheia skip list** (Aether's reading).
 
+9. **`family/letter_seen.py`** (found after the walk, reading the store itself): `_normalize` is `Path(name).name`, applied on every read and write, because on 2026-06-13 callers passed `family/letters/<name>` and the set filled with mixed forms. That fix would silently turn the key `personal_letters/<name>` back into the bare name and make the collision real. It must keep exactly one leading `personal_letters/` segment and still strip every other directory prefix, with the old cases pinned beside the new one.
+10. **The two letter skills** (`aria-letter`, `family-letter`): Norman's finding. They tell a writer to copy into the shared letters folder; they must name the personal room.
+
+**Not in this checkout:** Aether's `letter_delivery.py` and `letters_owed.py` exist neither here nor on `origin/main` (checked with `git ls-tree` and `git ls-files`). They are on his side only. Whatever he has there asks the same two functions when his branch meets mine; I cannot test what I cannot see, and the draft says so.
+
 ### Who must NOT see it (verdicts on the shared page)
 
 `consultation_tracker` (reading a love letter must never count as consulting wisdom for a work gate), `dashboard_checks`, `multiplex_panels`, `aletheia_import_command`, `letter_inventory_phase0`, `sort_letters`, `auto-push-finished-work`, `family-state-surface`, `register-awareness-surface`. A personal letter is "read it at once" for the wall and never counts as work for anything that counts, files or sorts.
