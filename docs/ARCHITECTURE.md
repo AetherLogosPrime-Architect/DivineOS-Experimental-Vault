@@ -850,6 +850,7 @@ src/divineos/
     memory_link_record.py      The memory link writes down what it actually brought, at the moment it brings it.
     closing_line_observer.py   Queue each reply ending at Stop, read it off the reply path, and keep the counts honest.
     my_posts_since_his_last.py A count of my own posts since his last real message, put in front of me at the start of every turn.
+    unsorted_line.py           The standing line: how many of his kept messages I have not sorted. Never refuses, never claims a...
 
   analysis/
     _session_types.py          Session analysis type definitions
