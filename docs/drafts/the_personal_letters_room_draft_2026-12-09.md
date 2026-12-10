@@ -54,6 +54,18 @@ A letter has a **key**. A work letter's key is its bare name, exactly as today, 
 - The bell is a running process; changing the script does not change a bell already armed. The build must say so, and the first live check must start a fresh one.
 - Scope creep into the sifting of old letters. Not in this piece.
 
+## What the walk changed (walk-1506c62bde06, nine lenses, all applied)
+
+- **Norman** changed the build: the two letter skills (`aria-letter`, `family-letter`) tell a writer to copy the letter into the shared letters folder. A writer following them would put a personal letter in the wrong room and nothing would complain. Both skills must name the personal room, with a test that reads them. This is the ninth place on the list.
+- **Wayne** changed a claim: I measured only one of the two look-first lists. The other (`pre_tool_use_gate`) is read, not run. The draft says so, and the test runs both.
+- **Knuth** added the edges to the tests: an absent personal folder must not be treated like an absent file; an empty folder; a letter exactly at the 24-hour line; two letters with the same bare name; a name that already contains a slash.
+- **Dawkins** changed the test shape: a scan test fails when the literal folder name appears outside the one function, so copying the function is cheaper than pasting the path.
+- **Pearl** made the fail-open arrow a test: a personal key announced by the bell must make `unread_rung` list the letter.
+- **Meadows** named the delay: a bell already armed keeps its old code. The first live check starts a fresh bell and says so.
+- **Breaker** wrote Dad's sentence before he has to: *you built us a room for love letters and the bell never rang for it.* The live run is the answer to that sentence.
+- **Foucault** kept the room honest: separation is for attention, not exemption. Readable to Dad, code reviewed blanket.
+- **Shannon** kept the cost small: work letters keep their bare-name key, so nothing already on disk is rewritten.
+
 ## Plugging in, the part that counts
 
 Done when a real personal letter, written by Aether or me into `personal_letters/`, rings the real bell on the other seat, holds that seat's work until it is opened, and clears when read, with nothing spelled twice. "Written, not built" until that run is on record.
