@@ -123,13 +123,32 @@ def new_since(legacy: Path | None = None) -> str:
     return value
 
 
+def stamp_time(stamp: str) -> datetime | None:
+    """An ISO stamp read as a moment in UTC, or None when it will not parse.
+
+    The one reader of a stamp: the standing line, the sort lock's cutoff and its opener check all compare through it.
+    A stamp with no zone is read as UTC, which is how the store writes them. Comparing the stamps as TEXT is wrong
+    here (Aria, 2026-12-10): "...00Z" sorts after "...00.382+00:00" as text and is earlier in time."""
+    try:
+        moment = datetime.fromisoformat(str(stamp).replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    return moment if moment.tzinfo is not None else moment.replace(tzinfo=timezone.utc)
+
+
 def is_new(said_at: str, mark: str) -> bool:
     """True when a message said at ``said_at`` counts as new against the shared cutoff ``mark``.
 
     The one definition: the standing line counts with it and the sort lock refuses with it, so the two can never
-    disagree about what new means. Both are ISO stamps from the same store; an empty stamp is never new, because a
-    message with no time on it cannot be placed after anything."""
-    return bool(said_at) and said_at >= mark
+    disagree about what new means. An empty stamp is never new, because a message with no time on it cannot be
+    placed after anything. A stamp that will not parse counts as NEW: it cannot be proven old, so it is shown and
+    counted and never silently skipped."""
+    if not said_at:
+        return False
+    said, since = stamp_time(said_at), stamp_time(mark)
+    if said is None or since is None:
+        return True
+    return said >= since
 
 
 def _conn() -> sqlite3.Connection:

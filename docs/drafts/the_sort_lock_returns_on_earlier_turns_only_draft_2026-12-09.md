@@ -26,6 +26,19 @@ The door keeps every word he says. Nothing makes me sort it, so the pile only gr
 3. **A dry run on the real store comes before plugging in** (Feynman): a command that prints which messages the lock would refuse right now, and why, so the first live refusal is never a surprise. The cutoff file is named for the store, beside it in the shared folder, so the standing line, the lock and a later sweep can all read it (Lovelace).
 Invariant, one sentence (Dijkstra): a refusal never lands on the message that opened the current turn, and every other unsorted message of his since the cutoff in that seat refuses. Proven by test on four turn shapes: opened by him, opened by a machine, two quick messages of his, and nothing unsorted.
 
+## What Aria's cold read changed (2026-12-10, of commit 0b1ad8a03; she ran two read-only probes on her real transcript)
+**A notice that lands in the middle of my answer is not a new turn.** The walk's rule above says a turn opened by a machine exempts nothing. Built as written, `turn_now` kept the LAST stamped prompt, and a notice is stamped as a prompt too. On her record, in the last 24 MB: 62 stamped prompts, 40 his and 22 machine; of 39 of his messages (not counting the newest), 12 were followed by a machine stamp before his next message, about 31 percent. One real run: his message at 03:42:19, a notice at 03:46:21, his next at 03:56:58. For those four minutes the lock would have called the opener a notice and listed his 03:42 message, the one I was answering. That is the 10-03 failure reached by another door.
+
+I missed it because I tested the side I built for: a machine-opened turn AFTER my reply, never a notice BEFORE it (the October note "look at what it lets through" names this shape).
+
+**The amended rule, in one sentence:** his newest stamped message is the opener unless a machine stamp came after words of mine; a notice that lands before any words of mine since his message is the same turn. So his message stays exempt while I work on it, however many notices land, and a notice after I have spoken still opens a machine turn (his wait ended when my reply began, and the log row says `refused_after_reply`). The limit is chosen and written down: narration of mine before a notice counts as having spoken.
+
+**Two smaller changes from the same read.** (1) The refusal text said "the message he sent just now is not in this list" even where the opener could not be placed; it now says that only when the opener IS his, and otherwise says it could not tell which message opened the turn, so the list may include the one he just sent. (2) `is_new` compared ISO stamps as text and `_not_before` parsed them; her stamps mix a bare time with one carrying a zone and milliseconds, and as text "00:44:00Z" sorts after "00:44:00.382+00:00" though it is earlier. Both now use parsed time; a stamp that will not parse counts as new, so it is shown and counted and never silently skipped.
+
+**Her third point, kept as it is:** plugging the lock into her seat means her 18 unsorted messages must be sorted first or it refuses at once. That is the design; `dry_run` is the check, and the carry tells her to run it before registering.
+
+**Falsifier added:** over his next ten messages, any refusal row that is `refused_before_reply` on a message he sent while a notice had landed mid-turn means the amended rule failed.
+
 ## Game-walk, the cheap routes priced (to be walked by lenses before the code)
 1. Sort everything `not_an_ask` with a stock reason: one line each, cheaper than reading. Open, as it always was. Closers already in the sort: `not_an_ask` needs a reason and what we sent right before; Aria's `go_ahead` kind now gives a bare "proceed" an honest sort that needs no invented text.
 2. Never call a tool and never end a reply: impossible, every turn ends in a Stop.

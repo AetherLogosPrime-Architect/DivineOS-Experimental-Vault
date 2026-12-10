@@ -63,7 +63,6 @@ __guardrail_required__ = True
 
 import sys
 from dataclasses import dataclass
-from datetime import datetime
 
 from divineos.core import front_door, his_asks, his_message, hold_log
 from divineos.core.command_parsing import runs_only
@@ -97,6 +96,18 @@ _OPENING_EARLIER = (
     "BLOCKED: an earlier message of his is not sorted yet. Read it before anything else. "
     "(The message he sent just now is not in this list: answer that one.)"
 )
+
+# Said only when the opener could not be placed, or a machine opened the turn: then nothing can be promised about
+# which message is the newest, and the old text would claim a thing the code did not establish (Aria, 2026-12-10).
+_OPENING_UNPLACED = (
+    "BLOCKED: a message of his is not sorted yet. I could not tell which message opened this turn, so this list "
+    "may include the one he just sent: answer him first if it does, then read the rest."
+)
+
+
+def _opening_for(turn: "Turn") -> str:
+    return _OPENING_EARLIER if turn.kind == his_message.HIM else _OPENING_UNPLACED
+
 
 SORT_USAGE = (
     'divineos his sort <uuid> --kind build|standing|not_an_ask --to aether|aria|both --reason "..."'
@@ -162,20 +173,31 @@ def turn_now(transcript_path: object) -> Turn:
     if not transcript_path:
         return Turn()
     try:
-        # Read back to the newest STAMPED prompt, not to his last message: when he types while I work, that later
-        # message carries no stamp and would hide the opener behind it (found by a test, 2026-12-09).
+        # Read back to the newest prompt of HIS that the harness stamped, not to his last message: when he types
+        # while I work, that later message carries no stamp and would hide the stamped one behind it (found by a
+        # test, 2026-12-09). Machine stamps between are read below, not used to stop.
         records = tail_records(
             str(transcript_path),
-            until=lambda r: his_message.opener_kind(r) != his_message.UNKNOWN,
+            until=lambda r: his_message.opener_kind(r) == his_message.HIM,
         ).records
     except OSError:
         return Turn()
-    opener_at = -1
-    for index, record in enumerate(records):
-        if his_message.opener_kind(record) != his_message.UNKNOWN:
-            opener_at = index
-    if opener_at < 0:
+    stamped = [
+        (index, his_message.opener_kind(record))
+        for index, record in enumerate(records)
+        if his_message.opener_kind(record) != his_message.UNKNOWN
+    ]
+    if not stamped:
         return Turn()
+    last_at, _ = stamped[-1]
+    his_at = next((index for index, kind in stamped if kind == his_message.HIM), None)
+    # A notice that lands before any words of mine since his message is the same turn (the doorbell rang while I
+    # worked on it): about 31 percent of his messages on Aria's record, 12 of 39. Only after I have spoken does a
+    # machine stamp open a new, machine-started turn that exempts nothing.
+    if his_at is not None and not any(_spoke(r) for r in records[his_at + 1 : last_at]):
+        opener_at = his_at
+    else:
+        opener_at = last_at
     opener = records[opener_at]
     return Turn(
         kind=his_message.opener_kind(opener),
@@ -187,10 +209,8 @@ def turn_now(transcript_path: object) -> Turn:
 
 def _not_before(said_at: str, opener_at: str) -> bool:
     """True when a message was said at or after the moment the turn opened; unreadable stamps say False."""
-    try:
-        said = datetime.fromisoformat(said_at.replace("Z", "+00:00"))
-        opened = datetime.fromisoformat(opener_at.replace("Z", "+00:00"))
-    except ValueError:
+    said, opened = his_asks.stamp_time(said_at), his_asks.stamp_time(opener_at)
+    if said is None or opened is None:
         return False
     return said >= opened
 
@@ -328,7 +348,7 @@ def before_tool(payload: dict, seat: str) -> Verdict:
     if not waiting:
         return Verdict()
     _record_refusal(waiting, turn, "tool")
-    return Verdict(refusal=refusal(waiting, _OPENING_EARLIER))
+    return Verdict(refusal=refusal(waiting, _opening_for(turn)))
 
 
 def at_stop(payload: dict, seat: str) -> Verdict:
@@ -354,8 +374,12 @@ def at_stop(payload: dict, seat: str) -> Verdict:
         refusal=refusal(
             waiting,
             "BLOCKED: this reply went out and an earlier message of his was never sorted. "
-            "It was meant to be read first; sort it now. (The message that opened this turn is not "
-            "in this list.)",
+            "It was meant to be read first; sort it now."
+            + (
+                " (The message that opened this turn is not in this list.)"
+                if turn.kind == his_message.HIM
+                else " (I could not tell which message opened this turn, so the list may include the one he just sent.)"
+            ),
         )
     )
 

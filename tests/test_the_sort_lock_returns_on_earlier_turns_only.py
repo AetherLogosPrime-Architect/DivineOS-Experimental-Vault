@@ -416,6 +416,96 @@ def test_a_refusal_when_no_opener_can_be_placed_writes_its_own_outcome(tmp_path)
     assert rows[-1]["outcome"] == "refused_reply_unknown"
 
 
+# ---- Aria's cold read of 0b1ad8a03 (2026-12-10): a notice that lands mid-turn, before any reply, is not a new turn ----
+# On her real transcript, 12 of 39 of his stamped messages were followed by a machine stamp before his next message
+# (about 31 percent). The turn she was answering stayed his; a lock that lets the notice take over would refuse the
+# message he is waiting on, the 10-03 failure by another door.
+
+
+def test_a_notice_that_lands_mid_turn_before_any_reply_leaves_his_message_exempt(tmp_path):
+    """Her sequence: him, a tool call, a notice, a tool call, with no words of mine between."""
+    _kept("c1", "the message I am answering", "u1", T2)
+    records = [
+        _his("u1", "the message I am answering", T2),
+        _tool_call(),
+        _tool_result(),
+        _notice("n1", T3),
+        _tool_call(),
+    ]
+    verdict = sort_first.before_tool(_bash(_transcript(tmp_path, records)), "aether")
+    assert verdict.refusal is None, (
+        "the doorbell rang while I worked on his message; it is still his turn"
+    )
+
+
+def test_several_notices_in_a_row_before_any_reply_still_leave_his_message_exempt(tmp_path):
+    _kept("c1", "the message I am answering", "u1", T2)
+    records = [
+        _his("u1", "the message I am answering", T2),
+        _tool_call(),
+        _notice("n1", T3),
+        _notice("n2", T3),
+    ]
+    assert sort_first.before_tool(_bash(_transcript(tmp_path, records)), "aether").refusal is None
+
+
+def test_a_notice_after_words_of_mine_still_opens_a_machine_turn(tmp_path):
+    """The limit, chosen and written down: once I have spoken, a later notice is taken as a new turn, so his earlier
+    message refuses. His wait ended when my reply began (the row says refused_after_reply)."""
+    _kept("c1", "the thing I said", "u1", T1)
+    records = [
+        _his("u1", "the thing I said", T1),
+        _reply("On it."),
+        _tool_call(),
+        _notice("n1", T2),
+    ]
+    verdict = sort_first.before_tool(_bash(_transcript(tmp_path, records)), "aether")
+    assert verdict.refusal is not None and "u1" in verdict.refusal
+
+
+def test_the_refusal_does_not_claim_his_newest_message_is_left_out_when_the_opener_is_unknown(
+    tmp_path,
+):
+    _kept("c1", "the thing I say now", "u1", T2)
+    payload = {
+        "tool_name": "Bash",
+        "tool_input": {"command": "ls"},
+        "transcript_path": str(tmp_path / "gone.jsonl"),
+    }
+    text = sort_first.before_tool(payload, "aether").refusal
+    assert text is not None and "u1" in text
+    assert "is not in this list" not in text
+    assert "could not tell which message opened this turn" in text
+
+
+def test_the_refusal_says_his_newest_message_is_left_out_only_when_it_is(tmp_path):
+    _kept("c0", "the thing I said before", "u0", T1)
+    _kept("c1", "the thing I say now", "u1", T2)
+    records = [
+        _his("u0", "the thing I said before", T1),
+        _reply(),
+        _his("u1", "the thing I say now", T2),
+    ]
+    text = sort_first.before_tool(_bash(_transcript(tmp_path, records)), "aether").refusal
+    assert text is not None and "is not in this list" in text
+
+
+def test_new_means_the_parsed_time_not_the_text_of_it():
+    """`...00Z` is earlier than `...00.382+00:00` as time but later as text; both comparisons in the lock must use time."""
+    mark = "2026-12-10T00:44:00.382+00:00"
+    assert not ha.is_new("2026-12-10T00:44:00Z", mark)
+    assert ha.is_new("2026-12-10T00:44:01Z", mark)
+    assert ha.is_new("2026-12-10T00:44:00.382+00:00", mark)
+    assert not ha.is_new(
+        "2026-12-10T00:43:59", mark
+    )  # no zone: read as UTC, as the store writes it
+
+
+def test_a_stamp_that_will_not_parse_counts_as_new_so_it_is_shown_and_counted():
+    assert ha.is_new("not a time", "2026-12-10T00:44:00+00:00")
+    assert not ha.is_new("", "2026-12-10T00:44:00+00:00")
+
+
 def test_the_stop_half_writes_its_own_outcome(tmp_path):
     _kept("c0", "the thing I said before", "u0", T1)
     _kept("c1", "the thing I say now", "u1", T2)
