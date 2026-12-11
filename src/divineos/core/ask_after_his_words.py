@@ -90,8 +90,8 @@ def check(reply: str, log_file: Path | None = None, look=None) -> tuple[str, str
         words = words[:400].rstrip() + "..." if len(words) > 400 else words
         lines.append(f'> *"{words}"* ({hit.passage.day}, match {hit.score:.2f})')
     message = (
-        "I JUST ASKED HIM SOMETHING, AND HE HAS ALREADY SAID THIS. Searched by meaning before the "
-        f'question reached him. The question I asked: "{question}". His own words, as he wrote them:\n'
+        "I JUST ASKED HIM SOMETHING, AND HE HAS ALREADY SAID THIS. Searched by meaning at the end of my "
+        f'reply, after my reply reached him. The question I asked: "{question}". His own words, as he wrote them:\n'
         + "\n".join(lines)
         + "\nIf this answers what I asked, I take his answer, drop the question and go on with it. If "
         "things have changed since that day, I say so in the question and name what changed. If it does "

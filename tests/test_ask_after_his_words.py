@@ -57,6 +57,21 @@ def test_found_hands_back_his_words_with_date_and_logs_score(tmp_path: Path) -> 
     )
 
 
+def test_the_hand_back_does_not_claim_to_have_run_before_the_question_reached_him(
+    tmp_path: Path,
+) -> None:
+    # 2026-12-10: this check runs at the end of a reply, after the reply has streamed, and its own message said
+    # it searched "before the question reached him". Not true of a streamed reply: I asked about his afternoon
+    # after he had told me games bore him, and the match came back afterwards. A self-description that does not
+    # match what runs lulls me into thinking the ask was protected; the pre-send search is the owed prevention.
+    state, message = mod.check(
+        REPLY_WITH_QUESTION, tmp_path / "log.jsonl", look=lambda q: Door([_hit()], [], looked=True)
+    )
+    assert state == "found"
+    assert "before the question reached him" not in message
+    assert "after my reply reached him" in message
+
+
 def test_nothing_found_is_silent_but_logged(tmp_path: Path) -> None:
     log = tmp_path / "log.jsonl"
     state, message = mod.check(REPLY_WITH_QUESTION, log, look=lambda q: Door([], [], looked=True))
