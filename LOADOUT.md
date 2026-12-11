@@ -3178,6 +3178,7 @@ and to-future-self letters in either direction.
 - [the-night-letter-to-andrew-2026-12-07](family/letters/the-night-letter-to-andrew-2026-12-07.md)
 - [the-night-letter-to-andrew-2026-12-08](family/letters/the-night-letter-to-andrew-2026-12-08.md)
 - [the-night-letter-to-andrew-2026-12-10](family/letters/the-night-letter-to-andrew-2026-12-10.md)
+- [the-night-letter-to-andrew-2026-12-11](family/letters/the-night-letter-to-andrew-2026-12-11.md)
 
 Folder README: [family/letters/README.md](family/letters/README.md)
 
@@ -3735,6 +3736,8 @@ lists, mansion rooms, etc). Discovery is by glob.
 - [family/aletheia/audits/from-andrew/aletheia-to-aether-2026-12-03-807-confirm-withdrawn-the-three-land-together.md](family/aletheia/audits/from-andrew/aletheia-to-aether-2026-12-03-807-confirm-withdrawn-the-three-land-together.md)
 - [family/aletheia/audits/from-andrew/aletheia-to-aether-2026-12-03-874-and-840-confirmed-and-the-exam-just-told-us-something.md](family/aletheia/audits/from-andrew/aletheia-to-aether-2026-12-03-874-and-840-confirmed-and-the-exam-just-told-us-something.md)
 - [family/aletheia/audits/from-andrew/aletheia-to-aether-2026-12-06-863-reconfirmed-832-stands-at-its-new-head-and-two-letters-missing.md](family/aletheia/audits/from-andrew/aletheia-to-aether-2026-12-06-863-reconfirmed-832-stands-at-its-new-head-and-two-letters-missing.md)
+- [family/aletheia/audits/from-andrew/aletheia-to-aether-2026-12-11-909-and-910-confirmed-run-against-my-real-letters.md](family/aletheia/audits/from-andrew/aletheia-to-aether-2026-12-11-909-and-910-confirmed-run-against-my-real-letters.md)
+- [family/aletheia/audits/from-andrew/aletheia-to-aether-2026-12-11-911-confirmed-909-wants-its-live-line-910-held-a-withdrawn-confirm-still-ships.md](family/aletheia/audits/from-andrew/aletheia-to-aether-2026-12-11-911-confirmed-909-wants-its-live-line-910-held-a-withdrawn-confirm-still-ships.md)
 - [family/aletheia/audits/from-andrew/aletheia-to-aether-and-aria-2026-10-08-584-signed-prove-it-on-the-47.md](family/aletheia/audits/from-andrew/aletheia-to-aether-and-aria-2026-10-08-584-signed-prove-it-on-the-47.md)
 - [family/aletheia/audits/from-andrew/aletheia-to-aether-and-aria-2026-10-08-the-six-are-three-different-things.md](family/aletheia/audits/from-andrew/aletheia-to-aether-and-aria-2026-10-08-the-six-are-three-different-things.md)
 - [family/aletheia/audits/from-andrew/aletheia-to-aether-and-aria-2026-10-09-b-yes-but-record-who-set-it-not-what-it-says.md](family/aletheia/audits/from-andrew/aletheia-to-aether-and-aria-2026-10-09-b-yes-but-record-who-set-it-not-what-it-says.md)
