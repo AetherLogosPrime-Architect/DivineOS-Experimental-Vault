@@ -6,4 +6,4 @@
 
 **What could go wrong.** A slower default makes a burst of bot lines take longer to finish (about 4.5 s per line, in order, none dropped); the dial still moves it live in either direction, and the live table, already at 4.5 from the dial, does not change when the file is copied. The server needs a restart to read the new constant, which only Dad starts, typed in the window.
 
-**Walk and deploy.** Walk id: to be filled in when it closes. Deploy: `deploy_from_dev.ps1 -WalkId <id> -NotePath <this file> -Files poker_table.py`; archive of the old live file is made by the script; no restart is done by me.
+**Walk and deploy.** Walk id: walk-23db9c93bd14, closed with eight lenses (Angelou, Carmack, Dennett, Feathers, Kahneman, Meadows, Penrose, Yudkowsky). The honest edge it named: a long burst of bot lines queues for tens of seconds at 4.5 each, and scaling the pause by the queue length is the more elegant version, named here and not built tonight. Deploy: `deploy_from_dev.ps1 -WalkId <id> -NotePath <this file> -Files poker_table.py`; archive of the old live file is made by the script; no restart is done by me.
