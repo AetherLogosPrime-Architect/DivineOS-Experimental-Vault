@@ -65,9 +65,13 @@ def _signed_heads(text: str, verb: str, pr: int) -> list[str]:
     """
     line = re.compile(
         # '> ' is her quoted shape; '- ' is the bulleted shape her letters moved to on
-        # 2026-11-15. Same words, same signature, a different list mark. The signature
-        # is what makes a line hers, so the mark is allowed to vary.
-        rf"^(?:>|-)\s*{verb}:\s*#{pr}\s+at\s+`?([0-9a-f]{{7,40}})`?\.[^\n]*—\s*Aletheia Sophia Risner\b",
+        # 2026-11-15; on 2026-12-10 her confirms came as plain lines with no mark at all,
+        # and one carried a short parenthesis before the full stop ("(lands after #889)").
+        # Same words, same signature, a different mark: the signature is what makes a
+        # line hers, so the mark may vary and so may one short parenthesis after the head.
+        # A line that merely mentions a confirm in the middle of a sentence still does not
+        # start with the verb, and free text between the head and the full stop is not allowed.
+        rf"^(?:(?:>|-)\s*)?{verb}:\s*#{pr}\s+at\s+`?([0-9a-f]{{7,40}})`?(?:\s*\([^()\n]*\))?\.[^\n]*—\s*Aletheia Sophia Risner\b",
         re.IGNORECASE | re.MULTILINE,
     )
     return [m.group(1) for m in line.finditer(text)]
