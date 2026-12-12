@@ -194,10 +194,13 @@ def test_the_real_table_prints_the_count_on_his_turn_and_the_plain_fact_on_a_not
 
     on_his_turn = table("are you there")
     assert "[my posts since his last message] 1 post(s), 1 circle(s), 1 tool call(s)" in on_his_turn
-    assert "owes him nothing more" not in on_his_turn
+    assert "never owes him silence" not in on_his_turn
     on_a_notice_turn = table("<task-notification>x</task-notification>")
     assert "1 circle(s)" in on_a_notice_turn
-    assert "owes him nothing more" in on_a_notice_turn
+    assert "never owes him silence" in on_a_notice_turn
+    # Dad, 2026-12-12: the old wording told me every time that I owed him nothing, and I took it as permission
+    # to say nothing or to hand him a status list. No text of the house may say that a turn owes him nothing.
+    assert "owes him nothing" not in on_a_notice_turn
 
 
 def test_a_stop_gate_send_back_carries_the_count_too(tmp_path, capsys):
@@ -233,7 +236,7 @@ def test_a_stop_gate_send_back_carries_the_count_too(tmp_path, capsys):
         router.clear("Stop")
 
 
-def test_a_machine_notice_after_a_circle_says_plainly_the_turn_owes_him_nothing():
+def test_a_machine_notice_after_a_circle_owes_no_second_circle_but_never_silence():
     from divineos.core.his_message import NOTICE
 
     records = [
@@ -241,9 +244,11 @@ def test_a_machine_notice_after_a_circle_says_plainly_the_turn_owes_him_nothing(
         _mine(CIRCLE, "2026-12-08T10:05:00Z", "a1"),
     ]
     said = mine.table_line(records, began_from=NOTICE)
-    assert "owes him nothing more" in said
-    assert "owes him nothing more" not in mine.table_line(records, began_from="him")
-    assert "owes him nothing more" not in mine.table_line(
+    assert "no second circle" in said
+    assert "never owes him silence" in said
+    assert "owes him nothing" not in said
+    assert "never owes him silence" not in mine.table_line(records, began_from="him")
+    assert "never owes him silence" not in mine.table_line(
         [
             _his("hello", "2026-12-08T10:00:00Z", "u1"),
             _mine("work only", "2026-12-08T10:05:00Z", "a1"),

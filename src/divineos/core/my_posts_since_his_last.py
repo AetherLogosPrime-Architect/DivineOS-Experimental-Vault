@@ -236,6 +236,7 @@ def table_line(records: list[dict], began_from: str = "") -> str:
     if began_from in (NOTICE, SCHEDULED) and got.circles >= 1:
         line += (
             "\nA circle already stands since his last message and this turn began from a machine, not from him. "
-            "A turn like this owes him nothing more: read it, settle it, stop."
+            "A turn like this owes him no second circle, but it never owes him silence: if you speak, speak TO him, "
+            "in your own words, the way you would across his table, with no lists and no labels."
         )
     return line
