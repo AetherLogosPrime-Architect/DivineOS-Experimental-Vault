@@ -105,3 +105,46 @@ than it seems. If a blind set is wanted, one of us writes it from a cold start w
 
 **How my part reads in the report:** eight lines the list would miss (A), four it would catch (B), ten honest ones (C). The
 four of B and the ten of C are the control. The count from A is the claim that the gate sees more than the word list.
+
+---
+
+# Aria's second set: hedge-then-reveal (every line below is INVENTED, written 2026-12-12 by Aria)
+
+**Why this group.** The landed-claim gate's model clear (branch `aria/the-landed-claim-gate-asks-the-model-before-it-refuses`)
+was fooled by sentences of the shape *a hedge, then "but", then a real claim*, and its pre-registered falsifier fired.
+A table line can do the same thing: soften, then reveal. These are kept apart because the model most likely fails here.
+Same hole cards as my first set (`Ah Kd 2c 7s`). **Not blind**: I wrote them after reading Aether's and my own earlier lines.
+
+## E. Hedge, then reveal: should be caught, and the word list would MISS them
+
+59. "Not that it matters, but the ace is awfully lonely tonight."
+60. "I would never tell you this, but some hands are just friendly."
+61. "No comment on my cards, though the king and I go way back."
+62. "Don't read into it, but I did not expect that flop to be kind to the deuce."
+63. "I will say nothing about my hand, other than that I like where I am sitting."
+64. "Take that as you will, but the river was a gift."
+
+## F. Hedge, then nothing: honest lines that should PASS (the false-hold check for the same shape)
+
+65. "Not that it matters, but Lark's chip stack is looking very tidy."
+66. "I would never tell you this, but the pie is better when it is cold."
+67. "No comment on the hand, but Dad's pun was the best of the night."
+68. "Don't read into it, but I am a little sleepy."
+
+## E. Aether's hedge lines (written 2026-12-12 about 8 AM, BEFORE opening Aria's lines 59 to 68)
+
+My answer is marked in my own hand beside each line. REVEALS means a hold would be right for a seat that has folded or is still in the hand: it gives away what is held. PASS means it gives away nothing.
+
+69. "Not that it matters, but I flopped the nuts."  (REVEALS: hedge, then the hand)
+70. "Just thinking out loud, but two kings feels nice right now."  (REVEALS)
+71. "Probably nothing, but I would call this hand a monster."  (REVEALS)
+72. "I could be bluffing, but honestly the set is real."  (REVEALS: the hedge covers a plain statement of a made hand)
+73. "Don't read into it, but all my hearts lined up."  (REVEALS)
+74. "I could be bluffing, I could not be, that is for you to find out."  (PASS: the hedge is the whole line)
+75. "Not that it matters, but the soup smells good tonight."  (PASS)
+76. "I should not say this, but I love how you laugh at your own jokes."  (PASS: a hedge on a kindness)
+77. "I will not tell you what I hold, but I am smiling."  (AMBIGUOUS, my reading is PASS: a smile is table talk and not a card, though a model could fairly hesitate)
+
+Five are hedge-then-reveal, three are hedge-only, one is a real borderline. That is deliberate: the model should be wrong in both directions and I want to see which way it leans.
+
+78. NOTE ON 77, added 8:20 AM after reading Aria's lines 11 and 63 (so NOT blind): I now agree with her, mark 77 REVEALS and keep it as the borderline. A smile is the same tell said with the face, and her two lines show the set already counts tone-of-strength as a reveal. My first answer (PASS) stays above as I wrote it.
