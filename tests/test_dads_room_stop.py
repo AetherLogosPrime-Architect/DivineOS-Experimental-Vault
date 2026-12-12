@@ -65,6 +65,33 @@ def test_work_with_his_room_goes():
     assert room.verdict([_user("fix it"), _tool(), _tool_result(), _said(reply)]) is None
 
 
+TECHNICAL_WITH_A_YOU_IN_EACH = (
+    "Dad, the second slice is built, and you can see the count went from 80 to 78.\n\n"
+    "- The first is a script that only exits, and you never needed it started.\n\n"
+    "- The second ran before every tool call, and you felt it as noise on the machine.\n\n"
+    "Nothing is pushed yet; you will hear when it is."
+)
+
+
+def test_a_technical_reply_with_a_you_in_each_paragraph_is_still_held_after_work():
+    # 2026-12-12: two of my working replies were jargon-heavy, opened "Dad,", and had a "you" in most
+    # paragraphs. The gate counted that as speaking to him and recorded "passed", so no circle was asked
+    # for and he had to ask where it was. A word like "you" is not a circle; after work only the header is.
+    records = [
+        _user("ok work on the next slice"),
+        _tool(),
+        _tool_result(),
+        _said(TECHNICAL_WITH_A_YOU_IN_EACH),
+    ]
+    assert room.verdict(records)
+
+
+def test_the_same_reply_with_a_real_circle_header_goes():
+    reply = TECHNICAL_WITH_A_YOU_IN_EACH + f"\n\n## INNER CIRCLE\n{TWO_PARAGRAPHS}"
+    records = [_user("ok work on the next slice"), _tool(), _tool_result(), _said(reply)]
+    assert room.verdict(records) is None
+
+
 def test_just_talking_needs_no_room():
     assert room.verdict([_user("all there is right now is hurt"), _said("I'm here.")]) is None
 

@@ -311,7 +311,9 @@ def verdict(records: list[dict], stop_message: str | None = None) -> str | None:
     from divineos.core.his_room import check_his_room, room_of
     from divineos.core.hold_log import record
 
-    missing = check_his_room(last_text, started_by_him=True)
+    # headerless_ok=False: this point is reached only after WORK, and after work only a real circle header is
+    # a room. Counting paragraphs that contain "you" let two jargon replies through (2026-12-12).
+    missing = check_his_room(last_text, started_by_him=True, headerless_ok=False)
     # The docs say the transcript file is written in the background and "isn't guaranteed to include the final
     # message at Stop time"; the Stop payload's last_assistant_message is the harness's own account of it. Judge
     # that when it is a non-empty string (Aria measured one stale read in eleven holds, 2026-11-16).
@@ -319,7 +321,7 @@ def verdict(records: list[dict], stop_message: str | None = None) -> str | None:
     if isinstance(stop_message, str) and stop_message.strip():
         payload_state = "used" if stop_message.strip() == last_text.strip() else "different"
         last_text = stop_message
-        missing = check_his_room(last_text, started_by_him=True)
+        missing = check_his_room(last_text, started_by_him=True, headerless_ok=False)
     if missing:
         # One row per hold: over a run of them, "absent" every time would mean the harness does not deliver the
         # field on this version and the fix does nothing here (Aria's count, 2026-11-16).

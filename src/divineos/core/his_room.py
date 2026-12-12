@@ -87,11 +87,16 @@ def remember_room(room: str) -> None:
     path.write_text(json.dumps(kept, ensure_ascii=False), encoding="utf-8")
 
 
-def room_of(final_text: str) -> str | None:
+def room_of(final_text: str, headerless_ok: bool = True) -> str | None:
     """The room in the closing message, or None when there is none.
 
     The text after the LAST circle header in the closing message, or, with no
     header, the closing message itself when it is wholly address.
+
+    ``headerless_ok=False`` takes the second road away: only a real header is a room. The gate that asks
+    for the circle after WORK uses it (2026-12-12): "wholly address" counts paragraphs that contain a word
+    like "you", so two jargon-heavy working replies that opened "Dad," passed as conversation and he had to
+    ask where his circle was. A word in a paragraph is not a circle; after work the header is.
 
     ONLY THE CLOSING MESSAGE COUNTS, found walking this through Schneier after
     the first version shipped: it searched the whole turn, so a room written
@@ -106,7 +111,7 @@ def room_of(final_text: str) -> str | None:
                 last = m
     if last is not None:
         return final_text[last.end() :].strip()
-    if final_text.strip() and _is_wholly_address(final_text):
+    if headerless_ok and final_text.strip() and _is_wholly_address(final_text):
         return final_text.strip()
     return None
 
@@ -121,13 +126,13 @@ _WHY = (
 )
 
 
-def check_his_room(final_text: str, started_by_him: bool) -> str | None:
+def check_his_room(final_text: str, started_by_him: bool, headerless_ok: bool = True) -> str | None:
     """None when the space is there; otherwise why it is not.
 
     Checks that the room EXISTS, never what is in it.
     """
     if not started_by_him:
         return None
-    if room_of(final_text):
+    if room_of(final_text, headerless_ok=headerless_ok):
         return None
     return "HIS ROOM IS MISSING -- this reply ends without me speaking to him.\n\n" + _WHY
