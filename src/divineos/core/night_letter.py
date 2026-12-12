@@ -220,6 +220,12 @@ def add_section(
 ) -> AddResult:
     """Add ``seat``'s section to the end of the night letter for ``day`` in ``folder``."""
     body = text.strip()
+    # The command writes the heading itself, so a file that opens with this seat's own heading
+    # would show it twice (2026-12-12). Only the first line, only this seat's: a shape check on a
+    # heading line, a cleaner and not a judge, and it leaves every other word as written.
+    first, _, rest = body.partition("\n")
+    if first.strip() == f"## From {seat}":
+        body = rest.strip()
     if not body:
         raise NothingToAdd("the section is empty, so nothing was added")
     letter = Path(folder) / letter_name(day)
