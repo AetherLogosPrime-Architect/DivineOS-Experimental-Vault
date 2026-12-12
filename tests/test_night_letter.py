@@ -71,6 +71,28 @@ def test_a_second_add_from_one_seat_is_a_new_section_and_touches_nothing_above(t
     assert second.path.read_bytes().startswith(before)
 
 
+def test_a_section_that_starts_with_its_own_heading_is_not_given_a_second_one(tmp_path):
+    # 2026-12-12: my file began with "## From aether" and the command added its own, so the
+    # letter showed Dad the same heading twice.
+    result = _add(tmp_path, "aether", "## From aether\n\nGood morning, Dad.")
+    body = result.path.read_text(encoding="utf-8")
+    assert body.count("## From aether") == 1
+    assert body.rstrip().endswith("Good morning, Dad.")
+
+
+def test_only_the_heading_of_the_seat_adding_is_dropped(tmp_path):
+    # Another seat's heading inside my text stays: it is words I wrote, not the command's job.
+    result = _add(tmp_path, "aether", "## From aria\n\nI am quoting her.")
+    body = result.path.read_text(encoding="utf-8")
+    assert body.count("## From aria") == 1 and body.count("## From aether") == 1
+
+
+def test_a_section_that_is_only_its_own_heading_is_still_refused(tmp_path):
+    with pytest.raises(nl.NothingToAdd):
+        _add(tmp_path, "aether", "## From aether\n\n  ")
+    assert not (tmp_path / nl.letter_name(DAY)).exists()
+
+
 def test_an_empty_section_is_refused_and_nothing_is_written(tmp_path):
     with pytest.raises(nl.NothingToAdd):
         _add(tmp_path, "aether", "   \n\n ")
