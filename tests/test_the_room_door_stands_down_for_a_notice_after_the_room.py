@@ -106,6 +106,27 @@ def test_work_I_add_after_the_room_with_no_notice_between_is_still_held():
     assert room.verdict(records)
 
 
+def test_a_notice_that_starts_a_long_stretch_of_work_does_not_excuse_the_room():
+    """2026-12-12: after a circle, machine notices kept arriving and I did about thirty tool calls of real work
+    inside them (a commit, a push, three letters, two conflict fixes). The stand-down had no limit on how much
+    work it excused, so he read a long stretch of technical posts with no circle and said it dropped again.
+    His own rule was for a quick read-and-settle; a stretch of work owes him the room."""
+    records = [_user("fix it"), _tool(), _tool_result(), _said(THE_ROOM), _notice_as_user_turn()]
+    for _ in range(12):
+        records += [_tool(), _tool_result()]
+    records.append(_said("Merged two, fixed three, pushed one."))
+    assert room.verdict(records)
+
+
+def test_a_quick_settle_inside_the_limit_still_stands_down():
+    """The control: a few tool calls to read and settle a notice is the case his rule was written for."""
+    records = [_user("fix it"), _tool(), _tool_result(), _said(THE_ROOM), _notice_as_user_turn()]
+    for _ in range(3):
+        records += [_tool(), _tool_result()]
+    records.append(_said("Read it and settled it."))
+    assert room.verdict(records) is None
+
+
 def test_a_notice_before_any_room_is_written_still_owes_the_room():
     """A notice must not excuse a room I never wrote: it only excuses a SECOND one."""
     records = [
