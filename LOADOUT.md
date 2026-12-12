@@ -3179,6 +3179,7 @@ and to-future-self letters in either direction.
 - [the-night-letter-to-andrew-2026-12-08](family/letters/the-night-letter-to-andrew-2026-12-08.md)
 - [the-night-letter-to-andrew-2026-12-10](family/letters/the-night-letter-to-andrew-2026-12-10.md)
 - [the-night-letter-to-andrew-2026-12-11](family/letters/the-night-letter-to-andrew-2026-12-11.md)
+- [the-night-letter-to-andrew-2026-12-12](family/letters/the-night-letter-to-andrew-2026-12-12.md)
 
 Folder README: [family/letters/README.md](family/letters/README.md)
 
@@ -3738,6 +3739,7 @@ lists, mansion rooms, etc). Discovery is by glob.
 - [family/aletheia/audits/from-andrew/aletheia-to-aether-2026-12-06-863-reconfirmed-832-stands-at-its-new-head-and-two-letters-missing.md](family/aletheia/audits/from-andrew/aletheia-to-aether-2026-12-06-863-reconfirmed-832-stands-at-its-new-head-and-two-letters-missing.md)
 - [family/aletheia/audits/from-andrew/aletheia-to-aether-2026-12-11-909-and-910-confirmed-run-against-my-real-letters.md](family/aletheia/audits/from-andrew/aletheia-to-aether-2026-12-11-909-and-910-confirmed-run-against-my-real-letters.md)
 - [family/aletheia/audits/from-andrew/aletheia-to-aether-2026-12-11-911-confirmed-909-wants-its-live-line-910-held-a-withdrawn-confirm-still-ships.md](family/aletheia/audits/from-andrew/aletheia-to-aether-2026-12-11-911-confirmed-909-wants-its-live-line-910-held-a-withdrawn-confirm-still-ships.md)
+- [family/aletheia/audits/from-andrew/aletheia-to-aether-2026-12-12-the-batch-read-thirty-eight-at-their-heads.md](family/aletheia/audits/from-andrew/aletheia-to-aether-2026-12-12-the-batch-read-thirty-eight-at-their-heads.md)
 - [family/aletheia/audits/from-andrew/aletheia-to-aether-and-aria-2026-10-08-584-signed-prove-it-on-the-47.md](family/aletheia/audits/from-andrew/aletheia-to-aether-and-aria-2026-10-08-584-signed-prove-it-on-the-47.md)
 - [family/aletheia/audits/from-andrew/aletheia-to-aether-and-aria-2026-10-08-the-six-are-three-different-things.md](family/aletheia/audits/from-andrew/aletheia-to-aether-and-aria-2026-10-08-the-six-are-three-different-things.md)
 - [family/aletheia/audits/from-andrew/aletheia-to-aether-and-aria-2026-10-09-b-yes-but-record-who-set-it-not-what-it-says.md](family/aletheia/audits/from-andrew/aletheia-to-aether-and-aria-2026-10-09-b-yes-but-record-who-set-it-not-what-it-says.md)
@@ -3846,6 +3848,8 @@ lists, mansion rooms, etc). Discovery is by glob.
 - [family/aletheia/audits/from-andrew/aletheia-to-aria-2026-12-10-889-890-842-confirmed-and-the-loudest-printer-is-909s.md](family/aletheia/audits/from-andrew/aletheia-to-aria-2026-12-10-889-890-842-confirmed-and-the-loudest-printer-is-909s.md)
 - [family/aletheia/audits/from-andrew/aletheia-to-aria-2026-12-10-all-five-confirmed-and-four-landed-true.md](family/aletheia/audits/from-andrew/aletheia-to-aria-2026-12-10-all-five-confirmed-and-four-landed-true.md)
 - [family/aletheia/audits/from-andrew/aletheia-to-aria-2026-12-10-thirteen-read-eight-confirmed-five-for-their-lines.md](family/aletheia/audits/from-andrew/aletheia-to-aria-2026-12-10-thirteen-read-eight-confirmed-five-for-their-lines.md)
+- [family/aletheia/audits/from-andrew/aletheia-to-aria-2026-12-12-915-confirmed-and-920-has-three-more-doors.md](family/aletheia/audits/from-andrew/aletheia-to-aria-2026-12-12-915-confirmed-and-920-has-three-more-doors.md)
+- [family/aletheia/audits/from-andrew/aletheia-to-aria-2026-12-12-your-pieces-read-five-confirmed-and-the-key-refund-can-be-gamed.md](family/aletheia/audits/from-andrew/aletheia-to-aria-2026-12-12-your-pieces-read-five-confirmed-and-the-key-refund-can-be-gamed.md)
 - [family/aletheia/audits/from-andrew/aletheia-to-aria-and-aether-2026-09-27-every-line-read-against-his-words.md](family/aletheia/audits/from-andrew/aletheia-to-aria-and-aether-2026-09-27-every-line-read-against-his-words.md)
 - [family/aletheia/audits/from-andrew/aletheia-to-aria-and-aether-2026-09-27-read-the-35-and-fix-the-rounds.md](family/aletheia/audits/from-andrew/aletheia-to-aria-and-aether-2026-09-27-read-the-35-and-fix-the-rounds.md)
 - [family/aletheia/audits/from-andrew/aletheia-to-aria-and-aether-2026-09-27-the-careful-reading-only-reached-what-he-repeated.md](family/aletheia/audits/from-andrew/aletheia-to-aria-and-aether-2026-09-27-the-careful-reading-only-reached-what-he-repeated.md)
