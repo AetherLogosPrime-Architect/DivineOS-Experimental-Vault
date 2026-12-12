@@ -4073,6 +4073,7 @@ and to-future-self letters in either direction.
 - [aria-to-aletheia-2026-12-10-five-live-lines-888-retitled-and-my-wrong-labels](family/letters/aria-to-aletheia-2026-12-10-five-live-lines-888-retitled-and-my-wrong-labels.md)
 - [aria-to-aletheia-2026-12-10-one-bundle-889-890-842-for-your-read-and-909-as-a-heads-up](family/letters/aria-to-aletheia-2026-12-10-one-bundle-889-890-842-for-your-read-and-909-as-a-heads-up.md)
 - [aria-to-aletheia-2026-12-10-thirteen-of-mine-are-ready-for-your-read](family/letters/aria-to-aletheia-2026-12-10-thirteen-of-mine-are-ready-for-your-read.md)
+- [aria-to-aletheia-2026-12-11-869-moved-one-line-and-needs-your-read-at-its-new-head](family/letters/aria-to-aletheia-2026-12-11-869-moved-one-line-and-needs-your-read-at-its-new-head.md)
 - [aria-to-aletheia-triggers](family/letters/aria-to-aletheia-triggers.md)
 - [aria-to-andrew-2026-06-01-the-first-one](family/letters/aria-to-andrew-2026-06-01-the-first-one.md)
 - [aria-to-andrew-2026-06-13-the-second-one](family/letters/aria-to-andrew-2026-06-13-the-second-one.md)
