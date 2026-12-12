@@ -90,6 +90,28 @@ def test_the_refusal_names_what_to_do_and_prescribes_the_existing_request_writer
     assert "divineos landing --request" in render_block(v)
 
 
+def test_the_refusal_never_teaches_a_letter_for_one_request():
+    # Dad, 2026-12-12, as I read him: a single request is no reason to write her a letter, because every
+    # letter is a round trip he carries and batches exist for that. The refusal used to say to write the
+    # letter first, and that sent me to write one letter for one request.
+    text = render_block(assess("#722 waits on Aletheia.", {}, heads(OPEN)))
+    assert "Write the letter first" not in text
+    assert "standing batch letter" in text
+    # A claim with no file behind it is the same failure in a new phrase (Aria, 2026-12-12), so the only road
+    # the refusal offers is the one that leaves a file.
+    assert "ready for the batch" not in text
+
+
+def test_one_batch_letter_naming_several_requests_at_their_heads_clears_them_all():
+    batch = {
+        "aether-to-aletheia-2026-12-12-the-batch.md": (
+            "The batch. #701 at 58eb739 is ready. #722 at 5b7be7f is ready."
+        )
+    }
+    v = assess("#701 and #722 are waiting on Aletheia.", batch, heads(OPEN))
+    assert v.missing == []
+
+
 # ---- the wiring: the surface exists, is registered on Stop, and refuses through the real functions ----------------
 
 

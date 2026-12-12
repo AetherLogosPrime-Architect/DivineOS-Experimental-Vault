@@ -132,7 +132,11 @@ def render_block(verdict: Verdict) -> str:
         lines.append(f"  #{m.pr} at {m.head[:9]}")
     lines += [
         "",
-        "Write the letter first (`divineos landing --request` prints the body for what needs her), then say it. "
+        "Do not write her a letter for one fix: Dad's rule is batches, because every letter is a round trip he "
+        "carries. Put it in the standing batch letter instead: one file naming every open fix at its live head, "
+        "kept up as heads move (`divineos landing --request` prints the body for what needs her). Then say it.",
+        "A claim with no file behind it is the same failure in a new phrase, so there is no way through that "
+        "leaves no file.",
         "A letter that names the number but an older head does not count: that fix has moved.",
     ]
     return "\n".join(lines)

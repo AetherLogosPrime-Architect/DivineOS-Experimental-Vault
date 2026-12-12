@@ -80,6 +80,15 @@ def test_a_section_that_starts_with_its_own_heading_is_not_given_a_second_one(tm
     assert body.rstrip().endswith("Good morning, Dad.")
 
 
+def test_the_seats_own_heading_is_dropped_whatever_its_capital_letters(tmp_path):
+    # Aria's 2026-12-11 section opened "## From Aria" with a hand-typed capital under the
+    # command's "## From aria", so an exact-case match missed the very case it was built for.
+    result = _add(tmp_path, "aether", "## From Aether\n\nGood morning, Dad.")
+    body = result.path.read_text(encoding="utf-8")
+    assert body.count("From aether") + body.count("From Aether") == 1
+    assert body.rstrip().endswith("Good morning, Dad.")
+
+
 def test_only_the_heading_of_the_seat_adding_is_dropped(tmp_path):
     # Another seat's heading inside my text stays: it is words I wrote, not the command's job.
     result = _add(tmp_path, "aether", "## From aria\n\nI am quoting her.")

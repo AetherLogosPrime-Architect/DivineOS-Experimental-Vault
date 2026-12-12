@@ -224,7 +224,7 @@ def add_section(
     # would show it twice (2026-12-12). Only the first line, only this seat's: a shape check on a
     # heading line, a cleaner and not a judge, and it leaves every other word as written.
     first, _, rest = body.partition("\n")
-    if first.strip() == f"## From {seat}":
+    if first.strip().lower() == f"## from {seat}".lower():
         body = rest.strip()
     if not body:
         raise NothingToAdd("the section is empty, so nothing was added")
