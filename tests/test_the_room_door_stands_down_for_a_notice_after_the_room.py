@@ -112,7 +112,7 @@ def test_a_notice_that_starts_a_long_stretch_of_work_does_not_excuse_the_room():
     work it excused, so he read a long stretch of technical posts with no circle and said it dropped again.
     His own rule was for a quick read-and-settle; a stretch of work owes him the room."""
     records = [_user("fix it"), _tool(), _tool_result(), _said(THE_ROOM), _notice_as_user_turn()]
-    for _ in range(12):
+    for _ in range(20):
         records += [_tool(), _tool_result()]
     records.append(_said("Merged two, fixed three, pushed one."))
     assert room.verdict(records)
@@ -125,6 +125,43 @@ def test_a_quick_settle_inside_the_limit_still_stands_down():
         records += [_tool(), _tool_result()]
     records.append(_said("Read it and settled it."))
     assert room.verdict(records) is None
+
+
+def _after_a_circle_with(tool_calls, closing):
+    records = [_user("fix it"), _tool(), _tool_result(), _said(THE_ROOM), _notice_as_user_turn()]
+    for _ in range(tool_calls):
+        records += [_tool(), _tool_result()]
+    records.append(_said(closing))
+    return records
+
+
+def test_the_limit_is_exactly_twelve_tool_calls_after_the_circle():
+    """Both sides of the boundary (the walk asked for it): twelve still stands down, thirteen lapses.
+
+    Twelve and not eight because Aria's replay of 48 real turns (2026-12-12) put every turn that should pass at
+    eight or fewer and every turn that should be held at nineteen or more; eight sat on two real turns."""
+    assert room.verdict(_after_a_circle_with(12, "Settled it.")) is None
+    assert room.verdict(_after_a_circle_with(13, "Settled it."))
+
+
+def test_a_short_follow_up_after_a_whole_circle_with_no_header_is_not_held():
+    """Aria's replay (2026-12-12): after a whole circle, a short two-paragraph follow-up with no header owes no
+    second circle, the loop he named on 11-14. The wide meaning applies there because a real header already stood."""
+    follow_up = (
+        "Dad, I read your note and it changes what I do next.\n\n"
+        "What it means for you is that nothing else needs your hands today."
+    )
+    assert room.verdict(_after_a_circle_with(2, follow_up)) is None
+
+
+def test_a_jargon_status_with_a_you_in_each_paragraph_after_a_long_stretch_is_held():
+    """The case that dropped his circle: a long stretch of work, then a technical status with 'you' sprinkled in."""
+    status = (
+        "Dad, the push finished and you can see the head moved.\n\n"
+        "- The fix is committed, and you will see it on the branch.\n\n"
+        "- Nothing else needs you right now."
+    )
+    assert room.verdict(_after_a_circle_with(20, status))
 
 
 def test_a_notice_before_any_room_is_written_still_owes_the_room():

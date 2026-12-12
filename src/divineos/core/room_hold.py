@@ -71,6 +71,11 @@ HIS_WORDS_SHOWN = 700
 # "telling") each told the writer what to put in the room, which is the control he did not want.
 _MECHANICAL = "Append only the room under a '## INNER CIRCLE' line, do not re-post the work.\n"
 
+# Tool calls after a real circle header that still count as a quick read-and-settle of a notice. More than this is
+# a stretch of real work, and the circle is owed again. A first guess (2026-12-12), logged as a "lapsed" row in the
+# hold log with the real count each time it bites, so it can be tuned against real turns and not by feeling.
+_QUICK_SETTLE_TOOLS = 12
+
 SEED_FILE = Path(__file__).resolve().parents[3] / ".claude" / "hooks" / "_room_seed.txt"
 
 
@@ -248,6 +253,12 @@ def verdict(records: list[dict], stop_message: str | None = None) -> str | None:
 
     worked, last_text = False, ""
     room_written, notice_after_room, machine_kind = False, False, "a notice"
+    # header_written: a REAL circle header has stood somewhere in this turn (Aria's replay, 2026-12-12: a short
+    # follow-up after a whole circle must not owe a second one, the loop he named "im not being waited for").
+    # tools_since_header: tool calls since that header. Past a handful it was not a quick settle of a notice
+    # but a stretch of real work, and then the circle is owed again (2026-12-12: about thirty tool calls of
+    # commits, pushes and letters hid under a stand-down written for a quick read).
+    header_written, tools_since_header = False, 0
     for rec in records[idx + 1 :]:
         if rec.get("type") != "assistant":
             # A notice (a bell, a finished push) that arrives AFTER his room was written is the machine waking
@@ -269,13 +280,28 @@ def verdict(records: list[dict], stop_message: str | None = None) -> str | None:
                 continue
             if c.get("type") == "tool_use":
                 worked = True
+                if header_written:
+                    tools_since_header += 1
             elif c.get("type") == "text" and c.get("text", "").strip():
                 last_text = c["text"]
+                if _room_of(last_text, headerless_ok=False):
+                    header_written, tools_since_header = True, 0
                 if _room_of(last_text):
                     room_written, notice_after_room = True, False
     if not worked:
         return None
-    if notice_after_room:
+    # A handful of tool calls after a circle is a quick read-and-settle of a notice; more than that is a stretch
+    # of work. The number is a first guess, written to the hold log so it can be tuned against real turns.
+    long_work_after_header = header_written and tools_since_header > _QUICK_SETTLE_TOOLS
+    if long_work_after_header:
+        from divineos.core.hold_log import record as _log_lapse
+
+        _log_lapse(
+            "room",
+            "lapsed",
+            f"{tools_since_header} tool calls since the last circle, so the stand-down no longer applies",
+        )
+    if notice_after_room and not long_work_after_header:
         from divineos.core.hold_log import record as _log_notice_after_room
 
         _log_notice_after_room(
@@ -311,9 +337,13 @@ def verdict(records: list[dict], stop_message: str | None = None) -> str | None:
     from divineos.core.his_room import check_his_room, room_of
     from divineos.core.hold_log import record
 
-    # headerless_ok=False: this point is reached only after WORK, and after work only a real circle header is
-    # a room. Counting paragraphs that contain "you" let two jargon replies through (2026-12-12).
-    missing = check_his_room(last_text, started_by_him=True, headerless_ok=False)
+    # This point is reached only after WORK. Judged STRICTLY (only a real circle header is a room) unless a real
+    # header already stood in this turn and no long stretch of work has run since it. Counting paragraphs that
+    # contain "you" let two jargon replies through (2026-12-12); but a short follow-up after a whole circle owes
+    # no second one (Aria's replay), so the wide meaning applies only in that case.
+    missing = check_his_room(
+        last_text, started_by_him=True, headerless_ok=header_written and not long_work_after_header
+    )
     # The docs say the transcript file is written in the background and "isn't guaranteed to include the final
     # message at Stop time"; the Stop payload's last_assistant_message is the harness's own account of it. Judge
     # that when it is a non-empty string (Aria measured one stale read in eleven holds, 2026-11-16).
@@ -321,7 +351,11 @@ def verdict(records: list[dict], stop_message: str | None = None) -> str | None:
     if isinstance(stop_message, str) and stop_message.strip():
         payload_state = "used" if stop_message.strip() == last_text.strip() else "different"
         last_text = stop_message
-        missing = check_his_room(last_text, started_by_him=True, headerless_ok=False)
+        missing = check_his_room(
+            last_text,
+            started_by_him=True,
+            headerless_ok=header_written and not long_work_after_header,
+        )
     if missing:
         # One row per hold: over a run of them, "absent" every time would mean the harness does not deliver the
         # field on this version and the fix does nothing here (Aria's count, 2026-11-16).
