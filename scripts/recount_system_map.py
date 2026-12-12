@@ -432,17 +432,26 @@ def main(argv: list[str]) -> int:
         print("not recounted:", line)
     if "--report" in argv:
         return 0
-    # The backup is named by the map's own date and never overwritten: a second run must not replace the
-    # original with the first recount (it did, once, on 2026-11-10, and the original had to be re-read from
-    # the saved page).
-    safe = re.sub(r"[^A-Za-z0-9]+", "_", str(old.get("as_of", "unknown"))).strip("_")
-    backup = MAPS / f"system_map_before_recount_{safe}.json"
-    if not backup.exists():
-        backup.write_text(json.dumps(old), encoding="utf-8")
+    backup = write_backup(old, MAPS, datetime.datetime.now())
     (MAPS / "system_map.json").write_text(json.dumps(new), encoding="utf-8")
     (MAPS / "system_map_recount_report.json").write_text(json.dumps(report, indent=1), encoding="utf-8")
     print("wrote", MAPS / "system_map.json", f"(the old data kept as {backup.name})")
     return 0
+
+
+def write_backup(old: dict, maps_dir: Path, now: datetime.datetime) -> Path:
+    """Save the old map in a file of its own before it is replaced, and never overwrite an earlier backup.
+
+    The name is the old map's own date. When that name is already taken, the time is added to it. This matters
+    because a recount did not always update the date inside the map: on 2026-12-12 the date was still the
+    October one, the old name existed, the backup was skipped, and the 11-18 map was replaced with no copy
+    while the message claimed it had been kept."""
+    safe = re.sub(r"[^A-Za-z0-9]+", "_", str(old.get("as_of", "unknown"))).strip("_")
+    backup = maps_dir / f"system_map_before_recount_{safe}.json"
+    if backup.exists():
+        backup = maps_dir / f"system_map_before_recount_{safe}_{now:%Y%m%d_%H%M%S}.json"
+    backup.write_text(json.dumps(old), encoding="utf-8")
+    return backup
 
 
 if __name__ == "__main__":

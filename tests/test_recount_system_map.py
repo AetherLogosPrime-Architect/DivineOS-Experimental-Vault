@@ -305,3 +305,24 @@ def test_the_findings_are_rewritten_from_the_new_numbers() -> None:
     texts = " ".join(f["title"] + f["text"] for f in new["findings"])
     assert "stale" not in texts
     assert "commands" in texts.lower()
+
+
+def test_an_old_map_is_never_replaced_without_a_copy_of_its_own(tmp_path) -> None:
+    """2026-12-12: the date inside the map was still the October one, so the old backup name was taken, the
+    backup was skipped, and the 11-18 map was replaced with no copy while the script said it had been kept."""
+    import datetime
+    import json
+
+    first = {"as_of": "October 31 2026 afternoon", "marker": "the first old map"}
+    second = {"as_of": "October 31 2026 afternoon", "marker": "the second old map, same stale date"}
+    one = rc.write_backup(first, tmp_path, datetime.datetime(2026, 12, 12, 2, 21, 0))
+    two = rc.write_backup(second, tmp_path, datetime.datetime(2026, 12, 12, 2, 21, 5))
+    assert one != two
+    assert (
+        json.loads(one.read_text(encoding="utf-8"))["marker"] == "the first old map"
+    )  # not overwritten
+    assert (
+        json.loads(two.read_text(encoding="utf-8"))["marker"]
+        == "the second old map, same stale date"
+    )
+    assert "20261212_022105" in two.name
