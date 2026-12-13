@@ -38,7 +38,10 @@ _REPO_SHAPE = re.compile(r"^(?:[\w.-]+/)?[\w.-]+/[\w.-]+$")
 
 FRESH = "fresh"
 BEHIND = "behind"
+BEHIND_CLEAR = "behind-clear"
 COULD_NOT_LOOK = "could-not-look"
+
+_FILE_CAP = 300  # GitHub stops listing a comparison's files here
 
 
 def _ask(args: list[str], run) -> tuple[dict | None, str]:
@@ -91,7 +94,68 @@ def read_state(
             f"the comparison with {base} carries no count of commits behind",
             number,
         )
-    return (BEHIND if behind > 0 else FRESH), behind, "", number
+    if behind == 0:
+        return FRESH, 0, "", number
+    clash = _clash_with_main(where, base, head, compare, run)
+    if clash == "":
+        return BEHIND_CLEAR, behind, "", number
+    return BEHIND, behind, clash, number
+
+
+def _files_between(where: str, older: str, newer: str, run) -> tuple[set[str] | None, str]:
+    """(file names changed from ``older`` to ``newer``, or None and why it cannot be said).
+
+    A rename counts under both names. GitHub's comparison answers with every changed file in one
+    response and stops at 300 (measured 2026-12-12: asking for a hundred a page returned 146
+    files, and a second page carried no list at all). A list that reaches 300 may have been cut
+    off, so it is unknown rather than short: a cut-off list read as a short one would clear a
+    clash.
+    """
+    path = f"repos/{where}/compare/{older}...{newer}"
+    data, why = _ask(["gh", "api", path], run)
+    if data is None:
+        return None, why
+    return _names_of(data)
+
+
+def _names_of(data: dict) -> tuple[set[str] | None, str]:
+    """(the file names a comparison answer lists, or None and why they cannot be trusted)."""
+    files = data.get("files")
+    if not isinstance(files, list):
+        return None, "the comparison carries no list of files"
+    if len(files) >= _FILE_CAP:
+        return None, f"{_FILE_CAP} or more changed files, so the list may be cut off"
+    names: set[str] = set()
+    for entry in files:
+        name = entry.get("filename") if isinstance(entry, dict) else None
+        if not isinstance(name, str):
+            return None, "a changed file has no name"
+        names.add(name)
+        previous = entry.get("previous_filename")
+        if isinstance(previous, str):
+            names.add(previous)
+    return names, ""
+
+
+def _clash_with_main(where: str, base: str, head: str, compare: dict, run) -> str:
+    """ "" when main changed none of the files the request changes since they last agreed.
+
+    Otherwise the words that explain why not: the shared files, or that a list could not be read.
+    A request behind main is fine to merge exactly when main moved only where it is not standing:
+    the files it changes are then built from what was tested, and main's other files are
+    whatever main already had.
+    """
+    mine, why = _names_of(compare)  # the comparison already asked for is the request's own list
+    if mine is None:
+        return f"could not read the files this request changes ({why})"
+    theirs, why = _files_between(where, head, base, run)
+    if theirs is None:
+        return f"could not read the files main changed ({why})"
+    shared = sorted(mine & theirs)
+    if not shared:
+        return ""
+    shown = ", ".join(shared[:5]) + (f" and {len(shared) - 5} more" if len(shared) > 5 else "")
+    return f"main also changed {shown}, which this request changes"
 
 
 def _refusal(number: int | None, state: str, behind: int, why: str, repo: str = "") -> str:
@@ -103,10 +167,12 @@ def _refusal(number: int | None, state: str, behind: int, why: str, repo: str = 
             "look by hand: gh api repos/{owner}/{repo}/compare/main...<head> and read behind_by."
         )
     named = f" -R {repo}" if repo else ""
+    because = f" ({why})" if why else ""
     return (
-        f"BLOCKED: {which} is {behind} commit(s) behind main, so its required checks ran "
-        "against an older main than the one this merge lands on, and GitHub will not stop it "
-        "(the ruleset's strict up-to-date policy is off, measured 2026-10-18).\n\n"
+        f"BLOCKED: {which} is {behind} commit(s) behind main{because}, so its required checks "
+        "ran against an older main than the one this merge lands on, and GitHub will not stop "
+        "it (the ruleset's strict up-to-date policy is off, measured 2026-10-18). A request "
+        "behind main is let through only when main changed none of the files it changes.\n\n"
         f"  Bring it up to date on GitHub, which reruns the checks there:\n"
         f"      gh pr update-branch {number}{named}\n"
         "  Then wait for the checks to go green and merge again. Your review line and "
@@ -122,6 +188,6 @@ def block_reason(bash_command: str, run=subprocess.run) -> str | None:
     """
     for target in merge_targets(bash_command):
         state, behind, why, number = read_state(target.selector, target.repo, run=run)
-        if state != FRESH:
+        if state not in (FRESH, BEHIND_CLEAR):
             return _refusal(number, state, behind, why, target.repo)
     return None

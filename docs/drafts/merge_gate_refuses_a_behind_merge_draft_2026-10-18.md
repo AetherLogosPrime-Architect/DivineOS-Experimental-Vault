@@ -43,3 +43,15 @@ The remedy sentence said a stamped PR's review "still holds" after `update-branc
 ## How we would know it failed
 
 A behind PR merges, or a fresh PR is refused, or a stamped PR that was brought up to date with `update-branch` is refused by a review check. The first is the thing this exists to stop; the others mean the reading or the remedy is wrong.
+
+## Loosened 2026-12-12: a behind request whose files main did not touch may merge (Dad: loosen it immediately)
+
+**What went wrong with the strict form, measured today.** Behind-by-any-amount is the safe stand-in the first section chose, and it ran in the safe direction. With twenty confirmed requests it became the thing Dad named on 2026-11-19 and 2026-11-30 as the cause of the PR trauma: every merge moves main, every other request is one commit behind again, so the house can land one request per test cycle (about ten minutes each) however many are ready. He turned GitHub's own up-to-date setting off for exactly that reason; this gate was the same rule rebuilt inside the house. 2026-12-12 8:53 PM, asked directly: *"Loosen it immediately"*.
+
+**The new question.** Not "is the head behind main" but "did main change any file this request changes". GitHub's compare answers both halves: `compare/{base}...{head}` lists the files the request changed since the merge base, `compare/{head}...{base}` lists the files main changed since the same merge base. If the two lists share no file (counting a rename's old name too), the checks that ran on the older main still describe the files the merge will produce, and the merge may go. This is the "exact question" the first section declined to guess at by timestamps; file sets do not need a timestamp.
+
+**Fourth state, kept apart on purpose:** `behind-clear` (merge may go), beside fresh, behind (an overlap, refused, remedy named as before) and could-not-look (refused). An overlap or anything unreadable keeps today's refusal word for word. The file lists are read a hundred at a time, three pages at most; a list that still fills the third page (more than 299 files) is could-not-look, because a list that may be cut off is not a list.
+
+**What this does not cover, named so silence is not read as coverage.** Two requests that touch different files can still break each other through meaning (a function one renames and the other calls). The first section already conceded that a green check on an older main is only a stand-in for a green check on today's main, and the file test is a narrower stand-in than "any commit behind" was. Main's own push check runs the suite on every merge, so a clash is caught there rather than prevented here; if that happens even once, this loosening is revisited with the clash as evidence. Falsifier, counted in uses: if a request merged under `behind-clear` turns main red in the next ten, this is reverted to the strict form.
+
+**Live only on my seat until the pile is gone.** Dad's rule of 2026-12-12 8:26 PM bars new requests, so this edit lives in the live checkout and is not pushed; it goes up as a request after the pile.

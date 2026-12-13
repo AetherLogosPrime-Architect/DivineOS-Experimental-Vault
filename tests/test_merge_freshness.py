@@ -31,7 +31,9 @@ def _gh(view: subprocess.CompletedProcess, compare: subprocess.CompletedProcess)
 
     def run(args, **_kwargs):
         calls.append(list(args))
-        return answers.pop(0)
+        # Past the two answers, `gh` fails: a request that is behind main then cannot be shown
+        # to be clear of main's changes, so it stays refused (the old behaviour, unchanged).
+        return answers.pop(0) if answers else _done("", code=1)
 
     run.calls = calls  # type: ignore[attr-defined]
     return run
@@ -121,7 +123,7 @@ def test_a_repo_flag_names_the_repository_and_is_not_mistaken_for_the_pr(command
     """Aria's second read of #692: `-R o/r` was read as the pull request, `42 -R o/r` ignored it."""
     run = _gh(VIEW, _compare(3))
     assert mf.block_reason(command, run=run) is not None, command
-    view, compare = run.calls
+    view, compare = run.calls[:2]  # past these two come the file-list questions, not tested here
     assert view[3] == "42", view
     assert "--repo" in view and view[view.index("--repo") + 1] == "o/r", view
     assert "repos/o/r/compare/main...abc123" in " ".join(compare), compare
@@ -171,7 +173,7 @@ def _queue(*answers):
 
     def run(args, **_kwargs):
         calls.append(list(args))
-        return left.pop(0)
+        return left.pop(0) if left else _done("", code=1)
 
     run.calls = calls  # type: ignore[attr-defined]
     return run
@@ -199,7 +201,8 @@ def test_two_fresh_merges_in_one_command_both_pass():
 def test_the_first_stale_merge_stops_the_chain_without_asking_about_the_rest():
     run = _queue(_view(1), _compare(2))
     reason = mf.block_reason("gh pr merge 1 && gh pr merge 2", run=run)
-    assert "#1" in reason and len(run.calls) == 2
+    views = [c for c in run.calls if c[:3] == ["gh", "pr", "view"]]
+    assert "#1" in reason and len(views) == 1, run.calls
 
 
 def test_a_bare_merge_asks_about_the_pr_of_the_checked_out_branch():
@@ -252,3 +255,150 @@ def test_the_surface_is_registered_beside_the_other_merge_gate():
 
     hs.install()
     assert "pr_merge_freshness" in registered("PreToolUse")
+
+
+# --- Loosened 2026-12-12: a request behind main may merge when main did not touch its files ---
+
+
+def _files(*names: str, renamed: dict[str, str] | None = None) -> subprocess.CompletedProcess:
+    """One page of a GitHub comparison's file list; `renamed` maps new name -> old name."""
+    entries = [{"filename": n} for n in names]
+    entries += [{"filename": new, "previous_filename": old} for new, old in (renamed or {}).items()]
+    return _done(json.dumps({"files": entries}))
+
+
+def _compare_listing(pr_files: subprocess.CompletedProcess, behind_by: int = 3):
+    """The comparison with main, which carries both the count and the request's own file list."""
+    return _done(json.dumps({**json.loads(pr_files.stdout), "behind_by": behind_by}))
+
+
+def _behind(pr_files: subprocess.CompletedProcess, main_files: subprocess.CompletedProcess):
+    """A request 3 behind main: its view, the comparison (with its files), then main's files."""
+    return _gh_many(VIEW, _compare_listing(pr_files), main_files)
+
+
+def _gh_many(*answers):
+    return _queue(*answers)
+
+
+def test_a_request_behind_main_whose_files_main_did_not_touch_may_merge():
+    run = _behind(_files("src/a.py", "tests/test_a.py"), _files("docs/other.md"))
+    assert mf.block_reason("gh pr merge 42 --squash", run=run) is None
+
+
+def test_a_request_behind_main_that_shares_a_file_with_main_is_still_refused():
+    run = _behind(_files("docs/ARCHITECTURE.md", "src/a.py"), _files("docs/ARCHITECTURE.md"))
+    reason = mf.block_reason("gh pr merge 42 --squash", run=run)
+    assert reason is not None and "gh pr update-branch 42" in reason
+    assert "docs/ARCHITECTURE.md" in reason and "3 commit" in reason
+
+
+def test_a_rename_counts_under_both_names_so_an_old_name_main_touched_is_a_clash():
+    run = _behind(_files(renamed={"src/new.py": "src/old.py"}), _files("src/old.py"))
+    assert mf.block_reason("gh pr merge 42", run=run) is not None
+
+
+def test_a_rename_on_main_counts_under_both_names_too():
+    run = _behind(_files("src/old.py"), _files(renamed={"src/new.py": "src/old.py"}))
+    assert mf.block_reason("gh pr merge 42", run=run) is not None
+
+
+def test_main_changing_no_file_at_all_leaves_a_behind_request_clear():
+    """Behind by a merge commit only: nothing to clash with."""
+    run = _behind(_files("src/a.py"), _files())
+    assert mf.block_reason("gh pr merge 42", run=run) is None
+
+
+def test_a_request_with_no_changed_files_is_clear():
+    run = _behind(_files(), _files("src/b.py"))
+    assert mf.block_reason("gh pr merge 42", run=run) is None
+
+
+def test_the_two_lists_are_asked_in_each_direction_against_the_real_base():
+    run = _behind(_files("a"), _files("b"))
+    mf.block_reason("gh pr merge 42", run=run)
+    asked = [" ".join(c) for c in run.calls]
+    assert asked[1].endswith("compare/main...abc123"), asked  # the request's files, with the count
+    assert asked[2].endswith("compare/abc123...main"), asked  # main's files since they agreed
+    assert len(asked) == 3, asked
+
+
+def test_a_request_that_is_not_behind_asks_no_file_questions():
+    run = _gh(VIEW, _compare(0))
+    assert mf.block_reason("gh pr merge 42", run=run) is None
+    assert len(run.calls) == 2
+
+
+def test_a_clash_far_down_a_long_list_is_found():
+    """Measured 2026-12-12: GitHub returned 146 files in one response, so a long list is one read."""
+    long_list = [f"f{i}.py" for i in range(250)] + ["late_clash.py"]
+    run = _behind(_files(*long_list), _files("late_clash.py"))
+    reason = mf.block_reason("gh pr merge 42", run=run)
+    assert reason is not None and "late_clash.py" in reason
+
+
+def test_a_list_of_299_files_is_the_whole_list():
+    run = _behind(_files(*[f"f{i}.py" for i in range(299)]), _files("z.py"))
+    assert mf.block_reason("gh pr merge 42", run=run) is None
+
+
+def test_a_list_that_reaches_githubs_300_file_stop_may_be_cut_off_so_it_stays_refused():
+    run = _behind(_files(*[f"f{i}.py" for i in range(300)]), _files("z.py"))
+    reason = mf.block_reason("gh pr merge 42", run=run)
+    assert reason is not None and "gh pr update-branch 42" in reason
+    assert "cut off" in reason
+
+
+def test_main_side_list_at_the_stop_is_cut_off_too():
+    run = _behind(_files("a.py"), _files(*[f"m{i}.py" for i in range(300)]))
+    reason = mf.block_reason("gh pr merge 42", run=run)
+    assert reason is not None and "cut off" in reason
+
+
+@pytest.mark.parametrize(
+    "own",
+    [
+        {"no_files_key": True},
+        {"files": "nope"},
+        {"files": [{"no_name": 1}]},
+        {"files": [7]},
+    ],
+)
+def test_a_request_file_list_that_cannot_be_read_never_clears_a_behind_request(own):
+    compare = _done(json.dumps({"behind_by": 3, **own}))
+    run = _gh_many(VIEW, compare, _files("z.py"))
+    reason = mf.block_reason("gh pr merge 42", run=run)
+    assert reason is not None and "gh pr update-branch 42" in reason
+
+
+@pytest.mark.parametrize(
+    "bad",
+    [
+        _done("", code=1),
+        _done("not json"),
+        _done(json.dumps({"no_files_key": True})),
+        _done(json.dumps({"files": "nope"})),
+        _done(json.dumps({"files": [{"no_name": 1}]})),
+    ],
+)
+def test_main_side_list_unreadable_also_keeps_the_request_refused(bad):
+    run = _gh_many(VIEW, _compare_listing(_files("a.py")), bad)
+    reason = mf.block_reason("gh pr merge 42", run=run)
+    assert reason is not None and "gh pr update-branch 42" in reason
+
+
+def test_a_chain_of_two_behind_but_clear_merges_both_pass():
+    run = _queue(
+        _view(1), _compare_listing(_files("a.py"), 2), _files("x.py"),
+        _view(2), _compare_listing(_files("b.py"), 5), _files("x.py"),
+    )  # fmt: skip
+    assert mf.block_reason("gh pr merge 1 && gh pr merge 2", run=run) is None
+
+
+def test_a_clash_on_the_second_of_a_chain_refuses_the_whole_command():
+    run = _queue(
+        _view(1), _compare_listing(_files("a.py"), 2), _files("x.py"),
+        _view(2), _compare_listing(_files("x.py"), 5), _files("x.py"),
+    )  # fmt: skip
+    reason = mf.block_reason("gh pr merge 1 && gh pr merge 2", run=run)
+    assert reason is not None and "#2" in reason
