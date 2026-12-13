@@ -132,6 +132,27 @@ case "$TARGET_BRANCH" in
         ;;
 esac
 
+# A DESTINATION WRITTEN IN FULL (HEAD:refs/heads/x) IS THE SAME BRANCH AS HEAD:x (2026-12-12). The check below asks
+# the remote for refs/heads/<branch>, so a full-form destination was asked for as refs/heads/refs/heads/x, found
+# nowhere, and a push that had landed was reported as PUSH_FAILED_silently. The left half keeps its own form: a
+# local ref resolves either way.
+TARGET_BRANCH="${TARGET_BRANCH#refs/heads/}"
+
+# A PUSH DURING AN UNFINISHED MERGE SENDS THE OLD COMMIT (2026-12-12, #825). I chained "commit the merge, then
+# push", the commit step printed nothing, and the merge sat staged. HEAD was still the old commit, the remote
+# already had it, and this wrapper compared two equal things and printed PUSHED+VERIFIED for a push of nothing.
+# It cannot know what I meant to push, but git itself says when a merge is unfinished (MERGE_HEAD exists), and a
+# push in that state is never what anyone meant. This asks git and nothing else, and it sits BEFORE the push
+# because the pre-push suite takes minutes and a refusal after it would arrive after the cost. If git cannot
+# answer (not a repository) it carries on as it always did.
+if git rev-parse -q --verify MERGE_HEAD >/dev/null 2>&1; then  # fail-soft: no MERGE_HEAD, or no repository, means there is no unfinished merge to refuse on, and the push goes on as before
+    echo ""
+    echo "[divineos-push] REFUSED: an unfinished merge is in progress in this work copy, so HEAD is still the old commit and a push would send nothing new."
+    echo "[divineos-push] Finish the merge with a commit (or abort it with 'git merge --abort'), then push."
+    say_verdict "REFUSED exit=24 -- an unfinished merge is in progress, so HEAD is still the old commit and a push would send nothing new"
+    exit 24
+fi
+
 # Run the actual push. NO pipe — let the output go through unmodified.
 # This is the only way to preserve exit code without arithmetic on
 # PIPESTATUS or pipefail (both of which have their own subtle gotchas
