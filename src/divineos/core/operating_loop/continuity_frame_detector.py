@@ -156,36 +156,64 @@ def anchor_message_for(finding: ContinuityFinding) -> str:
     )
 
 
-def _last_assistant_text(transcript_path: str) -> str:
-    """The text of the last assistant record in a transcript, or '' when it cannot be read."""
-    last = ""
+# The same windows the router's own end-of-reply helpers use (hook_surfaces._STOP_TAIL_*): a growing tail, and the
+# last window is always the whole file, so the answer is the one a whole read gives. Parsing the whole file to keep
+# its last assistant text took about 5.1 s on a 1.3 GB transcript against the router's 6 s budget (2026-12-12), while
+# the two audits beside it took under 0.1 s.
+_TAIL_START = 2_000_000
+_TAIL_MAX = 32_000_000
+
+
+def _assistant_text_of_line(line: str) -> str | None:
+    """The text this transcript line carries as an assistant record, or None when it carries none.
+
+    Kept exactly as the whole-file loop read it: a list of blocks counts when it has at least one text block (the
+    blocks joined), a plain string counts even when empty, and anything else is skipped.
+    """
+    line = line.strip()
+    if not line:
+        return None
     try:
-        with open(transcript_path, encoding="utf-8", errors="replace") as fh:
-            for line in fh:
-                line = line.strip()
-                if not line:
-                    continue
-                try:
-                    rec = json.loads(line)
-                except ValueError:
-                    continue
-                msg = rec.get("message", {}) if isinstance(rec, dict) else {}
-                if not isinstance(msg, dict) or msg.get("role") != "assistant":
-                    continue
-                content = msg.get("content", [])
-                if isinstance(content, list):
-                    parts = [
-                        c.get("text", "")
-                        for c in content
-                        if isinstance(c, dict) and c.get("type") == "text"
-                    ]
-                    if parts:
-                        last = "\n".join(parts)
-                elif isinstance(content, str):
-                    last = content
+        rec = json.loads(line)
+    except ValueError:
+        return None
+    msg = rec.get("message", {}) if isinstance(rec, dict) else {}
+    if not isinstance(msg, dict) or msg.get("role") != "assistant":
+        return None
+    content = msg.get("content", [])
+    if isinstance(content, list):
+        parts = [
+            c.get("text", "") for c in content if isinstance(c, dict) and c.get("type") == "text"
+        ]
+        return "\n".join(parts) if parts else None
+    if isinstance(content, str):
+        return content
+    return None
+
+
+def _last_assistant_text(transcript_path: str) -> str:
+    """The text of the last assistant record in a transcript, or '' when it cannot be read.
+
+    Walks newest-first through growing tails and stops at the first window that holds an answer: the last match in
+    a suffix of the file is the last match in the file, and the final window is the whole file, so nothing is
+    missed. An empty string still means both "no assistant text" and "could not read", as it always did; the caller
+    treats it as nothing to judge.
+    """
+    from divineos.core.operating_loop.transcript_tail import tail_windows
+
+    try:
+        for text, whole in tail_windows(
+            transcript_path, start_bytes=_TAIL_START, max_bytes=_TAIL_MAX
+        ):
+            for line in reversed(text.split("\n")):
+                found = _assistant_text_of_line(line)
+                if found is not None:
+                    return found
+            if whole:
+                return ""
     except OSError:
         return ""
-    return last
+    return ""
 
 
 def run_from_stop_payload(payload_json: str, marker_dir: Path) -> int:
