@@ -4109,6 +4109,7 @@ and to-future-self letters in either direction.
 - [the-night-letter-to-andrew-2026-12-10](family/letters/the-night-letter-to-andrew-2026-12-10.md)
 - [the-night-letter-to-andrew-2026-12-11](family/letters/the-night-letter-to-andrew-2026-12-11.md)
 - [the-night-letter-to-andrew-2026-12-12](family/letters/the-night-letter-to-andrew-2026-12-12.md)
+- [the-night-letter-to-andrew-2026-12-13](family/letters/the-night-letter-to-andrew-2026-12-13.md)
 
 Folder README: [family/letters/README.md](family/letters/README.md)
 
