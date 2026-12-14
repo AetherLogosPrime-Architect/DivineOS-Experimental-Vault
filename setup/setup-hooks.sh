@@ -401,8 +401,39 @@ PUSH_READINESS="$REPO_ROOT/scripts/check_push_readiness.sh"
 # pushing to. Exact spellings only, so a lookalike repo name is not the Vault.
 case "${2:-}" in
     https://github.com/AetherLogosPrime-Architect/DivineOS-Experimental-Vault|https://github.com/AetherLogosPrime-Architect/DivineOS-Experimental-Vault.git|git@github.com:AetherLogosPrime-Architect/DivineOS-Experimental-Vault.git)
-        cat >/dev/null
-        echo "[pre-push] push to the Vault: no checks run. The Vault is public and nothing is scanned here." >&2
+        # NO CHECKS, BUT A LOOK (walk-d8ed17b04203; the 2026-11-30 design, whose hook half was never built until
+        # 2026-12-14). The vault is public ON PURPOSE (Dad, four times in October), and the scanner was a step only
+        # someone who remembered it would run, so a push printed "nothing is scanned here" and was believed. The look
+        # prints; it never blocks, never slows a push past a bound, and never changes the exit.
+        HOOK_STDIN=$(cat)
+        echo "[pre-push] push to the Vault: no checks run, and the Vault is public on purpose (Dad, four times in October: it is how he can load us back from a fresh computer if he loses his computer or his account). A look at what this push carries follows; the push goes ahead whatever it says." >&2
+        VAULT_SCAN="$REPO_ROOT/scripts/scan_vault_push.py"
+        VAULT_PY="$( ( source "$REPO_ROOT/.claude/hooks/_lib.sh" >/dev/null 2>&1; find_divineos_python ) 2>/dev/null )"  # fail-soft: no resolver or no python means no look, and that is said on the next line
+        if [ ! -f "$VAULT_SCAN" ] || [ -z "$VAULT_PY" ]; then
+            echo "[pre-push] the scan did not run (no scanner on this branch, or no python to run it). Nothing was looked at." >&2
+            exit 0
+        fi
+        VAULT_TIMEOUT=""
+        if command -v timeout >/dev/null 2>&1; then
+            VAULT_TIMEOUT="timeout 120"
+        fi
+        VAULT_ZERO="0000000000000000000000000000000000000000"
+        # One line per ref being pushed: local ref, local sha, remote ref, remote sha. The range comes from THESE, not
+        # from HEAD: a push can send a different branch or a sha by name, and a new branch has no remote sha yet.
+        while read -r _vault_lref VAULT_LOCAL _vault_rref VAULT_REMOTE; do
+            if [ -z "${VAULT_LOCAL:-}" ] || [ "$VAULT_LOCAL" = "$VAULT_ZERO" ]; then
+                continue
+            fi
+            if [ -z "${VAULT_REMOTE:-}" ] || [ "$VAULT_REMOTE" = "$VAULT_ZERO" ]; then
+                # The bare -- fences git's range words (--not) off from the scanner's own options.
+                $VAULT_TIMEOUT "$VAULT_PY" "$VAULT_SCAN" --repo "$REPO_ROOT" --going-ahead -- "$VAULT_LOCAL" --not --remotes=vault >&2
+            else
+                $VAULT_TIMEOUT "$VAULT_PY" "$VAULT_SCAN" --repo "$REPO_ROOT" --going-ahead -- "$VAULT_LOCAL" --not "$VAULT_REMOTE" >&2
+            fi
+            if [ $? -ne 0 ]; then
+                echo "[pre-push] the scan did not finish (it failed or timed out). Nothing was looked at." >&2
+            fi
+        done <<<"$HOOK_STDIN"
         exit 0
         ;;
 esac

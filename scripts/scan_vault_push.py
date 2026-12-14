@@ -287,7 +287,7 @@ def walk_control() -> bool:
         return False
 
 
-def render(report: Report) -> str:
+def render(report: Report, going_ahead: bool = False) -> str:
     lines: list[str] = []
     if report.commits_total and report.commits_examined < report.commits_total and not report.could_not_look:
         lines.append(
@@ -334,7 +334,12 @@ def render(report: Report) -> str:
         lines.append(f"Counted by shape only, never shown: email {email}, phone {phone}{note}.")
     lines.append(_CANNOT_SEE)
     lines.append("If a hit is real: rotate the credential first, then read scripts/leak_response_runbook.py.")
-    lines.append("The push has not happened. Whether it goes is yours and Dad's to decide.")
+    if going_ahead:
+        # Run by the pre-push hook: the push is already under way and nothing waits on this output, so the by-hand line
+        # ("whether it goes is yours to decide") would be false at the moment it is read (walk-d8ed17b04203, Tannen).
+        lines.append("This push goes ahead whatever this says; this is a look and not a gate.")
+    else:
+        lines.append("The push has not happened. Whether it goes is yours and Dad's to decide.")
     return "\n".join(lines)
 
 
@@ -343,6 +348,11 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--repo", default=".")
     parser.add_argument("--his-address-file", default=str(DEFAULT_ADDRESS_FILE))
     parser.add_argument("--max-commits", type=int, default=None, help="stop early on purpose; it says so first")
+    parser.add_argument(
+        "--going-ahead",
+        action="store_true",
+        help="run by the pre-push hook: the last line says the push goes ahead whatever this prints",
+    )
     parser.add_argument("rev_args", nargs="*")
     args = parser.parse_args(argv)
     try:
@@ -365,9 +375,9 @@ def main(argv: list[str] | None = None) -> int:
                     "No vault ref is known here, so every reachable commit was counted (fetch the vault first to narrow it)."
                 )
         report.walk_control_ok = walk_control()
-        print(render(report))
+        print(render(report, going_ahead=args.going_ahead))
     except Exception as exc:  # noqa: BLE001 - a spyglass must never be the thing that blocks the push
-        print(render(Report(could_not_look=f"{type(exc).__name__}: {exc}")))
+        print(render(Report(could_not_look=f"{type(exc).__name__}: {exc}"), going_ahead=args.going_ahead))
     return 0
 
 
