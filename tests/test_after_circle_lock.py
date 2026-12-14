@@ -249,6 +249,24 @@ def test_the_remedies_the_landed_and_correction_gates_prescribe_pass() -> None:
     assert not let_through("Bash", {"command": "python scripts/some_other_script.py"}, None)
 
 
+def test_the_briefing_id_answer_the_briefing_door_asks_for_passes() -> None:
+    """Found live by Aria 2026-12-14, 6:32 AM: the lock refused `divineos briefing-id <id>` while the briefing door
+    was holding the reflection note she owed, so each door's remedy was the other's refusal until Dad spoke. The id is
+    a read (it recalls the briefing's id); chained with work it is still refused."""
+    from divineos.core.his_voice_ends_the_turn import let_through
+
+    assert let_through(
+        "Bash", {"command": "divineos briefing-id 6fe451ae865598c2b9caf214ece7c824"}, None
+    )
+    assert not let_through(
+        "Bash",
+        {
+            "command": "divineos briefing-id 6fe451ae865598c2b9caf214ece7c824 && git push origin main"
+        },
+        None,
+    )
+
+
 def test_powershell_is_never_gated_it_is_the_emergency_key(
     tmp_path: Path, monkeypatch, capsys
 ) -> None:

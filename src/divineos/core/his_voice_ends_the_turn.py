@@ -85,6 +85,9 @@ _READ_AND_RECORD = (
     "compass",
     "compass-ops",
     "briefing",
+    # The answer the briefing door asks for (`divineos briefing-id <id>`): Aria's lock refused it on 2026-12-14 while that
+    # door held the note she owed, so each door's remedy was the other's refusal until Dad spoke. A read, never work.
+    "briefing-id",
     "preflight",
     "hud",
     "context",
