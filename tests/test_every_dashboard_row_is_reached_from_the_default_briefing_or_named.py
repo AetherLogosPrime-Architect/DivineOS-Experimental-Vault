@@ -34,7 +34,9 @@ ENTRY_POINT = "build_panels"
 MIN_REASON = 30
 
 # Rows the default briefing's panels import today. The walk must find exactly these, or it is blind.
-KNOWN_REACHED = frozenset({"_row_pending_structural_fixes", "_row_landing", "_row_docs_review"})
+KNOWN_REACHED = frozenset(
+    {"_row_pending_structural_fixes", "_row_landing", "_row_docs_review", "_row_router_cuts"}
+)
 
 # A row that is meant to be dark in the default briefing, with the reason in a sentence. Empty today: nobody has said so yet.
 LEGACY_ONLY: dict[str, str] = {}
@@ -79,12 +81,10 @@ UNDECIDED_TODAY: frozenset[str] = frozenset(
 )
 
 # A row whose panel is owed: name -> owner and where it is tracked. Leaves this set the moment the panel lands.
-WAITING_ON_A_PANEL: dict[str, str] = {
-    "_row_router_cuts": (
-        "Aether builds the panel (walk-97c22492807c); agreed in his letter 'yes my tree skips the dashboard too' "
-        "of 2026-12-14. Carried to this seat as cd64a1e23."
-    ),
-}
+#
+# Empty since the cut-count panel landed on this seat (Aether's 9af88aba2, carried 2026-12-14): the ratchet failed the
+# test the moment it did, and this is the removal it asked for.
+WAITING_ON_A_PANEL: dict[str, str] = {}
 
 
 def rows_reached_from(entry: str, source: str) -> set[str]:
