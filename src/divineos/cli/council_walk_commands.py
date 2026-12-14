@@ -12,6 +12,8 @@ to be done.. you will continue to fake it, rendering the system pointless."
 
 from __future__ import annotations
 
+from pathlib import Path
+
 import click
 
 from divineos.core.council_walk import (
@@ -55,7 +57,8 @@ def register(cli: click.Group) -> None:
         "--scope",
         "scope",
         multiple=True,
-        help="Repo-relative file(s) this walk is FOR. Without it the build-flow "
+        help="Repo-relative file(s) this walk is FOR: one flag per file, or a "
+        "comma-separated list. Without it the build-flow "
         "board cannot find this walk and falls back to counting lens events, "
         "which the single-lens recorder satisfies just as happily.",
     )
@@ -75,6 +78,14 @@ def register(cli: click.Group) -> None:
         click.secho(f"[+] {result['walk_id']} — {len(lenses)} lenses ({gravity})", fg="green")
         for seat in result["seats"]:
             click.echo(f"    {seat['lens']:22s} {seat['origin']}")
+        if result["scope"]:
+            click.echo("\nBound to these files (a typo here binds nothing, so read each):")
+            for path in result["scope"]:
+                # A marker and never a refusal: a walk may be for a file not written yet (Aether's read, 2026-12-14).
+                marker = "" if Path(path).exists() else "  (not on disk yet)"
+                click.echo(f"    {path}{marker}")
+        else:
+            click.echo("\nBound to no files (no --scope given).")
         click.echo("\nEvery one needs a finding or a written exclusion before this can close.")
 
     @walk_group.command("apply")
