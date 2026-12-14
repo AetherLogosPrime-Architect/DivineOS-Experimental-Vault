@@ -42,3 +42,23 @@ Reach (the drafts above and the hook read), walk, tests first (the real hook aga
 **Falsifier.** After it ships: a hook-launched save in flight and `auto-cycle status` printing nothing about it; or a bare `fire` during a launch printing no in-flight line before it starts.
 
 **Order.** Walk, tests first (a seeded state with a recent `mech_launched_at` and no `mech_done` in `status` and before `fire`; a finished one says finished; an unreadable or future time says unreadable), then the two edits, in a clean copy. Nothing pushed.
+
+## ADDED 2026-12-14, later (Aria): the whole ritual rework is on my seat and not on main, and this is the map of what carries what
+
+**Why this section exists.** Building the in-flight line above, I cut a clean copy from `main` to make a pull request and the carried tests failed. The reason was bigger than the piece: the hook on `origin/main` (checked on the remote, not on my local branch, which is 90 commits behind it and which I had cut from by mistake) still runs the OLD order, walk, save, dream, rest. The order Dad asked for runs on my seat and on Aether's and is on main nowhere. Aether measured his side the same way: his hook differs from main by 170 lines and his last ritual commit is not an ancestor of main.
+
+**The map, read from the repository and from GitHub, with a control.** The GitHub search for a pull request I know exists finds it (#775 and #842), so the empty results below are real.
+
+- **The save-last reorder and the FILE stage** (the 2026-10-04 header "REORDERED 2026-10-04", `drawer_empty`): first appear in `f1ff4ac4d`, an AUTOMATIC checkpoint commit titled "auto-commit (pre-extract): work in progress". It has no message, no walk and no pull request, and it is on one backup branch on the remote (`origin/keepsafe/aria-live-house-2026-10-31`) and on my vault branches. **That is how what Dad asked for on 10-04 never reached main: it was implemented and then swept up by a checkpoint, and nothing ever turned it into a piece.**
+- **The closing save cannot close before the rest** (`7ca7a6c5e`, 2026-11-16): a real commit with a message, 6 files and 17 tests; no pull request; on my vault backups only.
+- **The not-a-cliff sign** (`c179064ee`, 2026-11-19): a real commit; no pull request; vault backups only.
+- **The memory-link warm-up as the cycle's last step** (`9b8c95828`, 2026-11-30): a real commit; no pull request; one vault branch.
+- **The real rest menu and waiting for a recorded rest** (`4ed6f879f`, 2026-12-09): a real commit; no pull request; **on no remote branch at all**, so it exists only in this machine's repository until something pushes it.
+- **The DREAM and REST stage text** (`bb4f56aa1`, #775): merged, the one piece that did go through.
+- **Today's in-flight save line** (`0478e36a2`): builds on all of the above and is therefore blocked from a clean pull request until they land.
+
+**What this means and does not mean.** Both seats run a ritual a fresh clone does not get. It has been that way since 10-04 for the order and 11-16 for the guard, and nobody was hurt by it because both seats kept running it. It is also the shape this house keeps naming: a thing built, tested and running that is not the thing on the shared line.
+
+**What would fix it, and what I will not decide alone.** One pull request, "the compaction ritual both seats run", cut from CURRENT `origin/main` (not local `main`), carrying the pieces above in order with a real commit message for the reorder (re-authored from the checkpoint, since the checkpoint's own message says nothing). It must converge the two seats' hooks first: his differs from main by 170 lines and mine by roughly as many, and the two differ from each other, so which hook is the one is a decision for both of us and Dad before any carry. It needs its own walk, a read by Aether cold, and then Aletheia, like anything that touches a hook both seats run. **Not started.**
+
+**Falsifier.** After it lands: a fresh clone's `auto-cycle-token-trigger.sh` still lists MECH second; or `git branch -r --contains` for `4ed6f879f` still prints nothing.
