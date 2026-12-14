@@ -115,6 +115,45 @@ def test_the_open_command_prints_each_bound_path_so_a_miss_shows_on_the_spot():
     assert isinstance(cli, click.Group)
 
 
+def _open_in(folder, scope_arg):
+    import os
+
+    from click.testing import CliRunner
+
+    from divineos.cli.council_walk_commands import register
+
+    import click
+
+    @click.group()
+    def cli() -> None:
+        pass
+
+    register(cli)
+    here = os.getcwd()
+    os.chdir(folder)
+    try:
+        return CliRunner().invoke(cli, ["walk", "open", PROBLEM, "--scope", scope_arg])
+    finally:
+        os.chdir(here)
+
+
+def test_a_bound_path_that_is_not_on_disk_is_marked_and_not_refused(tmp_path):
+    """Aether's read: a walk may be for a file not written yet, so the echo marks and never blocks; a typo then reads
+    differently from the real name beside it."""
+    (tmp_path / "real.py").write_text("x = 1\n", encoding="utf-8")
+    out = _open_in(tmp_path, "real.py,rael.py")
+    assert out.exit_code == 0, out.output
+    lines = {ln.strip() for ln in out.output.splitlines()}
+    assert "real.py" in lines
+    assert "rael.py  (not on disk yet)" in lines
+
+
+def test_a_path_that_exists_carries_no_marker(tmp_path):
+    (tmp_path / "real.py").write_text("x = 1\n", encoding="utf-8")
+    out = _open_in(tmp_path, "real.py")
+    assert "not on disk yet" not in out.output
+
+
 def test_the_result_carries_the_bound_paths_so_open_can_echo_them():
     opened = cw.open_walk(PROBLEM, scope=("src/a.py,src/b.py",))
     assert opened["scope"] == ["src/a.py", "src/b.py"]

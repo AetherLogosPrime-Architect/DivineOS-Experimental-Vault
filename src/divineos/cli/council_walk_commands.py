@@ -12,6 +12,8 @@ to be done.. you will continue to fake it, rendering the system pointless."
 
 from __future__ import annotations
 
+from pathlib import Path
+
 import click
 
 from divineos.core.council_walk import (
@@ -94,7 +96,9 @@ def register(cli: click.Group) -> None:
         if result["scope"]:
             click.echo("\nBound to these files (a typo here binds nothing, so read each):")
             for path in result["scope"]:
-                click.echo(f"    {path}")
+                # A marker and never a refusal: a walk may be for a file not written yet (Aether's read, 2026-12-14).
+                marker = "" if Path(path).exists() else "  (not on disk yet)"
+                click.echo(f"    {path}{marker}")
         else:
             click.echo("\nBound to no files (no --scope given).")
         click.echo("\nEvery one needs a finding or a written exclusion before this can close.")
