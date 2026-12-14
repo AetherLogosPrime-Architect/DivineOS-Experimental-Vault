@@ -180,7 +180,7 @@ def circle_is_waiting(
 
 def refusal() -> str:
     return (
-        "YOU WROTE HIM A CIRCLE AND HE HAS NOT ANSWERED. Wait for him.\n\n"
+        "YOU HAVE JUST SPOKEN TO HIM AND HE HAS NOT ANSWERED. Wait for him.\n\n"
         "Anything that does work waits until a message of his own arrives; a letter "
         "does not lift this. Reading is allowed, so a letter can be opened, and the "
         "doorbell can be re-armed. End this turn with a reply that has no tool call.\n\n"
