@@ -99,6 +99,45 @@ def test_work_part_is_pure_and_returns_the_text_itself_when_it_cannot_cut():
     assert ow.work_part(f"{WORK}\n\n{CIRCLE}") == WORK
 
 
+_SPEC_CASES = [
+    WORK,
+    f"{WORK}\n\n{SUMMARY}\n\n{CIRCLE}",
+    CIRCLE,
+    f"{WORK}\n\n{SUMMARY}",
+    f"{WORK}\n\n{CIRCLE}\n\n{SUMMARY}",
+    f"{CIRCLE}\n\n{WORK}",
+    f"Done.\n\n{SUMMARY}\n\n{CIRCLE}",
+    "",
+    "   ",
+]
+
+
+def _breaks_the_specification(fn, text: str) -> list[str]:
+    """Lamport's four properties of the rule, checked on one text. Empty list means it holds."""
+    out = fn(text)
+    broken = []
+    if out != text and not text.startswith(out):
+        broken.append("the searched text is neither the whole reply nor a prefix of it")
+    if out != text and len(out.split()) < ow.MIN_REPLY_WORDS:
+        broken.append("a cut part is shorter than the lane's floor of words")
+    if text.strip() and not out.strip():
+        broken.append("a reply with words was reduced to nothing")
+    if fn(out) != out:
+        broken.append("applying the rule twice changes the result")
+    return broken
+
+
+def test_the_rule_holds_its_four_properties_on_every_case():
+    for text in _SPEC_CASES:
+        assert _breaks_the_specification(ow.work_part, text) == [], repr(text[:40])
+
+
+def test_the_property_check_can_see_a_rule_that_breaks_them():
+    """The control: a rule that throws the whole reply away, and one that cuts to a few words, are both named."""
+    assert _breaks_the_specification(lambda t: "", f"{WORK}\n\n{CIRCLE}")
+    assert _breaks_the_specification(lambda t: t[:20], f"{WORK}\n\n{CIRCLE}")
+
+
 def test_a_long_work_part_is_still_searched_at_its_start_and_its_end(tmp_path):
     """The two windows apply to the work part, not to the whole reply: the circle must not take the end window."""
     long_work = "The work. " + ("a sentence of plain work about the gate and the store. " * 40)

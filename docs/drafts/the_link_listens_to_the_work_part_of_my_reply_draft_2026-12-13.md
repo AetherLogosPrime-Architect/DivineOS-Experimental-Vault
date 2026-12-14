@@ -35,6 +35,14 @@ Cases pinned by tests (two of them are Aether's, from his own replies):
 
 It does not touch the prompt-time lane (`own_words_block` in `memory_linkage_own_words.py`, "close to what I said last turn"): that lane reads sentences through a different function and I have not measured the circle on it. It does not make the lane better on fit; it removes one measured cause of misses. It cannot see a circle written without the heading. It does nothing about a work part that is itself all feeling.
 
+## What the council walk added (walk-706afbb8dc9b, 10 lenses)
+
+- **The cut has a cost, and it is written here (Wayne).** In the replay, four of the twenty cards only the full text brought were clear fits, as many as the work part's four. Cutting the circle gives those four up in exchange for fewer misses and far fewer vague cards. One of them answered a promise to Dad ("I won't forget"). The alternative, not built and not measured: also search the circle, but cap its share of the three places so it cannot crowd the work. The second day's replay should count clear fits lost from the circle, and decide between them.
+- **The rule is pinned as properties, not only as examples (Lamport).** The searched text is the whole reply or a prefix of it; a cut part has at least the lane's floor of words; a reply with words is never reduced to nothing; applying the rule twice changes nothing. A control shows the checker names a rule that breaks them.
+- **A named limit (Wittgenstein).** The check is not code-fence aware: an uppercase `## SUMMARY` at the start of a line inside a fenced code block would cut the work part there. The uppercase requirement keeps a work reply's own "## Summary of results" safe; the fence case is left.
+- **Worst case is no worse than today (Schneier).** Writing feeling words before the heading, or leaving the heading out, makes the lane search the whole text exactly as it does now. No new attack, and this is not a security measure.
+- **What was left alone (Dijkstra).** The search of his own words beside the card search still reads the full text; the circle effect was not measured there.
+
 ## The base problem, found while building
 
 `core/own_words_stop.py`, `.claude/hooks/own_words_link_stop.py`, `core/ask_after_his_words.py` and their tests were committed to my live branch on 2026-11-14 (`cc86da901`) with the message that they "sat in the worktree on no branch". They are not on origin/main. Both houses run them, so the lane is live, but main (what a fresh copy gets) does not carry it, and nothing has reviewed it. Aether's seat has the file too (he cited its install callers). **Owed, before this piece can be a PR:** a separate piece that lands the Stop-time own-words lane on main with its tests and its hook registration, reviewed like any other. This piece is built on top of it and says so.
