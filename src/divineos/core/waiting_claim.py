@@ -29,9 +29,11 @@ reported and never converted into either a pass or a block.
 
 from __future__ import annotations
 
+import json
 import re
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass, field
+from pathlib import Path
 
 _PR = re.compile(r"#(\d{2,5})(?!\d)")
 _HER = re.compile(r"\baletheia\b", re.IGNORECASE)
@@ -149,6 +151,53 @@ def render_block(verdict: Verdict) -> str:
         "not count: that fix has moved.",
     ]
     return "\n".join(lines)
+
+
+STORE_NAME = "waiting_claim_carried.json"
+
+
+def _key(m: Missing) -> str:
+    return f"{m.pr}@{m.head[:9]}"
+
+
+def _carried_keys(store: Path, stretch: str) -> set[str]:
+    try:
+        row = json.loads(store.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return set()
+    if not isinstance(row, dict) or row.get("stretch") != stretch:
+        return set()
+    keys = row.get("keys")
+    return {str(k) for k in keys} if isinstance(keys, list) else set()
+
+
+def unseen_this_stretch(missing: list[Missing], stretch: str, store: Path) -> list[Missing]:
+    """The findings not yet carried since his last message.
+
+    A claim sits in the stretch's text on every Stop until he speaks, including across machine-started turns, and
+    reading the carried note clears it, so asking only "is it still pending" lets the same finding return at the
+    top of every compose (Aether measured 6 in 6 turns, 2026-12-13). So what was carried is remembered by (claim,
+    head), keyed by his last message, and forgotten when he speaks: a new message is a new stretch, and a moved head
+    is a new finding. An empty ``stretch`` means his last message could not be read; nothing is filtered then, and
+    the caller falls back to the pending-note check.
+    """
+    if not stretch:
+        return list(missing)
+    seen = _carried_keys(store, stretch)
+    return [m for m in missing if _key(m) not in seen]
+
+
+def mark_carried(missing: list[Missing], stretch: str, store: Path) -> None:
+    """Remember these as carried for this stretch. Best effort: a write that fails only costs a repeat note."""
+    if not stretch or not missing:
+        return
+    keys = _carried_keys(store, stretch) | {_key(m) for m in missing}
+    try:
+        store.parent.mkdir(parents=True, exist_ok=True)
+        store.write_text(json.dumps({"stretch": stretch, "keys": sorted(keys)}), encoding="utf-8")
+    except OSError:
+        # fail-soft: the finding is already in the carry; losing this memory means a repeat note, not a lost one.
+        pass
 
 
 def real_head_of(pr: int) -> "tuple[str, str] | None":

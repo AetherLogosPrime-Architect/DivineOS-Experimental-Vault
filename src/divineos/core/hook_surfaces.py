@@ -1097,6 +1097,29 @@ def _assistant_text_since_refusal(payload: dict, marker: str) -> str:
     return "\n".join(_last_assistant_blocks(payload, since_refusal=marker))
 
 
+def _his_last_record_key(payload: dict) -> str:
+    """Names the stretch: which message of his my latest reply sits after. "" when it cannot be read.
+
+    A surface that must say something once per stretch (waiting_claim) needs to know when he has spoken again,
+    because a claim stays in the stretch's text on every Stop until then. Empty means could-not-read, never "no
+    message": the caller then falls back to a weaker check rather than treating the stretch as new or old.
+    """
+    path = _transcript_file(payload)
+    if path is None:
+        return ""
+
+    def scan() -> str:
+        for lines, whole in _windows(path):
+            for rec in reversed(list(_records(lines))):
+                if _is_his_record(rec):
+                    return str(rec.get("uuid") or rec.get("timestamp") or "")
+            if whole:
+                return ""
+        return ""
+
+    return _memo(path, "his_last_record_key", scan)
+
+
 def _this_turns_action_stream(payload: dict) -> str:
     """Raw transcript text since his last message. RAISES if it cannot be read.
 
@@ -2266,14 +2289,23 @@ def waiting_claim_surface(payload: dict) -> SurfaceOutcome | None:
         # must not send yet. The house settled this on 2026-09-12 (hooks/stop_carry.py): put the finding at the top
         # of my next compose, and refuse only if it cannot be written down. A claim already pending is not carried
         # a second time, or the same note would return at the end of every turn in the stretch.
+        from divineos.core import waiting_claim as wc
         from divineos.hooks import stop_carry
 
-        if not any(f.gate == name and f.reason == block for f in stop_carry.pending()):
+        # Once per stretch per (claim, head), remembered by his last message: reading the carried note clears it,
+        # and the claim stays in the stretch's text on every later Stop, so "is it still pending" alone let the
+        # same finding return at the top of every compose (Aether measured 6 in 6, 2026-12-13).
+        stretch = _his_last_record_key(payload)
+        store = stop_carry.carry_path().parent / wc.STORE_NAME
+        fresh = wc.unseen_this_stretch(verdict.missing, stretch, store)
+        block = wc.render_block(wc.Verdict(missing=fresh)) if fresh else ""
+        if block and not any(f.gate == name and f.reason == block for f in stop_carry.pending()):
             fallback = stop_carry.carry_or_block(name, block)
             if fallback is not None:
                 return SurfaceOutcome(
                     name=name, refused=True, reason=str(fallback["reason"]), state="spoke"
                 )
+            wc.mark_carried(fresh, stretch, store)
         return SurfaceOutcome(name=name, state="nothing-to-say")
     if verdict.could_not_check:
         return SurfaceOutcome(name=name, error=verdict.could_not_check, state="could-not-run")

@@ -34,7 +34,7 @@ The force moves from "write again now" to "tell me first thing next turn". The c
 
 Three more things the council walk (`walk-dd92255bac7e`, 13 lenses) added, each a hole it found in my first plan:
 
-- **One claim is carried once, not every turn.** Without this, the same finding would be re-carried at the end of every turn in the same stretch (Meadows: a new loop resists the fix). The carry skips a finding already pending.
+- **One claim at one head is carried once per stretch of his, not every turn.** The walk (Meadows) saw that a new loop would resist the fix; my first answer was "skip what is still pending", and Aether's cold read (2026-12-13) measured the hole in it: reading the note clears it, the claim stays in the stretch's text, so the finding returned at the top of 6 turns in 6. Now what was carried is remembered by claim and head (`waiting_claim_carried.json`, next to the carry), keyed by his last message in the transcript, and forgotten when he speaks. A moved head is a new finding. If his last message cannot be read, the old pending-note check is the fallback, and that is said here as a weaker case, not hidden.
 - **The finding speaks gently but firmly**, in the voice Dad asked for (2026-12-13), not in capitals. It names the sentence and says it is mine to settle (Angelou).
 - **It is read back through the real path.** The test carries through the real surface and then reads it with `stop_carry.compose`, so a carry nobody reads cannot pass (Breaker, Taleb).
 
@@ -52,7 +52,7 @@ Three more things the council walk (`walk-dd92255bac7e`, 13 lenses) added, each 
 4. A told claim (a letter at the real head exists) carries nothing.
 5. An unwritable carry falls back to refusing, with the retry-scope text.
 6. `render_block` quotes the matched sentence.
-7. The same claim over several turns is carried once (dedupe).
+7. The same claim over several turns is carried once; read and cleared six times with the text unchanged still arrives once (Aether's measurement); a new message of his carries it afresh; a moved head is a new finding; an unreadable stretch falls back to the pending check; the stretch key is read from a real transcript file and changes when he speaks.
 8. A head that cannot be read stays could-not-run: not carried, not a pass (Hoare).
 9. Twenty-two replays of the real offending text through the real surface, with the repair flag toggling: zero refusals, carry file stays inside the ceiling (Popper).
 10. Carried through the surface, then read back by `stop_carry.compose`: the sentence appears (Breaker).

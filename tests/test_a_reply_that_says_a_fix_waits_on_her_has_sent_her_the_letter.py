@@ -104,11 +104,13 @@ def test_the_surface_is_registered_on_stop():
 def _wire(monkeypatch, tmp_path, text, letters=None, table=None):
     """Point the real surface at a temp carry file, canned text, canned letters and canned heads."""
     from divineos.core import hook_surfaces as hs
-    from divineos.core import his_lessons_shelf, landing_status, waiting_claim
+    from divineos.core import landing_status, waiting_claim
 
-    # The surface asks whose seat this checkout is; this test's claim is about the aether side, so pin it
-    # (it passed only on Aether's own checkout and failed on Aria's, found 2026-12-01).
-    monkeypatch.setattr(his_lessons_shelf, "seat", lambda _path: "aether")
+    from divineos.core import his_lessons_shelf
+
+    # The surface asks which seat it runs on from the working folder; pinned so the result does not depend on
+    # where the test runner happens to start (the editor's runner starts in the main Aria folder).
+    monkeypatch.setattr(his_lessons_shelf, "seat", lambda _cwd: "aether")
     carry_file = tmp_path / "stop_carry.jsonl"
     monkeypatch.setenv("DIVINEOS_STOP_CARRY", str(carry_file))
     monkeypatch.setattr(hs, "_last_assistant_text", lambda payload: text)
@@ -176,6 +178,115 @@ def test_the_same_claim_is_carried_once_not_every_turn(monkeypatch, tmp_path):
     for _ in range(5):
         hs.waiting_claim_surface({})
     assert len(stop_carry.pending()) == 1
+
+
+def _stretch(monkeypatch, key):
+    """Say which message of his the reply sits after (the transcript's last record of his)."""
+    from divineos.core import hook_surfaces as hs
+
+    monkeypatch.setattr(hs, "_his_last_record_key", lambda payload: key)
+
+
+def test_a_claim_read_and_cleared_is_not_carried_again_until_he_speaks(monkeypatch, tmp_path):
+    # Aether's measurement, 2026-12-13: surface, then the compose clears the carry, six times with the text
+    # unchanged -> the finding arrived at the top of the compose 6 times in 6 turns. The same loop in softer
+    # clothes. One claim at one head is carried once per stretch of his.
+    from divineos.hooks import stop_carry
+
+    hs, _ = _wire(monkeypatch, tmp_path, "#722 waits on Aletheia.")
+    _stretch(monkeypatch, "his-message-1")
+    arrivals = 0
+    for _ in range(6):
+        hs.waiting_claim_surface({})
+        arrivals += len(stop_carry.pending())
+        stop_carry.clear()
+    assert arrivals == 1
+
+
+def test_when_he_speaks_again_the_same_unsettled_claim_is_carried_afresh(monkeypatch, tmp_path):
+    from divineos.hooks import stop_carry
+
+    hs, _ = _wire(monkeypatch, tmp_path, "#722 waits on Aletheia.")
+    _stretch(monkeypatch, "his-message-1")
+    hs.waiting_claim_surface({})
+    stop_carry.clear()
+    _stretch(monkeypatch, "his-message-2")
+    hs.waiting_claim_surface({})
+    assert len(stop_carry.pending()) == 1
+
+
+def test_a_changed_head_in_the_same_stretch_is_a_new_finding(monkeypatch, tmp_path):
+    from divineos.core import waiting_claim
+    from divineos.hooks import stop_carry
+
+    hs, _ = _wire(monkeypatch, tmp_path, "#722 waits on Aletheia.")
+    _stretch(monkeypatch, "his-message-1")
+    hs.waiting_claim_surface({})
+    stop_carry.clear()
+    moved = {722: ("OPEN", "a" * 40)}
+    monkeypatch.setattr(waiting_claim, "real_head_of", heads(moved))
+    hs.waiting_claim_surface({})
+    assert len(stop_carry.pending()) == 1
+
+
+def test_when_the_stretch_cannot_be_read_it_still_carries_once_while_unread(monkeypatch, tmp_path):
+    from divineos.hooks import stop_carry
+
+    hs, _ = _wire(monkeypatch, tmp_path, "#722 waits on Aletheia.")
+    _stretch(monkeypatch, "")
+    for _ in range(3):
+        hs.waiting_claim_surface({})
+    assert len(stop_carry.pending()) == 1
+    stop_carry.clear()
+    hs.waiting_claim_surface({})
+    assert len(stop_carry.pending()) == 1
+
+
+def _line(kind: str, uuid: str, text: str) -> str:
+    import json
+
+    if kind == "user":
+        return json.dumps(
+            {"type": "user", "uuid": uuid, "message": {"role": "user", "content": text}}
+        )
+    return json.dumps(
+        {
+            "type": "assistant",
+            "uuid": uuid,
+            "message": {"role": "assistant", "content": [{"type": "text", "text": text}]},
+        }
+    )
+
+
+def test_the_stretch_key_is_read_from_a_real_transcript_and_changes_when_he_speaks(tmp_path):
+    # The tests above stand in for this function; this one runs the real thing on a real file (Breaker).
+    from divineos.core import hook_surfaces as hs
+
+    path = tmp_path / "t.jsonl"
+    path.write_text(
+        "\n".join(
+            [
+                _line("user", "his-1", "first thing he said"),
+                _line("assistant", "mine-1", "#722 waits on Aletheia."),
+                _line("assistant", "mine-2", "more from me"),
+            ]
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+    assert hs._his_last_record_key({"transcript_path": str(path)}) == "his-1"
+    with path.open("a", encoding="utf-8") as f:
+        f.write(_line("user", "his-2", "he spoke again") + "\n")
+        f.write(_line("assistant", "mine-3", "ok") + "\n")
+    hs._TRANSCRIPT_MEMO.clear()
+    assert hs._his_last_record_key({"transcript_path": str(path)}) == "his-2"
+
+
+def test_the_stretch_key_is_empty_when_there_is_no_transcript_to_read(tmp_path):
+    from divineos.core import hook_surfaces as hs
+
+    assert hs._his_last_record_key({}) == ""
+    assert hs._his_last_record_key({"transcript_path": str(tmp_path / "missing.jsonl")}) == ""
 
 
 def test_a_different_claim_is_carried_as_well(monkeypatch, tmp_path):
