@@ -73,6 +73,12 @@ from pathlib import Path
 #: two policies. Andrew 2026-09-06: "you see 87% of text reaching you truncated
 #: and you think.. this is just fine.."
 DELIVERY_BUDGET = 10_000
+#: Bytes held back from the budget, only when something is cut, so the notice that names the cut can itself arrive.
+NOTICE_RESERVE = 400
+#: How many cut surfaces the notice names before it counts the rest, and how much of one name it keeps. Together with
+#: the reserve these guarantee the notice cannot outgrow the room made for it.
+NOTICE_NAMES = 8
+NOTICE_NAME_CHARS = 32
 
 EVENTS: tuple[str, ...] = (
     "SessionStart",
@@ -871,6 +877,22 @@ def _collapse_repeats(result: "RouterResult") -> None:
             outcome.output = pointer
 
 
+def withheld_notice(withheld: list[str]) -> str:
+    """The one line, in the text I read, naming the surfaces the packing cut. Never longer than the reserve minus a newline.
+
+    Names only: it recovers the fact of a cut and not the surface (a surface cut every turn is lost until the lane is
+    trimmed or reordered). Capped at NOTICE_NAMES names of NOTICE_NAME_CHARS characters and then counted, so its size is
+    bounded by construction and not by hope.
+    """
+    shown = [name[:NOTICE_NAME_CHARS] for name in withheld[:NOTICE_NAMES]]
+    rest = len(withheld) - len(shown)
+    tail = f" and {rest} more" if rest else ""
+    notice = (
+        f"[router] withheld over the delivery budget, did not arrive: {', '.join(shown)}{tail}."
+    )
+    return notice[: NOTICE_RESERVE - 1]
+
+
 def main(event: str, payload: dict) -> int:
     """Doorbell entry point. Prints, returns the exit code, never raises.
 
@@ -891,6 +913,14 @@ def main(event: str, payload: dict) -> int:
         # call and says the same thing is the wallpaper he has named, so unchanged text collapses to a pointer.
         _collapse_repeats(result)
     out, withheld = result.deliverable()
+    if withheld:
+        # Make room for the notice FIRST, then build it from what the second pass cut (the reserve can push one more
+        # surface out, and the notice must say so). It goes into `out` before the lane decides how `out` travels, so it
+        # rides the same nested JSON as the text it reports on (walk-de05e52eef37, Hoare). The stderr line below stays
+        # as the record in the hook's own log; it was never what I read.
+        out, withheld = result.deliverable(DELIVERY_BUDGET - NOTICE_RESERVE)
+        notice = withheld_notice(withheld)
+        out = f"{out}\n{notice}" if out else notice
     # WHERE PLAIN STDOUT ARRIVES AND WHERE IT DOES NOT (measured 2026-11-28 in a 522 MB transcript: the
     # commit-time prime, spoken as plain stdout through this router, was recorded 1,062 times as a hook that
     # succeeded and 0 times as context the model received; the state gate, which prints the JSON form, arrived
