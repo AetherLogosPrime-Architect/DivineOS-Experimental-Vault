@@ -35,6 +35,13 @@ def _isolated(tmp_path, monkeypatch):
     yield
 
 
+def _finding(lens):
+    """A finding that names one of the lens's methods and quotes its own step, so it passes whether or not this tree
+    also carries the contact rule at apply time (my working copy does; main did not when this was written)."""
+    method = get_council_engine().get_expert(lens).core_methodologies[0]
+    return f"[{method.name}] {method.steps[0]}. {method.description}. {FINDING}"
+
+
 def _receipts(lens, walk_id):
     return [
         e
@@ -67,7 +74,7 @@ def test_a_real_finding_is_accepted_after_wear_with_no_placeholder():
     lens = w["lenses"][0]
     cw.wear_lens(w["walk_id"], lens)
     time.sleep(0.01)
-    cw.apply_lens(w["walk_id"], lens, FINDING, question=1)  # no refusal first
+    cw.apply_lens(w["walk_id"], lens, _finding(lens), question=1)  # no refusal first
     row = next(r for r in cw.status(w["walk_id"])["lenses"] if r["lens"] == lens)
     assert row["state"] == "APPLIED"
 
@@ -88,7 +95,7 @@ def test_wear_of_a_lens_already_settled_is_refused():
     w = cw.open_walk(PROBLEM)
     lens = w["lenses"][0]
     cw.wear_lens(w["walk_id"], lens)
-    cw.apply_lens(w["walk_id"], lens, FINDING, question=1)
+    cw.apply_lens(w["walk_id"], lens, _finding(lens), question=1)
     with pytest.raises(cw.WalkRefused) as caught:
         cw.wear_lens(w["walk_id"], lens)
     assert "already settled" in str(caught.value)
@@ -112,7 +119,7 @@ def test_wearing_twice_is_allowed_and_one_finding_still_settles_it():
     lens = w["lenses"][0]
     cw.wear_lens(w["walk_id"], lens)
     cw.wear_lens(w["walk_id"], lens)
-    cw.apply_lens(w["walk_id"], lens, FINDING, question=1)
+    cw.apply_lens(w["walk_id"], lens, _finding(lens), question=1)
     row = next(r for r in cw.status(w["walk_id"])["lenses"] if r["lens"] == lens)
     assert row["state"] == "APPLIED"
 
@@ -121,7 +128,7 @@ def test_the_first_refusal_for_an_undelivered_lens_names_the_wear_command():
     w = cw.open_walk(PROBLEM)
     lens = w["lenses"][0]
     with pytest.raises(cw.WalkRefused) as caught:
-        cw.apply_lens(w["walk_id"], lens, FINDING, question=1)
+        cw.apply_lens(w["walk_id"], lens, _finding(lens), question=1)
     assert f"divineos walk wear {w['walk_id']} {lens}" in str(caught.value)
 
 
