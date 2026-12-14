@@ -189,6 +189,25 @@ def test_the_refusal_never_asks_for_a_circle_or_any_words_to_him() -> None:
     assert "explain" not in text
 
 
+def test_the_wrapper_calls_a_hook_module_that_exists_and_is_in_the_settings() -> None:
+    """2026-12-13: the hook file was first placed under .claude/hooks, the wrapper imports it as a package
+    module, so it exited 0 saying could-not-look and held nothing while looking built. Written, not built.
+    This pins the two halves of the plug-in: the module the wrapper names resolves, and the settings file
+    runs the wrapper."""
+    import importlib.util
+    import re
+
+    root = Path(__file__).resolve().parent.parent
+    wrapper = (root / ".claude" / "hooks" / "after-a-circle-the-work-waits.sh").read_text(
+        encoding="utf-8"
+    )
+    named = re.search(r"-m (divineos\.hooks\.\w+)", wrapper)
+    assert named, "the wrapper no longer names a hook module"
+    assert importlib.util.find_spec(named.group(1)) is not None
+    settings = (root / ".claude" / "settings.json").read_text(encoding="utf-8")
+    assert "after-a-circle-the-work-waits.sh" in settings
+
+
 def test_the_refusal_is_short_enough_to_read_and_not_narrate() -> None:
     # A long refusal invites a long reply about it. The first version ran past 900 characters.
     assert len(lock.refusal()) <= 600
