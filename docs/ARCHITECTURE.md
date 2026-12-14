@@ -770,6 +770,7 @@ src/divineos/
     replay_record.py           Replay a change against the real record of his turns, before building it.
     bypass_key.py              One bypass key per seat, spent on use, replaced only by a dogfooded fix.
     his_voice_ends_the_turn.py When he speaks into a running turn, nothing more runs until the turn ends.
+    after_circle_lock.py       After a circle the work waits until he speaks; stands down while he is away (2026-12-14, Aria's build, carried to this seat).
     light_embedder.py          The same sentence vectors, without the seventeen-second import.
     question_hold.py           A question to Dad holds the work until he answers (Aria, 2026-09-29).
     channel_letter_capture.py  Give a letter written straight into the shared channel a home in the repo.
@@ -856,6 +857,7 @@ src/divineos/
     my_posts_since_his_last.py A count of my own posts since his last real message, put in front of me at the start of every turn.
     closing_line_observer.py   Queue each reply ending at Stop, read it off the reply path, and keep the counts honest.
     unsorted_line.py           The standing line: how many of his kept messages I have not sorted. Never refuses, never claims a...
+    after_circle_lock.py       After a circle, the work waits until he speaks.
 
   analysis/
     _session_types.py          Session analysis type definitions
@@ -907,6 +909,7 @@ src/divineos/
     distancing_intercept.py    First concrete IntraTurnIntercept (2026-07-15) — wraps core.operating_loop.distancing_detector, intercepts distancing-grammar before emit rather than warning post-hoc
     distancing_intercept_hook.py  Stop-hook wiring for DistancingIntercept (2026-07-16, Aletheia cold-audit finding #1) — reads transcript path, extracts last assistant text, runs scan_text, emits Stop-hook block-decision JSON on fire. Fail-open.
     front_door_hook.py         Front-door wiring (2026-09-24, build/dad-kept-and-known) — `keep` on UserPromptSubmit keeps each message of Andrew's as it arrives; `settle` at Stop confirms it onto his record by the harness stamp (before each tool call the sort_first router surface settles instead, since it must see his message filed before it checks). Never blocks; failures are recorded as could-not-file.
+    after_circle_hook.py       PreToolUse wiring for after_circle_lock (2026-12-14, Aria's build, carried to this seat) — when my last reply ended in the room heading and no message of his has arrived since, a tool call that does work is refused; PowerShell is never gated, and what reads, records him or settles a gate's remedy passes by the same list his_voice uses. An unreadable transcript lets the call through and says it could not look.
     his_voice_hook.py          PreToolUse wiring for his_voice_ends_the_turn (2026-09-24, Aria with Aether) — when Andrew speaks into a running turn (a human-stamped queued_command after the turn's opening record), every further tool call is refused until the turn ends, so the reply to him, with no tool call beside it, is the last thing he receives; divineos commands and the letter scripts pass. An unreadable transcript lets the call through and says it could not look.
     response_scope_intercept_hook.py  Stop-hook wiring for ResponseScopeIntercept (2026-07-16, closes Aletheia Round 1 Finding 1's last dark instance) — reads claim_scope_active StateMarker via find_active_marker, runs ResponseScopeIntercept scan on last assistant reply, consumes marker regardless of verdict. Pairs with the upstream emit in operating_loop_audit.py after detect_unverified_claim fires. Fail-open.
     gate_event_ledger.py       Ledger helper for gate fire/clear events (2026-07-15, Aletheia audit finding #2) — record_gate_fire, record_gate_clearance, compute_falsification_ratio; lets falsification_signal derive its threshold from accumulated data instead of hardcoded 0.85

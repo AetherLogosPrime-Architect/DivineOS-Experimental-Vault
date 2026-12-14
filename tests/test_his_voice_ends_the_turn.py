@@ -755,8 +755,13 @@ def test_it_and_sort_first_together_leave_a_way_through(tmp_path, monkeypatch):
     sort_cmd = 'divineos his sort s1 --kind standing --to aria --reason "his goodnight"'
     watch_cmd = "bash scripts/letter_doorbell.sh aria"
     assert both(sort_cmd) == (True, True)
-    assert both(watch_cmd) == (False, True)  # sort-first holds it until he is sorted
-    assert both("git commit -m 'more work'") == (False, False)
+    # SUPERSEDED 2026-12-14 (the old expectation kept here): until 2026-12-09 sort-first held the watch command and the
+    # work until he was sorted, so these two read (False, True) and (False, False). The sort lock was redesigned to
+    # never refuse the message that opened the turn now running, or anything that arrived after it (draft
+    # the_sort_lock_returns_on_earlier_turns_only_draft_2026-12-09, test_the_sort_lock_returns_on_earlier_turns_only),
+    # and his goodnight here arrives MID-turn, so sort-first now refuses nothing. His-voice still holds the work.
+    assert both(watch_cmd) == (True, True)
+    assert both("git commit -m 'more work'") == (True, False)
     his_asks.sort("s1", his_asks.STANDING, "his goodnight", "aria", addressed_to="aria")
     assert both(watch_cmd) == (True, True)
     assert both("git commit -m 'more work'") == (True, False)  # mine holds the work to the end
