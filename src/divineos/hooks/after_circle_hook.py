@@ -35,6 +35,8 @@ def main() -> int:
     tool_name = str(payload.get("tool_name") or "")
     tool_input = payload.get("tool_input") or {}
     path = payload.get("transcript_path")
+    if lock.never_gated(tool_name):
+        return 0  # PowerShell is the emergency key (Dad, 2026-12-07) and no lock may hold it
     if let_through(tool_name, tool_input, path):
         return 0
     if not path:

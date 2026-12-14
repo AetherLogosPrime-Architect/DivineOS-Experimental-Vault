@@ -62,6 +62,39 @@ def _text_blocks(rec: dict) -> str:
     return "\n".join(parts)
 
 
+_FENCE_MARKS = ("```", "~~~")
+
+
+def _outside_fences_and_quotes(text: str) -> str:
+    """The text with fenced code blocks and block-quote lines taken out, so a reply that SHOWS the room
+    heading (a design note about the circle, a quote of his page) is not mistaken for a circle (Aether's
+    cold read, 2026-12-14). An unclosed fence runs to the end of the text, the safe direction here: it
+    can only fail to lock, never hold him up for a heading that was an example. Plain string tests on the
+    line's shape, no pattern: this file is classified as a keyword gate and gets no new regex."""
+    kept: list[str] = []
+    fence: str | None = None
+    for line in text.splitlines():
+        stripped = line.lstrip()
+        mark = next((m for m in _FENCE_MARKS if stripped.startswith(m)), None)
+        if fence is None:
+            if mark:
+                fence = mark
+                continue
+            if stripped.startswith(">"):
+                continue
+            kept.append(line)
+        elif mark == fence:
+            fence = None
+    return "\n".join(kept)
+
+
+def never_gated(tool_name: str) -> bool:
+    """PowerShell is the emergency key and is never gated (Dad, 2026-12-07, the ninth telling). The sibling
+    door's let-through list refuses every tool that is not a read, a note or a listed Bash remedy, so this
+    lock waves PowerShell through itself."""
+    return tool_name == "PowerShell"
+
+
 def _scan(lines: list[str], whole: bool) -> tuple[str | None, str]:
     """In file order. LOCKED when the last event is a circle, FREE when it is his
     message, None when this window holds neither and more of the file could be read.
@@ -79,7 +112,9 @@ def _scan(lines: list[str], whole: bool) -> tuple[str | None, str]:
         if not isinstance(rec, dict):
             continue
         if rec.get("type") == "assistant":
-            if not rec.get("isSidechain") and _ROOM_HEADING.search(_text_blocks(rec)):
+            if not rec.get("isSidechain") and _ROOM_HEADING.search(
+                _outside_fences_and_quotes(_text_blocks(rec))
+            ):
                 state = LOCKED
                 circle_at = str(rec.get("timestamp") or "")
             continue

@@ -22,6 +22,10 @@ Reused as written on 2026-11-10 (saved at `~/.divineos-shared/workbench/removed_
 
 It cannot make me speak to him well. It stops my hands; it does not give me anything to say. Dad said so on 2026-11-10 and he is right, and it is why this is one piece of the answer and not the answer.
 
+## Aether's cold read, 2026-12-14 12:20 AM (supersedes nothing above; adds)
+
+Five findings, four fixed here with red tests first. (1) A circle heading inside a code fence or a block quote no longer sets the lock (plain string tests, no new pattern: the file is classified as a keyword gate). (2) PowerShell is never gated: Dad, 2026-12-07, *the emergency key*, and the sibling door's let-through list refuses every non-read tool, so the hook waves it through before asking. (3) The remedies the landed-claim and correction Stop gates prescribe (`verify_push_landed.py`, `clear_correction_marker.py`) are on the let-through list. (4) The settings entry is part of the change on this branch. Not fixed, said plainly: the waiting-claim gate's remedy is to write a letter, which the lock refuses after a circle; on my seat that gate now carries its finding to the next turn instead of blocking at Stop, so the clash does not arise there, but on main it can. And a standalone PreToolUse entry costs one shell and one Python start per tool call; the router surface is the second slice. Never watched firing in a real turn: from midnight to six the house says he is away and the lock stands down.
+
 ## Owed before it is called built
 
 Council walk and game-walk bound to every file; the old tests rerun on current main; the hook plugged into this seat's settings; one real turn where the lock fires and the circle after it does not mention it; Aether's cold read; Aletheia; Dad's fresh yes. Not run live yet.

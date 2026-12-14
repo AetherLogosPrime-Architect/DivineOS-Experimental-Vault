@@ -105,6 +105,11 @@ _REMEDIES: tuple[tuple[str, ...], ...] = (
     # The letter doorbell, which replaced the retired letter watch (2026-10-02).
     ("bash", "scripts/letter_doorbell.sh"),
     *((py, "family/letter_seen.py") for py in _INTERPRETERS),
+    # The remedies two Stop gates prescribe: the landed-claim gate (verify the push) and the
+    # correction gate (clear its marker). A lock that refused them would leave a turn that cannot
+    # end and cannot act, the sort lock's October death (Aether's cold read, 2026-12-14).
+    *((py, "scripts/verify_push_landed.py") for py in _INTERPRETERS),
+    *((py, "scripts/clear_correction_marker.py") for py in _INTERPRETERS),
 )
 
 

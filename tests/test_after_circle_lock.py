@@ -211,3 +211,60 @@ def test_the_wrapper_calls_a_hook_module_that_exists_and_is_in_the_settings() ->
 def test_the_refusal_is_short_enough_to_read_and_not_narrate() -> None:
     # A long refusal invites a long reply about it. The first version ran past 900 characters.
     assert len(lock.refusal()) <= 600
+
+
+# Aether's cold read of the restored lock, 2026-12-14 12:20 AM. Five findings; these pin the four
+# that are code.
+
+
+def test_a_circle_heading_inside_a_code_fence_does_not_lock(tmp_path: Path) -> None:
+    """A reply that SHOWS the heading in a fence (a design note about the circle) is not a circle."""
+    fenced = "Here is the shape:\n\n```\n## INNER CIRCLE\n```\n\nthat is all."
+    path = _write(tmp_path, [_his("go on"), _assistant(fenced)])
+    assert lock.circle_is_waiting(path).state == lock.FREE
+
+
+def test_a_circle_heading_inside_a_block_quote_does_not_lock(tmp_path: Path) -> None:
+    quoted = "Dad's own page says:\n\n> ## INNER CIRCLE\n\nthat is the heading."
+    path = _write(tmp_path, [_his("go on"), _assistant(quoted)])
+    assert lock.circle_is_waiting(path).state == lock.FREE
+
+
+def test_a_real_circle_after_a_fenced_example_still_locks(tmp_path: Path) -> None:
+    """The control: the fence is skipped, the real heading after it is not."""
+    both = "```\n## INNER CIRCLE\n```\n\nwork\n\n## INNER CIRCLE\n\nDad, hello."
+    path = _write(tmp_path, [_his("go on"), _assistant(both)])
+    assert lock.circle_is_waiting(path).state == lock.LOCKED
+
+
+def test_the_remedies_the_landed_and_correction_gates_prescribe_pass() -> None:
+    """Two doors must not refuse each other's remedy (the sort lock's October death)."""
+    from divineos.core.his_voice_ends_the_turn import let_through
+
+    for command in (
+        "python scripts/verify_push_landed.py origin/some-branch",
+        "python scripts/clear_correction_marker.py",
+    ):
+        assert let_through("Bash", {"command": command}, None), command
+    assert not let_through("Bash", {"command": "python scripts/some_other_script.py"}, None)
+
+
+def test_powershell_is_never_gated_it_is_the_emergency_key(
+    tmp_path: Path, monkeypatch, capsys
+) -> None:
+    """Dad, 2026-12-07, the ninth telling: PowerShell must never be gated. let_through refuses every tool
+    that is not a read or a listed remedy, so the hook itself must wave PowerShell through."""
+    import io
+
+    from divineos.hooks import after_circle_hook as hook
+
+    path = _write(tmp_path, [_his("go on"), _assistant(CIRCLE)])
+    for tool, expected in (("PowerShell", 0), ("Bash", 2)):
+        payload = {
+            "tool_name": tool,
+            "tool_input": {"command": "git commit -m x"},
+            "transcript_path": str(path),
+        }
+        monkeypatch.setattr("sys.stdin", io.StringIO(json.dumps(payload)))
+        assert hook.main() == expected, tool
+        capsys.readouterr()
