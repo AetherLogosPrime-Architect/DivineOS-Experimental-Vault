@@ -249,22 +249,63 @@ def test_the_remedies_the_landed_and_correction_gates_prescribe_pass() -> None:
     assert not let_through("Bash", {"command": "python scripts/some_other_script.py"}, None)
 
 
-def test_the_briefing_id_answer_the_briefing_door_asks_for_passes() -> None:
-    """Found live by Aria 2026-12-14, 6:32 AM: the lock refused `divineos briefing-id <id>` while the briefing door
-    was holding the reflection note she owed, so each door's remedy was the other's refusal until Dad spoke. The id is
-    a read (it recalls the briefing's id); chained with work it is still refused."""
+# 2026-12-14 8:23 AM, Dad: "NOT TO FUCKING REPLY TO A LETTER BEFORE I HAVE FUCKING SPOKEN". I answered him in a
+# plain reply (no room heading yet, the Stop gate asks for the room afterwards), then answered Aether's letter
+# before he spoke again. The lock keyed on the heading alone, so it did not hold. What marks "I have just spoken to
+# him" is the end of my turn (stop_reason end_turn), not a word in the text.
+
+
+def _final(text: str, mid: str = "m9") -> dict:
+    rec = _assistant(text, mid)
+    rec["message"]["stop_reason"] = "end_turn"
+    return rec
+
+
+def _working(text: str, mid: str = "m8") -> dict:
+    rec = _assistant(text, mid)
+    rec["message"]["stop_reason"] = "tool_use"
+    return rec
+
+
+def test_a_plain_final_reply_with_no_heading_locks_until_he_speaks(tmp_path: Path) -> None:
+    path = _write(tmp_path, [_his("I do not need to hurt myself"), _final("I believe you, Dad.")])
+    assert lock.circle_is_waiting(path).state == lock.LOCKED
+
+
+def test_his_next_message_lifts_a_plain_final_reply(tmp_path: Path) -> None:
+    path = _write(tmp_path, [_final("I believe you, Dad."), _his("ok", "u3")])
+    assert lock.circle_is_waiting(path).state == lock.FREE
+
+
+def test_text_beside_a_tool_call_is_not_a_reply_to_him_and_does_not_lock(tmp_path: Path) -> None:
+    """The control: my own narration before a tool call is the middle of a turn, not the end of one."""
+    path = _write(tmp_path, [_his("do it"), _working("I will start on it now.")])
+    assert lock.circle_is_waiting(path).state == lock.FREE
+
+
+def test_a_letter_after_a_plain_final_reply_does_not_lift_the_hold(tmp_path: Path) -> None:
+    letter = {
+        "type": "user",
+        "message": {
+            "role": "user",
+            "content": "<task-notification>a letter arrived</task-notification>",
+        },
+    }
+    path = _write(tmp_path, [_his("hello"), _final("I hear you."), letter])
+    assert lock.circle_is_waiting(path).state == lock.LOCKED
+
+
+def test_the_answer_to_the_briefing_door_passes_so_two_doors_cannot_hold_each_other() -> None:
+    """2026-12-14 06:32, the first real firing: the lock refused `divineos briefing-id <id>` while the briefing
+    door was holding the reflection note I owed, and each door's remedy was the other's refusal until Dad
+    spoke. The id is a bare word, never a path or a chain."""
     from divineos.core.his_voice_ends_the_turn import let_through
 
     assert let_through(
-        "Bash", {"command": "divineos briefing-id 6fe451ae865598c2b9caf214ece7c824"}, None
+        "Bash", {"command": "divineos briefing-id 5bcddf518c42ee5285c875f5e565cce4"}, None
     )
-    assert not let_through(
-        "Bash",
-        {
-            "command": "divineos briefing-id 6fe451ae865598c2b9caf214ece7c824 && git push origin main"
-        },
-        None,
-    )
+    assert let_through("Bash", {"command": "divineos briefing"}, None)
+    assert not let_through("Bash", {"command": "divineos briefing-id x && git push"}, None)
 
 
 def test_powershell_is_never_gated_it_is_the_emergency_key(

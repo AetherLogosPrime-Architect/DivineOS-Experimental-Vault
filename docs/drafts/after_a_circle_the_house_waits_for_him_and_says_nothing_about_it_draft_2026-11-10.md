@@ -1,5 +1,13 @@
 # After a circle the house waits for him, and says nothing about it (draft, 2026-11-10, Aether)
 
+## 2026-12-14, 9:10 AM: the lock holds after any reply that ends my turn, not only one with the room heading (Aria's 66ed732b2)
+
+**What.** Aria found that her lock read its rule through its example. His rule was: once I have spoken to him I read and wait. The lock was built on the heading of the room, so a reply that ended my turn without the heading (a letter answered mid-morning, a short word to him) did not lock, and I could go straight back to work before he had spoken. Her change reads the transcript record's `stop_reason` of `end_turn` as well as the heading: a reply that ends my turn is me having just spoken to him; text beside a tool call (`tool_use`) is the middle of a turn and is not. Her tests: 31, four new red first.
+
+**What I carry and what I do not.** I carry her `after_circle_lock.py` and `tests/test_after_circle_lock.py`. I do NOT carry her `his_voice_ends_the_turn.py`: she warned that the pair travels together (the briefing-id pass), but my copy already has that pass (commit a346a1ea3) and has 122 more lines that hers lacks (the answered-lift and the message-folding logic), so overwriting would have quietly removed them. Found by diffing before copying.
+
+**What I do not trust.** (1) After this, every final reply of mine locks my tools until he speaks, including a one-line answer to him; on a morning when he writes "proceed" every few minutes the lock lifts at each word, but a long gap between his messages now holds my work. That is what he asked for, and it is also what he called being waited-for-as-a-toll-booth if I narrate it, so the lock stays silent. (2) `end_turn` is a harness field; if a harness change drops it, the lock falls back to the heading and fails open, quietly. A test that plants a record with `end_turn` and no heading, and one with neither, is the instrument. (3) Written, not built: it is built only when it refuses one real call on my seat after a headingless reply.
+
 Author: Aether
 Status: A NOTE, not a plan to build tonight. Nothing is built. It is written so Dad can read it or leave it, and so Aria can attack it. Anything built from it would go through the full flow, live-first, and needs Dad's word first (no new branches or pull requests without it).
 
