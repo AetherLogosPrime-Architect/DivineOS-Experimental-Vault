@@ -11,7 +11,7 @@ src/divineos/
   __init__.py                  Package init
   __main__.py                  python -m divineos entry point
   seed.json                    Initial knowledge seed (versioned)
-  cli/                         CLI package (535 commands across 135 modules)
+  cli/                         CLI package (539 commands across 135 modules)
     __init__.py                Entry point and command registration
     _helpers.py                Shared CLI utilities
     _wrappers.py               Output formatting wrappers
@@ -105,6 +105,7 @@ src/divineos/
     council_required_commands.py  council log/show/recent/check/emergency-skip — CLI for the council-required enforcement gate.
     audit_commands.py          external validation (Watchmen)
     audit_artifact_commands.py  audit prepare-artifact — tree-hash-bound orphan-commit artifact for guardrail review (solves the commit-needs-round-needs-diff-on-origin loop)
+    arrival_control_commands.py arrival-control start/report/status — arm and read the check that a line printed on a hook lane reaches the model (2026-12-14)
     auto_cycle_commands.py     auto-cycle status/fire/defer-check — CLI for phase 1 mechanical pre-compaction pipeline (Andrew 2026-07-10)
     doctor_commands.py         diagnostic verification (clone separation)
     bio_commands.py            Bio sheet — show, edit, history, write
@@ -662,6 +663,7 @@ src/divineos/
     findings_ledger.py         Findings ledger — a single living record of every past-and-present audit finding.
     finding_backlog.py         Unfixed findings block work at the place or the moment they name. Built 2026-09-09 against the measurement that of the twenty blocking doors in the house, none reads the findings store — so filing a diagnosis costs nothing and ignoring one costs nothing. NOTE: not yet wired to a door; it is the scheduler role, and until it has a caller it is a module rather than a mechanism.
     foundational_truths_surface.py Foundational-truths surface — surfaces relevant kiln principles by trigger match.
+    arrival_control.py         Arrival control — a one-time word per hook lane (PostToolUse, UserPromptSubmit), stored only as a hash, reported by what the model saw; proves a lane reaches the model before the linking door rides on it (2026-12-14)
     auto_cycle.py              Auto-cycle phase 1 — mechanical pipeline before compaction.
     closure_verification.py    Closure-shape citation verification — the substance-binding mechanism.
     gate_emit.py               Gate-emit noise-suppression primitive (Aletheia audit finding #2).

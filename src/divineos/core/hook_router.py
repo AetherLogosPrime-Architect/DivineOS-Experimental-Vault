@@ -793,6 +793,13 @@ COLLAPSE_POLICY: dict[str, CollapsePolicy] = {
             "collapsing it again at the router would hide which part changed."
         ),
     ),
+    "arrival_control_prompt": CollapsePolicy(
+        kind="never",
+        why=(
+            "Prints a one-time word, once, only while the arrival control is armed. The word is the whole "
+            "point: collapsing it to a pointer would make a lane look dead when only the copy was shortened."
+        ),
+    ),
     "context_heartbeat": CollapsePolicy(
         kind="never",
         why=(
