@@ -364,6 +364,7 @@ def open_walk(problem: str, gravity: str = "normal", scope: tuple[str, ...] = ()
     gravity = (gravity or "normal").strip().lower()
     if gravity not in GRAVITY_FLOORS:
         raise WalkRefused(f"gravity must be one of {', '.join(GRAVITY_FLOORS)} — got {gravity!r}")
+    scope = _normalize_scope(scope)
 
     floor = GRAVITY_FLOORS[gravity]
     seats = _surface_seats(problem, floor=floor)
@@ -402,7 +403,39 @@ def open_walk(problem: str, gravity: str = "normal", scope: tuple[str, ...] = ()
         conn.commit()
     finally:
         conn.close()
-    return {"walk_id": walk_id, "lenses": lenses, "seats": shown}
+    return {"walk_id": walk_id, "lenses": lenses, "seats": shown, "scope": list(scope)}
+
+
+def _looks_like_a_path(piece: str) -> bool:
+    """A file name: it ends in a dot and one to five letters or digits ("notes.md", "docs/v1.2")."""
+    dot = piece.rfind(".")
+    ext = piece[dot + 1 :]
+    return dot > 0 and 1 <= len(ext) <= 5 and ext.isalnum()
+
+
+def _normalize_scope(scope: tuple[str, ...]) -> tuple[str, ...]:
+    """Read the scope the way `council log --scope` does: commas (and semicolons) separate paths.
+
+    `walk open --scope a.py,b.py` used to store ONE path "a.py,b.py", bind to no file, and close unbound with nothing
+    said, three times on 2026-12-14. The sibling command already split on commas, so the comma form is accepted here too.
+    What cannot be read two ways is refused: an entry whose whitespace-separated pieces include two or more that look
+    like paths. A single path with a space in it (one path-like piece) is left alone. Known edge, stated in the
+    draft: a name like "docs/v1.2 notes.md" has two path-like pieces and is refused; write it as its own flag and
+    the refusal tells you so.
+    """
+    kept: list[str] = []
+    for entry in scope:
+        for piece in entry.replace(";", ",").split(","):
+            piece = piece.strip()
+            if not piece:
+                continue
+            if sum(1 for token in piece.split() if _looks_like_a_path(token)) >= 2:
+                raise WalkRefused(
+                    f"this scope entry looks like several paths written as one: {piece!r}. "
+                    "Use one --scope flag once per file, or separate the paths with commas."
+                )
+            kept.append(piece)
+    return tuple(kept)
 
 
 def _settle(walk_id: str, lens: str, state: str, content: str, minimum: int) -> None:

@@ -91,6 +91,12 @@ def register(cli: click.Group) -> None:
         click.secho(f"[+] {result['walk_id']} — {len(lenses)} lenses ({gravity})", fg="green")
         for seat in result["seats"]:
             click.echo(f"    {seat['lens']:22s} {seat['origin']}")
+        if result["scope"]:
+            click.echo("\nBound to these files (a typo here binds nothing, so read each):")
+            for path in result["scope"]:
+                click.echo(f"    {path}")
+        else:
+            click.echo("\nBound to no files (no --scope given).")
         click.echo("\nEvery one needs a finding or a written exclusion before this can close.")
 
     @walk_group.command("apply")
