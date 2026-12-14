@@ -137,6 +137,29 @@ def my_words(records: list[dict], _genuine_user_text) -> str:
     ).strip()
 
 
+# The house's two closing headings (a reply ends in a SUMMARY and an INNER CIRCLE). Uppercase on purpose: a work
+# reply with its own "## Summary of results" keeps its words. They are read here only to choose which text is
+# embedded, never to judge, block or score a reply.
+_CLOSING_HEADING = re.compile(r"^[ \t]*##[ \t]+(?:SUMMARY|INNER CIRCLE)\b", re.MULTILINE)
+
+
+def work_part(text: str) -> str:
+    """The text to search for cards: the part before the first closing heading, if that part is long enough.
+
+    Measured 2026-12-13 by two graders on a blind sheet: the cards the work part of a reply brings up fit better and
+    are less vague than the cards the full reply brings up, because the closing circle is all feeling words and drags
+    the search toward feelings whatever the work was. When there is no heading, or the part before it is too short to
+    search on (a reply that is only the circle IS the circle), the whole text is searched exactly as before.
+    """
+    cut = _CLOSING_HEADING.search(text)
+    if cut is None:
+        return text
+    head = text[: cut.start()].strip()
+    if len(re.findall(r"[a-zA-Z']+", head)) < MIN_REPLY_WORDS:
+        return text
+    return head
+
+
 def windows(text: str) -> list[str]:
     if len(text) <= WINDOW_CHARS:
         return [text]
@@ -283,7 +306,7 @@ def hand_back(
         lane_state = dict
     started = time.perf_counter()
     best: dict[str, MemoryLinkagePayload] = {}
-    for window in windows(text):
+    for window in windows(work_part(text)):
         for payload in retrieve(window, None):
             key = _key(payload)
             if key not in best or payload.similarity > best[key].similarity:
