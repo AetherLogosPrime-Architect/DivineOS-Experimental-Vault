@@ -728,12 +728,18 @@ def explain_turn(
         rows: list[dict[str, object]] = []
         for similarity, item in passers + misses:
             recency_days = _days_since(item.filed_at_unix)
+            # The live paths drop a held line after the bar, so the diagnostic must tell the same story
+            # (walk-64918a2d0c26): not passed, not surfaced, and its first line is not printed, because
+            # showing his hurt words to whoever asks why is the thing the hold exists to stop. THIS SEAT'S COPY
+            # LACKED IT until 2026-12-13: main's own old-hurt test file failed 10 of 22 against it while I
+            # believed the hold held (walk-894e8463bf80).
+            held = pain_hold.is_held(item.source, item.content)
             rows.append(
                 {
                     "id": item.id,
                     "title": item.title,
                     "similarity": similarity,
-                    "passed": similarity >= bar,
+                    "passed": similarity >= bar and not held,
                     "importance": item.importance_score,
                     "recency_days": recency_days,
                     "rank": composite_score(
@@ -743,9 +749,11 @@ def explain_turn(
                         importance_score=item.importance_score,
                     ),
                     "chunk_chars": len(item.content),
-                    "first_line": item.content.strip().splitlines()[0][:160]
-                    if item.content.strip()
-                    else "",
+                    "first_line": "[kept out as old hurt; found by a deliberate ask]"
+                    if held
+                    else (
+                        item.content.strip().splitlines()[0][:160] if item.content.strip() else ""
+                    ),
                 }
             )
         for row, (_, item) in zip(rows, passers + misses, strict=True):
