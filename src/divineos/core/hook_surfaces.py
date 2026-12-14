@@ -3213,7 +3213,7 @@ def pre_response_context_surface(payload: dict) -> SurfaceOutcome | None:
 
 
 def _memory_lookup_within(
-    prompt: str, transcript_path: str | None, seconds: float
+    prompt: str, transcript_path: str | None, seconds: float, session_id: str | None = None
 ) -> tuple[str, Any]:
     """Run the memory lookup, waiting at most ``seconds``. Returns ("done", block) or ("failed", reason).
 
@@ -3234,7 +3234,7 @@ def _memory_lookup_within(
         try:
             from divineos.core.memory_linkage import compose_block
 
-            result = ("done", compose_block(prompt, transcript_path))
+            result = ("done", compose_block(prompt, transcript_path, session_id=session_id))
         except Exception as exc:  # noqa: BLE001 — never cost a turn
             result = ("failed", f"{type(exc).__name__}: {exc}")
         with lock:
@@ -3281,7 +3281,14 @@ def memory_link_surface(payload: dict, *, budget_s: float | None = None) -> Surf
         else last_good.seconds_left(os.environ.get(last_good.LAUNCH_ENV))
     )
     started = time.perf_counter()
-    kind, value = _memory_lookup_within(prompt, payload.get("transcript_path") or None, left)
+    from divineos.core import link_shown_ledger
+
+    kind, value = _memory_lookup_within(
+        prompt,
+        payload.get("transcript_path") or None,
+        left,
+        session_id=link_shown_ledger.session_key(payload),
+    )
     failure = str(value) if kind == "failed" else getattr(value, "could_not_run", None)
     if failure:
         had_saved = last_good.load() is not None

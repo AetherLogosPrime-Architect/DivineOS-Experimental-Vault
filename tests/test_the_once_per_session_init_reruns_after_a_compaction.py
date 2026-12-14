@@ -60,6 +60,23 @@ def test_a_compaction_clears_this_sessions_markers(tmp_path: Path) -> None:
     assert other.exists(), "another session's marker must not be touched"
 
 
+def test_a_compaction_also_clears_this_sessions_memory_link_ledger(tmp_path: Path) -> None:
+    """2026-12-14: the memory link's shown-ledger (core/link_shown_ledger.py) lives beside the markers and is cleared by
+    this same hook, so a card the link already printed into the emptied context may come back once. Another session's
+    ledger is never touched. Taleb, on walk-05f6be3c2904: one added name in a delete list is what gets forgotten."""
+    d = tmp_path / ".divineos" / "session_init"
+    d.mkdir(parents=True)
+    (d / "abc123.done").write_text("x")
+    (d / "abc123.link_shown.json").write_text("{}")
+    other = d / "zzz999.link_shown.json"
+    other.write_text("{}")
+    p = _run(tmp_path, {"session_id": "abc123", "source": "compact"})
+    assert p.returncode == 0, p.stderr
+    assert not (d / "abc123.done").exists(), "control: the hook ran"
+    assert not (d / "abc123.link_shown.json").exists()
+    assert other.exists(), "another session's ledger must not be touched"
+
+
 def test_no_markers_is_fine(tmp_path: Path) -> None:
     p = _run(tmp_path, {"session_id": "nothing-here", "source": "compact"})
     assert p.returncode == 0

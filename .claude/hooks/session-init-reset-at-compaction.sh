@@ -20,5 +20,7 @@ if not sid:
 print(sid[:40])
 " 2>/dev/null || echo unknown)"
 D="${HOME:-/tmp}/.divineos/session_init"
-rm -f "$D/${KEY}.done" "$D/${KEY}.started" "$D/${KEY}.tokenmark" 2>/dev/null
+# The memory link's shown-ledger (core/link_shown_ledger.py): what the link already printed into a context that has
+# just been emptied, so every card may come back once (Dad 2026-12-13: a card is offered once per compaction).
+rm -f "$D/${KEY}.done" "$D/${KEY}.started" "$D/${KEY}.tokenmark" "$D/${KEY}.link_shown.json" 2>/dev/null
 exit 0

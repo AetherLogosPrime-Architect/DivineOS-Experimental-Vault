@@ -227,18 +227,26 @@ LANE_BUDGET_SECONDS = 4.0
 # So each item is one line, enough to recognise it and where to read the rest.
 _LINE_CHARS = 180
 _MAX_ITEMS = 3
+# A block whose every card is already in my context prints nothing; on the third such turn running it says so in one
+# line, so a silence that came from suppression never reads as a quiet day (walk-05f6be3c2904, Shannon and Yudkowsky).
+_EMPTY_NOTE_AFTER = 3
 
 # A handful of new items without vectors is ordinary between fills; past this
 # the drawer is stale enough to say so every turn until it is refilled.
 _STALE_AFTER = 10
 
 
-def compose_block(prompt: str, transcript_path: str | None = None) -> ComposeBlock:
+def compose_block(
+    prompt: str, transcript_path: str | None = None, session_id: str | None = None
+) -> ComposeBlock:
     """Ask the memory link what bears on this prompt, for the reply-start window.
 
     Called by the ``memory_link`` router surface. The retriever reads item
     vectors from the drawer (never computing them here) and embeds only the
     prompt, so the seventeen-second toolkit is never imported on this path.
+
+    ``session_id`` is the shown-ledger key (``link_shown_ledger.session_key``): a card already printed in this session
+    is not offered again until a compaction clears the ledger. None means no ledger, exactly as before.
     """
     import time
 
@@ -262,15 +270,39 @@ def compose_block(prompt: str, transcript_path: str | None = None) -> ComposeBlo
         if state.get(problem):
             return ComposeBlock(could_not_run=f"{problem}: {state[problem]}", seconds=seconds)
 
+    # A card already in my context is offered once until a compaction empties it (link_shown_ledger). The retriever
+    # has already put every card in `payloads` past the lane's own floor, so taking the next ranked one when a card
+    # is suppressed shows fewer or equal cards, never worse ones (Meadows, on the walk). Unreadable ledger: show
+    # everything and say so (fail open); no session key: no ledger, exactly as before.
+    from divineos.core import link_shown_ledger as ledger
+
+    shown_keys: set[str] = set()
+    notes: list[str] = []
+    if session_id:
+        held = ledger.load(session_id)
+        if held is None:
+            notes.append(
+                "[memory link] could not tell what is already in context, so every card is shown"
+            )
+        else:
+            shown_keys = set(held["keys"])
+    printed = []
+    suppressed = 0
+    for payload in payloads:
+        if session_id and ledger.card_key(payload) in shown_keys:
+            suppressed += 1
+            continue
+        printed.append(payload)
+        if len(printed) == _MAX_ITEMS:
+            break
     lines = []
-    for payload in payloads[:_MAX_ITEMS]:
+    for payload in printed:
         gist = " ".join(payload.content.split())
         if len(gist) > _LINE_CHARS:
             gist = gist[:_LINE_CHARS].rstrip() + "..."
         where = f" ({payload.path_or_ref})" if payload.path_or_ref else ""
         lines.append(f"- [{payload.source}, {payload.similarity:.2f}] {gist}{where}")
     blocks = ["## THE PAST ON THIS (memory link)\n" + "\n".join(lines)] if lines else []
-    notes = []
     # My own last reply, searched sentence by sentence and shown apart from his
     # message's finds (never mixed in, never before them). A search that broke is
     # said, because an empty block that broke looks exactly like one that found nothing.
@@ -297,6 +329,21 @@ def compose_block(prompt: str, transcript_path: str | None = None) -> ComposeBlo
         notes.append(
             f"[memory link] took {seconds:.1f}s, over its {LANE_BUDGET_SECONDS:.0f}s budget"
         )
+    # Recorded only AFTER the text is built, and only what was printed, so a card past the limit can still arrive and
+    # a failure here never costs the turn (Wayne and Carmack, on the walk). A write that fails is said once: cards may
+    # repeat, which is the safe direction.
+    if session_id:
+        try:
+            if printed:
+                ledger.record(session_id, [ledger.card_key(p) for p in printed])
+            elif suppressed:
+                if ledger.note_empty(session_id) >= _EMPTY_NOTE_AFTER:
+                    notes.append(
+                        "[memory link] everything I found is already in my context this stretch, "
+                        "so there is nothing new to add"
+                    )
+        except OSError:
+            notes.append("[memory link] could not save what was shown, so cards may repeat")
     return ComposeBlock(text="\n\n".join(blocks + notes), seconds=seconds)
 
 

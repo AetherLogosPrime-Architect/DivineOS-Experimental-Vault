@@ -849,6 +849,7 @@ src/divineos/
     closing_line_reader.py     Read the ending of a reply by meaning, and say whether it closes a door on Dad.
     hook_over_limit.py         Runs that went past their own time limit, which "started and never ended" cannot see.
     memory_link_last_good.py   The memory link's last good result, kept so a late lookup is never silence.
+    link_shown_ledger.py       The memory link's shown-ledger: a card already in my context is offered once, until a compaction clears it (one small file per session beside the init markers; the compaction hook deletes it).
     warm_desk.py               The warm desk: one process that keeps the memory link's lanes loaded and answers the end-of-turn ...
     play_side.py               The play side and the work side: which checks go quiet while a game table is live.
     memory_guard.py            A heavy job does not start while memory is already near the ceiling.
