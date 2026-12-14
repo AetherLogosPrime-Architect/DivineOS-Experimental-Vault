@@ -2978,6 +2978,35 @@ def context_heartbeat_surface(payload: dict) -> SurfaceOutcome | None:
     return SurfaceOutcome(name="context_heartbeat", state="nothing-to-say")
 
 
+def _arrival_surface(name: str, lane: str) -> SurfaceOutcome:
+    """One lane of the arrival control: print its one-time word if the lane is armed, otherwise say nothing.
+
+    A thin wrapper by design (walk-08937fc4ebe8, Dijkstra): it never judges arrival, it only prints. A corrupt state
+    file raises inside the core and is declared could-not-run here, because silence would read as a quiet lane.
+    """
+    try:
+        from divineos.core import arrival_control
+
+        text = arrival_control.surface_text(lane)
+    except Exception as exc:  # noqa: BLE001 - said aloud as could-not-run, never silently passed
+        return SurfaceOutcome(
+            name=name, error=f"{type(exc).__name__}: {exc}", state="could-not-run"
+        )
+    if text:
+        return SurfaceOutcome(name=name, output=text, state="spoke")
+    return SurfaceOutcome(name=name, state="nothing-to-say")
+
+
+def arrival_control_post_surface(payload: dict) -> SurfaceOutcome | None:
+    """The PostToolUse lane of the arrival control (prints only while armed, once)."""
+    return _arrival_surface("arrival_control_post", "post")
+
+
+def arrival_control_prompt_surface(payload: dict) -> SurfaceOutcome | None:
+    """The UserPromptSubmit lane of the arrival control (prints only while armed, once)."""
+    return _arrival_surface("arrival_control_prompt", "prompt")
+
+
 def pr_merge_gate_surface(payload: dict) -> SurfaceOutcome | None:
     """Refuse a merge that has not met the review conditions.
 
@@ -3350,6 +3379,12 @@ def install() -> None:
     if "refusal_stretch" not in registered("PostToolUse"):
         register("PostToolUse", "refusal_stretch", refusal_stretch_surface)
 
+    # The arrival control (2026-12-14, Aether's piece carried by hand): prints a one-time word on this lane ONLY while
+    # armed by `divineos arrival-control start`, so it adds nothing to an ordinary call. Registered last on purpose
+    # (walk-08937fc4ebe8, Minsky): it must be tested in the crowd a real door line would arrive in.
+    if "arrival_control_post" not in registered("PostToolUse"):
+        register("PostToolUse", "arrival_control_post", arrival_control_post_surface)
+
     # Third door, 2026-09-08. Each of these retires a shell registration in the
     # SAME change -- the tracker's own rule, learned the hard way when
     # deletion_discipline ran from both places for hours and the swallow the
@@ -3387,6 +3422,11 @@ def install() -> None:
     # Dad 2026-12-08: automate the carrying of Aletheia's letters, inside the OS, not as a hook.
     if "collect_aletheia" not in registered("UserPromptSubmit"):
         register("UserPromptSubmit", "collect_aletheia", collect_aletheia_surface)
+    # The other lane of the arrival control; same rule: silent unless armed, once, and LAST in the crowd. On my seat
+    # that means after collect_aletheia, not after stop_runs_killed where Aether's list ended (walk-a324f5725389,
+    # Feathers: applying his lines as written would have made it second to last and broken the property it exists for).
+    if "arrival_control_prompt" not in registered("UserPromptSubmit"):
+        register("UserPromptSubmit", "arrival_control_prompt", arrival_control_prompt_surface)
     # Wired 2026-09-24 in the same change that makes it cheap enough to wire:
     # item vectors read from the drawer, the prompt embedded by the light
     # embedder. The last time it was wired without that, the hook hung.
