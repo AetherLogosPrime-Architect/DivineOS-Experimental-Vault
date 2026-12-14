@@ -1,0 +1,37 @@
+# The router says what it cut where I read it (draft, not built)
+
+2026-12-14. Reach `reach-4ba9f03a1130` (two hits, command names, disposed). Searched first: the drafts folder for the router's withheld notice; nothing found by name. Found by Aether running his arrival control live (his letter of 2026-12-14, "the arrival control ran: post arrived, prompt did not"): a printed line never arrived, twice, on turns a machine started.
+
+## What went wrong, in one picture
+
+A postman with a full bag leaves some letters at the depot and pins a note on the depot door saying which ones. The note is honest and nobody who lives in the house ever goes to the depot door. The house then believes it was told everything.
+
+## What I found, read from the code
+
+`core/hook_router.py`, `deliverable()` (lines 156-193): surfaces are packed whole, in registration order, into a 10,000-byte delivery budget; whatever does not fit is withheld and its NAME is returned. In the caller (lines 687-701) the comment says the withheld surface is "NAMED, never silently dropped" and the message reads "Not silent, not delivered", but the message is printed with `file=sys.stderr`. A non-blocking hook's stderr does not reach me. So the one sentence that describes the behaviour is false for the one reader it was written for, and a surface can be marked printed by its own bookkeeping and then dropped at the last step with nothing that I read saying so (Aether's two runs).
+
+## The change
+
+When the packing withholds anything, the notice goes into the delivered text itself (stdout), after the surfaces that fit, and a small reserve is held back from the budget so the notice cannot itself be the thing that does not fit. The stderr copy stays (it is the record for anyone reading the hook's own log). The notice names the surfaces cut and says nothing else; a lane that is not crowded prints no notice at all, so there is no new noise on a quiet turn.
+
+Mechanics: pack once as today; if anything is withheld, pack again with the budget reduced by the reserve and build the notice from THAT pass's withheld names, so the notice says exactly what was cut after the notice was made room for. The names are capped (the first eight, then "and N more") so the notice stays within the reserve.
+
+**Added by the walk (walk-4d13be7565df, nine lenses, every one put on with `walk wear` and none with a placeholder: the first real use of that command, nine of nine).** Deming: two drops out of two prompt-lane prints is a common cause in the process and not a one-off, so the fix goes in the process and nobody is blamed (two points set no control limits, said). Turing: a unit test that captures stdout passes whether or not the harness delivers it, so built-and-tested is NOT arrived; arrival is a live run where I read my own context, and I will say which of the two I mean. Dijkstra: the invariant is two statements held every turn (the delivered text never exceeds the budget notice included; every surface that ran is in the text or named in the notice), and the quiet-lane path stays byte-identical. Hawking: the notice recovers the fact of a cut and not the cut surface, and a surface cut every turn is lost until the lane is trimmed or reordered. Wittgenstein: "named, never silently dropped" is true in the router's game (a log) and false in mine (only what lands in context is said), so after the change the comment must say which game it speaks in. Einstein: delivered is not frame-free (the router measures what it printed, I measure what arrived), so the only measurement that counts is mine. Knuth: the edges are pinned in the tests (nothing withheld, exactly the budget, exactly budget minus reserve, a surface bigger than the lane, forty names, an empty surface, multi-byte names, and the second pass never delivering more than the first). Hofstadter: the notice competes for the budget it reports on, and the loop unwinds in one extra pass because the reserve is a fixed number. Breaker: **I must not claim my own lane is crowded.** I measured 1,510 recorded start-of-turn outputs on my log (median 1,301 bytes, 90th percentile 3,898, maximum 7,404, none over 10,000), but that log records what was delivered after the cut, so it cannot show what was cut; the only evidence of a real cut is Aether's two live runs, and a producer-side count is the instrument still missing.
+
+**Added after Aether's letter of 11:25 AM (his reading of the router's own log), same piece.** `hook_fires.jsonl` (written by `_record_fires`, `hook_router.py` line 371) holds one row per surface per dispatch with a state, and on my seat the start-of-turn lane has only two states in 5,772 rows: `spoke` (5,137) and `nothing-to-say` (635). There is no state for "cut", no byte count, so the log calls a surface spoken even when the delivery step drops it, and Aether's three prompt-word runs all read `spoke` for a line that never arrived. This is the producer-side count the Breaker said was missing. The fix for that is a `withheld` row for each surface the packing cuts, beside its `spoke` row, so a cut can finally be counted over many turns. **It is NOT in this piece:** `_record_fires` and `hook_fires.jsonl` exist only on branches that have not reached main (the clean copy this is built in, cut from main `3b95d3931`, has neither), so it is its own small piece for the tree that has them; named here so it is not lost.
+
+## What this does not do, said first
+
+It does not decide who registers first, and it does not trim the heavy surfaces. Registration order is still priority, a late surface is still cut when the lane is crowded, and a notice that tells me a surface was cut does not bring the surface. It makes the cut visible where I read. It also cannot tell me whether a machine-started turn carries different surfaces than a human-started one; that is Aether's open question and a measurement, not this piece.
+
+## How it can fail
+
+The reserve takes bytes from the surfaces, so the second pass can withhold one more surface than the first; the notice names that one too, since it is built from the second pass. A surface whose output is itself larger than the whole budget is withheld on every turn and named on every turn, which is correct and loud. If the harness ever changes how it handles stdout over the cap, the notice sits inside the cap with everything else and is cut with it; named here and not guarded.
+
+## Tests (red first, real code, no mocks of the router)
+
+A crowded lane (several surfaces whose total exceeds the budget): the delivered stdout contains the names of what was cut. A lane under the budget: no notice. The reserve: the notice fits even when the surfaces fill the lane to the byte. The cap: forty withheld surfaces name eight and count the rest. The stderr copy still prints.
+
+## Status
+
+Built in the clean copy `C:/w-router` (branch `aria/the-router-says-what-it-cut-where-i-read-it`, cut from main `3b95d3931`): `withheld_notice` and the two-pass packing in `hook_router.py`, three constants, eight tests (five red first, three controls), 61 passing with the existing router tests. Reach `reach-4ba9f03a1130` disposed; walk `walk-4d13be7565df` closed (nine lenses, each put on with `walk wear`, nine of nine). **Built and tested, NOT arrived:** no live run has put a cut notice in my own context yet; that run is the arrival, and I will say which of the two I mean. Not carried to my working copy yet; Aether reads it cold first.

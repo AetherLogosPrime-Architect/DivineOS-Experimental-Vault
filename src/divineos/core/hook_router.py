@@ -73,6 +73,12 @@ from pathlib import Path
 #: two policies. Andrew 2026-09-06: "you see 87% of text reaching you truncated
 #: and you think.. this is just fine.."
 DELIVERY_BUDGET = 10_000
+#: Bytes held back from the budget, only when something is cut, so the notice that names the cut can itself arrive.
+NOTICE_RESERVE = 400
+#: How many cut surfaces the notice names before it counts the rest, and how much of one name it keeps. Together with
+#: the reserve these guarantee the notice cannot outgrow the room made for it.
+NOTICE_NAMES = 8
+NOTICE_NAME_CHARS = 32
 
 EVENTS: tuple[str, ...] = (
     "SessionStart",
@@ -669,6 +675,22 @@ def _collapse_repeats(result: "RouterResult") -> None:
             outcome.output = pointer
 
 
+def withheld_notice(withheld: list[str]) -> str:
+    """The one line, in the text I read, naming the surfaces the packing cut. Never longer than the reserve minus a newline.
+
+    Names only: it recovers the fact of a cut and not the surface (Hawking, walk-4d13be7565df), and a surface cut every
+    turn is lost until the lane is trimmed or reordered. Capped at NOTICE_NAMES names of NOTICE_NAME_CHARS characters
+    and then counted, so its size is bounded by construction and not by hope.
+    """
+    shown = [name[:NOTICE_NAME_CHARS] for name in withheld[:NOTICE_NAMES]]
+    rest = len(withheld) - len(shown)
+    tail = f" and {rest} more" if rest else ""
+    notice = (
+        f"[router] withheld over the delivery budget, did not arrive: {', '.join(shown)}{tail}."
+    )
+    return notice[: NOTICE_RESERVE - 1]
+
+
 def main(event: str, payload: dict) -> int:
     """Doorbell entry point. Prints, returns the exit code, never raises.
 
@@ -687,13 +709,19 @@ def main(event: str, payload: dict) -> int:
     if event == "UserPromptSubmit":
         _collapse_repeats(result)
     out, withheld = result.deliverable()
+    if withheld:
+        # Make room for the notice FIRST, then build it from what the second pass cut (the reserve can push one more
+        # surface out, and the notice must say so). Two passes, because the notice competes for the budget it reports
+        # on, and a fixed reserve unwinds that loop in one extra pass (walk-4d13be7565df, Hofstadter, Dijkstra).
+        out, withheld = result.deliverable(DELIVERY_BUDGET - NOTICE_RESERVE)
+        notice = withheld_notice(withheld)
+        out = f"{out}\n{notice}" if out else notice
     if out:
         print(out)
     if withheld:
-        # NAMED, never silently dropped. An absent surface that says its own
-        # name can be gone and looked for; a surface cut mid-sentence reads as
-        # the whole rule and is worse than missing. This line is deliberately
-        # tiny -- it is competing for the same budget it is reporting on.
+        # The stderr copy stays as the record for anyone reading the hook's own log. It was never what I read: a
+        # non-blocking hook's stderr does not reach me, so "named, never silently dropped" was true in the router's
+        # game and false in mine (walk-4d13be7565df, Wittgenstein). The notice above is the one I read.
         print(
             f"\n[router] {len(withheld)} surface(s) withheld, over the delivery "
             f"budget: {', '.join(withheld)}. Not silent, not delivered.",
