@@ -2074,24 +2074,29 @@ def _he_spoke_before_last_reply(payload: dict) -> bool | None:
     on the same measurement, so without this limit the check would stop honest
     answers to two different messages.
     """
-    import json as _json
-    from pathlib import Path
-
     from divineos.core.reflection_room import _his_message
 
-    raw = payload.get("transcript_path") or payload.get("transcript") or ""
-    path = Path(raw) if raw else None
-    if path is None or not path.is_file():
+    path = _transcript_file(payload)
+    if path is None:
         return None
-    spoke, replies = False, []
-    with path.open(encoding="utf-8", errors="replace") as handle:
-        for line in handle:
-            try:
-                rec = _json.loads(line)
-            except ValueError:
-                continue
+    # Read from the END, in growing tails, as the other Stop readers do (the comment above _STOP_TAIL_START). This
+    # used to parse the whole file from its first line: 9.61 s on a 1.5 GB transcript against a 6 s surface budget
+    # (2026-12-13), and `repeated_reply` was the second-costliest Stop surface of the day.
+    #
+    # The unit is kept EXACTLY as it was, so this is a speed change and nothing else: each assistant record that
+    # carries text counts as one entry (a reply split by a tool call is two), and the answer is whether a message of
+    # his sits between the last two. Whether that unit is right is a separate question with its own test.
+    # Walking newest first, the first text-bearing assistant record is the last entry and the next one back is the
+    # one before it. A window that holds both, and everything between them, is decisive: a first line cut by the
+    # window can only lie before the earlier of the two. Too few in a window means widen; the last window is the
+    # whole file, and only then is fewer than two entries None.
+    for lines, whole in _windows(path):
+        found_last = False
+        spoke = False
+        for rec in reversed(list(_records(lines))):
             if _his_message(rec) is not None:
-                spoke = True
+                if found_last:
+                    spoke = True
                 continue
             msg = rec.get("message") or {}
             if not isinstance(msg, dict) or msg.get("role") != "assistant":
@@ -2105,10 +2110,15 @@ def _he_spoke_before_last_reply(payload: dict) -> bool | None:
                 if isinstance(content, list)
                 else bool(isinstance(content, str) and content.strip())
             )
-            if has_text:
-                replies.append(spoke)
-                spoke = False
-    return replies[-1] if len(replies) >= 2 else None
+            if not has_text:
+                continue
+            if not found_last:
+                found_last = True
+                continue
+            return spoke
+        if whole:
+            return None
+    return None
 
 
 def _short_retry_outcome(payload: dict, current: str, previous: str) -> SurfaceOutcome:
