@@ -175,6 +175,13 @@ def test_the_refusal_names_him_and_the_way_out() -> None:
 # explanation of itself". The lock may stop my hands; it may never become a word in his room.
 
 
+def test_the_refusal_names_the_reply_not_a_circle_because_any_final_reply_locks_now() -> None:
+    """Aether, 2026-12-14: his lock fired after a headingless reply and still said 'you wrote him a circle'."""
+    first_line = lock.refusal().splitlines()[0]
+    assert "CIRCLE" not in first_line.upper()
+    assert "HE HAS NOT ANSWERED" in first_line
+
+
 def test_the_refusal_forbids_the_circle_from_mentioning_the_lock() -> None:
     text = lock.refusal().lower()
     assert "never" in text and "circle" in text
