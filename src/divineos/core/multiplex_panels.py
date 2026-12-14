@@ -1363,9 +1363,10 @@ def _router_cuts_panel_content() -> str:
     """How often the router cut a surface in the last day, in the live voice. NEVER None.
 
     The dashboard row for this was written first and registered in `_ROW_FNS`, and it never reached the default
-    briefing: the dashboard rows render only behind ``--legacy`` (the third time this hole was found, after
-    `_waiting_on_aletheia_panel_content` and `_docs_review_panel_content`; found 2026-12-14 by reloading the real
-    briefing and searching it). Same remedy: reuse the row (one source) and change only the voice. A count of zero
+    briefing: the dashboard rows render only behind ``--legacy`` (the fourth time this hole was found, after the
+    owed-fixes row, `_waiting_on_aletheia_panel_content` and `_docs_review_panel_content`; found 2026-12-14 by reloading
+    the real briefing and searching it; since then a test checks every row, see
+    ``test_every_dashboard_row_is_reached_from_the_default_briefing_or_named``). Same remedy: reuse the row (one source) and change only the voice. A count of zero
     speaks, because its denominator is the evidence the log was read; an unreadable log speaks, because it is not an
     empty one (walk-97c22492807c).
     """
