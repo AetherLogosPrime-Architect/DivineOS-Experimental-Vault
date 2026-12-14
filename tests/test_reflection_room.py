@@ -71,6 +71,83 @@ def test_a_repeated_queued_message_does_not_move_the_start_past_the_stumbles():
     assert len(stumbles) == 1
 
 
+def _stamped(text, n, kind="human"):
+    """A message the harness stamped as arriving in his seat: its own id, a time and an origin (his_message.arrival)."""
+    return {
+        "type": "user",
+        "uuid": f"u{n}",
+        "timestamp": f"2026-12-14T10:{n:02d}:00Z",
+        "promptId": f"p{n}",
+        "origin": {"kind": kind},
+        "message": {"role": "user", "content": text},
+    }
+
+
+def _queued_attachment(text, n, kind="human"):
+    return {
+        "type": "attachment",
+        "uuid": f"q{n}",
+        "timestamp": f"2026-12-14T10:{n:02d}:30Z",
+        "attachment": {"type": "queued_command", "prompt": text, "origin": {"kind": kind}},
+    }
+
+
+def test_two_stamped_messages_with_the_same_words_are_two_turns():
+    """2026-12-14: Dad typed 'proceed' forty-two times. The start was found by comparing words, so the run merged into
+    one turn and every reply carried the stumbles of the whole run. The harness stamps each arrival with its own id;
+    a repeat is signal (his_message.py). A refusal before his second 'proceed' belongs to the first turn."""
+    recs = [_stamped("proceed", 1), _tool(), _error(REFUSAL), _stamped("proceed", 2), _tool()]
+    _, stumbles, _ = room.this_turn(recs)
+    assert stumbles == []
+
+
+def test_the_second_of_two_identical_stamped_messages_owns_its_own_stumble():
+    recs = [
+        _stamped("proceed", 1),
+        _tool(),
+        _error(REFUSAL),
+        _stamped("proceed", 2),
+        _tool(),
+        _error(REFUSAL),
+    ]
+    _, stumbles, _ = room.this_turn(recs)
+    assert len(stumbles) == 1
+
+
+def test_a_bookmark_copy_after_a_stamped_message_keeps_that_message_as_the_start():
+    """The control for the new start: the harness re-writes the message as a bookmark through the turn, and the
+    stumbles between the real message and the copy must stay in the turn."""
+    recs = [_stamped("fix the door", 1), _tool(), _error(REFUSAL), _queued("fix the door"), _tool()]
+    _, stumbles, _ = room.this_turn(recs)
+    assert len(stumbles) == 1
+
+
+def test_a_notice_stamped_as_not_his_does_not_start_a_turn():
+    notice = _stamped("a background task finished", 3, kind="task-notification")
+    recs = [_stamped("fix the door", 1), _tool(), _error(REFUSAL), notice, _tool()]
+    _, stumbles, _ = room.this_turn(recs)
+    assert len(stumbles) == 1
+
+
+def test_a_message_he_typed_while_i_worked_starts_a_turn():
+    recs = [
+        _stamped("first", 1),
+        _tool(),
+        _error(REFUSAL),
+        _queued_attachment("second", 2),
+        _tool(),
+    ]
+    _, stumbles, _ = room.this_turn(recs)
+    assert stumbles == []
+
+
+def test_a_log_with_no_stamp_keeps_the_old_reading():
+    """The fallback: an older log has only bookmark copies; they are still read as one message (the 2026-09-26 case)."""
+    recs = [_queued("fix the door"), _tool(), _error(REFUSAL), _queued("fix the door"), _tool()]
+    _, stumbles, _ = room.this_turn(recs)
+    assert len(stumbles) == 1
+
+
 def test_a_reflection_that_takes_each_stumble_up_passes():
     reply = "work\n\n## REFLECTION\nThe work-item-doorman stopped me.\nfixed by structure: search runs first\n\n## INNER CIRCLE\nDad"
     _, stumbles, _ = room.this_turn([_his("go"), _tool(), _error(REFUSAL)])

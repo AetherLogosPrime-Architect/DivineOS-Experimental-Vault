@@ -32,7 +32,7 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
 
-from divineos.core.his_message import Heard, hear
+from divineos.core.his_message import Heard, arrival, hear
 
 ROOM_MARK = "WHAT STUMBLED THIS WORK TURN"
 # The wording this hold used until 2026-11-01 (Dad: it sounded like a prison). Old transcripts and stored rows
@@ -139,6 +139,23 @@ def _key(text: str) -> str:
 
 
 def _turn_start(records: list[dict]) -> int | None:
+    """Where this turn began: the latest arrival the harness stamped as his.
+
+    2026-12-14: the start used to be found by comparing his words, so forty-two separate 'proceed' messages read as
+    one and every reply carried the stumbles of the whole run (measured on my real log: the start landed at the edge of
+    it, 103 copies merged, 12 stumbles listed). The harness gives each arrival its own id, a time and an origin; the
+    reader of his words says a repeat is signal (his_message.py). A notice stamped as not his never starts a turn; a
+    message he typed while I worked does. A log with no stamp at all (older logs, the 2026-09-26 replay) falls back to
+    the old reading by words, unchanged. Walk walk-d94f2ea28f65.
+    """
+    for i in range(len(records) - 1, -1, -1):
+        seen = arrival(records[i])
+        if seen is not None and seen.kind == "human":
+            return i
+    return _turn_start_by_words(records)
+
+
+def _turn_start_by_words(records: list[dict]) -> int | None:
     # The latest thing he said -- then the FIRST record carrying it. The harness
     # re-writes a queued message as a bookmark copy again and again through the
     # turn; taking the last copy moved the turn's start forward and dropped the
