@@ -581,6 +581,33 @@ def deliver_lens(lens: str, walk_id: str | None = None) -> str:
     return text
 
 
+def wear_lens(walk_id: str, lens: str) -> str:
+    """Put one lens on for this walk with no placeholder finding: deliver it, record the delivery, return the text.
+
+    The only door that delivered a lens was a refusal of a finding, so every walk began with a junk apply to get the
+    template (Dad, 2026-11-12: they are lenses you wear, not templates to feed and read). This is the honest door. The
+    name is a pointer and not the act: it records a DELIVERY, and nothing computable here can certify that the lens was
+    thought through (walk-9456d54bfda4, Wittgenstein). Refuses a lens that is not on the walk, one already settled, and
+    a walk already closed, the same states apply refuses.
+    """
+    conn = _conn()
+    try:
+        row = conn.execute(
+            "SELECT w.closed_at, l.state FROM walks w JOIN walk_lenses l ON l.walk_id = w.id "
+            "WHERE w.id = ? AND l.lens = ?",
+            (walk_id, lens),
+        ).fetchone()
+    finally:
+        conn.close()
+    if row is None:
+        raise WalkRefused(f"{lens!r} is not on walk {walk_id}")
+    if row[0] is not None:
+        raise WalkRefused(f"walk {walk_id} is already closed")
+    if row[1] != "OPEN":
+        raise WalkRefused(f"{lens} is already settled on this walk")
+    return deliver_lens(lens, walk_id)
+
+
 def _delivery_time(lens: str, opened_at: float, walk_id: str) -> float | None:
     """When this lens was last delivered FOR THIS WALK at or after it opened, else None."""
     import json
@@ -766,7 +793,8 @@ def _delivered_and_questioned(
         raise WalkRefused(
             f"{lens} had not been delivered to you in this walk. It is delivered now, below, and recorded. "
             f"Read it, then try again with --question N naming the question you are "
-            f"{'answering' if verb == 'answers' else 'checking'}.\n\n{delivered}"
+            f"{'answering' if verb == 'answers' else 'checking'}. Next time, put a lens on without a placeholder: "
+            f"divineos walk wear {walk_id} {lens}.\n\n{delivered}"
         )
     from divineos.core.council.lens_text import lens_questions
 

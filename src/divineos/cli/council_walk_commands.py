@@ -30,6 +30,7 @@ from divineos.core.council_walk import (
     open_walk,
     seat_evidence,
     status,
+    wear_lens,
 )
 
 
@@ -102,6 +103,33 @@ def register(cli: click.Group) -> None:
         else:
             click.echo("\nBound to no files (no --scope given).")
         click.echo("\nEvery one needs a finding or a written exclusion before this can close.")
+        click.echo(
+            f"To put a lens on, one at a time and with no placeholder: "
+            f"divineos walk wear {result['walk_id']} <Lens>"
+        )
+
+    @walk_group.command("wear")
+    @click.argument("walk_id")
+    @click.argument("lens")
+    def wear_cmd(walk_id: str, lens: str) -> None:
+        """Put ONE lens on: print its method text and record that it was delivered for this walk.
+
+        No placeholder finding is needed to get a lens. The name is a pointer and not the act:
+        this records a delivery, and thinking through the lens is still the work.
+        """
+        try:
+            text = wear_lens(walk_id, lens)
+        except WalkRefused as exc:
+            raise click.ClickException(str(exc)) from exc
+        click.echo(text)
+        click.echo(
+            "\n[tool] this printed the lens and recorded a delivery for this walk; "
+            "wearing it, thinking through it, is still mine."
+        )
+        click.echo(
+            f"Now write what this lens produced: divineos walk apply {walk_id} {lens} "
+            f'--question N --finding "..." (one lens per command).'
+        )
 
     @walk_group.command("apply")
     @click.argument("walk_id")
