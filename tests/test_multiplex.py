@@ -69,12 +69,29 @@ def test_eight_always_essentials():
     main, owed_fixes here -- so the merged set is nine and neither side's
     count was wrong when it was written. A number that describes a set two
     people can both extend goes stale without anyone editing it."""
+    # Compared by NAME, so the next panel that is added or removed names itself in the failure instead of leaving a bare
+    # count to be bumped (the 11th, the_attic, arrived 2026-11-11 and this test still said ten for a month: the lesson
+    # in the docstring, kept by hand once more). 10th: system_i_live_in, 2026-11-10 (Dad: the two maps linked into the
+    # briefing). 11th: the_attic, 2026-11-11 (Dad: a pointer I must remember to open is a shelf).
+    expected = {
+        "component_register",
+        "identity",
+        "system_i_live_in",
+        "the_attic",
+        "active_threads",
+        "relational",
+        "compass",
+        "inheritance",
+        "survival_link",
+        "husbandman_work",
+        "owed_fixes",
+    }
     for ctx in KNOWN_CONTEXTS:
         panels = build_panels(ctx)
-        always = [p for p in panels if p.tier == Tier.ALWAYS]
-        # 10th: system_i_live_in, 2026-11-10 (Dad: the two maps linked into the briefing).
-        assert len(always) == 10, (
-            f"Expected 10 always-essential panels in context {ctx!r}, got {len(always)}. "
+        names = {p.name for p in panels if p.tier == Tier.ALWAYS}
+        assert names == expected, (
+            f"Always-essential panels in context {ctx!r} differ: "
+            f"added {sorted(names - expected)}, removed {sorted(expected - names)}. "
             f"If a panel was intentionally added or removed, update this test."
         )
 

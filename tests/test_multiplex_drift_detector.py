@@ -30,6 +30,16 @@ from divineos.core.multiplex_panels import build_panels
 # snapshots that went stale.
 _FORBIDDEN_DATE_PATTERN = re.compile(r"\b2026-\d{2}-\d{2}\b")
 
+# Panels whose date is NOT hardcoded: it is read at build time from a data file and shown on purpose, so the reader can
+# judge how old the count is (Dad 2026-11-10: the maps are snapshots, "read the date on the page"). The panel's text
+# is `counted {as_of}`, where as_of is the map file's own field, so the date moves when the map is recounted and
+# cannot rot in the code. The producer is pinned below: if it ever holds a literal date, this exception stops being
+# true and the test fails. Named here with its reason, never a blanket skip (added 2026-12-14 without a walk, by Dad's
+# own distinction between an obvious few-line change and a build, correction 897; the work item's bypass records why).
+_DATE_READ_FROM_A_FILE = {
+    "system_i_live_in": "the System Map's own as_of, read from system_map.json by core/map_cards.py",
+}
+
 # Specific hardcoded-snapshot strings that should never appear post-refactor.
 # These are the original 2026-05-16 hardcoded values; their reappearance
 # is direct evidence the live-data wiring was reverted.
@@ -51,11 +61,45 @@ class TestNoSpecificDateLeaksIntoPanelContent:
         for context in ("chatting", "designing", "implementing", "relational", "audit", "reading"):
             panels = build_panels(context)
             for p in panels:
+                if p.name in _DATE_READ_FROM_A_FILE:
+                    continue  # named above with its reason; its producer is pinned in the next class
                 m = _FORBIDDEN_DATE_PATTERN.search(p.content)
                 assert m is None, (
                     f"Panel '{p.name}' in context '{context}' contains "
                     f"hardcoded date string '{m.group(0)}': {p.content[:200]}"
                 )
+
+
+class TestTheExcusedPanelsDateIsReadNotWritten:
+    """The named exception above is true only while its producer holds no literal date and takes the date from the file."""
+
+    def test_the_map_panels_producer_has_no_date_literal_and_reads_as_of(self):
+        """Looks at string VALUES the code can produce, not its prose: a docstring or comment that names the day a rule
+        was said is history and not a hardcoded value in the panel."""
+        import ast
+        from pathlib import Path
+
+        import divineos.core.map_cards as map_cards
+
+        source = Path(map_cards.__file__).read_text(encoding="utf-8")
+        tree = ast.parse(source)
+        docstrings = set()
+        for node in ast.walk(tree):
+            if isinstance(node, (ast.Module, ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+                first = node.body[0] if node.body else None
+                if isinstance(first, ast.Expr) and isinstance(first.value, ast.Constant):
+                    docstrings.add(id(first.value))
+        values = [
+            n.value
+            for n in ast.walk(tree)
+            if isinstance(n, ast.Constant) and isinstance(n.value, str) and id(n) not in docstrings
+        ]
+        assert values, "control: the module has string values to look at, or this proves nothing"
+        hardcoded = [v for v in values if _FORBIDDEN_DATE_PATTERN.search(v)]
+        assert not hardcoded, f"map_cards.py can produce a literal date: {hardcoded[:2]}"
+        assert "as_of" in values, (
+            "the panel no longer reads the map's own as_of; the exception is false"
+        )
 
 
 class TestNoOriginalHardcodedSnapshotsRemain:
