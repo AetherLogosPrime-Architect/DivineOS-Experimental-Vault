@@ -1,5 +1,9 @@
 """A reply may not say a fix waits on Aletheia until a letter to her names it at its live head.
 
+Since 2026-12-13 the surface that calls this CARRIES the finding to my next compose instead of refusing the reply
+(it refused one reply 22 times, because the reader judges the whole stretch and the only clear was a letter I must
+not send yet), and the finding quotes the sentence it is about. What counts as a claim has not changed.
+
 Dad, 2026-10-25: *"you continue to say 'Waits for Aletheia' without sending her a letter lol so that needs
 fixed."* The sentence was free to write and true of nobody. #722 and #723 were "waiting" for hours with no
 letter naming them, and #701 changed head after the letter that named it, so the letter described a fix that no
@@ -58,6 +62,9 @@ HeadOf = Callable[[int], "tuple[str, str] | None"]
 class Missing:
     pr: int
     head: str
+    # The sentence the claim was read from, so the finding can show what it is accusing (Dad, 2026-12-13: the gate
+    # refused one reply 22 times and never said which sentence it meant).
+    sentence: str = ""
 
 
 @dataclass(frozen=True)
@@ -66,14 +73,16 @@ class Verdict:
     could_not_check: str = ""
 
 
-def _claimed(text: str) -> list[int]:
-    """Pull request numbers named in a sentence that also names her and says something waits."""
-    found: list[int] = []
+def _claimed(text: str) -> list[tuple[int, str]]:
+    """(pull request number, the sentence that claimed it) for each sentence that names her and says something waits."""
+    found: list[tuple[int, str]] = []
+    seen: set[int] = set()
     for sentence in _SENTENCE.split(text):
         if _HER.search(sentence) and _WAIT.search(sentence) and not _DENIED.search(sentence):
             for n in _PR.findall(sentence):
-                if int(n) not in found:
-                    found.append(int(n))
+                if int(n) not in seen:
+                    seen.add(int(n))
+                    found.append((int(n), sentence.strip()))
     return found
 
 
@@ -99,7 +108,7 @@ def _told(letters: Mapping[str, str], pr: int, head: str, me: str) -> bool:
 def assess(text: str, letters: Mapping[str, str], head_of: HeadOf, me: str = "aether") -> Verdict:
     missing: list[Missing] = []
     unreadable: list[int] = []
-    for pr in _claimed(text):
+    for pr, sentence in _claimed(text):
         looked = head_of(pr)
         if looked is None:
             unreadable.append(pr)
@@ -108,7 +117,7 @@ def assess(text: str, letters: Mapping[str, str], head_of: HeadOf, me: str = "ae
         if state != "OPEN" or not head:
             continue
         if not _told(letters, pr, head, me):
-            missing.append(Missing(pr, head))
+            missing.append(Missing(pr, head, sentence))
     note = (
         f"could not read the live head of {', '.join('#' + str(p) for p in unreadable)}"
         if unreadable
@@ -121,19 +130,23 @@ def render_block(verdict: Verdict) -> str:
     if not verdict.missing:
         return ""
     lines = [
-        "A FIX IS NOT WAITING ON HER UNTIL SHE HAS BEEN WRITTEN TO.",
+        "I wrote that a fix waits on Aletheia, and no letter of mine to her names it at its live head yet.",
         "",
         "Dad, 2026-10-25: \"you continue to say 'Waits for Aletheia' without sending her a letter lol so that "
         'needs fixed."',
         "",
-        "This reply says these wait on Aletheia, and no letter of mine to her names them at their live head:",
+        "What I wrote, and the head I checked it against:",
     ]
     for m in verdict.missing:
         lines.append(f"  #{m.pr} at {m.head[:9]}")
+        if m.sentence:
+            lines.append(f"    I wrote: {m.sentence[:300]}")
     lines += [
         "",
-        "Write the letter first (`divineos landing --request` prints the body for what needs her), then say it. "
-        "A letter that names the number but an older head does not count: that fix has moved.",
+        "This one is mine to settle, and settling it is quick either way. If it is true, the letter is owed "
+        "(`divineos landing --request` prints the body for what needs her, and it goes in the batch Dad carries). "
+        "If it was only loose wording, I say so plainly now. A letter that names the number but an older head does "
+        "not count: that fix has moved.",
     ]
     return "\n".join(lines)
 

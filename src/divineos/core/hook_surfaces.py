@@ -2234,10 +2234,12 @@ def landed_claim_surface(payload: dict) -> SurfaceOutcome | None:
 
 
 def waiting_claim_surface(payload: dict) -> SurfaceOutcome | None:
-    """Refuse a reply that says a fix waits on Aletheia when no letter to her names it at its live head.
+    """Name a reply that says a fix waits on Aletheia when no letter to her names it at its live head.
 
     Dad, 2026-10-25: "you continue to say 'Waits for Aletheia' without sending her a letter". Registered beside
     landed_claim: both pair a sentence I wrote with the evidence the sentence needs. See core/waiting_claim.py.
+    Since 2026-12-13 the finding is CARRIED to my next compose (hooks/stop_carry.py) and quotes the sentence; it
+    refuses only when the carry cannot be written.
     """
     name = "waiting_claim"
     text = _last_assistant_text(payload)
@@ -2258,7 +2260,21 @@ def waiting_claim_surface(payload: dict) -> SurfaceOutcome | None:
             name=name, error=f"{type(exc).__name__}: {exc}", state="could-not-run"
         )
     if block:
-        return SurfaceOutcome(name=name, refused=True, reason=block, state="spoke")
+        # CARRIED, NOT REFUSED (Dad, 2026-12-13: this gate refused one reply 22 times). The reply this reads has
+        # already reached him, and the reader judges every block since his last message, so a refusal could only
+        # make me write again while the claim stayed in the window, and the one clear it offered was a letter I
+        # must not send yet. The house settled this on 2026-09-12 (hooks/stop_carry.py): put the finding at the top
+        # of my next compose, and refuse only if it cannot be written down. A claim already pending is not carried
+        # a second time, or the same note would return at the end of every turn in the stretch.
+        from divineos.hooks import stop_carry
+
+        if not any(f.gate == name and f.reason == block for f in stop_carry.pending()):
+            fallback = stop_carry.carry_or_block(name, block)
+            if fallback is not None:
+                return SurfaceOutcome(
+                    name=name, refused=True, reason=str(fallback["reason"]), state="spoke"
+                )
+        return SurfaceOutcome(name=name, state="nothing-to-say")
     if verdict.could_not_check:
         return SurfaceOutcome(name=name, error=verdict.could_not_check, state="could-not-run")
     return SurfaceOutcome(name=name, state="nothing-to-say")

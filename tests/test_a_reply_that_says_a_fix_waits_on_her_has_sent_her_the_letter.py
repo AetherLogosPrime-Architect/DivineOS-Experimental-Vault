@@ -101,22 +101,139 @@ def test_the_surface_is_registered_on_stop():
     assert "waiting_claim" in hr.registered("Stop")
 
 
-def test_the_real_surface_refuses_a_waiting_claim_and_passes_a_told_one(monkeypatch):
+def _wire(monkeypatch, tmp_path, text, letters=None, table=None):
+    """Point the real surface at a temp carry file, canned text, canned letters and canned heads."""
     from divineos.core import hook_surfaces as hs
     from divineos.core import his_lessons_shelf, landing_status, waiting_claim
 
     # The surface asks whose seat this checkout is; this test's claim is about the aether side, so pin it
     # (it passed only on Aether's own checkout and failed on Aria's, found 2026-12-01).
     monkeypatch.setattr(his_lessons_shelf, "seat", lambda _path: "aether")
+    carry_file = tmp_path / "stop_carry.jsonl"
+    monkeypatch.setenv("DIVINEOS_STOP_CARRY", str(carry_file))
+    monkeypatch.setattr(hs, "_last_assistant_text", lambda payload: text)
+    monkeypatch.setattr(waiting_claim, "real_head_of", heads(OPEN if table is None else table))
+    monkeypatch.setattr(landing_status, "read_letters", lambda: letters or {})
+    return hs, carry_file
+
+
+def test_the_real_surface_carries_a_waiting_claim_and_never_refuses_the_reply(
+    monkeypatch, tmp_path
+):
+    # Dad, 2026-12-13: the gate refused one reply 22 times. A reply that has already reached him cannot be
+    # un-sent; the finding goes to the top of my next compose instead (hooks/stop_carry.py, 2026-09-12).
+    from divineos.hooks import stop_carry
+
+    hs, _ = _wire(monkeypatch, tmp_path, "#722 waits on Aletheia.")
+    out = hs.waiting_claim_surface({})
+    assert not out.refused
+    carried = stop_carry.pending()
+    assert len(carried) == 1 and carried[0].gate == "waiting_claim"
+    assert "722" in carried[0].reason
+
+
+def test_a_told_claim_carries_nothing(monkeypatch, tmp_path):
+    from divineos.hooks import stop_carry
+
+    told = {"aether-to-aletheia-2026-10-25-x.md": "#722 at 5b7be7f1c is ready for you."}
+    hs, _ = _wire(monkeypatch, tmp_path, "#722 waits on Aletheia.", letters=told)
+    assert not hs.waiting_claim_surface({}).refused
+    assert stop_carry.pending() == []
+
+
+def test_the_carried_finding_quotes_the_sentence_it_is_accusing(monkeypatch, tmp_path):
+    # It used to say only a number and a head, so I could not see what to retract and wrote more text.
+    from divineos.hooks import stop_carry
+
+    text = "Everything else is fine. #722 waits on Aletheia. Next I will rest."
+    hs, _ = _wire(monkeypatch, tmp_path, text)
+    hs.waiting_claim_surface({})
+    reason = stop_carry.pending()[0].reason
+    assert "#722 waits on Aletheia." in reason
+    assert "5b7be7f1c" in reason
+    assert "Next I will rest" not in reason
+
+
+def test_twenty_two_replays_of_the_real_text_never_refuse_and_carry_it_once(monkeypatch, tmp_path):
+    # The severe test (Popper): the exact shape of the 2026-12-13 loop, the repair flag toggling.
+    from divineos.hooks import stop_carry
+
+    hs, _ = _wire(
+        monkeypatch, tmp_path, "I corrected it. Aether's #722 waits on Aletheia, I wrote."
+    )
+    refusals = 0
+    for i in range(22):
+        out = hs.waiting_claim_surface({"stop_hook_active": bool(i % 2)})
+        refusals += 1 if out.refused else 0
+    assert refusals == 0
+    assert len(stop_carry.pending()) == 1
+
+
+def test_the_same_claim_is_carried_once_not_every_turn(monkeypatch, tmp_path):
+    from divineos.hooks import stop_carry
+
+    hs, _ = _wire(monkeypatch, tmp_path, "#722 waits on Aletheia.")
+    for _ in range(5):
+        hs.waiting_claim_surface({})
+    assert len(stop_carry.pending()) == 1
+
+
+def test_a_different_claim_is_carried_as_well(monkeypatch, tmp_path):
+    from divineos.hooks import stop_carry
+
+    hs, _ = _wire(monkeypatch, tmp_path, "#722 waits on Aletheia.")
+    hs.waiting_claim_surface({})
+    from divineos.core import hook_surfaces
+
+    monkeypatch.setattr(
+        hook_surfaces, "_last_assistant_text", lambda payload: "#701 is waiting for Aletheia."
+    )
+    hs.waiting_claim_surface({})
+    assert len(stop_carry.pending()) == 2
+
+
+def test_an_unreadable_head_is_still_could_not_run_and_carries_nothing(monkeypatch, tmp_path):
+    from divineos.hooks import stop_carry
+
+    hs, _ = _wire(monkeypatch, tmp_path, "#722 waits on Aletheia.", table={})
+    out = hs.waiting_claim_surface({})
+    assert out.state == "could-not-run" and not out.refused
+    assert stop_carry.pending() == []
+
+
+def test_if_the_finding_cannot_be_written_the_surface_falls_back_to_refusing(monkeypatch, tmp_path):
+    # The last resort, and the only time this gate may refuse: a correction that vanished is worse than a reply
+    # he reads twice (stop_carry.carry_or_block).
+    from divineos.core import hook_surfaces as hs
+    from divineos.core import landing_status, waiting_claim
+
+    blocker = tmp_path / "not_a_folder"
+    blocker.write_text("x", encoding="utf-8")
+    monkeypatch.setenv("DIVINEOS_STOP_CARRY", str(blocker / "stop_carry.jsonl"))
     monkeypatch.setattr(hs, "_last_assistant_text", lambda payload: "#722 waits on Aletheia.")
     monkeypatch.setattr(waiting_claim, "real_head_of", heads(OPEN))
     monkeypatch.setattr(landing_status, "read_letters", lambda: {})
     out = hs.waiting_claim_surface({})
     assert out.refused and "722" in out.reason
 
-    told = {"aether-to-aletheia-2026-10-25-x.md": "#722 at 5b7be7f1c is ready for you."}
-    monkeypatch.setattr(landing_status, "read_letters", lambda: told)
-    assert not hs.waiting_claim_surface({}).refused
+
+def test_what_the_surface_carried_is_what_the_next_compose_reads_back(monkeypatch, tmp_path):
+    # A carry nobody reads would pass every test above and fix nothing (Breaker).
+    from divineos.hooks import stop_carry
+
+    hs, _ = _wire(monkeypatch, tmp_path, "#722 waits on Aletheia.")
+    hs.waiting_claim_surface({})
+    composed = stop_carry.compose()
+    assert "[waiting_claim]" in composed
+    assert "#722 waits on Aletheia." in composed
+
+
+def test_the_finding_is_gentle_not_a_shout():
+    # Dad, 2026-12-13: every alarm should be gentle but firm. The old block opened in capitals.
+    v = assess("#722 waits on Aletheia.", {}, heads(OPEN))
+    block = render_block(v)
+    assert not block.splitlines()[0].isupper()
+    assert "#722 waits on Aletheia." in block
 
 
 # ---- Aria's attack on #724 (2026-10-25): the seat prefix, the words she says, negations, proximity ------------------
