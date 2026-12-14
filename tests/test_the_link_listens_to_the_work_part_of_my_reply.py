@@ -11,6 +11,8 @@ and not accidental, including Aether's two: an all-circle delta reply, and the h
 
 from __future__ import annotations
 
+import json
+
 from divineos.core import own_words_stop as ow
 
 WORK = (
@@ -136,6 +138,26 @@ def test_the_property_check_can_see_a_rule_that_breaks_them():
     """The control: a rule that throws the whole reply away, and one that cuts to a few words, are both named."""
     assert _breaks_the_specification(lambda t: "", f"{WORK}\n\n{CIRCLE}")
     assert _breaks_the_specification(lambda t: t[:20], f"{WORK}\n\n{CIRCLE}")
+
+
+def _logged(text: str, tmp_path) -> dict:
+    ow.hand_back(text, "s1", retrieve=lambda q, _c: [], **_files(tmp_path))
+    return json.loads((tmp_path / "log.jsonl").read_text(encoding="utf-8").splitlines()[0])
+
+
+def test_the_log_says_whether_the_reply_was_cut(tmp_path):
+    """Aether's read: if the house ever changes its headings the rule would stop cutting and nothing would show.
+    One field in the existing log lets the second day's replay count the cuts, and a day of zero cuts says the
+    format drifted."""
+    assert _logged(f"{WORK}\n\n{SUMMARY}\n\n{CIRCLE}", tmp_path)["cut"] is True
+
+
+def test_the_log_says_not_cut_when_the_whole_text_was_searched(tmp_path):
+    assert _logged(WORK, tmp_path)["cut"] is False
+
+
+def test_the_log_says_not_cut_for_a_reply_that_is_only_the_circle(tmp_path):
+    assert _logged(CIRCLE, tmp_path)["cut"] is False
 
 
 def test_a_long_work_part_is_still_searched_at_its_start_and_its_end(tmp_path):

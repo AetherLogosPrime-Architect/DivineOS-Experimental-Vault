@@ -306,7 +306,8 @@ def hand_back(
         lane_state = dict
     started = time.perf_counter()
     best: dict[str, MemoryLinkagePayload] = {}
-    for window in windows(work_part(text)):
+    searched = work_part(text)
+    for window in windows(searched):
         for payload in retrieve(window, None):
             key = _key(payload)
             if key not in best or payload.similarity > best[key].similarity:
@@ -342,6 +343,10 @@ def hand_back(
         ],
         "seconds": round(time.perf_counter() - started, 1),
         "words": len(text.split()),
+        # Whether the card search read only the work part. If the house ever changes its closing headings the
+        # rule silently stops cutting and the lane falls back to whole-text behaviour that nobody would notice;
+        # a day of zero cuts in this log says the format drifted (Aether's read, 2026-12-13).
+        "cut": searched != text,
     }
     if his_look is not None:
         row["his_nearest"] = round(his_best, 2)
