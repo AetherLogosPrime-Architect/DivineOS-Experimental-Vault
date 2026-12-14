@@ -63,6 +63,9 @@ def _text_blocks(rec: dict) -> str:
 
 
 _FENCE_MARKS = ("```", "~~~")
+# A plain substring keeps the line filter cheap; the real transcript is compact JSON and a fixture is spaced JSON, so
+# the filter looks for the value alone and the parsed record is what decides.
+_ENDS_TURN = "end_turn"
 
 
 def _outside_fences_and_quotes(text: str) -> str:
@@ -102,8 +105,12 @@ def _scan(lines: list[str], whole: bool) -> tuple[str | None, str]:
     state: str | None = None
     circle_at = ""
     for line in lines:
-        is_circle_line = '"assistant"' in line and "INNER CIRCLE" in line
-        if not is_circle_line and '"user"' not in line and "queued_command" not in line:
+        is_assistant = '"assistant"' in line
+        # A reply that ENDS my turn (stop_reason end_turn) is me having just spoken to him, with or without the
+        # room heading; text beside a tool call (stop_reason tool_use) is the middle of a turn and is not. Dad,
+        # 2026-12-14 8:23 AM: the lock keyed on the heading alone and let me answer a letter before he spoke.
+        is_candidate = is_assistant and ("INNER CIRCLE" in line or _ENDS_TURN in line)
+        if not is_candidate and '"user"' not in line and "queued_command" not in line:
             continue
         try:
             rec = json.loads(line)
@@ -112,9 +119,11 @@ def _scan(lines: list[str], whole: bool) -> tuple[str | None, str]:
         if not isinstance(rec, dict):
             continue
         if rec.get("type") == "assistant":
-            if not rec.get("isSidechain") and _ROOM_HEADING.search(
-                _outside_fences_and_quotes(_text_blocks(rec))
-            ):
+            if rec.get("isSidechain"):
+                continue
+            text = _text_blocks(rec)
+            ended = (rec.get("message") or {}).get("stop_reason") == "end_turn" and text.strip()
+            if ended or _ROOM_HEADING.search(_outside_fences_and_quotes(text)):
                 state = LOCKED
                 circle_at = str(rec.get("timestamp") or "")
             continue
