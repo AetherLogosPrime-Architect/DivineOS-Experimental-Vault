@@ -146,6 +146,10 @@ class RouterResult:
     ran: list[SurfaceOutcome] = field(default_factory=list)
     refusals: list[SurfaceOutcome] = field(default_factory=list)
     errored: list[SurfaceOutcome] = field(default_factory=list)
+    #: Surfaces whose page `_collapse_repeats` recorded as shown in THIS dispatch (new or changed content). If the
+    #: packing then cuts one, its record is forgotten, so the next turn sends the page in full and not a pointer to
+    #: text I never received. A page that collapsed to a pointer was recorded on an earlier turn and is not here.
+    recorded_now: set[str] = field(default_factory=set)
 
     # NOTE: _arm_must_read_for_errors (below) is what stops `errored` from
     # being wallpaper. Reporting it was never the missing piece — it has been
@@ -678,8 +682,37 @@ def _collapse_repeats(result: "RouterResult") -> None:
         emit, pointer = should_emit(
             f"router:{outcome.name}", text, residual=policy.residual or None
         )
-        if not emit and pointer:
+        if emit:
+            result.recorded_now.add(outcome.name)
+        elif pointer:
             outcome.output = pointer
+
+
+def _forget_the_cut(result: "RouterResult", withheld: list[str]) -> None:
+    """A page recorded as shown this dispatch and then cut was not shown: forget its record (walk-3ef5047d4bd8).
+
+    Only what THIS dispatch recorded (Aether's pin), so a page delivered earlier is never erased by a cut elsewhere.
+    Says so on stderr when it pops one, and says so when it could not; a failure here leaves the second loss in place
+    and must not be silent.
+    """
+    cut = [name for name in withheld if name in result.recorded_now]
+    if not cut:
+        return
+    try:
+        from divineos.core.context_dedup import forget
+    except ImportError:
+        return  # fail-soft, as _collapse_repeats is: without dedup nothing was recorded either
+    import sys
+
+    for name in cut:
+        try:
+            if forget(f"router:{name}"):
+                print(
+                    f"[router] forgot the record of the cut page {name}: it will be sent whole.",
+                    file=sys.stderr,
+                )
+        except Exception as exc:  # noqa: BLE001 - said aloud, never swallowed: the second loss stays in place
+            print(f"[router] could not forget the cut page {name}: {exc}", file=sys.stderr)
 
 
 def withheld_notice(withheld: list[str]) -> str:
@@ -721,6 +754,7 @@ def main(event: str, payload: dict) -> int:
         # surface out, and the notice must say so). Two passes, because the notice competes for the budget it reports
         # on, and a fixed reserve unwinds that loop in one extra pass (walk-4d13be7565df, Hofstadter, Dijkstra).
         out, withheld = result.deliverable(DELIVERY_BUDGET - NOTICE_RESERVE)
+        _forget_the_cut(result, withheld)
         notice = withheld_notice(withheld)
         out = f"{out}\n{notice}" if out else notice
     if out:

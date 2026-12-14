@@ -281,6 +281,23 @@ def should_emit(
     return True, None
 
 
+def forget(source_id: str) -> bool:
+    """Drop ONE source's record, so its next identical page is emitted in full. True when there was a record.
+
+    `should_emit` records a page the moment it is seen, before anything is delivered, so a page the router then CUT
+    reads as already shown and comes back as a pointer to text that never arrived; an identical page inside the window
+    also refreshes the time stamp, so the suppression lasts as long as the text stays the same (walk-3ef5047d4bd8,
+    Holmes). The router calls this for exactly the pages it recorded in the same dispatch and then cut. A key that is
+    not there is not an error.
+    """
+    state = _load()
+    if source_id not in state:
+        return False
+    del state[source_id]
+    _save(state)
+    return True
+
+
 def clear() -> None:
     """Wipe dedup state (call from SessionStart, tests, or manual reset)."""
     try:
