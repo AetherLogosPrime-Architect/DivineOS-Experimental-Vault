@@ -85,6 +85,9 @@ _READ_AND_RECORD = (
     "compass",
     "compass-ops",
     "briefing",
+    # The answer to the briefing door's challenge. Without it the door that demands the id and the door that
+    # waits for him held each other shut (found by the first real firing of the after-circle lock, 2026-12-14).
+    "briefing-id",
     "preflight",
     "hud",
     "context",
