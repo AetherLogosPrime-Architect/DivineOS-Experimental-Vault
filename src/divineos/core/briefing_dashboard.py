@@ -1487,6 +1487,37 @@ def _row_anticipation() -> DashboardRow | None:
         return None
 
 
+def _row_router_cuts() -> DashboardRow | None:
+    """How often the router cut a surface in the last day, with its denominator. NEVER None.
+
+    An instrument that records nothing must say EMPTY or could-not-read, never look healthy, so an unreadable log is a
+    loud row and a clean day shows its denominator. A nonzero count sets the stale count, which promotes the row by the
+    dashboard's own ordering, so noticing a cut needs no remembering (walk-954744bb776b, Bengio).
+    """
+    from divineos.core.router_cuts import DRILL_DOWN
+
+    try:
+        from divineos.core.router_cuts import count_cuts, describe
+
+        c = count_cuts()
+        loud = 1 if c.state == "could-not-read" else c.cuts
+        return DashboardRow(
+            area="Router cuts",
+            count=c.cuts,
+            stale_count=loud,
+            drill_down=DRILL_DOWN,
+            detail=describe(c),
+        )
+    except _ERRORS as exc:
+        return DashboardRow(
+            area="Router cuts",
+            count=0,
+            stale_count=1,
+            drill_down=DRILL_DOWN,
+            detail=f"could not run the router cut count ({type(exc).__name__})",
+        )
+
+
 _ROW_FNS = [
     _row_anticipation,
     _row_corrections,
@@ -1508,6 +1539,7 @@ _ROW_FNS = [
     _row_prereg_candidates,
     _row_gate_failures,
     _row_gate_fires,
+    _row_router_cuts,
     _row_goals,
     _row_lessons,
     _row_drift_state,

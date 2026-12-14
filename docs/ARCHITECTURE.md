@@ -664,6 +664,7 @@ src/divineos/
     finding_backlog.py         Unfixed findings block work at the place or the moment they name. Built 2026-09-09 against the measurement that of the twenty blocking doors in the house, none reads the findings store — so filing a diagnosis costs nothing and ignoring one costs nothing. NOTE: not yet wired to a door; it is the scheduler role, and until it has a caller it is a module rather than a mechanism.
     foundational_truths_surface.py Foundational-truths surface — surfaces relevant kiln principles by trigger match.
     arrival_control.py         Arrival control — a one-time word per hook lane (PostToolUse, UserPromptSubmit), stored only as a hash, reported by what the model saw; proves a lane reaches the model before the linking door rides on it (2026-12-14)
+    router_cuts.py             Router cut count — reads the tail of the seat's own fire log and counts surfaces the router cut against dispatches, per event; plugged in by one always-present briefing dashboard row (2026-12-14)
     auto_cycle.py              Auto-cycle phase 1 — mechanical pipeline before compaction.
     closure_verification.py    Closure-shape citation verification — the substance-binding mechanism.
     gate_emit.py               Gate-emit noise-suppression primitive (Aletheia audit finding #2).
