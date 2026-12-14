@@ -22,7 +22,7 @@ It does not recover the cut page; it makes sure the next turn sends the page in 
 
 ## How it can fail
 
-`forget` could fail to write (a full disk, a lock); then the cut page stays recorded and the second loss happens, and that failure is said on stderr rather than swallowed. Two dispatches overlapping could forget each other's entries; the router runs one dispatch per event, so I name it and do not guard it. A page cut on the first pass and kept on the second cannot happen, since the second pass has the smaller budget.
+`forget` could fail to write (a full disk, a lock); then the cut page stays recorded and the second loss happens, and that failure is said on stderr rather than swallowed. Two writers could lose an entry: `should_emit` and `forget` both read the state file, change it and write it back with no lock. I first wrote that the router runs one dispatch per event and so this could not happen, and that was wrong (Aether's cold read, 2026-12-14): the table hook runs the prompt hooks in parallel, and other hooks call `should_emit` directly, so two writers can overlap. Named, not built; the cost of a lost entry is one page shown a second time or forgotten once too often, and a lock is its own walked build. A page cut on the first pass and kept on the second cannot happen, since the second pass has the smaller budget.
 
 ## Tests (red first, real code)
 
