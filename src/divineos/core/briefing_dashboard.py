@@ -1,6 +1,14 @@
 """Briefing dashboard -- routing table, not scroll.
 
-The default briefing mode. Shows one line per area with counts, staleness
+RETIRED AS THE DEFAULT 2026-05-22. This dashboard renders only behind
+``divineos briefing --legacy``; the briefing that is actually read is the
+multiplex panels, built by ``build_panels`` in ``core/multiplex_panels.py``,
+and a row here reaches it only if a panel function there imports the row.
+Registering a row in ``_ROW_FNS`` does NOT put it in the briefing: four rows
+were once called plugged in on that basis and were dark. A test checks every
+row is reached or named (``test_every_dashboard_row_is_reached_from_the_default_briefing_or_named``).
+
+Shows one line per area with counts, staleness
 indicators, and the drill-down command. Makes ignoring stale items
 expensive (the counts are loud) and engaging cheap (the command is right
 there).
