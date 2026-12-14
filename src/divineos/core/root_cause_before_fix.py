@@ -72,13 +72,14 @@ def _rows(path: Path) -> list[dict]:
 
 
 def _fires_log() -> Path:
-    """The router's one log, resolved at call time (the override is for tests). ONE record, not two (Aether 2026-11-11)."""
-    override = os.environ.get("DIVINEOS_HOOK_FIRES_LOG")
-    if override:
-        return Path(override)
-    return (
-        Path(os.environ.get("DIVINEOS_HOME") or str(Path.home() / ".divineos")) / "hook_fires.jsonl"
-    )
+    """The router's one log, asked of the router's own function so the two can never disagree on where it is.
+
+    ONE record, not two (Aether 2026-11-11), and now ONE path function too (walk-3c690b0c47bb): this used to rebuild
+    the path by hand, which is how both seats came to write one shared file.
+    """
+    from divineos.core.hook_router import fires_log_path
+
+    return fires_log_path()
 
 
 SURFACE = "work_item_doorman"

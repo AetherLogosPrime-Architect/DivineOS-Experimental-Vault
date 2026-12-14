@@ -375,21 +375,36 @@ def clear(event: str | None = None) -> None:
 
 
 def fires_log_path() -> Path:
-    """Where one line per surface per dispatch is appended; the override is for tests."""
+    """Where one line per surface per dispatch is appended; the override is for tests.
+
+    The seat's own home, asked of the one function that knows it (`divineos_home()`, which honours `DIVINEOS_HOME` first
+    and then the checkout's marker). It used to rebuild `~/.divineos` by hand, so both seats wrote one file in one home
+    (walk-3c690b0c47bb). The guarantee is per HOME: two checkouts resolving to one marker still share one file.
+    """
     override = os.environ.get("DIVINEOS_HOOK_FIRES_LOG")
     if override:
         return Path(override)
-    home = os.environ.get("DIVINEOS_HOME") or str(Path.home() / ".divineos")
-    return Path(home) / "hook_fires.jsonl"
+    from divineos.core.paths import divineos_home
+
+    return divineos_home() / "hook_fires.jsonl"
 
 
-def _record_fires(event: str, rows: list[tuple[str, str]]) -> None:
+def _record_fires(
+    event: str,
+    rows: list[tuple[str, str]],
+    cost: dict[str, int] | None = None,
+) -> None:
     """Append what each surface did. Fails soft: a record that cannot be written
     must never block a dispatch, and the gap shows up as a missing line.
 
     The ledger's own GATE_FIRE events saw two of seventy-seven hooks on 2026-11-01,
     so a before-and-after comparison built on them would read "nothing changed"
     after a gate went silent. This is the instrument that can see every surface.
+
+    ``cost`` (2026-12-14, walk-3c690b0c47bb): bytes the surface would have cost, written as ``bytes``, only on a
+    ``withheld`` row. A surface never DECLARES ``withheld``; the router writes it from ``main()`` after the final
+    packing, beside the ``spoke`` row the same dispatch already wrote for that surface. Written, not read: nothing
+    counts these rows yet, so a count of cuts needs that reader before anyone calls the cut countable.
     """
     if not rows:
         return
@@ -400,12 +415,16 @@ def _record_fires(event: str, rows: list[tuple[str, str]]) -> None:
         seat = _dispatching_seat()
         with path.open("a", encoding="utf-8") as fh:
             for name, state in rows:
-                fh.write(
-                    json.dumps(
-                        {"t": now, "event": event, "surface": name, "state": state, "seat": seat}
-                    )
-                    + "\n"
-                )
+                row: dict[str, object] = {
+                    "t": now,
+                    "event": event,
+                    "surface": name,
+                    "state": state,
+                    "seat": seat,
+                }
+                if cost is not None and name in cost:
+                    row["bytes"] = cost[name]
+                fh.write(json.dumps(row) + "\n")
     except OSError:
         return
 
@@ -811,6 +830,17 @@ def main(event: str, payload: dict) -> int:
                 f"{DELIVERY_BUDGET}, and could not be brought under it by repacking (a refusal reason is not packed text).",
                 file=sys.stderr,
             )
+    if withheld:
+        # One row per surface the FINAL packing cut, so a cut can be counted per lane. dispatch() wrote its rows before
+        # any packing, which is why a dropped surface stayed `spoke`; only this place knows what was cut. Written after
+        # the repack loop so it records what the last pack cut and not an earlier try (Aether 7a6aea4f3, walk-3c690b0c47bb).
+        _record_fires(
+            event,
+            [(name, "withheld") for name in withheld],
+            cost={
+                o.name: len(o.output.encode("utf-8")) + 1 for o in result.ran if o.name in withheld
+            },
+        )
     _forget_the_cut(result, withheld)
     if wire is not None:
         print(wire)
