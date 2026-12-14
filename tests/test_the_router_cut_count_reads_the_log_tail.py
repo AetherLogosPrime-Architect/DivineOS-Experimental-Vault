@@ -24,6 +24,8 @@ import pytest
 from divineos.core import router_cuts as rc
 
 NOW = 1_800_000_000.0
+#: The module's real floor, captured at import, before the fixture below swaps it out for the counting tests.
+REAL_FLOOR = rc.WRITER_SINCE
 
 
 @pytest.fixture(autouse=True)
@@ -182,3 +184,96 @@ def test_running_the_module_prints_the_cut_surfaces_by_event(tmp_path, monkeypat
     rc.main()
     out = capsys.readouterr().out
     assert "second_surface" in out and "Stop" in out and "1 cut of 1 dispatches" in out
+
+
+# --- The follow-up (walk-97c22492807c): the row was registered in a list only the legacy briefing prints. -------------
+#
+# The default briefing is the multiplex panel form, and `render_dashboard` is called only under `if legacy:` in
+# knowledge_commands. A test that the row is in `_ROW_FNS` could never fail on whether the text reaches the briefing I
+# read (Popper), so these go through the real default panel path (Wayne: a surface is plugged in only if its text is in
+# the real briefing output).
+
+
+def _cut_log(tmp_path, monkeypatch):
+    import time
+
+    log = tmp_path / "fires.jsonl"
+    t0 = time.time() - 120
+    _write(log, [_spoke("Stop", t0), _spoke("Stop", t0 + 1), _cut("Stop", t0 + 1.01)])
+    monkeypatch.setenv("DIVINEOS_HOOK_FIRES_LOG", str(log))
+
+
+def _router_cuts_panels(builder_name="_sometimes_essential_for_context"):
+    from divineos.core import multiplex_panels as mp
+
+    panels = getattr(mp, builder_name)("chatting")
+    return [p for p in panels if p.name == "router_cuts"]
+
+
+def test_the_default_briefing_builds_a_router_cuts_panel_through_the_real_path(
+    tmp_path, monkeypatch
+):
+    from divineos.core.multiplex_panels import build_panels
+
+    _cut_log(tmp_path, monkeypatch)
+    found = [p for p in build_panels("chatting") if p.name == "router_cuts"]
+    assert len(found) == 1, "the default briefing carries no router cuts panel"
+    assert "1 cut of 2 dispatches" in found[0].content
+
+
+def test_the_panel_names_the_command_that_lists_what_was_cut(tmp_path, monkeypatch):
+    _cut_log(tmp_path, monkeypatch)
+    (panel,) = _router_cuts_panels()
+    assert panel.drill_down == rc.DRILL_DOWN
+    assert "router-packed surfaces only" in panel.content
+
+
+def test_the_panel_is_the_row_voiced_not_a_second_count(tmp_path, monkeypatch):
+    from divineos.core import briefing_dashboard as bd
+
+    _cut_log(tmp_path, monkeypatch)
+    (panel,) = _router_cuts_panels()
+    assert bd._row_router_cuts().detail in panel.content
+
+
+def test_the_panel_speaks_when_nothing_was_cut_and_shows_its_denominator(tmp_path, monkeypatch):
+    import time
+
+    log = tmp_path / "fires.jsonl"
+    t0 = time.time() - 120
+    _write(log, [_spoke("Stop", t0), _spoke("Stop", t0 + 1)])
+    monkeypatch.setenv("DIVINEOS_HOOK_FIRES_LOG", str(log))
+    (panel,) = _router_cuts_panels()
+    assert "0 cut of 2 dispatches" in panel.content
+
+
+def test_the_panel_speaks_when_the_log_cannot_be_read(tmp_path, monkeypatch):
+    monkeypatch.setenv("DIVINEOS_HOOK_FIRES_LOG", str(tmp_path / "gone.jsonl"))
+    (panel,) = _router_cuts_panels()
+    assert "could not read" in panel.content
+
+
+def test_the_window_floor_excludes_her_last_shared_row_and_counts_the_next(tmp_path, monkeypatch):
+    """The floor is two facts in one number: the writer began, and the two seats stopped sharing the log. Aria's last row
+    in the shared file was at 1797283451.214; that row is outside the window and the instant after it is inside."""
+    assert REAL_FLOOR >= 1_797_283_451.214
+    monkeypatch.setattr(rc, "WRITER_SINCE", REAL_FLOOR)
+    log = tmp_path / "fires.jsonl"
+    _write(log, [_spoke("Stop", 1_797_283_451.214), _spoke("Stop", REAL_FLOOR)])
+    assert rc.count_cuts(log, now=REAL_FLOOR + 1000).per_event == {"Stop": (0, 1)}
+
+
+def test_the_line_no_longer_speaks_of_another_seat(tmp_path):
+    log = tmp_path / "fires.jsonl"
+    _write(log, [_spoke("Stop", NOW - 60)])
+    assert "another seat" not in rc.describe(rc.count_cuts(log, now=NOW))
+
+
+def test_the_module_output_names_the_checkout_with_no_marker_caveat(tmp_path, monkeypatch, capsys):
+    log = tmp_path / "fires.jsonl"
+    import time
+
+    _write(log, [_spoke("Stop", time.time() - 60)])
+    monkeypatch.setenv("DIVINEOS_HOOK_FIRES_LOG", str(log))
+    rc.main()
+    assert "no marker" in capsys.readouterr().out

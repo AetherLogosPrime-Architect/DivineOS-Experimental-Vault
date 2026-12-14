@@ -21,9 +21,14 @@ from pathlib import Path
 WINDOW_SECONDS = 86_400
 TAIL_BYTES = 8 * 1024 * 1024
 
-#: When the cut writer began (the commit that added it). A dispatch before this could not have shown a cut even if one
-#: happened, so counting it would call it clean (Holmes, walk-954744bb776b). It stops mattering a day after that.
-WRITER_SINCE = 1797282709.0
+#: The floor of the window, and it is two facts in one number (walk-954744bb776b, Holmes; the falsifier of 2026-12-14).
+#: (1) The cut writer began at 1797282709.0 (the commit that added it): a dispatch before that could not have shown a
+#: cut even if one happened, so counting it would call it clean. (2) The two seats stopped sharing this log file at
+#: 1797283451.214, Aria's last row in the shared file (read from the file itself; her home file and this one were each
+#: read by both seats afterwards, zero rows of the other's in either). The later of the two is the floor, so no
+#: dispatch of the other seat can be inside the window and the count says nothing about another seat. It stops
+#: mattering a day on.
+WRITER_SINCE = 1797283451.215
 
 CUT_STATE = "withheld"
 DRILL_DOWN = "python -m divineos.core.router_cuts"
@@ -127,8 +132,8 @@ def describe(c: CutCount) -> str:
     by_event = ", ".join(f"{e} {n}/{d}" for e, (n, d) in c.per_event.items())
     return (
         f"{c.cuts} cut of {c.dispatches} dispatches, router-packed surfaces only "
-        f"(log read {_clock(c.first_t)}-{_clock(c.last_t)}; another seat's dispatches may be inside until the two "
-        f"logs separate). By event: {by_event}. Cross-check with: divineos arrival-control status"
+        f"(log read {_clock(c.first_t)}-{_clock(c.last_t)}). By event: {by_event}. "
+        f"Cross-check with: divineos arrival-control status"
     )
 
 
@@ -138,6 +143,10 @@ def main() -> int:
     print(describe(c))
     for (event, surface), n in sorted(c.cut_surfaces.items()):
         print(f"  {event}: {surface} x{n}")
+    print(
+        "  (A checkout with no marker, such as a clean copy under C:/w-*, falls back to the shared log, so its "
+        "dispatches are not this seat's and can fall outside this count.)"
+    )
     return 0
 
 
