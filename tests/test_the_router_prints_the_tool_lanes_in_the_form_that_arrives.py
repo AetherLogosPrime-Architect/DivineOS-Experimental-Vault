@@ -136,3 +136,47 @@ def test_a_real_process_prints_exactly_one_json_value_on_stdout(tmp_path):
     )
     obj = json.loads(done.stdout.decode("utf-8"))
     assert obj["hookSpecificOutput"]["additionalContext"] == '— hello "q"'
+
+
+def test_a_character_outside_cp1252_survives_the_real_entry_point(tmp_path):
+    """Escaping off puts raw UTF-8 on the wire; the launcher sets PYTHONIOENCODING=utf-8 and nothing else (Aether's attack,
+    which failed through the doorbell and would not fail from a direct call with a different stdout)."""
+    code = (
+        "from divineos.core import hook_router as hr\n"
+        "from divineos.core.hook_router import SurfaceOutcome\n"
+        "hr.clear()\n"
+        "hr.register('PostToolUse', 'say', lambda p: SurfaceOutcome(name='say', output='\\u2192 done \\u2713'))\n"
+        "import sys; sys.exit(hr.main('PostToolUse', {}))\n"
+    )
+    env = dict(
+        os.environ,
+        PYTHONPATH=SRC,
+        PYTHONIOENCODING="utf-8",
+        DIVINEOS_CONTEXT_DEDUP_DIR=str(tmp_path / "d"),
+    )
+    done = subprocess.run(
+        [sys.executable, "-c", code], env=env, capture_output=True, timeout=60, check=False
+    )
+    obj = json.loads(done.stdout.decode("utf-8"))
+    assert obj["hookSpecificOutput"]["additionalContext"] == "\u2192 done \u2713"
+
+
+def test_a_lane_with_room_is_not_cut_by_a_cautious_headroom(capsys):
+    """9,700 plain bytes wrap to under the cap; a 600-byte headroom would have withheld them for nothing."""
+    hr.register("PostToolUse", "wide", _say("wide", "x" * 9_700))
+    context = json.loads(_run("PostToolUse", capsys).out)["hookSpecificOutput"]["additionalContext"]
+    assert context == "x" * 9_700
+
+
+def test_when_the_wire_cannot_be_brought_under_the_cap_it_says_so_on_stderr(capsys):
+    """A deny reason is not packed text, so no repack can shrink it; the loop gives up and the line says it did."""
+    hr.register(
+        "PreToolUse",
+        "gate",
+        lambda p: SurfaceOutcome(name="gate", refused=True, reason="r" * 11_000, json_deny=True),
+    )
+    captured = _run("PreToolUse", capsys)
+    assert json.loads(captured.out)["hookSpecificOutput"]["permissionDecision"] == "deny"
+    assert (
+        "over the delivery budget" in captured.err and "could not be brought under" in captured.err
+    )

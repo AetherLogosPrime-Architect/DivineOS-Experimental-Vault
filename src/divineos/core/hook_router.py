@@ -78,7 +78,7 @@ TOOL_LANES = (
     "PreToolUse",
     "PostToolUse",
 )  # the lanes where plain stdout is recorded and not shown; the nested form is
-JSON_HEADROOM = 600  # room left for the wrapper and the escaping; the encoded size is still checked after dumping
+JSON_HEADROOM = 150  # the wrapper's own bytes; the escaping is not guessed at, the encoded size is checked and repacked
 NOTICE_RESERVE = 400
 #: How many cut surfaces the notice names before it counts the rest, and how much of one name it keeps. Together with
 #: the reserve these guarantee the notice cannot outgrow the room made for it.
@@ -805,6 +805,12 @@ def main(event: str, payload: dict) -> int:
             budget -= over + 64
             out, withheld = _compose(result, budget)
             wire = _wrapped(event, out, deny)
+        if len(wire.encode("utf-8")) > DELIVERY_BUDGET:
+            print(
+                f"[router] the {event} wire is {len(wire.encode('utf-8'))} bytes, over the delivery budget of "
+                f"{DELIVERY_BUDGET}, and could not be brought under it by repacking (a refusal reason is not packed text).",
+                file=sys.stderr,
+            )
     _forget_the_cut(result, withheld)
     if wire is not None:
         print(wire)
