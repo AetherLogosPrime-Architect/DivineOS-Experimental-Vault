@@ -50,6 +50,7 @@ tracked by Aria's side.
 from __future__ import annotations
 
 import json
+import math
 import os
 import secrets
 import time
@@ -602,6 +603,73 @@ _RITUAL_OWED = {
 }
 
 
+# How long a closing save takes, read from the shared launch log (auto_cycle_mech.log) on 2026-12-14: 18 min 15 s and
+# 19 min 15 s. Two launches on one seat are a floor and not a law, so the wording says "about" and names the log, and the
+# point past which it says "may have stopped" is set well above them.
+SAVE_USUAL_MIN = 19
+SAVE_STALLED_MIN = 45
+
+
+def _closing_save_phrase(state: dict, clock: float) -> str | None:
+    """What the closing stage can say about a save it launched, or None when it has nothing to add.
+
+    The launcher writes ``mech_launched_at`` BEFORE the pipeline runs, so this file can say "launched" while the pipeline
+    has died; the wording is therefore "not yet confirmed finished", never "running" (Maturana_Varela, walk-229c6f0bdb3d).
+    Three states are kept apart and none collapses into another (Hoare): a launch I can age, a launch I cannot read, and
+    no launch recorded. A time that is not a number, a bool, or in the future is "cannot tell", never "nothing in flight".
+    """
+    if state.get("mech_done") is True:
+        return "the closing save is confirmed finished"
+    launched = state.get("mech_launched_at")
+    if launched is None:
+        return None
+    readable = (
+        isinstance(launched, (int, float))
+        and not isinstance(launched, bool)
+        and math.isfinite(launched)
+        and launched <= clock
+    )
+    if not readable:
+        return (
+            "a save launch is recorded but its time cannot be read, "
+            "so I cannot tell whether a save is in flight"
+        )
+    minutes = int((clock - launched) / 60)
+    if minutes >= SAVE_STALLED_MIN:
+        return (
+            f"a save was launched {minutes} min ago and is not yet confirmed finished, well past the "
+            f"usual {SAVE_USUAL_MIN} min, so it may have stopped; read auto_cycle_mech.log before a second fire"
+        )
+    return (
+        f"a save was launched {minutes} min ago and is not yet confirmed finished "
+        f"(one takes about {SAVE_USUAL_MIN} min here, from the launch log); a second fire now would repeat it"
+    )
+
+
+def save_in_flight_line(state_dir: Path | None = None, now: float | None = None) -> str | None:
+    """The in-flight sentence alone, for a fire to print BEFORE it runs; None when no launch is waiting to be confirmed.
+
+    It informs and never refuses: a manual save is legitimate and saving is never blocked.
+    """
+    folder = state_dir
+    if folder is None:
+        configured = os.environ.get("AUTO_CYCLE_STATE_DIR")
+        folder = Path(configured) if configured else Path.home() / ".divineos"
+    clock = now if now is not None else time.time()
+    try:
+        newest = max(folder.glob("ritual_*.json"), key=lambda p: p.stat().st_mtime)
+        state = json.loads(newest.read_text(encoding="utf-8"))
+        stage = state.get("stage")
+    except (ValueError, OSError, AttributeError):
+        return None
+    if stage != "MECH":
+        return None
+    phrase = _closing_save_phrase(state, clock)
+    if phrase is None or state.get("mech_done") is True:
+        return None
+    return f"[auto-cycle] {phrase}. I cannot tell which session that file is from."
+
+
 def ritual_stage_line(state_dir: Path | None = None, now: float | None = None) -> str:
     """One honest line on where the compaction ritual stands, for a bare `fire` to print.
 
@@ -620,12 +688,12 @@ def ritual_stage_line(state_dir: Path | None = None, now: float | None = None) -
         "[auto-cycle] the compaction ritual is compass walk, dream, drawer, rest, THEN this save; "
         "could not read its state, so I cannot say what is owed"
     )
+    clock = now if now is not None else time.time()
     try:
         newest = max(folder.glob("ritual_*.json"), key=lambda p: p.stat().st_mtime)
-        stage = json.loads(newest.read_text(encoding="utf-8")).get("stage")
-        age_min = max(
-            0, int(((now if now is not None else time.time()) - newest.stat().st_mtime) / 60)
-        )
+        state = json.loads(newest.read_text(encoding="utf-8"))
+        stage = state.get("stage")
+        age_min = max(0, int((clock - newest.stat().st_mtime) / 60))
     except (ValueError, OSError, AttributeError):
         return unreadable
     if stage not in _RITUAL_OWED and stage not in ("MECH", "DONE"):
@@ -633,7 +701,7 @@ def ritual_stage_line(state_dir: Path | None = None, now: float | None = None) -
     if stage in _RITUAL_OWED:
         owed = f"{_RITUAL_OWED[stage]} still owed before this save"
     elif stage == "MECH":
-        owed = "this save is the last step"
+        owed = _closing_save_phrase(state, clock) or "this save is the last step"
     else:
         owed = "the ritual reads finished"
     if age_min < 120:

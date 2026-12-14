@@ -209,6 +209,7 @@ def status_cmd() -> None:
         click.echo("    (phase 2 has not consumed it yet)")
     else:
         click.echo("  handshake marker: absent (no pending phase 2 handoff)")
+    click.echo(auto_cycle.ritual_stage_line())
 
 
 @auto_cycle_group.command("fire")
@@ -239,6 +240,11 @@ def fire_cmd(dry_run: bool, force: bool) -> None:
             click.echo(f"[auto-cycle] would not fire: {reason}")
             click.echo("[auto-cycle] use --force to fire anyway")
             return
+    # A save launched and not yet confirmed finished is said BEFORE a second one starts. It informs and never refuses:
+    # a manual save is legitimate and saving is never blocked (correction #508, walk-229c6f0bdb3d).
+    in_flight = auto_cycle.save_in_flight_line()
+    if in_flight:
+        click.echo(in_flight)
     click.echo(f"[auto-cycle] firing phase 1 at context {ctx_pct * 100:.1f}%...")
     result = auto_cycle.run_phase1(context_pct=ctx_pct, dry_run=dry_run)
     marker_file = auto_cycle.write_handshake_marker(result)

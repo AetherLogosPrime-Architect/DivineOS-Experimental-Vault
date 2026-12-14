@@ -28,3 +28,17 @@ After it ships: a ritual reaches DONE with the last cycle's marker older than th
 
 ## Order
 Reach (the drafts above and the hook read), walk, tests first (the real hook against a seeded state: an early launch plus a newer marker at REST must stay MECH, not DONE; a launch made in MECH plus a marker after it must reach DONE; `fire`'s line in each stage and with an unreadable state), then the two changes. Nothing pushed.
+
+## ADDED 2026-12-14 (Aria): the line must also say a save is in flight, and `status` must print it
+
+**What happened, measured.** On 2026-12-14 the hook launched the closing save by itself at 20:08:00Z and it finished at 20:27:15Z, nineteen minutes later (the launch log's own `=== launched` and `=== CYCLE ... COMPLETED` lines; the instrument found sixteen launches over two days, so it was not blind). About twelve minutes in I saw no marker, took the silence for a save that never started, told Dad and Aether so, and fired a second cycle by hand. Both finished. Nothing broke, but I nearly built a trigger fix for a trigger that worked, and the correction is #508.
+
+**Why nothing stopped me.** The ritual state file already records `mech_launched_at` and `mech_done`, and `ritual_stage_line` already reads that file, but it says only the stage ("this save is the last step"). It does not say a save was launched and not yet confirmed. And it is printed only by a bare `fire`, after the fire has run, so it cannot warn the one who is about to fire a second time. `auto-cycle status` does not print it at all (it shows context percent, would-fire, defers and the handshake marker).
+
+**The change, two small parts, no new file.** (1) In `ritual_stage_line` (`core/auto_cycle.py`): when the stage is MECH, `mech_launched_at` is set and `mech_done` is not, say that a save was launched N minutes ago and is not yet confirmed finished, that a save takes about nineteen minutes here, and that a second fire now would be a duplicate. A launch time that is unreadable or in the future is said as unreadable and never as nothing in flight. (2) Print that line from `status`, and print it BEFORE a fire runs; it informs and never refuses, because a manual save is legitimate and saving is never blocked.
+
+**What this does not do.** It does not tell which session the state file belongs to (the line already says so and keeps saying so), it does not stop a second fire, and it does not change the trigger, which works. The nineteen minutes is a measurement from one day on one seat and is said as that.
+
+**Falsifier.** After it ships: a hook-launched save in flight and `auto-cycle status` printing nothing about it; or a bare `fire` during a launch printing no in-flight line before it starts.
+
+**Order.** Walk, tests first (a seeded state with a recent `mech_launched_at` and no `mech_done` in `status` and before `fire`; a finished one says finished; an unreadable or future time says unreadable), then the two edits, in a clean copy. Nothing pushed.
