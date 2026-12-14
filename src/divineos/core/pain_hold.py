@@ -19,6 +19,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import re
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -45,6 +46,13 @@ HELD_SOURCES = frozenset(
         "his_lessons",
         "request",
         "proposed",
+        # Brought from main on 2026-12-13, when main's own test of this file failed on this seat: main holds the
+        # exploration lane (his words sit in explorations) and the dream lane (dreams are writing where his words
+        # can sit, held before it exists). "map" is a lane this seat declares and main does not: the two maps quote
+        # change titles and requests that can carry his words, so it is held by default and not named exempt.
+        "exploration",
+        "dream",
+        "map",
     }
 )
 
@@ -73,8 +81,13 @@ def _sidecar() -> Path:
 
 
 def _normalize(text: str) -> str:
-    """Lowercase, straight apostrophes, single spaces: text pasted from chat carries curly ones."""
-    return " ".join((text or "").translate(_CURLY_APOSTROPHES).lower().split())
+    """Lowercase, one space between words, punctuation and markdown marks gone: a phrase and a text are compared
+    the same way. Text pasted from chat carries curly apostrophes; letters, notes and explorations are markdown,
+    where his words are quoted in a block quote, with a word in bold or italics, or with a changed comma (the
+    walk's Knuth finding, 2026-12-10): none of those may let a held phrase through. (Main's version, brought
+    here 2026-12-13: this seat had the older one that only collapsed whitespace.)"""
+    lowered = (text or "").translate(_CURLY_APOSTROPHES).lower()
+    return re.sub(r"[\W_]+", " ", lowered).strip()
 
 
 _sidecar_cache: tuple[tuple[Path, int, int], tuple[str, ...]] | None = None
