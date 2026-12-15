@@ -131,6 +131,146 @@ def register(cli: click.Group) -> None:
             f'--question N --finding "..." (one lens per command).'
         )
 
+    @walk_group.command("wear-all")
+    @click.argument("walk_id")
+    def wear_all_cmd(walk_id: str) -> None:
+        """Put every lens still open on this walk on, one after another, printing each method.
+
+        The same delivery `wear` records, in one call (walk-4ed55555d7f0, Dad 2026-12-14: the house carries the
+        ceremony, I carry the thinking). It records a delivery and nothing more: whether any lens was read and
+        thought through is still mine.
+        """
+        try:
+            st = status(walk_id)
+        except WalkRefused as exc:
+            raise click.ClickException(str(exc)) from exc
+        owed = [str(row["lens"]) for row in st["lenses"] if str(row["state"]) == "OPEN"]
+        if not owed:
+            click.echo("Every lens on this walk is already accounted for.")
+            return
+        for lens in owed:
+            try:
+                text = wear_lens(walk_id, lens)
+            except WalkRefused as exc:
+                click.echo(f"[refused] {lens}: {exc}")
+                continue
+            click.echo(text)
+            click.echo()
+        click.echo(
+            "[tool] this printed each lens and recorded a delivery for this walk; "
+            "reading them, thinking through them, is still mine."
+        )
+        click.echo(
+            f"Now write what each lens produced, in a file of my own, then: "
+            f"divineos walk apply-file {walk_id} --file <path> [--close]"
+        )
+
+    @walk_group.command("apply-file")
+    @click.argument("walk_id")
+    @click.option(
+        "--file",
+        "path",
+        required=True,
+        type=click.Path(dir_okay=False),
+        help="A JSON list of my own entries, one per lens.",
+    )
+    @click.option(
+        "--close",
+        "close_after",
+        is_flag=True,
+        help="Close the walk too, only if every lens ends up accounted for.",
+    )
+    @click.pass_context
+    def apply_file_cmd(ctx: click.Context, walk_id: str, path: str, close_after: bool) -> None:
+        """Apply every finding in a file I wrote, each under the same rules as `walk apply`.
+
+        The file is a JSON list. Each entry has the shape below; I fill every field myself and nothing is offered
+        for me to copy. A finding is judged alone: one that does not quote its lens is refused for that lens and
+        the others still go in. Two entries with identical text are refused at the file.
+
+        \b
+          {"lens": "", "question": 0, "finding": ""}
+          {"lens": "", "question": 0, "exclude": ""}
+        """
+        import json
+
+        try:
+            with open(path, encoding="utf-8") as fh:
+                entries = json.load(fh)
+        except (OSError, ValueError) as exc:
+            raise click.ClickException(
+                f"the file could not be read as a list of entries ({exc.__class__.__name__}); nothing was applied."
+            ) from exc
+        if not isinstance(entries, list):
+            raise click.ClickException(
+                "the file could not be read as a list of entries; nothing was applied."
+            )
+        if not entries:
+            click.echo("The file holds no entries; nothing was applied.")
+            return
+
+        applied = excluded = malformed = 0
+        refused: list[str] = []
+        seen: set[str] = set()
+        for number, entry in enumerate(entries, 1):
+            lens = entry.get("lens") if isinstance(entry, dict) else None
+            finding = entry.get("finding") if isinstance(entry, dict) else None
+            reason = entry.get("exclude") if isinstance(entry, dict) else None
+            question = entry.get("question") if isinstance(entry, dict) else None
+            if (
+                not isinstance(lens, str)
+                or not lens
+                or bool(finding) == bool(reason)
+                or not isinstance(finding or reason, str)
+                or not isinstance(question, (int, type(None)))
+            ):
+                malformed += 1
+                click.echo(
+                    f"[malformed] entry {number} could not be read as an entry "
+                    "(it needs a lens and exactly one of a finding or an exclusion)."
+                )
+                continue
+            if finding:
+                key = " ".join(finding.split()).casefold()
+                if key in seen:
+                    refused.append(lens)
+                    click.echo(
+                        f"[refused] {lens}: its text is identical to an earlier entry in this file."
+                    )
+                    continue
+                seen.add(key)
+            try:
+                if finding:
+                    apply_lens(walk_id, lens, finding, question=question or None)
+                    applied += 1
+                else:
+                    exclude_lens(walk_id, lens, str(reason), question=question or None)
+                    excluded += 1
+            except WalkRefused as exc:
+                refused.append(lens)
+                click.echo(f"[refused] {lens}: {str(exc).splitlines()[0]}")
+        click.echo(
+            f"{applied} applied, {excluded} excluded, {len(refused)} refused, {malformed} malformed."
+        )
+
+        try:
+            st = status(walk_id)
+        except WalkRefused as exc:
+            raise click.ClickException(str(exc)) from exc
+        remaining = [str(r["lens"]) for r in st["lenses"] if str(r["state"]) == "OPEN"]
+        if remaining:
+            click.echo(f"{len(remaining)} lens(es) remain unaccounted for: {', '.join(remaining)}.")
+        if not close_after:
+            return
+        if remaining or refused or malformed:
+            click.echo("The walk was not closed: it closes only when every lens is accounted for.")
+            return
+        ctx.invoke(close_cmd, walk_id=walk_id, repo=None)
+        click.echo(
+            f"    {applied + excluded} of {len(st['lenses'])} lenses came in through a file; "
+            "the other seat's sampled read is the independent measure."
+        )
+
     @walk_group.command("apply")
     @click.argument("walk_id")
     @click.argument("lens")

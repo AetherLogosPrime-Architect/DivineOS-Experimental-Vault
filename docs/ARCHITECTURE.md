@@ -855,6 +855,7 @@ src/divineos/
     my_posts_since_his_last.py A count of my own posts since his last real message, put in front of me at the start of every turn.
     unsorted_line.py           The standing line: how many of his kept messages I have not sorted. Never refuses, never claims a...
     after_circle_lock.py       After a circle, the work waits until he speaks.
+    bypass_ask.py              A bypass of the build door asks him first, and only his answer AFTER the ask can carry it. 2026-1...
 
   analysis/
     _session_types.py          Session analysis type definitions

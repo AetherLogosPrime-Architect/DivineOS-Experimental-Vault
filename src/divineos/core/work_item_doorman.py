@@ -763,10 +763,12 @@ _HOW = {
     "prior-art search": 'divineos reach open "<the thing you are about to build>"',
     "rough draft": "write docs/drafts/<name>_draft_<date>.md -- the idea, not a plan",
     "council walk": (
-        'divineos walk open "<the question>" then `walk apply <id> <Lens> '
-        '--finding "..." --question N` for each lens surfaced (the first apply for a '
-        "lens refuses and DELIVERS the lens: read it, then apply again naming the "
-        "question you answer), then `walk close <id>`. "
+        'divineos walk open "<the question>" --scope <each file this piece will touch>, then '
+        "`divineos walk wear-all <id>` to put every lens on, read each, write my OWN finding for each "
+        "in a JSON file (a lens, a question number, and a finding that names one of its methods in "
+        "square brackets and quotes its own words), then "
+        "`divineos walk apply-file <id> --file <path> --close`. One lens at a time still works "
+        "(`walk wear <id> <Lens>`, `walk apply <id> <Lens> --finding ... --question N`, `walk close <id>`). "
         "NOT `mansion council --show` alone: that primes a lens into context and "
         "writes no closed walk, which is what this check reads."
     ),
