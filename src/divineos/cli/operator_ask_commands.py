@@ -38,12 +38,61 @@ from __future__ import annotations
 
 import click
 
+from divineos.core import andrew_request_repeats
 from divineos.core.operator_asks import (
     ask_andrew,
     format_open_asks,
     open_asks,
     resolve_ask,
 )
+
+_HIS_ROWS_SHOWN = 5
+_HIS_WORDS_CHARS = 160
+
+
+def _ours_section() -> list[str]:
+    """The questions WE filed for him. One list, one sentence about its own state, never about the other list."""
+    lines = ["WAITING ON HIM (questions we filed for him):"]
+    try:
+        rows = open_asks()
+    except Exception as exc:  # noqa: BLE001 - one list failing must not hide the other, and must not read as none
+        lines.append(
+            f"  could not read this list just now ({type(exc).__name__}); that is not the same as nothing."
+        )
+        return lines
+    if not rows:
+        lines.append(
+            "  nothing of ours is waiting on him (we read the store; this zero is about this list only)."
+        )
+        return lines
+    lines.append(format_open_asks())
+    return lines
+
+
+def _his_section() -> list[str]:
+    """What HE is still waiting on from us, in his own words. owed() is None when it could not be read."""
+    lines = ["HE IS WAITING ON US (his own requests, from his own words):"]
+    owed = andrew_request_repeats.owed()
+    if owed is None:
+        lines.append("  could not read this list just now; that is not the same as nothing.")
+        return lines
+    if not owed:
+        lines.append(
+            "  nothing of his is waiting on us (we read the store; this zero is about this list only)."
+        )
+        return lines
+    for item in owed[:_HIS_ROWS_SHOWN]:
+        times = "once" if item.times_asked == 1 else f"{item.times_asked} times"
+        words = " ".join(item.verbatim.split())
+        if len(words) > _HIS_WORDS_CHARS:
+            words = words[:_HIS_WORDS_CHARS] + " ..."
+        lines.append(f"  [{item.days_open:.0f}d] asked {times}: {item.plain}")
+        lines.append(f'      his words: "{words}"')
+    rest = len(owed) - _HIS_ROWS_SHOWN
+    if rest > 0:
+        lines.append(f"  ... and {rest} more he is still waiting on.")
+    lines.append("  A row closes only on his own words saying it landed; nothing here closes one.")
+    return lines
 
 
 def register(cli: click.Group) -> None:
@@ -66,14 +115,15 @@ def register(cli: click.Group) -> None:
 
     @cli.command("asks")
     def asks_cmd() -> None:
-        """What is still waiting on him."""
-        rows = open_asks()
-        if not rows:
-            # An empty store read as "nothing needs him" for a month while the
-            # only way to fill it was hand-written Python. Say which it is.
-            click.echo("[ask] nothing open. The store is reachable now, so this is a real zero.")
-            return
-        click.echo(format_open_asks())
+        """Both directions: what is waiting on him, and what he is waiting on from us.
+
+        Two stores, one word. This command used to read only the first, so its zero
+        read as a verdict on the second (2026-12-14: his own list held rows while
+        this said "nothing open"). Each list now says its own state in its own sentence.
+        """
+        click.echo("\n".join(_ours_section()))
+        click.echo("")
+        click.echo("\n".join(_his_section()))
 
     @cli.command("ask-resolve")
     @click.argument("ask_id")
