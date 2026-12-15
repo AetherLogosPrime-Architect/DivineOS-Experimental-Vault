@@ -32,7 +32,18 @@ def isolated_home(monkeypatch, tmp_path):
 
 
 def _bind(item: str, request: int):
-    return CliRunner().invoke(cli, ["work-item", "bind", item, "--request", str(request)])
+    return CliRunner().invoke(
+        cli,
+        [
+            "work-item",
+            "bind",
+            item,
+            "--request",
+            str(request),
+            "--how",
+            "tied for this test, said in plain words",
+        ],
+    )
 
 
 def test_an_item_the_doorman_opens_can_be_bound_with_the_id_as_printed():
