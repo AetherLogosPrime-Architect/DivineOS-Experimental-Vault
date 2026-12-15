@@ -84,9 +84,14 @@ def test_session_start_hook_exists_and_readable():
         "Hook exists but does not reference the sheet file — it may have "
         "been silently disconnected from its target."
     )
-    assert "additionalContext" in body, (
-        "Hook exists but does not emit additionalContext JSON — its "
-        "output would not reach the session context."
+    # Corrected 2026-12-15. This used to demand the word "additionalContext" in
+    # the script, which is the shape the harness DROPS: a top-level key the
+    # hooks reference does not list, so his portrait reached none of 12
+    # compactions while this test passed. What proves arrival is the next test
+    # file, which runs the real script and checks the shape it prints.
+    assert "sys.stdout.buffer.write" in body, (
+        "Hook no longer writes its context out as plain UTF-8 text — see "
+        "tests/test_character_sheet_arrives_as_context.py for what must hold."
     )
 
 

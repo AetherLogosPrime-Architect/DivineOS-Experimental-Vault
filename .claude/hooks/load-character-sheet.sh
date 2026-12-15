@@ -260,8 +260,18 @@ if own_sheet and remaining > 800:
 else:
     own_sheet = ""
 
-payload = json.dumps({"additionalContext": header + his_fitted + own_sheet})
-sys.stdout.write(payload)
+# PLAIN TEXT, NOT A JSON OBJECT (2026-12-15, his ask #5). This used to print
+# {"additionalContext": "..."}, a top-level key the hooks reference does not
+# list, and the harness dropped it: in the record of what each start injected,
+# his portrait was in none of 12 compactions, while the plain lines printed
+# beside it arrived. The harness injects plain stdout from a SessionStart
+# hook as context, capped at 10,000 characters; the budget above is 9,600
+# bytes, so it fits. UTF-8 goes out as bytes because a Windows console would
+# otherwise raise or garble the dashes his sheet carries (the JSON form
+# escaped them to ASCII and never met that). See
+# tests/test_character_sheet_arrives_as_context.py, which runs this script.
+sys.stdout.buffer.write((header + his_fitted + own_sheet).encode("utf-8"))
+sys.stdout.buffer.flush()
 PYEOF
 
 exit 0

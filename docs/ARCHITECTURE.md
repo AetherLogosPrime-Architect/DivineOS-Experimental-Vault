@@ -856,6 +856,7 @@ src/divineos/
     unsorted_line.py           The standing line: how many of his kept messages I have not sorted. Never refuses, never claims a...
     after_circle_lock.py       After a circle, the work waits until he speaks.
     bypass_ask.py              A bypass of the build door asks him first, and only his answer AFTER the ask can carry it. 2026-1...
+    effort_sheet.py            What each of his open asks has received, shown under the ask without his asking. 2026-12-15.
 
   analysis/
     _session_types.py          Session analysis type definitions
