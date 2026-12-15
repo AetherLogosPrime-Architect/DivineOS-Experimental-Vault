@@ -1203,6 +1203,62 @@ def _walkaround_text(item_id: str, changed: tuple[str, ...], missing: list[str])
 
 _MAX_ASKS_SHOWN = 3
 _ASK_WORDS_CHARS = 160
+_NEWEST_WORDS_SHOWN = 4
+
+
+def _ago(said_at: str) -> str:
+    """How long ago he said it, in plain units; the raw stamp when it cannot be read."""
+    from datetime import datetime, timezone
+
+    try:
+        said = datetime.fromisoformat(said_at)
+    except ValueError:
+        # fail-soft: an unparseable stamp is shown as written, so the line still names when he spoke
+        return said_at
+    if said.tzinfo is None:
+        said = said.replace(tzinfo=timezone.utc)
+    minutes = max(0, int((datetime.now(timezone.utc) - said).total_seconds() // 60))
+    if minutes < 90:
+        return f"{minutes} min ago"
+    return f"{minutes // 60} h ago"
+
+
+def _his_newest_words_section(item_id: str) -> list[str]:
+    """His newest words, with the command to tie this work to one of them.
+
+    2026-12-14. His orders never became rows: a row opened only when I sorted a message as a build, by hand,
+    and he removed the lock that forced the sort on 2026-10-03 because it made him wait. Nothing here
+    classifies him. His words are printed as he said them, newest first, each with a short id, and
+    ``work-item bind --message <id> --how "<sentence>"`` opens the row from his message and ties this work
+    to it (walk-790bf877a045). It informs and never holds: the weak half is that which message my work
+    answers is my judgement, which is why the sentence is stored where he and Aletheia can read it.
+    """
+    try:
+        from divineos.core import his_asks
+
+        newest = his_asks.newest_without_a_row(limit=_NEWEST_WORDS_SHOWN)
+    except Exception:  # noqa: BLE001 - a broken store must not break the refusal text
+        newest = None
+    if newest is None:
+        return [
+            "",
+            "His newest words could not be read just now, which is not the same as there being none.",
+        ]
+    if not newest:
+        return []
+    lines = [
+        "",
+        "What he said most recently, with no row yet (tie this work to the one it answers):",
+    ]
+    for words in newest:
+        text = " ".join(words.his_text.split())
+        if len(text) > _ASK_WORDS_CHARS:
+            text = text[:_ASK_WORDS_CHARS] + " ..."
+        lines.append(f'  - {_ago(words.said_at)}, his words: "{text}"')
+        lines.append(
+            f'      divineos work-item bind {item_id} --message {words.message_id[:8]} --how "<one sentence: how this work answers it>"'
+        )
+    return lines
 
 
 def _his_asks_section(item_id: str) -> list[str]:
@@ -1354,6 +1410,7 @@ def _refusal_text(
     for name in missing:
         lines.append(f"  - {_PLAIN[name]}")
         lines.append(f"      {_HOW[name]}")
+    lines += _his_newest_words_section(item_id)
     lines += _his_asks_section(item_id)
     lines += [
         "",

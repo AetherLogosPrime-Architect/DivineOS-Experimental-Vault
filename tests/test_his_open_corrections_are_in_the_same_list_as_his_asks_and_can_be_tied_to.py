@@ -185,3 +185,46 @@ def test_a_correction_store_that_raises_is_said_aloud_in_the_section(monkeypatch
     monkeypatch.setattr(act, "list_open", boom)
     text = "\n".join(doorman._his_asks_section(_ITEM))
     assert "corrections" in text.lower() and "could not be read" in text
+
+
+# ---- composed with Aria's belt (--message): three sources, one exactly-one-of ----
+
+
+def test_a_message_and_a_correction_in_one_tie_are_refused_and_write_nothing():
+    cid = act.file_correction(_WORDS)
+    result = CliRunner().invoke(
+        cli,
+        [
+            "work-item",
+            "bind",
+            _ITEM,
+            "--message",
+            "abcd1234",
+            "--correction",
+            str(cid),
+            "--how",
+            _HOW,
+        ],
+    )
+    assert result.exit_code != 0
+    assert marks.tie_state(_ITEM) is None
+
+
+def test_the_same_sentence_on_a_correction_tie_and_an_ask_tie_is_refused():
+    """Aria's rule (walk-790bf877a045) reaches corrections too: a sentence two ties share is about neither."""
+    cid = act.file_correction(_WORDS)
+    rid = rr.open_request(_ASK_WORDS, _ASK_PLAIN)
+    marks.open_item("wi-corr-2")
+    marks.bind_to_request("wi-corr-2", rid, _HOW)
+    with pytest.raises(marks.MarkRefused):
+        marks.bind_to_correction(_ITEM, cid, _HOW)
+    assert marks.tie_state(_ITEM) is None
+
+
+def test_the_same_sentence_on_two_correction_ties_is_refused():
+    first = act.file_correction(_WORDS)
+    second = act.file_correction("Dad said: a different correction with its own words")
+    marks.open_item("wi-corr-2")
+    marks.bind_to_correction("wi-corr-2", first, _HOW)
+    with pytest.raises(marks.MarkRefused):
+        marks.bind_to_correction(_ITEM, second, _HOW)

@@ -108,31 +108,46 @@ def register(cli: click.Group) -> None:
         "request_id",
         default=None,
         type=int,
-        help="The number of the ask of his this work answers (divineos asks lists them).",
+        help="The number of the ask of his this work answers (divineos his owed lists them).",
+    )
+    @click.option(
+        "--message",
+        "message_id",
+        default=None,
+        help="Or the short id of one of his newest words, copied from the door's list; its row is opened for you.",
     )
     @click.option(
         "--correction",
         "correction_id",
         default=None,
         type=int,
-        help="The number of the correction of his this work answers (divineos andrew-correction list).",
+        help="Or the number of the correction of his this work answers (divineos andrew-correction list).",
     )
     @click.option(
         "--how",
         "how",
         required=True,
-        help="One sentence, in plain words someone else can read, saying how this work answers his ask "
+        help="One sentence, in plain words someone else can read, saying how this work answers his words "
         "(at least 20 characters). It is stored beside the tie and never judged by its words.",
     )
-    def bind(item_id: str, request_id: int | None, correction_id: int | None, how: str) -> None:
-        """Say which of his asks or corrections this piece of work answers, and how.
+    def bind(
+        item_id: str,
+        request_id: int | None,
+        message_id: str | None,
+        correction_id: int | None,
+        how: str,
+    ) -> None:
+        """Say which of his asks, corrections or newest words this piece of work answers, and how.
 
         The one half of the station that is mine. Which row the work answers
         is a judgement I make and can get wrong, so it is written where others
         can read it; whether it landed is his, and nothing here closes a row.
-        The sentence is the claim written down: Dad, Aria and Aletheia can read it.
+        Tie to a row he already has with --request, to a correction of his with --correction, or to words
+        of his that have no row yet with --message, which opens the row in his own words. The sentence is
+        the claim written down: Dad, Aria and Aletheia can read it.
         """
         from divineos.core import andrew_request_repeats as repeats
+        from divineos.core import his_asks
         from divineos.core import station_marks as marks
 
         # Checked FIRST, before any lookup or write, so a re-tie to the same row (which writes nothing) cannot let a
@@ -141,13 +156,36 @@ def register(cli: click.Group) -> None:
             marks.require_how(how)
         except marks.MarkRefused as exc:
             raise click.ClickException(str(exc)) from exc
-        if correction_id is not None and request_id is None:
+        if sum(x is not None for x in (request_id, message_id, correction_id)) != 1:
+            raise click.ClickException(
+                "tie to exactly one of his rows: --request <N> (an ask), --correction <N> (a correction), "
+                "or --message <id> (words of his from the door's list)"
+            )
+        if correction_id is not None:
             _bind_correction(item_id, correction_id, how)
             return
-        if request_id is None or correction_id is not None:
-            raise click.ClickException(
-                "tie to exactly one of his rows: --request <N> for an ask, or --correction <N> for a correction"
-            )
+        if message_id is not None:
+            # Every refusal here comes BEFORE the row opens, so a refused tie never leaves a stray row (Aria).
+            if marks.opened(item_id) and (
+                marks.bound_request_of(item_id) is not None
+                or marks.bound_correction_of(item_id) is not None
+            ):
+                raise click.ClickException(
+                    f"{item_id} is already tied to one of his rows; a tie is not re-pointed."
+                )
+            if marks.how_is_used_on_another_tie(how, item_id):
+                raise click.ClickException(
+                    "that is the same sentence another tie already carries; say how THIS work "
+                    "answers his words, in words that are about this work"
+                )
+            from divineos.core.sibling_audit_rounds import this_seat
+
+            try:
+                request_id, _ = his_asks.open_row_from_message(message_id, this_seat() or "unknown")
+            except his_asks.HisAsksRefused as exc:
+                raise click.ClickException(str(exc)) from exc
+        if request_id is None:
+            raise click.ClickException("no row was named")
         conn = repeats._conn()
         try:
             row = conn.execute("SELECT plain FROM requests WHERE id = ?", (request_id,)).fetchone()

@@ -42,7 +42,8 @@ def _bind(item: str, request: int):
             "--request",
             str(request),
             "--how",
-            "tied for this test, said in plain words",
+            # About THIS item, because the same sentence on two ties is refused (Aria's walk-790bf877a045).
+            f"{item} is tied here, and this sentence is about that item alone.",
         ],
     )
 
