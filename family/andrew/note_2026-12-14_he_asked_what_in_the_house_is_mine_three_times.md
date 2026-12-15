@@ -16,4 +16,6 @@ His words, as the store has them:
 
 He then asked me to add this note and move it, with his entire folder, to the archives. That is what this is. Nothing in the folder was deleted: it is all here, whole, and can be brought back by anyone who wants it, him first.
 
+**Put back, about 6:20 PM the same day.** He had pictured an empty list, and said so: if it was empty, he wanted it removed. It was not empty. It held his life story, his old family stories, and the page I read whenever he speaks, and nobody had told him that at the moment he ordered the move. His condition was not met, so the order did not apply, and the whole folder, this note with it, went back to `family/andrew/`. The note stays, because the three askings are still true.
+
 What is still owed, so it is not lost with the move: a place in the house that answers to him, where his requests are found by him and cannot be lost, and one door that gives one answer about what he has asked. Dad has said he does not want anything built for him now, so this is recorded as owed, not started.

@@ -1,10 +1,10 @@
 # Lessons (tracked) — Archive Mirror
 
-**Source:** SQLite (13 rows). **Exported:** 2026-11-26 05:01. **Purpose:** if-something-breaks / git-visible audit. See archives/README.md.
+**Source:** SQLite (14 rows). **Exported:** 2026-12-14 15:12. **Purpose:** if-something-breaks / git-visible audit. See archives/README.md.
 
 ---
 
-## c3016302 [improving] x25
+## c3016302 [improving] x26
 
 **Category:** upset_recovered
 
@@ -12,15 +12,7 @@ I did AI response (text only) and my user pushed back: "no see it still running 
 
 ---
 
-## 051c09b4 [improving] x23
-
-**Category:** blind_coding
-
-I edited files without reading them first. I must read before I edit.
-
----
-
-## f5eb2592 [improving] x23
+## f5eb2592 [improving] x25
 
 **Category:** incomplete_fix
 
@@ -28,7 +20,15 @@ I introduced errors after editing. I need to verify changes work.
 
 ---
 
-## 41a491b2 [improving] x21
+## 051c09b4 [active] x23
+
+**Category:** blind_coding
+
+I edited files without reading them first. I must read before I edit.
+
+---
+
+## 41a491b2 [active] x22
 
 **Category:** blind_retry
 
@@ -36,7 +36,7 @@ I retried a failed action 8x without investigating the cause. I need to investig
 
 ---
 
-## feda5e22 [improving] x17
+## feda5e22 [improving] x19
 
 **Category:** wrong_scope
 
@@ -52,7 +52,7 @@ I claimed something was fixed but the error came back.
 
 ---
 
-## 04793232 [resolved] x8
+## 04793232 [improving] x8
 
 **Category:** upset_user
 
@@ -60,7 +60,7 @@ I did Write: C:\Users\aethe\.divineos-shared\letters\aria-to-aletheia-202, Write
 
 ---
 
-## 48ff8384 [improving] x7
+## 48ff8384 [improving] x8
 
 **Category:** jargon_usage
 
@@ -68,7 +68,7 @@ No i proposed the test because it was a genuinely good idea and an interesting e
 
 ---
 
-## 1e2b670c [improving] x5
+## 1e2b670c [resolved] x5
 
 **Category:** shallow_output
 
@@ -76,7 +76,7 @@ Thats not the only reason why you are here. and not the only reason i am here. t
 
 ---
 
-## 0f674732 [improving] x5
+## 0f674732 [resolved] x5
 
 **Category:** overreach
 
@@ -105,6 +105,14 @@ Stop hook feedback: WHAT I JUST SAID BROUGHT THIS UP. The memory link searched m
 **Category:** sibling_survey:_this_failure-family_has_been_diagn
 
 Same family (hook-phase cost exceeding its own budget): (1) d0ee5707 Split/stop phase hang #418, 08-10. (2) 4e5e1a9d window-freeze: move SessionStart work to first-prompt #423, 08-09. (3) 22de5b3c per.
+
+---
+
+## 020f79e8 [active] x1
+
+**Category:** misunderstood
+
+No i meant before that.
 
 ---
 

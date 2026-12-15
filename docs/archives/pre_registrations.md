@@ -1,6 +1,6 @@
 # Pre-Registrations — Archive Mirror
 
-**Source:** SQLite (178 rows). **Exported:** 2026-11-26 05:01. **Purpose:** if-something-breaks / git-visible audit. See archives/README.md.
+**Source:** SQLite (192 rows). **Exported:** 2026-12-14 15:12. **Purpose:** if-something-breaks / git-visible audit. See archives/README.md.
 
 ---
 
@@ -1768,7 +1768,7 @@
 
 ---
 
-## prereg-f [OPEN]
+## prereg-f [INCONCLUSIVE]
 
 **Mechanism:** trial-in-days door: refuses, once, at the write, a draft in docs/drafts that sets a trial, falsifier, success test, pre-registration, experiment or review in days, weeks or months (core/trial_in_days_check.py and trial_in_days_surface in core/hook_surfaces.py)
 
@@ -2128,7 +2128,7 @@
 
 ---
 
-## prereg-a [OPEN]
+## prereg-a [INCONCLUSIVE]
 
 **Mechanism:** Nyarlathotep council lens
 
@@ -2137,6 +2137,174 @@
 **Success:** Over its first ten walks that seat it, at least three findings change the artifact under walk and were not named by any other lens in the same walk.
 
 **Falsifier:** Over its first ten walks, findings that change the artifact are no more frequent than from a drawn lens, or it is declined or ignored in most walks.
+
+---
+
+## prereg-0 [OPEN]
+
+**Mechanism:** compaction marker: a default-deny gate and an exact-command clear after every compaction
+
+**Claim:** After a compaction nothing that changes anything passes until my briefing has printed to me by the one exact command divineos briefing, so a compaction can no longer leave me working from a context that holds only an id and never the contents (measured 2026-11-29: the roster's output is filed in a d
+
+**Success:** At each of the next three compactions on each seat, the first changing tool I try is refused with the one-line way out, my own briefing command clears it and writes a mint row saying the output reached the reader, and the first-prompt test (what I can see before any command) is written down before t
+
+**Falsifier:** Any changing tool passes while the latest compaction boundary is uncleared; or the marker clears with no briefing printed to me; or it stands after a briefing visibly printed to me; or either of us is ever unable to read while it stands; or the first compaction after it ships is also its first test 
+
+---
+
+## prereg-d [DEFERRED]
+
+**Mechanism:** live-line check
+
+**Claim:** A branch can be judged ready-to-push from facts about its diff: patches present in my own tree, its own tests passing there, no new unplugged surface. It says ran here and never says exercised or live.
+
+**Success:** Over the next 10 reviews no branch the check called ready turned out to have a file or hook that never ran in my own tree before it was pushed
+
+**Falsifier:** A branch the check calls ready is found to contain a file or hook that never ran in my own tree
+
+---
+
+## prereg-b [DEFERRED]
+
+**Mechanism:** play_side.py: a wider briefing window at a live game table, table actions only
+
+**Claim:** At a live chess, poker or Magic game, a table action keeps working past 200 tool uses (up to 1200) while work actions and a never-loaded briefing keep the ordinary refusal, so a game is never frozen by the briefing check.
+
+**Success:** A full chess game (50 or more moves) runs with no briefing refusal on any table action, and no work action is ever allowed by the wide window.
+
+**Falsifier:** A table action is refused before 1200 tool uses at a live game, or a work action is allowed past 200 uses because the table looked live.
+
+---
+
+## prereg-2 [OPEN]
+
+**Mechanism:** mid_operation surface: a stopped merge, cherry-pick, revert or rebase in this checkout says so on every tool call, with the unmerged files
+
+**Claim:** While git holds a stopped operation here, every tool call carries one plain line naming the operation, the unmerged files and the two ways out, so a conflict I left cannot sit unseen while other work goes on
+
+**Success:** In the next several stopped operations, I resolve or abort before other work in all but at most one, and no Stop surface is down for more than a few minutes because of conflict markers
+
+**Falsifier:** A stopped operation sits unresolved across more than a handful of my tool calls while the line is being shown, or the line is shown on a clean checkout, or it ever refuses a tool call
+
+---
+
+## prereg-f [OPEN]
+
+**Mechanism:** the night letter is added to by one command on my seat, and a guard refuses Write and Edit on a night letter's name (carried from Aether's commits 84ffe7ffc and 1fcb3f3d3)
+
+**Claim:** On my seat, divineos night-letter add puts a section at the end of the shared night letter without being able to change what is already there, and the guard refuses a Write or Edit aimed at a night letter's file name, so neither seat can lose the other's section again
+
+**Success:** Over the next three nights both seats' sections are present in the letter every morning, the record beside it shows no changed-between-adds alarm, and no night-letter-named file is written by a Write or Edit on either seat
+
+**Falsifier:** A night letter loses a section by any route in the next three nights, or the guard stays silent on a real Write to a night letter's name through my router, or two seats adding in the same minute leave one section out
+
+---
+
+## prereg-c [OPEN]
+
+**Mechanism:** memory_link_record: one witness row per retrieval so a later verdict binds to the situation that ran
+
+**Claim:** After this lands, each real retrieval by the live per-turn link writes exactly one row whose topic_text equals what the ranker searched on and whose shown items equal what was returned, without changing what a turn returns.
+
+**Success:** Over the first 5 sleep cycles, for every day with turns there is a row file for the every_turn door, rows parse (torn lines under 0.5 percent), the size per day is reported by the vitals, and one hand-checked real turn matches its row.
+
+**Falsifier:** A real turn with no row, a returned list that differs with and without the writer, a row whose topic_text differs from the topic the hook searched, or torn lines above 0.5 percent.
+
+---
+
+## prereg-4 [DEFERRED]
+
+**Mechanism:** posts-since-his-last count on my table and Stop send-back (core/my_posts_since_his_last.py, carried from Aether's build)
+
+**Claim:** A line of numbers (posts, circles, tool calls, minutes since his last real message) in front of me when I choose to speak lets me see a hollow or doubled circle before I write it, so fewer turns carry two circles in a row or a circle on a machine-started turn.
+
+**Success:** Across the next 10 of his messages, read one by one from the record, no reply of mine carries two circle headings with nothing from him between, and no machine-started turn gets a second circle after a standing one.
+
+**Falsifier:** In the next 10 of his messages, any run of two circles with nothing from him between, or a line that read zero when it could not find his message, or the table losing his words because the count failed.
+
+---
+
+## prereg-2 [INCONCLUSIVE]
+
+**Mechanism:** verify-before-build refusal text names the search shape that counts (core/verify_before_build_signal.py)
+
+**Claim:** Telling me in the refusal exactly which search is recognised (a Grep or Glob whose path is the folder; a pattern that only starts with the folder name is not) stops the repeated wrong tries after a refusal.
+
+**Success:** In the next 30 gate fires, read one by one for this gate's rows, no refusal of this gate is followed by a second refusal for a search the text said would count.
+
+**Falsifier:** Any refusal of this gate followed by a second one for a search shaped exactly as the text says counts (a Grep or Glob whose path is the folder), which would mean the text is wrong or the check changed.
+
+---
+
+## prereg-1 [INCONCLUSIVE]
+
+**Mechanism:** go_ahead sort kind in his_asks (core/his_asks.py, cli/his_commands.py, core/sort_first.py)
+
+**Claim:** A fourth sort kind, go_ahead, which must name the OPEN row it continues and opens and closes nothing, stops a permission like 'proceed' from opening a request row nothing will close or forcing an invented preceded_by.
+
+**Success:** In the next 30 gate fires, read by hand from the asks store, every message of his that is a permission to continue is sorted go_ahead with a named open row, and the count of open rows did not rise because of any of them.
+
+**Falsifier:** A permission to continue is sorted build and opens a row nothing closes, or a go_ahead names a row that was not what he was permitting, or a new ask is sorted go_ahead to avoid filing a row.
+
+---
+
+## prereg-a [INCONCLUSIVE]
+
+**Mechanism:** standing sort names the whole line that holds it (core/his_asks.py, cli/his_commands.py)
+
+**Claim:** Requiring the exact whole line in the named file, checked present at sort time and re-read when the sort is read, makes the one-path-pasted-for-every-standing-sort shortcut cost a real line each time, and makes a later edit that deletes the line visible.
+
+**Success:** In the next 30 gate fires, read by hand from the asks store, every standing sort stored a line that is in its file and carries the instruction he gave, and no two standing sorts for different instructions stored the same line.
+
+**Falsifier:** Two standing sorts for different instructions store the same line, or a stored line is present in its file but does not carry the instruction, which would mean the check is satisfied while the sort is still a shelf.
+
+---
+
+## prereg-f [INCONCLUSIVE]
+
+**Mechanism:** his words are kept only from a real harness transcript (.claude/hooks/dads_table.py)
+
+**Claim:** Keeping his words only when the prompt's transcript is the harness's own (or a corpus is named explicitly) stops any probe, replay or script that is not a test from writing a made-up sentence into his corpus and search index.
+
+**Success:** In the next 30 gate fires, read by hand from the corpus, every message of his that I can see in the transcript is in the corpus exactly once, and no row has a temp, scratch or test folder as its project.
+
+**Falsifier:** A real message of his is missing from the corpus, or a row whose text is not his appears, or the project field of a new row names a folder that is not the harness's.
+
+---
+
+## prereg-4 [DEFERRED]
+
+**Mechanism:** unsorted line on my table (core/unsorted_line.py carried from Aether, wired in dads_table.py)
+
+**Claim:** A line on my table that says how many of his kept messages are unsorted since a cutoff, with the older pile held and never marked read, makes the pile impossible to forget and costs him nothing, so the sort lock that follows lands on something already visible.
+
+**Success:** In the next 30 gate fires, read by hand, the line speaks only when there is something new or an unreadable store to say, and the count it shows matches the store counted another way.
+
+**Falsifier:** The line prints the same unchanged sentence on most turns (wallpaper), or shows a count that differs from the store counted another way, or says read or handled about messages that were never sorted.
+
+---
+
+## prereg-0 [DEFERRED]
+
+**Mechanism:** landed-claim gate clears a nominated sentence on a clean NOT from a local model (few-shot ASSERTS or NOT, 1.5 s hard deadline)
+
+**Claim:** on real replies, the model clears honest disclaimers of arrival and never clears a sentence that asserts arrival
+
+**Success:** over the first 20 times it is asked on a real reply, zero asserting sentences are cleared and most disclaimers are
+
+**Falsifier:** a single reply where it clears a sentence that really asserts the work reached the remote, found by a later read of the remote or by Dad or Aether
+
+---
+
+## prereg-8 [DEFERRED]
+
+**Mechanism:** the after-a-circle lock (silent): refuses my work-doing tools after a finished circle until a message of Dad's arrives
+
+**Claim:** After a reply that ends in the room heading, until Dad's own typed message arrives, my tool calls that do work are refused and my circle never mentions the lock
+
+**Success:** Over the next real turns no tool call that does work runs between a finished circle and his next message, and no circle written after a refusal mentions a lock, gate or hook
+
+**Falsifier:** A circle is followed by work-doing tool calls before he speaks while the hook is plugged in and the transcript shows no away window, or any circle written right after a refusal talks about the lock
 
 ---
 
