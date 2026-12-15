@@ -31,6 +31,7 @@ from __future__ import annotations
 import json
 import re
 from dataclasses import dataclass
+from pathlib import Path
 
 #: A reason that reaches for his authority. Deliberately broad -- a false match
 #: costs one extra sentence of his words or a rephrase that stands on its own; a
@@ -120,6 +121,83 @@ def check_quote(quote: str) -> Verdict:
         False,
         f"those words are not in his last {len(turns)} message(s). A permission he gave "
         "earlier, for something else, does not carry.",
+    )
+
+
+def his_turns_timed(transcript: "Path | None" = None) -> tuple[list[tuple[float | None, str]], str]:
+    """Every message he typed, in order, each with its time as seconds since 1970 (None when it carries none).
+
+    Exactly one of the two is populated, as in his_recent_turns: "could not read" is a different answer
+    from "he has said nothing". The reader of him is the one house reader (core/his_message.hear), so a
+    harness injection or an assistant record is never taken for his words. The transcript is an argument
+    because it is the one place the clock and his messages enter this check (walk-85fd39df223b, Feathers):
+    a test hands it a real transcript-shaped file, and the live call passes nothing.
+    """
+    from datetime import datetime
+
+    from divineos.core.his_message import Heard, hear
+    from divineos.core.reach_check import _active_transcript_including_worktrees
+
+    path = transcript if transcript is not None else _active_transcript_including_worktrees()
+    if path is None:
+        return [], "no transcript found for this project or its worktrees"
+    turns: list[tuple[float | None, str]] = []
+    try:
+        with open(path, encoding="utf-8", errors="replace") as fh:
+            for line in fh:
+                try:
+                    record = json.loads(line)
+                except ValueError:
+                    continue
+                heard = hear(record)
+                if not isinstance(heard, Heard) or heard.bookmark:
+                    continue
+                when: float | None = None
+                if heard.when:
+                    try:
+                        when = datetime.fromisoformat(heard.when.replace("Z", "+00:00")).timestamp()
+                    except ValueError:
+                        when = None  # fail-soft: a stamp I cannot parse reads as no time, which refuses
+                turns.append((when, heard.text))
+    except OSError as exc:
+        return [], f"transcript could not be read: {exc}"
+    if not turns:
+        return [], "the transcript holds no message from him"
+    return turns, ""
+
+
+def check_quote_after(quote: str, after: float, transcript: "Path | None" = None) -> Verdict:
+    """Are these words his, from a message that arrived AFTER ``after``?
+
+    The order made a fact (Dad 2026-12-14, 6:42 PM: I ask first and he gives permission). A sentence of his
+    from before the ask can never be turned into a yes to a question that did not exist yet. It does not
+    read whether the later message says yes: a real but unrelated later sentence still passes, and that
+    limit is stored beside the ask and the words where he can read all three (walk-0ddcc7f6103c, Godel).
+    """
+    if len(_norm(quote)) < MIN_QUOTE_CHARS:
+        return Verdict(
+            False,
+            f"the quote is under {MIN_QUOTE_CHARS} characters -- a word like yes or ok "
+            "says nothing about what he granted",
+        )
+    turns, why_empty = his_turns_timed(transcript)
+    if why_empty:
+        return Verdict(False, f"I could not check it: {why_empty}. Not checked is not a yes.")
+    wanted = _norm(quote)
+    matches = [(when, text) for when, text in turns if wanted in _norm(text)]
+    if not matches:
+        return Verdict(False, "those words are not in any message of his that I can read.")
+    if any(when is not None and when > after for when, _ in matches):
+        return Verdict(True, "found in a message of his that came after the ask")
+    if any(when is None for when, _ in matches):
+        return Verdict(
+            False,
+            "a message with those words has no time on it, so it cannot be shown to come after the ask",
+        )
+    return Verdict(
+        False,
+        "those words are only in messages of his from before the ask: what he said before I asked "
+        "is not a yes to a question that did not exist yet",
     )
 
 
