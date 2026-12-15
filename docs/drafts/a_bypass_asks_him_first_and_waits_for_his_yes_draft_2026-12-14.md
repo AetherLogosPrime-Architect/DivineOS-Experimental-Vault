@@ -32,6 +32,12 @@ Every non-emergency bypass now needs him to speak first. A broken door stops me 
 
 Record the ask and quote a message of his that arrives later for an unrelated reason; call every bypass an emergency; ask in a way that is not a real question; reuse one ask for many bypasses (closed: one ask per bypass, spent when used).
 
+## PLUGGING IT IN, 2026-12-14 about 11:30 PM (walk-3bb45472249c; tied to his open ask #2, never use his words as a key)
+
+The record (`core/bypass_ask.py`) had tests and no caller: the orphan check named it. This is the caller. `work-item ask-bypass <item> --why ...` records the ask and prints the question to put in my reply, and says nothing is bypassed yet. `work-item bypass` now has exactly two ways through: an unspent ask plus his words from a message that arrived after it (the ask is spent first, then the record is written, so a crash between the two can only lose a bypass, never invent one), or `--emergency "<what and why he cannot be reached>"`, counted by `doorman.emergency_count()` and printed as a number in the door's own text. The quiet road (a reason that does not name him, no ask) and the name-detector that decided when his words were required are removed, not made stricter beside the new rule. `is_the_escape` and the hook allowlist learn `ask-bypass`, since the first half of the escape must work when the door is shut. Two door texts teach it, from one helper, so they cannot drift apart. The ask and his later words are stored inside the bypass record, side by side, where he can read them; no output says approved.
+
+**Honest limit, kept:** the ordering is proven, consent is not. A later message of his about something else still passes, and the cheap road (ask, then quote his next message) stays open and visible. **Not live until it has run on both seats.**
+
 ## Done when
 
 A bypass carrying his words is refused unless an ask was recorded for that item before the message the words come from; an emergency bypass is counted and shown; a bypass with neither is refused; and a real run on my seat shows each of the three. Written, not built, until that run is on record, and not live until it also runs on Aether's seat.
