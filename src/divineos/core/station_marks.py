@@ -374,18 +374,62 @@ def record_run(item_id: str, argv: list[str], cwd: str | None = None) -> Path:
     return target
 
 
-def bind_to_request(item_id: str, request_id: int) -> None:
+def bind_to_request(item_id: str, request_id: int, how: str | None = None) -> None:
     """Say which of his asks this work answers. The one half of it that is mine.
 
     Deliberately separated from the station itself. Choosing what a piece of
     work is FOR is a judgement I have to make and can get wrong; whether it
     landed is his and cannot be mine. Splitting them keeps the second half out
     of my reach even when the first half is wrong.
+
+    ``how`` is the one sentence of how this work answers that ask, stored beside the tie where he and
+    Aletheia can read it. It is required when work is tied to a message of his (walk-790bf877a045), and
+    the same sentence on two ties is refused: a repeated sentence carries no information about either
+    piece of work, it only satisfies a length floor (Shannon).
     """
     if not opened(item_id):
         raise MarkRefused(f"there is no open work item called {item_id}")
+    payload: dict[str, object] = {"request_id": int(request_id)}
+    if how is not None:
+        if how_is_used_on_another_tie(how, item_id):
+            raise MarkRefused(
+                "that is the same sentence another tie already carries; say how THIS work answers "
+                "his words, in words that are about this work"
+            )
+        payload["how"] = how.strip()
     path = _item_dir(item_id) / "bound_request.json"
-    path.write_text(json.dumps({"request_id": int(request_id)}), encoding="utf-8")
+    path.write_text(json.dumps(payload), encoding="utf-8")
+
+
+def _same_sentence(sentence: str) -> str:
+    return " ".join(sentence.lower().split())
+
+
+def how_is_used_on_another_tie(how: str, item_id: str) -> bool:
+    """True when another item's tie already carries this sentence, ignoring case and spacing.
+
+    Counts a tie file it cannot read as not matching: refusing on a file I cannot parse would hold the
+    work for a fault in someone else's record, which is the lock-on-a-broken-store failure this door
+    is built to avoid.
+    """
+    root = divineos_home() / "build_items"
+    if not root.is_dir():
+        return False
+    wanted = _same_sentence(how)
+    for folder in root.iterdir():
+        if folder.name == item_id:
+            continue
+        tie = folder / "bound_request.json"
+        if not tie.is_file():
+            continue
+        try:
+            stored = json.loads(tie.read_text(encoding="utf-8")).get("how")
+        except (OSError, ValueError, AttributeError):
+            # fail-soft: a tie file I cannot parse is another item's record; refusing on it would hold this work
+            continue
+        if isinstance(stored, str) and _same_sentence(stored) == wanted:
+            return True
+    return False
 
 
 def bound_request_of(item_id: str) -> int | None:

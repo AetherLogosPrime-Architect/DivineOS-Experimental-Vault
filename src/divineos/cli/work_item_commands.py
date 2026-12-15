@@ -124,20 +124,62 @@ def register(cli: click.Group) -> None:
     @click.option(
         "--request",
         "request_id",
-        required=True,
+        default=None,
         type=int,
-        help="The number of the ask of his this work answers (divineos asks lists them).",
+        help="The number of the ask of his this work answers (divineos his owed lists them).",
     )
-    def bind(item_id: str, request_id: int) -> None:
+    @click.option(
+        "--message",
+        "message_id",
+        default=None,
+        help="Or the short id of one of his newest words, copied from the door's list; its row is opened for you.",
+    )
+    @click.option(
+        "--how",
+        default=None,
+        help="With --message: one sentence of how this work answers his words (at least 20 characters).",
+    )
+    def bind(item_id: str, request_id: int | None, message_id: str | None, how: str | None) -> None:
         """Say which of his asks this piece of work answers.
 
         The one half of the station that is mine. Which ask the work answers
         is a judgement I make and can get wrong, so it is written where others
         can read it; whether it landed is his, and nothing here closes a row.
+        Tie to a row he already has with --request, or to words of his that have
+        no row yet with --message and --how, which opens the row in his own words.
         """
         from divineos.core import andrew_request_repeats as repeats
+        from divineos.core import his_asks
         from divineos.core import station_marks as marks
 
+        if (request_id is None) == (message_id is None):
+            raise click.ClickException(
+                "give exactly one of --request (a row he already has) or --message (words of his "
+                "from the door's list)"
+            )
+        if message_id is not None:
+            if how is None or len(" ".join(how.split())) < 20:
+                raise click.ClickException(
+                    "--how is required with --message: one sentence, at least 20 characters, of how "
+                    "this work answers his words. It is stored beside the tie where he can read it."
+                )
+            if marks.opened(item_id) and marks.bound_request_of(item_id) is not None:
+                raise click.ClickException(
+                    f"{item_id} is already tied to one of his asks; a tie is not re-pointed."
+                )
+            if marks.how_is_used_on_another_tie(how, item_id):
+                raise click.ClickException(
+                    "that is the same sentence another tie already carries; say how THIS work "
+                    "answers his words, in words that are about this work"
+                )
+            from divineos.core.sibling_audit_rounds import this_seat
+
+            try:
+                request_id, _ = his_asks.open_row_from_message(message_id, this_seat() or "unknown")
+            except his_asks.HisAsksRefused as exc:
+                raise click.ClickException(str(exc)) from exc
+        if request_id is None:
+            raise click.ClickException("no row was named")
         conn = repeats._conn()
         try:
             row = conn.execute("SELECT plain FROM requests WHERE id = ?", (request_id,)).fetchone()
@@ -162,7 +204,7 @@ def register(cli: click.Group) -> None:
                     "replaced the first would let finished work be re-pointed at an easier row."
                 )
             if current is None:
-                marks.bind_to_request(item_id, request_id)
+                marks.bind_to_request(item_id, request_id, how=how)
         except marks.MarkRefused as exc:
             raise click.ClickException(str(exc)) from exc
         click.echo(f"{item_id} is tied to his ask #{request_id}: {row[0]}")

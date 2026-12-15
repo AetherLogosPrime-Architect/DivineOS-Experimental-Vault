@@ -34,6 +34,7 @@ from __future__ import annotations
 
 import hashlib
 import os
+import re
 import sqlite3
 import time
 from dataclasses import dataclass
@@ -950,6 +951,124 @@ def unsettled() -> list[Candidate] | None:
     finally:
         conn.close()
     return [Candidate(str(r[0]), str(r[1]), str(r[2]), str(r[3]), str(r[4])) for r in rows]
+
+
+# A row needs plain words of at least this many characters (andrew_request_repeats.open_request), and his own
+# message is the plain words here, so a message shorter than this cannot open one and is never offered.
+_MIN_CHARS_FOR_A_ROW = 20
+_MESSAGE_ID_PREFIX = re.compile(r"^[0-9a-f-]{8,}$")
+
+
+@dataclass(frozen=True)
+class NewestWords:
+    """One of his recent messages that has no row yet and is long enough to open one."""
+
+    message_id: str
+    his_text: str
+    said_at: str
+    seat: str
+
+
+def newest_without_a_row(limit: int = 4) -> list[NewestWords] | None:
+    """His newest messages that nothing has turned into a row, newest first. None when unreadable.
+
+    2026-12-14. A row opened only when I sorted a message as a build, a hand step that was skipped (317 of
+    24,531 ever sorted, 2 rows), and the lock that forced it was removed by him on 2026-10-03. Nothing here
+    classifies him (a nearest-neighbour read of his labels is near chance): the door shows the words, and which
+    one a piece of work answers is the sentence I record on the tie. Messages a person sorted as something other
+    than a build are left out, and so are copies, rows already opened, and words too short to open a row.
+    An unreadable store is None and never an empty list, because "could not look" is not "nothing new".
+    """
+    try:
+        conn = _conn()
+    except (sqlite3.Error, OSError):
+        return None
+    try:
+        rows = conn.execute(
+            "SELECT COALESCE(m.uuid, m.candidate_id), m.his_text, m.said_at, m.seat FROM messages m "
+            "WHERE m.state IN (?, ?, ?) "
+            "AND NOT EXISTS (SELECT 1 FROM links l WHERE l.uuid IN (m.uuid, m.candidate_id)) "
+            "AND NOT EXISTS (SELECT 1 FROM sorts s WHERE s.uuid IN (m.uuid, m.candidate_id) AND s.kind != ?) "
+            "ORDER BY m.said_at DESC LIMIT 60",
+            (FILED, UNMATCHED, CANDIDATE, BUILD),
+        ).fetchall()
+    except sqlite3.Error:
+        return None
+    finally:
+        conn.close()
+    words = [
+        NewestWords(str(r[0]), str(r[1]), str(r[2]), str(r[3]))
+        for r in rows
+        if len(" ".join(str(r[1]).split())) >= _MIN_CHARS_FOR_A_ROW
+        and not nothing_of_his(str(r[1]))
+    ]
+    return words[:limit]
+
+
+def open_row_from_message(message_prefix: str, seat: str) -> tuple[int, str]:
+    """Open the row for one of his messages, in his own words, and link it. Returns (row id, his words).
+
+    The row holds his message exactly as he wrote it; nothing of mine goes into it. Asked a second time for the
+    same message it returns the row it already opened, so a retry after a half-finished tie never opens two. A
+    prefix of the message id is enough, but not fewer than eight characters, and it must name exactly one.
+    """
+    from divineos.core import andrew_request_repeats as repeats
+
+    prefix = (message_prefix or "").strip().lower()
+    if not _MESSAGE_ID_PREFIX.match(prefix):
+        raise HisAsksRefused(
+            "a message id is at least eight characters of 0-9, a-f and dashes, copied from the door's list"
+        )
+    conn = _conn()
+    try:
+        found = conn.execute(
+            "SELECT COALESCE(uuid, candidate_id), candidate_id, his_text, state FROM messages "
+            "WHERE COALESCE(uuid, candidate_id) LIKE ? OR candidate_id LIKE ?",
+            (prefix + "%", prefix + "%"),
+        ).fetchall()
+        if not found:
+            raise HisAsksRefused(f"no message of his starts with {prefix}")
+        if len({str(r[0]) for r in found}) > 1:
+            raise HisAsksRefused(
+                f"{prefix} matches more than one message of his; give more of the id"
+            )
+        sort_id, candidate_id, his_text, state = (
+            str(found[0][0]),
+            str(found[0][1]),
+            str(found[0][2]),
+            str(found[0][3]),
+        )
+        if state == WITHDRAWN:
+            raise HisAsksRefused(f"{prefix} is a copy of another message of his; use the original")
+        existing = conn.execute(
+            "SELECT request_id FROM links WHERE uuid IN (?, ?) ORDER BY id LIMIT 1",
+            (sort_id, candidate_id),
+        ).fetchone()
+        if existing is not None:
+            return int(existing[0]), his_text
+        if nothing_of_his(his_text):
+            raise HisAsksRefused(
+                f"{prefix} is a notice from the house's own machinery that was kept at the door, "
+                "not his words; a row is never opened from it"
+            )
+        plain = " ".join(his_text.split())
+        if len(plain) < _MIN_CHARS_FOR_A_ROW:
+            raise HisAsksRefused(
+                f"his message is shorter than {_MIN_CHARS_FOR_A_ROW} characters, too short for a row to be "
+                "read back later; tie the work to one of his open rows instead"
+            )
+        try:
+            request_id = repeats.open_request(his_text, plain)
+        except repeats.RequestRefused as exc:
+            raise HisAsksRefused(str(exc)) from exc
+        conn.execute(
+            "INSERT INTO links (uuid, request_id, seat, linked_at) VALUES (?, ?, ?, ?)",
+            (sort_id, int(request_id), seat, time.time()),
+        )
+        conn.commit()
+        return int(request_id), his_text
+    finally:
+        conn.close()
 
 
 @dataclass(frozen=True)
