@@ -78,6 +78,15 @@ docs/drafts/
 # Each has no author at the door, so a hold about them accuses the house's own
 # housekeeping and stops the writer's whole shell for nothing. Prefixes keep their
 # slash where they are folders, so docs/archives_notes/ still counts as code.
+#
+# TWO THINGS THE FIRST VERSION OF THIS COMMENT GOT WRONG, found by Aether reading
+# it cold: (1) docs/archives/ is not only regenerated notes. It also holds an
+# attic of retired hook scripts, docs/archives/retired_hooks/, which are exempt
+# because they are retired and not run, so a write there cannot change what the
+# house does; bringing one back to .claude/hooks/ is a write to a path the door
+# still counts. (2) LOADOUT.md is the one entry here without a trailing slash, so
+# it would also match a longer name that starts with it. Nothing in the house
+# makes such a file, and it is named here so nobody has to find that out.
 docs/archives/
 LOADOUT.md
 journal/

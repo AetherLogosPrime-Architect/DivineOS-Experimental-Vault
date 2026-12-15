@@ -93,6 +93,21 @@ def test_the_real_list_names_the_three_paths():
         assert wanted in prefixes, f"{wanted} is missing from scripts/work_item_exempt_paths.txt"
 
 
+def test_the_list_says_what_docs_archives_really_holds():
+    """Aether found a retired hook attic under docs/archives/, so 'files the house regenerates' was not the whole truth.
+
+    The comment must say the attic is exempt because its scripts are retired and not run, and must say that
+    LOADOUT.md is the one entry without a trailing slash. A comment that asserts a property is a test with no
+    assertion until something runs against it, and this is that something.
+    """
+    text = REAL_EXEMPT_LIST.read_text(encoding="utf-8")
+    assert "retired_hooks" in text, "the comment does not name the attic of retired hook scripts"
+    assert "not run" in text, "the comment does not say why the attic's scripts are safe to exempt"
+    assert "without a trailing slash" in text, (
+        "the comment does not warn that LOADOUT.md is a bare prefix"
+    )
+
+
 def test_the_exempt_list_comment_no_longer_teaches_the_retired_rule():
     """The docstring said the list is shared with merge review; it has been the door's alone since 2026-09-29."""
     doc = door.load_exempt_prefixes.__doc__ or ""
