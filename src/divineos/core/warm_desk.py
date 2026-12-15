@@ -23,10 +23,21 @@ from typing import Callable
 
 LANES_MAX_AGE_SECONDS = 600
 CONNECT_PROBE_SECONDS = 0.3
+# A connect that timed out at the short probe is tried once more with this wait before anyone is called away:
+# on Windows a REFUSED connect also takes about two seconds to fail, so a timeout alone cannot tell "nobody is
+# listening" from "listening but slow". Waiting long enough turns the two into different answers.
+CONNECT_RETRY_SECONDS = 3.0
+# How many callers may wait while the desk is busy with one. The default of one dropped a second caller's
+# connect, which read as a dead desk (measured 2026-12-14: one of four callers dropped at a 0.3 s busy desk).
+LISTEN_BACKLOG = 16
 
 AWAY = (
     "The librarian is away, so I searched nothing, which is not the same as finding nothing. "
     "The cause, as far as I can see: {why}."
+)
+BUSY = (
+    "The memory helper was too busy to pick up, so I searched nothing, which is not the same as finding "
+    "nothing. The cause, as far as I can see: {why}."
 )
 
 
@@ -57,7 +68,7 @@ class Desk:
     ):
         self._handler = handler
         self._retire_when = retire_when
-        self._listener = Listener(address, authkey=authkey)
+        self._listener = Listener(address, authkey=authkey, backlog=LISTEN_BACKLOG)
         self.address = self._listener.address
         self._closed = False
 
@@ -120,17 +131,37 @@ def _desk_code_files() -> list:
 def ask(
     text: str, session: str, address, authkey: bytes, timeout: float = 4.0
 ) -> tuple[str, str | None]:
-    """Ask the desk. Returns the same (state, message) ``hand_back`` returns, or ``could-not-ask`` and why."""
+    """Ask the desk. Returns the same (state, message) ``hand_back`` returns, or why it could not be asked.
+
+    Two ways of not reaching her, told apart because they need different things: ``could-not-ask`` means nobody
+    is listening (so a desk is started); ``could-not-look`` means she is there and too busy to pick up (so none
+    is started beside her, and nobody is told she is away). Dad 2026-12-14: the check failed 39 of 39 times
+    before 7 PM and the one word "timed out" hid which it was."""
     try:
-        # A refused local connect takes about two seconds to fail on Windows, which is a third of the hook's
-        # whole budget spent learning the desk is away; a short probe says so in a fraction of that.
-        socket.create_connection(address, timeout=CONNECT_PROBE_SECONDS).close()
+        # The short probe first: a live, free desk picks up at once. If it only TIMES OUT, that is not yet
+        # evidence she is away, so wait once more, long enough for a refused connect to say refused.
+        try:
+            socket.create_connection(address, timeout=CONNECT_PROBE_SECONDS).close()
+        except TimeoutError:
+            try:
+                socket.create_connection(address, timeout=CONNECT_RETRY_SECONDS).close()
+            except TimeoutError:
+                return "could-not-look", BUSY.format(
+                    why=f"the connect timed out twice ({CONNECT_PROBE_SECONDS}s, then "
+                    f"{CONNECT_RETRY_SECONDS}s), so she is too busy to pick up"
+                )
+            except OSError:
+                return "could-not-ask", AWAY.format(why=f"nothing is listening at {address[1]}")
+        except OSError:
+            return "could-not-ask", AWAY.format(why=f"nothing is listening at {address[1]}")
         with Client(address, authkey=authkey) as conn:
             conn.send((text, session))
             if not conn.poll(timeout):
-                return "could-not-ask", AWAY.format(why="it did not answer in time")
+                return "could-not-look", BUSY.format(
+                    why=f"she picked up but did not answer in {timeout:.0f} seconds"
+                )
             kind, value = conn.recv()
-    except Exception as exc:  # noqa: BLE001 - every way of not reaching her reads as away, with the cause
+    except Exception as exc:  # noqa: BLE001 - every other way of not reaching her reads as away, with the cause
         return "could-not-ask", AWAY.format(why=f"{type(exc).__name__}: {exc}")
     if kind == "ok":
         state, message = value
@@ -174,15 +205,30 @@ def start_detached() -> bool:
             | subprocess.CREATE_NEW_PROCESS_GROUP
             | subprocess.CREATE_NO_WINDOW
         )
-    subprocess.Popen(  # noqa: S603 - our own interpreter and module, no user text
-        [sys.executable, "-m", "divineos.core.warm_desk"],
-        stdin=subprocess.DEVNULL,
-        stdout=subprocess.DEVNULL,
-        stderr=subprocess.DEVNULL,
-        creationflags=flags,
-        close_fds=True,
-    )
+    # THE START LEAVES A TRACE (walk-f2e8f75980d3, Meadows): its output used to go nowhere, so a day in which the
+    # check failed 39 times out of 39 left nothing to read about why. One line says a start was attempted and with
+    # which Python; the new helper's own errors land in the same file.
+    log = start_log_path()
+    log.parent.mkdir(parents=True, exist_ok=True)
+    with open(log, "a", encoding="utf-8") as sink:
+        sink.write(f"{time.strftime('%Y-%m-%d %H:%M:%S')} start attempted with {sys.executable}\n")
+        sink.flush()
+        subprocess.Popen(  # noqa: S603 - our own interpreter and module, no user text
+            [sys.executable, "-m", "divineos.core.warm_desk"],
+            stdin=subprocess.DEVNULL,
+            stdout=sink,
+            stderr=sink,
+            creationflags=flags,
+            close_fds=True,
+        )
     return True
+
+
+def start_log_path():
+    """Where the start attempts and the new helper's own errors are written, one file per home."""
+    from divineos.core.paths import divineos_home
+
+    return divineos_home() / "warm_desk_start.log"
 
 
 def run_desk() -> None:

@@ -85,9 +85,14 @@ def test_a_desk_that_is_away_says_so_and_never_reads_as_nothing_close():
 
 
 def test_asking_an_away_desk_is_fast(tmp_path):
+    """Loosened from 1.5 s to 3.5 s on 2026-12-14 (walk-f2e8f75980d3). The old limit was met by giving up after a
+    0.3 s probe, which also gave up on a desk that was only busy: 39 of 39 runs failed before 7 PM. A refused
+    connect on Windows takes about two seconds to say refused, so telling 'nobody is listening' from 'slow' costs
+    about that. It is paid once, by the message that finds the desk dead (a desk is started right then), and it
+    fits the hook's six-second budget; being 'fast' by calling a busy desk dead was the defect."""
     started = time.perf_counter()
     warm_desk.ask(TEXT, "s3", ("127.0.0.1", 9), b"k", timeout=1)
-    assert time.perf_counter() - started < 1.5
+    assert time.perf_counter() - started < 3.5
 
 
 def test_a_wrong_key_is_refused_and_reads_as_away(desk):
