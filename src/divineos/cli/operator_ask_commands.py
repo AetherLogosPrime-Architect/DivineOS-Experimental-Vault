@@ -72,7 +72,13 @@ def _ours_section() -> list[str]:
 def _his_section() -> list[str]:
     """What HE is still waiting on from us, in his own words. owed() is None when it could not be read."""
     lines = ["HE IS WAITING ON US (his own requests, from his own words):"]
-    owed = andrew_request_repeats.owed()
+    try:
+        owed = andrew_request_repeats.owed()
+    except Exception as exc:  # noqa: BLE001 - a raise must not hide the first list or read as none (Aria's cold read)
+        lines.append(
+            f"  could not read this list just now ({type(exc).__name__}); that is not the same as nothing."
+        )
+        return lines
     if owed is None:
         lines.append("  could not read this list just now; that is not the same as nothing.")
         return lines

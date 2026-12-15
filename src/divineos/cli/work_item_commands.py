@@ -56,6 +56,55 @@ def register(cli: click.Group) -> None:
         doorman.record_bypass(item_id, reason.strip())
         click.echo(f"Bypass recorded for {item_id}. It is in the store, not in the air.")
 
+    @work_item_cmd.command("bind")
+    @click.argument("item_id")
+    @click.option(
+        "--request",
+        "request_id",
+        required=True,
+        type=int,
+        help="The number of the ask of his this work answers (divineos asks lists them).",
+    )
+    def bind(item_id: str, request_id: int) -> None:
+        """Say which of his asks this piece of work answers.
+
+        The one half of the station that is mine. Which ask the work answers
+        is a judgement I make and can get wrong, so it is written where others
+        can read it; whether it landed is his, and nothing here closes a row.
+        """
+        from divineos.core import andrew_request_repeats as repeats
+        from divineos.core import station_marks as marks
+
+        conn = repeats._conn()
+        try:
+            row = conn.execute("SELECT plain FROM requests WHERE id = ?", (request_id,)).fetchone()
+        finally:
+            conn.close()
+        if row is None:
+            raise click.ClickException(f"there is no ask of his numbered {request_id}")
+        try:
+            # An item the door holds but whose folder was never made (every one opened before the door began
+            # making it) gets its folder now. An id the door never held is never made into an item.
+            if not marks.opened(item_id):
+                if not doorman.knows_item(item_id):
+                    raise click.ClickException(
+                        f"the door has no record of a work item called {item_id}, so nothing was tied. "
+                        "`divineos work-item status` shows the one that is open."
+                    )
+                marks.open_item(item_id)
+            current = marks.bound_request_of(item_id)
+            if current is not None and current != request_id:
+                raise click.ClickException(
+                    f"{item_id} is already tied to his ask #{current}. A second tie that quietly "
+                    "replaced the first would let finished work be re-pointed at an easier row."
+                )
+            if current is None:
+                marks.bind_to_request(item_id, request_id)
+        except marks.MarkRefused as exc:
+            raise click.ClickException(str(exc)) from exc
+        click.echo(f"{item_id} is tied to his ask #{request_id}: {row[0]}")
+        click.echo("Only his own words close it; tying it did not.")
+
     @work_item_cmd.command("close")
     @click.argument("item_id")
     def close(item_id: str) -> None:

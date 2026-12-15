@@ -330,7 +330,20 @@ def open_item(trigger: str, branch: str | None = None, session: str = "") -> str
                 json.dumps(sorted(dirty)) if dirty is not None else "",
             ),
         )
+    # The item's mark folder is made here, with the row, so the two stores agree from the first moment. The
+    # bind command needs the folder and nothing else created it, so the line this door prints for me to run
+    # ("work-item bind <id>") failed on every item the door opened (walk-4999f546ebaf, found 2026-12-09).
+    from divineos.core import station_marks
+
+    station_marks.open_item(item_id)
     return item_id
+
+
+def knows_item(item_id: str) -> bool:
+    """Whether this door's own record holds an item with that id, open or not."""
+    with _connect() as conn:
+        row = conn.execute("SELECT 1 FROM work_items WHERE item_id = ?", (item_id,)).fetchone()
+    return row is not None
 
 
 _NOT_A_LANDING = "auto-commit"
@@ -1142,6 +1155,82 @@ def _walkaround_text(item_id: str, changed: tuple[str, ...], missing: list[str])
     )
 
 
+_MAX_ASKS_SHOWN = 3
+_ASK_WORDS_CHARS = 160
+
+
+def _his_asks_section(item_id: str) -> list[str]:
+    """What he is still owed, with the exact command to tie this work to one of it.
+
+    The middle of a line whose two ends were connected on 2026-12-09 (a build
+    sort opens his row; ``work-item bind`` ties work to it). A command nobody is
+    shown is a command nobody runs, and this door is the one thing that already
+    reaches me at the start of every piece of work. It is the WEAK half -- it
+    puts his asks in front of me but leaves binding as a step I can skip --
+    and it only informs: it never holds anything, and work that answers none of
+    his asks stays allowed unbound (walk-98a467aec375).
+
+    Built inside its own guard: a store that raises must never take the rest of
+    the refusal text with it. His own words are shown, shortened, not only my
+    label for them, because the label is where a request becomes the smaller
+    thing I was willing to do.
+    """
+    try:
+        from divineos.core import andrew_request_repeats as repeats
+
+        owed = repeats.owed()
+    except Exception:  # noqa: BLE001 - a broken store must not break the refusal text
+        owed = None
+    if owed is None:
+        return [
+            "",
+            "His open asks could not be read just now, which is not the same as there being none.",
+        ]
+    if not owed:
+        return []
+    lines = [
+        "",
+        "What he is still waiting on (tie this work to the one it answers, or leave it unbound):",
+    ]
+    for ask in owed[:_MAX_ASKS_SHOWN]:
+        words = " ".join(ask.verbatim.split())
+        if len(words) > _ASK_WORDS_CHARS:
+            words = words[:_ASK_WORDS_CHARS] + " ..."
+        lines.append(f'  - his words: "{words}"')
+        lines.append(f"      divineos work-item bind {item_id} --request {ask.request_id}")
+    rest = len(owed) - _MAX_ASKS_SHOWN
+    if rest > 0:
+        lines.append(f"  and {rest} more waiting: divineos asks")
+    lines.append(
+        "  Work that answers none of these (a repair, a refactor) may stay unbound; only his own words close a row."
+    )
+    # NO WALLPAPER (his rule, 2026-10-04: nothing repeats in front of me unchanged; an unchanged thing may come
+    # again after a while). The house's own dedup decides: this exact list, with how many times he has asked each
+    # row, is shown in full when new, changed, or past its window (one hour); otherwise one pointer line. The
+    # pointer carries the count and the age of the oldest, because unchanged in my frame is not resolved in his.
+    # Only the full list can reach this point: an unreadable store and an empty one returned above, so neither is
+    # ever hidden by the dedup.
+    try:
+        from divineos.core import context_dedup
+
+        shown_in_full, _ = context_dedup.should_emit(
+            "doorman_his_asks",
+            "\n".join(lines),
+            semantic_key=[[a.request_id, a.times_asked] for a in owed],
+        )
+    except Exception:  # noqa: BLE001 - a broken dedup must show the list in full, never hide it
+        shown_in_full = True
+    if shown_in_full:
+        return lines
+    oldest = max(a.days_open for a in owed)
+    return [
+        "",
+        f"His open asks are still {len(owed)}, unchanged since I showed them in full; the oldest has been "
+        f"open {oldest:.0f} days. Tie this work to one: divineos work-item bind {item_id} --request <N>, "
+        "or read them all: divineos asks",
+    ]
+
+
 def _refusal_text(
     item_id: str,
     paths: tuple[str, ...],
@@ -1180,6 +1269,7 @@ def _refusal_text(
     for name in missing:
         lines.append(f"  - {_PLAIN[name]}")
         lines.append(f"      {_HOW[name]}")
+    lines += _his_asks_section(item_id)
     lines += [
         "",
         "docs/build_flow.md is the nine stations. The building is station 3; these",

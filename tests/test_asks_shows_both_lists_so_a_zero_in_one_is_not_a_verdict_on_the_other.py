@@ -92,6 +92,24 @@ class TestCouldNotLookIsNotNothing:
         # and the other direction still answers
         assert "nothing of ours is waiting on him" in _section(out, OURS, HIS)
 
+    def test_his_store_raising_does_not_hide_ours_or_crash_the_command(self, monkeypatch) -> None:
+        """Aria's cold read of 4dee2f2d6: owed() returns None for an unreadable store, but a raise must not
+        turn into a traceback after the first list has printed."""
+        from divineos.core import andrew_request_repeats
+
+        def boom(*_a, **_k):
+            raise RuntimeError("fixture: his store raised instead of returning None")
+
+        monkeypatch.setattr(andrew_request_repeats, "owed", boom)
+        ask_andrew(
+            question=_u("a fixture question"), plain=_u("a fixture ask in words he could answer")
+        )
+        out = _run()  # _run asserts exit code 0
+        assert "a fixture ask in words he could answer" in _section(out, OURS, HIS)
+        his = _section(out, HIS, None)
+        assert NOT_THE_SAME in his and "RuntimeError" in his
+        assert "nothing of his is waiting on us" not in his
+
     def test_our_store_failing_does_not_hide_his_list(self, monkeypatch) -> None:
         import divineos.cli.operator_ask_commands as mod
 
