@@ -862,6 +862,7 @@ src/divineos/
     closing_line_observer.py   Queue each reply ending at Stop, read it off the reply path, and keep the counts honest.
     unsorted_line.py           The standing line: how many of his kept messages I have not sorted. Never refuses, never claims a...
     after_circle_lock.py       After a circle, the work waits until he speaks.
+    model_server.py            Starts the local language model server when it is down, so the reader that judges my endings has ...
 
   analysis/
     _session_types.py          Session analysis type definitions

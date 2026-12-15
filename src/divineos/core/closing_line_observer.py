@@ -216,6 +216,27 @@ def spawn_reader(spawn=_spawn_runner) -> bool:
 _BACKLOG = 5
 
 
+def why_unread(*, model_is_up: bool, last_start: str | None) -> str:
+    """Say WHICH cause when endings pile up, not both (walk-a43456570116, Dekker and Hofstadter).
+
+    The line used to read "the reader is working in the background, or the model is down": it named both
+    causes, so it could never be wrong, and it was read past for days while the model sat switched off."""
+    if model_is_up:
+        return "the reader is working in the background"
+    tried = last_start if last_start else "nothing has tried to start it yet"
+    return f"the model is not running; the last time it was started: {tried}"
+
+
+def run_background() -> None:
+    """What the background reader does: make sure the model is running, then read. The reader is spawned at the
+    table, off the reply path, so a model start here never touches the Stop budget."""
+    from divineos.core import model_server
+    from divineos.core.post_reader import ollama_ask
+
+    model_server.ensure_running()
+    drain(ollama_ask)
+
+
 def table_line() -> str:
     """One plain line for my table: blind reads and flagged endings once each, and a backlog while it lasts.
 
@@ -240,9 +261,12 @@ def table_line() -> str:
         )
     unread = _unread()
     if unread >= _BACKLOG:
-        parts.append(
-            f"{unread} of my endings are still unread (the reader is working in the background, or the model is down)."
+        from divineos.core import model_server
+
+        why = why_unread(
+            model_is_up=model_server.is_up(timeout=0.5), last_start=model_server.last_start_line()
         )
+        parts.append(f"{unread} of my endings are still unread ({why}).")
     shown_path.parent.mkdir(parents=True, exist_ok=True)
     shown_path.write_text(json.dumps({"blind": blind, "flagged": len(flagged)}), encoding="utf-8")
     return " ".join(parts)
@@ -306,6 +330,4 @@ __all__ = [
 
 if __name__ == "__main__":
     if "--run" in sys.argv:
-        from divineos.core.post_reader import ollama_ask
-
-        drain(ollama_ask)
+        run_background()
