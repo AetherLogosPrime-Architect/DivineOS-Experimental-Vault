@@ -22,6 +22,7 @@ What it does not do: judge anything, download a model, or change any Windows sta
 from __future__ import annotations
 
 import http.client
+import json
 import os
 import shutil
 import subprocess
@@ -33,8 +34,12 @@ from typing import Callable
 
 from divineos.core.paths import divineos_home
 
-TAGS_URL = "http://localhost:11434/api/tags"
+# The numeric address, never "localhost": that resolves to both ::1 and 127.0.0.1 and a down server then costs
+# the full timeout twice (Aria measured 1.02 s against 0.50 s, 2026-12-15). Ollama binds 127.0.0.1 by default.
+TAGS_URL = "http://127.0.0.1:11434/api/tags"
 COOLDOWN_SECONDS = 600
+PROBE_MAX_AGE_SECONDS = 60
+LOCK_STALE_SECONDS = 60
 WAIT_SECONDS = 25
 POLL_SECONDS = 1.0
 
@@ -56,6 +61,37 @@ def is_up(url: str = TAGS_URL, timeout: float = 1.5) -> bool:
         return 200 <= status < 300
     except (OSError, ValueError, http.client.HTTPException):
         return False
+
+
+def _probe_path() -> Path:
+    return divineos_home() / "ollama_probe.json"
+
+
+def is_up_cached(
+    *,
+    probe: Callable[[], bool] = is_up,
+    now: Callable[[], float] = time.time,
+    max_age: float = PROBE_MAX_AGE_SECONDS,
+) -> bool:
+    """is_up, but at most one real request a minute, for the table that is built on every prompt.
+
+    A down server makes each real request cost a measurable fraction of a second on Windows, and the table is
+    on the path of every message; so the answer is kept for a minute (Aria's read, 2026-12-15). The background
+    reader still asks the real question before it starts anything."""
+    path = _probe_path()
+    try:
+        saved = json.loads(path.read_text(encoding="utf-8"))
+        if now() - float(saved["at"]) < max_age:
+            return bool(saved["up"])
+    except (OSError, ValueError, KeyError, TypeError):
+        pass
+    up = probe()
+    try:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps({"at": now(), "up": up}), encoding="utf-8")
+    except OSError:
+        pass  # a probe that could not be remembered is only asked again; the answer itself is still true
+    return up
 
 
 def ollama_exe() -> str | None:
@@ -104,11 +140,8 @@ def _spawn(exe: str) -> bool:
         return False
     flags = 0
     if sys.platform == "win32":
-        flags = (
-            subprocess.DETACHED_PROCESS
-            | subprocess.CREATE_NEW_PROCESS_GROUP
-            | subprocess.CREATE_NO_WINDOW
-        )
+        # DETACHED_PROCESS already means no console window; Windows ignores CREATE_NO_WINDOW beside it.
+        flags = subprocess.DETACHED_PROCESS | subprocess.CREATE_NEW_PROCESS_GROUP
     path = start_log_path()
     path.parent.mkdir(parents=True, exist_ok=True)
     with open(path, "a", encoding="utf-8") as sink:
@@ -128,6 +161,41 @@ def _read_stamp() -> float | None:
         return float(_stamp_path().read_text(encoding="utf-8"))
     except (OSError, ValueError):
         return None
+
+
+def _lock_path() -> Path:
+    return divineos_home() / "ollama_start.lock"
+
+
+def _claim_attempt(now: Callable[[], float], cooldown: float) -> bool:
+    """True for exactly one of any runners that overlap; False means a start was just tried or is being decided.
+
+    The first version read the stamp and wrote it afterwards with nothing joining the two, so two runners that
+    overlapped both spawned (Aria forced the overlap 200 times: 200 of 200 spawned). Now the read, the decision
+    and the stamp all happen under an exclusive lock file, so the second runner finds the lock and stands down.
+    A lock older than a minute belongs to a runner that died holding it: it is removed, and this round still
+    answers False, so the next message decides under a clean lock rather than two runners racing to clean up.
+    The stamp is written BEFORE the spawn, so a spawn that raises still counts as an attempt."""
+    lock = _lock_path()
+    lock.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        held = os.open(lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+    except FileExistsError:
+        try:
+            if time.time() - lock.stat().st_mtime > LOCK_STALE_SECONDS:
+                lock.unlink()
+        except OSError:
+            pass
+        return False
+    try:
+        os.close(held)
+        last = _read_stamp()
+        if last is not None and now() - last < cooldown:
+            return False
+        _stamp_path().write_text(str(now()), encoding="utf-8")
+        return True
+    finally:
+        lock.unlink(missing_ok=True)
 
 
 def ensure_running(
@@ -151,12 +219,8 @@ def ensure_running(
     if program is None:
         _log("model server is not installed; nothing was started")
         return "not-installed"
-    last = _read_stamp()
-    if last is not None and now() - last < cooldown:
+    if not _claim_attempt(now, cooldown):
         return "recently-tried"
-    # Stamped BEFORE the spawn: two runners racing cannot both spawn, and a spawn that raises still counts.
-    _stamp_path().parent.mkdir(parents=True, exist_ok=True)
-    _stamp_path().write_text(str(now()), encoding="utf-8")
     _log(f"start attempted with {program}")
     spawn(program)
     deadline = now() + wait

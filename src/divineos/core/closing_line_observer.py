@@ -264,7 +264,7 @@ def table_line() -> str:
         from divineos.core import model_server
 
         why = why_unread(
-            model_is_up=model_server.is_up(timeout=0.5), last_start=model_server.last_start_line()
+            model_is_up=model_server.is_up_cached(), last_start=model_server.last_start_line()
         )
         parts.append(f"{unread} of my endings are still unread ({why}).")
     shown_path.parent.mkdir(parents=True, exist_ok=True)

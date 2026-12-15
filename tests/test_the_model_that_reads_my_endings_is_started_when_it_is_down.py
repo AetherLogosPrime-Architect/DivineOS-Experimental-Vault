@@ -197,6 +197,60 @@ def test_the_last_start_line_skips_the_models_own_noise_in_the_same_log():
     assert "the model server did not answer" in line or "start attempted" in line
 
 
+def test_two_runners_that_overlap_cannot_both_spawn(tmp_path, monkeypatch):
+    """Aria's cold read, 2026-12-15: the stamp was read first and written after, so two runners that overlapped
+    both spawned (200 of 200 forced overlaps). The attempt is now claimed under an exclusive lock."""
+    for run in range(30):
+        home = tmp_path / f"run{run}"
+        home.mkdir()
+        monkeypatch.setattr(model_server, "divineos_home", lambda h=home: h)
+        barrier = threading.Barrier(2)
+        spawned: list[str] = []
+        results: list[str] = []
+
+        def exe(b=barrier):
+            b.wait(timeout=5)  # both runners have passed is_up and are here at the same moment
+            return "C:/fake/ollama.exe"
+
+        def runner():
+            results.append(
+                model_server.ensure_running(
+                    is_up=lambda: False, spawn=lambda e: spawned.append(e), exe=exe, wait=0.0
+                )
+            )
+
+        threads = [threading.Thread(target=runner) for _ in range(2)]
+        for t in threads:
+            t.start()
+        for t in threads:
+            t.join(timeout=10)
+        assert len(spawned) == 1, f"run {run}: both runners spawned"
+        assert sorted(results) == ["could-not-start", "recently-tried"]
+
+
+def test_the_address_is_the_numeric_one_so_a_down_server_costs_one_try_and_not_two():
+    """`localhost` resolves to both ::1 and 127.0.0.1 and each gets the full timeout: Aria measured 1.02 s
+    against 0.50 s for the numeric address."""
+    assert "127.0.0.1" in model_server.TAGS_URL
+    assert "localhost" not in model_server.TAGS_URL
+
+
+def test_the_table_does_not_probe_the_server_on_every_prompt():
+    clock = _Clock()
+    calls: list[int] = []
+
+    def probe():
+        calls.append(1)
+        return False
+
+    assert model_server.is_up_cached(probe=probe, now=clock.now) is False
+    assert model_server.is_up_cached(probe=probe, now=clock.now) is False
+    assert len(calls) == 1
+    clock.t += 300  # a stale answer is asked again
+    model_server.is_up_cached(probe=probe, now=clock.now)
+    assert len(calls) == 2
+
+
 def test_the_table_line_says_the_reader_is_working_when_the_model_is_up():
     said = closing_line_observer.why_unread(model_is_up=True, last_start=None)
     assert "working in the background" in said
