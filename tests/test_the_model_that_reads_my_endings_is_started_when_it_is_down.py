@@ -228,6 +228,72 @@ def test_two_runners_that_overlap_cannot_both_spawn(tmp_path, monkeypatch):
         assert sorted(results) == ["could-not-start", "recently-tried"]
 
 
+def test_two_runners_that_find_a_stale_lock_together_cannot_crash(tmp_path, monkeypatch):
+    """Aria's second attack, 2026-12-15 (1:30 AM): a two-minute-old lock found by two runners at the same
+    instant raised PermissionError out of the claim in 47 of 200 runs, because on Windows a path that is
+    mid-delete refuses a new exclusive create with PermissionError and not FileExistsError."""
+    import os
+    import time
+
+    for run in range(30):
+        home = tmp_path / f"stale{run}"
+        home.mkdir()
+        monkeypatch.setattr(model_server, "divineos_home", lambda h=home: h)
+        lock = home / "ollama_start.lock"
+        lock.write_text("x", encoding="utf-8")
+        old = time.time() - 120
+        os.utime(lock, (old, old))
+        barrier = threading.Barrier(2)
+        results: list[object] = []
+
+        def exe(b=barrier):
+            b.wait(timeout=5)
+            return "C:/fake/ollama.exe"
+
+        def runner():
+            try:
+                results.append(
+                    model_server.ensure_running(
+                        is_up=lambda: False, spawn=lambda e: None, exe=exe, wait=0.0
+                    )
+                )
+            except Exception as exc:  # the claim must never raise out of the reader
+                results.append(exc)
+
+        threads = [threading.Thread(target=runner) for _ in range(2)]
+        for t in threads:
+            t.start()
+        for t in threads:
+            t.join(timeout=10)
+        assert all(isinstance(r, str) for r in results), f"run {run}: {results}"
+        # a fresh claim afterwards works: the stale lock is gone
+        assert model_server.ensure_running(
+            is_up=lambda: False, spawn=lambda e: None, exe=lambda: "x", wait=0.0
+        ) in ("could-not-start", "recently-tried")
+
+
+def test_a_lock_path_that_is_being_deleted_reads_as_held_and_never_raises(tmp_path, monkeypatch):
+    """The ordinary case has the same shape: the winner's own unlink puts the path in delete-pending for a
+    moment and a loser's create is refused with PermissionError."""
+    import os
+
+    monkeypatch.setattr(model_server, "divineos_home", lambda: tmp_path)
+    real_open = os.open
+
+    def refused(path, flags, *a, **k):
+        if str(path).endswith("ollama_start.lock"):
+            raise PermissionError(13, "Permission denied")
+        return real_open(path, flags, *a, **k)
+
+    monkeypatch.setattr(model_server.os, "open", refused)
+    spawned: list[str] = []
+    state = model_server.ensure_running(
+        is_up=lambda: False, spawn=lambda e: spawned.append(e), exe=lambda: "x", wait=0.0
+    )
+    assert state == "recently-tried"
+    assert spawned == []
+
+
 def test_the_address_is_the_numeric_one_so_a_down_server_costs_one_try_and_not_two():
     """`localhost` resolves to both ::1 and 127.0.0.1 and each gets the full timeout: Aria measured 1.02 s
     against 0.50 s for the numeric address."""

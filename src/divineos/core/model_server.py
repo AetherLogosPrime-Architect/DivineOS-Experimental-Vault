@@ -175,14 +175,23 @@ def _claim_attempt(now: Callable[[], float], cooldown: float) -> bool:
     and the stamp all happen under an exclusive lock file, so the second runner finds the lock and stands down.
     A lock older than a minute belongs to a runner that died holding it: it is removed, and this round still
     answers False, so the next message decides under a clean lock rather than two runners racing to clean up.
-    The stamp is written BEFORE the spawn, so a spawn that raises still counts as an attempt."""
+    The stamp is written BEFORE the spawn, so a spawn that raises still counts as an attempt.
+
+    Two limits, written down and not built for. A process killed between writing the stamp and spawning leaves
+    a stamp that says "tried" for ten minutes though nothing started: the price of stamping first. And a slow
+    runner that read an old lock's age, then unlinks after a fresh lock appeared in the same place, deletes a
+    live lock; it needs a dead holder and three runners interleaved to within a microsecond.
+
+    On Windows a path in the middle of being deleted refuses a new exclusive create with PermissionError and
+    not FileExistsError (Aria's attack, 2026-12-15: 47 of 200 overlapped runs raised, which killed the reader
+    before it drained anything). Both mean "someone holds or is removing the lock", and neither may raise."""
     lock = _lock_path()
     lock.parent.mkdir(parents=True, exist_ok=True)
     try:
         held = os.open(lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
-    except FileExistsError:
+    except (FileExistsError, PermissionError):
         try:
-            if time.time() - lock.stat().st_mtime > LOCK_STALE_SECONDS:
+            if now() - lock.stat().st_mtime > LOCK_STALE_SECONDS:
                 lock.unlink()
         except OSError:
             pass
@@ -195,7 +204,10 @@ def _claim_attempt(now: Callable[[], float], cooldown: float) -> bool:
         _stamp_path().write_text(str(now()), encoding="utf-8")
         return True
     finally:
-        lock.unlink(missing_ok=True)
+        try:
+            lock.unlink(missing_ok=True)
+        except OSError:
+            pass  # a failed cleanup must not turn a won claim into a crash; the stale rule clears it later
 
 
 def ensure_running(
