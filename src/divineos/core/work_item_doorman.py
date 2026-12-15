@@ -773,9 +773,9 @@ _HOW = {
         "writes no closed walk, which is what this check reads."
     ),
     "his ask tied": (
-        "divineos work-item bind <item> --request <id> (the ask this answers; a conduct ask is "
-        "answered by naming the structure you build for it), or, when it answers none of "
-        "his asks: divineos work-item declare-unbound <item> --reason repair|refactor|housekeeping"
+        'divineos work-item bind <item> --request <id> --how "<one sentence, in plain words>" '
+        "(the ask this answers, and how: a repair or a refactor ties to the ask it serves, and a "
+        "conduct ask is answered by naming the structure you build for it)"
     ),
 }
 
@@ -1130,10 +1130,10 @@ def _his_asks_section(item_id: str) -> list[str]:
     The middle of a line whose two ends were connected on 2026-12-09 (a build
     sort opens his row; ``work-item bind`` ties work to it). A command nobody is
     shown is a command nobody runs, and this door is the one thing that already
-    reaches me at the start of every piece of work. It is the WEAK half -- it
-    puts his asks in front of me but leaves binding as a step I can skip --
-    and it only informs: it never holds anything, and work that answers none of
-    his asks stays allowed unbound (walk-98a467aec375).
+    reaches me at the start of every piece of work. This section only informs and
+    holds nothing itself; the hold is the "his ask tied" mark, and there is no
+    longer a way to stay unbound: the tie, with one sentence on how, or the counted
+    bypass (Dad 2026-12-14: "If you can skip it then its not working is it?").
 
     Built inside its own guard: a store that raises must never take the rest of
     the refusal text with it. His own words are shown, shortened, not only my
@@ -1155,45 +1155,51 @@ def _his_asks_section(item_id: str) -> list[str]:
         return []
     lines = [
         "",
-        "What he is still waiting on (tie this work to the one it answers, or declare it unbound):",
-        # Two numbers, never the reasons (walk-ca3e18eca6fa, Shannon): how old his oldest open ask is, and
-        # how many pieces of work have said they answer none of his asks. A reason is noise that looks like
-        # signal; a number cannot be satisfied by writing one word.
+        "What he is still waiting on (tie this work to the one it answers, and say in one sentence how):",
+        # One number: how old his oldest open ask is. The skip that used to sit beside it, and its count, are gone
+        # (Dad 2026-12-14: "If you can skip it then its not working is it?").
         f"  His oldest open ask is {max(a.days_open for a in owed):.0f} days old.",
-        _unbound_count_line(),
     ]
     for ask in owed[:_MAX_ASKS_SHOWN]:
         words = " ".join(ask.verbatim.split())
         if len(words) > _ASK_WORDS_CHARS:
             words = words[:_ASK_WORDS_CHARS] + " ..."
         lines.append(f'  - his words: "{words}"')
-        lines.append(f"      divineos work-item bind {item_id} --request {ask.request_id}")
+        lines.append(
+            f'      divineos work-item bind {item_id} --request {ask.request_id} --how "<one sentence>"'
+        )
     rest = len(owed) - _MAX_ASKS_SHOWN
     if rest > 0:
         lines.append(f"  and {rest} more waiting: divineos asks")
     lines.append(
-        "  Work that answers none of these (a repair, a refactor) must say so with "
-        f"`divineos work-item declare-unbound {item_id} --reason repair|refactor|housekeeping`; "
-        "only his own words close a row."
+        "  A repair or a refactor ties to the ask it serves; the sentence is written in plain words that "
+        "Dad, Aria and Aletheia can read, and only his own words close a row."
     )
-    return lines
-
-
-def _unbound_count_line() -> str:
-    """The one number: how many pieces of work have declared they answer none of his asks, per reason.
-
-    A count that could not be read says so, because "could not look" is not zero (Knuth, walk-98a467aec375).
-    """
+    # NO WALLPAPER (his rule, 2026-10-04: nothing repeats in front of me unchanged; an unchanged thing may come
+    # again after a while). The house's own dedup decides: this exact list, with how many times he has asked each
+    # row, is shown in full when new, changed, or past its window (one hour); otherwise one pointer line. The
+    # pointer carries the count and the age of the oldest, because unchanged in my frame is not resolved in his.
+    # Only the full list can reach this point: an unreadable store and an empty one returned above, so neither is
+    # ever hidden by the dedup.
     try:
-        from divineos.core import station_marks
+        from divineos.core import context_dedup
 
-        by_reason = station_marks.unbound_declarations_by_reason()
-    except Exception:  # noqa: BLE001 - a broken store must never take the rest of the refusal text with it
-        return "  How many pieces of work declared themselves unbound could not be read just now."
-    total = sum(by_reason.values())
-    noun = "piece of work" if total == 1 else "pieces of work"
-    detail = ", ".join(f"{n} {why}" for why, n in sorted(by_reason.items()))
-    return f"  {total} {noun} declared unbound so far" + (f" ({detail})." if detail else ".")
+        shown_in_full, _ = context_dedup.should_emit(
+            "doorman_his_asks",
+            "\n".join(lines),
+            semantic_key=[[a.request_id, a.times_asked] for a in owed],
+        )
+    except Exception:  # noqa: BLE001 - a broken dedup must show the list in full, never hide it
+        shown_in_full = True
+    if shown_in_full:
+        return lines
+    oldest = max(a.days_open for a in owed)
+    return [
+        "",
+        f"His open asks are still {len(owed)}, unchanged since I showed them in full; the oldest has been "
+        f"open {oldest:.0f} days. Tie this work to one: divineos work-item bind {item_id} --request <N> "
+        '--how "<one sentence>", or read them all: divineos asks',
+    ]
 
 
 def _refusal_text(

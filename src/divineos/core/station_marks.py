@@ -374,31 +374,48 @@ def record_run(item_id: str, argv: list[str], cwd: str | None = None) -> Path:
     return target
 
 
-def bind_to_request(item_id: str, request_id: int, how: str | None = None) -> None:
-    """Say which of his asks this work answers. The one half of it that is mine.
+# THE FLOOR ON THE SENTENCE (walk-edf7172b9eb4, Schneier/Shannon): twenty characters and nothing more. The sentence
+# is never judged by its words; twenty filler characters pass, and a test says so. What stops it being free is that it
+# is stored beside the tie and read by Dad, Aria and Aletheia, not that the door can tell a good one from a bad one.
+HOW_FLOOR_CHARS = 20
+
+
+def require_how(how: str) -> str:
+    """The sentence, stripped, or a refusal that names the floor. The one place the floor is checked."""
+    sentence = (how or "").strip()
+    if len(sentence) < HOW_FLOOR_CHARS:
+        raise MarkRefused(
+            f"a tie needs one sentence, in plain words someone else can read, saying how this work answers "
+            f"his ask (at least {HOW_FLOOR_CHARS} characters; you gave {len(sentence)})"
+        )
+    return sentence
+
+
+def bind_to_request(item_id: str, request_id: int, how: str) -> None:
+    """Say which of his asks this work answers, and in one sentence HOW. The one half of it that is mine.
 
     Deliberately separated from the station itself. Choosing what a piece of
     work is FOR is a judgement I have to make and can get wrong; whether it
     landed is his and cannot be mine. Splitting them keeps the second half out
     of my reach even when the first half is wrong.
 
-    ``how`` is the one sentence of how this work answers that ask, stored beside the tie where he and
-    Aletheia can read it. It is required when work is tied to a message of his (walk-790bf877a045), and
-    the same sentence on two ties is refused: a repeated sentence carries no information about either
-    piece of work, it only satisfies a length floor (Shannon).
+    THE SKIP IS GONE (Dad 2026-12-14, 6:44 PM: "If you can skip it then its not working is it?"). The old
+    ``declare_unbound`` let me grant myself an exemption with one word and counted it at no cost. The only ways
+    through the door now are this tie, with a sentence somebody else can read, and the counted bypass.
+
+    The same sentence on two ties is refused (walk-790bf877a045, Shannon): a repeated sentence carries no
+    information about either piece of work, it only satisfies the floor.
     """
     if not opened(item_id):
         raise MarkRefused(f"there is no open work item called {item_id}")
-    payload: dict[str, object] = {"request_id": int(request_id)}
-    if how is not None:
-        if how_is_used_on_another_tie(how, item_id):
-            raise MarkRefused(
-                "that is the same sentence another tie already carries; say how THIS work answers "
-                "his words, in words that are about this work"
-            )
-        payload["how"] = how.strip()
+    sentence = require_how(how)
+    if how_is_used_on_another_tie(sentence, item_id):
+        raise MarkRefused(
+            "that is the same sentence another tie already carries; say how THIS work answers "
+            "his words, in words that are about this work"
+        )
     path = _item_dir(item_id) / "bound_request.json"
-    path.write_text(json.dumps(payload), encoding="utf-8")
+    path.write_text(json.dumps({"request_id": int(request_id), "how": sentence}), encoding="utf-8")
 
 
 def _same_sentence(sentence: str) -> str:
@@ -453,77 +470,17 @@ def bound_request_of(item_id: str) -> int | None:
         ) from exc
 
 
-# THE ONLY PLAIN REASONS A PIECE OF WORK ANSWERS NONE OF HIS ASKS (walk-ca3e18eca6fa, Schneier).
-# The door used to let work stay unbound with nothing said, and five of his asks reached 82 days that
-# way. Now an unbound piece of work says so, in one of these words, and each use is counted per word,
-# so "repair" said forty times shows as forty. The set is closed on purpose: a free-text reason is noise
-# that looks like signal (Shannon). It is visibility and never a lock on him or on me.
-UNBOUND_REASONS: tuple[str, ...] = ("repair", "refactor", "housekeeping")
-
-
-def declare_unbound(item_id: str, reason: str) -> None:
-    """Say, in one of a few plain words, that this work answers none of his open asks.
-
-    Refuses a reason outside the set, an item that is already tied to one of his asks, and an item
-    already declared: a tie is never silently re-pointed (walk-db6ad9d8e7b7, Breaker), and a second
-    declaration that overwrote the first would let a count be tidied away.
-    """
-    if not opened(item_id):
-        raise MarkRefused(f"there is no open work item called {item_id}")
-    if reason not in UNBOUND_REASONS:
-        raise MarkRefused(
-            f"{reason!r} is not one of {UNBOUND_REASONS}; work that answers one of his asks is "
-            "tied to it with `work-item bind`, not declared"
-        )
-    folder = _item_dir(item_id)
-    if (folder / "bound_request.json").exists():
-        raise MarkRefused(f"{item_id} is already tied to one of his asks; a tie is not re-pointed")
-    target = folder / "unbound.json"
-    if target.exists():
-        raise MarkRefused(f"{item_id} is already declared unbound")
-    target.write_text(json.dumps({"reason": reason, "at": time.time()}), encoding="utf-8")
-
-
 def tie_state(item_id: str) -> str | None:
-    """ "bound", "unbound", or None when this work has said nothing about his asks.
+    """ "bound" when this work is tied to one of his asks, or None when it is not.
 
     Existence only, never a read: a tie file I cannot parse is still a tie somebody made, and the
-    station that reads it (his_word) already says CANNOT_CHECK for that case.
+    station that reads it (his_word) already says CANNOT_CHECK for that case. An ``unbound.json`` left
+    behind by the retired ``declare-unbound`` command is NOT a tie and is not looked at: the skip it
+    granted is gone (Dad 2026-12-14), and an old file must not read as a back door.
     """
-    folder = _item_dir(item_id)
-    if (folder / "bound_request.json").exists():
+    if (_item_dir(item_id) / "bound_request.json").exists():
         return "bound"
-    if (folder / "unbound.json").exists():
-        return "unbound"
     return None
-
-
-def unbound_declarations_by_reason() -> dict[str, int]:
-    """How many pieces of work are declared unbound, per reason, and not tied since.
-
-    An item that was declared and later tied is not counted: the number falls only when the work
-    is later tied to one of his asks (Dijkstra's invariant). An unreadable declaration still counts,
-    under "unreadable", because a count that quietly dropped it would be the tidy-away it exists to stop.
-    """
-    root = divineos_home() / "build_items"
-    counts: dict[str, int] = {}
-    if not root.is_dir():
-        return counts
-    for folder in sorted(root.iterdir()):
-        declared = folder / "unbound.json"
-        if not declared.is_file() or (folder / "bound_request.json").exists():
-            continue
-        try:
-            reason = str(json.loads(declared.read_text(encoding="utf-8"))["reason"])
-        except (OSError, ValueError, KeyError, TypeError):
-            reason = "unreadable"
-        counts[reason] = counts.get(reason, 0) + 1
-    return counts
-
-
-def unbound_declarations() -> int:
-    """The total of ``unbound_declarations_by_reason``: the one number the door prints."""
-    return sum(unbound_declarations_by_reason().values())
 
 
 def _his_word(item_id: str) -> StationResult:

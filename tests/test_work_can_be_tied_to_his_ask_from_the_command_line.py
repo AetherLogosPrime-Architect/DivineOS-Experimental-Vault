@@ -33,7 +33,20 @@ def isolated_home(monkeypatch, tmp_path):
 
 
 def _bind(item: str, request: int):
-    return CliRunner().invoke(cli, ["work-item", "bind", item, "--request", str(request)])
+    return CliRunner().invoke(
+        cli,
+        [
+            "work-item",
+            "bind",
+            item,
+            "--request",
+            str(request),
+            "--how",
+            # One sentence per item: the same sentence on two ties is refused (walk-790bf877a045), and two
+            # pieces of work answering one ask is allowed only when each says how in its own words.
+            f"{item} is tied for this test, said in plain words",
+        ],
+    )
 
 
 def test_the_command_ties_work_to_his_ask_and_the_station_then_waits_on_him():

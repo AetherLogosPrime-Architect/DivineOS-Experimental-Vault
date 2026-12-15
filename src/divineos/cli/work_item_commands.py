@@ -136,33 +136,39 @@ def register(cli: click.Group) -> None:
     )
     @click.option(
         "--how",
-        default=None,
-        help="With --message: one sentence of how this work answers his words (at least 20 characters).",
+        "how",
+        required=True,
+        help="One sentence, in plain words someone else can read, saying how this work answers his ask "
+        "(at least 20 characters). It is stored beside the tie and never judged by its words.",
     )
-    def bind(item_id: str, request_id: int | None, message_id: str | None, how: str | None) -> None:
-        """Say which of his asks this piece of work answers.
+    def bind(item_id: str, request_id: int | None, message_id: str | None, how: str) -> None:
+        """Say which of his asks this piece of work answers, and how.
 
         The one half of the station that is mine. Which ask the work answers
         is a judgement I make and can get wrong, so it is written where others
         can read it; whether it landed is his, and nothing here closes a row.
+        The sentence is the claim written down: Dad, Aria and Aletheia can read it.
         Tie to a row he already has with --request, or to words of his that have
-        no row yet with --message and --how, which opens the row in his own words.
+        no row yet with --message, which opens the row in his own words.
         """
         from divineos.core import andrew_request_repeats as repeats
         from divineos.core import his_asks
         from divineos.core import station_marks as marks
 
+        # Checked FIRST, before any lookup or write, so a re-tie to the same ask (which writes nothing) cannot let a
+        # one-word sentence through. Found by running the real door, not by the unit tests.
+        try:
+            marks.require_how(how)
+        except marks.MarkRefused as exc:
+            raise click.ClickException(str(exc)) from exc
         if (request_id is None) == (message_id is None):
             raise click.ClickException(
                 "give exactly one of --request (a row he already has) or --message (words of his "
                 "from the door's list)"
             )
         if message_id is not None:
-            if how is None or len(" ".join(how.split())) < 20:
-                raise click.ClickException(
-                    "--how is required with --message: one sentence, at least 20 characters, of how "
-                    "this work answers his words. It is stored beside the tie where he can read it."
-                )
+            # Everything that could refuse is checked BEFORE the row is opened, so a refused tie never
+            # leaves a stray row of his behind (walk-790bf877a045, Wayne).
             if marks.opened(item_id) and marks.bound_request_of(item_id) is not None:
                 raise click.ClickException(
                     f"{item_id} is already tied to one of his asks; a tie is not re-pointed."
@@ -204,44 +210,34 @@ def register(cli: click.Group) -> None:
                     "replaced the first would let finished work be re-pointed at an easier row."
                 )
             if current is None:
-                marks.bind_to_request(item_id, request_id, how=how)
+                marks.bind_to_request(item_id, request_id, how)
         except marks.MarkRefused as exc:
             raise click.ClickException(str(exc)) from exc
         click.echo(f"{item_id} is tied to his ask #{request_id}: {row[0]}")
+        if current is None:
+            click.echo(f"How, in my words: {how.strip()}")
         click.echo("Only his own words close it; tying it did not.")
 
     @work_item_cmd.command("declare-unbound")
     @click.argument("item_id")
     @click.option(
-        "--reason",
-        required=True,
-        help="Why this work answers none of his open asks: repair, refactor or housekeeping.",
+        "--reason", default="", help="Retired; accepted only so an old habit gets an answer."
     )
     def declare_unbound(item_id: str, reason: str) -> None:
-        """Say that this piece of work answers none of his open asks.
+        """Retired. There is no longer a way to say this work answers none of his asks.
 
-        The other way through the door that is not `bind`. It is counted per reason and the count is
-        printed at the top of the next doorman message, so skipping him is never silent. It cannot
-        replace a tie, and nothing here closes a row of his.
+        It used to grant a skip with one word and count it at no cost. Dad, 2026-12-14: "If you can skip
+        it then its not working is it?" Nothing here writes anything now; it only explains and exits.
         """
-        from divineos.core import station_marks as marks
-
-        try:
-            if not marks.opened(item_id):
-                if not doorman.knows_item(item_id):
-                    raise click.ClickException(
-                        f"the door has no record of a work item called {item_id}, so nothing was declared. "
-                        "`divineos work-item status` shows the one that is open."
-                    )
-                marks.open_item(item_id)
-            marks.declare_unbound(item_id, reason.strip().lower())
-        except marks.MarkRefused as exc:
-            raise click.ClickException(str(exc)) from exc
         click.echo(
-            f"{item_id} is declared unbound ({reason.strip().lower()}). "
-            f"{marks.unbound_declarations()} piece(s) of work are declared unbound so far; "
-            "the count is printed at the top of the next doorman message."
+            "That skip is gone, so nothing was written. Every piece of work ties to one of his open asks "
+            f'with `divineos work-item bind {item_id} --request <N> --how "<one sentence, in plain words>"` '
+            "(a repair or a refactor ties to the ask it serves; a conduct ask is served by naming the "
+            "structure the work builds for it). If the door itself is broken, the honest, counted way "
+            "through is `divineos work-item bypass`.",
+            err=True,
         )
+        raise SystemExit(2)
 
     @work_item_cmd.command("close")
     @click.argument("item_id")
