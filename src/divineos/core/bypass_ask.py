@@ -165,7 +165,12 @@ def question_for_him(item_id: str, why: str) -> str:
 
     Plain words first and the item id as a small tail: he asked to be spoken to like a person (Tannen, on the walk).
     """
+    reason = why.strip()
+    if reason and reason[-1] not in ".!?":
+        reason += (
+            "."  # keeps his question a second sentence; a ? or ! of mine is left as I typed it
+        )
     return (
-        f"Dad, something in the build flow is stopping me and I would like to get past it. {why.strip()} "
+        f"Dad, something in the build flow is stopping me and I would like to get past it. {reason} "
         f"May I use the bypass? I am not using it until you answer. (work item {item_id})"
     )

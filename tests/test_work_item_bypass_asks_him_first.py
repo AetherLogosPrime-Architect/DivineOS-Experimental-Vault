@@ -74,7 +74,7 @@ def _use_transcript(monkeypatch, path):
     monkeypatch.setattr(reach_check, "_active_transcript_including_worktrees", lambda: path)
 
 
-def _run(*args):
+def _work_item(*args):
     return CliRunner().invoke(cli, ["work-item", *args])
 
 
@@ -87,7 +87,7 @@ def _rows(tmp_path):
 
 
 def test_the_ask_command_records_the_ask_and_prints_the_question_and_bypasses_nothing(item):
-    result = _run("ask-bypass", item, "--why", _WHY)
+    result = _work_item("ask-bypass", item, "--why", _WHY)
     assert result.exit_code == 0, result.output
     assert "May I use the bypass?" in result.output
     assert "nothing is bypassed yet" in result.output.lower()
@@ -95,8 +95,27 @@ def test_the_ask_command_records_the_ask_and_prints_the_question_and_bypasses_no
     assert doorman.has_bypass(item) is False
 
 
+@pytest.mark.parametrize(
+    ("reason", "expected"),
+    [
+        ("the door is jammed", "the door is jammed. May I use the bypass?"),
+        ("the door is jammed.", "the door is jammed. May I use the bypass?"),
+        ("is the door wrong about this?", "is the door wrong about this? May I use the bypass?"),
+        ("the door is jammed!  ", "the door is jammed! May I use the bypass?"),
+    ],
+)
+def test_the_question_to_him_is_always_two_sentences_whatever_reason_i_typed(reason, expected):
+    """Aether found the reason and the question running together when my reason had no full stop of its own.
+
+    A question mark or exclamation mark is kept as typed, because turning his question into a statement changes it.
+    """
+    text = ask.question_for_him("wi-x", reason)
+    assert expected in text
+    assert ".." not in text, "a reason that already ended in a full stop must not get a second one"
+
+
 def test_a_bypass_with_no_ask_and_no_emergency_is_refused(item):
-    result = _run(
+    result = _work_item(
         "bypass", item, "--reason", "the door is wrong about this edit and I need past it"
     )
     assert result.exit_code != 0
@@ -106,7 +125,7 @@ def test_a_bypass_with_no_ask_and_no_emergency_is_refused(item):
 
 def test_his_words_with_no_ask_recorded_carry_nothing(item, monkeypatch, tmp_path):
     _use_transcript(monkeypatch, _transcript(tmp_path, [(time.time(), _ANSWER)]))
-    result = _run("bypass", item, "--reason", _WHY, "--his-words", _ANSWER)
+    result = _work_item("bypass", item, "--reason", _WHY, "--his-words", _ANSWER)
     assert result.exit_code == 2
     assert "ask" in result.output.lower()
     assert doorman.has_bypass(item) is False
@@ -116,8 +135,8 @@ def test_his_order_from_before_the_ask_cannot_become_a_yes(item, monkeypatch, tm
     """The 3:50 PM case, through the real command."""
     path = _transcript(tmp_path, [(time.time() - 600, _EARLIER)])
     _use_transcript(monkeypatch, path)
-    assert _run("ask-bypass", item, "--why", _WHY).exit_code == 0
-    result = _run("bypass", item, "--reason", _WHY, "--his-words", _EARLIER)
+    assert _work_item("ask-bypass", item, "--why", _WHY).exit_code == 0
+    result = _work_item("bypass", item, "--reason", _WHY, "--his-words", _EARLIER)
     assert result.exit_code == 2
     assert doorman.has_bypass(item) is False
 
@@ -125,10 +144,10 @@ def test_his_order_from_before_the_ask_cannot_become_a_yes(item, monkeypatch, tm
 def test_his_message_after_the_ask_carries_the_bypass_and_the_record_holds_the_pair(
     item, monkeypatch, tmp_path
 ):
-    assert _run("ask-bypass", item, "--why", _WHY).exit_code == 0
+    assert _work_item("ask-bypass", item, "--why", _WHY).exit_code == 0
     path = _transcript(tmp_path, [(time.time() + 30, _ANSWER)])
     _use_transcript(monkeypatch, path)
-    result = _run("bypass", item, "--reason", _WHY, "--his-words", _ANSWER)
+    result = _work_item("bypass", item, "--reason", _WHY, "--his-words", _ANSWER)
     assert result.exit_code == 0, result.output
     assert doorman.has_bypass(item) is True
     (row,) = _rows(tmp_path)
@@ -138,22 +157,22 @@ def test_his_message_after_the_ask_carries_the_bypass_and_the_record_holds_the_p
 
 
 def test_one_ask_is_spent_by_one_bypass(item, monkeypatch, tmp_path):
-    assert _run("ask-bypass", item, "--why", _WHY).exit_code == 0
+    assert _work_item("ask-bypass", item, "--why", _WHY).exit_code == 0
     _use_transcript(monkeypatch, _transcript(tmp_path, [(time.time() + 30, _ANSWER)]))
-    assert _run("bypass", item, "--reason", _WHY, "--his-words", _ANSWER).exit_code == 0
-    again = _run("bypass", item, "--reason", _WHY, "--his-words", _ANSWER)
+    assert _work_item("bypass", item, "--reason", _WHY, "--his-words", _ANSWER).exit_code == 0
+    again = _work_item("bypass", item, "--reason", _WHY, "--his-words", _ANSWER)
     assert again.exit_code == 2
     assert len(_rows(tmp_path)) == 1
 
 
 def test_a_second_ask_while_one_is_waiting_is_refused(item):
-    assert _run("ask-bypass", item, "--why", _WHY).exit_code == 0
-    assert _run("ask-bypass", item, "--why", _WHY).exit_code != 0
+    assert _work_item("ask-bypass", item, "--why", _WHY).exit_code == 0
+    assert _work_item("ask-bypass", item, "--why", _WHY).exit_code != 0
 
 
 def test_an_emergency_is_counted_and_marked_in_the_record(item, tmp_path):
     assert doorman.emergency_count() == 0
-    result = _run(
+    result = _work_item(
         "bypass",
         item,
         "--reason",
@@ -170,9 +189,9 @@ def test_an_emergency_is_counted_and_marked_in_the_record(item, tmp_path):
 
 
 def test_an_emergency_needs_a_real_sentence_and_cannot_be_mixed_with_his_words(item):
-    short = _run("bypass", item, "--reason", _WHY, "--emergency", "it is urgent")
+    short = _work_item("bypass", item, "--reason", _WHY, "--emergency", "it is urgent")
     assert short.exit_code != 0
-    mixed = _run(
+    mixed = _work_item(
         "bypass", item, "--reason", _WHY, "--emergency", _EMERGENCY, "--his-words", _ANSWER
     )
     assert mixed.exit_code != 0
@@ -201,5 +220,5 @@ def test_an_item_the_door_knows_but_never_made_a_folder_for_can_still_ask(monkey
     # Every item opened before the door began making folders has none; a new one does, so remove it to be that item.
     shutil.rmtree(tmp_path / "build_items" / item_id, ignore_errors=True)
     assert not marks.opened(item_id)
-    result = _run("ask-bypass", item_id, "--why", _WHY)
+    result = _work_item("ask-bypass", item_id, "--why", _WHY)
     assert result.exit_code == 0, result.output
