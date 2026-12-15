@@ -587,6 +587,23 @@ def has_bypass(item_id: str) -> bool:
     return bool(row and row[0])
 
 
+def bypasses_for(item_id: str) -> list[tuple[str, str]] | None:
+    """Every bypass of this piece of work as (reason, his words), oldest first. None when it cannot be read.
+
+    Empty means none was taken, which is a different answer from "could not look" (None).
+    """
+    try:
+        with _connect() as conn:
+            rows = conn.execute(
+                "SELECT reason, his_words FROM work_item_bypasses WHERE item_id = ? ORDER BY at",
+                (item_id,),
+            ).fetchall()
+    except sqlite3.Error:
+        # fail-soft: the sheet that asks says "could not be read" for None; a raise here would hide his asks
+        return None
+    return [(str(r[0]), str(r[1])) for r in rows]
+
+
 #: The record of a bypass taken because he could not be reached starts with this, so it can be counted.
 EMERGENCY_MARK = "EMERGENCY (could not reach him):"
 
@@ -980,6 +997,17 @@ def decide(
             )
         if state == "owed":
             return Decision(State.HELD, why, item_id=item_id)
+    # THE ONE MOMENT THE TRUTH ABOUT THE MARKS IS KNOWN. The door only reaches this line with every mark present,
+    # so it writes that down once for the effort sheet (his open asks show what each got). Re-measuring the marks
+    # from outside later gave the wrong answer, because the door measures from the last commit
+    # (walk-1f558b66380e). It never holds or crashes the door: a record I could not write is a lost record.
+    try:
+        from divineos.core import station_marks
+
+        station_marks.record_door_pass(item_id)
+    except Exception:  # noqa: BLE001 - evidence for the sheet; the decision above is already made
+        # fail-soft: the pass is already decided; a record that could not be written reads as "not recorded"
+        pass
     return Decision(State.OPEN, f"work item {item_id} is at station 3", item_id=item_id)
 
 
@@ -1168,6 +1196,20 @@ def _his_newest_words_section(item_id: str) -> list[str]:
     return lines
 
 
+def _tied_count_text(request_id: int) -> str:
+    """How many pieces of work are tied to this ask, as a number, so a row with none shows a zero every time.
+
+    A count that could not be read says so, because "could not look" is not zero (walk-734e1a020e46).
+    """
+    try:
+        from divineos.core import effort_sheet
+
+        count = effort_sheet.tied_count(request_id)
+    except Exception:  # noqa: BLE001 - a broken sheet must never break the refusal text
+        count = None
+    return "could not be read" if count is None else str(count)
+
+
 def _his_asks_section(item_id: str) -> list[str]:
     """What he is still owed, with the exact command to tie this work to one of it.
 
@@ -1209,6 +1251,7 @@ def _his_asks_section(item_id: str) -> list[str]:
         if len(words) > _ASK_WORDS_CHARS:
             words = words[:_ASK_WORDS_CHARS] + " ..."
         lines.append(f'  - his words: "{words}"')
+        lines.append(f"      work tied to this ask so far: {_tied_count_text(ask.request_id)}")
         lines.append(
             f'      divineos work-item bind {item_id} --request {ask.request_id} --how "<one sentence>"'
         )
@@ -1231,7 +1274,11 @@ def _his_asks_section(item_id: str) -> list[str]:
         shown_in_full, _ = context_dedup.should_emit(
             "doorman_his_asks",
             "\n".join(lines),
-            semantic_key=[[a.request_id, a.times_asked] for a in owed],
+            # The count of work tied to each ask is part of what counts as a change: a row going from none
+            # to one must not read as "unchanged since I showed them in full" (walk-734e1a020e46).
+            semantic_key=[
+                [a.request_id, a.times_asked, _tied_count_text(a.request_id)] for a in owed
+            ],
         )
     except Exception:  # noqa: BLE001 - a broken dedup must show the list in full, never hide it
         shown_in_full = True

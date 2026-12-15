@@ -483,6 +483,39 @@ def tie_state(item_id: str) -> str | None:
     return None
 
 
+def record_door_pass(item_id: str) -> None:
+    """Write down, once, that the door let this piece of work through.
+
+    The door only lets work through with every one of its marks present (the search, the draft, the walk and the
+    tie), so this record is the one moment the truth about those marks is known and cheap to keep. A reader that
+    tried to re-measure them later from outside got it wrong (2026-12-15: the first effort sheet told Dad its own
+    piece of work had skipped what the door had accepted an hour before), because the door measures from the last
+    commit. Written once: a second pass keeps the first time. A piece of work with no folder is skipped, never
+    created here, so this can never be the thing that opens an item. Only the door calls it
+    (walk-1f558b66380e); no command writes it.
+    """
+    if not opened(item_id):
+        return
+    path = _item_dir(item_id) / "door_passed.json"
+    if path.exists():
+        return
+    path.write_text(json.dumps({"at": time.time()}), encoding="utf-8")
+
+
+def door_pass_of(item_id: str) -> str:
+    """ "passed" when the door recorded letting this work through, "none" when it never did, "unreadable" when the
+    record exists and cannot be read. Three answers, never two: could not look is not the same as never."""
+    path = _item_dir(item_id) / "door_passed.json"
+    if not path.exists():
+        return "none"
+    try:
+        float(json.loads(path.read_text(encoding="utf-8"))["at"])
+    except (OSError, ValueError, KeyError, TypeError):
+        # fail-soft: "unreadable" is itself the answer the sheet prints; raising would hide his asks
+        return "unreadable"
+    return "passed"
+
+
 def _his_word(item_id: str) -> StationResult:
     """Read the repeat-counter for whether HE closed the row this work answers.
 

@@ -183,6 +183,13 @@ def register(cli: click.Group) -> None:
             click.echo("Nothing of his is open in the record.")
             return
         click.echo(repeats.surface())
+        # Under his asks, what each has received. The asks above print from their own store first and are never
+        # hidden by this part (walk-734e1a020e46, Taleb).
+        from divineos.core import effort_sheet
+
+        click.echo("")
+        for line in effort_sheet.render([a.request_id for a in owed]):
+            click.echo(line)
 
     @his_group.command("door")
     @click.option(
