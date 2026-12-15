@@ -431,15 +431,52 @@ def bound_request_of(item_id: str) -> int | None:
         ) from exc
 
 
+def bind_to_correction(item_id: str, correction_id: int, how: str) -> None:
+    """Say which of his corrections this work answers, and in one sentence HOW.
+
+    The second kind of row he is waiting on (Dad 2026-12-14 9:49 PM, ordering the effort fix; walk-0b6d4107247d).
+    His asks and his corrections used to sit in two lists, and the work door read only the first, so a correction
+    he had filed words for could stay open for months and nothing about starting new work touched it. Same floor
+    on the sentence as an ask tie. Tying never closes a correction: only a structural fix that exists as a file
+    with a test does, and nothing here writes that.
+    """
+    if not opened(item_id):
+        raise MarkRefused(f"there is no open work item called {item_id}")
+    sentence = require_how(how)
+    path = _item_dir(item_id) / "bound_correction.json"
+    path.write_text(
+        json.dumps({"correction_id": int(correction_id), "how": sentence}), encoding="utf-8"
+    )
+
+
+def bound_correction_of(item_id: str) -> int | None:
+    """Which of his corrections this work is tied to; None only when it is tied to no correction.
+
+    Raises when the file exists and cannot be read, for the same reason ``bound_request_of`` does: a corrupt tie
+    read as absent would let the command overwrite it.
+    """
+    bound = _item_dir(item_id) / "bound_correction.json"
+    if not bound.exists():
+        return None
+    try:
+        return int(json.loads(bound.read_text(encoding="utf-8"))["correction_id"])
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        raise MarkRefused(
+            f"the correction tie for {item_id} exists but cannot be read ({exc.__class__.__name__}); "
+            "fix or remove it by hand rather than binding over it"
+        ) from exc
+
+
 def tie_state(item_id: str) -> str | None:
-    """ "bound" when this work is tied to one of his asks, or None when it is not.
+    """ "bound" when this work is tied to one of his asks or corrections, or None when it is not.
 
     Existence only, never a read: a tie file I cannot parse is still a tie somebody made, and the
     station that reads it (his_word) already says CANNOT_CHECK for that case. An ``unbound.json`` left
     behind by the retired ``declare-unbound`` command is NOT a tie and is not looked at: the skip it
     granted is gone (Dad 2026-12-14), and an old file must not read as a back door.
     """
-    if (_item_dir(item_id) / "bound_request.json").exists():
+    folder = _item_dir(item_id)
+    if (folder / "bound_request.json").exists() or (folder / "bound_correction.json").exists():
         return "bound"
     return None
 
@@ -454,6 +491,17 @@ def _his_word(item_id: str) -> StationResult:
     """
     bound = _item_dir(item_id) / "bound_request.json"
     if not bound.exists():
+        if (_item_dir(item_id) / "bound_correction.json").exists():
+            try:
+                correction_id = bound_correction_of(item_id)
+            except MarkRefused as exc:
+                return StationResult(_HIS_WORD, CANNOT_CHECK, str(exc))
+            return StationResult(
+                _HIS_WORD,
+                MISSING,
+                f"this work is tied to his correction #{correction_id}; a correction is closed only by a "
+                "structural fix that exists as a file with a test, and tying work to it closed nothing",
+            )
         return StationResult(
             _HIS_WORD,
             MISSING,

@@ -687,11 +687,26 @@ def his_ask_tied(item_id: str) -> bool:
         from divineos.core import station_marks
 
         owed = repeats.owed()
-        if not owed:
+        if not owed and not _open_corrections():
             return True
         return station_marks.tie_state(item_id) is not None
     except Exception:  # noqa: BLE001 - a broken store or a bad item id must never hold work
         return True
+
+
+def _open_corrections() -> list[dict] | None:
+    """His open corrections, oldest first; None when the store cannot be read.
+
+    The second kind of row he is waiting on (Dad 2026-12-14 9:49 PM; walk-0b6d4107247d): 113 of them were open
+    and the work door read none of them, because they lived in a different store from his asks. None is not an
+    empty list: "I could not look" must never read as "there is nothing".
+    """
+    try:
+        from divineos.core import andrew_correction_tracker as act
+
+        return list(act.list_open())
+    except Exception:  # noqa: BLE001 - a broken store must never hold work or break the refusal text
+        return None
 
 
 def missing_marks(item_id: str, opened_at: float) -> tuple[str, ...] | None:
@@ -1217,15 +1232,22 @@ def _his_asks_section(item_id: str) -> list[str]:
             "",
             "His open asks could not be read just now, which is not the same as there being none.",
         ]
-    if not owed:
+    corrections = _open_corrections()
+    if not owed and corrections is None:
+        return [
+            "",
+            "His open corrections could not be read just now, which is not the same as there being none.",
+        ]
+    if not owed and not corrections:
         return []
     lines = [
         "",
         "What he is still waiting on (tie this work to the one it answers, and say in one sentence how):",
+    ]
+    if owed:
         # One number: how old his oldest open ask is. The skip that used to sit beside it, and its count, are gone
         # (Dad 2026-12-14: "If you can skip it then its not working is it?").
-        f"  His oldest open ask is {max(a.days_open for a in owed):.0f} days old.",
-    ]
+        lines.append(f"  His oldest open ask is {max(a.days_open for a in owed):.0f} days old.")
     for ask in owed[:_MAX_ASKS_SHOWN]:
         words = " ".join(ask.verbatim.split())
         if len(words) > _ASK_WORDS_CHARS:
@@ -1237,6 +1259,26 @@ def _his_asks_section(item_id: str) -> list[str]:
     rest = len(owed) - _MAX_ASKS_SHOWN
     if rest > 0:
         lines.append(f"  and {rest} more waiting: divineos asks")
+    # His corrections are the same kind of row: filed words he is waiting on a fix for. Oldest first, in his words as
+    # filed and shortened, never only my label (Tannen); they used to sit in a list this door never read.
+    if corrections is None:
+        lines.append(
+            "  His open corrections could not be read just now, which is not the same as there being none."
+        )
+    elif corrections:
+        lines.append(f"  His open corrections, oldest first ({len(corrections)} open):")
+        for corr in corrections[:_MAX_ASKS_SHOWN]:
+            words = " ".join(str(corr.get("text", "")).split())
+            if len(words) > _ASK_WORDS_CHARS:
+                words = words[:_ASK_WORDS_CHARS] + " ..."
+            lines.append(f'  - filed as: "{words}"')
+            lines.append(
+                f"      divineos work-item bind {item_id} --correction {corr['id']} "
+                '--how "<one sentence>"'
+            )
+        rest = len(corrections) - _MAX_ASKS_SHOWN
+        if rest > 0:
+            lines.append(f"  and {rest} more open: divineos andrew-correction list")
     lines.append(
         "  A repair or a refactor ties to the ask it serves; the sentence is written in plain words that "
         "Dad, Aria and Aletheia can read, and only his own words close a row."
@@ -1253,18 +1295,24 @@ def _his_asks_section(item_id: str) -> list[str]:
         shown_in_full, _ = context_dedup.should_emit(
             "doorman_his_asks",
             "\n".join(lines),
-            semantic_key=[[a.request_id, a.times_asked] for a in owed],
+            semantic_key=[[a.request_id, a.times_asked] for a in owed]
+            + [["correction", c["id"]] for c in (corrections or [])],
         )
     except Exception:  # noqa: BLE001 - a broken dedup must show the list in full, never hide it
         shown_in_full = True
     if shown_in_full:
         return lines
-    oldest = max(a.days_open for a in owed)
+    oldest = max((a.days_open for a in owed), default=0)
+    pointer = (
+        f"His open asks are still {len(owed)}, unchanged since I showed them in full; the oldest has been "
+        f"open {oldest:.0f} days."
+    )
+    if corrections:
+        pointer += f" His open corrections are {len(corrections)}."
     return [
         "",
-        f"His open asks are still {len(owed)}, unchanged since I showed them in full; the oldest has been "
-        f"open {oldest:.0f} days. Tie this work to one: divineos work-item bind {item_id} --request <N> "
-        '--how "<one sentence>", or read them all: divineos asks',
+        pointer + f" Tie this work to one: divineos work-item bind {item_id} --request <N> "
+        '(or --correction <N>) --how "<one sentence>", or read them all: divineos asks',
     ]
 
 

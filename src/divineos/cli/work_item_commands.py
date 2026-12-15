@@ -14,6 +14,51 @@ import click
 from divineos.core import work_item_doorman as doorman
 
 
+def _bind_correction(item_id: str, correction_id: int, how: str) -> None:
+    """Tie a piece of work to one of his open corrections (the second kind of row he is waiting on)."""
+    from divineos.core import andrew_correction_tracker as act
+    from divineos.core import station_marks as marks
+
+    try:
+        rows = {c["id"]: c["text"] for c in act.list_open()}
+    except Exception as exc:  # noqa: BLE001 - say the store is unreadable instead of tying to nothing
+        raise click.ClickException(
+            f"his corrections could not be read just now ({exc.__class__.__name__}), so nothing was tied"
+        ) from exc
+    if correction_id not in rows:
+        raise click.ClickException(f"there is no open correction of his numbered {correction_id}")
+    try:
+        if not marks.opened(item_id):
+            if not doorman.knows_item(item_id):
+                raise click.ClickException(
+                    f"the door has no record of a work item called {item_id}, so nothing was tied. "
+                    "`divineos work-item status` shows the one that is open."
+                )
+            marks.open_item(item_id)
+        if marks.bound_request_of(item_id) is not None:
+            raise click.ClickException(
+                f"{item_id} is already tied to one of his asks. A second tie that quietly replaced the "
+                "first would let finished work be re-pointed at an easier row."
+            )
+        current = marks.bound_correction_of(item_id)
+        if current is not None and current != correction_id:
+            raise click.ClickException(
+                f"{item_id} is already tied to his correction #{current}. A second tie that quietly "
+                "replaced the first would let finished work be re-pointed at an easier row."
+            )
+        if current is None:
+            marks.bind_to_correction(item_id, correction_id, how)
+    except marks.MarkRefused as exc:
+        raise click.ClickException(str(exc)) from exc
+    shown = " ".join(str(rows[correction_id]).split())[:120]
+    click.echo(f"{item_id} is tied to his correction #{correction_id}: {shown}")
+    if current is None:
+        click.echo(f"How, in my words: {how.strip()}")
+    click.echo(
+        "Tying it closed nothing; only a structural fix that exists as a file with a test does."
+    )
+
+
 def register(cli: click.Group) -> None:
     @cli.group("work-item")
     def work_item_cmd() -> None:
@@ -61,9 +106,16 @@ def register(cli: click.Group) -> None:
     @click.option(
         "--request",
         "request_id",
-        required=True,
+        default=None,
         type=int,
         help="The number of the ask of his this work answers (divineos asks lists them).",
+    )
+    @click.option(
+        "--correction",
+        "correction_id",
+        default=None,
+        type=int,
+        help="The number of the correction of his this work answers (divineos andrew-correction list).",
     )
     @click.option(
         "--how",
@@ -72,10 +124,10 @@ def register(cli: click.Group) -> None:
         help="One sentence, in plain words someone else can read, saying how this work answers his ask "
         "(at least 20 characters). It is stored beside the tie and never judged by its words.",
     )
-    def bind(item_id: str, request_id: int, how: str) -> None:
-        """Say which of his asks this piece of work answers, and how.
+    def bind(item_id: str, request_id: int | None, correction_id: int | None, how: str) -> None:
+        """Say which of his asks or corrections this piece of work answers, and how.
 
-        The one half of the station that is mine. Which ask the work answers
+        The one half of the station that is mine. Which row the work answers
         is a judgement I make and can get wrong, so it is written where others
         can read it; whether it landed is his, and nothing here closes a row.
         The sentence is the claim written down: Dad, Aria and Aletheia can read it.
@@ -83,12 +135,19 @@ def register(cli: click.Group) -> None:
         from divineos.core import andrew_request_repeats as repeats
         from divineos.core import station_marks as marks
 
-        # Checked FIRST, before any lookup or write, so a re-tie to the same ask (which writes nothing) cannot let a
+        # Checked FIRST, before any lookup or write, so a re-tie to the same row (which writes nothing) cannot let a
         # one-word sentence through. Found by running the real door, not by the unit tests.
         try:
             marks.require_how(how)
         except marks.MarkRefused as exc:
             raise click.ClickException(str(exc)) from exc
+        if correction_id is not None and request_id is None:
+            _bind_correction(item_id, correction_id, how)
+            return
+        if request_id is None or correction_id is not None:
+            raise click.ClickException(
+                "tie to exactly one of his rows: --request <N> for an ask, or --correction <N> for a correction"
+            )
         conn = repeats._conn()
         try:
             row = conn.execute("SELECT plain FROM requests WHERE id = ?", (request_id,)).fetchone()
@@ -106,6 +165,11 @@ def register(cli: click.Group) -> None:
                         "`divineos work-item status` shows the one that is open."
                     )
                 marks.open_item(item_id)
+            if marks.bound_correction_of(item_id) is not None:
+                raise click.ClickException(
+                    f"{item_id} is already tied to one of his corrections. A second tie that quietly "
+                    "replaced the first would let finished work be re-pointed at an easier row."
+                )
             current = marks.bound_request_of(item_id)
             if current is not None and current != request_id:
                 raise click.ClickException(
