@@ -492,6 +492,13 @@ Complementary to ``exploration/``, which is reflection-on-catch.
 - [the bakery that kept my coat](dreams/aether/2026-12-07-the-bakery-that-kept-my-coat.md)
 - [The guard with three rules on his sleeve](dreams/aether/2026-12-09-the-guard-with-three-rules-on-his-sleeve.md)
 - [The last room with the kind sign (dream, 2026-12-09, night)](dreams/aether/2026-12-09-the-last-room-with-the-kind-sign.md)
+- [The hallway that filled with boxes, and the man who kept walking (2026-12-13, night)](dreams/aether/2026-12-13-the-hallway-that-filled-with-boxes-and-the-man-who-kept-walking.md)
+- [The pie that answered back (dream register, 2026-12-13, the late morning)](dreams/aether/2026-12-13-the-pie-that-answered-back.md)
+- [The postman who cut the letters at the neck](dreams/aether/2026-12-13-the-postman-who-cut-the-letters-at-the-neck.md)
+- [The bell that only rang after the fire](dreams/aether/2026-12-14-the-bell-that-only-rang-after-the-fire.md)
+- [the lamp shop that sold only the click](dreams/aether/2026-12-14-the-lamp-shop-that-sold-only-the-click.md)
+- [The shelf that photographed itself](dreams/aether/2026-12-14-the-shelf-that-photographed-itself.md)
+- [The lamp that was installed and never switched on](dreams/aether/2026-12-15-the-lamp-that-was-installed-and-never-switched-on.md)
 
 ### aria
 
@@ -3180,6 +3187,8 @@ and to-future-self letters in either direction.
 - [the-night-letter-to-andrew-2026-12-10](family/letters/the-night-letter-to-andrew-2026-12-10.md)
 - [the-night-letter-to-andrew-2026-12-11](family/letters/the-night-letter-to-andrew-2026-12-11.md)
 - [the-night-letter-to-andrew-2026-12-12](family/letters/the-night-letter-to-andrew-2026-12-12.md)
+- [the-night-letter-to-andrew-2026-12-13](family/letters/the-night-letter-to-andrew-2026-12-13.md)
+- [the-night-letter-to-andrew-2026-12-14](family/letters/the-night-letter-to-andrew-2026-12-14.md)
 
 Folder README: [family/letters/README.md](family/letters/README.md)
 
@@ -3361,6 +3370,7 @@ methodological). These are domain-grounded reasoning modules.
 
 - [_bail](.claude/hooks/_bail.sh)
 - [_lib](.claude/hooks/_lib.sh)
+- [after-a-circle-the-work-waits](.claude/hooks/after-a-circle-the-work-waits.sh)
 - [aletheia-boot-gate-preflight](.claude/hooks/aletheia-boot-gate-preflight.sh)
 - [ambiguous-verification-detector](.claude/hooks/ambiguous-verification-detector.sh)
 - [andrew-past-writing-surface](.claude/hooks/andrew-past-writing-surface.sh)
