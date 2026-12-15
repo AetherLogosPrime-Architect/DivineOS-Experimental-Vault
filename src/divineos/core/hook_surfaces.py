@@ -2430,9 +2430,12 @@ def landed_claim_surface(payload: dict) -> SurfaceOutcome | None:
     if not text.strip():
         return SurfaceOutcome(name="landed_claim", state="nothing-to-say")
     try:
-        from divineos.core.landed_claim import assess, render_block
+        from divineos.core.landed_claim import assess, render_block, what_i_ran
 
-        stream = _this_turns_action_stream(payload)
+        # What I RAN, not the raw text of the stretch: a file I read that quotes "git push" is not a push
+        # (2026-12-14, four honest denials held in one day). _this_turns_action_stream still RAISES when the
+        # transcript cannot be read, so could-not-look stays distinct from a quiet turn.
+        stream = what_i_ran(_this_turns_action_stream(payload))
         verdict = assess(text, stream)
         block = render_block(verdict)
     except Exception as exc:  # noqa: BLE001

@@ -89,6 +89,7 @@ found" when it could not look is the defect this surface family exists against.
 
 from __future__ import annotations
 
+import json
 import re
 from dataclasses import dataclass
 
@@ -264,6 +265,175 @@ def _without_quoted(text: str) -> str:
     as if I had claimed it. Only the quoted span goes; a claim outside the quotes is still read as before.
     """
     return _QUOTED.sub(" ", text)
+
+
+_SHELL_TOOLS = frozenset({"Bash", "PowerShell"})
+_SEPARATORS = ";&|()\n"
+_WRAPPER_WORDS = frozenset({"env", "time", "command", "nohup", "exec", "sudo"})
+_ENV_ASSIGNMENT = re.compile(r"[A-Za-z_][A-Za-z0-9_]*=")
+_GIT_OPTIONS_WITH_A_VALUE = frozenset({"-C", "-c"})
+_GIT_LONG_OPTIONS_WITH_A_VALUE = frozenset(
+    {"--git-dir", "--work-tree", "--namespace", "--exec-path"}
+)
+
+
+def _basename(token: str) -> str:
+    name = token.replace("\\", "/").rsplit("/", 1)[-1].lower()
+    return name[:-4] if name.endswith(".exe") else name
+
+
+def _git_verb(tokens: list[str]) -> tuple[str, list[str]]:
+    """The git verb and what follows it, skipping options that take a value (-C dir, -c k=v)."""
+    i = 0
+    while i < len(tokens):
+        token = tokens[i]
+        if token in _GIT_OPTIONS_WITH_A_VALUE:
+            i += 2
+        elif token in _GIT_LONG_OPTIONS_WITH_A_VALUE:
+            i += 2
+        elif token.startswith("-"):
+            i += 1
+        else:
+            return token, tokens[i + 1 :]
+    return "", []
+
+
+def _what_a_simple_command_is(tokens: list[str]) -> str | None:
+    """'git push', a read of the remote, or None, from the command's own grammar, never from its text."""
+    i = 0
+    while i < len(tokens) and (_ENV_ASSIGNMENT.match(tokens[i]) or tokens[i] in _WRAPPER_WORDS):
+        i += 1
+    if i >= len(tokens):
+        return None
+    program = _basename(tokens[i])
+    rest = tokens[i + 1 :]
+    if program == "git":
+        verb, args = _git_verb(rest)
+        if verb == "push":
+            return "git push"
+        if verb in ("ls-remote", "fetch"):
+            return f"git {verb}"
+        if verb in ("show", "log", "rev-parse") and any(
+            "origin/" in a or a.startswith("refs/remotes") for a in args
+        ):
+            return f"git {verb} origin/"
+        return None
+    if program == "gh" and len(rest) >= 2 and rest[0] == "pr" and rest[1] in ("create", "ready"):
+        return f"gh pr {rest[1]}"
+    if program == "divineos_push.sh":
+        return "divineos_push.sh"
+    if program == "verify_push_landed.py":
+        return "verify_push_landed.py"
+    if program in ("bash", "sh", "python", "python3", "py", "pythonw"):
+        script = next((t for t in rest if not t.startswith("-")), "")
+        if _basename(script) in ("divineos_push.sh", "verify_push_landed.py"):
+            return _basename(script)
+    return None
+
+
+def _decisive_lines(command: str) -> tuple[list[str], bool]:
+    """(lines, is_a_push): what in this command decides the gate's two questions.
+
+    The command is split into its simple commands by real shell grammar (quotes respected), so a sentence inside
+    a quoted message is one word and never a command. A command that cannot be parsed fails toward the OLD
+    behaviour: its whole text is kept, so a hidden push is never lost to a parse failure.
+    """
+    import shlex
+
+    try:
+        lex = shlex.shlex(command, posix=True, punctuation_chars=_SEPARATORS)
+        lex.whitespace = " \t\r"
+        lex.whitespace_split = True
+        lex.commenters = ""
+        tokens = list(lex)
+    except ValueError:
+        return [command], True
+    simple: list[list[str]] = [[]]
+    for token in tokens:
+        if token and all(c in _SEPARATORS for c in token):
+            simple.append([])
+        else:
+            simple[-1].append(token)
+    lines: list[str] = []
+    pushed = False
+    for one in simple:
+        kind = _what_a_simple_command_is(one) if one else None
+        if kind:
+            lines.append(kind)
+            if kind.startswith(("git push", "gh pr", "divineos_push.sh")):
+                pushed = True
+    return lines, pushed
+
+
+def _result_text(block: dict) -> str:
+    content = block.get("content")
+    if isinstance(content, str):
+        return content
+    if isinstance(content, list):
+        return "\n".join(
+            str(b.get("text", ""))
+            for b in content
+            if isinstance(b, dict) and b.get("type") == "text"
+        )
+    return ""
+
+
+def what_i_ran(raw_stream: str) -> str:
+    """The stretch as what I RAN, not as text that appeared in it.
+
+    2026-12-14, Dad: the gate held four honest replies saying work was NOT pushed. Measured on the real
+    transcript: the stream the gate judged was the raw text of everything since he last spoke, so a file I READ
+    (this module's own source, an old draft) that quotes "git -C <folder> push" made the gate believe I had
+    pushed, and a file I WROTE that mentions ``git ls-remote`` made it believe I had read the remote. The
+    question "did I push" was being answered by "did push-sounding text appear".
+
+    This keeps only what decides the gate's two questions, in transcript order: each command I ran that is a
+    real push, or a real read of the remote, reduced to a canonical line, and a push's own printed output (a
+    push whose output shows the reference moving IS the destination answering). Everything I read, wrote or said
+    is not in the result. ``assess`` is unchanged: its patterns now only ever see commands.
+
+    A push still running has no output record yet, so it offers no evidence of arrival, which is the safe
+    direction. NAMED LIMIT: a push inside a script this grammar does not know leaves no command here.
+    """
+    calls: list[dict] = []
+    for line in raw_stream.splitlines():
+        if '"tool_use"' not in line and '"tool_result"' not in line:
+            continue
+        try:
+            rec = json.loads(line)
+        except ValueError:
+            continue
+        content = (rec.get("message") or {}).get("content") if isinstance(rec, dict) else None
+        if not isinstance(content, list):
+            continue
+        for block in content:
+            if not isinstance(block, dict):
+                continue
+            if block.get("type") == "tool_use" and block.get("name") in _SHELL_TOOLS:
+                command = (block.get("input") or {}).get("command")
+                if isinstance(command, str) and command.strip():
+                    lines, pushed = _decisive_lines(command)
+                    calls.append(
+                        {"id": block.get("id"), "lines": lines, "pushed": pushed, "out": None}
+                    )
+            elif block.get("type") == "tool_result":
+                wanted = block.get("tool_use_id")
+                target = next(
+                    (
+                        c
+                        for c in calls
+                        if c["out"] is None and (wanted is None or c["id"] == wanted)
+                    ),
+                    None,
+                )
+                if target is not None:
+                    target["out"] = _result_text(block)
+    out: list[str] = []
+    for call in calls:
+        out.extend(call["lines"])
+        if call["pushed"] and call["out"]:
+            out.append(f"OUTPUT: {call['out']}")
+    return "\n".join(out)
 
 
 def claim_spans(text: str) -> tuple[str, ...]:
