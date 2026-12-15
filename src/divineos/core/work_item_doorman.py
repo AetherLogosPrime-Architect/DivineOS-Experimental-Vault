@@ -104,9 +104,10 @@ def load_exempt_prefixes() -> tuple[str, ...] | None:
     defensible failure, but silently treating unreadable as empty is the
     two-valued collapse this module refuses. The caller decides.
 
-    One list, two consumers -- ``scripts/ci_check_guardrail_trailer.sh``
-    reads the same file for merge review. If it drifts, both drift together,
-    which is the whole reason there is not a second copy.
+    One list, one reader: this door. It used to be shared with the merge-review
+    check, and this docstring went on saying so for months after Andrew ruled on
+    2026-09-29 that nothing is exempt from review. The list's own header says so
+    now, and a test pins that this comment does not say otherwise.
     """
     try:
         raw = EXEMPT_LIST.read_text(encoding="utf-8", errors="replace")

@@ -66,3 +66,18 @@ memory/
 # the writing of the draft it is demanding. That closed loop was live for about
 # a minute on 2026-09-07 and is the worst thing dogfooding found.
 docs/drafts/
+#
+# THE HOUSE'S OWN NIGHTLY REWRITES (2026-12-15, walk-7f2c421ef7f5). These are not
+# prose that someone authors; they are files the house regenerates itself, and the
+# door's window check ("something came in through a window") counted them as code
+# written behind its back. Found when it refused every command on Aether's seat at
+# 3 AM. Sleep and extract rewrite the twelve files under docs/archives/, sleep's
+# loadout step rewrites LOADOUT.md, and the journal command writes into journal/,
+# where an auto-commit can briefly track a new entry as modified.
+#
+# Each has no author at the door, so a hold about them accuses the house's own
+# housekeeping and stops the writer's whole shell for nothing. Prefixes keep their
+# slash where they are folders, so docs/archives_notes/ still counts as code.
+docs/archives/
+LOADOUT.md
+journal/
