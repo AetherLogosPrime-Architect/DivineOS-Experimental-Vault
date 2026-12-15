@@ -409,6 +409,79 @@ def bound_request_of(item_id: str) -> int | None:
         ) from exc
 
 
+# THE ONLY PLAIN REASONS A PIECE OF WORK ANSWERS NONE OF HIS ASKS (walk-ca3e18eca6fa, Schneier).
+# The door used to let work stay unbound with nothing said, and five of his asks reached 82 days that
+# way. Now an unbound piece of work says so, in one of these words, and each use is counted per word,
+# so "repair" said forty times shows as forty. The set is closed on purpose: a free-text reason is noise
+# that looks like signal (Shannon). It is visibility and never a lock on him or on me.
+UNBOUND_REASONS: tuple[str, ...] = ("repair", "refactor", "housekeeping")
+
+
+def declare_unbound(item_id: str, reason: str) -> None:
+    """Say, in one of a few plain words, that this work answers none of his open asks.
+
+    Refuses a reason outside the set, an item that is already tied to one of his asks, and an item
+    already declared: a tie is never silently re-pointed (walk-db6ad9d8e7b7, Breaker), and a second
+    declaration that overwrote the first would let a count be tidied away.
+    """
+    if not opened(item_id):
+        raise MarkRefused(f"there is no open work item called {item_id}")
+    if reason not in UNBOUND_REASONS:
+        raise MarkRefused(
+            f"{reason!r} is not one of {UNBOUND_REASONS}; work that answers one of his asks is "
+            "tied to it with `work-item bind`, not declared"
+        )
+    folder = _item_dir(item_id)
+    if (folder / "bound_request.json").exists():
+        raise MarkRefused(f"{item_id} is already tied to one of his asks; a tie is not re-pointed")
+    target = folder / "unbound.json"
+    if target.exists():
+        raise MarkRefused(f"{item_id} is already declared unbound")
+    target.write_text(json.dumps({"reason": reason, "at": time.time()}), encoding="utf-8")
+
+
+def tie_state(item_id: str) -> str | None:
+    """ "bound", "unbound", or None when this work has said nothing about his asks.
+
+    Existence only, never a read: a tie file I cannot parse is still a tie somebody made, and the
+    station that reads it (his_word) already says CANNOT_CHECK for that case.
+    """
+    folder = _item_dir(item_id)
+    if (folder / "bound_request.json").exists():
+        return "bound"
+    if (folder / "unbound.json").exists():
+        return "unbound"
+    return None
+
+
+def unbound_declarations_by_reason() -> dict[str, int]:
+    """How many pieces of work are declared unbound, per reason, and not tied since.
+
+    An item that was declared and later tied is not counted: the number falls only when the work
+    is later tied to one of his asks (Dijkstra's invariant). An unreadable declaration still counts,
+    under "unreadable", because a count that quietly dropped it would be the tidy-away it exists to stop.
+    """
+    root = divineos_home() / "build_items"
+    counts: dict[str, int] = {}
+    if not root.is_dir():
+        return counts
+    for folder in sorted(root.iterdir()):
+        declared = folder / "unbound.json"
+        if not declared.is_file() or (folder / "bound_request.json").exists():
+            continue
+        try:
+            reason = str(json.loads(declared.read_text(encoding="utf-8"))["reason"])
+        except (OSError, ValueError, KeyError, TypeError):
+            reason = "unreadable"
+        counts[reason] = counts.get(reason, 0) + 1
+    return counts
+
+
+def unbound_declarations() -> int:
+    """The total of ``unbound_declarations_by_reason``: the one number the door prints."""
+    return sum(unbound_declarations_by_reason().values())
+
+
 def _his_word(item_id: str) -> StationResult:
     """Read the repeat-counter for whether HE closed the row this work answers.
 

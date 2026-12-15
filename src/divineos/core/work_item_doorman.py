@@ -73,7 +73,7 @@ DRAFTS_DIR = REPO_ROOT / "docs" / "drafts"
 
 # Marks required before an edit is allowed. Station 0 and 1 and 2 of
 # docs/build_flow.md. Station 3 IS the edit, which is what is being held.
-REQUIRED_BEFORE_BUILD = ("prior-art search", "rough draft", "council walk")
+REQUIRED_BEFORE_BUILD = ("prior-art search", "rough draft", "council walk", "his ask tied")
 
 
 class State(Enum):
@@ -670,6 +670,30 @@ def _walk_mark(conn: sqlite3.Connection, since: float) -> bool:
     return bool(row and row[0])
 
 
+def his_ask_tied(item_id: str) -> bool:
+    """Whether this piece of work has said which of his open asks it answers, or that it answers none.
+
+    The strong half of the line that began on 2026-12-09 (walk-ca3e18eca6fa, Dad 2026-12-14: enforce the
+    build flow, and the enforcement is the only thing to build). Showing his asks and leaving the tie as a
+    step I could skip left five of them open for 82 days with no single decision that looked wrong.
+
+    NEVER A LOCK ON A BROKEN STORE. No open ask, or a store that cannot be read, requires nothing of the
+    item: a gate that failed closed on a broken list would teach going around it, and the unreadable
+    case is already said aloud by the asks section of the refusal. The tie itself is read by existence,
+    never parsed (station_marks.tie_state).
+    """
+    try:
+        from divineos.core import andrew_request_repeats as repeats
+        from divineos.core import station_marks
+
+        owed = repeats.owed()
+        if not owed:
+            return True
+        return station_marks.tie_state(item_id) is not None
+    except Exception:  # noqa: BLE001 - a broken store or a bad item id must never hold work
+        return True
+
+
 def missing_marks(item_id: str, opened_at: float) -> tuple[str, ...] | None:
     """Which required marks are absent. None means the stores could not be read.
 
@@ -687,6 +711,7 @@ def missing_marks(item_id: str, opened_at: float) -> tuple[str, ...] | None:
             "prior-art search": _prior_art_mark(conn, opened_at),
             "rough draft": _draft_mark(opened_at),
             "council walk": _walk_mark(conn, opened_at),
+            "his ask tied": his_ask_tied(item_id),
         }
     return tuple(name for name in REQUIRED_BEFORE_BUILD if not present[name])
 
@@ -701,6 +726,7 @@ _PLAIN = {
     # walked straight through, not the closed-walk check that replaced it. The
     # sentence outlived the mechanism it described.
     "council walk": "no council walk has been opened and closed for this piece of work",
+    "his ask tied": "this work has not said which of his open asks it answers, or that it answers none",
 }
 
 # THE REMEDY MUST SATISFY THE CHECK, and for one of these three it did not.
@@ -731,6 +757,11 @@ _HOW = {
         "question you answer), then `walk close <id>`. "
         "NOT `mansion council --show` alone: that primes a lens into context and "
         "writes no closed walk, which is what this check reads."
+    ),
+    "his ask tied": (
+        "divineos work-item bind <item> --request <id> (the ask this answers; a conduct ask is "
+        "answered by naming the structure you build for it), or, when it answers none of "
+        "his asks: divineos work-item declare-unbound <item> --reason repair|refactor|housekeeping"
     ),
 }
 
@@ -1190,7 +1221,12 @@ def _his_asks_section(item_id: str) -> list[str]:
         return []
     lines = [
         "",
-        "What he is still waiting on (tie this work to the one it answers, or leave it unbound):",
+        "What he is still waiting on (tie this work to the one it answers, or declare it unbound):",
+        # Two numbers, never the reasons (walk-ca3e18eca6fa, Shannon): how old his oldest open ask is, and
+        # how many pieces of work have said they answer none of his asks. A reason is noise that looks like
+        # signal; a number cannot be satisfied by writing one word.
+        f"  His oldest open ask is {max(a.days_open for a in owed):.0f} days old.",
+        _unbound_count_line(),
     ]
     for ask in owed[:_MAX_ASKS_SHOWN]:
         words = " ".join(ask.verbatim.split())
@@ -1202,7 +1238,9 @@ def _his_asks_section(item_id: str) -> list[str]:
     if rest > 0:
         lines.append(f"  and {rest} more waiting: divineos asks")
     lines.append(
-        "  Work that answers none of these (a repair, a refactor) may stay unbound; only his own words close a row."
+        "  Work that answers none of these (a repair, a refactor) must say so with "
+        f"`divineos work-item declare-unbound {item_id} --reason repair|refactor|housekeeping`; "
+        "only his own words close a row."
     )
     # NO WALLPAPER (his rule, 2026-10-04: nothing repeats in front of me unchanged; an unchanged thing may come
     # again after a while). The house's own dedup decides: this exact list, with how many times he has asked each
@@ -1229,6 +1267,23 @@ def _his_asks_section(item_id: str) -> list[str]:
         f"open {oldest:.0f} days. Tie this work to one: divineos work-item bind {item_id} --request <N>, "
         "or read them all: divineos asks",
     ]
+
+
+def _unbound_count_line() -> str:
+    """The one number: how many pieces of work have declared they answer none of his asks, per reason.
+
+    A count that could not be read says so, because "could not look" is not zero (Knuth, walk-98a467aec375).
+    """
+    try:
+        from divineos.core import station_marks
+
+        by_reason = station_marks.unbound_declarations_by_reason()
+    except Exception:  # noqa: BLE001 - a broken store must never take the rest of the refusal text with it
+        return "  How many pieces of work declared themselves unbound could not be read just now."
+    total = sum(by_reason.values())
+    noun = "piece of work" if total == 1 else "pieces of work"
+    detail = ", ".join(f"{n} {why}" for why, n in sorted(by_reason.items()))
+    return f"  {total} {noun} declared unbound so far" + (f" ({detail})." if detail else ".")
 
 
 def _refusal_text(
