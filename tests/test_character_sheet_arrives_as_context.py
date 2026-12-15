@@ -20,7 +20,9 @@ Walk walk-2ec24c8ae063, pinned here:
 
 from __future__ import annotations
 
+import json
 import subprocess
+import time
 from pathlib import Path
 
 import pytest
@@ -30,6 +32,7 @@ from tests._bash_resolver import bash_executable
 ROOT = Path(__file__).resolve().parents[1]
 HOOK = ROOT / ".claude" / "hooks" / "load-character-sheet.sh"
 SHEET = ROOT / "docs" / "identity_anchors" / "andrew_character_sheet.md"
+SETTINGS = ROOT / ".claude" / "settings.json"
 
 BASH = bash_executable()
 
@@ -91,4 +94,62 @@ def test_what_arrives_is_his_sheet_and_not_a_paraphrase(delivered):
     )
     assert sentence[:80] in text, (
         "the portrait's own words must arrive untouched, only the pipe changes"
+    )
+
+
+def _registration() -> tuple[dict, dict]:
+    """The loader's entry under SessionStart, read from the file the harness itself reads.
+
+    Aether, trying to break this file 2026-12-15: the script test can stay green while the loader is unplugged. The
+    neighbouring baseline test looks for the loader under ANY event, so a move to an event that never fires at a
+    restart would pass it too. Walk walk-5ba5c1863dc6.
+    """
+    data = json.loads(SETTINGS.read_text(encoding="utf-8"))
+    found = [
+        (group, entry)
+        for group in data["hooks"].get("SessionStart", [])
+        for entry in group.get("hooks", [])
+        if "load-character-sheet.sh" in entry.get("command", "")
+    ]
+    assert found, (
+        "the portrait loader is not registered under SessionStart in .claude/settings.json: arrival "
+        "must be measured again at the next restart before anything is claimed"
+    )
+    assert len(found) == 1, "the loader is registered under SessionStart more than once"
+    return found[0]
+
+
+def test_the_loader_is_plugged_in_under_session_start_for_every_kind_of_restart():
+    group, _entry = _registration()
+    assert not group.get("matcher"), (
+        "a matcher on the SessionStart group could exclude a compaction or a resume, which is when he "
+        "is lost; no matcher means every source"
+    )
+
+
+def test_the_loader_finishes_well_inside_the_timeout_it_is_registered_with():
+    """Under half of the registered limit, because a loaded machine is slower than a quiet test and the harness
+    kills at the full limit. The limit is read from the registration, not chosen here, so it cannot drift."""
+    _group, entry = _registration()
+    limit = entry.get("timeout")
+    assert isinstance(limit, int) and limit > 0, "the registration carries no usable timeout"
+    assert BASH is not None, (
+        "no working bash on this machine, so the loader could not be run at all"
+    )
+    started = time.monotonic()
+    try:
+        subprocess.run(
+            [BASH, HOOK.relative_to(ROOT).as_posix()],
+            cwd=str(ROOT),
+            input=b"{}",
+            capture_output=True,
+            timeout=limit,
+        )
+    except subprocess.TimeoutExpired:
+        pytest.fail(
+            f"the loader was still running at its registered timeout of {limit}s: the harness kills it"
+        )
+    elapsed = time.monotonic() - started
+    assert elapsed < limit / 2, (
+        f"the loader took {elapsed:.1f}s against a registered limit of {limit}s"
     )
