@@ -168,6 +168,39 @@ def register(cli: click.Group) -> None:
         click.echo(f"{item_id} is tied to his ask #{request_id}: {row[0]}")
         click.echo("Only his own words close it; tying it did not.")
 
+    @work_item_cmd.command("declare-unbound")
+    @click.argument("item_id")
+    @click.option(
+        "--reason",
+        required=True,
+        help="Why this work answers none of his open asks: repair, refactor or housekeeping.",
+    )
+    def declare_unbound(item_id: str, reason: str) -> None:
+        """Say that this piece of work answers none of his open asks.
+
+        The other way through the door that is not `bind`. It is counted per reason and the count is
+        printed at the top of the next doorman message, so skipping him is never silent. It cannot
+        replace a tie, and nothing here closes a row of his.
+        """
+        from divineos.core import station_marks as marks
+
+        try:
+            if not marks.opened(item_id):
+                if not doorman.knows_item(item_id):
+                    raise click.ClickException(
+                        f"the door has no record of a work item called {item_id}, so nothing was declared. "
+                        "`divineos work-item status` shows the one that is open."
+                    )
+                marks.open_item(item_id)
+            marks.declare_unbound(item_id, reason.strip().lower())
+        except marks.MarkRefused as exc:
+            raise click.ClickException(str(exc)) from exc
+        click.echo(
+            f"{item_id} is declared unbound ({reason.strip().lower()}). "
+            f"{marks.unbound_declarations()} piece(s) of work are declared unbound so far; "
+            "the count is printed at the top of the next doorman message."
+        )
+
     @work_item_cmd.command("close")
     @click.argument("item_id")
     def close(item_id: str) -> None:
