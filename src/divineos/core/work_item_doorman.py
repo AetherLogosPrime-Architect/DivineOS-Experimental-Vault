@@ -575,6 +575,47 @@ def has_bypass(item_id: str) -> bool:
     return bool(row and row[0])
 
 
+#: The record of a bypass taken because he could not be reached starts with this, so it can be counted.
+EMERGENCY_MARK = "EMERGENCY (could not reach him):"
+
+
+def emergency_count() -> int | None:
+    """How many bypasses were taken as emergencies. None when the record cannot be read.
+
+    The emergency flag is free to type, so it is the other cheap road (walk-3bb45472249c, Breaker). It is
+    allowed, as he said it may be, and it is counted and printed as a number in the door's own text.
+    A record that could not be read is None, never zero: "could not look" is not "none".
+    """
+    try:
+        with _connect() as conn:
+            row = conn.execute(
+                "SELECT COUNT(*) FROM work_item_bypasses WHERE reason LIKE ?",
+                (EMERGENCY_MARK + "%",),
+            ).fetchone()
+    except sqlite3.Error:
+        return None
+    return int(row[0]) if row else 0
+
+
+def _bypass_lines(item_id: str) -> list[str]:
+    """How to get past the door when it is wrong, in the one place both door texts take it from.
+
+    Asking him first is the only way his words carry a bypass (Dad 2026-12-14, 6:42 PM; his ask #2: never use his
+    words as a key), and the emergency, for when he cannot be reached, is counted.
+    """
+    emergencies = emergency_count()
+    seen = "could not be read" if emergencies is None else str(emergencies)
+    return [
+        f'  divineos work-item ask-bypass {item_id} --why "<what is stopping me, in a sentence>"',
+        "    (that records the question and prints it for me to put to him; nothing is bypassed yet)",
+        "  then, once he has answered AFTER that ask:",
+        f'  divineos work-item bypass {item_id} --reason "<why>" --his-words "<his answer, verbatim>"',
+        "  or, only when he cannot be reached:",
+        f'  divineos work-item bypass {item_id} --reason "<why>" --emergency "<what is wrong and why he cannot be reached>"',
+        f"  Emergencies taken so far: {seen}.",
+    ]
+
+
 def record_bypass(item_id: str, reason: str, his_words: str = "") -> None:
     """Truth #12: a bypass is a tool, and the guard is that it is counted.
 
@@ -815,7 +856,10 @@ def is_the_escape(tool_input: dict) -> bool:
     so it refuses everything, then run the cure. If the cure does not work while
     the gate is fully shut, it is not a cure.
     """
-    return "work-item bypass" in (tool_input.get("command") or "")
+    command = tool_input.get("command") or ""
+    # ask-bypass is the first half of the escape (walk-3bb45472249c, Hofstadter): if it sat behind the lock,
+    # the way to ask for the way out would be shut with the door.
+    return "work-item bypass" in command or "work-item ask-bypass" in command
 
 
 _HOOK_NAME = re.compile(r"\.claude/hooks/([A-Za-z0-9_.\-]+)")
@@ -1190,7 +1234,7 @@ def _walkaround_text(item_id: str, changed: tuple[str, ...], missing: list[str])
             "and it is his own habit, not a hypothesis.",
             "",
             "Nothing further passes until this work is ready or the escape is taken:",
-            f'  divineos work-item bypass {item_id} --reason "<why, in a sentence>"',
+            *_bypass_lines(item_id),
             "",
             "Still owed: " + "; ".join(_PLAIN[m] for m in missing),
             "",
@@ -1421,10 +1465,9 @@ def _refusal_text(
         # WAS "or Andrew is standing there". The sign invited the exact fault:
         # four bypasses on 2026-09-22 gave his presence as the reason and he had
         # said yes to none of them. Presence is not permission (his_words.py).
-        "If this genuinely has to go through now -- the doorman itself is broken,",
-        "or Andrew told you to in his own words -- the escape is honest and counted:",
-        f'  divineos work-item bypass {item_id} --reason "<why, in a sentence>"',
-        '  (a reason that leans on him also needs --his-words "<his words, verbatim>")',
+        "If this genuinely has to go through now -- the doorman itself is broken --",
+        "the escape is honest and counted, and it asks him first:",
+        *_bypass_lines(item_id),
         "",
         # Dad 2026-11-17: a full walk on a file that was only an exit was ceremony, and the sign was why: two named
         # reasons left no room for judgement. A third is named, and the door checks it from facts, not from my word.

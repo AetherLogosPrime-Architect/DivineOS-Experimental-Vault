@@ -283,3 +283,6 @@ divineos stamp-ready
 # agreed to stop creating. One file, one hand.
 divineos walk
 divineos work-item bypass
+# The first half of the escape: ask him before the bypass (walk-3bb45472249c). If a holding gate refused it, the
+# way to ask for the way out would be shut with the door.
+divineos work-item ask-bypass
