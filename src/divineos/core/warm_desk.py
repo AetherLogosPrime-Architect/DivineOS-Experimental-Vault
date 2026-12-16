@@ -200,11 +200,10 @@ def start_detached() -> bool:
         return False
     flags = 0
     if sys.platform == "win32":
-        flags = (
-            subprocess.DETACHED_PROCESS
-            | subprocess.CREATE_NEW_PROCESS_GROUP
-            | subprocess.CREATE_NO_WINDOW
-        )
+        # Not DETACHED_PROCESS (2026-12-16): Windows ignores CREATE_NO_WINDOW beside it, so the old combination
+        # opened a visible console for the venv launcher's child every time a Stop hook started the desk, and Dad
+        # saw a Windows Terminal window each time. See the model server's start for the same fault.
+        flags = subprocess.CREATE_NEW_PROCESS_GROUP | subprocess.CREATE_NO_WINDOW
     # THE START LEAVES A TRACE (walk-f2e8f75980d3, Meadows): its output used to go nowhere, so a day in which the
     # check failed 39 times out of 39 left nothing to read about why. One line says a start was attempted and with
     # which Python; the new helper's own errors land in the same file.

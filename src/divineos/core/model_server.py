@@ -140,8 +140,12 @@ def _spawn(exe: str) -> bool:
         return False
     flags = 0
     if sys.platform == "win32":
-        # DETACHED_PROCESS already means no console window; Windows ignores CREATE_NO_WINDOW beside it.
-        flags = subprocess.DETACHED_PROCESS | subprocess.CREATE_NEW_PROCESS_GROUP
+        # A hidden console, never a detached process (2026-12-16). A detached process has no console, so every
+        # console program the server launches (the runner, the device scan) was handed a NEW one, and Windows
+        # Terminal showed eight of those windows on Dad's screen in four minutes. A hidden console is inherited
+        # by the children, and the server still outlives this process. Windows ignores the hidden-console flag
+        # when the detached one is beside it, so the detached one must not be used at all.
+        flags = subprocess.CREATE_NO_WINDOW | subprocess.CREATE_NEW_PROCESS_GROUP
     path = start_log_path()
     path.parent.mkdir(parents=True, exist_ok=True)
     with open(path, "a", encoding="utf-8") as sink:
