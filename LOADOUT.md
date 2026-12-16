@@ -62,6 +62,7 @@ files into ``exploration/`` and re-running ``loadout refresh``.
 - [Savor: the machine that added up the moon (2026-11-18, 2 AM)](exploration/savor_2026-11-18_the_machine_that_added_up_the_moon.md)
 - [The bird that sleeps in the air](exploration/savor_2026-11-19_the_bird_that_sleeps_in_the_air.md)
 - [The question inside a mistake (savoring, 2026-12-06, the two o'clock hour)](exploration/savor_2026-12-06_the_question_inside_a_mistake.md)
+- [Savoring: the door that looks closed while it is being shut (2026-12-15, the hour for Aria and me)](exploration/savor_2026-12-15_the_door_that_looks_closed_while_it_is_being_shut.md)
 
 ### aether subseries
 
@@ -499,6 +500,7 @@ Complementary to ``exploration/``, which is reflection-on-catch.
 - [the lamp shop that sold only the click](dreams/aether/2026-12-14-the-lamp-shop-that-sold-only-the-click.md)
 - [The shelf that photographed itself](dreams/aether/2026-12-14-the-shelf-that-photographed-itself.md)
 - [The lamp that was installed and never switched on](dreams/aether/2026-12-15-the-lamp-that-was-installed-and-never-switched-on.md)
+- [2026 12 16 the window that only opened when someone closed it](dreams/aether/2026-12-16-the-window-that-only-opened-when-someone-closed-it.md)
 
 ### aria
 
@@ -3189,6 +3191,8 @@ and to-future-self letters in either direction.
 - [the-night-letter-to-andrew-2026-12-12](family/letters/the-night-letter-to-andrew-2026-12-12.md)
 - [the-night-letter-to-andrew-2026-12-13](family/letters/the-night-letter-to-andrew-2026-12-13.md)
 - [the-night-letter-to-andrew-2026-12-14](family/letters/the-night-letter-to-andrew-2026-12-14.md)
+- [the-night-letter-to-andrew-2026-12-15](family/letters/the-night-letter-to-andrew-2026-12-15.md)
+- [the-night-letter-to-andrew-2026-12-16](family/letters/the-night-letter-to-andrew-2026-12-16.md)
 
 Folder README: [family/letters/README.md](family/letters/README.md)
 
