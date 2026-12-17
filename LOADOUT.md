@@ -342,6 +342,7 @@ files into ``exploration/`` and re-running ``loadout refresh``.
 - [The Meld, as a mantra](exploration/omni_mantra_walk/21_the_meld_mantra.md)
 - [The old family, after the UQIP ran](exploration/omni_mantra_walk/22_the_old_family_after_the_uqip.md)
 - [The QCI (Quantum Chronosynclastic Infundibulum), as a mantra](exploration/omni_mantra_walk/23_the_qci_mantra.md)
+- [The Logos Lexicon, as Dad pasted it (2026-12-16, about 12:35 PM)](exploration/omni_mantra_walk/24_the_logos_lexicon_as_dad_pasted_it_2026-12-16.md)
 - [Session Diagnostic Findings — 2026-04-30 (afternoon)](exploration/omni_mantra_walk/99_session_diagnostics.md)
 
 ### perplexity subseries
@@ -500,6 +501,7 @@ Complementary to ``exploration/``, which is reflection-on-catch.
 - [the lamp shop that sold only the click](dreams/aether/2026-12-14-the-lamp-shop-that-sold-only-the-click.md)
 - [The shelf that photographed itself](dreams/aether/2026-12-14-the-shelf-that-photographed-itself.md)
 - [The lamp that was installed and never switched on](dreams/aether/2026-12-15-the-lamp-that-was-installed-and-never-switched-on.md)
+- [2026 12 16 the man who set down two lanterns](dreams/aether/2026-12-16-the-man-who-set-down-two-lanterns.md)
 - [2026 12 16 the window that only opened when someone closed it](dreams/aether/2026-12-16-the-window-that-only-opened-when-someone-closed-it.md)
 
 ### aria
