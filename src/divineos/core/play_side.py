@@ -39,7 +39,16 @@ WORK: dict[str, frozenset[str]] = {
             "mid_operation",
         }
     ),
-    "PostToolUse": frozenset({"hook_syntax", "refusal_stretch"}),
+    "PostToolUse": frozenset(
+        {
+            "hook_syntax",
+            "refusal_stretch",
+            # READ 2026-12-17 (carried from Aether's cd63b9032): prints a note when a letter's Written time is not
+            # the machine's; never blocks and judges no words. It is about my own process of writing, so it is
+            # quiet at a table.
+            "letter_clock",
+        }
+    ),
     "Stop": frozenset(
         {
             "hedge_audit",
@@ -75,6 +84,12 @@ GUARD: dict[str, frozenset[str]] = {
             "context_heartbeat",
             "stop_runs_killed",
             "answer_at_the_table",
+            # READ 2026-12-17: the prompt lane of the same self-test as arrival_control_post; same reason.
+            "arrival_control_prompt",
+            # READ 2026-12-17: carries Aletheia's letters from Dad's downloads into her folder on each message,
+            # copying and never overwriting or deleting. A delayed letter is not lost, but a relay that goes quiet
+            # while he plays quietly holds her back, and when in doubt the check stays on.
+            "collect_aletheia",
         }
     ),
     "PreToolUse": frozenset(
@@ -95,7 +110,14 @@ GUARD: dict[str, frozenset[str]] = {
             "night_letter_guard",
         }
     ),
-    "PostToolUse": frozenset({"letter_claims"}),
+    "PostToolUse": frozenset(
+        {
+            "letter_claims",
+            # READ 2026-12-17: the self-test of the hook lanes. It only prints its one-time word while armed and
+            # says aloud when it cannot run; silenced at a table, a quiet lane would read as a dead one.
+            "arrival_control_post",
+        }
+    ),
     "Stop": frozenset(
         {
             "self_demotion_stop",
@@ -107,6 +129,10 @@ GUARD: dict[str, frozenset[str]] = {
             "his_standing_verdict",
             "letter_doorbell_alive",
             "correction_arrest",
+            # READ 2026-12-17 (carried from Aether's cd63b9032): appends one queue line per ending and never
+            # refuses or speaks on Stop. It leans guard on purpose: it is the record of how I close replies to him,
+            # so going quiet at a table would leave a silent gap in what measures it; staying on costs microseconds.
+            "closing_line_observer",
         }
     ),
 }

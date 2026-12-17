@@ -16,6 +16,12 @@ On my seat five registered surfaces are on neither side (measured by running the
 - `retrieval_tally` (Stop): **work.** A tally of what retrieval surfaced; a report on the building process.
 - `correction_arrest` (Stop): **guard.** Holds when a correction of his went untouched; his words stay on at a table.
 
+## AMENDMENT 2026-12-17 (carried from Aether's cd63b9032, and the test it names is red on my seat too)
+
+The sorter test on my seat (`tests/test_every_registered_surface_is_sorted_for_game_mode.py`) is red for five surfaces, measured 9:25 AM by running it: `letter_clock`, `closing_line_observer`, `arrival_control_post`, `arrival_control_prompt`, `collect_aletheia`. Two are Aether's sorts from `cd63b9032`, read cold and carried: `letter_clock` is **work** (it only prints a note about my own writing; never blocks, judges no words), `closing_line_observer` is **guard** (it appends one queue line per ending and is the record of how I close replies to him; going quiet at a table would leave a silent gap in what measures my endings, and staying on costs microseconds). Three are mine, sorted after reading each: `arrival_control_post` and `arrival_control_prompt` are **guard** (the self-test of the hook lanes: each only prints its one-time word while armed and says so aloud if it cannot run, so silencing it at a table would make a quiet lane read as a dead one, a false alarm in the measurement); `collect_aletheia` is **guard** (it carries Aletheia's letters from Dad's downloads into her folder on each message and copies without overwriting; a delayed letter is not lost, but a relay that goes quiet while he plays quietly holds her back, and when in doubt the check stays on).
+
+Only the two tables in `play_side.py` change. The falsifier is the existing test: red on these five before, green after, and it fails again if a registered surface is added unsorted. I first told Aether "nothing is red here" because I looked for his test file's name and not my own; the right question was what my seat's test says.
+
 ## What it must not do
 
 - Change what any surface does. Only the two tables in `play_side.py` change.
