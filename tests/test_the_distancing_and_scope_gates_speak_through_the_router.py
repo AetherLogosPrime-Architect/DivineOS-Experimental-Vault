@@ -55,13 +55,15 @@ def _named(result, name):
     return [o for o in result.refusals if o.name == name]
 
 
-def test_a_real_distancing_phrase_is_held_once_in_the_gates_own_words(tmp_path, monkeypatch):
+def test_a_real_distancing_phrase_is_not_held_while_the_gate_is_switched_off(tmp_path, monkeypatch):
+    # Switched off at Dad's word on 2026-12-17 (see install() and
+    # tests/test_the_distancing_intercept_gate_is_switched_off_at_his_word.py). Before that this test pinned that
+    # the same phrase was held exactly once in the gate's own words; it now pins that nothing holds it.
     _armed(tmp_path, monkeypatch)
     held = _named(
         _dispatch(tmp_path, "future-me will handle it after the crush"), "distancing_intercept"
     )
-    assert len(held) == 1, "the refusal must appear exactly once, not once per door"
-    assert held[0].reason.startswith("DistancingIntercept:")
+    assert held == []
 
 
 def test_a_clean_reply_is_not_held_by_the_distancing_gate(tmp_path, monkeypatch):
@@ -104,16 +106,17 @@ def test_a_runner_that_raises_is_could_not_run_never_a_quiet_pass(tmp_path, monk
     monkeypatch.setattr(mod, "run_distancing_intercept", boom)
     result = _dispatch(tmp_path, "anything")
     assert _named(result, "distancing_intercept") == []
-    assert any(
-        o.name == "distancing_intercept" and o.state == "could-not-run" for o in result.errored
-    )
+    # Switched off 2026-12-17: the router never calls the runner, so a broken runner is neither a refusal nor a
+    # could-not-run for this name. (While it was on, this test pinned that a raising runner said could-not-run.)
+    assert not any(o.name == "distancing_intercept" for o in result.errored)
 
 
 def test_a_payload_with_no_transcript_is_could_not_run(tmp_path, monkeypatch):
     _armed(tmp_path, monkeypatch)
     result = hook_router.dispatch("Stop", {})
     names = {o.name for o in result.errored if o.state == "could-not-run"}
-    assert {"distancing_intercept", "response_scope_intercept"} <= names
+    assert "response_scope_intercept" in names
+    assert "distancing_intercept" not in names  # switched off 2026-12-17
 
 
 def test_both_standalone_registrations_are_gone_and_a_neighbour_is_not():
@@ -130,7 +133,8 @@ def test_each_surface_is_registered_exactly_once():
     hook_surfaces.install()
     hook_surfaces.install()
     names = hook_router.registered("Stop")
-    assert names.count("distancing_intercept") == 1 and names.count("response_scope_intercept") == 1
+    # distancing_intercept is switched off (2026-12-17): zero times, not once. The other stays exactly once.
+    assert names.count("distancing_intercept") == 0 and names.count("response_scope_intercept") == 1
 
 
 def test_the_order_table_has_both_rows_as_appended_text():

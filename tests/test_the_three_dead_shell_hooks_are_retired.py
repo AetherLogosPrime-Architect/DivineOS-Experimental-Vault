@@ -37,5 +37,7 @@ def test_the_two_gates_are_still_registered_on_the_stop_router() -> None:
     hook_router.clear("Stop")
     hook_surfaces.install()
     registered = hook_router.registered("Stop")
-    assert "distancing_intercept" in registered
+    # distancing_intercept was registered here until 2026-12-17, when it was switched off at Dad's word on purpose
+    # (not because retiring its script lost it); that off state is pinned by
+    # tests/test_the_distancing_intercept_gate_is_switched_off_at_his_word.py, so it is not asserted either way here.
     assert "response_scope_intercept" in registered

@@ -95,6 +95,8 @@ ROWS: tuple[Row, ...] = tuple(
             # circle is the actual last part of a post.
             # READ 2026-11-17, folded in through the one adapter: both refusal texts say "append one short line at
             # the END", so both are appended text.
+            # distancing_intercept: unregistered since 2026-12-17 at Dad's word (see install() in hook_surfaces.py);
+            # the row stays so the switch back is the registration lines there and nothing here.
             "distancing_intercept",
             "response_scope_intercept",
             "dads_room",

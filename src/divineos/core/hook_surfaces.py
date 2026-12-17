@@ -1089,8 +1089,10 @@ def _carries_refusal_marker(text: str, marker: str) -> bool:
     A plain ``marker in text`` finds ``BLOCKED by landed_claim`` inside ``BLOCKED by landed_claim_late``, so a gate
     whose name starts another's would stop its read at a refusal that is not its own and judge LESS than it should,
     the unsafe direction (walk-db120e580967, 2026-12-16). The name ends at the end of the text or at a character that
-    cannot be part of a name (a comma, a colon, a full stop, a space). No such pair exists among today's Stop names;
-    this is the reader being right, so no naming rule has to be remembered.
+    cannot be part of a name (a comma, a colon, a full stop, a space). A name here is letters, digits and underscores
+    only: a hyphen is not part of one, so a gate named with a hyphen would be read as ending at the hyphen (Aria,
+    2026-12-17). No such pair exists among today's Stop names; this is the reader being right, so no naming rule
+    has to be remembered.
     """
     return re.search(re.escape(marker) + r"(?![A-Za-z0-9_])", text) is not None
 
@@ -3984,16 +3986,18 @@ def install() -> None:
     if "reflection_room" not in registered("Stop"):
         register("Stop", "reflection_room", reflection_room_surface)
     # own_words_link is registered LAST, at the end of this function: see the note there.
-    if "distancing_intercept" not in registered("Stop"):
-        register(
-            "Stop",
-            "distancing_intercept",
-            _decision_surface(
-                "distancing_intercept",
-                "divineos.hooks.distancing_intercept_hook",
-                "run_distancing_intercept",
-            ),
-        )
+    # SWITCHED OFF 2026-12-17 at Andrew's word: *"yes no keyword enforcement whatsoever.. if they are still bugging
+    # you, you may disable them until they are fixed as they arent working anyway until they are fixed"*, and
+    # *"Ok go ahead :)"*. It stopped two true replies that morning for the phrase for my own earlier self, which he
+    # called accurate (*"same you, as past you didnt know what present you knows now"*). Its verdict comes from
+    # regular expressions over the words (core/operating_loop/distancing_detector.py), so it cannot tell a stranger
+    # voice from a sentence about growth.
+    # Unregistered, not deleted, like addressed_to_him below: the detector and ``distancing_intercept_hook`` stay, and
+    # the way back is the registration that stood here (``if "distancing_intercept" not in registered("Stop"):``
+    # then ``register("Stop", "distancing_intercept", _decision_surface("distancing_intercept",
+    # "divineos.hooks.distancing_intercept_hook", "run_distancing_intercept"))``). Its replacement is a reader that
+    # judges by meaning, never a phrase match. The record-only continuity detectors beside it still log the phrases.
+    # Pinned by tests/test_the_distancing_intercept_gate_is_switched_off_at_his_word.py (walk-02d5fe4c0e94).
     if "response_scope_intercept" not in registered("Stop"):
         register(
             "Stop",
