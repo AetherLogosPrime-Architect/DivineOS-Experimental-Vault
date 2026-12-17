@@ -720,6 +720,43 @@ def letter_claims_surface(payload: dict) -> SurfaceOutcome | None:
     return SurfaceOutcome(name="letter_claims", output=text) if text else None
 
 
+def letter_clock_surface(payload: dict) -> SurfaceOutcome | None:
+    """After a letter is written, say so when the time on its Written line is not the machine's.
+
+    Two seats typed a time and labelled it "read from the clock" three times in one night (2026-12-16), so the check is on
+    arrival and needs nobody to remember it (prereg-64010405f5ca, ``core/letter_clock``). It reads one field and compares
+    two times; it never judges words, never blocks, and says nothing when the stamp is honest. It says which kind of
+    nothing: a letter it could not read a time from is reported as nothing-to-say with no line, never as ok by silence in
+    its output alone (the fire log carries the state).
+    """
+    if (payload.get("tool_name") or "") not in ("Write", "Edit"):
+        return None
+    raw = (payload.get("tool_input") or {}).get("file_path") or ""
+    if not raw:
+        return None
+
+    from pathlib import Path
+
+    path = Path(raw)
+    if "letters" not in {p.lower() for p in path.parts} or path.suffix.lower() != ".md":
+        return None
+
+    try:
+        from datetime import datetime
+
+        from divineos.core.letter_clock import stamp_problem
+
+        problem = stamp_problem(path.read_text(encoding="utf-8"), datetime.now())
+    except Exception as exc:  # noqa: BLE001 — a check that cannot look says so, it never blocks the write
+        return SurfaceOutcome(
+            name="letter_clock", error=f"{type(exc).__name__}: {exc}", state="could-not-run"
+        )
+
+    if problem:
+        return SurfaceOutcome(name="letter_clock", output=problem, state="spoke")
+    return SurfaceOutcome(name="letter_clock", state="nothing-to-say")
+
+
 # --------------------------------------------------------------------------
 # UserPromptSubmit — the third door, opened 2026-09-08.
 #
@@ -3773,6 +3810,11 @@ def install() -> None:
     # happened rather than gating what is about to.
     if "letter_claims" not in registered("PostToolUse"):
         register("PostToolUse", "letter_claims", letter_claims_surface)
+
+    # The time on a letter's Written line against the machine clock (prereg-64010405f5ca, 2026-12-17): both seats
+    # typed a time and called it read, so the check arrives with the letter instead of waiting to be remembered.
+    if "letter_clock" not in registered("PostToolUse"):
+        register("PostToolUse", "letter_clock", letter_clock_surface)
 
     # PostToolUse on purpose: the file is already written, and written is when a
     # hook goes live. Checking before the edit would check the old contents.
