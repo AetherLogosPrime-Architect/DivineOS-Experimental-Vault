@@ -85,6 +85,11 @@ GUARD: dict[str, frozenset[str]] = {
             "correction_marker",
             "context_heartbeat",
             "stop_runs_killed",
+            # READ 2026-12-17 (mine, built 12-14, wrongly left unsorted and wrongly disowned this morning):
+            # the arrival control prints a one-time word per lane only while a control is pending, and proves a
+            # line on that lane reaches me. Silenced at a table, a quiet lane would read as a dead one, so it
+            # stays on (Aria sorted both GUARD on her seat the same way, 1ac108ec0).
+            "arrival_control_prompt",
         }
     ),
     "PreToolUse": frozenset(
@@ -109,7 +114,9 @@ GUARD: dict[str, frozenset[str]] = {
             "night_letter_guard",
         }
     ),
-    "PostToolUse": frozenset({"letter_claims"}),
+    # arrival_control_post is the PostToolUse lane of the same control, sorted for the same reason as
+    # arrival_control_prompt above (READ 2026-12-17).
+    "PostToolUse": frozenset({"letter_claims", "arrival_control_post"}),
     "Stop": frozenset(
         {
             "self_demotion_stop",
