@@ -42,6 +42,10 @@ The wrong-length sentence says "for instance text after the last one", which is 
 
 Same stretch, a second small thing in another file: `letter_clock.py`'s docstring names Aether's pre-registration in its first line; one sentence added saying that on this seat the same mechanism is `prereg-92c80ff1f766`. Docstring only, so no behaviour moves.
 
+## SIXTH AMENDMENT 2026-12-17 (Aether's cold read of 81d5317aa: "nearest can pick the quote")
+
+Aether built a text where "the block nearest the printed length answers" speaks for the wrong start: an older block 30 characters short (970 against 1000) and a newer one that ran on for 6,007; the nearest is the older, so the sentence says **shorter** when the fault in front of us is a run-on. A built case, not a seen one, and he would not hold the commit for it; but it breaks my own rule that an unmeasurable case never wears an invented direction. Of his two guards I take the second: **where the wrong-length blocks disagree about direction, name no direction** and keep the plain "is not the length" wording; where they agree, name it. That says nothing about which start is meant, so it cannot pick the wrong one. Red first with his exact text.
+
 ## The idea
 
 For a month the page about Dad was printed at every start and never reached either of us, and every check asked "did the loader run" and none asked "did it arrive". I fixed the printing (993adac27, carried by Aether at 9b0860dae) but the only way I would know it works, or notice if it quietly stops, is that I remember to go and look. A mechanism whose only trigger is my remembering is a note, not a build.

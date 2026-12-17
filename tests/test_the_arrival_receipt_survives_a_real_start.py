@@ -389,6 +389,31 @@ def test_the_direction_is_given_only_where_the_block_is_the_wrong_length():
     assert ar._length_direction(shorter, line, len(printed) + 50) == "shorter"
 
 
+def test_blocks_that_disagree_about_direction_name_no_direction():
+    """Aether's cold read of 81d5317aa: an older block 30 characters short of the page (970 against 1000) and a
+    newer one that ran on for thousands. 'The nearest answers' picked the older one and said shorter, when the
+    fault in front of us was the run-on. Where the wrong blocks lie on both sides, no side is named."""
+    line = "[goal] new stretch: goals set before now no longer count"
+    printed = line + "\n" + "x" * (1000 - len(line) - 1)
+    assert len(printed) == 1000
+    marker = "SessionStart:compact hook success: "
+    older = marker + printed[:970]
+    newer = marker + printed + "y" * 5000
+    text = older + "\n\n" + newer
+    assert ar._block_status(text, line, 1000) == ar._WRONG_LENGTH
+    assert ar._length_direction(text, line, 1000) is None
+
+
+def test_blocks_that_agree_about_direction_still_name_it():
+    line = "[goal] new stretch: goals set before now no longer count"
+    printed = line + "\n" + "x" * (1000 - len(line) - 1)
+    marker = "SessionStart:compact hook success: "
+    text = marker + printed + "y" * 300 + "\n\n" + marker + printed + "z" * 6000
+    assert ar._length_direction(text, line, 1000) == "longer"
+    short_text = marker + printed[:600] + "\n\n" + marker + printed[:200]
+    assert ar._length_direction(short_text, line, 1000) == "shorter"
+
+
 def test_a_request_with_no_hook_line_behind_any_marker_still_says_blind_reader(tmp_path, settings):
     """The older sentence is still the right one when no hook's line is behind a marker at all."""
     got = _run(

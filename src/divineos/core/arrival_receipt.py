@@ -226,17 +226,19 @@ def _length_direction(text: str, line: str, length: int) -> str | None:
     """``"longer"`` or ``"shorter"`` when the block is the wrong length, measured; ``None`` otherwise.
 
     Nothing when a whole block exists or when no marker is followed by ``line``: an unmeasurable case never
-    wears an invented direction. With several wrong-length blocks, the one nearest the printed length answers.
+    wears an invented direction. With several wrong-length blocks it answers only when they all lie on the same
+    side; where they disagree it says nothing, because the text cannot show which start a block belongs to and
+    naming the nearest one's side could speak for the wrong start (Aether's cold read of 81d5317aa: an older block
+    970 against 1000, a newer one 6,007, and "nearest" said shorter about a run-on).
     Longer means something sits after the hook's own text (text after the last block, or a block that ran into
     the next); shorter means a trimmed block or a quote. The sentence says which and leaves the cause to the reader."""
-    nearest: tuple[int, str] | None = None
+    sides: set[str] = set()
     for block_length in _block_lengths(text, line):
         gap = block_length - length
         if abs(gap) <= _LENGTH_SLACK:
             return None
-        if nearest is None or abs(gap) < nearest[0]:
-            nearest = (abs(gap), "longer" if gap > 0 else "shorter")
-    return nearest[1] if nearest else None
+        sides.add("longer" if gap > 0 else "shorter")
+    return sides.pop() if len(sides) == 1 else None
 
 
 def _no_start(path: str | Path, why: str) -> Receipt:
