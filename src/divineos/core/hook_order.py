@@ -122,6 +122,10 @@ ROWS: tuple[Row, ...] = tuple(
             # prints a line about a recent stash. Neither can hold a reply.
             "continuity_frame_detector",
             "parked_work",
+            # READ 2026-12-17 in hook_surfaces.closing_line_observer_surface: it appends one line to a queue
+            # and returns nothing-to-say or could-not-run, never refused= or output=, so it cannot hold a
+            # reply. It was registered (and put in RUN_FIRST) with no row; the completeness test caught it.
+            "closing_line_observer",
         ),
         50,
     )
