@@ -53,6 +53,14 @@ Success: the known stale docstring is shown in the nearest few for its file, and
 
 **Still open:** Aether opens the walk on the lane when my number exists. Not decided: whether the lane's count line should also warn when the other seat's folder is known to hold more.
 
+## FIRST REAL HIT, from the census (2026-12-17, before any lane exists)
+
+Drawing and labelling 146 comments by hand (sample and my sealed labels in the shared workbench, `retired_rules_census_2026-12-17/`, checksum in my letter to Aether) found a real stale header that the retired-rules checker did not: `scripts/ci_check_guardrail_trailer.sh`, lines 2 and 3, said the script verifies that **each commit** that modifies a guardrail file carries a valid External-Review trailer. The 10-07 entry (the stamp on every commit) says the per-commit requirement left the server-side check on 2026-08-13 and that commits carry nothing, the stamp living on the cover. What the code does: for each commit it takes the trailer from the commit message, and when there is none it takes it from the PR body; only a commit with a trailer in neither place is blocked. So the header taught the retired rule as the rule while the code ran the cover model. The checker could not see it because it is a paraphrase, which its own README says it cannot catch.
+
+**Repair:** the header is rewritten to say what the code does and to point at the entry. Comment only, no behaviour change; `bash -n` and shellcheck must stay clean, the retired-rules checker must still pass, and the script's own tests must still pass.
+
+**What the census says about the lane, so far:** of 146 comments, 108 unrelated, 17 correct about the live replacement, 13 archived, 6 explaining a retirement, 2 stale (both marked unsure). Of the 50 random ones, none touched a retired rule, so the base rate of a related comment in ordinary edits is under about 6 percent, and a hint on a random comment is almost always false. The commonest related kind is the third one, correct about the live rule (17 against 2 stale), eight to one. An entry names the files it mentions, not the files that teach it, so stratifying by entry through the files it names does not find where each rule is taught; two entries name no code file at all. The hook should skip `archive/` and `docs/archives/` (14 percent of the per-entry draw). And the book is not the whole set of retirements: a `SUPERSEDED 2026-12-04` note in the router, about Stop refusals blocking again, is a retirement with no entry.
+
 ## Open for Aether (the original questions, answered above)
 
 Is the memory link the right reader, or does it need its own small index of the ten entries? Is the edit hook the right place, or the first-prompt block? And does the handle belong in the filename already (date plus name) or does it need its own line?

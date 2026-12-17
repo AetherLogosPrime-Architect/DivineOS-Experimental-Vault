@@ -1,6 +1,12 @@
 #!/bin/bash
-# Server-side multi-party-review gate: verify each commit that modifies
-# a guardrail file in a PR range carries a valid External-Review trailer.
+# Server-side multi-party-review gate: for each commit in a PR range that
+# modifies a file needing review, find a valid External-Review trailer in the
+# commit message OR, when the commit carries none, in the PR body (the cover).
+# Commits need carry nothing: a branch of unstamped commits under a stamped PR
+# body clears this gate, and only a commit with a trailer in neither place is
+# blocked. The per-commit requirement came off this check on 2026-08-13 and the
+# model was retired 2026-10-07; see
+# docs/retired_rules/2026-10-07_the_stamp_on_every_commit_model.md.
 #
 # Trailer formats accepted:
 #
