@@ -96,10 +96,8 @@ class TestRealRoster:
         only a fresh heartbeat is OK. Exactly at the limit is still fresh."""
         import os
 
-        from divineos.core.dashboard_checks import (
-            DOORBELL_STALE_SECONDS,
-            letter_doorbell_listening,
-        )
+        from divineos.core.dashboard_checks import letter_doorbell_listening
+        from divineos.core.doorbell_alive import STALE_SECONDS as DOORBELL_STALE_SECONDS
 
         beat = tmp_path / ".aether_doorbell_alive"
         assert letter_doorbell_listening(beat, now=1000.0).state == PROBLEM  # missing

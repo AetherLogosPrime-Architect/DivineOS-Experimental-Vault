@@ -111,9 +111,6 @@ def letter_queue() -> CheckResult:
     )
 
 
-DOORBELL_STALE_SECONDS = 60  # the same limit letter_doorbell_alive_stop.py holds a reply on
-
-
 def letter_doorbell_listening(beat: Path | None = None, now: float | None = None) -> CheckResult:
     """Whether my letter doorbell is listening, read from its heartbeat.
 
@@ -134,11 +131,15 @@ def letter_doorbell_listening(beat: Path | None = None, now: float | None = None
         age = now - beat.stat().st_mtime
     except OSError:
         return CheckResult("letters.doorbell", PROBLEM, f"no heartbeat at {beat} - {remedy}")
-    if age > DOORBELL_STALE_SECONDS:
+    # The Stop guard's own limit, read when this runs: one definition, so the two cannot drift.
+    from divineos.core import doorbell_alive
+
+    limit = doorbell_alive.STALE_SECONDS
+    if age > limit:
         return CheckResult(
             "letters.doorbell",
             PROBLEM,
-            f"heartbeat {int(age)}s old (limit {DOORBELL_STALE_SECONDS}s) - {remedy}",
+            f"heartbeat {int(age)}s old (limit {limit}s) - {remedy}",
         )
     return CheckResult("letters.doorbell", OK, f"listening, heartbeat {int(age)}s old")
 
