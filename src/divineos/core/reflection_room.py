@@ -243,6 +243,30 @@ def group_one_word_variants(stumbles: list[Stumble]) -> list[Stumble]:
     return merged
 
 
+#: Exit codes a read closed on purpose leaves behind. 141 is a process killed by a closed pipe (SIGPIPE); 120 is what
+#: Python returns when flushing its output at exit fails because the reader already left. Carried 2026-12-17 from
+#: Aether's 3756af748: in his session 85 results opened with one of them and every one was a command piped into head
+#: or tail that did its job. The house already chose this reading: the pipefail rewrite's own draft says a reader that
+#: closes early "can now report exit 141, although its output is fine".
+_CLOSED_PIPE_CODES = frozenset({"141", "120"})
+
+
+def _is_a_closed_pipe(text: str) -> bool:
+    """True when a tool error is only a pipe closed on purpose: one of the two pipe-close exit codes and no traceback.
+
+    A fact about the exit code and about the output, not a phrase list. A real Python crash that also exits 120
+    keeps its traceback and is still counted. Known limit, named by the walk's Breaker: a command that really
+    failed and was then cut off by the closed pipe (a test run into head) exits 141 with its failures past the cut,
+    and is skipped here; a head-cut read was never a verdict, and on this seat the edit-time test hook reports a
+    failing run on its own."""
+    m = re.match(r"\s*Exit code (\d+)", text)
+    return (
+        m is not None
+        and m.group(1) in _CLOSED_PIPE_CODES
+        and "Traceback (most recent call last)" not in text
+    )
+
+
 _TEST_FILE_RE = re.compile(r"tests[\\/][\w./\\-]+?\.py")
 
 
@@ -319,6 +343,8 @@ def this_turn(records: list[dict]) -> tuple[bool, list[Stumble], str]:
                         t = _text(c.get("content"))
                         if re.fullmatch(r"\s*Exit code 1\s*", t):
                             continue  # a probe answering no (grep, cmp): 6 of ~900 on 2026-09-26
+                        if _is_a_closed_pipe(t):
+                            continue  # a read closed on purpose (head or tail): not a failure
                         k = _key(t)
                         counts[k] = counts.get(k, 0) + 1
                         examples.setdefault(k, t.strip().splitlines()[0][:160] if t.strip() else "")

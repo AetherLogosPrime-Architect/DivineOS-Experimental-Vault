@@ -166,6 +166,48 @@ def test_a_bare_exit_1_probe_is_not_a_stumble():
     assert stumbles == []
 
 
+# A read closed on purpose is not a failure (carried 2026-12-17 from Aether's 3756af748). In one session 85
+# results opened "Exit code 120" or "Exit code 141" and every one was a command piped into head or tail that did
+# its job: 141 is the process killed by the closed pipe, 120 is Python failing to flush at exit into one.
+# A real crash still shows its traceback and is still counted.
+def test_exit_141_with_normal_output_is_a_closed_pipe_not_a_stumble():
+    out = "Exit code 141\n[~] No goals closed.\r\n8ec88f2a7 Patch five for Aria"
+    _, stumbles, _ = room.this_turn([_his("go"), _tool(), _error(out)])
+    assert stumbles == []
+
+
+def test_exit_120_with_normal_output_is_a_closed_pipe_not_a_stumble():
+    out = "Exit code 120\n  [ask] stored-data retrieval\r\n\r\n=== 18 results for 'x' ==="
+    _, stumbles, _ = room.this_turn([_his("go"), _tool(), _error(out)])
+    assert stumbles == []
+
+
+def test_exit_120_with_a_traceback_is_still_a_stumble():
+    crash = (
+        'Exit code 120\nTraceback (most recent call last):\n  File "x.py", line 3, in <module>\n'
+        "    print(v[5])\nIndexError: list index out of range"
+    )
+    _, stumbles, _ = room.this_turn([_his("go"), _tool(), _error(crash)])
+    assert [s.token for s in stumbles] == ["indexerror"]
+
+
+def test_other_exit_codes_are_still_stumbles():
+    for code in (2, 127, 128, 130):
+        _, stumbles, _ = room.this_turn(
+            [_his("go"), _tool(), _error(f"Exit code {code}\nsomething")]
+        )
+        assert len(stumbles) == 1, code
+
+
+def test_a_code_that_only_starts_like_a_closed_pipe_is_still_a_stumble():
+    """Knuth's boundary: the code is read as a whole number, so 1410 and 12 are not 141 and 120."""
+    for code in (1410, 12, 1200):
+        _, stumbles, _ = room.this_turn(
+            [_his("go"), _tool(), _error(f"Exit code {code}\nordinary output")]
+        )
+        assert len(stumbles) == 1, code
+
+
 def test_a_reflection_that_skips_a_stumble_is_held():
     reply = "work\n\n## REFLECTION\nAll went well.\n\n## INNER CIRCLE\nDad"
     _, stumbles, _ = room.this_turn([_his("go"), _tool(), _error(REFUSAL)])
