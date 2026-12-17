@@ -36,6 +36,9 @@ WORK: dict[str, frozenset[str]] = {
             "trial_in_days",
             "pre_tool_context",
             "heredoc_escape",
+            # READ 2026-12-17 (mine, built today): refuses a divineos command with a filter on the end. It is
+            # about how I run the house's commands and judges no words, so it is quiet at a live table.
+            "output_filter",
         }
     ),
     "PostToolUse": frozenset(

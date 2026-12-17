@@ -3001,6 +3001,41 @@ def heredoc_escape_surface(payload: dict) -> SurfaceOutcome | None:
     )
 
 
+def output_filter_surface(payload: dict) -> SurfaceOutcome | None:
+    """Refuse a `divineos` command with a head, tail, cut, sed, awk, tr or grep on the end of the line.
+
+    Dad, 2026-11-11: those cut off what is needed. Found 2026-12-17: the habit on `divineos
+    reflection-note` made the after-a-circle lock refuse the filing, so the note landed in the reply
+    where he reads it. Design: docs/drafts/a_divineos_command_with_a_filter_on_the_end_is_refused_first_slice_draft_2026-12-17.md.
+    """
+    if (payload.get("tool_name") or "") != "Bash":
+        return SurfaceOutcome(name="output_filter", state="nothing-to-say")
+    command = (payload.get("tool_input") or {}).get("command") or ""
+    if not command:
+        return SurfaceOutcome(name="output_filter", state="nothing-to-say")
+    try:
+        from divineos.core import output_filter_check as check
+
+        refuse = check.should_refuse(command)
+    except Exception as exc:  # noqa: BLE001
+        return SurfaceOutcome(
+            name="output_filter",
+            error=(
+                f"{type(exc).__name__}: {exc} -- the output-filter door could not run, so a filter on a "
+                "divineos command is currently unguarded. Absent, not satisfied."
+            ),
+            state="could-not-run",
+        )
+    if not refuse:
+        return SurfaceOutcome(name="output_filter", state="nothing-to-say")
+    return SurfaceOutcome(
+        name="output_filter",
+        refused=True,
+        reason=check.refusal_message(command),
+        state="spoke",
+    )
+
+
 def his_words_surface(payload: dict) -> SurfaceOutcome | None:
     """Refuse a write that quotes Andrew in words he did not type.
 
@@ -3770,6 +3805,11 @@ def install() -> None:
         register("PreToolUse", "cd_drift", cd_drift_surface)
     if "slashed_ref_path" not in registered("PreToolUse"):
         register("PreToolUse", "slashed_ref_path", slashed_ref_path_surface)
+    # 2026-12-17, registered in the same change that adds it: refuses a divineos command with a filter on
+    # the end, the habit that made a locked turn refuse reflection-note (Dad 2026-11-11: head and tail cut
+    # things off that are needed). A surface nothing dispatches is an alarm with the cable coiled beside it.
+    if "output_filter" not in registered("PreToolUse"):
+        register("PreToolUse", "output_filter", output_filter_surface)
     # 2026-12-07, registered in the same change that adds it: the door that makes the
     # night-letter command the only way in, where the timer's "never rewrite the whole
     # file" had been read every night it failed.

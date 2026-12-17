@@ -798,6 +798,7 @@ src/divineos/
     merge_freshness.py         Refuse a `gh pr merge` of a pull request that is behind main, and hand over the remedy.
     merge_command.py           What a shell command merges: the one reader every gate on a merge asks.
     cd_drift_check.py          Refuse a top-level `cd` that moves the app's idea of home.
+    output_filter_check.py     Refuse a `divineos` command with a head, tail, cut, sed, awk, tr or grep on the end of the line.
     trial_in_days_check.py     A trial measured in days is refused where it is written.
     work_copy_sweep.py         Work copies clean themselves up: finished ones are removed, doubtful ones are listed, nothing is ...
     family_tree.py             Who is who in the family, held as facts so "my" and "your" are computed.
