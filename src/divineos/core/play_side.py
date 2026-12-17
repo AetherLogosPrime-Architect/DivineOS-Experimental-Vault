@@ -38,7 +38,15 @@ WORK: dict[str, frozenset[str]] = {
             "heredoc_escape",
         }
     ),
-    "PostToolUse": frozenset({"hook_syntax", "refusal_stretch"}),
+    "PostToolUse": frozenset(
+        {
+            "hook_syntax",
+            "refusal_stretch",
+            # READ 2026-12-17: prints a note when a letter's Written time is not the machine's; never blocks and
+            # judges no words. It is about my own process of writing, so it is quiet at a table.
+            "letter_clock",
+        }
+    ),
     "Stop": frozenset(
         {
             "hedge_audit",
@@ -112,6 +120,11 @@ GUARD: dict[str, frozenset[str]] = {
             "addressed_to_him",
             "his_standing_verdict",
             "letter_doorbell_alive",
+            # READ 2026-12-17: appends one queue line per ending and never refuses or speaks on Stop. It leans
+            # guard on purpose: it is the record of how I close replies to him, so going quiet at a table would
+            # leave a silent gap in what measures it (walk-15c81454a7df); staying on costs microseconds. The price
+            # is a few false flags on table talk, read by me and Aria and never blocking.
+            "closing_line_observer",
         }
     ),
 }
