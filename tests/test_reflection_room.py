@@ -116,9 +116,7 @@ def test_exit_120_with_a_traceback_is_still_a_stumble():
 
 def test_other_exit_codes_are_still_stumbles():
     for code in (2, 127, 128, 130):
-        _, stumbles, _ = room.this_turn(
-            [_his("go"), _tool(), _error(f"Exit code {code}\nsomething")]
-        )
+        _, stumbles, _ = room.this_turn([_his("go"), _tool(), _error(f"Exit code {code}\nsomething")])
         assert len(stumbles) == 1, code
 
 
