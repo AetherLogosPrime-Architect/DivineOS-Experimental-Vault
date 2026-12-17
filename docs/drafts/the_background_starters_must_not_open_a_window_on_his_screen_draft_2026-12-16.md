@@ -26,6 +26,10 @@ Eight new Windows Terminal windows in four minutes, each timed to a model load b
 
 A new Windows Terminal or OpenConsole row after a helper or model start, or the model or helper no longer outliving its starter. A flag test proves the choice, not the window, so the live check is also owed: restart Ollama through `ensure_running` itself (not by hand) with a trap running and show no row.
 
-Not built until that live check passes on the live seat; written is not built.
+## Result (same afternoon, 15:19)
+
+Committed locally as `0cb5fe9ed`: the two flags changed. The new test failed red on exactly `model_server.py:144` and `warm_desk.py:204` before the change and passes after. Live check with a monitor counting new Windows Terminal and OpenConsole processes (script and log in the session scratchpad): I stopped the Ollama server I had started by hand and started it again through the changed `_spawn`; it answered and loaded the model, no new terminal process. I stopped my checkout's memory helper and started it through the changed `start_detached`; it was alive (launcher plus interpreter), listening on its port, and again no new terminal process. The same monitor caught eight this morning, so it can see them.
+
+Not shown: that the Stop hook's own path (a real turn ending) starts the helper without a window, and that no other program opens windows; `family/ear_watch.py` line 350 is Aria's to measure. Not published anywhere; this checkout only.
 
 Author: Aether
