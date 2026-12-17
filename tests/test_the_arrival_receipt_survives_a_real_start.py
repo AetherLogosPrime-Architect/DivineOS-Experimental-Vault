@@ -330,6 +330,41 @@ def test_no_usable_control_is_never_an_absence(tmp_path, settings):
     assert got.kind == ar.COULD_NOT_TELL
 
 
+def test_text_after_the_last_block_says_so_and_not_blind_reader(tmp_path, settings):
+    """Aether (2026-12-17): failing closed is only safe if the line says WHY. Prose after the last block makes
+    that block the wrong length; the sentence must name the length, not claim no hook's line was sent."""
+    text = (
+        _block([CTRL[1], LOADER_OUT, CTRL[3], CTRL[4]])
+        + "\n\nsome text that follows the hook blocks"
+    )
+    got = _run(tmp_path, settings, _start(LOADER_OUT) + [_blob(text)])
+    assert got.kind == ar.COULD_NOT_TELL
+    assert "length" in got.reason, got.reason
+    assert "blind reader" not in got.reason, got.reason
+
+
+def test_a_request_with_no_hook_line_behind_any_marker_still_says_blind_reader(tmp_path, settings):
+    """The older sentence is still the right one when no hook's line is behind a marker at all."""
+    got = _run(
+        tmp_path,
+        settings,
+        _start(LOADER_OUT)
+        + [_blob("SessionStart:compact hook success: nothing useful here at all")],
+    )
+    assert got.kind == ar.COULD_NOT_TELL
+    assert "blind reader" in got.reason, got.reason
+
+
+def test_an_opener_behind_a_marker_of_the_wrong_length_says_so(tmp_path, settings):
+    """A marker followed by the page's opening line but nowhere near the page's length is a quote. The sentence
+    must not claim the opening line is absent from what was sent: it is there, it is just not the page."""
+    quote = f"SessionStart:compact hook success: {OPENER} (quoted)"
+    text = _block([CTRL[1], CTRL[3], CTRL[4]]) + "\n\n" + quote
+    got = _run(tmp_path, settings, _start(LOADER_OUT) + [_blob(text)])
+    assert got.kind != ar.ARRIVED
+    assert "length" in got.reason, got.reason
+
+
 def test_an_old_good_start_then_a_new_bad_one_says_missing(tmp_path, settings):
     records = (
         _start(LOADER_OUT, launched=0)

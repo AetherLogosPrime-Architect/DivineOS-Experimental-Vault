@@ -53,6 +53,7 @@ _SAME_LAUNCH_SECONDS = 5.0
 # +1, 0, -2 and +2 (a trailing newline, a CRLF), and the separator between blocks adds two; five is slack over
 # that on a small sample (thirteen blocks, all from compaction starts), not a derived constant.
 _LENGTH_SLACK = 5
+_WHOLE, _WRONG_LENGTH, _ABSENT = "whole", "wrong_length", "absent"
 _HISTORY = 5
 _MARKER = re.compile(r"SessionStart:[A-Za-z_]+ hook success")
 _BLOB = "api-request-blob"
@@ -189,6 +190,16 @@ def _block_present(text: str, line: str, length: int) -> bool:
     one and the loader at 9,021 against 9,023 on the other. A marker quoted in a summary is followed by prose, a
     hook's line quoted in prose has no marker in front of it, and a short quote of a long hook's opening line is
     nowhere near the length; none of those is a block, and nothing short of quoting the whole page passes."""
+    return _block_status(text, line, length) == _WHOLE
+
+
+def _block_status(text: str, line: str, length: int) -> str:
+    """Whether ``line`` is behind a marker, and if so whether that block is the right length.
+
+    Three answers, because the receipt has to say WHY it is quiet and not only that it is: ``_WHOLE`` (a real
+    block), ``_WRONG_LENGTH`` (the line is behind a marker but the block is not as long as the hook printed:
+    text after the last block, a trimmed block, or a short quote), ``_ABSENT`` (no marker is followed by it)."""
+    seen = _ABSENT
     markers = list(_MARKER.finditer(text))
     for i, marker in enumerate(markers):
         at = marker.end()
@@ -198,8 +209,9 @@ def _block_present(text: str, line: str, length: int) -> bool:
             continue
         end = markers[i + 1].start() if i + 1 < len(markers) else len(text)
         if abs((end - at) - length) <= _LENGTH_SLACK:
-            return True
-    return False
+            return _WHOLE
+        seen = _WRONG_LENGTH
+    return seen
 
 
 def _no_start(path: str | Path, why: str) -> Receipt:
@@ -235,17 +247,24 @@ def check(
     fallback_id = f"{hooks[0].get('timestamp', '')}:{label}"
 
     saw_marker_without_control = False
+    saw_wrong_length = False
     for blob in blobs:
         text = _flatten(blob.get("message"))
         if not _MARKER.search(text):
             continue
         # EVERY marked hook's block must be behind its own marker. Two quoted lines out of three, in a summary
         # that discusses the markers, are not a start, and calling them one would turn a bad day into a good one.
-        if not controls or not all(_block_present(text, c, n) for c, n in controls):
-            saw_marker_without_control = True
+        statuses = [_block_status(text, c, n) for c, n in controls]
+        if not controls or any(s != _WHOLE for s in statuses):
+            if _WRONG_LENGTH in statuses:
+                saw_wrong_length = True
+            else:
+                saw_marker_without_control = True
             continue
         return _verdict(loader, text, str(blob.get("hash") or fallback_id))
-    if saw_marker_without_control:
+    if saw_wrong_length:
+        reason = "a start hook's text is in what was sent but it is not the length that hook printed (for instance text after the last one), so the request is not shown to carry this start"
+    elif saw_marker_without_control:
         reason = "no line from the other start hooks is in what was sent, so a missing page cannot be told from a blind reader"
     else:
         reason = _NO_REQUEST_YET
@@ -262,17 +281,19 @@ def _verdict(loader: dict | None, text: str, start_id: str) -> Receipt:
     printed = str(loader.get("stdout") or "")
     opener = _first_line(printed, 80)
     marked = bool(loader.get("hookKinds"))
-    present = bool(opener) and _block_present(text, opener, len(printed.strip()))
+    status = _block_status(text, opener, len(printed.strip())) if opener else _ABSENT
+    present = status == _WHOLE
     if marked and present:
         return Receipt(
             ARRIVED, start_id, "marked as context and its opening line was in what was sent"
         )
     if marked:
-        return Receipt(
-            RECOGNISED_ONLY,
-            start_id,
-            "marked as context but its opening line is not in what was sent",
+        why = (
+            "marked as context and its opening line is in what was sent, but that text is not the length the page was, so it is not shown to be the page"
+            if status == _WRONG_LENGTH
+            else "marked as context but its opening line is not in what was sent"
         )
+        return Receipt(RECOGNISED_ONLY, start_id, why)
     if present:
         return Receipt(
             TEXT_ONLY,

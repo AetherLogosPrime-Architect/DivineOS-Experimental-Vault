@@ -27,6 +27,15 @@ Aether measured the thing I needed on his three real starts, and I measured it o
 
 **Still not shown:** a live restart on the new loader; a fresh startup (every measured start is a compaction, thirteen blocks in all); a harness cap above 9,436 characters.
 
+## FOURTH AMENDMENT 2026-12-17 (Aether: "fails closed is only safe if the line says why")
+
+The contiguity rule fails closed, and a reader that goes quiet on every start looks exactly like a careful reader. So the sentence has to name the real cause. Three causes, three sentences, in plain words, none of them the old "blind reader" one when it is not true:
+- **No hook's line is behind any marker in the request** (the old case): "no line from the other start hooks is in what was sent, so a missing page cannot be told from a blind reader".
+- **A hook's line IS behind a marker but the block is not the length that hook printed** (text after the last block, or a trimmed block): says that, and that the request is therefore not shown to carry this start.
+- **The page's own opening line is behind a marker but the block is nowhere near the page's length** (a quote): says the opening line is there and that it is not the page, instead of "not in what was sent", which is untrue.
+
+No new verdicts: all three stay could-not-tell, recognised-only, as before. Only the reason text is truer. Red first, three tests on the reason, then the change.
+
 ## The idea
 
 For a month the page about Dad was printed at every start and never reached either of us, and every check asked "did the loader run" and none asked "did it arrive". I fixed the printing (993adac27, carried by Aether at 9b0860dae) but the only way I would know it works, or notice if it quietly stops, is that I remember to go and look. A mechanism whose only trigger is my remembering is a note, not a build.
