@@ -8,8 +8,11 @@ each time, so this refuses it at the Bash call instead of relying on recall.
 
 A hand-run pytest is refused when it would collect the whole tests folder: no
 target at all, or ``tests`` / ``tests/`` as a target, unless ``-k`` narrows it
-or ``--collect-only`` means nothing runs. Named files and test ids pass. The
-push runs the suite inside git's own process and never passes through here.
+or ``--collect-only`` (or ``--version``, ``--help``) means nothing runs. Named files and test ids pass. A glob
+is expanded against the real folder, as the shell will, and narrows only when it reaches
+``_GLOB_NARROWS_UP_TO`` files or fewer and every one is a file (2026-12-17; names alone prove nothing, since
+tests/test_*.py names files and is all of them). The push runs the suite inside git's own process and never
+passes through here.
 
 Not covered, and said so: a script or ``python -c`` that calls pytest itself.
 
@@ -19,6 +22,7 @@ Walk: walk-2c6c581293b3.
 
 from __future__ import annotations
 
+import glob
 import re
 import shlex
 import subprocess
@@ -26,8 +30,16 @@ from pathlib import Path
 
 from divineos.core.command_parsing import split_shell_segments, strip_prefixes_raw
 
-# Nothing runs under these.
-_COLLECT_ONLY = {"--collect-only", "--co"}
+# Nothing runs under these: they collect without running, or print and exit. --version and --help were
+# refused as a bare run, twice, on Aether's seat (2026-12-17); a command that only asks what pytest is
+# cannot reach the suite.
+_COLLECT_ONLY = {"--collect-only", "--co", "--version", "-V", "--help", "-h"}
+
+# A glob target is expanded against the real folder, the way the shell will, and narrows only when it reaches
+# this many files or fewer. The whole suite is thousands of files, so fifty is a deliberate narrowing and
+# tests/test_*.py is not one: a glob names files and can still be all of them, so the line is how many it
+# reaches and not that it has a name in it (Yudkowsky's lens, walk-01b7fedc1bfc).
+_GLOB_NARROWS_UP_TO = 50
 # These narrow only by their expression (Aletheia added -m, 2026-10-03). Aria,
 # 2026-10-04: an empty one, or one that opens with "not", leaves the whole
 # folder selected, so the flag alone proves nothing.
@@ -127,6 +139,19 @@ _PIPE_INTO_INTERPRETER = re.compile(
 )
 
 
+def _glob_reaches_everything(path: str, cwd: Path) -> bool:
+    """Whether a glob target, expanded the way the shell will expand it, can reach the suite.
+
+    It narrows only when the expansion is between one and ``_GLOB_NARROWS_UP_TO`` entries and every one is a
+    FILE: a match that is a folder collects everything under it, and a pattern that matches nothing is one
+    this cannot place, so both still count as everything. Names alone prove nothing, which is why
+    tests/test_*.py stays refused: it names files and reaches all of them."""
+    matches = glob.glob(str(cwd / path))
+    if not matches or len(matches) > _GLOB_NARROWS_UP_TO:
+        return True
+    return not all(Path(m).is_file() for m in matches)
+
+
 def _points_at_everything(target: str, roots: tuple[Path, ...], cwd: Path | None) -> bool:
     """Where this target resolves, not how it is spelled (Aletheia, 2026-10-03).
 
@@ -137,8 +162,10 @@ def _points_at_everything(target: str, roots: tuple[Path, ...], cwd: Path | None
     followed.
     """
     path = target.split("::", 1)[0]
-    if cwd is None or any(c in path for c in "$`*?["):
+    if cwd is None or any(c in path for c in "$`"):
         return True
+    if any(c in path for c in "*?["):
+        return _glob_reaches_everything(path, cwd)
     resolved = (cwd / path).resolve()
     if any(resolved in (r, r / "tests") for r in roots):
         return True

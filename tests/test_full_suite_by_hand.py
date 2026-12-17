@@ -121,6 +121,11 @@ PASSED = [
     "python -c 'print(1)'",
     # An unmatched bracket must not make later commands refuse.
     "echo ) && pytest tests/test_a.py",
+    # These print and exit; no test runs (2026-12-17: refused as a bare run, twice, on Aether's seat).
+    "pytest --version",
+    "python -m pytest --version",
+    "pytest --help",
+    "python -m pytest -h",
 ]
 
 
@@ -151,6 +156,57 @@ def test_the_tests_folder_of_another_checkout_is_the_whole_suite_too(tmp_path):
 @pytest.mark.parametrize("cmd", PASSED)
 def test_named_files_narrowed_runs_and_other_commands_pass(cmd):
     assert decide(cmd) is None
+
+
+def _house_with_tests(tmp_path, names):
+    (tmp_path / "tests").mkdir()
+    for name in names:
+        (tmp_path / "tests" / name).write_text("", encoding="utf-8")
+    return tmp_path
+
+
+def test_a_glob_that_names_a_few_real_test_files_is_a_narrowed_run(tmp_path):
+    """2026-12-17: tests/test_letter_clock* was refused as the whole suite because the door could not place a
+    glob. The shell expands it against the real folder before pytest sees it, and so can the door."""
+    house = _house_with_tests(tmp_path, ["test_alpha_one.py", "test_alpha_two.py", "test_beta.py"])
+    assert decide("pytest tests/test_alpha* -q", repo=house) is None
+    assert decide("python -m pytest tests/test_alpha*.py tests/test_beta.py -q", repo=house) is None
+
+
+def test_a_glob_that_reaches_more_than_the_cap_is_still_the_suite(tmp_path):
+    """Yudkowsky's lens, walk-01b7fedc1bfc: tests/test_*.py names files and is the whole suite. The narrowing is
+    by how many files the expansion reaches, not by the glob having a name in it."""
+    import divineos.core.full_suite_by_hand as fs
+
+    names = [f"test_n{i:03d}.py" for i in range(fs._GLOB_NARROWS_UP_TO + 1)]
+    house = _house_with_tests(tmp_path, names)
+    assert decide("pytest tests/test_n*.py -q", repo=house)
+    # One file fewer than the cap narrows, so the cap is where the line is and not a refusal of every glob.
+    second = tmp_path / "second"
+    second.mkdir()
+    few = _house_with_tests(second, names[: fs._GLOB_NARROWS_UP_TO])
+    assert decide("pytest tests/test_n*.py -q", repo=few) is None
+
+
+def test_a_glob_that_matches_nothing_still_counts_as_everything(tmp_path):
+    """A pattern the door cannot place fails closed, as it always has."""
+    house = _house_with_tests(tmp_path, ["test_alpha.py"])
+    assert decide("pytest tests/test_nothing_here* -q", repo=house)
+
+
+def test_a_glob_that_matches_a_folder_collects_everything_under_it(tmp_path):
+    """A match that is a folder is every test inside it, so only a glob whose every match is a file narrows."""
+    house = _house_with_tests(tmp_path, ["test_alpha.py"])
+    (house / "tests" / "subsuite").mkdir()
+    assert decide("pytest tests/sub* -q", repo=house)
+    assert decide("pytest tests/test_alpha.py tests/sub* -q", repo=house)
+
+
+def test_a_glob_that_expands_to_the_tests_folder_or_the_house_is_the_suite(tmp_path):
+    house = _house_with_tests(tmp_path, ["test_alpha.py"])
+    assert decide("pytest test* -q", repo=house)
+    assert decide("pytest tes[t]s -q", repo=house)
+    assert decide("pytest ./* -q", repo=house)
 
 
 def test_the_refusal_hands_over_the_tests_for_what_changed(tmp_path, monkeypatch):
