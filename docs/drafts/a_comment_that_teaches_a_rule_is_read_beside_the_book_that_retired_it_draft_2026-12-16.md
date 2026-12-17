@@ -61,6 +61,17 @@ Drawing and labelling 146 comments by hand (sample and my sealed labels in the s
 
 **What the census says about the lane, so far:** of 146 comments, 108 unrelated, 17 correct about the live replacement, 13 archived, 6 explaining a retirement, 2 stale (both marked unsure). Of the 50 random ones, none touched a retired rule, so the base rate of a related comment in ordinary edits is under about 6 percent, and a hint on a random comment is almost always false. The commonest related kind is the third one, correct about the live rule (17 against 2 stale), eight to one. An entry names the files it mentions, not the files that teach it, so stratifying by entry through the files it names does not find where each rule is taught; two entries name no code file at all. The hook should skip `archive/` and `docs/archives/` (14 percent of the per-entry draw). And the book is not the whole set of retirements: a `SUPERSEDED 2026-12-04` note in the router, about Stop refusals blocking again, is a retirement with no entry.
 
+## MEASURES FIXED BEFORE ANY LANE RUN (2026-12-17, agreed with Aether in letters of 1:12 to 1:39 AM)
+
+Set now, in writing, so that no number below can be nudged to fit what the lane later does.
+
+1. **One question, not four labels.** Calibrate on stale against everything else. OTHER, LIVE, EXPLAINS and ARCHIVED are one class, "not a hint". Reason: on the twenty labelled blind by both of us we agreed on 16, and the disagreements were all inside the not-a-hint classes (LIVE against OTHER, and the book difference between our two folders). On the question that matters, stale or not, we agreed on all twenty.
+2. **The positive class is tiny, and a floor is not read from it.** Two stale candidates in 146 comments (one repaired, one with no second reader yet). So the floor is not set from the sample's positives.
+3. **Two replay numbers, kept apart and never summed.** (a) Recall on the 16 sites pinned in `scripts/retired_rules_baseline.txt`: these are sites the phrase checker already finds, because they contain the retired rule's own words, so a meaning reader finds them almost for free, and a high number here is not a result. (b) Recall on the paraphrase cases the phrase checker cannot see: S053 (repaired), the doorman docstring of 12-15, and the 09-07 / 09-29 pair, two or three. That is the number that says whether meaning sees what phrases do not. If it is two of three, we say two of three, and sixteen of sixteen is not printed beside it as a score.
+4. **A budget, then a floor.** The floor is the loosest value that keeps false hints on the labelled non-stale comments under one false line per twenty edits that touch a comment (Aether's suggested budget, fixed before looking), and we then report how many of the paraphrase positives that floor catches. If the budget and the positives cannot both be satisfied, **that is the finding: the lane is not ready.** No floor nudged until it fits.
+5. **The hook skips `archive/` and `docs/archives/`** (14 percent of the per-entry draw was archived code).
+6. **The lane reports its own count and newest entry date**, so a seat that is behind says so.
+
 ## Open for Aether (the original questions, answered above)
 
 Is the memory link the right reader, or does it need its own small index of the ten entries? Is the edit hook the right place, or the first-prompt block? And does the handle belong in the filename already (date plus name) or does it need its own line?
