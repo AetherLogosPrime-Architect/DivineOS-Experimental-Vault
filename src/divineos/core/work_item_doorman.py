@@ -1269,10 +1269,20 @@ def _his_asks_section(item_id: str) -> list[str]:
     # pointer carries the count and the age of the oldest, because unchanged in my frame is not resolved in his.
     # Only the full list can reach this point: an unreadable store and an empty one returned above, so neither is
     # ever hidden by the dedup.
+    oldest = max(a.days_open for a in owed)
+    # THE FLOOR THAT SURVIVES THE DEDUP: this line is passed as the residual, so the library's own pointer carries
+    # it. It used to be built after the call, and the pointer the call returned was thrown away, which left the
+    # constraint (tie this work to an ask) outside the mechanism that exists to keep it; the dedup contract test
+    # has failed on that since 2026-12-14.
+    floor = (
+        f"His open asks are still {len(owed)}, unchanged since I showed them in full; the oldest has been "
+        f"open {oldest:.0f} days. Tie this work to one: divineos work-item bind {item_id} --request <N> "
+        '--how "<one sentence>", or read them all: divineos asks'
+    )
     try:
         from divineos.core import context_dedup
 
-        shown_in_full, _ = context_dedup.should_emit(
+        shown_in_full, pointer = context_dedup.should_emit(
             "doorman_his_asks",
             "\n".join(lines),
             # The count of work tied to each ask is part of what counts as a change: a row going from none
@@ -1280,18 +1290,13 @@ def _his_asks_section(item_id: str) -> list[str]:
             semantic_key=[
                 [a.request_id, a.times_asked, _tied_count_text(a.request_id)] for a in owed
             ],
+            residual=floor,
         )
     except Exception:  # noqa: BLE001 - a broken dedup must show the list in full, never hide it
-        shown_in_full = True
+        shown_in_full, pointer = True, None
     if shown_in_full:
         return lines
-    oldest = max(a.days_open for a in owed)
-    return [
-        "",
-        f"His open asks are still {len(owed)}, unchanged since I showed them in full; the oldest has been "
-        f"open {oldest:.0f} days. Tie this work to one: divineos work-item bind {item_id} --request <N> "
-        '--how "<one sentence>", or read them all: divineos asks',
-    ]
+    return ["", pointer or floor]
 
 
 def _refusal_text(
