@@ -343,6 +343,52 @@ def test_text_after_the_last_block_says_so_and_not_blind_reader(tmp_path, settin
     assert "blind reader" not in got.reason, got.reason
 
 
+def test_text_after_the_last_block_says_the_block_is_longer(tmp_path, settings):
+    """Aether (2026-12-17, on 7b81c4578): 'for instance' is a guess about the cause when the receipt holds the
+    number. A block that runs past what the hook printed is LONGER, and the sentence says so."""
+    text = (
+        _block([CTRL[1], LOADER_OUT, CTRL[3], CTRL[4]])
+        + "\n\nsome text that follows the hook blocks"
+    )
+    got = _run(tmp_path, settings, _start(LOADER_OUT) + [_blob(text)])
+    assert "longer" in got.reason, got.reason
+    assert "for instance" not in got.reason, got.reason
+
+
+def test_a_trimmed_block_says_the_block_is_shorter(tmp_path, settings):
+    """The other direction: a hook printed a long block and the request carries only its opening part."""
+    long_three = CTRL[3] + "\n" + "x" * 200
+    records = [
+        _hook(1, CTRL[1], 0),
+        _hook(2, LOADER_OUT, 0),
+        _hook(3, long_three, 0),
+        _hook(4, CTRL[4], 0),
+        _blob(_block([CTRL[1], LOADER_OUT, CTRL[3], CTRL[4]])),
+    ]
+    got = _run(tmp_path, settings, records)
+    assert got.kind == ar.COULD_NOT_TELL, got.reason
+    assert "shorter" in got.reason, got.reason
+    assert "for instance" not in got.reason, got.reason
+
+
+def test_the_direction_is_given_only_where_the_block_is_the_wrong_length():
+    """The status and the direction come from one comparison and cannot disagree: a whole or absent block has
+    no direction, a wrong-length block always has one."""
+    line = "[goal] new stretch: goals set before now no longer count"
+    printed = line + "\nrest"
+    marker = "SessionStart:compact hook success: "
+    whole = marker + printed
+    assert ar._block_status(whole, line, len(printed)) == ar._WHOLE
+    assert ar._length_direction(whole, line, len(printed)) is None
+    assert ar._length_direction("no marker here at all", line, len(printed)) is None
+    longer = whole + "\n\ntrailing text that is not part of the hook"
+    assert ar._block_status(longer, line, len(printed)) == ar._WRONG_LENGTH
+    assert ar._length_direction(longer, line, len(printed)) == "longer"
+    shorter = marker + line
+    assert ar._block_status(shorter, line, len(printed) + 50) == ar._WRONG_LENGTH
+    assert ar._length_direction(shorter, line, len(printed) + 50) == "shorter"
+
+
 def test_a_request_with_no_hook_line_behind_any_marker_still_says_blind_reader(tmp_path, settings):
     """The older sentence is still the right one when no hook's line is behind a marker at all."""
     got = _run(

@@ -200,6 +200,17 @@ def _block_status(text: str, line: str, length: int) -> str:
     block), ``_WRONG_LENGTH`` (the line is behind a marker but the block is not as long as the hook printed:
     text after the last block, a trimmed block, or a short quote), ``_ABSENT`` (no marker is followed by it)."""
     seen = _ABSENT
+    for block_length in _block_lengths(text, line):
+        if abs(block_length - length) <= _LENGTH_SLACK:
+            return _WHOLE
+        seen = _WRONG_LENGTH
+    return seen
+
+
+def _block_lengths(text: str, line: str):
+    """The length of every block whose marker is immediately followed by ``line``, as the request carries it.
+
+    The one place a block is measured, so the status and the direction below cannot disagree about it."""
     markers = list(_MARKER.finditer(text))
     for i, marker in enumerate(markers):
         at = marker.end()
@@ -208,10 +219,24 @@ def _block_status(text: str, line: str, length: int) -> str:
         if not text.startswith(line, at):
             continue
         end = markers[i + 1].start() if i + 1 < len(markers) else len(text)
-        if abs((end - at) - length) <= _LENGTH_SLACK:
-            return _WHOLE
-        seen = _WRONG_LENGTH
-    return seen
+        yield end - at
+
+
+def _length_direction(text: str, line: str, length: int) -> str | None:
+    """``"longer"`` or ``"shorter"`` when the block is the wrong length, measured; ``None`` otherwise.
+
+    Nothing when a whole block exists or when no marker is followed by ``line``: an unmeasurable case never
+    wears an invented direction. With several wrong-length blocks, the one nearest the printed length answers.
+    Longer means something sits after the hook's own text (text after the last block, or a block that ran into
+    the next); shorter means a trimmed block or a quote. The sentence says which and leaves the cause to the reader."""
+    nearest: tuple[int, str] | None = None
+    for block_length in _block_lengths(text, line):
+        gap = block_length - length
+        if abs(gap) <= _LENGTH_SLACK:
+            return None
+        if nearest is None or abs(gap) < nearest[0]:
+            nearest = (abs(gap), "longer" if gap > 0 else "shorter")
+    return nearest[1] if nearest else None
 
 
 def _no_start(path: str | Path, why: str) -> Receipt:
@@ -248,6 +273,7 @@ def check(
 
     saw_marker_without_control = False
     saw_wrong_length = False
+    wrong_direction: str | None = None
     for blob in blobs:
         text = _flatten(blob.get("message"))
         if not _MARKER.search(text):
@@ -258,12 +284,22 @@ def check(
         if not controls or any(s != _WHOLE for s in statuses):
             if _WRONG_LENGTH in statuses:
                 saw_wrong_length = True
+                if wrong_direction is None:
+                    wrong_direction = next(
+                        (
+                            d
+                            for (c, n), s in zip(controls, statuses)
+                            if s == _WRONG_LENGTH and (d := _length_direction(text, c, n))
+                        ),
+                        None,
+                    )
             else:
                 saw_marker_without_control = True
             continue
         return _verdict(loader, text, str(blob.get("hash") or fallback_id))
     if saw_wrong_length:
-        reason = "a start hook's text is in what was sent but it is not the length that hook printed (for instance text after the last one), so the request is not shown to carry this start"
+        how = f"is {wrong_direction} than" if wrong_direction else "is not"
+        reason = f"a start hook's text is in what was sent but its block {how} the length that hook printed, so the request is not shown to carry this start"
     elif saw_marker_without_control:
         reason = "no line from the other start hooks is in what was sent, so a missing page cannot be told from a blind reader"
     else:

@@ -15,6 +15,8 @@ reported as could-not-read and never as ok. A time in the body of a letter. A le
 Edit. It tells the writer; it does not tell the other seat, so a letter never corrected still arrives with its stamp.
 
 Built by Aether on his seat (134299a9f, 757c5233c) and carried here by hand on 2026-12-17, unchanged.
+The pre-registration named in the first line is the one filed on his seat; on this seat the same mechanism is registered as
+prereg-92c80ff1f766, so a reader looking it up here uses that one.
 """
 
 from __future__ import annotations
