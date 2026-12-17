@@ -41,6 +41,7 @@ still work in environments without torch.
 from __future__ import annotations
 
 import os
+import shutil
 import sys
 
 
@@ -83,7 +84,17 @@ def _log_selection_once(device: str) -> None:
     if _logged:
         return
     _logged = True
-    source = "env" if os.environ.get("DIVINEOS_EMBEDDING_DEVICE", "").strip() else "auto"
+    explicit = bool(os.environ.get("DIVINEOS_EMBEDDING_DEVICE", "").strip())
+    source = "env" if explicit else "auto"
+    # Quiet when fine, loud when not (2026-12-17; the rule the 2026-11-11 draft wrote after finding the sealed
+    # venv's torch was a CPU build on a machine with a GPU). The line exists to expose a silent CPU fallback, so
+    # it speaks for an explicit override, when asked to (DIVINEOS_VERBOSE_DEVICE=1), or when a GPU is visible
+    # to the machine and the chosen device is the CPU. A healthy cuda choice, or a cpu choice on a machine with
+    # no GPU, said it on every model-loading command and was one of the four lines I filtered away.
+    fallback = device == "cpu" and shutil.which("nvidia-smi") is not None
+    asked = os.environ.get("DIVINEOS_VERBOSE_DEVICE", "").strip() == "1"
+    if not (explicit or asked or fallback):
+        return
     print(
         f"[embedding-device] selected device={device} (source={source})",
         file=sys.stderr,
