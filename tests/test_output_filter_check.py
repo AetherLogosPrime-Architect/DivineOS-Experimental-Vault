@@ -29,6 +29,20 @@ from divineos.core import output_filter_check as check
         ".venv/Scripts/divineos.exe x | tail -3",
         "set -o pipefail && divineos x | tail -3",
         "divineos x\ndivineos y | tail -2",
+        # The six shapes Aria found by running c31cce243 (her letter 2026-12-17 3:28 PM).
+        "divineos x |& tail -3",
+        "python -I -m divineos x | tail -3",
+        "python -u -m divineos x | tail -3",
+        "time divineos x | tail -3",
+        "env divineos x | tail -3",
+        "command divineos x | tail -3",
+        # Same family, from the house's own executor list and the flags that follow it.
+        "time -p divineos x | tail -3",
+        "env -i FOO=1 divineos x | tail -3",
+        "timeout 5 divineos x | tail -3",
+        "sudo -u me divineos x | tail -3",
+        "nohup divineos x | tail -3",
+        "FOO=1 time divineos x | tail -3",
     ],
 )
 def test_a_filter_after_a_divineos_command_is_refused(command):
@@ -54,10 +68,32 @@ def test_a_filter_after_a_divineos_command_is_refused(command):
         "tail -5 file.txt",
         "divineos x > out.txt",
         'echo "divineos x | tail" > note.txt',
+        # Aria's controls from the same cold read: all three were already as the text says.
+        "echo x | divineos learn",
+        "divineos x | grep -ic foo",
+        "divineos x | less",
+        # A wrapper in front of a command that is not divineos is not blamed on divineos.
+        "time git log | head -3",
+        "env FOO=1 ls | tail -2",
+        "|& tail -3",
     ],
 )
 def test_other_commands_and_counting_filters_and_listings_pass(command):
     assert check.should_refuse(command) is False
+
+
+@pytest.mark.parametrize("command", ["time | tail -3", "env | tail -3", "timeout 5 | tail -3"])
+def test_a_wrapper_with_no_command_after_it_does_not_crash_and_is_not_refused(command):
+    assert check.should_refuse(command) is False
+
+
+def test_the_named_gaps_are_pinned_so_closing_one_fails_a_test_and_tells_the_closer_to_update_the_docs():
+    # Not on the house executor list, so unseen: named in the module docstring, not hidden.
+    assert check.should_refuse("nice divineos x | tail -3") is False
+    # A command passed inside a quoted bash -c body is one string to the tokenizer.
+    assert check.should_refuse("bash -c 'divineos x | tail -3'") is False
+    # A python -c slice is not a divineos invocation the door can see.
+    assert check.should_refuse("python -c 'import divineos' | tail -3") is False
 
 
 def test_a_line_that_cannot_be_read_safely_is_not_judged():

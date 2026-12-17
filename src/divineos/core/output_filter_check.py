@@ -22,7 +22,11 @@ never judged: not knowing is not a refusal.
 
 WHAT IT CANNOT SEE. It reads the command text only. `divineos x > f; tail f` walks around it, at the price of
 reading the output whole by the Read tool, which is the cheaper path anyway. A `python -c` that prints a slice is
-not covered. The reason valve the November walk asked for (a written known size, compared after the run with the
+not covered; neither is a wrapper that is not on the house executor list (`nice`, `stdbuf`), nor a command passed
+inside a quoted `bash -c` body (one string to the tokenizer). Each is pinned by a test that expects it unseen, so
+closing one fails a test and tells the closer to update this paragraph. Wrapper words come from the house's own
+list in core/command_match.py, not a list of mine; Aria found six shapes the first version missed (2026-12-17):
+`|&`, interpreter flags before `-m`, and `time`, `env`, `command` in front. The reason valve the November walk asked for (a written known size, compared after the run with the
 real length) needs a post-run size record that does not exist yet, so this slice uses the draft's first
 exception list and names the valve as owed.
 
@@ -33,9 +37,12 @@ from __future__ import annotations
 
 import shlex
 
+from divineos.core.command_match import _EXECUTORS
 from divineos.core.command_parsing import _ENV_ASSIGN_RE, program_name
 
 _SEPARATORS = frozenset({"&&", "||", ";", "&"})
+#: `|` and bash's "pipe both streams" `|&`, which shlex reads as one token of its own.
+_PIPES = frozenset({"|", "|&"})
 _GROUPING = frozenset({"(", ")", "{", "}", "()", "((", "))"})
 _FILTERS = frozenset({"head", "tail", "cut", "sed", "awk", "tr"})
 _PYTHONS = frozenset({"python", "python3", "python.exe", "python3.exe"})
@@ -59,7 +66,7 @@ def _elements(command: str) -> list[list[list[str]]] | None:
     for token in tokens:
         if token in _SEPARATORS:
             pipelines.append([[]])
-        elif token == "|":
+        elif token in _PIPES:
             pipelines[-1].append([])
         elif token in _GROUPING:
             continue
@@ -68,29 +75,60 @@ def _elements(command: str) -> list[list[list[str]]] | None:
     return pipelines
 
 
+def _launches_divineos(words: list[str]) -> bool:
+    if not words:
+        return False
+    head = program_name(words[0]).lower()
+    if head == "divineos":
+        return True
+    if head in _PYTHONS:
+        if "-m" in words[1:] and words[words.index("-m", 1) + 1 : words.index("-m", 1) + 2] == [
+            "divineos"
+        ]:
+            return True  # interpreter flags (-I, -u, -B) before -m do not hide it
+        return len(words) > 1 and words[1].endswith("divineos_wrapper.py")
+    return False
+
+
 def _words(element: list[str]) -> list[str]:
-    """The element without leading NAME=value assignments."""
-    i = 0
-    while i < len(element) and _ENV_ASSIGN_RE.match(element[i]):
-        i += 1
-    return element[i:]
+    """The element's own command and arguments: assignments and wrapper words dropped from the front.
+
+    The wrapper words are the house's own list (`command_match._EXECUTORS`: eval exec xargs sudo env time nohup
+    timeout command builtin), with the flags, numbers and `NAME=value` tokens that follow each one, and one bare
+    option value after a flag (`sudo -u me divineos`) when a launcher comes right after it. Not a list of mine: Aria
+    found six shapes the first version missed by running it (2026-12-17), and the house already had this answer."""
+    words = list(element)
+    while True:
+        start = 0
+        while start < len(words) and _ENV_ASSIGN_RE.match(words[start]):
+            start += 1
+        words = words[start:]
+        if not words or program_name(words[0]).lower() not in _EXECUTORS:
+            return words
+        words = words[1:]
+        while words:
+            token = words[0]
+            if token.startswith("-") or token.isdigit() or _ENV_ASSIGN_RE.match(token):
+                words = words[1:]
+            elif len(words) > 1 and _launches_divineos(words[1:]) and not _launches_divineos(words):
+                words = words[1:]  # the value of the flag just consumed, e.g. `-u me`
+            else:
+                break
 
 
 def _divineos_subcommands(element: list[str]) -> tuple[str, str] | None:
     """(first, second) subcommand words when this element runs divineos, else None."""
     words = _words(element)
-    if not words:
+    if not _launches_divineos(words):
         return None
     head = program_name(words[0]).lower()
     rest: list[str]
     if head == "divineos":
         rest = words[1:]
-    elif head in _PYTHONS and words[1:3] == ["-m", "divineos"]:
-        rest = words[3:]
-    elif head in _PYTHONS and len(words) > 1 and words[1].endswith("divineos_wrapper.py"):
-        rest = words[2:]
+    elif "-m" in words[1:]:
+        rest = words[words.index("-m", 1) + 2 :]
     else:
-        return None
+        rest = words[2:]
     plain = [w for w in rest if not w.startswith("-")]
     return (plain[0] if plain else "", plain[1] if len(plain) > 1 else "")
 
