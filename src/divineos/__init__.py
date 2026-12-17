@@ -27,6 +27,9 @@ os.environ.setdefault("USE_TF", "0")
 os.environ.setdefault("HF_HUB_DISABLE_PROGRESS_BAR", "1")
 os.environ.setdefault("TRANSFORMERS_VERBOSITY", "error")
 os.environ.setdefault("HF_HUB_VERBOSITY", "error")
+# The "Loading weights" bar is a plain tqdm bar that the Hugging Face switch does not reach; tqdm's own
+# environment default turns bars off (measured 2026-12-17: this line alone still printed after the others).
+os.environ.setdefault("TQDM_DISABLE", "1")
 logging.getLogger("torch.distributed.elastic.multiprocessing.redirects").setLevel(logging.ERROR)
 
 from divineos.event.event_emission import emit_event, get_dispatcher, register_listener  # noqa: E402

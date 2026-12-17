@@ -15,7 +15,12 @@ import pytest
 
 from divineos.core import _embedding_device as device_module
 
-_SWITCHES = ("HF_HUB_DISABLE_PROGRESS_BAR", "TRANSFORMERS_VERBOSITY", "HF_HUB_VERBOSITY")
+_SWITCHES = (
+    "HF_HUB_DISABLE_PROGRESS_BAR",
+    "TRANSFORMERS_VERBOSITY",
+    "HF_HUB_VERBOSITY",
+    "TQDM_DISABLE",
+)
 _PROBE = (
     "import os, logging, divineos;"
     "print({k: os.environ.get(k) for k in %r});"
@@ -38,6 +43,7 @@ def test_importing_the_package_sets_the_three_quiet_switches_and_the_torch_logge
     assert "'HF_HUB_DISABLE_PROGRESS_BAR': '1'" in lines[0]
     assert "'TRANSFORMERS_VERBOSITY': 'error'" in lines[0]
     assert "'HF_HUB_VERBOSITY': 'error'" in lines[0]
+    assert "'TQDM_DISABLE': '1'" in lines[0]
     assert lines[1] == "40"  # logging.ERROR
 
 
