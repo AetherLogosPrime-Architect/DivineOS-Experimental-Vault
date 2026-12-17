@@ -148,6 +148,45 @@ def test_each_refusing_gate_is_registered_under_the_name_its_refusal_carries(gat
     assert f'name="{gate}"' in source or f'name = "{gate}"' in source
 
 
+def test_a_gate_whose_name_starts_another_is_not_bounded_by_the_longer_ones_refusal(tmp_path: Path):
+    """Walk walk-f5f1614d4c65, 2026-12-16 night: `BLOCKED by landed_claim` is CONTAINED in `BLOCKED by landed_claim_late`.
+    With a plain substring match the shorter gate would stop its read at a refusal that is not its own and judge LESS than
+    it should, the unsafe direction. No such pair exists among today's twenty Stop names; this pins the reader, not the list."""
+    path = _transcript(
+        tmp_path / "t.jsonl",
+        [HIS, _mine(CLAIM), _refusal("landed_claim_late"), _mine("A repair for the other gate.")],
+    )
+    payload = {"transcript_path": path, hr.SURFACE_KEY: "landed_claim"}
+    assert CLAIM in hs._last_assistant_text(payload)
+    assert hs._assistant_text_since_refusal(payload, "BLOCKED by landed_claim").count(CLAIM) == 1
+
+
+def test_the_longer_name_is_still_bounded_by_its_own_refusal(tmp_path: Path):
+    path = _transcript(
+        tmp_path / "t.jsonl", [HIS, _mine(CLAIM), _refusal("landed_claim_late"), _mine("Here.")]
+    )
+    payload = {"transcript_path": path, hr.SURFACE_KEY: "landed_claim_late"}
+    assert hs._last_assistant_text(payload) == "Here."
+
+
+def test_a_marker_in_the_after_that_line_still_bounds_the_gate_it_names(tmp_path: Path):
+    """The router prints later refusals as `BLOCKED by a, BLOCKED by b.` (Aria's names fix); a comma or a full stop after
+    the name is the end of the name, so the exact match must still find it."""
+    later = {
+        "type": "user",
+        "isMeta": True,
+        "message": {
+            "role": "user",
+            "content": "BLOCKED by reflection_room: WORDS\nAfter that, in this order, one at a time: "
+            "BLOCKED by dads_room, BLOCKED by summary_room. Each will say its own piece.",
+        },
+    }
+    path = _transcript(tmp_path / "t.jsonl", [HIS, _mine(CLAIM), later, _mine("Here.")])
+    for gate in ("dads_room", "summary_room"):
+        payload = {"transcript_path": path, hr.SURFACE_KEY: gate}
+        assert hs._last_assistant_text(payload) == "Here.", gate
+
+
 def test_waiting_claim_reads_the_reply_through_the_shared_reader_so_the_default_reaches_it():
     import re
 

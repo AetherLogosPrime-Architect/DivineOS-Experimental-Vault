@@ -1046,6 +1046,18 @@ def _last_assistant_text(payload: dict) -> str:
     return "\n".join(_last_assistant_blocks(payload, since_refusal=_own_refusal_marker(payload)))
 
 
+def _carries_refusal_marker(text: str, marker: str) -> bool:
+    """True when ``text`` carries ``marker`` (``BLOCKED by <name>``) with the name ending where the marker ends.
+
+    A plain ``marker in text`` finds ``BLOCKED by landed_claim`` inside ``BLOCKED by landed_claim_late``, so a gate
+    whose name starts another's would stop its read at a refusal that is not its own and judge LESS than it should,
+    the unsafe direction (walk-db120e580967, 2026-12-16). The name ends at the end of the text or at a character that
+    cannot be part of a name (a comma, a colon, a full stop, a space). No such pair exists among today's Stop names;
+    this is the reader being right, so no naming rule has to be remembered.
+    """
+    return re.search(re.escape(marker) + r"(?![A-Za-z0-9_])", text) is not None
+
+
 def _own_refusal_marker(payload: dict) -> str | None:
     """``BLOCKED by <name>`` for the surface this payload was handed to, or None when no surface is named."""
     from divineos.core.hook_router import SURFACE_KEY
@@ -1087,7 +1099,9 @@ def _last_assistant_blocks(payload: dict, since_refusal: str | None = None) -> l
                         and rec.get("isMeta")
                         and isinstance(msg, dict)
                         and msg.get("role") == "user"
-                        and since_refusal in _text_of_content(msg.get("content"))
+                        and _carries_refusal_marker(
+                            _text_of_content(msg.get("content")), since_refusal
+                        )
                     ):
                         reached_his_turn = True
                         break
@@ -1127,7 +1141,7 @@ def _assistant_text_since_refusal(payload: dict, marker: str) -> str:
                     break
                 msg = rec.get("message")
                 if isinstance(msg, dict) and msg.get("role") == "user":
-                    if marker in _text_of_content(msg.get("content")):
+                    if _carries_refusal_marker(_text_of_content(msg.get("content")), marker):
                         bounded = True
                         break
                 text = _assistant_text_of(rec)
