@@ -127,20 +127,27 @@ def register(cli: click.Group) -> None:
             click.echo(f"      {content[:150] or '(no text recorded)'}")
 
     @psf_group.command("mark-done")
-    @click.argument("psf_id")
+    @click.argument("psf_ids", nargs=-1, required=True)
     @click.option(
         "--note",
         required=True,
         help="What closed it. Must name a real commit or an existing file.",
     )
-    def psf_mark_done_cmd(psf_id: str, note: str) -> None:
-        """Close an obligation. The note must point at something that exists.
+    def psf_mark_done_cmd(psf_ids: tuple[str, ...], note: str) -> None:
+        """Close one or more obligations. The note must point at something that exists.
 
         This is the command three gates have been prescribing since before it
         existed. It refuses a note that names nothing checkable, because a
         close you can type without doing anything is not a close.
+
+        Several ids close on one note, with the same check made once: a note
+        naming nothing real closes none of them. It exists so a group of rows
+        that have each been READ and share one answer can close without a
+        script calling the closer directly, which would go around the check
+        (2026-12-17). Dad's rule stands: no bulk fixes, each row read before it
+        moves; this decides nothing, the one who lists the ids has read them.
         """
-        from divineos.core.structural_fix_tracker import mark_done
+        from divineos.core.structural_fix_tracker import list_pending, mark_done
 
         evidence = find_evidence(note)
         if not evidence:
@@ -155,10 +162,21 @@ def register(cli: click.Group) -> None:
             )
             raise click.exceptions.Exit(1)
 
-        if not mark_done(psf_id, note=note):
-            click.secho(f"[!] No pending obligation with id {psf_id}.", fg="red")
-            raise click.exceptions.Exit(1)
-
-        click.secho(f"[+] {psf_id} closed.", fg="green")
+        words = {
+            str(e.get("id")): (e.get("content_excerpt") or e.get("content") or "")
+            .replace("\n", " ")
+            .strip()
+            for e in list_pending()
+        }
+        missing: list[str] = []
+        for psf_id in psf_ids:
+            first_words = words.get(psf_id, "")[:80]
+            if not mark_done(psf_id, note=note):
+                click.secho(f"[!] No pending obligation with id {psf_id}.", fg="red")
+                missing.append(psf_id)
+                continue
+            click.secho(f"[+] {psf_id} closed. {first_words}", fg="green")
         for e in evidence:
             click.secho(f"    evidence: {e}", fg="bright_black")
+        if missing:
+            raise click.exceptions.Exit(1)
