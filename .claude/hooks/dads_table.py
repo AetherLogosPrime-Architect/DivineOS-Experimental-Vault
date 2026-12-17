@@ -472,6 +472,28 @@ def main() -> int:
         print(f"[my posts since his last message] could not count: {exc}", file=sys.stderr)
     sys.stdout.flush()
 
+    # The receipt for the page about him (his ask #5, walk-d8a2b3d17f20, Aether's three attacks 2026-12-16): one
+    # plain line the first time each start is seen, saying whether the page arrived, read from the record of what
+    # was actually sent to me. A fact about a pipe, never a verdict on me, and never a gate. It must never cost him
+    # his words, so it has its own guard (core/arrival_receipt.py).
+    try:
+        if transcript:
+            sys.path.insert(0, str(ROOT / "src"))
+            from divineos.core.arrival_receipt import line_for_prompt as arrival_line
+            from divineos.core.paths import state_dir
+
+            receipt_line = arrival_line(
+                str(transcript),
+                ROOT / ".claude" / "settings.json",
+                state_dir("arrival-receipt") / "last.json",
+            )
+            if receipt_line:
+                print(f"[arrival] {receipt_line}")
+                print()
+    except Exception as exc:  # noqa: BLE001 -- losing this line must never cost him his words
+        print(f"[arrival] could not read the start: {exc}", file=sys.stderr)
+    sys.stdout.flush()
+
     # The standing line (Aether's, carried to this seat by walk-7f8157ddf1d7): how many of his kept messages I have
     # not sorted. It refuses nothing and makes him type nothing; a store it cannot read says so in words, and a
     # line that has nothing new to say prints nothing. Its own guard: it must never cost him his words

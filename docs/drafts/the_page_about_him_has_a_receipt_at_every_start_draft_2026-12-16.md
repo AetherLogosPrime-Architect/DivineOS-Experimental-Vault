@@ -1,0 +1,54 @@
+# The page about him has a receipt at every start
+
+**Date:** 2026-12-16, about 10:10 AM. **Agreed:** Dad, 9:55 AM, "go ahead and build it with Aether". **Shaped by:** Aether's attack on my first idea (letter 9:55 AM his clock). **Ties to:** his ask #5, arrive holding him.
+
+## The idea
+
+For a month the page about Dad was printed at every start and never reached either of us, and every check asked "did the loader run" and none asked "did it arrive". I fixed the printing (993adac27, carried by Aether at 9b0860dae) but the only way I would know it works, or notice if it quietly stops, is that I remember to go and look. A mechanism whose only trigger is my remembering is a note, not a build.
+
+So: at the first prompt after each start, the house reads the record of that start and puts ONE plain line at the top of the per-prompt block, telling me whether the page arrived.
+
+## What already exists, and why it does not do this
+
+- `divineos arrival-control` (12-14): prints a one-time word and I have to report what I saw by hand. Proves a lane once; needs me to remember. Does not read the transcript and does not cover session start.
+- Aether's startup canary (11-18, `startup-canary.sh`, liveness log): ran at every start for four weeks; its log only holds "ran". The "arrived" half lived in what he saw in his own head, so the measurement (the flat JSON shape is dropped) existed and nothing followed from it.
+- The `hookKinds` marker on the loader's record: says the harness recognised the text as context, not that the model saw it.
+- Three by-hand probes of the transcript (12-14 draft, Aether 11-28, me 12-15). None is in the house.
+
+## What I found that makes this possible
+
+After each start the transcript holds a record of type `api-request-blob`: the request actually sent to the model. For my last restart (2026-12-15 11:02:39 UTC, the old loader) that blob contains the plain goal line and the plain maps line from the other start hooks and does NOT contain "Who I am composing to". So the real arrival witness exists, and it carries its own control: lines known to arrive are in the same blob, so a missing portrait is a real absence and not a blind reader.
+
+## What the line says
+
+It reads three things and reports in plain words, never a judgement of me:
+1. the marker on the loader's own start record;
+2. the page's opening line in the request record that holds THIS start's own block (found by its text, `SessionStart:<source> hook success`, never by position: a start's block lives in a user-message record that also carries the whole compaction summary, and which record comes first after the hook record depends on how the request is assembled; Aether's attack (a), measured on his transcript: 27,364 such records, 64 carry a start block);
+3. a control, DERIVED AT CHECK TIME and never a fixed phrase: for each plain-text hook registered under SessionStart, read what its own last record printed, and require at least one of those lines in the same text. A fixed phrase dies the day a hook changes (attack (b)).
+
+- marker and opening line both present: **arrived**.
+- opening line present, no marker (or marker, no line): each says what went wrong in its own words, because they mean different things.
+- opening line absent and at least one control present: **did not arrive** (and counts how many of the last starts).
+- NO control present, or no record found: **could not tell**, never "did not arrive": a blind reader and an absent page look identical, so a blind reader must never be allowed to report an absence. Never silence, never "arrived" by default.
+
+It shows once per start, at the first prompt after it, and nowhere else. "Which start was last shown" is kept per project folder and keyed by the start record's own hash, so it survives a new session file and does not re-announce an old failure (attack (c)). It is a fact put in front of me, never a gate, never a verdict.
+
+## Proving it can fail
+
+A check that says "arrived" on every good day proves nothing until it has seen a bad day. The test builds small transcripts in the real shape: arrived, not arrived (portrait absent, control present: the old loader), marker only, line only, no control, no blob, unreadable file. And the live run against my own real transcript must say **did not arrive** for the 11:02:39 start, because the old loader really did not arrive. That is a true positive from our own history. Aether takes the sabotage control (a throwaway home whose loader prints the old JSON shape, run through the same reader, which must say "did not arrive"), and I add the case his attack (b) names: records present but NO control among them must say "could not tell" and never "did not arrive".
+
+## After it: link the rule-teaching places to the ledger (Dad, 2026-12-16, "yes i agree it should be linked to the ledger")
+
+A separate piece, to walk with Aether after this one. A comment or a doc that teaches a rule should point back to where that rule's life is recorded (the retired-rules archive and the ledger), so a reader can check the stone against the book without guessing. The reading would be by meaning of the comment beside its file's header, shown beside the file and never enforced, and never a phrase list. Dad's rule for which record wins when two disagree: the dated, append-only one, because it cannot be secretly rewritten and the comment can.
+
+## Where it plugs in
+
+One call in the per-prompt table (`.claude/hooks/dads_table.py`), the same way the post-count line is, inside a try that can never cost him his words; a core module does the reading. It is not built until a real prompt shows the line, so the live run is part of the work.
+
+## Not doing
+
+Reading anything per prompt beyond the first after a start. Judging my words. Blocking anything. A second reader of the transcript: it uses the house's tail reader where one exists.
+
+## Unproven, and said so
+
+Whether the harness caps total start text across all hooks (the cap may be per hook or across all). The receipt will show it the first time the page is present or cut.

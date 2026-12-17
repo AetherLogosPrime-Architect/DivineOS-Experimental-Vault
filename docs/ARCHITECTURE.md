@@ -857,6 +857,7 @@ src/divineos/
     after_circle_lock.py       After a circle, the work waits until he speaks.
     bypass_ask.py              A bypass of the build door asks him first, and only his answer AFTER the ask can carry it. 2026-1...
     effort_sheet.py            What each of his open asks has received, shown under the ask without his asking. 2026-12-15.
+    arrival_receipt.py         A receipt at every start that says whether the page about him arrived. 2026-12-16.
 
   analysis/
     _session_types.py          Session analysis type definitions
