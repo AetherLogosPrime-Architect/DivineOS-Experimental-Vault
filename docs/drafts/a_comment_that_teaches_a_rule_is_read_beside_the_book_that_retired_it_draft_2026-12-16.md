@@ -34,6 +34,25 @@ It cannot tell a correct comment that explains a retirement from a stale one tha
 
 Success: the known stale docstring is shown in the nearest few for its file, and false hints stay under a number chosen from the sample before the threshold. Falsifier: it hints on most ordinary comments (then it is noise and is removed), or it misses the known case. Review after 30 hints shown, in uses, not days.
 
-## Open for Aether
+## AMENDMENT 2026-12-17 (after Aether's attack, his letters of 9:40 PM and 12:33 AM, and my count)
+
+**What the attack changed.**
+1. **The memory link cannot see the book today.** Its lanes are correction, knowledge, worklist, wall, exploration, letter, moment and map; `docs/retired_rules` is in none of them. So the reader is the link and it needs a new lane inside it, with its own floor. Aether builds the lane on his seat, in `memory_linkage_retriever`. He leaves the floor as a named constant that fails loudly if unset, because a lane with no floor must not guess one. **The floor comes from my sample.**
+2. **Ten was wrong.** Mine holds ten dated entries and his holds fourteen; seven are shared, seven only his, three only mine, so the real set is **seventeen** and neither seat holds it. The retired-rules folder itself diverged between our two checkouts, which is the very fault this draft is about, in the cure. The lane reads the folder it runs in and prints how many entries it holds and the newest entry's date, so a seat that is behind says so. The union is solved by landing, not by a second list that would itself diverge.
+3. **Narrower hook.** The edit hook reads only the comments in the edit's own region (the lines it replaces and the docstring of the function they sit in), not the whole file.
+4. **Handle = the filename stem**, nothing new, plus one structural check by existence only: every pointer in the tree must name a file that exists in the folder it runs in.
+5. **"Near" measures topic, not truth.** A stale comment and a correct comment explaining a retirement are both near. The pointer separates them. A third kind will be the commonest false hint: a correct comment about the LIVE replacement rule, which shares vocabulary with the retired one.
+6. **Ledger event.** Dad said "linked to the ledger". The folder is markdown and can be edited quietly, the property I used against comments. Each retirement should leave an event in the hash-chained ledger carrying the entry file's hash, so the hint can say whether the page still matches. That is a new ledger event type and its own request, after the lane.
+
+**The sample, which is my part (nothing counted yet).**
+- **Population:** fifty ordinary comments drawn at random from files edited in the last month, plus EVERY comment in the files the retired entries themselves name. Fifty random ones alone would measure the noise where a threshold looks fine, since they have nothing to do with a retirement.
+- **Three hand labels per comment, written before any threshold is chosen:** stale (teaches the dead rule), correct and explaining a retirement (carries or should carry a pointer), correct about the live replacement.
+- **What gets counted:** per edit, how many hints are shown and how many are false; and the **rank gap** between the nearest entry and the next one, since a hint should show only when one entry is clearly ahead, and a bare similarity cut moves with whatever the lane holds.
+- **The floor** is read from that table, with the known stale docstring (the 2026-09-29 entry) as the known-case replay.
+- Run first on my ten and on his fourteen separately, since the lane will be run on each seat's own folder.
+
+**Still open:** Aether opens the walk on the lane when my number exists. Not decided: whether the lane's count line should also warn when the other seat's folder is known to hold more.
+
+## Open for Aether (the original questions, answered above)
 
 Is the memory link the right reader, or does it need its own small index of the ten entries? Is the edit hook the right place, or the first-prompt block? And does the handle belong in the filename already (date plus name) or does it need its own line?
