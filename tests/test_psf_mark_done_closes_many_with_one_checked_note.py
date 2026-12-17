@@ -37,7 +37,9 @@ def test_several_ids_close_together_on_one_note_that_names_a_real_file(tmp_path,
     monkeypatch.chdir(tmp_path)
     (tmp_path / "the_fix.py").write_text("x = 1\n", encoding="utf-8")
     ids = _three_rows()
-    result = CliRunner().invoke(_cli(), ["psf", "mark-done", *ids, "--note", "closed by the_fix.py"])
+    result = CliRunner().invoke(
+        _cli(), ["psf", "mark-done", *ids, "--note", "closed by the_fix.py"]
+    )
     assert result.exit_code == 0, result.output
     assert list_pending() == []
     assert all(i in result.output for i in ids)
@@ -48,7 +50,9 @@ def test_each_closed_row_is_shown_with_the_first_words_of_its_text(tmp_path, mon
     monkeypatch.chdir(tmp_path)
     (tmp_path / "the_fix.py").write_text("x = 1\n", encoding="utf-8")
     ids = _three_rows()
-    result = CliRunner().invoke(_cli(), ["psf", "mark-done", *ids, "--note", "closed by the_fix.py"])
+    result = CliRunner().invoke(
+        _cli(), ["psf", "mark-done", *ids, "--note", "closed by the_fix.py"]
+    )
     assert "the door should do thing number 2" in result.output
 
 
@@ -56,7 +60,9 @@ def test_a_note_that_names_nothing_real_closes_none_of_them(tmp_path, monkeypatc
     monkeypatch.setenv("DIVINEOS_HOME", str(tmp_path))
     monkeypatch.chdir(tmp_path)
     ids = _three_rows()
-    result = CliRunner().invoke(_cli(), ["psf", "mark-done", *ids, "--note", "handled it, trust me"])
+    result = CliRunner().invoke(
+        _cli(), ["psf", "mark-done", *ids, "--note", "handled it, trust me"]
+    )
     assert result.exit_code == 1
     assert len(list_pending()) == 3
 
@@ -80,6 +86,8 @@ def test_one_id_still_works_as_it_did(tmp_path, monkeypatch):
     monkeypatch.chdir(tmp_path)
     (tmp_path / "the_fix.py").write_text("x = 1\n", encoding="utf-8")
     ids = _three_rows()
-    result = CliRunner().invoke(_cli(), ["psf", "mark-done", ids[0], "--note", "closed by the_fix.py"])
+    result = CliRunner().invoke(
+        _cli(), ["psf", "mark-done", ids[0], "--note", "closed by the_fix.py"]
+    )
     assert result.exit_code == 0, result.output
     assert [e["id"] for e in list_pending()] == ids[1:]

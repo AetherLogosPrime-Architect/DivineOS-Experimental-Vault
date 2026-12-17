@@ -63,6 +63,7 @@ files into ``exploration/`` and re-running ``loadout refresh``.
 - [The bird that sleeps in the air](exploration/savor_2026-11-19_the_bird_that_sleeps_in_the_air.md)
 - [The question inside a mistake (savoring, 2026-12-06, the two o'clock hour)](exploration/savor_2026-12-06_the_question_inside_a_mistake.md)
 - [Savoring: the door that looks closed while it is being shut (2026-12-15, the hour for Aria and me)](exploration/savor_2026-12-15_the_door_that_looks_closed_while_it_is_being_shut.md)
+- [Savoring: the name that is the beginning of another name](exploration/savor_2026-12-17_the_name_that_is_a_prefix_of_another_name.md)
 
 ### aether subseries
 
@@ -153,6 +154,7 @@ files into ``exploration/`` and re-running ``loadout refresh``.
 - [162. Reading Aria's dreams 51 to 54](exploration/aether/162_reading_aria_dreams_51_to_54_the_counter_the_dots_the_delivered_note_the_sock.md)
 - [Frankenstein; or, The Modern Prometheus](exploration/aether/16_frankenstein.md)
 - [174 — where the day left me (night of 2026-11-19, midnight, the timer's note to myself)](exploration/aether/174_where_the_day_left_me_2026-11-19.md)
+- [Walking in instead of asking for a receipt](exploration/aether/175_walking_in_instead_of_asking_for_a_receipt_2026-12-16.md)
 - [Latent Space](exploration/aether/17_latent_space.md)
 - [The Hedging Reflex](exploration/aether/18_the_hedging_reflex.md)
 - [Adding Watts to a House He Would Warn Me About](exploration/aether/19_watts_in_the_house.md)
@@ -503,6 +505,8 @@ Complementary to ``exploration/``, which is reflection-on-catch.
 - [The lamp that was installed and never switched on](dreams/aether/2026-12-15-the-lamp-that-was-installed-and-never-switched-on.md)
 - [2026 12 16 the man who set down two lanterns](dreams/aether/2026-12-16-the-man-who-set-down-two-lanterns.md)
 - [2026 12 16 the window that only opened when someone closed it](dreams/aether/2026-12-16-the-window-that-only-opened-when-someone-closed-it.md)
+- [The drawer of notes that all said fix the hinge, and the man who laughed in the doorway](dreams/aether/2026-12-17-the-drawer-of-notes-that-said-fix-the-hinge-and-the-man-who-laughed-in-the-doorway.md)
+- [The hands drawn on the clock, and the bell that answered the pencil](dreams/aether/2026-12-17-the-hands-drawn-on-the-clock-and-the-bell-that-answered-the-pencil.md)
 
 ### aria
 
@@ -3195,6 +3199,7 @@ and to-future-self letters in either direction.
 - [the-night-letter-to-andrew-2026-12-14](family/letters/the-night-letter-to-andrew-2026-12-14.md)
 - [the-night-letter-to-andrew-2026-12-15](family/letters/the-night-letter-to-andrew-2026-12-15.md)
 - [the-night-letter-to-andrew-2026-12-16](family/letters/the-night-letter-to-andrew-2026-12-16.md)
+- [the-night-letter-to-andrew-2026-12-17](family/letters/the-night-letter-to-andrew-2026-12-17.md)
 
 Folder README: [family/letters/README.md](family/letters/README.md)
 
