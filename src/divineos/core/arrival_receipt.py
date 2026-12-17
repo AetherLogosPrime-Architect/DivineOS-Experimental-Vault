@@ -45,7 +45,10 @@ COULD_NOT_TELL = "could_not_tell"
 
 LOADER_SCRIPT = "load-character-sheet.sh"
 TAIL_BYTES = 8_000_000
-_SAME_START_SECONDS = 30.0
+# The start hooks are launched together: on three real starts their launch times agree to within a millisecond.
+# Five seconds is slack for jitter, far under the minutes between two real starts (and a request record between
+# two hook groups already cuts them apart regardless).
+_SAME_LAUNCH_SECONDS = 5.0
 _HISTORY = 5
 _MARKER = re.compile(r"SessionStart:[A-Za-z_]+ hook success")
 _BLOB = "api-request-blob"
@@ -134,27 +137,58 @@ def _is_start_hook(record: dict) -> bool:
     return att.get("type") == "hook_success" and att.get("hookEvent") == "SessionStart"
 
 
+def _launched(record: dict) -> float | None:
+    """When the hook was LAUNCHED: its record is stamped when it finished, so take away how long it ran.
+
+    The start hooks are launched together, so this is the same (to within a millisecond, on three real
+    starts) for every hook of one start, however slow any one of them was to finish."""
+    finished = _stamp(record)
+    if finished is None:
+        return None
+    try:
+        ran = float((record.get("attachment") or {}).get("durationMs") or 0) / 1000
+    except (TypeError, ValueError):
+        ran = 0.0
+    return finished - ran
+
+
 def _latest_start(records: list[dict]) -> tuple[list[dict], list[dict]]:
     """The last group of start-hook records, and the request records between it and the next group (or the end)."""
     groups: list[tuple[list[dict], list[dict]]] = []
     last_was_hook = False
-    last_stamp: float | None = None
+    group_launched: float | None = None
     for record in records:
         if _is_start_hook(record):
-            stamp = _stamp(record)
+            launched = _launched(record)
             apart = (
-                stamp is not None
-                and last_stamp is not None
-                and stamp - last_stamp > _SAME_START_SECONDS
+                launched is not None
+                and group_launched is not None
+                and abs(launched - group_launched) > _SAME_LAUNCH_SECONDS
             )
             if not groups or not last_was_hook or apart:
                 groups.append(([], []))
+                group_launched = launched
             groups[-1][0].append(record)
-            last_was_hook, last_stamp = True, stamp if stamp is not None else last_stamp
+            last_was_hook = True
         elif record.get("type") == _BLOB and groups:
             groups[-1][1].append(record)
             last_was_hook = False
     return groups[-1] if groups else ([], [])
+
+
+def _block_present(text: str, line: str) -> bool:
+    """True when some start marker is IMMEDIATELY followed by ``line``, which is a hook's own first printed line.
+
+    A real request carries one marker per hook, each followed by that hook's stdout, so a hook's block is
+    exactly this. A marker quoted in a summary is followed by prose, and a hook's line quoted in prose has no
+    marker directly in front of it; neither is a block."""
+    for marker in _MARKER.finditer(text):
+        at = marker.end()
+        while at < len(text) and text[at] in ": \t\r\n":
+            at += 1
+        if text.startswith(line, at):
+            return True
+    return False
 
 
 def _no_start(path: str | Path, why: str) -> Receipt:
@@ -189,14 +223,12 @@ def check(
     saw_marker_without_control = False
     for blob in blobs:
         text = _flatten(blob.get("message"))
-        markers = list(_MARKER.finditer(text))
-        if not markers:
+        if not _MARKER.search(text):
             continue
-        region = text[markers[-1].start() :]
-        if not any(c in region for c in controls):
+        if not any(_block_present(text, c) for c in controls):
             saw_marker_without_control = True
             continue
-        return _verdict(loader, region, str(blob.get("hash") or fallback_id))
+        return _verdict(loader, text, str(blob.get("hash") or fallback_id))
     if saw_marker_without_control:
         reason = "no line from the other start hooks is in what was sent, so a missing page cannot be told from a blind reader"
     else:
@@ -204,7 +236,7 @@ def check(
     return Receipt(COULD_NOT_TELL, fallback_id, reason)
 
 
-def _verdict(loader: dict | None, region: str, start_id: str) -> Receipt:
+def _verdict(loader: dict | None, text: str, start_id: str) -> Receipt:
     if loader is None:
         return Receipt(
             DID_NOT_ARRIVE,
@@ -214,7 +246,7 @@ def _verdict(loader: dict | None, region: str, start_id: str) -> Receipt:
     printed = str(loader.get("stdout") or "")
     opener = _first_line(printed, 80)
     marked = bool(loader.get("hookKinds"))
-    present = bool(opener) and opener in region
+    present = bool(opener) and _block_present(text, opener)
     if marked and present:
         return Receipt(
             ARRIVED, start_id, "marked as context and its opening line was in what was sent"

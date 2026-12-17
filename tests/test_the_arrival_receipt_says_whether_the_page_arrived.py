@@ -87,7 +87,10 @@ def _start(loader_stdout, loader_kinds, blob_text, h="h1", ts="2026-12-16T10:00:
 
 NEW_LOADER = f"{OPENER}\n\n# Andrew\n\nAndrew is my father."
 OLD_LOADER = json.dumps({"additionalContext": f"{OPENER}\n\n# Andrew"})
-GOOD_BLOB = f"earlier conversation text\n{MARKER}{NEW_LOADER}\n{GOAL}\n{MAPS}"
+# A real request carries one marker per hook that printed, each followed by that hook's own text (read off
+# this seat's live request 2026-12-17: the loader's marker first, the goal hook's second). I first wrote one
+# marker with the other hooks' lines run on unmarked, which is not what a request looks like.
+GOOD_BLOB = f"earlier conversation text\n{MARKER}{NEW_LOADER}\n\n{MARKER}{GOAL}\n{MAPS}"
 BAD_BLOB = f"earlier conversation text\n{MARKER}{GOAL}\n{MAPS}"
 
 
@@ -148,7 +151,7 @@ def test_the_page_quoted_before_the_marker_by_a_summary_does_not_count_as_arrive
 
 def test_the_opening_line_is_what_the_loader_printed_not_a_fixed_phrase(tmp_path):
     loader = "## A different opening\n\nbody"
-    blob = f"text\n{MARKER}{loader}\n{GOAL}"
+    blob = f"text\n{MARKER}{loader}\n\n{MARKER}{GOAL}"
     t = _write(tmp_path, _start(loader, ["ProjectHookText"], blob))
     assert ar.check(t, _settings(tmp_path)).kind == ar.ARRIVED
 
