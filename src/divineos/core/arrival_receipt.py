@@ -213,9 +213,10 @@ def check(
 
     loader = next((r["attachment"] for r in hooks if r["attachment"].get("command") == label), None)
     others = [r["attachment"] for r in hooks if r["attachment"].get("command") != label]
+    # Only a MARKED hook's text is put in the request, so only a marked hook is expected to be there.
     controls = [
         c
-        for c in (_first_line(a.get("stdout"), 70) for a in others)
+        for c in (_first_line(a.get("stdout"), 70) for a in others if a.get("hookKinds"))
         if len(c) >= 15 and c[0] != "{"
     ]
     fallback_id = f"{hooks[0].get('timestamp', '')}:{label}"
@@ -225,7 +226,9 @@ def check(
         text = _flatten(blob.get("message"))
         if not _MARKER.search(text):
             continue
-        if not any(_block_present(text, c) for c in controls):
+        # EVERY marked hook's block must be behind its own marker. Two quoted lines out of three, in a summary
+        # that discusses the markers, are not a start, and calling them one would turn a bad day into a good one.
+        if not controls or not all(_block_present(text, c) for c in controls):
             saw_marker_without_control = True
             continue
         return _verdict(loader, text, str(blob.get("hash") or fallback_id))

@@ -223,6 +223,66 @@ def test_the_opener_in_prose_after_a_real_marker_does_not_count(tmp_path, settin
     assert got.kind == ar.RECOGNISED_ONLY
 
 
+def test_two_quoted_blocks_with_no_real_start_block_are_not_a_good_day(tmp_path, settings):
+    """Aether's case L2 (2026-12-17): a summary quotes the loader's exact opening line behind a marker and
+    another hook's exact line behind a marker, and there is no real start block at all.
+
+    A rule that asks only 'is the opener behind a marker, and is any other hook's line behind a marker'
+    calls that ARRIVED, which is a bad day called good and hides the failure. The real request carries
+    EVERY marked hook's first line behind its own marker, so two quoted lines out of three do not make a start."""
+    quoted = (
+        "A handoff note discussing markers: "
+        f"SessionStart:compact hook success: {OPENER} "
+        f"and SessionStart:compact hook success: {CTRL[1].splitlines()[0]} in prose."
+    )
+    got = _run(tmp_path, settings, _start(LOADER_OUT) + [_blob(quoted)])
+    assert got.kind == ar.COULD_NOT_TELL, got.reason
+
+
+@pytest.mark.xfail(
+    strict=True,
+    reason="KNOWN HOLE, named by Aether 2026-12-17 as case L: the real start block is present with the loader "
+    "missing, and a summary in the same text quotes the loader's exact opening line behind a marker. Every "
+    "expected line is then 'behind a marker', so this reads ARRIVED. Closing it needs the blocks to be shown "
+    "contiguous (the gap between a block's marker and the next block's marker should match that hook's output "
+    "length), which needs the harness's per-hook cap measured first. strict=True so the day it is fixed this "
+    "test fails loudly and the mark is removed.",
+)
+def test_a_quoted_loader_line_beside_a_real_block_that_lacks_it_is_not_a_good_day(
+    tmp_path, settings
+):
+    summary = f"Earlier note: SessionStart:compact hook success: {OPENER} (quoted in prose)."
+    real_without_loader = _block([CTRL[1], CTRL[3], CTRL[4]])
+    got = _run(
+        tmp_path,
+        settings,
+        _start(LOADER_OUT) + [_blob(summary + "\n\n" + real_without_loader)],
+    )
+    assert got.kind != ar.ARRIVED, got.reason
+
+
+def test_a_request_missing_one_of_the_other_hooks_blocks_is_never_an_absence(tmp_path, settings):
+    """If only some of the other hooks' blocks are in the request, the request is not shown to carry this start,
+    so neither 'arrived' nor 'did not arrive' can be said."""
+    got = _run(
+        tmp_path, settings, _start(LOADER_OUT) + [_blob(_block([CTRL[1], LOADER_OUT, CTRL[4]]))]
+    )
+    assert got.kind == ar.COULD_NOT_TELL, got.reason
+
+
+def test_a_hook_that_was_never_marked_is_not_expected_in_the_request(tmp_path, settings):
+    """A hook with no ``hookKinds`` printed text the harness did not put in the request, so its absence from
+    the request is not a sign of a blind reader."""
+    records = [
+        _hook(1, CTRL[1], 0),
+        _hook(2, LOADER_OUT, 0),
+        _hook(3, CTRL[3], 0, marked=False),
+        _hook(4, CTRL[4], 0),
+        _blob(_block([CTRL[1], LOADER_OUT, CTRL[4]])),
+    ]
+    assert _run(tmp_path, settings, records).kind == ar.ARRIVED
+
+
 def test_a_loader_that_never_ran_is_called_missing(tmp_path, settings):
     got = _run(tmp_path, settings, _start(None) + [_blob(_block([CTRL[1], CTRL[3], CTRL[4]]))])
     assert got.kind == ar.DID_NOT_ARRIVE
