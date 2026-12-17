@@ -534,6 +534,14 @@ SURFACE_BUDGET_S: dict[str, float] = {event: 6.0 for event in EVENTS} | {
 }
 
 
+#: The payload key under which `dispatch` tells each surface its own registered name. A Stop surface reads its
+#: own refusal boundary from it (`hook_surfaces._last_assistant_text`), so a gate that refuses judges only what
+#: came after its own last refusal with no edit of its own. 2026-12-16: one gate re-judged the same sentence
+#: fourteen times because its refusal, a harness record and not his message, was no boundary; four gates had been
+#: fixed one at a time before it (docs/drafts/every_refusing_stop_judges_after_its_own_refusal_by_default_draft_2026-11-18.md).
+SURFACE_KEY = "_surface"
+
+
 def _run_within(fn: _Surface, payload: dict, seconds: float):
     """Run one surface in a worker thread. Returns ("ok", outcome), ("raised", exc) or ("late", None).
 
@@ -649,7 +657,8 @@ def dispatch(
             fired.append((name, "errored"))
             continue
         started = time.monotonic()
-        how, value = _run_within(fn, payload, min(per_surface, remaining))
+        # Each surface gets a COPY carrying its own name, so none can write into what another one reads.
+        how, value = _run_within(fn, {**payload, SURFACE_KEY: name}, min(per_surface, remaining))
         took[name] = round(time.monotonic() - started, 3)
         if how == "late":
             result.errored.append(

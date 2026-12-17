@@ -1034,8 +1034,24 @@ def _last_assistant_text(payload: dict) -> str:
 
     So: collect assistant text backwards until the previous message that is
     genuinely HIS, then join in the order I said it.
+
+    WHERE A GATE REFUSES, THE WALK ALSO STOPS AT ITS OWN LAST REFUSAL. ``dispatch`` hands each surface a copy of
+    the payload carrying its registered name (``hook_router.SURFACE_KEY``); with that name here the text is only
+    what I said after the last harness record carrying ``BLOCKED by <name>``. A refusing gate then judges the
+    repair and not the slip it already refused, with no edit of the gate itself (2026-12-16: fourteen replies
+    were refused for one sentence in the first block, after four gates had each been fixed one at a time).
+    Before any refusal the whole stretch is still read, a slip repeated after it is still seen, and another
+    gate's refusal is not a boundary. With no name in the payload (a direct call, a test) nothing changes.
     """
-    return "\n".join(_last_assistant_blocks(payload))
+    return "\n".join(_last_assistant_blocks(payload, since_refusal=_own_refusal_marker(payload)))
+
+
+def _own_refusal_marker(payload: dict) -> str | None:
+    """``BLOCKED by <name>`` for the surface this payload was handed to, or None when no surface is named."""
+    from divineos.core.hook_router import SURFACE_KEY
+
+    name = payload.get(SURFACE_KEY)
+    return f"BLOCKED by {name}" if isinstance(name, str) and name else None
 
 
 def _last_assistant_blocks(payload: dict, since_refusal: str | None = None) -> list[str]:
