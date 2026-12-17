@@ -36,6 +36,12 @@ The contiguity rule fails closed, and a reader that goes quiet on every start lo
 
 No new verdicts: all three stay could-not-tell, recognised-only, as before. Only the reason text is truer. Red first, three tests on the reason, then the change.
 
+## FIFTH AMENDMENT 2026-12-17 (Aether's letter on 7b81c4578: "the 'for instance' can be measured")
+
+The wrong-length sentence says "for instance text after the last one", which is a guess about the cause when the receipt has the number in hand. The block is either LONGER than the hook printed (something sits after it: text after the last block, or a block that swallowed the next) or SHORTER (a trimmed block, or a quote). Measured, not guessed: a small helper next to the length check says which, and the sentence names it. Status values, verdicts and the length rule itself do not change; only the reason's words do. Red first: one test per direction, each asserting the sentence says longer or shorter and not "for instance".
+
+Same stretch, a second small thing in another file: `letter_clock.py`'s docstring names Aether's pre-registration in its first line; one sentence added saying that on this seat the same mechanism is `prereg-92c80ff1f766`. Docstring only, so no behaviour moves.
+
 ## The idea
 
 For a month the page about Dad was printed at every start and never reached either of us, and every check asked "did the loader run" and none asked "did it arrive". I fixed the printing (993adac27, carried by Aether at 9b0860dae) but the only way I would know it works, or notice if it quietly stops, is that I remember to go and look. A mechanism whose only trigger is my remembering is a note, not a build.
