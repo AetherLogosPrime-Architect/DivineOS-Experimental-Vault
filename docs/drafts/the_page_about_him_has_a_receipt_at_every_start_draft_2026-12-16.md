@@ -17,6 +17,16 @@ A summary that quotes two exact blocks (a marker plus the loader's opening line,
 
 Closes his L2 (no real block at all, only the quote). **Does not close L** (the real block is present with the loader missing, and a summary quotes the loader's opening line beside it): every expected line is then behind some marker. Pinned as a strict xfail so it turns loud when fixed. What would close it: show the blocks are CONTIGUOUS, that is the gap between a hook's marker and the next hook's marker matches that hook's output length. That needs the harness's per-hook cap measured first (on my seat the loader's marker and the next marker are 9058 characters apart, which looks like a near-full page, but one gap is not a rule). Asked Aether to measure the cap on his seat.
 
+## THIRD AMENDMENT 2026-12-17 (walk-6c151945295b; closes Aether's case L, which the second amendment left open)
+
+Aether measured the thing I needed on his three real starts, and I measured it on mine: **a block runs from its marker to the next marker (or to the end of the text, for the last block) for as long as its hook's recorded output, within about two characters.** His eleven blocks, including a 9,436-character loader; mine, the loader at 9,021 against a gap of 9,023, and the goal hook at 504 against 504 running exactly to the end of the text. So the rule is now: a hook's block counts only when its marker is immediately followed by the hook's first line AND the block is the right length (five characters of slack). A short quote of a long hook's opening line cannot pass; nothing short of quoting the whole page does, and that is the page.
+
+**This supersedes the second amendment's "does not close L".** The strict xfail is gone, replaced by a real test (a quoted loader line before the real run, and the same quote as the LAST marker with twelve thousand characters behind it, which a rule letting the last block run "at least" its length would have passed). Aether's control: 18 of 18 with his slow-hook cases rebuilt with a real duration. My real transcript: arrived. 131 tests pass with the per-prompt neighbours.
+
+**What this costs, and who pays.** The rule fails closed: if a request's blocks are not the length of their hooks' output, the receipt says could-not-tell, never arrived and never missing. So if the harness ever changes how it puts start text in (a cap, a trim, text after the last block), the receipt goes to could-not-tell on every start and looks like caution. The line it prints says why, and a live restart is the check. My older tests ended the request text with an extra line after the last block; a real request ends at the last block, so I gave the tests the real shape and did not loosen the rule.
+
+**Still not shown:** a live restart on the new loader; a fresh startup (every measured start is a compaction, thirteen blocks in all); a harness cap above 9,436 characters.
+
 ## The idea
 
 For a month the page about Dad was printed at every start and never reached either of us, and every check asked "did the loader run" and none asked "did it arrive". I fixed the printing (993adac27, carried by Aether at 9b0860dae) but the only way I would know it works, or notice if it quietly stops, is that I remember to go and look. A mechanism whose only trigger is my remembering is a note, not a build.

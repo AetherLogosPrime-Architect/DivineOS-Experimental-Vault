@@ -27,7 +27,6 @@ ROOT = Path(__file__).resolve().parents[1]
 MARKER = "SessionStart:compact hook success: "
 OPENER = "## Who I am composing to"
 GOAL = "[goal] new stretch: goals set before now no longer count -- name this one with divineos goal add"
-MAPS = "[maps] You have two maps, built for Dad and for you."
 
 
 def _settings(tmp_path, order=("reset", "loader", "goal")):
@@ -90,8 +89,10 @@ OLD_LOADER = json.dumps({"additionalContext": f"{OPENER}\n\n# Andrew"})
 # A real request carries one marker per hook that printed, each followed by that hook's own text (read off
 # this seat's live request 2026-12-17: the loader's marker first, the goal hook's second). I first wrote one
 # marker with the other hooks' lines run on unmarked, which is not what a request looks like.
-GOOD_BLOB = f"earlier conversation text\n{MARKER}{NEW_LOADER}\n\n{MARKER}{GOAL}\n{MAPS}"
-BAD_BLOB = f"earlier conversation text\n{MARKER}{GOAL}\n{MAPS}"
+# ...and the request text ENDS at the last block, and each block is as long as its hook's output (measured
+# 2026-12-17 on both seats), so these end where the last hook's output ends.
+GOOD_BLOB = f"earlier conversation text\n{MARKER}{NEW_LOADER}\n\n{MARKER}{GOAL}"
+BAD_BLOB = f"earlier conversation text\n{MARKER}{GOAL}"
 
 
 def test_it_says_arrived_when_the_page_is_marked_and_its_opening_line_is_in_what_was_sent(tmp_path):
@@ -143,7 +144,7 @@ def test_a_later_record_that_only_names_the_phrase_is_not_a_start_block(tmp_path
 
 
 def test_the_page_quoted_before_the_marker_by_a_summary_does_not_count_as_arrived(tmp_path):
-    blob = f"summary: the page began {OPENER} and more\n{MARKER}{GOAL}\n{MAPS}"
+    blob = f"summary: the page began {OPENER} and more\n{MARKER}{GOAL}"
     t = _write(tmp_path, _start(OLD_LOADER, None, blob))
     got = ar.check(t, _settings(tmp_path))
     assert got.kind == ar.DID_NOT_ARRIVE, got.reason

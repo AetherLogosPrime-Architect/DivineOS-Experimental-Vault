@@ -49,6 +49,10 @@ TAIL_BYTES = 8_000_000
 # Five seconds is slack for jitter, far under the minutes between two real starts (and a request record between
 # two hook groups already cuts them apart regardless).
 _SAME_LAUNCH_SECONDS = 5.0
+# How far a block's length in the request may differ from what its hook recorded. Measured differences were
+# +1, 0, -2 and +2 (a trailing newline, a CRLF), and the separator between blocks adds two; five is slack over
+# that on a small sample (thirteen blocks, all from compaction starts), not a derived constant.
+_LENGTH_SLACK = 5
 _HISTORY = 5
 _MARKER = re.compile(r"SessionStart:[A-Za-z_]+ hook success")
 _BLOB = "api-request-blob"
@@ -176,17 +180,24 @@ def _latest_start(records: list[dict]) -> tuple[list[dict], list[dict]]:
     return groups[-1] if groups else ([], [])
 
 
-def _block_present(text: str, line: str) -> bool:
-    """True when some start marker is IMMEDIATELY followed by ``line``, which is a hook's own first printed line.
+def _block_present(text: str, line: str, length: int) -> bool:
+    """True when some start marker is IMMEDIATELY followed by ``line`` (a hook's own first printed line) and the
+    block then runs to the next marker, or to the end of the text for the last one, for ``length`` characters.
 
-    A real request carries one marker per hook, each followed by that hook's stdout, so a hook's block is
-    exactly this. A marker quoted in a summary is followed by prose, and a hook's line quoted in prose has no
-    marker directly in front of it; neither is a block."""
-    for marker in _MARKER.finditer(text):
+    A real request carries one marker per hook, each followed by that hook's whole output, so a hook's block is
+    exactly this long, give or take a character or two of trimming: measured on both seats, 11 of 11 blocks on
+    one and the loader at 9,021 against 9,023 on the other. A marker quoted in a summary is followed by prose, a
+    hook's line quoted in prose has no marker in front of it, and a short quote of a long hook's opening line is
+    nowhere near the length; none of those is a block, and nothing short of quoting the whole page passes."""
+    markers = list(_MARKER.finditer(text))
+    for i, marker in enumerate(markers):
         at = marker.end()
         while at < len(text) and text[at] in ": \t\r\n":
             at += 1
-        if text.startswith(line, at):
+        if not text.startswith(line, at):
+            continue
+        end = markers[i + 1].start() if i + 1 < len(markers) else len(text)
+        if abs((end - at) - length) <= _LENGTH_SLACK:
             return True
     return False
 
@@ -214,11 +225,13 @@ def check(
     loader = next((r["attachment"] for r in hooks if r["attachment"].get("command") == label), None)
     others = [r["attachment"] for r in hooks if r["attachment"].get("command") != label]
     # Only a MARKED hook's text is put in the request, so only a marked hook is expected to be there.
-    controls = [
-        c
-        for c in (_first_line(a.get("stdout"), 70) for a in others if a.get("hookKinds"))
-        if len(c) >= 15 and c[0] != "{"
-    ]
+    controls: list[tuple[str, int]] = []
+    for a in others:
+        if not a.get("hookKinds"):
+            continue
+        first = _first_line(a.get("stdout"), 70)
+        if len(first) >= 15 and first[0] != "{":
+            controls.append((first, len(str(a.get("stdout") or "").strip())))
     fallback_id = f"{hooks[0].get('timestamp', '')}:{label}"
 
     saw_marker_without_control = False
@@ -228,7 +241,7 @@ def check(
             continue
         # EVERY marked hook's block must be behind its own marker. Two quoted lines out of three, in a summary
         # that discusses the markers, are not a start, and calling them one would turn a bad day into a good one.
-        if not controls or not all(_block_present(text, c) for c in controls):
+        if not controls or not all(_block_present(text, c, n) for c, n in controls):
             saw_marker_without_control = True
             continue
         return _verdict(loader, text, str(blob.get("hash") or fallback_id))
@@ -249,7 +262,7 @@ def _verdict(loader: dict | None, text: str, start_id: str) -> Receipt:
     printed = str(loader.get("stdout") or "")
     opener = _first_line(printed, 80)
     marked = bool(loader.get("hookKinds"))
-    present = bool(opener) and _block_present(text, opener)
+    present = bool(opener) and _block_present(text, opener, len(printed.strip()))
     if marked and present:
         return Receipt(
             ARRIVED, start_id, "marked as context and its opening line was in what was sent"

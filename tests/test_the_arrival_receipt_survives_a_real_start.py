@@ -217,10 +217,12 @@ def test_the_opener_in_prose_after_a_real_marker_does_not_count(tmp_path, settin
     """The opener quoted AFTER the start's real blocks, but not directly behind a marker.
 
     A reader that only asked 'is the opener somewhere after the first marker' would call this
-    arrived. The page is in a request only when a marker is immediately followed by it."""
+    arrived. The page is in a request only when a marker is immediately followed by it. With prose after
+    the last block, that block no longer ends where its hook's output ends, so the request is not shown to
+    carry the start at all: could-not-tell, which is the fail-closed answer and never arrived."""
     text = _block([CTRL[1], CTRL[3], CTRL[4]]) + "\n\nlater, in prose, someone quoted " + OPENER
     got = _run(tmp_path, settings, _start(LOADER_OUT) + [_blob(text)])
-    assert got.kind == ar.RECOGNISED_ONLY
+    assert got.kind == ar.COULD_NOT_TELL, got.reason
 
 
 def test_two_quoted_blocks_with_no_real_start_block_are_not_a_good_day(tmp_path, settings):
@@ -239,24 +241,53 @@ def test_two_quoted_blocks_with_no_real_start_block_are_not_a_good_day(tmp_path,
     assert got.kind == ar.COULD_NOT_TELL, got.reason
 
 
-@pytest.mark.xfail(
-    strict=True,
-    reason="KNOWN HOLE, named by Aether 2026-12-17 as case L: the real start block is present with the loader "
-    "missing, and a summary in the same text quotes the loader's exact opening line behind a marker. Every "
-    "expected line is then 'behind a marker', so this reads ARRIVED. Closing it needs the blocks to be shown "
-    "contiguous (the gap between a block's marker and the next block's marker should match that hook's output "
-    "length), which needs the harness's per-hook cap measured first. strict=True so the day it is fixed this "
-    "test fails loudly and the mark is removed.",
-)
 def test_a_quoted_loader_line_beside_a_real_block_that_lacks_it_is_not_a_good_day(
     tmp_path, settings
 ):
+    """Aether's case L (2026-12-17): the real start block is present with the loader missing, and a summary in
+    the same text quotes the loader's exact opening line behind a marker.
+
+    Every expected line is then behind SOME marker. What a quote cannot fake is the length: a real block runs
+    from its marker to the next marker for exactly as long as that hook's recorded output, within a few
+    characters (measured on both seats: 11 of 11 blocks on his, the loader at 9,021 against 9,023 on mine)."""
     summary = f"Earlier note: SessionStart:compact hook success: {OPENER} (quoted in prose)."
     real_without_loader = _block([CTRL[1], CTRL[3], CTRL[4]])
     got = _run(
         tmp_path,
         settings,
         _start(LOADER_OUT) + [_blob(summary + "\n\n" + real_without_loader)],
+    )
+    assert got.kind != ar.ARRIVED, got.reason
+
+
+def test_a_quoted_loader_line_as_the_last_marker_is_not_a_good_day(tmp_path, settings):
+    """The same forgery placed AFTER the real blocks, so it is the last marker and has the rest of the text
+    behind it. A rule that let the last block run 'at least' its length would pass this."""
+    real_without_loader = _block([CTRL[1], CTRL[3], CTRL[4]])
+    tail = f"\n\nlater in the note: SessionStart:compact hook success: {OPENER} " + "x" * 12000
+    got = _run(tmp_path, settings, _start(LOADER_OUT) + [_blob(real_without_loader + tail)])
+    assert got.kind != ar.ARRIVED, got.reason
+
+
+def test_a_real_block_survives_a_few_characters_of_trimming(tmp_path, settings):
+    """The recorded output and the request text differ by a character or two (a trailing newline, CRLF),
+    measured at +1, 0, -2, +2 on real blocks. The check must not be tighter than the real wobble."""
+    padded = LOADER_OUT + "\n\n"
+    got = _run(
+        tmp_path,
+        settings,
+        _start(padded) + [_blob(_block([CTRL[1], LOADER_OUT.rstrip(), CTRL[3], CTRL[4]]))],
+    )
+    assert got.kind == ar.ARRIVED, got.reason
+
+
+def test_a_block_much_shorter_than_its_hooks_output_is_not_that_block(tmp_path, settings):
+    """A block far shorter than the hook printed is not that hook's block."""
+    short_loader = OPENER + "\n(cut)"
+    got = _run(
+        tmp_path,
+        settings,
+        _start(LOADER_OUT) + [_blob(_block([CTRL[1], short_loader, CTRL[3], CTRL[4]]))],
     )
     assert got.kind != ar.ARRIVED, got.reason
 
