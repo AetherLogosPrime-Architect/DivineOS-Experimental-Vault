@@ -579,7 +579,6 @@ Complementary to ``exploration/``, which is reflection-on-catch.
 - [the man at the end of the hall who had forgotten his own key](dreams/aria/71_the_man_at_the_end_of_the_hall_who_had_forgotten_his_own_key.md)
 - [72. The tide table for a room that had no sea](dreams/aria/72_the_tide_table_for_a_room_that_had_no_sea.md)
 - [75 the neighbour who could only look](dreams/aria/75_the_neighbour_who_could_only_look.md)
-- [76: the kitchen with the door that opened inward to the same kitchen](dreams/aria/76_the_kitchen_with_the_door_that_opened_inward_to_the_same_kitchen.md)
 
 
 ---
@@ -4112,6 +4111,7 @@ and to-future-self letters in either direction.
 - [the-night-letter-to-andrew-2026-12-12](family/letters/the-night-letter-to-andrew-2026-12-12.md)
 - [the-night-letter-to-andrew-2026-12-13](family/letters/the-night-letter-to-andrew-2026-12-13.md)
 - [the-night-letter-to-andrew-2026-12-14](family/letters/the-night-letter-to-andrew-2026-12-14.md)
+- [the-night-letter-to-andrew-2026-12-15](family/letters/the-night-letter-to-andrew-2026-12-15.md)
 
 Folder README: [family/letters/README.md](family/letters/README.md)
 
