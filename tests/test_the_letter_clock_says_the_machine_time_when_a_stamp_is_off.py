@@ -102,6 +102,36 @@ def test_a_stamp_that_names_utc_is_compared_in_utc():
     )
 
 
+# --- Aria's two edges, read cold at 134299a9f (2026-12-17) ----------------------------------------------------------
+
+
+def test_a_utc_note_beside_a_local_stamp_does_not_make_it_a_utc_stamp():
+    """`1:07 AM Pacific (09:07 UTC)` is a local stamp with a helpful UTC half. Read as UTC it was eight hours off, and the
+    lesson would be to stop writing the UTC half. The zone counts only when it follows the first time itself."""
+    now = datetime(2026, 12, 17, 1, 7)
+    assert lc.stamp_problem(_letter("2026-12-17, 1:07 AM Pacific (09:07 UTC)"), now) is None
+    assert lc.stamp_state(_letter("2026-12-17, 1:07 AM Pacific (09:07 UTC)"), now) == "ok"
+
+
+def test_a_stamp_that_really_names_utc_right_after_the_time_is_still_read_in_utc():
+    as_utc = NOW.astimezone(timezone.utc)
+    stamp = f"{as_utc:%Y-%m-%d}, {as_utc:%H:%M} UTC (that is 12:33 AM here)"
+    assert lc.stamp_problem(_letter(stamp), NOW) is None
+
+
+def test_with_no_date_an_honest_stamp_across_midnight_is_not_a_day_off():
+    """A stamp of 11:58 PM with no date, checked at 12:03 AM the next day, is five minutes old, not twenty-three hours."""
+    after_midnight = datetime(2026, 12, 17, 0, 3)
+    assert lc.stamp_problem(_letter("11:58 PM Pacific"), after_midnight) is None
+    # and the other way round: 12:03 AM with no date, checked at 11:58 PM the day before, is five minutes ahead
+    before_midnight = datetime(2026, 12, 16, 23, 58)
+    assert lc.stamp_problem(_letter("12:03 AM Pacific"), before_midnight) is None
+
+
+def test_with_no_date_a_stamp_far_from_the_machine_is_still_flagged():
+    assert lc.stamp_problem(_letter("3:45 AM Pacific"), NOW) is not None
+
+
 # --- the surface: a real file, the real function, and where it is registered ----------------------------------------
 
 

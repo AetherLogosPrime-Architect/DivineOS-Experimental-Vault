@@ -29,6 +29,7 @@ _TIME = re.compile(r"\b(?P<h>[01]?\d|2[0-3]):(?P<m>[0-5]\d)\b(?:[ \t]*(?P<ap>[Aa
 # an hour with no minutes: "about 1 AM"
 _HOUR_ONLY = re.compile(r"\b(?P<h>1[0-2]|0?[1-9])[ \t]*(?P<ap>[AaPp])\.?[Mm]\.?\b")
 _UTC = re.compile(r"\b(?:UTC|GMT|Z)\b")
+_ZONE_REACH = 8  # characters after the time within which a zone word belongs to that time
 
 
 def _read_stamp(value: str) -> tuple[int, int, bool, tuple[int, int, int] | None] | None:
@@ -47,7 +48,10 @@ def _read_stamp(value: str) -> tuple[int, int, bool, tuple[int, int, int] | None
         hour = hour % 12 + (12 if ap.lower() == "p" else 0)
     date = _DATE.search(value)
     ymd = (int(date.group(1)), int(date.group(2)), int(date.group(3))) if date else None
-    return hour, minute, bool(_UTC.search(value)), ymd
+    # The zone counts only when it sits right after the time itself (Aria's cold read, 2026-12-17): "1:07 AM Pacific
+    # (09:07 UTC)" is a local stamp with a helpful UTC half, and reading it as UTC told the writer off for the half that
+    # helps a reader on another clock.
+    return hour, minute, bool(_UTC.search(value[match.end() : match.end() + _ZONE_REACH])), ymd
 
 
 def _clock_text(hour: int, minute: int) -> str:
@@ -69,12 +73,21 @@ def stamp_state(text: str, now: datetime) -> str:
         return "could-not-read"
     hour, minute, in_utc, ymd = stamp
     ref = _machine_reading(now, in_utc)
-    year, month, day = ymd if ymd is not None else (ref.year, ref.month, ref.day)
     try:
-        written = datetime(year, month, day, hour, minute)
+        if ymd is not None:
+            gap = abs(datetime(*ymd, hour, minute) - ref)
+        else:
+            # No date on the line: the stamp is on whichever of yesterday, today or tomorrow sits nearest the machine's
+            # time, so an honest 11:58 PM checked at 12:03 AM is five minutes old and not twenty-three hours ahead.
+            candidates = (
+                datetime.combine(ref.date() + timedelta(days=d), datetime.min.time()).replace(
+                    hour=hour, minute=minute
+                )
+                for d in (-1, 0, 1)
+            )
+            gap = min(abs(day - ref) for day in candidates)
     except ValueError:
         return "could-not-read"
-    gap = abs(written - ref)
     return "ok" if gap <= timedelta(minutes=SLACK_MINUTES) else "off"
 
 
