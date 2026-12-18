@@ -300,6 +300,71 @@ def test_no_temporary_file_is_left_and_every_record_is_valid_json(seat) -> None:
         json.loads(p.read_text(encoding="utf-8"))
 
 
+def _add_remote_holding(work: Path, name: str, branches: tuple[str, ...]) -> str:
+    """A second bare remote that holds the given branches (as the vault does on Aether's seat)."""
+    bare = (work.parent / f"{name}.git").as_posix()
+    _git(work.parent, "init", "-q", "--bare", bare)
+    _git(work, "remote", "add", name, bare)
+    for branch in branches:
+        _git(work, "push", "-q", name, branch)
+    return bare
+
+
+def test_a_bare_push_is_checked_against_the_remote_the_branch_goes_to_not_origin(seat) -> None:
+    """Aether's cold read, 2026-12-18: a plain `git push` goes to the branch's upstream (his seat's is `vault`), and the
+    hook asked origin, found no ref and wrote not_on_remote for a push that landed: the 12-05 failure again."""
+    work, home, seat_dir = seat
+    _add_remote_holding(work, "vault", ("feature",))
+    _git(work, "config", "branch.feature.remote", "vault")
+    _git(work, "config", "branch.feature.merge", "refs/heads/feature")
+    _run(work, home, seat_dir, "git push")
+    rec = _record_for_remote(seat_dir, "vault")
+    assert rec is not None and rec["status"] == "verified" and rec["branch"] == "feature"
+    assert _record(seat_dir, "feature", remote="origin") is None
+
+
+def test_a_bare_push_with_no_way_to_tell_the_remote_is_could_not_check_not_a_guess(seat) -> None:
+    work, home, seat_dir = seat
+    _add_remote_holding(
+        work, "vault", ()
+    )  # two remotes, no upstream, no pushDefault: git itself would refuse
+    _run(work, home, seat_dir, "git push")
+    rec = _record_for_remote(seat_dir, "")
+    assert rec is not None and rec["status"] == "could_not_check"
+    assert not (seat_dir / "push_verified" / "origin__feature.json").exists()
+
+
+def test_head_to_a_named_branch_keeps_the_name_it_was_pushed_to(seat) -> None:
+    """`git push origin HEAD:other` while on `feature` wrote to `other`; the hook threw the name away and checked
+    `feature`, which could read a false not_on_remote, or a false verified if `feature` happened to sit at that tip."""
+    work, home, seat_dir = seat
+    _run(work, home, seat_dir, "git push origin HEAD:other")
+    rec = _record(seat_dir, "other")
+    assert rec is not None and rec["status"] == "not_on_remote" and rec["branch"] == "other"
+    assert _record(seat_dir, "feature") is None
+
+
+def test_the_record_names_the_remotes_own_tip_so_a_descendant_can_be_told_from_a_miss(seat) -> None:
+    """If a bot or a reviewer's merge added a commit after the push, the remote tip is a descendant of the pushed sha and
+    the work DID land; a reader can only see that with the remote's tip as a field, not buried in the reason text."""
+    work, home, seat_dir = seat
+    _run(work, home, seat_dir, "git push origin main")
+    ok = _record(seat_dir, "main")
+    assert ok["remote_tip"] == ok["sha"]
+    _run(work, home, seat_dir, "git push origin feature")
+    missing = _record(seat_dir, "feature")
+    assert missing["remote_tip"] == ""
+    main_tip = subprocess.run(
+        ["git", "rev-parse", "main"], cwd=work, capture_output=True, text=True
+    ).stdout.strip()
+    _git(
+        work, "push", "-q", "origin", "main:other"
+    )  # remote `other` now sits at main, not at feature
+    _run(work, home, seat_dir, "git push origin feature:other")
+    differs = _record(seat_dir, "other")
+    assert differs["status"] == "not_on_remote" and differs["remote_tip"] == main_tip
+
+
 def test_the_hook_builds_no_seat_folder_path_by_hand() -> None:
     """A rule in a header rots (walk Breaker). The house has one resolver for a seat's folder; this hook asks it."""
     text = HOOK.read_text(encoding="utf-8")

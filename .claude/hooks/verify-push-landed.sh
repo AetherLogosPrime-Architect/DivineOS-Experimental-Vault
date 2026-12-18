@@ -139,8 +139,8 @@ if ":" in refspec:
 else:
     local_branch, remote_branch = refspec, refspec
 remote_branch = remote_branch.replace("refs/heads/", "", 1)
-if local_branch == "HEAD":
-    remote_branch = ""  # resolved to the checked-out branch by the caller
+if local_branch == "HEAD" and ":" not in refspec:
+    remote_branch = ""  # `push origin HEAD`: the checked-out branch, resolved by the caller. `HEAD:name` keeps its name.
 print(f"OK|{remote}|{local_branch}|{remote_branch}")
 PYEOF
 
@@ -161,7 +161,6 @@ REMOTE=$(printf '%s' "$PARSED" | cut -d'|' -f2)
 LOCAL_BRANCH=$(printf '%s' "$PARSED" | cut -d'|' -f3)
 REMOTE_BRANCH=$(printf '%s' "$PARSED" | cut -d'|' -f4)
 
-[ -z "$REMOTE" ] && REMOTE="origin"
 if [ -z "$LOCAL_BRANCH" ] || [ "$LOCAL_BRANCH" = "HEAD" ]; then
   LOCAL_BRANCH=$(git rev-parse --abbrev-ref HEAD 2>/dev/null)
 fi
@@ -171,13 +170,24 @@ if [ -z "$LOCAL_BRANCH" ] || [ "$LOCAL_BRANCH" = "HEAD" ]; then
 fi
 [ -z "$REMOTE_BRANCH" ] && REMOTE_BRANCH="$LOCAL_BRANCH"
 
+# A push with no remote named goes where GIT sends it, in git's own order (found by Aether's cold read 2026-12-18: his
+# branches go to `vault`, and asking `origin` read a landed push as a miss): the branch's pushRemote, then
+# remote.pushDefault, then the branch's upstream remote, then the only remote if there is exactly one. Anything else is a
+# question this hook cannot answer, and it says so instead of guessing.
+if [ -z "$REMOTE" ]; then
+  REMOTE=$(git config "branch.$LOCAL_BRANCH.pushRemote" 2>/dev/null || git config remote.pushDefault 2>/dev/null || git config "branch.$LOCAL_BRANCH.remote" 2>/dev/null)
+  if [ -z "$REMOTE" ] && [ "$(git remote 2>/dev/null | wc -l | tr -d ' ')" = "1" ]; then
+    REMOTE=$(git remote)
+  fi
+fi
+
 # Write ONE record, atomically (temp file then rename), named by remote and branch with every unsafe character encoded:
 # a branch like aria/some-name must not make a subfolder (walk Schneier). Args: status reason sha.
 write_record() {
   "$PYTHON_BIN" -c '
 import hashlib, json, os, sys, tempfile, time
 from urllib.parse import quote
-records, remote, branch, status, reason, sha = sys.argv[1:7]
+records, remote, branch, status, reason, sha, remote_tip = sys.argv[1:8]
 def part(text):
     # A file name is only a handle. A long remote (a URL, a path) expands under encoding past what Windows will create,
     # and the record then silently does not exist; so a long part becomes a short fingerprint, and the whole remote and
@@ -186,12 +196,12 @@ def part(text):
     return encoded if len(encoded) <= 80 else "h-" + hashlib.sha256(text.encode("utf-8")).hexdigest()[:24]
 name = part(remote) + "__" + part(branch) + ".json"
 fd, tmp = tempfile.mkstemp(dir=records, prefix=".", suffix=".tmp")
-rec = {"status": status, "reason": reason, "branch": branch, "remote": remote, "sha": sha,
+rec = {"status": status, "reason": reason, "branch": branch, "remote": remote, "sha": sha, "remote_tip": remote_tip,
        "checked_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
 with os.fdopen(fd, "w", encoding="utf-8") as fh:
     json.dump(rec, fh)
 os.replace(tmp, os.path.join(records, name))
-' "$RECORDS" "$REMOTE" "$REMOTE_BRANCH" "$1" "$2" "$3" 2>/dev/null || echo "[verify-push] could not write the record" >&2
+' "$RECORDS" "$REMOTE" "$REMOTE_BRANCH" "$1" "$2" "$3" "${4:-}" 2>/dev/null || echo "[verify-push] could not write the record" >&2
 }
 
 LOCAL_TIP=$(git rev-parse "refs/heads/$LOCAL_BRANCH" 2>/dev/null)
@@ -203,6 +213,11 @@ fi
 
 # A remote that is not configured here (a URL, a typo) is never contacted: could_not_check, not a network call to whatever
 # host the command names (walk Schneier).
+if [ -z "$REMOTE" ]; then
+  write_record could_not_check "no remote was named and git's own rules (pushRemote, pushDefault, upstream, a single remote) do not pick one" "$LOCAL_TIP"
+  echo "[verify-push] COULD NOT CHECK: no remote named and none to infer" >&2
+  exit 0
+fi
 if ! git remote get-url "$REMOTE" >/dev/null 2>&1; then
   write_record could_not_check "remote $REMOTE is not configured in this repository" "$LOCAL_TIP"
   echo "[verify-push] COULD NOT CHECK: remote $REMOTE is not configured here" >&2
@@ -239,12 +254,12 @@ while [ "$attempt" -le "$PUSH_VERIFY_MAX_RETRIES" ]; do
 done
 
 if [ -z "$REMOTE_TIP" ] || [ "$REMOTE_TIP" != "$LOCAL_TIP" ]; then
-  write_record not_on_remote "$LAST_REASON (after $PUSH_VERIFY_MAX_RETRIES tries)" "$LOCAL_TIP"
+  write_record not_on_remote "$LAST_REASON (after $PUSH_VERIFY_MAX_RETRIES tries)" "$LOCAL_TIP" "$REMOTE_TIP"
   echo "[verify-push] NOT ON REMOTE after $PUSH_VERIFY_MAX_RETRIES tries: $LAST_REASON" >&2
   exit 0
 fi
 
 # Both tips match. THIS is the only path that writes `verified`.
-write_record verified "the remote's tip is the local tip" "$LOCAL_TIP"
+write_record verified "the remote's tip is the local tip" "$LOCAL_TIP" "$REMOTE_TIP"
 echo "[verify-push] verified: $LOCAL_BRANCH on $REMOTE as $REMOTE_BRANCH at $LOCAL_TIP" >&2
 exit 0
