@@ -54,6 +54,8 @@ EXIT_COULD_NOT_CHECK = 3
 
 _ASK_TIMEOUT_SECONDS = 20
 _NAME_PART_LIMIT = 80  # longer encoded parts become a fingerprint: a file name is only a handle
+_REPLACE_TRIES = 40
+_REPLACE_PAUSE_SECONDS = 0.05
 
 
 class CouldNotCheck(Exception):
@@ -152,7 +154,16 @@ def write_record(
     try:
         with os.fdopen(fd, "w", encoding="utf-8") as handle:
             json.dump(record, handle)
-        os.replace(tmp, target)
+        for attempt in range(_REPLACE_TRIES):
+            try:
+                os.replace(tmp, target)
+                break
+            except PermissionError:
+                # Windows refuses a rename over a file another process is replacing at this very moment (found by
+                # eight writers at once); the other writer finishes in milliseconds, so wait and try again.
+                if attempt + 1 == _REPLACE_TRIES:
+                    raise
+                time.sleep(_REPLACE_PAUSE_SECONDS)
     except BaseException:
         if os.path.exists(tmp):
             os.unlink(tmp)
@@ -184,6 +195,14 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--remote", default=None, help="Remote name. Omitted: git's own order, never assumed origin.")
     parser.add_argument("--expected-sha", default=None, help="Sha the remote should be at (7+ hex, resolved to full).")
     parser.add_argument("--print-only", action="store_true", help="Print the remote SHA and exit 0 (no comparison).")
+    parser.add_argument(
+        "--retries",
+        type=int,
+        default=1,
+        help="Asks to make when the answer is 'absent' or 'a different tip' (a lagging copy can say so for a push that "
+        "did land). A FAILED ask is never retried.",
+    )
+    parser.add_argument("--retry-sleep", type=float, default=0.0, help="Seconds between those asks.")
     parser.add_argument("--write-record", action="store_true", help="Leave the per-branch record (needs --records).")
     parser.add_argument("--records", default=None, help="Folder for records. No default: it must be given.")
     parser.add_argument("--source", default="hand", choices=["hook", "wrapper", "hand"])
@@ -223,7 +242,14 @@ def main(argv: list[str] | None = None) -> int:
         return could_not_check(f"remote {remote} is not configured in this repository")
     try:
         sha = _full_sha(args.expected_sha) if args.expected_sha else _local_tip(local_branch)
-        remote_tip = ask_remote(remote, args.branch)
+        remote_tip = ""
+        tries = max(1, args.retries)
+        for attempt in range(tries):
+            remote_tip = ask_remote(remote, args.branch)  # a failed ask raises here and is never retried
+            if remote_tip == sha:
+                break
+            if attempt + 1 < tries and args.retry_sleep > 0:
+                time.sleep(args.retry_sleep)
     except CouldNotCheck as exc:
         return could_not_check(str(exc))
 
@@ -233,6 +259,10 @@ def main(argv: list[str] | None = None) -> int:
             return EXIT_PRINT_ONLY_MISSING
         print(remote_tip)
         return EXIT_VERIFIED
+
+    # One stable line for any caller that must tell a missing ref from a different tip without reading a sentence.
+    # It is printed only when the remote ANSWERED: its absence means the question could not be asked.
+    print(f"REMOTE_TIP={remote_tip}")
 
     if remote_tip and remote_tip == sha:
         failed = _leave_record(

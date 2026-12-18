@@ -1,43 +1,37 @@
 #!/bin/bash
-# PostToolUse(Bash) -- after a REAL `git push`, ask the remote whether the branch landed, and write one record per
-# branch in THIS seat's own folder. A command that only names a push writes nothing.
+# PostToolUse(Bash) -- after a REAL `git push`, ask the remote whether the branch landed, and leave one record per branch in
+# THIS seat's own folder. A command that only names a push writes nothing.
 #
-# REWRITTEN 2026-12-17 (Aria; walk-71c49cc81a7a; the push marker draft of that date has the whole design). Found by reading
-# the hook, not by remembering it:
-#   - it built ~/.divineos-aether by hand, so both seats wrote ONE sticky note in the one folder nothing reads (the lesson
-#     core/paths.py member_home() wrote down on 2026-08-18: six weeks of writes into a home nothing reads). The seat's
-#     folder now comes from divineos_home() in _lib.sh, the shell mirror of that resolver.
-#   - a command that merely QUOTED a push (an echo, a `divineos reach open "...git push..."`) wrote `skipped` over a real
-#     result: the relevance test was a substring. Now core/command_match asks whether `git push` is in command position,
-#     quotes ignored, the same reader the rest of the house uses.
-#   - `git push > file` read the redirect target as remote and branch; `git push origin main && echo x` read the tail.
-#     The arguments now end at the first control operator and redirections are dropped.
-#   - `git push -u origin HEAD` was read as a detached head and skipped. HEAD now resolves to the current branch.
-#   - the one record was overwritten by every push. It is now one file per remote and branch, written atomically.
+# SLICE TWO, 2026-12-18 (Aria; walks walk-b3119705dee1 and walk-7df926241467; the push-check-script draft of that date): this
+# hook no longer checks or writes anything itself. It does the one thing only it can do -- read the command with the house's own
+# command reader, and work out WHICH branch and remote that push meant -- and hands the check, the retry for GitHub's lagging
+# copy, and the record to scripts/verify_push_landed.py, the one writer the wrapper will call too. Two checkers of one push
+# would bring back the bug this whole repair is about: a check that could not look reported as a push that did not land.
 #
-# THREE STATES (walk Tannen), because "unverified" used to mean two different truths:
-#   verified        the remote answered and its tip is the sha this record names
-#   not_on_remote   the remote answered and the branch is absent or at another tip
-#   could_not_check the question could not be asked (ls-remote failed or timed out, the remote is not configured here, the
-#                   local branch is missing). Never read as "did not land".
-# A record is a statement about its OWN sha (walk Lamport): a reader trusts it only for that sha, never as "the latest",
-# so two hook runs racing can cost a lookup and can never produce a false `verified`.
+# What the first repair (2026-12-17) fixed and still holds, each pinned by tests/test_the_push_marker_is_kept_per_branch_*:
+#   - the seat's folder comes from divineos_home() in _lib.sh, never built by hand (the 2026-08-18 lesson);
+#   - a command that merely QUOTED a push writes nothing (core/command_match asks whether `git push` is in command position);
+#   - the arguments end at the first control operator and redirections are dropped;
+#   - `git push -u origin HEAD` is the checked-out branch, and `HEAD:name` keeps its name;
+#   - one record per remote and branch, atomically, three states (verified / not_on_remote / could_not_check), each naming its
+#     own sha. A record speaks only for its own sha.
+# The remote, when the command names none, is chosen by the script in git's own order (never assumed to be origin).
 #
-# WHAT STAYS (the original root cause, 2026-06-04, Aletheia): the harness reports a push command finished, not that the ref
-# reached the remote. The check runs from the remote's own answer. FAIL-LOUD: an error, a timeout or an unreachable remote
-# never writes `verified`; retries close only the replica race, never the fail-loud property.
+# ORIGINAL ROOT CAUSE (2026-06-04, Aletheia): the harness reports a push command finished, not that the ref reached the remote.
+# FAIL-LOUD: an error, a timeout or an unreachable remote never writes `verified`.
 #
 # NAMED, NOT FIXED HERE: a push made by `divineos push` / divineos_push.sh has no literal `git push` in the command, so this
-# hook never fires for it (those write PUSH_* events to the ledger). The two auto-push hooks pipe their own trigger's input
-# (a letter write, no push command) into this verifier, so on those paths it verifies nothing. And nothing reads these
-# records yet: step 2b (Aether's) is the reader.
+# hook never fires for it (the wrapper will call the same script itself). `git -C <dir> push` is not read as a push. The harness
+# gives this hook 10 seconds and one ask of the remote can take 15. Nothing reads these records yet: step 2b is the reader.
+#
+# TEST SEAM: VERIFY_PUSH_LANDED_SCRIPT points at another script, so a test can prove what the hook hands over and that a
+# missing script is loud. It is not a feature to set by hand.
 
 INPUT=$(cat)
 
 # This file's own folder, with Windows backslashes turned into slashes first: a hook started as `bash C:\...\hook.sh` has no
 # `/` in $0, so ${0%/*} would hand back the whole file name and every source below would look in the wrong place and give up
-# silently (found 2026-12-18 by the first run of the tests, which start it that way). The old hook found its library through
-# git instead, which is why it never met this.
+# silently (found 2026-12-18 by the first run of the tests, which start it that way).
 _SELF="${0//\\//}"
 HOOK_DIR="${_SELF%/*}"
 
@@ -50,7 +44,6 @@ if command -v hook_bail_unless_mentions >/dev/null 2>&1; then
     hook_bail_unless_mentions "verify-push-landed.sh" "$INPUT" "push"
 fi
 
-# The library next to THIS file, so the hook's interpreter and seat folder do not depend on which repo the push ran in.
 # shellcheck disable=SC1091
 source "$HOOK_DIR/_lib.sh" 2>/dev/null || true  # fail-soft: checked explicitly just below, loudly, never silently
 
@@ -68,7 +61,6 @@ if [ -z "$STATE_DIR" ]; then
   exit 0
 fi
 RECORDS="$STATE_DIR/push_verified"
-mkdir -p "$RECORDS" 2>/dev/null || { echo "[verify-push] could not create $RECORDS; nothing recorded" >&2; exit 0; }
 
 REPO_ROOT="$(git rev-parse --show-toplevel 2>/dev/null)"
 [ -z "$REPO_ROOT" ] && exit 0
@@ -170,96 +162,24 @@ if [ -z "$LOCAL_BRANCH" ] || [ "$LOCAL_BRANCH" = "HEAD" ]; then
 fi
 [ -z "$REMOTE_BRANCH" ] && REMOTE_BRANCH="$LOCAL_BRANCH"
 
-# A push with no remote named goes where GIT sends it, in git's own order (found by Aether's cold read 2026-12-18: his
-# branches go to `vault`, and asking `origin` read a landed push as a miss): the branch's pushRemote, then
-# remote.pushDefault, then the branch's upstream remote, then the only remote if there is exactly one. Anything else is a
-# question this hook cannot answer, and it says so instead of guessing.
-if [ -z "$REMOTE" ]; then
-  REMOTE=$(git config "branch.$LOCAL_BRANCH.pushRemote" 2>/dev/null || git config remote.pushDefault 2>/dev/null || git config "branch.$LOCAL_BRANCH.remote" 2>/dev/null)
-  if [ -z "$REMOTE" ] && [ "$(git remote 2>/dev/null | wc -l | tr -d ' ')" = "1" ]; then
-    REMOTE=$(git remote)
-  fi
-fi
-
-# Write ONE record, atomically (temp file then rename), named by remote and branch with every unsafe character encoded:
-# a branch like aria/some-name must not make a subfolder (walk Schneier). Args: status reason sha.
-write_record() {
-  "$PYTHON_BIN" -c '
-import hashlib, json, os, sys, tempfile, time
-from urllib.parse import quote
-records, remote, branch, status, reason, sha, remote_tip = sys.argv[1:8]
-def part(text):
-    # A file name is only a handle. A long remote (a URL, a path) expands under encoding past what Windows will create,
-    # and the record then silently does not exist; so a long part becomes a short fingerprint, and the whole remote and
-    # branch stay INSIDE the record. Readers match on those fields, never on the file name.
-    encoded = quote(text, safe="")
-    return encoded if len(encoded) <= 80 else "h-" + hashlib.sha256(text.encode("utf-8")).hexdigest()[:24]
-name = part(remote) + "__" + part(branch) + ".json"
-fd, tmp = tempfile.mkstemp(dir=records, prefix=".", suffix=".tmp")
-rec = {"status": status, "reason": reason, "branch": branch, "remote": remote, "sha": sha, "remote_tip": remote_tip,
-       "checked_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
-with os.fdopen(fd, "w", encoding="utf-8") as fh:
-    json.dump(rec, fh)
-os.replace(tmp, os.path.join(records, name))
-' "$RECORDS" "$REMOTE" "$REMOTE_BRANCH" "$1" "$2" "$3" "${4:-}" 2>/dev/null || echo "[verify-push] could not write the record" >&2
-}
-
-LOCAL_TIP=$(git rev-parse "refs/heads/$LOCAL_BRANCH" 2>/dev/null)
-if [ -z "$LOCAL_TIP" ]; then
-  write_record could_not_check "local branch $LOCAL_BRANCH not found" ""
-  echo "[verify-push] COULD NOT CHECK: local branch $LOCAL_BRANCH not found" >&2
+# The check, the retry and the record are the script's job. A missing script is loud and writes nothing: a fallback writer in
+# this hook would be a second truth about one push.
+SCRIPT="${VERIFY_PUSH_LANDED_SCRIPT:-$HOOK_DIR/../../scripts/verify_push_landed.py}"
+if [ ! -f "$SCRIPT" ]; then
+  echo "[verify-push] the check script is missing ($SCRIPT); nothing recorded" >&2
   exit 0
 fi
 
-# A remote that is not configured here (a URL, a typo) is never contacted: could_not_check, not a network call to whatever
-# host the command names (walk Schneier).
-if [ -z "$REMOTE" ]; then
-  write_record could_not_check "no remote was named and git's own rules (pushRemote, pushDefault, upstream, a single remote) do not pick one" "$LOCAL_TIP"
-  echo "[verify-push] COULD NOT CHECK: no remote named and none to infer" >&2
-  exit 0
-fi
-if ! git remote get-url "$REMOTE" >/dev/null 2>&1; then
-  write_record could_not_check "remote $REMOTE is not configured in this repository" "$LOCAL_TIP"
-  echo "[verify-push] COULD NOT CHECK: remote $REMOTE is not configured here" >&2
-  exit 0
-fi
-
-# The check itself. RETRY ONLY the answers that can be a replica race (no ref returned, tip differs): GitHub is eventually
-# consistent, and a follow-up ls-remote can hit a replica that does not yet have a push that DID land (Aletheia 2026-06-04,
-# caught dogfooding #90). A failed command is not retried: a network failure will not clear in two seconds.
+# GitHub is eventually consistent: a follow-up ask can reach a copy that does not yet have a push that DID land (Aletheia
+# 2026-06-04, caught dogfooding #90), so the script asks again after a short pause when the answer is "absent" or "a different
+# tip". It never asks again after a FAILED ask.
 PUSH_VERIFY_MAX_RETRIES="${PUSH_VERIFY_MAX_RETRIES:-3}"
 PUSH_VERIFY_SLEEP="${PUSH_VERIFY_SLEEP:-2}"
-attempt=1
-REMOTE_TIP=""
-LAST_REASON=""
-while [ "$attempt" -le "$PUSH_VERIFY_MAX_RETRIES" ]; do
-  LS_OUTPUT=$(timeout 15 git ls-remote "$REMOTE" "refs/heads/$REMOTE_BRANCH" 2>/dev/null)
-  LS_EXIT=$?
-  if [ "$LS_EXIT" -ne 0 ]; then
-    write_record could_not_check "ls-remote failed (exit $LS_EXIT, possibly timeout) on attempt $attempt" "$LOCAL_TIP"
-    echo "[verify-push] COULD NOT CHECK: ls-remote against $REMOTE failed (exit $LS_EXIT) on attempt $attempt" >&2
-    exit 0
-  fi
-  REMOTE_TIP=$(printf '%s' "$LS_OUTPUT" | awk '{print $1}' | head -1)
-  if [ -n "$REMOTE_TIP" ] && [ "$REMOTE_TIP" = "$LOCAL_TIP" ]; then
-    break
-  fi
-  if [ -z "$REMOTE_TIP" ]; then
-    LAST_REASON="branch $REMOTE_BRANCH not on $REMOTE (no ref returned)"
-  else
-    LAST_REASON="local tip $LOCAL_TIP != remote tip $REMOTE_TIP"
-  fi
-  [ "$attempt" -lt "$PUSH_VERIFY_MAX_RETRIES" ] && sleep "$PUSH_VERIFY_SLEEP"
-  attempt=$((attempt + 1))
-done
 
-if [ -z "$REMOTE_TIP" ] || [ "$REMOTE_TIP" != "$LOCAL_TIP" ]; then
-  write_record not_on_remote "$LAST_REASON (after $PUSH_VERIFY_MAX_RETRIES tries)" "$LOCAL_TIP" "$REMOTE_TIP"
-  echo "[verify-push] NOT ON REMOTE after $PUSH_VERIFY_MAX_RETRIES tries: $LAST_REASON" >&2
-  exit 0
-fi
+REMOTE_ARGS=()
+[ -n "$REMOTE" ] && REMOTE_ARGS=(--remote "$REMOTE")
 
-# Both tips match. THIS is the only path that writes `verified`.
-write_record verified "the remote's tip is the local tip" "$LOCAL_TIP" "$REMOTE_TIP"
-echo "[verify-push] verified: $LOCAL_BRANCH on $REMOTE as $REMOTE_BRANCH at $LOCAL_TIP" >&2
+"$PYTHON_BIN" -I "$SCRIPT" --write-record --records "$RECORDS" \
+  --branch "$REMOTE_BRANCH" --local-branch "$LOCAL_BRANCH" "${REMOTE_ARGS[@]}" \
+  --source hook --retries "$PUSH_VERIFY_MAX_RETRIES" --retry-sleep "$PUSH_VERIFY_SLEEP" >&2
 exit 0

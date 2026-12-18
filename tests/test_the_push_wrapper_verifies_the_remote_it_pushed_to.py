@@ -93,30 +93,35 @@ def _run(repo: Path, args: list[str], script_text: str | None = None):
     assert BASH is not None
     script = WRAPPER
     if script_text is not None:
-        script = repo.parent / "old_wrapper.sh"
+        # Beside the real wrapper, because the wrapper finds the shared library and the check script relative to itself.
+        script = WRAPPER.parent / "_old_wrapper_for_the_control.sh"
         script.write_text(script_text, encoding="utf-8", newline="\n")
     env = dict(os.environ)
     env["DIVINEOS_HOME"] = str(repo.parent / "home")
     env["DIVINEOS_SKIP_TESTS"] = "1"
-    return subprocess.run(
-        [BASH, str(script), *args],
-        capture_output=True,
-        text=True,
-        env=env,
-        cwd=str(repo),
-        timeout=300,
-    )
+    try:
+        return subprocess.run(
+            [BASH, str(script), *args],
+            capture_output=True,
+            text=True,
+            env=env,
+            cwd=str(repo),
+            timeout=300,
+        )
+    finally:
+        if script_text is not None:
+            script.unlink(missing_ok=True)
 
 
 def _old_wrapper_text() -> str:
     """The wrapper as it was: the after-push check asks origin whatever remote was pushed to."""
     text = WRAPPER.read_text(encoding="utf-8")
-    marker = 'git ls-remote "$PUSH_REMOTE" "refs/heads/$TARGET_BRANCH"'
+    marker = 'CHECK_ARGS+=(--remote "$PUSH_REMOTE")'
     assert text.count(marker) == 1, (
         "could not rebuild the old wrapper: the remote lookup did not match. The control "
         "cannot be built, so these tests prove nothing about the defect."
     )
-    return text.replace(marker, 'git ls-remote origin "refs/heads/$TARGET_BRANCH"')
+    return text.replace(marker, "CHECK_ARGS+=(--remote origin)")
 
 
 def test_a_push_to_another_remote_is_verified_on_that_remote(repo: Path):

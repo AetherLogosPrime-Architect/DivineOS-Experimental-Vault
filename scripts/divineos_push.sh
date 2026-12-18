@@ -228,29 +228,79 @@ if [[ -z "$LOCAL_SHA" ]]; then
     exit 0
 fi
 
-# Look up the remote ref. Sleep briefly to let GitHub propagate (rare
-# but not zero).
-sleep 1
-REMOTE_SHA="$(git ls-remote "$PUSH_REMOTE" "refs/heads/$TARGET_BRANCH" 2>/dev/null | awk '{print $1}')"  # fail-soft: an unreachable remote yields an empty sha, which the check just below reports as the failed push it is
-
-if [[ -z "$REMOTE_SHA" ]]; then
+# THE AFTER-PUSH CHECK IS THE ONE WRITER'S, NOT THIS SCRIPT'S (2026-12-18, Aether with Aria; the 12-18 wrapper draft).
+# This block used to ask the remote itself with `git ls-remote ... | awk`, which threw away ls-remote's exit status: an
+# unreachable remote, a failed login and a branch that is truly absent were one empty string and one exit 22, so a push
+# that had landed during a bad network minute was told to its caller as a failed push. It also left nothing the
+# per-branch reader could see. Now the one writer (scripts/verify_push_landed.py) asks, keeps the answer's status, and
+# leaves the record; this block only maps its three answers to this wrapper's verdict lines. The seat's folder comes from
+# the same resolver the hook uses (divineos_home in _lib.sh), never a second copy of it.
+_HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+RECORDS=""
+CHECK_PY=""
+if [[ -f "$_HERE/../.claude/hooks/_lib.sh" ]]; then
+    # shellcheck source=/dev/null
+    source "$_HERE/../.claude/hooks/_lib.sh" 2>/dev/null || true  # fail-soft: without the library this wrapper cannot find the seat folder or the interpreter, and says so below instead of guessing
+    if command -v divineos_home >/dev/null 2>&1; then
+        RECORDS="$(divineos_home)/push_verified"
+    fi
+    if command -v find_divineos_python >/dev/null 2>&1; then
+        CHECK_PY="$(find_divineos_python 2>/dev/null)" || CHECK_PY=""  # fail-soft: no usable interpreter is reported as UNVERIFIED below, never as a failed push
+    fi
+fi
+if [[ -z "$CHECK_PY" || ! -f "$_HERE/verify_push_landed.py" ]]; then
     echo ""
-    echo "[divineos-push] WARNING: remote ref refs/heads/$TARGET_BRANCH not found after push" >&2
-    echo "[divineos-push] result: exit=22 (PUSH_FAILED_silently — remote ref missing)"
-    say_verdict "REFUSED exit=22 -- the remote ref is missing after a push that claimed success"
-    exit 22
+    echo "[divineos-push] result: exit=0 (PUSHED+UNVERIFIED, the check could not be run here)"
+    say_verdict "PUSHED+UNVERIFIED exit=0 -- no interpreter or no check script, so the remote was not asked"
+    exit 0
 fi
 
-if [[ "$LOCAL_SHA" != "$REMOTE_SHA" ]]; then
-    echo ""
-    echo "[divineos-push] WARNING: local sha $LOCAL_SHA != remote sha $REMOTE_SHA" >&2
-    echo "[divineos-push] result: exit=23 (PUSH_FAILED_silently — remote sha mismatch)"
-    say_verdict "REFUSED exit=23 -- the remote revision does not match the one pushed"
-    exit 23
+CHECK_ARGS=(--branch "$TARGET_BRANCH" --local-branch "$PUSH_SOURCE" --expected-sha "$LOCAL_SHA")
+if [[ -n "$REMOTE_SEEN" ]]; then
+    CHECK_ARGS+=(--remote "$PUSH_REMOTE")
+fi
+if [[ -n "$RECORDS" ]]; then
+    CHECK_ARGS+=(--write-record --records "$RECORDS" --source wrapper)
 fi
 
-echo ""
-echo "[divineos-push] verified: $TARGET_BRANCH at $LOCAL_SHA on $PUSH_REMOTE"
-echo "[divineos-push] result: exit=0 (PUSHED+VERIFIED)"
-say_verdict "PUSHED+VERIFIED exit=0 -- the remote carries the revision named above"
-exit 0
+# The retry for GitHub's replica lag belongs to the script: it asks again only when the answer was absent or a different
+# tip, never after a failed ask. Three tries, two seconds apart, the same numbers the hook passes.
+CHECK_ARGS+=(--retries 3 --retry-sleep 2)
+CHECK_OUT="$("$CHECK_PY" -I "$_HERE/verify_push_landed.py" "${CHECK_ARGS[@]}" 2>&1)"
+CHECK_EC=$?
+printf '%s\n' "$CHECK_OUT" >&2
+
+case "$CHECK_EC" in
+    0)
+        echo ""
+        echo "[divineos-push] verified: $TARGET_BRANCH at $LOCAL_SHA on ${PUSH_REMOTE}"
+        echo "[divineos-push] result: exit=0 (PUSHED+VERIFIED)"
+        say_verdict "PUSHED+VERIFIED exit=0 -- the remote carries the revision named above"
+        exit 0
+        ;;
+    1)
+        # The remote ANSWERED and it is not the pushed commit. The script prints exactly one REMOTE_TIP=<sha> line in every
+        # answered case (empty value when the branch is absent) and none when it could not ask: a value, not a sentence.
+        # A different tip is 23, an absent branch is 22.
+        if [[ "$CHECK_OUT" =~ (^|$'\n')REMOTE_TIP=([0-9a-fA-F]+) ]]; then
+            echo ""
+            echo "[divineos-push] WARNING: local sha $LOCAL_SHA != remote sha ${BASH_REMATCH[2]}" >&2
+            echo "[divineos-push] result: exit=23 (PUSH_FAILED_silently — remote sha mismatch)"
+            say_verdict "REFUSED exit=23 -- the remote revision does not match the one pushed"
+            exit 23
+        fi
+        echo ""
+        echo "[divineos-push] WARNING: remote ref refs/heads/$TARGET_BRANCH not found after push" >&2
+        echo "[divineos-push] result: exit=22 (PUSH_FAILED_silently — remote ref missing)"
+        say_verdict "REFUSED exit=22 -- the remote ref is missing after a push that claimed success"
+        exit 22
+        ;;
+    *)
+        # Could not ask (or could not write the record): not a failed push, and not a verified one.
+        echo ""
+        echo "[divineos-push] WARNING: the remote could not be asked after the push (check exit $CHECK_EC)" >&2
+        echo "[divineos-push] result: exit=0 (PUSHED+UNVERIFIED, the remote could not be asked)"
+        say_verdict "PUSHED+UNVERIFIED exit=0 -- the push claimed success and the remote could not be asked, so it is neither verified nor failed"
+        exit 0
+        ;;
+esac

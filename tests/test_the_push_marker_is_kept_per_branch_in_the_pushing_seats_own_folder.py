@@ -80,13 +80,16 @@ def seat(tmp_path: Path):
     return work, home, seat_dir
 
 
-def _run(work: Path, home: Path, seat_dir: Path, command: str) -> subprocess.CompletedProcess:
+def _run(
+    work: Path, home: Path, seat_dir: Path, command: str, extra_env: dict | None = None
+) -> subprocess.CompletedProcess:
     env = dict(
         os.environ,
         HOME=str(home),
         DIVINEOS_HOME=str(seat_dir),
         PUSH_VERIFY_SLEEP="0",
         PUSH_VERIFY_MAX_RETRIES="1",
+        **(extra_env or {}),
     )
     return subprocess.run(
         [BASH, str(HOOK)],
@@ -363,6 +366,55 @@ def test_the_record_names_the_remotes_own_tip_so_a_descendant_can_be_told_from_a
     _run(work, home, seat_dir, "git push origin feature:other")
     differs = _record(seat_dir, "other")
     assert differs["status"] == "not_on_remote" and differs["remote_tip"] == main_tip
+
+
+def test_the_hook_hands_the_check_to_the_one_script_with_these_arguments(
+    seat, tmp_path: Path
+) -> None:
+    """Slice two: the hook keeps no checker or writer of its own. A stand-in script records what it was asked."""
+    work, home, seat_dir = seat
+    log = tmp_path / "stub_args.txt"
+    stub = tmp_path / "stub_check.py"
+    stub.write_text(
+        "import os, sys, pathlib\n"
+        "pathlib.Path(os.environ['STUB_LOG']).write_text(' '.join(sys.argv[1:]), encoding='utf-8')\n",
+        encoding="utf-8",
+    )
+    _run(
+        work,
+        home,
+        seat_dir,
+        "git push origin main",
+        {"VERIFY_PUSH_LANDED_SCRIPT": str(stub), "STUB_LOG": str(log)},
+    )
+    asked = log.read_text(encoding="utf-8").replace("\\", "/")
+    for piece in (
+        "--write-record",
+        f"--records {seat_dir.as_posix()}/push_verified",
+        "--branch main",
+        "--local-branch main",
+        "--remote origin",
+        "--source hook",
+        "--retries 1",
+        "--retry-sleep 0",
+    ):
+        assert piece in asked, (piece, asked)
+
+
+def test_a_missing_check_script_is_loud_and_writes_nothing(seat, tmp_path: Path) -> None:
+    """No second writer to fall back on: a fallback would be two truths again."""
+    work, home, seat_dir = seat
+    done = _run(
+        work,
+        home,
+        seat_dir,
+        "git push origin main",
+        {"VERIFY_PUSH_LANDED_SCRIPT": str(tmp_path / "no_such_script.py")},
+    )
+    assert "check script is missing" in done.stderr
+    assert not (seat_dir / "push_verified").exists() or not list(
+        (seat_dir / "push_verified").iterdir()
+    )
 
 
 def test_the_hook_builds_no_seat_folder_path_by_hand() -> None:
