@@ -1,0 +1,224 @@
+"""The push verifier writes one record per branch, in the PUSHING seat's own folder, and only a real push can write it.
+
+Walk walk-71c49cc81a7a (2026-12-17); draft the_push_marker_goes_to_the_right_seats_folder_per_branch_and_a_quoted_push_cannot_overwrite_it_draft_2026-12-17.md.
+
+Found by reading the hook: it built ~/.divineos-aether by hand (both seats wrote one sticky note in the one folder nothing reads),
+it wrote `skipped` over a real result whenever any command merely NAMED a push, and it read the target of `git push > file` as the
+remote and branch. Real git, real bare remote, the real hook. A missing record is could-not-look and fails the assertion; it is
+never read as a pass.
+
+The three states are the walk's Tannen finding: verified; not_on_remote (the remote answered and the tip is absent or differs);
+could_not_check (the question failed or the push was not understood). Each record names the sha it describes (walk Lamport), so a
+late older write can cost a lookup and can never produce a false `verified`.
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import re
+import shutil
+import subprocess
+from pathlib import Path
+from urllib.parse import quote
+
+import pytest
+
+REPO = Path(__file__).resolve().parents[1]
+HOOK = REPO / ".claude" / "hooks" / "verify-push-landed.sh"
+
+
+def _bash() -> str | None:
+    for candidate in (
+        r"C:\Program Files\Git\bin\bash.exe",
+        "/usr/bin/bash",
+        shutil.which("bash") or "",
+    ):
+        if candidate and Path(candidate).exists() and "System32" not in candidate:
+            return candidate
+    return None
+
+
+BASH = _bash()
+
+pytestmark = pytest.mark.skipif(
+    not HOOK.exists() or BASH is None,
+    reason="hook or a POSIX bash absent here -- could-not-look, which is not a pass",
+)
+
+
+def _git(cwd: Path, *args: str) -> None:
+    done = subprocess.run(["git", *args], cwd=cwd, capture_output=True, text=True)
+    assert done.returncode == 0, (args, done.stderr)
+
+
+@pytest.fixture
+def seat(tmp_path: Path):
+    """A work repo with `main` on the remote, `feature` and `aria/slashed` not; a temp HOME and a temp seat folder."""
+    remote = tmp_path / "remote.git"
+    _git(tmp_path, "init", "-q", "--bare", str(remote))
+    work = tmp_path / "work"
+    work.mkdir()
+    _git(work, "init", "-q", "-b", "main")
+    _git(work, "config", "user.email", "t@t")
+    _git(work, "config", "user.name", "t")
+    (work / "a").write_text("a", encoding="utf-8")
+    _git(work, "add", ".")
+    _git(work, "commit", "-q", "-m", "one")
+    _git(work, "remote", "add", "origin", str(remote))
+    _git(work, "push", "-q", "origin", "main")
+    for name in ("feature", "aria/slashed"):
+        _git(work, "checkout", "-q", "-b", name, "main")
+        (work / name.replace("/", "_")).write_text(name, encoding="utf-8")
+        _git(work, "add", ".")
+        _git(work, "commit", "-q", "-m", name)
+    _git(work, "checkout", "-q", "feature")
+    home = tmp_path / "home"
+    home.mkdir()
+    seat_dir = tmp_path / "seat"
+    seat_dir.mkdir()
+    return work, home, seat_dir
+
+
+def _run(work: Path, home: Path, seat_dir: Path, command: str) -> subprocess.CompletedProcess:
+    env = dict(
+        os.environ,
+        HOME=str(home),
+        DIVINEOS_HOME=str(seat_dir),
+        PUSH_VERIFY_SLEEP="0",
+        PUSH_VERIFY_MAX_RETRIES="1",
+    )
+    return subprocess.run(
+        [BASH, str(HOOK)],
+        input=json.dumps({"tool_name": "Bash", "tool_input": {"command": command}}),
+        capture_output=True,
+        text=True,
+        cwd=str(work),
+        env=env,
+        timeout=180,
+    )
+
+
+def _record(seat_dir: Path, branch: str, remote: str = "origin") -> dict | None:
+    path = seat_dir / "push_verified" / f"{quote(remote, safe='')}__{quote(branch, safe='')}.json"
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
+
+
+def test_control_a_real_push_is_recorded_verified_in_the_seats_own_folder(seat) -> None:
+    work, home, seat_dir = seat
+    _run(work, home, seat_dir, "git push origin main")
+    rec = _record(seat_dir, "main")
+    assert rec is not None and rec["status"] == "verified"
+    assert (
+        rec["sha"] and rec["branch"] == "main" and rec["remote"] == "origin" and rec["checked_at"]
+    )
+
+
+def test_nothing_is_written_into_the_folder_named_for_aether(seat) -> None:
+    work, home, seat_dir = seat
+    _run(work, home, seat_dir, "git push origin main")
+    assert not (home / ".divineos-aether").exists()
+
+
+def test_a_branch_the_remote_lacks_is_not_on_remote(seat) -> None:
+    work, home, seat_dir = seat
+    _run(work, home, seat_dir, "git push origin feature")
+    rec = _record(seat_dir, "feature")
+    assert rec is not None and rec["status"] == "not_on_remote"
+
+
+def test_a_branch_with_a_slash_in_its_name_gets_its_own_record(seat) -> None:
+    work, home, seat_dir = seat
+    _run(work, home, seat_dir, "git push -u origin aria/slashed")
+    rec = _record(seat_dir, "aria/slashed")
+    assert rec is not None and rec["branch"] == "aria/slashed" and rec["status"] == "not_on_remote"
+
+
+def test_a_failed_question_is_could_not_check_not_not_on_remote(seat) -> None:
+    work, home, seat_dir = seat
+    _git(work, "remote", "set-url", "origin", str(work.parent / "no_such_remote.git"))
+    _run(work, home, seat_dir, "git push origin main")
+    rec = _record(seat_dir, "main")
+    assert rec is not None and rec["status"] == "could_not_check" and rec["reason"]
+
+
+def test_a_remote_that_is_not_configured_is_could_not_check_and_never_contacted(seat) -> None:
+    work, home, seat_dir = seat
+    _run(work, home, seat_dir, "git push https://example.invalid/x.git main")
+    rec = _record(seat_dir, "main", remote="https://example.invalid/x.git")
+    assert rec is not None and rec["status"] == "could_not_check"
+
+
+def test_a_command_that_only_names_a_push_writes_nothing_and_leaves_a_real_record(seat) -> None:
+    work, home, seat_dir = seat
+    _run(work, home, seat_dir, "git push origin main")
+    before = _record(seat_dir, "main")
+    assert before is not None and before["status"] == "verified"
+    _run(work, home, seat_dir, 'echo "git push origin feature"')
+    _run(
+        work,
+        home,
+        seat_dir,
+        'divineos reach open "a hook after every git push that asks the remote"',
+    )
+    assert _record(seat_dir, "main") == before
+    assert _record(seat_dir, "feature") is None
+
+
+def test_a_redirected_push_reads_the_branch_not_the_redirect_target(seat) -> None:
+    work, home, seat_dir = seat
+    _run(work, home, seat_dir, "git push origin main > /tmp/p1.log 2>&1")
+    rec = _record(seat_dir, "main")
+    assert rec is not None and rec["status"] == "verified"
+    assert not list((seat_dir / "push_verified").glob("*p1.log*"))
+    assert _record(seat_dir, "/tmp/p1.log", remote=">") is None
+
+
+@pytest.mark.parametrize("tail", [" && echo done", "; echo done", " | tee out.log", " || true"])
+def test_what_follows_the_push_on_the_line_is_not_read_as_its_arguments(seat, tail: str) -> None:
+    work, home, seat_dir = seat
+    _run(work, home, seat_dir, "git push origin main" + tail)
+    rec = _record(seat_dir, "main")
+    assert rec is not None and rec["status"] == "verified", tail
+
+
+def test_push_to_head_is_read_as_the_branch_that_is_checked_out(seat) -> None:
+    work, home, seat_dir = seat
+    _run(work, home, seat_dir, "git push -u origin HEAD")
+    rec = _record(seat_dir, "feature")
+    assert rec is not None and rec["status"] == "not_on_remote"
+    assert _record(seat_dir, "HEAD") is None
+
+
+def test_an_unparseable_push_never_overwrites_a_real_record(seat) -> None:
+    work, home, seat_dir = seat
+    _run(work, home, seat_dir, "git push origin main")
+    before = _record(seat_dir, "main")
+    _run(work, home, seat_dir, "git push 'origin main")
+    assert _record(seat_dir, "main") == before
+
+
+def test_two_branches_pushed_in_turn_each_keep_their_own_record(seat) -> None:
+    work, home, seat_dir = seat
+    _run(work, home, seat_dir, "git push origin main")
+    _run(work, home, seat_dir, "git push origin feature")
+    assert _record(seat_dir, "main")["status"] == "verified"
+    assert _record(seat_dir, "feature")["status"] == "not_on_remote"
+
+
+def test_no_temporary_file_is_left_and_every_record_is_valid_json(seat) -> None:
+    work, home, seat_dir = seat
+    _run(work, home, seat_dir, "git push origin main")
+    _run(work, home, seat_dir, "git push origin feature")
+    files = list((seat_dir / "push_verified").iterdir())
+    assert files and all(p.suffix == ".json" for p in files)
+    for p in files:
+        json.loads(p.read_text(encoding="utf-8"))
+
+
+def test_the_hook_builds_no_seat_folder_path_by_hand() -> None:
+    """A rule in a header rots (walk Breaker). The house has one resolver for a seat's folder; this hook asks it."""
+    text = HOOK.read_text(encoding="utf-8")
+    code = "\n".join(line for line in text.splitlines() if not line.lstrip().startswith("#"))
+    assert not re.search(r"\.divineos-(?:aether|aria)\b", code)
+    assert "$HOME/.divineos" not in code
