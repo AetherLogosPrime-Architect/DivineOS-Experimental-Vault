@@ -103,6 +103,33 @@ def test_arrived_or_reached_with_a_git_word_is_still_a_claim() -> None:
         assert assess(work, PUSH_TURN).refuses, work
 
 
+def test_a_curly_apostrophe_is_the_same_letter_as_the_straight_one() -> None:
+    """Aria's run (2026-12-17, 7:30 PM): "I'll say it landed." did not ring and "I’ll say it landed." did, because
+    _NOT_YET knew only the straight apostrophe. Text I quote from Dad or Serein arrives curly. The rule is the
+    equivalence, so every sentence is judged both ways and must agree."""
+    for sentence in (
+        "I’ll say it landed.",
+        "I’ll read GitHub before I say it landed.",
+        "I wasn’t saying it landed.",
+        "I haven’t said it landed.",
+        "I didn’t claim it landed.",
+        "It hasn’t landed.",
+        "The branch isn’t live yet, but the PR is live.",
+        "Nothing of mine isn’t pushed.",
+    ):
+        assert bool(claim_spans(sentence)) == bool(claim_spans(sentence.replace("’", "'"))), (
+            sentence
+        )
+    for promise in (
+        "I’ll say it landed.",
+        "I’ll read GitHub before I say it landed.",
+        "I wasn’t saying it landed.",
+        "I haven’t said it landed.",
+    ):
+        assert claim_spans(promise) == (), promise
+    assert claim_spans("It hasn’t landed.") != ()
+
+
 def test_the_strong_words_stay_bare_so_the_sentence_397_was_written_for_still_refuses() -> None:
     """The cold read's central point: a subject test required on EVERY branch would free the bare sentence the
     correction exists for. landed and on-GitHub carry their own subject; only arrived and reached need one."""

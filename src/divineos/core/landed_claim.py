@@ -130,7 +130,7 @@ _CLAIM = re.compile(
 # gate's question: it is the working house, not the shared copy (2026-11-05, my own sentence "it's live in
 # the house now and not yet on a branch" was refused because the branch word sat in the other clause).
 _LIVE = re.compile(
-    r"(?:\b(?:is|are|has|have|had|was|were)|'s)\s+(?:now\s+|been\s+)?live\b"
+    r"(?:\b(?:is|are|has|have|had|was|were)|[’']s)\s+(?:now\s+|been\s+)?live\b"
     r"(?!\s+(?:in|on)\s+(?:the|my|this|our)\s+(?:live\s+)?house\b|\s+here\b|\s+only\b)",
     re.IGNORECASE,
 )
@@ -151,11 +151,11 @@ _NOT_YET = re.compile(
     # (correction 397, carried here 2026-12-17 from the other seat's copy of this gate). "pushed" stays free, as main
     # ruled on 2026-10-31. A promise in the future (I'll, going to, shall, plan to) is free; Aria's recount found the
     # contraction "I'll" was the one a copy missed, and "going to" and "plan to" are the same promise said otherwise.
-    r"\b(will|'ll|going\s+to|shall|plan(?:s|ning)?\s+to|when|once|if|until|whether"
+    r"\b(will|[’']ll|going\s+to|shall|plan(?:s|ning)?\s+to|when|once|if|until|whether"
     r"|before\s+(?:saying|claiming|telling|writing|calling)"
-    r"|(?:wasn'?t|was\s+not|isn'?t|is\s+not|never|not)\s+(?:saying|claiming)"
+    r"|(?:wasn[’']?t|was\s+not|isn[’']?t|is\s+not|never|not)\s+(?:saying|claiming)"
     r"|never\s+(?:say|claim|tell|write|call)"
-    r"|(?:haven'?t|have\s+not|hasn'?t|has\s+not|didn'?t|did\s+not|don'?t|do\s+not)\s+(?:said|say|claimed|claim|told|tell)"
+    r"|(?:haven[’']?t|have\s+not|hasn[’']?t|has\s+not|didn[’']?t|did\s+not|don[’']?t|do\s+not)\s+(?:said|say|claimed|claim|told|tell)"
     r"|still\s+(?:running|going)"
     # "pushed" and "has been" added 2026-11-10: "Nothing is pushed" and "Nothing has been pushed" held my honest
     # replies three times in a day, because these two patterns knew only live/up/out/shipped/deployed with "is" or
@@ -164,8 +164,8 @@ _NOT_YET = re.compile(
     # "Nothing of mine is pushed": up to three words between the nothing and the verb (2026-12-05, seven replies).
     r"|nothing\s+(?:\w+\s+){0,3}?(?:is|was|has\s+been|have\s+been)\s+(?:\w+\s+)?pushed"
     r"|none\s+of\s+(?:\w+\s+){1,3}?(?:is|are|was|were|has\s+been|have\s+been)\s+(?:\w+\s+)?(?:live|up|out|shipped|deployed|pushed)"
-    r"|(?:is|are|was|were|has|have)\s*(?:not|n't)\s+(?:\w+\s+)?(?:live|up|out|shipped|deployed|pushed)"
-    r"|isn't\s+(?:\w+\s+)?(?:live|up|out)|aren't\s+(?:\w+\s+)?(?:live|up|out))\b",
+    r"|(?:is|are|was|were|has|have)\s*(?:not|n[’']t)\s+(?:\w+\s+)?(?:live|up|out|shipped|deployed|pushed)"
+    r"|isn[’']t\s+(?:\w+\s+)?(?:live|up|out)|aren[’']t\s+(?:\w+\s+)?(?:live|up|out))\b",
     re.IGNORECASE,
 )
 
@@ -238,7 +238,7 @@ _A_PUSH_TURN = (
 # "up" and "out" are in "up to date" and "out of date", which are not arrivals (Aria's break, same night);
 # "'s" is the contraction of "is" ("it's live"), the cheapest way round the plain form.
 _ARRIVAL_WORD = re.compile(
-    r"(?:\b(?:is|are|was|were|has\s+been|have\s+been|went|gone)|'s)\s+(?:now\s+)?"
+    r"(?:\b(?:is|are|was|were|has\s+been|have\s+been|went|gone)|[’']s)\s+(?:now\s+)?"
     r"(?:live|up(?!\s+to\b)|out(?!\s+of\b)|shipped|deployed)\b"
     r"|\b(?:has|have)\s+(?:now\s+)?(?:shipped|deployed)\b|\bon\s+GitHub\b",
     re.IGNORECASE,

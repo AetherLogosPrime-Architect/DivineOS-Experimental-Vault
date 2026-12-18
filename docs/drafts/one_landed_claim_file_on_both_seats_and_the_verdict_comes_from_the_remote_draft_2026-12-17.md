@@ -29,6 +29,8 @@ A squash merge deletes the branch and the remote tip holds squashed content, so 
 
 ## What it cannot do
 
+Named limits from Aria's run on her 94 sentences (2026-12-17, 7:30 PM), run and not argued: (a) step 1 on her seat cuts 22 of 103 false rings with no claim lost (58 still ring), on mine it is flat (143 to 146) because my copy already freed `'ll`; (b) `when`, `once`, `if`, `until`, `whether` free a true claim ("It landed when the checks passed." does not ring), and a figure of speech passes only because it starts with "When"; (c) a promise in one clause frees a stale negative in another ("I'm going to check, and the branch hasn't landed."), the deliberate trade of judging the free list on the whole sentence. All three are the lucky-wording problem that only step 2, the remote answering, removes. The curly apostrophe was her fourth finding and is fixed in the following commit (every apostrophe in the free list and in the live and arrival words is now `[’']`).
+
 Step 1 leaves the word list as the nominator, so figures of speech like "it landed close to hers" still nominate a sentence in a push stretch; step 2 is what makes that harmless. A push made inside another script leaves no push in command position and no subject; step 2 must say could-not-look for those and not read them as clean.
 
 ## Falsifier
