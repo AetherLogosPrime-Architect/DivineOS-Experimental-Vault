@@ -12,7 +12,9 @@ What these pin, each from a finding:
 - the writer will not write `verified` unless the remote tip it just read equals the sha (Popper, Dijkstra);
 - a short sha is never accepted as a prefix and never recorded (Carmack): it is resolved to the full sha first;
 - standard library only on the writer path (Aether's attack 4);
-- one record per remote and branch with the same fields the hook writes, atomically (parity with the hook).
+- one record per remote and branch with the same fields the hook writes, atomically (parity with the hook);
+- slice two: the script owns the replica-race retry once, prints one stable REMOTE_TIP line when the remote answered (Aether's
+  request, so the wrapper reads a value and not a sentence), and survives several writers on one record file.
 """
 
 from __future__ import annotations
@@ -23,6 +25,9 @@ import os
 import shutil
 import subprocess
 import sys
+import threading
+import time
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from urllib.parse import quote
 
@@ -321,6 +326,152 @@ def test_no_temporary_file_is_left_and_every_record_is_valid_json(repo) -> None:
     assert files and all(p.suffix == ".json" for p in files)
     for p in files:
         json.loads(p.read_text(encoding="utf-8"))
+
+
+def _remote_tip_lines(done: subprocess.CompletedProcess) -> list[str]:
+    return [line for line in done.stdout.splitlines() if line.startswith("REMOTE_TIP=")]
+
+
+def test_a_verified_answer_prints_one_stable_remote_tip_line(repo) -> None:
+    """Aether's request: the wrapper reads a value, never a sentence, to tell its 22 from its 23."""
+    work, records = repo
+    tip = _git(work, "rev-parse", "refs/heads/main")
+    done = _run(work, "--branch", "main", "--remote", "origin")
+    assert done.returncode == 0
+    assert _remote_tip_lines(done) == [f"REMOTE_TIP={tip}"]
+
+
+def test_an_absent_branch_prints_an_empty_remote_tip_line(repo) -> None:
+    work, records = repo
+    done = _run(work, "--branch", "feature", "--remote", "origin")
+    assert done.returncode == 1
+    assert _remote_tip_lines(done) == ["REMOTE_TIP="]
+
+
+def test_a_differing_tip_prints_that_tip_on_the_line(repo) -> None:
+    work, records = repo
+    main_tip = _git(work, "rev-parse", "refs/heads/main")
+    _git(work, "push", "-q", "origin", "main:other")
+    done = _write(
+        work, records, "--branch", "other", "--local-branch", "feature", "--remote", "origin"
+    )
+    assert done.returncode == 1
+    assert _remote_tip_lines(done) == [f"REMOTE_TIP={main_tip}"]
+
+
+def test_a_question_that_could_not_be_asked_prints_no_remote_tip_line_at_all(repo) -> None:
+    """No line means it could not ask; an empty value would be read as 'the remote said there is no such branch'."""
+    work, records = repo
+    _git(work, "remote", "set-url", "origin", (work.parent / "no_such.git").as_posix())
+    done = _write(work, records, "--branch", "main", "--remote", "origin")
+    assert done.returncode == 3
+    assert _remote_tip_lines(done) == []
+
+
+def test_the_script_retries_a_lagging_answer_and_finds_the_push_that_lands_midway(repo) -> None:
+    """Replica lag cannot be faked by a local remote, but a push that lands AFTER the script starts asking can."""
+    work, records = repo
+    pusher = threading.Thread(
+        target=lambda: (
+            time.sleep(1.5),
+            subprocess.run(
+                ["git", "push", "-q", "origin", "feature"],
+                cwd=work,
+                capture_output=True,
+                check=False,
+            ),
+        )
+    )
+    pusher.start()
+    done = _write(
+        work,
+        records,
+        "--branch",
+        "feature",
+        "--remote",
+        "origin",
+        "--retries",
+        "6",
+        "--retry-sleep",
+        "1",
+    )
+    pusher.join()
+    assert done.returncode == 0, done.stderr
+    rec = _record(records, "origin", "feature")
+    assert rec is not None and rec["status"] == "verified"
+
+
+def test_a_real_miss_is_only_called_a_miss_after_the_last_try(repo) -> None:
+    work, records = repo
+    started = time.monotonic()
+    done = _write(
+        work,
+        records,
+        "--branch",
+        "feature",
+        "--remote",
+        "origin",
+        "--retries",
+        "3",
+        "--retry-sleep",
+        "1",
+    )
+    elapsed = time.monotonic() - started
+    assert done.returncode == 1 and elapsed >= 2.0, (done.returncode, elapsed)
+    rec = _record(records, "origin", "feature")
+    assert rec is not None and rec["status"] == "not_on_remote"
+
+
+def test_a_failed_ask_is_never_retried(repo) -> None:
+    """A network failure will not clear in a couple of seconds, and a retry loop would hide it."""
+    work, records = repo
+    _git(work, "remote", "set-url", "origin", (work.parent / "no_such.git").as_posix())
+    started = time.monotonic()
+    done = _write(
+        work,
+        records,
+        "--branch",
+        "main",
+        "--remote",
+        "origin",
+        "--retries",
+        "5",
+        "--retry-sleep",
+        "3",
+    )
+    assert done.returncode == 3
+    assert time.monotonic() - started < 6.0  # five tries with three-second sleeps would take twelve
+
+
+def test_several_writers_on_one_record_file_leave_one_valid_record_and_no_litter(repo) -> None:
+    """The Windows rename-over-a-file-another-process-holds case: eight writers for one branch at once."""
+    work, records = repo
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        results = list(
+            pool.map(
+                lambda _: _write(work, records, "--branch", "main", "--remote", "origin"), range(8)
+            )
+        )
+    assert [r.returncode for r in results] == [0] * 8, [r.stderr for r in results if r.returncode]
+    rec = _record(records, "origin", "main")
+    assert rec is not None and rec["status"] == "verified"
+    assert [p.name for p in records.iterdir()] == ["origin__main.json"]
+
+
+def test_a_record_file_held_open_for_a_moment_is_waited_for_not_failed(repo) -> None:
+    """Deterministic version of the race (the eight-writer test above only sometimes catches a missing wait): on Windows a
+    file another process holds open cannot be renamed over, so hold the record open for a moment and require the writer to
+    wait it out. On other systems the rename simply works, and the test passes."""
+    work, records = repo
+    assert _write(work, records, "--branch", "main", "--remote", "origin").returncode == 0
+    holder = open(records / "origin__main.json", "rb")
+    threading.Timer(0.6, holder.close).start()
+    done = _write(work, records, "--branch", "main", "--remote", "origin")
+    holder.close()
+    assert done.returncode == 0, done.stderr
+    rec = _record(records, "origin", "main")
+    assert rec is not None and rec["status"] == "verified"
+    assert [p.name for p in records.iterdir()] == ["origin__main.json"]
 
 
 def test_the_check_only_mode_writes_nothing(repo) -> None:

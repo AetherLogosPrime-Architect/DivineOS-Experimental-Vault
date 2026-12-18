@@ -64,6 +64,16 @@ Tests (all real git and real bare remotes, the script run with `python -I`, in `
 
 The old mocked tests (`tests/test_verify_push_landed.py`) are not touched until the new ones pass; then the prefix test is changed on purpose.
 
+## Slice one is built (commit dd27e82c7); slice two, written 3:35 AM
+
+Slice one: the script, 33 tests, ten breaks caught. Not called by anything. Slice two is what plugs it in:
+
+1. **The script owns the retry for the replica race, once.** `--retries N` (default 1) and `--retry-sleep S` (default 0). It asks again only when the answer is "the branch is absent" or "the tip differs" (a lagging copy can say that for a push that did land); it never asks again after a FAILED ask, because a network failure will not clear in two seconds and a retry loop would hide it. `not_on_remote` is only recorded after the last try, never earlier. The hook passes its three tries and two seconds; the wrapper passes its own numbers in place of its `sleep 1`, which goes. Tested without faking lag: the test starts the script with several tries and pushes the branch from the test partway through, and expects `verified`; and the reverse, no push at all, expects `not_on_remote` and that the elapsed time is at least the sleeps (not earlier).
+2. **One stable stdout line for the wrapper (Aether's request):** in every ANSWERED case the script prints `REMOTE_TIP=<sha>` (`REMOTE_TIP=` when the branch is absent); in a could-not-check case it prints none, so no line means it could not ask. The wrapper reads a value, not a sentence.
+3. **The hook calls the script and loses its embedded checker and writer.** It keeps what only it can do (read the command with the house's command reader, resolve `HEAD` to the checked-out branch, keep the name in `HEAD:name`), and passes `--write-record --records <seat folder> --source hook --retries --retry-sleep` to the script, found next to the hook's own folder. If the script is missing the hook says so loudly on stderr and writes nothing; it never falls back to a second writer, which would be two truths again.
+4. **Tests that already exist are the proof:** the thirty-odd hook tests (every row of what the hook may and may not record) must pass unchanged, which is the strongest evidence the swap changed no behaviour; the new ones are the missing-script test, the retry pair, the stdout line in four cases, and a race of several writers on one record file (valid JSON always, last writer wins, no temp file left). The Windows rename-over-an-open-file case is exactly what such a race can show.
+5. **Not done in this slice:** the wrapper (Aether's), the reader (his 2b), the first real push seen firing.
+
 ## Falsifier
 
 A record exists for a push that did not land; or a wrapper push and a hook push of the same branch and sha leave records that differ; or the hook, once it calls the script, writes nothing on a push that the old embedded writer would have recorded.
