@@ -56,6 +56,14 @@ Measured, by Aether, on his seat, one run per remote and three of the start: Pyt
 - **Close the unobserved routes** (Meadows): the hook reads the `git -C <dir> push` form too, and a count of "a push the ledger knows happened but no record exists" becomes the signal that pushes are relocating.
 - **A late older write cannot produce a false verified** (Taleb): a record speaks only for its own sha and the reader compares it with the local tip. Robust, not antifragile; said so.
 
+## The first slice, as tests (written 3:20 AM; the build is not started)
+
+The script gains one mode and keeps its old one. `--write-record` (which requires `--records <dir>`) writes the per-branch record; without it the script is the old check that prints and writes nothing. Options added: `--local-branch` (the local branch whose tip is the pushed sha, default the same name as `--branch`, for `HEAD:other`), `--source hook|wrapper|hand` (default `hand`), `--pr-state merged|open|none|unknown` (default `unknown`, supplied by the caller for now; looking it up is a later slice). `--remote` is no longer defaulted to origin: omitted, it is resolved in git's own order and, when nothing picks one, the answer is could-not-check. Exit 0 verified, 1 the remote answered and it is not, 3 could not be asked or could not write; the existing 2 (print-only, ref missing) stays.
+
+Tests (all real git and real bare remotes, the script run with `python -I`, in `tests/test_the_push_check_script_writes_the_record_and_never_a_false_verified.py`): each of the three answers; the sha is the branch's own tip and not HEAD; a differing remote tip is named in the record; an unreachable remote is exit 3 and never described as a failed push; an unconfigured but reachable remote is never contacted; git's remote order (a vault-style upstream); no way to pick a remote is could-not-check; no default records folder; an unwritable records folder is loud; a short sha is resolved to the full sha and never recorded short; a one-character sha never passes; a wrong sha is not verified; the writer function refuses to write `verified` when the tips differ; standard library only; runs from a folder with no install; `source` and `pr_state` carried with honest defaults; file names short and the whole remote inside the record; no temporary file left; check-only mode writes nothing; and the script and the hook write the same record for the same push.
+
+The old mocked tests (`tests/test_verify_push_landed.py`) are not touched until the new ones pass; then the prefix test is changed on purpose.
+
 ## Falsifier
 
 A record exists for a push that did not land; or a wrapper push and a hook push of the same branch and sha leave records that differ; or the hook, once it calls the script, writes nothing on a push that the old embedded writer would have recorded.
