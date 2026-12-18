@@ -330,6 +330,19 @@ _lib_log_liveness() {
   printf '{"ts":"%s","hook":"%s","reason":"%s","detail":"%s"}\n' "$_ts" "$_hook_name" "$_reason" "$_detail" >> "$_LIB_LIVENESS_LOG" 2>/dev/null || true
 }
 
+# The value a .divineos_data_home marker holds: its first non-empty, non-comment line with whitespace trimmed from the TWO ENDS
+# only. One helper so the rule exists once (it used to be written twice, which is why one defect sat in two places).
+#
+# 2026-12-18 (Aria; found by Aether carrying a hook to his seat; walk walk-197b7657b02e): this used `tr -d '[:space:]'`, which
+# deletes EVERY space including the ones inside the path, so a seat folder `a seat folder` was `aseatfolder` to over a hundred
+# hooks while Python's resolver (core/paths.py, which strips the two ends only) read it correctly: two folders for one seat and
+# no error anywhere. [[:space:]] includes the carriage return, so a marker saved with Windows line endings resolves as before.
+# Pinned by tests/test_the_shell_data_home_resolver_keeps_a_space_in_the_marker_path.py. Not changed here: Python does not skip
+# comment lines and the shell does; Python allows marker-relative paths and the shell does not.
+_lib_marker_value() {
+  grep -v '^[[:space:]]*#' "$1" 2>/dev/null | grep -v '^[[:space:]]*$' | head -1 | sed -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//'  # fail-soft: an unreadable or malformed marker yields nothing, and the caller then falls through to the next rule and finally the default, the same degradation the Python resolver has; a hook must not die because a marker file is odd
+}
+
 divineos_home() {
   # Print the per-agent data home. Shell mirror of paths.divineos_home().
   #
@@ -371,7 +384,7 @@ divineos_home() {
     if [ -f "$marker" ]; then
       # First non-empty, non-comment line, whitespace trimmed.
       local val
-      val="$(grep -v '^[[:space:]]*#' "$marker" 2>/dev/null | grep -v '^[[:space:]]*$' | head -1 | tr -d '[:space:]')"  # fail-soft: an unreadable or malformed marker falls through to the repo-root check and then to the default, which is the same degradation the Python resolver has; a hook must not die because a marker file is odd
+      val="$(_lib_marker_value "$marker")"
       if [ -n "$val" ]; then
         printf '%s' "$val"
         return 0
@@ -385,7 +398,7 @@ divineos_home() {
   marker="$repo_root/.divineos_data_home"
   if [ -f "$marker" ]; then
     local val
-    val="$(grep -v '^[[:space:]]*#' "$marker" 2>/dev/null | grep -v '^[[:space:]]*$' | head -1 | tr -d '[:space:]')"  # fail-soft: as above -- a bad marker degrades to the default rather than taking the hook down with it
+    val="$(_lib_marker_value "$marker")"
     if [ -n "$val" ]; then
       printf '%s' "$val"
       return 0
