@@ -62,7 +62,7 @@ Sorted by when each fires. Drilldown: open any row's file for its full header, r
 | `refund-bypass-key-if-push-failed.sh` | not on main | HOOK-ROLE: permanent -- no part of the OS is told when a push ends; only a hook that runs after the Bash command can see it finish and ask the remote  |
 | `run-tests.sh` | 2026-05-06 | Targeted post-edit test runner. |
 | `session-checkpoint.sh` | 2026-07-10 | PostToolUse checkpoint — consolidated into a single Python invocation. |
-| `verify-push-landed.sh` | 2026-08-31 | Observability only (2026-08-03). Sourcing _lib.sh registers this script in |
+| `verify-push-landed.sh` | 2026-08-31 | PostToolUse(Bash) -- after a REAL `git push`, ask the remote whether the branch landed, and write one record per |
 
 ### PreCompact  (1)
 

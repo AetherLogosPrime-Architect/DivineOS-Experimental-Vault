@@ -74,8 +74,16 @@ def pushed_main_only(tmp_path: Path):
     return work, home
 
 
-def _verdict(work: Path, home: Path, command: str) -> str | None:
-    env = dict(os.environ, HOME=str(home), PUSH_VERIFY_SLEEP="0", PUSH_VERIFY_MAX_RETRIES="1")
+def _verdict(work: Path, home: Path, command: str, remote_branch: str) -> str | None:
+    """The status recorded for the branch the push WROTE TO (2026-12-18: one record per branch in the seat's own folder)."""
+    seat_dir = home / "seat"
+    env = dict(
+        os.environ,
+        HOME=str(home),
+        DIVINEOS_HOME=str(seat_dir),
+        PUSH_VERIFY_SLEEP="0",
+        PUSH_VERIFY_MAX_RETRIES="1",
+    )
     subprocess.run(
         [BASH, str(HOOK)],
         input=json.dumps({"tool_name": "Bash", "tool_input": {"command": command}}),
@@ -85,32 +93,32 @@ def _verdict(work: Path, home: Path, command: str) -> str | None:
         env=env,
         timeout=120,
     )
-    marker = home / ".divineos-aether" / "last_push_verified.json"
+    marker = seat_dir / "push_verified" / f"origin__{remote_branch}.json"
     return json.loads(marker.read_text(encoding="utf-8"))["status"] if marker.exists() else None
 
 
 def test_control_a_branch_on_the_remote_is_verified(pushed_main_only) -> None:
     work, home = pushed_main_only
-    assert _verdict(work, home, "git push origin main") == "verified"
+    assert _verdict(work, home, "git push origin main", "main") == "verified"
 
 
-def test_control_a_branch_not_on_the_remote_is_unverified(pushed_main_only) -> None:
+def test_control_a_branch_not_on_the_remote_is_not_on_remote(pushed_main_only) -> None:
     work, home = pushed_main_only
-    assert _verdict(work, home, "git push origin feature") == "unverified"
+    assert _verdict(work, home, "git push origin feature", "feature") == "not_on_remote"
 
 
 def test_a_push_to_a_different_remote_name_is_checked_under_that_name(pushed_main_only) -> None:
     work, home = pushed_main_only
     # main is on the remote at the same tip, but `other` never landed.
-    assert _verdict(work, home, "git push origin main:other") == "unverified"
+    assert _verdict(work, home, "git push origin main:other", "other") == "not_on_remote"
 
 
 def test_the_full_ref_form_of_the_remote_side_is_read_the_same(pushed_main_only) -> None:
     work, home = pushed_main_only
-    assert _verdict(work, home, "git push origin main:refs/heads/other") == "unverified"
-    assert _verdict(work, home, "git push origin main:refs/heads/main") == "verified"
+    assert _verdict(work, home, "git push origin main:refs/heads/other", "other") == "not_on_remote"
+    assert _verdict(work, home, "git push origin main:refs/heads/main", "main") == "verified"
 
 
 def test_a_push_option_with_its_own_value_is_not_read_as_the_remote(pushed_main_only) -> None:
     work, home = pushed_main_only
-    assert _verdict(work, home, "git push -o ci.skip origin main") == "verified"
+    assert _verdict(work, home, "git push -o ci.skip origin main", "main") == "verified"

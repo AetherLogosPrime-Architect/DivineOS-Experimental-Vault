@@ -104,6 +104,16 @@ def _record(seat_dir: Path, branch: str, remote: str = "origin") -> dict | None:
     return json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
 
 
+def _record_for_remote(seat_dir: Path, remote: str) -> dict | None:
+    """Find a record by the remote written INSIDE it: a file name is only a handle, and long names are fingerprints."""
+    folder = seat_dir / "push_verified"
+    for path in folder.glob("*.json") if folder.exists() else []:
+        rec = json.loads(path.read_text(encoding="utf-8"))
+        if rec.get("remote") == remote:
+            return rec
+    return None
+
+
 def test_control_a_real_push_is_recorded_verified_in_the_seats_own_folder(seat) -> None:
     work, home, seat_dir = seat
     _run(work, home, seat_dir, "git push origin main")
@@ -142,11 +152,42 @@ def test_a_failed_question_is_could_not_check_not_not_on_remote(seat) -> None:
     assert rec is not None and rec["status"] == "could_not_check" and rec["reason"]
 
 
-def test_a_remote_that_is_not_configured_is_could_not_check_and_never_contacted(seat) -> None:
+def test_a_remote_that_is_not_configured_is_never_contacted(seat) -> None:
+    """The control that can tell 'never asked' from 'asked and it failed': a REACHABLE repository that holds `main`.
+
+    Contacting it would answer `verified`; the hook must say it could not check, because that remote is not one this
+    repository has configured. (An unreachable address cannot tell the two apart: asking fails either way. Found when the
+    first version of this test, written with a made-up web address, still passed with the check removed.)
+    """
+    work, home, seat_dir = seat
+    other = (work.parent / "other.git").as_posix()
+    _git(work.parent, "init", "-q", "--bare", other)
+    _git(work, "push", "-q", other, "main")
+    # Quoted, because this repository's own folder name has a space in it and an unquoted path is two words.
+    done = _run(work, home, seat_dir, f"git push '{other}' main")
+    rec = _record_for_remote(seat_dir, other)
+    saw = (done.stderr, sorted(p.name for p in (seat_dir / "push_verified").glob("*")))
+    assert rec is not None and rec["status"] == "could_not_check", saw
+    assert "not configured" in rec["reason"]
+
+
+def test_an_unreachable_unconfigured_address_is_could_not_check(seat) -> None:
     work, home, seat_dir = seat
     _run(work, home, seat_dir, "git push https://example.invalid/x.git main")
-    rec = _record(seat_dir, "main", remote="https://example.invalid/x.git")
+    rec = _record_for_remote(seat_dir, "https://example.invalid/x.git")
     assert rec is not None and rec["status"] == "could_not_check"
+
+
+def test_a_very_long_remote_still_gets_a_record_and_a_short_file_name(seat) -> None:
+    """Found by the reachable-repository test above: pytest's folders are long, a path used as a remote expanded under
+    encoding past what Windows will create, and the record silently did not exist. A file name is only a handle; the whole
+    remote lives inside the record."""
+    work, home, seat_dir = seat
+    long_remote = "https://example.invalid/" + "a" * 250 + ".git"
+    _run(work, home, seat_dir, f"git push {long_remote} main")
+    rec = _record_for_remote(seat_dir, long_remote)
+    assert rec is not None and rec["remote"] == long_remote
+    assert all(len(p.name) < 120 for p in (seat_dir / "push_verified").iterdir())
 
 
 def test_a_command_that_only_names_a_push_writes_nothing_and_leaves_a_real_record(seat) -> None:
@@ -163,6 +204,21 @@ def test_a_command_that_only_names_a_push_writes_nothing_and_leaves_a_real_recor
     )
     assert _record(seat_dir, "main") == before
     assert _record(seat_dir, "feature") is None
+
+
+@pytest.mark.parametrize(
+    "mention", ["echo git push origin other", "cat notes about git push origin other"]
+)
+def test_an_unquoted_mention_of_a_push_is_not_a_push(seat, mention: str) -> None:
+    """Quoted mentions end in a stray quote and are given up on as unreadable, so they pass for the wrong reason.
+    An UNQUOTED mention has no such accident: only the reader that asks 'is `git push` the command' stops it."""
+    work, home, seat_dir = seat
+    _run(work, home, seat_dir, "git push origin main")
+    before = _record(seat_dir, "main")
+    assert before is not None and before["status"] == "verified"
+    _run(work, home, seat_dir, mention)
+    assert _record(seat_dir, "main") == before
+    assert sorted(p.name for p in (seat_dir / "push_verified").iterdir()) == ["origin__main.json"]
 
 
 def test_a_redirected_push_reads_the_branch_not_the_redirect_target(seat) -> None:
@@ -182,6 +238,31 @@ def test_what_follows_the_push_on_the_line_is_not_read_as_its_arguments(seat, ta
     assert rec is not None and rec["status"] == "verified", tail
 
 
+@pytest.mark.parametrize(
+    "command",
+    [
+        "git push && echo main",
+        "git push; echo main",
+        "git push origin && echo main",
+        "git push | tee out.log",
+        "git push > /tmp/p1.log 2>&1",
+        "git push origin > /tmp/p1.log 2>&1",
+    ],
+)
+def test_a_push_with_nothing_before_the_operator_is_read_as_the_current_branch(
+    seat, command: str
+) -> None:
+    """The tests above all put `origin main` BEFORE the operator, and only the first two words are ever read, so junk after
+    them never mattered and the stop-at-the-operator and drop-the-redirect fixes could be removed unseen (found by breaking
+    each once). Here nothing precedes the operator, so a leak turns `&&`, `echo` or `>` into the remote or the branch."""
+    work, home, seat_dir = seat
+    _run(work, home, seat_dir, command)
+    assert sorted(p.name for p in (seat_dir / "push_verified").iterdir()) == [
+        "origin__feature.json"
+    ]
+    assert _record(seat_dir, "feature")["status"] == "not_on_remote"
+
+
 def test_push_to_head_is_read_as_the_branch_that_is_checked_out(seat) -> None:
     work, home, seat_dir = seat
     _run(work, home, seat_dir, "git push -u origin HEAD")
@@ -194,6 +275,9 @@ def test_an_unparseable_push_never_overwrites_a_real_record(seat) -> None:
     work, home, seat_dir = seat
     _run(work, home, seat_dir, "git push origin main")
     before = _record(seat_dir, "main")
+    assert (
+        before is not None and before["status"] == "verified"
+    )  # nothing-equals-nothing is not a test
     _run(work, home, seat_dir, "git push 'origin main")
     assert _record(seat_dir, "main") == before
 
