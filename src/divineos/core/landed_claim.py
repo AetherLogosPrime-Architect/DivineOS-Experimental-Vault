@@ -147,20 +147,56 @@ _NOT_YET = re.compile(
     # A sentence ABOUT the check, a denial, or a future promise is a mention, not a report (2026-11-05, Dad:
     # "crying wolf"; Aria's breaks): "the check that asks whether I looked before saying it landed",
     # "I wasnt saying it reached it", "Never say it landed", "I haven't said it landed", "I'll tell you it landed".
-    r"\b(will|'ll|when|once|if|until|whether|before\s+(?:saying|claiming|telling|writing|calling)"
+    # "landed" is NOT freed by a negation: "it has not landed" is a statement about the REMOTE and needs a read of it
+    # (correction 397, carried here 2026-12-17 from the other seat's copy of this gate). "pushed" stays free, as main
+    # ruled on 2026-10-31. A promise in the future (I'll, going to, shall, plan to) is free; Aria's recount found the
+    # contraction "I'll" was the one a copy missed, and "going to" and "plan to" are the same promise said otherwise.
+    r"\b(will|'ll|going\s+to|shall|plan(?:s|ning)?\s+to|when|once|if|until|whether"
+    r"|before\s+(?:saying|claiming|telling|writing|calling)"
     r"|(?:wasn'?t|was\s+not|isn'?t|is\s+not|never|not)\s+(?:saying|claiming)"
     r"|never\s+(?:say|claim|tell|write|call)"
     r"|(?:haven'?t|have\s+not|hasn'?t|has\s+not|didn'?t|did\s+not|don'?t|do\s+not)\s+(?:said|say|claimed|claim|told|tell)"
-    r"|still\s+(?:running|going)|not\s+(?:yet\s+)?landed"
-    # "pushed" and "landed" and "has been" added 2026-11-10: "Nothing is pushed" and "Nothing has been pushed"
-    # held my honest replies three times in a day, because these two patterns knew only live/up/out/shipped/
-    # deployed with "is" or "was".
-    r"|has\s+not\s+landed|nothing\s+(?:\w+\s+)?(?:is|was|has\s+been)\s+(?:\w+\s+)?(?:live|up|out|shipped|deployed|pushed|landed)"
-    r"|none\s+of\s+(?:\w+\s+){1,3}?(?:is|are|was|were|has\s+been|have\s+been)\s+(?:\w+\s+)?(?:live|up|out|shipped|deployed|pushed|landed)"
-    r"|(?:is|are|was|were|has|have)\s*(?:not|n't)\s+(?:\w+\s+)?(?:live|up|out|shipped|deployed|pushed|landed)"
+    r"|still\s+(?:running|going)"
+    # "pushed" and "has been" added 2026-11-10: "Nothing is pushed" and "Nothing has been pushed" held my honest
+    # replies three times in a day, because these two patterns knew only live/up/out/shipped/deployed with "is" or
+    # "was". "landed" was in these three lists too and is out of them (correction 397, above).
+    r"|nothing\s+(?:\w+\s+)?(?:is|was|has\s+been)\s+(?:\w+\s+)?(?:live|up|out|shipped|deployed|pushed)"
+    # "Nothing of mine is pushed": up to three words between the nothing and the verb (2026-12-05, seven replies).
+    r"|nothing\s+(?:\w+\s+){0,3}?(?:is|was|has\s+been|have\s+been)\s+(?:\w+\s+)?pushed"
+    r"|none\s+of\s+(?:\w+\s+){1,3}?(?:is|are|was|were|has\s+been|have\s+been)\s+(?:\w+\s+)?(?:live|up|out|shipped|deployed|pushed)"
+    r"|(?:is|are|was|were|has|have)\s*(?:not|n't)\s+(?:\w+\s+)?(?:live|up|out|shipped|deployed|pushed)"
     r"|isn't\s+(?:\w+\s+)?(?:live|up|out)|aren't\s+(?:\w+\s+)?(?:live|up|out))\b",
     re.IGNORECASE,
 )
+
+# The MIRROR claim: the work has NOT reached the shared copy (correction 397, 2026-10-22: twice in one evening I told
+# Dad a push had NOT reached GitHub from a log read minutes earlier, the push finished since). Carried here from the
+# other seat's copy of this gate on 2026-12-17 so the two seats run one gate. A sentence about the running push or
+# about what will happen stays free (_NOT_YET, judged on the whole sentence).
+# Aria's cold read of the draft (2026-12-17) split the words in two. STRONG words name the shared copy by their own
+# meaning (landed, on GitHub, on the remote) and stay bare: a subject test on these would free "It has not landed
+# yet.", the sentence the correction was written for. WEAK words (arrived, reached) are said of a letter, a guest and
+# a car as readily as of work, so they count only when the sentence also carries a git word. NAMED LIMIT: a word test
+# cannot finish this; "not in GitHub's review field" still rings (her sentence 028). Step 2 of the draft, the remote
+# answering, is what finishes it.
+_APOS = "[’']"
+_NEGATIVE_AUX = (
+    rf"(?:has(?:n{_APOS}t|\s+not)|have(?:n{_APOS}t|\s+not)|had(?:n{_APOS}t|\s+not)|did(?:n{_APOS}t|\s+not)"
+    rf"|is(?:n{_APOS}t|\s+not)|are(?:n{_APOS}t|\s+not))\s+(?:yet\s+)?"
+)
+_NEGATIVE_CLAIM = re.compile(
+    rf"\b{_NEGATIVE_AUX}(?:landed|(?:on|in)\s+(?:github|origin|the\s+remote))"
+    r"|\bnot\s+(?:yet\s+)?(?:on|in)\s+(?:github|origin|the\s+remote)"
+    r"|\b(?:github|origin|the\s+remote)\s+(?:still\s+)?shows?\s+the\s+old"
+    r"|\bstill\s+(?:at|on)\s+the\s+old\s+(?:version|head)",
+    re.IGNORECASE,
+)
+_NEGATIVE_WEAK = re.compile(rf"\b{_NEGATIVE_AUX}(?:arrived|reached)\b", re.IGNORECASE)
+
+
+def _faces_negative(sentence: str) -> bool:
+    return bool(_NEGATIVE_CLAIM.search(sentence) or _NEGATIVE_WEAK.search(sentence))
+
 
 _READ_THE_REMOTE = (
     # The check that has existed since June and had no callers. Named first
@@ -449,7 +485,20 @@ def claim_spans(text: str) -> tuple[str, ...]:
         about_git = bool(_ABOUT_GIT_WORK.search(stripped))
         if _some_clause_claims(
             stripped,
-            lambda clause: bool(_CLAIM.search(clause) or (_LIVE.search(clause) and about_git)),
+            # The negative claim is exempted on the WHOLE sentence, not the clause: "It has not landed yet, and I
+            # will read GitHub when the push ends" splits at "and", and the clause alone has no future word, yet the
+            # sentence as a whole is about what will happen.
+            lambda clause: bool(
+                _CLAIM.search(clause)
+                or (
+                    (
+                        _NEGATIVE_CLAIM.search(clause)
+                        or (_NEGATIVE_WEAK.search(clause) and about_git)
+                    )
+                    and not _NOT_YET.search(stripped)
+                )
+                or (_LIVE.search(clause) and about_git)
+            ),
         ):
             found.append(stripped)
     return tuple(found)
@@ -504,8 +553,13 @@ def render_block(v: Verdict) -> str:
     first = v.claimed[0]
     if len(first) > 240:
         first = first[:237] + "..."
+    says = (
+        "says the work has NOT reached the shared copy"
+        if _faces_negative(v.claimed[0])
+        else "says the work reached the shared copy"
+    )
     return (
-        "LANDED-CLAIM GATE — this reply says the work reached the shared copy, and\n"
+        f"LANDED-CLAIM GATE — this reply {says}, and\n"
         "nothing in this turn read the shared copy.\n"
         "\n"
         f"    {first}\n"

@@ -81,7 +81,8 @@ def test_the_honest_waiting_sentence_is_never_refused() -> None:
     """
     for sentence in (
         "The push is running and I will say when it lands.",
-        "It has not landed yet.",
+        # "It has not landed yet." was on this list until 2026-12-17: correction 397 (a not-landed sentence is a claim
+        # about the remote) moved it to tests/test_landed_claim_a_not_landed_sentence_is_a_claim_about_the_remote.py.
         "Once it lands I will tell you.",
         "The push is still running.",
     ):

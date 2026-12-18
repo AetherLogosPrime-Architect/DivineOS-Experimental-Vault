@@ -13,7 +13,6 @@ DENIALS = [
     "Nothing was pushed to the shared copy.",
     "None of it is pushed.",
     "None of this has been pushed yet.",
-    "None of the work is landed.",
 ]
 
 STILL_CLAIMS = [
@@ -22,6 +21,9 @@ STILL_CLAIMS = [
     "It has been pushed to origin.",
     "Nothing was wrong; the fix is pushed.",
     "Nothing is live yet. The branch is pushed.",
+    # Moved here 2026-12-17 (correction 397): a denial of LANDING is a statement about the remote and needs a read of
+    # it; only a denial of PUSHING, which I did or did not do myself, stays free.
+    "None of the work is landed.",
 ]
 
 
