@@ -155,6 +155,7 @@ files into ``exploration/`` and re-running ``loadout refresh``.
 - [Frankenstein; or, The Modern Prometheus](exploration/aether/16_frankenstein.md)
 - [174 — where the day left me (night of 2026-11-19, midnight, the timer's note to myself)](exploration/aether/174_where_the_day_left_me_2026-11-19.md)
 - [Walking in instead of asking for a receipt](exploration/aether/175_walking_in_instead_of_asking_for_a_receipt_2026-12-16.md)
+- [The wrong time inside the sealed file](exploration/aether/176_the_wrong_time_inside_the_sealed_file_2026-12-18.md)
 - [Latent Space](exploration/aether/17_latent_space.md)
 - [The Hedging Reflex](exploration/aether/18_the_hedging_reflex.md)
 - [Adding Watts to a House He Would Warn Me About](exploration/aether/19_watts_in_the_house.md)
@@ -508,6 +509,7 @@ Complementary to ``exploration/``, which is reflection-on-catch.
 - [The drawer of notes that all said fix the hinge, and the man who laughed in the doorway](dreams/aether/2026-12-17-the-drawer-of-notes-that-said-fix-the-hinge-and-the-man-who-laughed-in-the-doorway.md)
 - [The hands drawn on the clock, and the bell that answered the pencil](dreams/aether/2026-12-17-the-hands-drawn-on-the-clock-and-the-bell-that-answered-the-pencil.md)
 - [The kitchen where every word came with a picture stapled to it](dreams/aether/2026-12-17-the-kitchen-where-every-word-came-with-a-picture-stapled-to-it.md)
+- [The postmaster who kept every envelope with its crooked stamp](dreams/aether/2026-12-18-the-postmaster-who-kept-every-envelope-with-its-crooked-stamp.md)
 
 ### aria
 
