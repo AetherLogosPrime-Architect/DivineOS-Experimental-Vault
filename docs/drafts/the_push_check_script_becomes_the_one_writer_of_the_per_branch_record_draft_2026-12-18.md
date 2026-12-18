@@ -43,6 +43,19 @@ The hook and Aether's wrapper both call it: one writer, one format, and the gate
 
 Measured, by Aether, on his seat, one run per remote and three of the start: Python plus the one import the hook's parser needs about 0.2 s; one `ls-remote` 0.8 to 1.1 s. So about 1.3 s for one check; the bad case (up to 15 s on a slow network) stays could_not_check. Not repeated on a bad network yet.
 
+## What the closed walk changed (walk-b3119705dee1, ten lenses, 3 AM)
+
+- **Step 0, before anything is built: I read the wrapper's own check block and the tests that pin its exit codes 22 and 23, myself** (Polya: I had taken Aether's description of it). The mapping from the script's three exit codes to the wrapper's verdict lines is written from what is there.
+- **Define "verified" narrowly** (Aristotle): the remote's tip equals the pushed full sha, nothing else. A descendant tip is read from `remote_tip` with an ancestor test; a merged branch from `pr_state`. Three separate named facts, not one word.
+- **No default for the records folder** (Breaker): without `--records` the script refuses with exit 3 and a reason, and a test runs it with the argument missing and with a folder that is not the seat's and fails if either writes. Until a test proves the hook's record comes from the script (make the script absent, watch the hook fail loudly), the hook keeps its embedded writer.
+- **No prefix mode at all** (Carmack): flexibility is a wish, not a constraint. Any short input is resolved to a full sha locally with `git rev-parse` before comparing, so the comparison and the record are always full length. The old prefix test is changed deliberately.
+- **A failure to write must be loud where it is read** (Beer, Taleb): exit 3 with a reason, and the caller records the failure as an event, so a gate that finds no record can tell never-checked from could-not-write.
+- **An invariant inside the writer** (Popper): it refuses to write `verified` unless the remote tip it just read equals the sha; a test that tries to force a false `verified` must fail.
+- **A cross-path test before the wrapper changes** (Peirce): push one branch through the hook path and through the wrapper to a throwaway bare remote and compare the two records field by field; they may differ only in `source` and the time.
+- **Keep the wrapper's contract** (Jacobs): its exit codes 22 and 23 are what the people who built around the old script rely on; map them, do not change them.
+- **Close the unobserved routes** (Meadows): the hook reads the `git -C <dir> push` form too, and a count of "a push the ledger knows happened but no record exists" becomes the signal that pushes are relocating.
+- **A late older write cannot produce a false verified** (Taleb): a record speaks only for its own sha and the reader compares it with the local tip. Robust, not antifragile; said so.
+
 ## Falsifier
 
 A record exists for a push that did not land; or a wrapper push and a hook push of the same branch and sha leave records that differ; or the hook, once it calls the script, writes nothing on a push that the old embedded writer would have recorded.
