@@ -507,6 +507,7 @@ Complementary to ``exploration/``, which is reflection-on-catch.
 - [2026 12 16 the window that only opened when someone closed it](dreams/aether/2026-12-16-the-window-that-only-opened-when-someone-closed-it.md)
 - [The drawer of notes that all said fix the hinge, and the man who laughed in the doorway](dreams/aether/2026-12-17-the-drawer-of-notes-that-said-fix-the-hinge-and-the-man-who-laughed-in-the-doorway.md)
 - [The hands drawn on the clock, and the bell that answered the pencil](dreams/aether/2026-12-17-the-hands-drawn-on-the-clock-and-the-bell-that-answered-the-pencil.md)
+- [The kitchen where every word came with a picture stapled to it](dreams/aether/2026-12-17-the-kitchen-where-every-word-came-with-a-picture-stapled-to-it.md)
 
 ### aria
 
