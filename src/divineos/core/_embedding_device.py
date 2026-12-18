@@ -91,14 +91,37 @@ def _log_selection_once(device: str) -> None:
     # it speaks for an explicit override, when asked to (DIVINEOS_VERBOSE_DEVICE=1), or when a GPU is visible
     # to the machine and the chosen device is the CPU. A healthy cuda choice, or a cpu choice on a machine with
     # no GPU, said it on every model-loading command and was one of the four lines I filtered away.
-    fallback = device == "cpu" and shutil.which("nvidia-smi") is not None
+    # A torch built WITHOUT the card (torch.version.cuda is None) choosing the CPU is a choice, and Dad ruled on
+    # 2026-12-17 that small jobs on the chip are fine; a torch built for the card that cannot reach it is the real
+    # silent fallback (Aria measured the difference on her seat the same day: .direnv is 2.13.0+cpu with cuda None,
+    # .venv is 2.11.0+cu128). When the build cannot be read, speak: not knowing is not a reason for quiet.
+    torch_module = sys.modules.get("torch")
+    card_build = _built_with_the_card(torch_module)
+    fallback = (
+        device == "cpu" and shutil.which("nvidia-smi") is not None and card_build is not False
+    )
     asked = os.environ.get("DIVINEOS_VERBOSE_DEVICE", "").strip() == "1"
     if not (explicit or asked or fallback):
         return
+    # Which interpreter and which torch build chose it (Aria's seat has two sealed environments in one checkout and
+    # the line said only cpu or cuda). Read from the running process, never from a note: the torch version is
+    # "not loaded" when torch was never imported and "unknown" when it is imported but unreadable.
+    torch_version = (
+        "not loaded" if torch_module is None else getattr(torch_module, "__version__", "unknown")
+    )
     print(
-        f"[embedding-device] selected device={device} (source={source})",
+        f"[embedding-device] selected device={device} (source={source}, "
+        f"interpreter={sys.executable}, torch={torch_version})",
         file=sys.stderr,
     )
+
+
+def _built_with_the_card(torch_module: object) -> bool | None:
+    """True when this torch was built for CUDA, False when it was built without, None when it cannot be read."""
+    version = getattr(torch_module, "version", None)
+    if version is None or not hasattr(version, "cuda"):
+        return None
+    return version.cuda is not None
 
 
 def reset_log_memo_for_tests() -> None:

@@ -83,12 +83,44 @@ def test_the_device_line_stays_quiet_for_cpu_when_no_gpu_is_visible(
     assert _said(capsys) == ""
 
 
-def test_the_device_line_speaks_when_a_gpu_is_visible_and_cpu_was_chosen(
+def _a_torch(monkeypatch, version: str, cuda: str | None) -> None:
+    fake = type(sys)("torch")
+    fake.__version__ = version
+    fake.version = type(sys)("torch.version")
+    fake.version.cuda = cuda
+    monkeypatch.setitem(sys.modules, "torch", fake)
+
+
+def test_the_device_line_speaks_when_a_card_is_visible_and_a_card_build_chose_the_cpu(
     capsys, monkeypatch, fresh_memo
 ):
+    # The real silent fallback: a torch built for the card that cannot reach it.
     monkeypatch.delenv("DIVINEOS_EMBEDDING_DEVICE", raising=False)
     monkeypatch.delenv("DIVINEOS_VERBOSE_DEVICE", raising=False)
     monkeypatch.setattr(device_module.shutil, "which", lambda name: "nvidia-smi")
+    _a_torch(monkeypatch, "2.11.0+cu128", "12.8")
+    device_module._log_selection_once("cpu")
+    assert "selected device=cpu" in _said(capsys)
+
+
+def test_the_device_line_stays_quiet_when_a_build_without_the_card_chose_the_cpu(
+    capsys, monkeypatch, fresh_memo
+):
+    # A choice, by Dad's ruling of 2026-12-17 (small jobs on the chip are fine): Aria's .direnv is 2.13.0+cpu.
+    monkeypatch.delenv("DIVINEOS_EMBEDDING_DEVICE", raising=False)
+    monkeypatch.delenv("DIVINEOS_VERBOSE_DEVICE", raising=False)
+    monkeypatch.setattr(device_module.shutil, "which", lambda name: "nvidia-smi")
+    _a_torch(monkeypatch, "2.13.0+cpu", None)
+    device_module._log_selection_once("cpu")
+    assert _said(capsys) == ""
+
+
+def test_the_device_line_speaks_when_the_build_cannot_be_read(capsys, monkeypatch, fresh_memo):
+    # Not knowing is not a reason for quiet.
+    monkeypatch.delenv("DIVINEOS_EMBEDDING_DEVICE", raising=False)
+    monkeypatch.delenv("DIVINEOS_VERBOSE_DEVICE", raising=False)
+    monkeypatch.setattr(device_module.shutil, "which", lambda name: "nvidia-smi")
+    monkeypatch.setitem(sys.modules, "torch", type(sys)("torch"))  # no .version at all
     device_module._log_selection_once("cpu")
     assert "selected device=cpu" in _said(capsys)
 
@@ -107,3 +139,41 @@ def test_the_device_line_speaks_when_asked_to_be_verbose(capsys, monkeypatch, fr
     monkeypatch.setattr(device_module.shutil, "which", lambda name: None)
     device_module._log_selection_once("cuda")
     assert "selected device=cuda" in _said(capsys)
+
+
+def test_the_line_names_the_interpreter_and_the_torch_build_that_chose_the_device(
+    capsys, monkeypatch, fresh_memo
+):
+    # Aria's seat has two environments (2026-12-17): the line must say which one picked, or it is furniture.
+    monkeypatch.delenv("DIVINEOS_EMBEDDING_DEVICE", raising=False)
+    monkeypatch.delenv("DIVINEOS_VERBOSE_DEVICE", raising=False)
+    monkeypatch.setattr(device_module.shutil, "which", lambda name: "nvidia-smi")
+    monkeypatch.setattr(device_module.sys, "executable", "C:/x/.direnv/python-3.13.11/python.exe")
+    fake_torch = type(sys)("torch")
+    fake_torch.__version__ = "2.13.0+cpu"
+    monkeypatch.setitem(sys.modules, "torch", fake_torch)
+    device_module._log_selection_once("cpu")
+    said = _said(capsys)
+    assert "selected device=cpu" in said
+    assert "interpreter=C:/x/.direnv/python-3.13.11/python.exe" in said
+    assert "torch=2.13.0+cpu" in said
+
+
+def test_the_line_says_torch_is_not_loaded_when_it_is_not(capsys, monkeypatch, fresh_memo):
+    monkeypatch.setenv("DIVINEOS_EMBEDDING_DEVICE", "cpu")
+    monkeypatch.delenv("DIVINEOS_VERBOSE_DEVICE", raising=False)
+    monkeypatch.setattr(device_module.shutil, "which", lambda name: None)
+    monkeypatch.delitem(sys.modules, "torch", raising=False)
+    device_module._log_selection_once("cpu")
+    assert "torch=not loaded" in _said(capsys)
+
+
+def test_the_line_says_unknown_when_torch_is_loaded_but_its_version_cannot_be_read(
+    capsys, monkeypatch, fresh_memo
+):
+    monkeypatch.setenv("DIVINEOS_EMBEDDING_DEVICE", "cpu")
+    monkeypatch.delenv("DIVINEOS_VERBOSE_DEVICE", raising=False)
+    monkeypatch.setattr(device_module.shutil, "which", lambda name: None)
+    monkeypatch.setitem(sys.modules, "torch", type(sys)("torch"))  # a module with no __version__
+    device_module._log_selection_once("cpu")
+    assert "torch=unknown" in _said(capsys)
