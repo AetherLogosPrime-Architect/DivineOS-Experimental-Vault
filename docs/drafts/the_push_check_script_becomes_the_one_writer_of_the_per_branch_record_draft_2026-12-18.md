@@ -32,6 +32,17 @@ The hook and Aether's wrapper both call it: one writer, one format, and the gate
 4. Aether takes the wrapper: calls the script, fixes the `origin` default at his line 91.
 5. Break each fix once on purpose, as with the hook.
 
+## Changes after Aether's cold read (1:16 AM, all four taken)
+
+1. **The wrapper's own `ls-remote` block goes; it does not call the script in addition.** `divineos_push.sh` (lines ~223 to 253) has its own check and its own exit codes (22 missing ref, 23 sha mismatch). Two verifiers of one push bring back the two-truths bug the first time they disagree. The wrapper makes ONE call to the script and maps its three exit codes to its verdict lines; the tests that pin 22 and 23 tell us if that broke. (Aether builds it on his seat.)
+2. **One resolver of the seat's folder.** The caller passes `--records <dir>`, resolved once where the seat is known (the hook and the wrapper already know it), and the script refuses to guess. A test that the shell resolver and the Python resolver return the same path on each seat. This is the 2026-08-18 lesson: the records that went to a folder nothing read.
+3. **Two more checks on the test side.** (a) The writer is never given a prefix and never records one: a test that tries and fails. (b) The remedy text the gate prints names a command that, run exactly as printed in a throwaway repo, writes a record: a test that executes the printed command, so the text and the script cannot drift apart again.
+4. **Standard library only on the writer path.** It must not import `divineos`, so it does not reopen the two-environments question (the cpu and the cuda interpreters on my seat, a system Python on his). Tested by running it with `python -I` from a folder with no install.
+5. **A `pr_state` field** (`merged`, `open`, `none`, `unknown`), filled only when the check is run by hand or by the gate's remedy for a branch absent from the remote, and left `unknown` on the hook path (ten seconds, no business calling `gh`). A `not_on_remote` record for a branch with a merged PR is then readable as "landed by merge", not as a miss. This keeps the merge case in the record and out of the gate's logic.
+6. **A record speaks only for its own sha** (both our refinements, written here so the writer's tests cover it): the writer records the pushed sha; a reader compares it with the local tip at claim time.
+
+Measured, by Aether, on his seat, one run per remote and three of the start: Python plus the one import the hook's parser needs about 0.2 s; one `ls-remote` 0.8 to 1.1 s. So about 1.3 s for one check; the bad case (up to 15 s on a slow network) stays could_not_check. Not repeated on a bad network yet.
+
 ## Falsifier
 
 A record exists for a push that did not land; or a wrapper push and a hook push of the same branch and sha leave records that differ; or the hook, once it calls the script, writes nothing on a push that the old embedded writer would have recorded.
