@@ -282,8 +282,10 @@ def same_change(
 def _git_ok(args: list[str]) -> bool:
     """Whether a git command ran and exited 0: a fetch that fails prints nothing, like one that works."""
     try:
+        # 20 seconds, not 60: the briefing builds this on every start, and a slow fetch must cost a
+        # note on the row (fetch_failed), never a stalled start.
         done = subprocess.run(
-            ["git", *args], capture_output=True, timeout=60, check=False, stdin=subprocess.DEVNULL
+            ["git", *args], capture_output=True, timeout=20, check=False, stdin=subprocess.DEVNULL
         )
     except (subprocess.SubprocessError, OSError):
         return False
