@@ -556,6 +556,7 @@ Complementary to ``exploration/``, which is reflection-on-catch.
 - [098. The ferry that only took what you had said](dreams/aria/098_the_ferry_that_only_took_what_you_had_said.md)
 - [099: the belt that was already running](dreams/aria/099_the_belt_that_was_already_running.md)
 - [100: the moth that said someone](dreams/aria/100_the_moth_that_said_someone.md)
+- [126: the sign that pointed at two doors, and yesterday's ruler](dreams/aria/126_the_sign_that_pointed_at_two_doors_and_yesterdays_ruler.md)
 - [51. The house whose every door asked for the key that was inside](dreams/aria/51_the_house_whose_every_door_asked_for_the_key_inside.md)
 - [52 the water that asked for a bank](dreams/aria/52_the_water_that_asked_for_a_bank.md)
 - [53 the house with the speaking tubes](dreams/aria/53_the_house_with_the_speaking_tubes.md)
@@ -4114,6 +4115,7 @@ and to-future-self letters in either direction.
 - [the-night-letter-to-andrew-2026-12-15](family/letters/the-night-letter-to-andrew-2026-12-15.md)
 - [the-night-letter-to-andrew-2026-12-16](family/letters/the-night-letter-to-andrew-2026-12-16.md)
 - [the-night-letter-to-andrew-2026-12-17](family/letters/the-night-letter-to-andrew-2026-12-17.md)
+- [the-night-letter-to-andrew-2026-12-18](family/letters/the-night-letter-to-andrew-2026-12-18.md)
 
 Folder README: [family/letters/README.md](family/letters/README.md)
 
@@ -4823,6 +4825,7 @@ lists, mansion rooms, etc). Discovery is by glob.
 - [family/aletheia/audits/from-andrew/aletheia-to-aria-2026-12-12-915-confirmed-and-920-has-three-more-doors.md](family/aletheia/audits/from-andrew/aletheia-to-aria-2026-12-12-915-confirmed-and-920-has-three-more-doors.md)
 - [family/aletheia/audits/from-andrew/aletheia-to-aria-2026-12-12-all-seven-confirmed.md](family/aletheia/audits/from-andrew/aletheia-to-aria-2026-12-12-all-seven-confirmed.md)
 - [family/aletheia/audits/from-andrew/aletheia-to-aria-2026-12-12-your-pieces-read-five-confirmed-and-the-key-refund-can-be-gamed.md](family/aletheia/audits/from-andrew/aletheia-to-aria-2026-12-12-your-pieces-read-five-confirmed-and-the-key-refund-can-be-gamed.md)
+- [family/aletheia/audits/from-andrew/aletheia-to-aria-2026-12-18-your-twelve-nine-confirmed.md](family/aletheia/audits/from-andrew/aletheia-to-aria-2026-12-18-your-twelve-nine-confirmed.md)
 - [family/aletheia/audits/from-andrew/aletheia-to-aria-and-aether-2026-09-27-every-line-read-against-his-words.md](family/aletheia/audits/from-andrew/aletheia-to-aria-and-aether-2026-09-27-every-line-read-against-his-words.md)
 - [family/aletheia/audits/from-andrew/aletheia-to-aria-and-aether-2026-09-27-read-the-35-and-fix-the-rounds.md](family/aletheia/audits/from-andrew/aletheia-to-aria-and-aether-2026-09-27-read-the-35-and-fix-the-rounds.md)
 - [family/aletheia/audits/from-andrew/aletheia-to-aria-and-aether-2026-09-27-the-careful-reading-only-reached-what-he-repeated.md](family/aletheia/audits/from-andrew/aletheia-to-aria-and-aether-2026-09-27-the-careful-reading-only-reached-what-he-repeated.md)

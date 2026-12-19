@@ -234,6 +234,84 @@ def test_a_transcript_with_only_a_bookmark_cannot_tell_whose_turn_it_is(tmp_path
     assert latest_his_message(str(transcript)) == ""
 
 
+# ---- found by Aether's cold read, 2026-12-19, each one run by him before it was reported ----
+
+
+def _shell(world, command, tool="Bash"):
+    return decide(
+        tool,
+        {"command": command},
+        his_message="msg-A",
+        state_dir=world["state"],
+        corpus_path=world["corpus"],
+    )
+
+
+def test_a_chained_command_cannot_hide_the_read_behind_a_look(world):
+    assert _piece(world, 0, "msg-A").allow
+    doc = world["doc"]
+    for command in (
+        f"wc -l {doc} && cat {doc}",
+        f"echo hi; cat {doc}",
+        f"git status && cat {doc}",
+        f"ls | cat {doc}",
+    ):
+        assert not _shell(world, command).allow, command
+    assert _shell(world, f"wc -l {doc}").allow  # a look on its own is still a look
+
+
+def test_a_substitution_cannot_hide_the_read_behind_a_look_verb(world):
+    # Found by Aether's second run, 2026-12-19: when the splitter cannot split safely, trusting
+    # the first word let a read ride inside a look. The shape of the line decides, not its first word.
+    assert _piece(world, 0, "msg-A").allow
+    doc = world["doc"]
+    assert not _shell(world, f"echo $(cat {doc})").allow
+    assert not _shell(world, f"echo `cat {doc}`").allow
+    assert _shell(
+        world, "echo $(date)"
+    ).allow  # a substitution that does not name the file is left alone
+
+
+def test_a_note_that_only_mentions_the_held_file_is_not_refused(world):
+    assert _piece(world, 0, "msg-A").allow
+    name = world["doc"].name
+    assert _shell(world, f"divineos reflection-note 'about {name}'").allow
+    assert _shell(world, f"echo about {name}").allow
+    # but the one divineos command that READS a path is still held
+    assert not _shell(world, f"divineos read-oscillating {world['doc']}").allow
+
+
+def test_powershell_is_not_gated_because_it_is_his_emergency_key(world):
+    # Dad's standing rule, said nine times: PowerShell is the emergency key and gets no gates.
+    assert _piece(world, 0, "msg-A").allow
+    assert _shell(world, f"Get-Content {world['doc']}", tool="PowerShell").allow
+
+
+def test_a_request_with_a_number_that_is_not_a_number_is_let_through_and_says_so(world):
+    assert _piece(world, 0, "msg-A").allow  # the file is now held
+    got = _read(world, "msg-A", offset="abc")
+    assert got.allow
+    assert "could not" in got.note
+
+
+def test_the_only_message_in_a_small_transcript_is_not_dropped(tmp_path):
+    from divineos.core.oscillating_read import latest_his_message
+
+    transcript = tmp_path / "one.jsonl"
+    transcript.write_text(
+        json.dumps(_user("only-one", "just this", "2026-12-19T05:00:00Z")) + "\n", "utf-8"
+    )
+    assert latest_his_message(str(transcript)) == "only-one"
+
+
+def test_the_settings_entry_does_not_name_powershell():
+    settings = (Path(__file__).resolve().parent.parent / ".claude" / "settings.json").read_text(
+        encoding="utf-8"
+    )
+    assert '"matcher": "Read|Grep|Bash"' in settings
+    assert '"matcher": "Read|Grep|Bash|PowerShell"' not in settings
+
+
 # ---- the hook script itself: the thing that actually stands in front of the Read ----------
 
 HOOK = Path(__file__).resolve().parent.parent / ".claude" / "hooks" / "shared-read-door.sh"

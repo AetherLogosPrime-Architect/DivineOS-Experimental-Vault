@@ -393,9 +393,14 @@ def _decide_read(
     if state.get("status") != "open":
         return Decision(True)
 
-    start = int(tool_input.get("offset") or 1)
-    limit = tool_input.get("limit")
-    end = start + int(limit) - 1 if limit else total
+    try:
+        start = int(tool_input.get("offset") or 1)
+        limit = tool_input.get("limit")
+        end = start + int(limit) - 1 if limit else total
+    except (TypeError, ValueError):
+        return Decision(
+            True, note="could not read the offset or limit of this request, so nothing is held"
+        )
     spans = state["pieces"]
     touched = [i for i, (lo, hi) in enumerate(spans) if lo <= end and hi >= start]
     given = state["given"]
@@ -426,22 +431,42 @@ def _decide_read(
     return Decision(False, message=text)
 
 
+def _only_looks_or_mentions(segment: str) -> bool:
+    """A clause that cannot read a file's content: it only looks (wc, ls, stat...), prints text
+    (echo, printf), or is a divineos command other than the one that reads a path."""
+    words = segment.split()
+    if not words:
+        return True
+    if words[0] in _LOOK_VERBS:
+        return True
+    return words[0] == "divineos" and (len(words) < 2 or words[1] != "read-oscillating")
+
+
 def _decide_shell(command: str, state_dir: Path) -> Decision:
-    first = command.strip().split(None, 1)[0] if command.strip() else ""
-    if first in _LOOK_VERBS:
-        return Decision(True)
+    """Judge EVERY clause of the command, not only the first (Aether's cold read, 2026-12-19: a
+    look in front of a chain let `wc -l f && cat f` through). The house's own quote-aware splitter
+    does the splitting; when it cannot split safely the whole line is judged as one clause."""
+    from divineos.core.command_parsing import split_shell_segments
+
+    split = split_shell_segments(command)
+    # When the line cannot be split safely (a substitution, a backtick, unbalanced quotes) its first
+    # word no longer says what runs, so a look-verb in front is not trusted (Aether, second run).
+    segments = split or [command]
     for state in _open_states(state_dir):
         where = str(state.get("path") or "")
         name = Path(where).name
-        if where and (where in command or (name and name in command)):
-            return Decision(
-                False,
-                message=(
-                    f"{name} is text he shared with you, to read together, one piece per message "
-                    "of his. Reading it through the shell is the same as reading it whole. Read it "
-                    "with the Read tool, one piece at a time."
-                ),
-            )
+        for segment in segments:
+            names_it = bool(where) and (where in segment or bool(name and name in segment))
+            harmless = split is not None and _only_looks_or_mentions(segment)
+            if names_it and not harmless:
+                return Decision(
+                    False,
+                    message=(
+                        f"{name} is text he shared with you, to read together, one piece per "
+                        "message of his. Reading it through the shell is the same as reading it "
+                        "whole. Read it with the Read tool, one piece at a time."
+                    ),
+                )
     return Decision(True)
 
 
@@ -458,7 +483,7 @@ def decide(
     corpus_path = Path(corpus_path) if corpus_path else _default_corpus()
     if tool == "Read":
         return _decide_read(tool_input or {}, his_message, state_dir, corpus_path)
-    if tool in ("Bash", "PowerShell"):
+    if tool == "Bash":  # PowerShell is his emergency key and gets no gates (his standing rule)
         return _decide_shell(str((tool_input or {}).get("command") or ""), state_dir)
     if tool == "Grep":
         target = str((tool_input or {}).get("path") or "")
@@ -485,10 +510,14 @@ def latest_his_message(transcript_path: str) -> str:
         with open(transcript_path, "rb") as handle:
             handle.seek(0, 2)
             size = handle.tell()
-            handle.seek(max(0, size - _TAIL_BYTES))
+            start = max(0, size - _TAIL_BYTES)
+            handle.seek(start)
             raw = handle.read().decode("utf-8", errors="replace")
         records: list[dict] = []
-        for line in raw.splitlines()[1:]:
+        lines = raw.splitlines()
+        # Only a tail that began mid-file starts with a cut-off line; a small transcript's first
+        # line is a whole real record (Aether's cold read).
+        for line in lines[1:] if start > 0 else lines:
             try:
                 row = json.loads(line)
             except ValueError:
@@ -514,12 +543,18 @@ def hook_main(raw_stdin: str) -> tuple[int, str]:
     except ValueError:
         return 0, ""
     tool = str(data.get("tool_name") or "")
-    if tool not in ("Read", "Bash", "PowerShell", "Grep"):
+    if tool not in ("Read", "Bash", "Grep"):
         return 0, ""
     his_message = latest_his_message(str(data.get("transcript_path") or ""))
     if not his_message:
         return 0, "[shared-read] could not tell which message of his this is, so nothing is held"
-    got = decide(tool, data.get("tool_input") or {}, his_message=his_message)
+    try:
+        got = decide(tool, data.get("tool_input") or {}, his_message=his_message)
+    except (ValueError, TypeError):
+        return (
+            0,
+            "[shared-read] could not read this request (a number was not a number), so nothing is held",
+        )
     if not got.allow:
         return 2, got.message
     return 0, (f"[shared-read] {got.note}" if got.note else "")
