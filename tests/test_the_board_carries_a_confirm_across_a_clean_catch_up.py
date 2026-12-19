@@ -85,6 +85,30 @@ def test_same_change_needs_both_ids_and_they_must_match():
     assert same_change(OLD, "live", resolve=resolve, patch_id_of=differ.get) is False
 
 
+def test_building_the_carrier_touches_nothing_until_it_is_asked(monkeypatch):
+    """Walk finding (Breaker, 2026-12-19): the briefing builds one on every start. A fetch at
+    build time put the network in front of every briefing even when no confirm was stale."""
+    from divineos.core import landing_status as ls
+
+    calls: list[list[str]] = []
+    monkeypatch.setattr(ls, "_git_out", lambda args: calls.append(args) or "")
+    carried = git_carrier()
+    assert calls == []
+    assert carried("short", LIVE) is False
+    assert any(c[:3] == ["fetch", "-q", "origin"] for c in calls)
+
+
+def test_main_is_fetched_once_however_many_confirms_are_asked_about(monkeypatch):
+    from divineos.core import landing_status as ls
+
+    calls: list[list[str]] = []
+    monkeypatch.setattr(ls, "_git_out", lambda args: calls.append(args) or "")
+    carried = git_carrier()
+    carried("short", LIVE)
+    carried("short", LIVE)
+    assert sum(1 for c in calls if c == ["fetch", "-q", "origin", "main"]) == 1
+
+
 # --- the real thing, in a real repository: the controls that keep the rule honest -------------
 
 

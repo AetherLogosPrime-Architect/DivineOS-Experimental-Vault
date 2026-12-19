@@ -41,6 +41,9 @@ def pile(monkeypatch):
         monkeypatch.setattr(ls, "open_prs", lambda: prs)
         monkeypatch.setattr(ls, "read_letters", lambda: letters)
         monkeypatch.setattr(ls, "today", lambda: date(2026, 10, 10))
+        # The real carrier runs git against the repository. Nothing here is stale in a way git
+        # could settle, so the old-head rule stands unless a test says otherwise.
+        monkeypatch.setattr(ls, "git_carrier", lambda **_k: lambda _old, _head: False)
 
     return set_pile
 
@@ -59,6 +62,18 @@ def test_the_counts_are_shown_in_plain_words(pile) -> None:
     assert "1 changed since she looked" in row.detail
     assert "1 waiting on her answer" in row.detail
     assert "1 never asked" in row.detail
+
+
+def test_the_briefing_reads_a_clean_catch_up_the_way_the_board_does(pile, monkeypatch) -> None:
+    """Aether's split, 2026-12-19: two instruments, one fact. The board carried her confirm across
+    a clean catch-up while this row still said "changed since she looked", so the one Dad reads
+    at every start disagreed with the one he runs. Both now ask the same rung."""
+    pile([_pr(2)], _letters(told=[2], confirmed={2: "bec25cfb1"}))
+    monkeypatch.setattr(ls, "git_carrier", lambda **_k: lambda _old, _head: True)
+    row = bd._row_landing()
+    assert row is not None
+    assert "changed since she looked" not in row.detail
+    assert "1 confirmed" in row.detail
 
 
 def test_the_ones_needing_a_fresh_ask_are_what_is_stale(pile) -> None:

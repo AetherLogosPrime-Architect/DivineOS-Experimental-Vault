@@ -495,7 +495,9 @@ def _row_landing() -> DashboardRow | None:
     if not prs:
         return None
 
-    rows = ls.classify_pile(prs, ls.read_letters(), ls.today(), None)
+    # The same rung the board asks (Aether 2026-12-19: two instruments, one fact): a confirm at an
+    # older head carries when the change is the same. The carrier touches git only if one is asked.
+    rows = ls.classify_pile(prs, ls.read_letters(), ls.today(), None, carried=ls.git_carrier())
 
     def of(label: str) -> list:
         return [(pr, s) for pr, s in rows if s.label == label]

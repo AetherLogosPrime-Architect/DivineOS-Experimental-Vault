@@ -267,6 +267,10 @@ def same_change(
     merge of main into a branch read as a changed fix (Dad 2026-12-19). Every way of not being
     able to tell, an old head that is gone or ambiguous, a patch-id that cannot be computed,
     is False: could not tell is never a pass.
+
+    A signal and not a proof: the same patch-id is the same reviewed change, not the same
+    behaviour once merged, since a clean merge can still meet new code from main in a way no diff
+    shows. `stamp-ready` re-checks at merge time and stays the judge (Penrose, walk-1b48c2193e9f).
     """
     old = resolve(old_prefix)
     if not old:
@@ -301,8 +305,9 @@ def git_carrier(*, main_ref: str = "origin/main", fetch: bool = True) -> Callabl
     """
     from divineos.cli.audit_commands import compute_branch_patch_id
 
-    if fetch:
-        _git_out(["fetch", "-q", "origin", "main"])
+    # Nothing is touched until a confirm at an older head is actually asked about: the briefing
+    # builds one of these on every start, and most starts have nothing stale to compare.
+    fetched_main = False
 
     def resolve(prefix: str) -> str | None:
         if len(prefix) < _MIN_SHA:
@@ -311,6 +316,10 @@ def git_carrier(*, main_ref: str = "origin/main", fetch: bool = True) -> Callabl
         return full or None
 
     def carried(old_prefix: str, live_head: str) -> bool:
+        nonlocal fetched_main
+        if fetch and not fetched_main:
+            fetched_main = True
+            _git_out(["fetch", "-q", "origin", "main"])
         if fetch and not _git_out(["rev-parse", "--verify", "--quiet", f"{live_head}^{{commit}}"]):
             _git_out(["fetch", "-q", "origin", live_head])
         return same_change(
