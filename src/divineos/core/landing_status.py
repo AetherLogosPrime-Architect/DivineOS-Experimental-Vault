@@ -279,6 +279,17 @@ def same_change(
     return bool(before) and before == after
 
 
+def _git_ok(args: list[str]) -> bool:
+    """Whether a git command ran and exited 0: a fetch that fails prints nothing, like one that works."""
+    try:
+        done = subprocess.run(
+            ["git", *args], capture_output=True, timeout=60, check=False, stdin=subprocess.DEVNULL
+        )
+    except (subprocess.SubprocessError, OSError):
+        return False
+    return done.returncode == 0
+
+
 def _git_out(args: list[str]) -> str:
     try:
         done = subprocess.run(
@@ -319,9 +330,11 @@ def git_carrier(*, main_ref: str = "origin/main", fetch: bool = True) -> Callabl
         nonlocal fetched_main
         if fetch and not fetched_main:
             fetched_main = True
-            _git_out(["fetch", "-q", "origin", "main"])
+            if not _git_ok(["fetch", "-q", "origin", "main"]):
+                carried.fetch_failed = True  # type: ignore[attr-defined]
         if fetch and not _git_out(["rev-parse", "--verify", "--quiet", f"{live_head}^{{commit}}"]):
-            _git_out(["fetch", "-q", "origin", live_head])
+            if not _git_ok(["fetch", "-q", "origin", live_head]):
+                carried.fetch_failed = True  # type: ignore[attr-defined]
         return same_change(
             old_prefix,
             live_head,
@@ -329,6 +342,7 @@ def git_carrier(*, main_ref: str = "origin/main", fetch: bool = True) -> Callabl
             patch_id_of=lambda ref: compute_branch_patch_id(ref, main_ref),
         )
 
+    carried.fetch_failed = False  # type: ignore[attr-defined]
     return carried
 
 
@@ -396,11 +410,25 @@ def classify(
                 "clear what is held, then it is ready",
             )
         return Status(READY, "she confirmed this head; nothing else held", f"stamp-ready {pr}")
-    if (
-        shas
-        and carried is not None
-        and any(len(sha) >= _MIN_SHA and carried(sha, head_sha) for sha in shas)
-    ):
+    carried_shas = (
+        [sha for sha in shas if len(sha) >= _MIN_SHA and carried(sha, head_sha)]
+        if shas and carried is not None
+        else []
+    )
+    why_not = ""
+    if carried_shas and her_hold is not None:
+        # Her refusal is an answer (Aether's cold read, 2026-12-19): a carry may not read past a hold
+        # of hers. It stands only when a carried confirm is provably newer than the hold.
+        hold_day = her_hold[0]
+        newer = any(
+            day is not None and hold_day is not None and day > hold_day
+            for day, sha in (confirm_days or {}).get(pr, [])
+            if sha in carried_shas
+        )
+        if not newer:
+            carried_shas = []
+            why_not = "; she also held this fix and the board cannot show her confirm is newer"
+    if carried_shas:
         across = "she confirmed an older head; the change is the same across a clean catch-up"
         across += " (same change, patch-id matches)"
         if held:
@@ -411,9 +439,11 @@ def classify(
             )
         return Status(READY, f"{across}; nothing else held", f"stamp-ready {pr}")
     if shas:
+        if getattr(carried, "fetch_failed", False):
+            why_not += "; could not fetch main to compare, so this may only be a stale clone"
         return Status(
             CHANGED,
-            f"she confirmed an older head, now {head_sha[:9]}",
+            f"she confirmed an older head, now {head_sha[:9]}{why_not}",
             "send the new head for a fresh confirm",
         )
     if pr in told_dates:

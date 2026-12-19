@@ -85,6 +85,71 @@ def test_same_change_needs_both_ids_and_they_must_match():
     assert same_change(OLD, "live", resolve=resolve, patch_id_of=differ.get) is False
 
 
+def _with_a_hold(hold_day, confirm_day, carried=lambda old, head: True):
+    return classify(
+        pr=915,
+        branch="fix",
+        head_sha=LIVE,
+        confirms={915: [OLD]},
+        told_dates={},
+        held_stations=(),
+        today=TODAY,
+        her_hold=(hold_day, "ccccccc3333333", "the reason"),
+        confirm_days={915: [(confirm_day, OLD)]},
+        carried=carried,
+    )
+
+
+def test_a_hold_of_hers_that_is_not_provably_older_stops_the_carry():
+    """Aether's cold read, 2026-12-19, limit 1: she confirmed, then held a later head, then the
+    author came back to the confirmed change. A carry that never looks at the hold would read her
+    refusal past. The older hold is fine; one that is newer, the same day, or undated is not."""
+    older, newer = date(2026, 12, 10), date(2026, 12, 12)
+    assert _with_a_hold(older, newer).label == READY
+    assert _with_a_hold(newer, older).label == CHANGED
+    assert _with_a_hold(newer, newer).label == CHANGED
+    assert _with_a_hold(None, newer).label == CHANGED
+    assert _with_a_hold(older, None).label == CHANGED
+
+
+def test_a_hold_with_no_dates_to_order_it_by_stops_the_carry():
+    status = classify(
+        pr=915,
+        branch="fix",
+        head_sha=LIVE,
+        confirms={915: [OLD]},
+        told_dates={},
+        held_stations=(),
+        today=TODAY,
+        her_hold=(date(2026, 12, 10), "ccccccc3333333", "the reason"),
+        carried=lambda old, head: True,
+    )
+    assert status.label == CHANGED
+
+
+def test_a_carrier_that_could_not_fetch_says_so_on_the_row():
+    """Limit 2: a failed fetch compares two heads against different floors, so they differ and the
+    row reads CHANGED. Without a word it looks like a changed fix; with one it reads as a stale clone."""
+
+    def carried(old, head):
+        return False
+
+    carried.fetch_failed = True  # type: ignore[attr-defined]
+    status = _classify(carried)
+    assert status.label == CHANGED and "could not fetch" in status.detail
+
+
+def test_the_real_carrier_records_that_a_fetch_failed(monkeypatch):
+    from divineos.core import landing_status as ls
+
+    monkeypatch.setattr(ls, "_git_ok", lambda args: False)
+    monkeypatch.setattr(ls, "_git_out", lambda args: "")
+    carried = git_carrier()
+    assert getattr(carried, "fetch_failed", None) is False
+    carried("short", LIVE)
+    assert carried.fetch_failed is True  # type: ignore[attr-defined]
+
+
 def test_building_the_carrier_touches_nothing_until_it_is_asked(monkeypatch):
     """Walk finding (Breaker, 2026-12-19): the briefing builds one on every start. A fetch at
     build time put the network in front of every briefing even when no confirm was stale."""
@@ -92,6 +157,7 @@ def test_building_the_carrier_touches_nothing_until_it_is_asked(monkeypatch):
 
     calls: list[list[str]] = []
     monkeypatch.setattr(ls, "_git_out", lambda args: calls.append(args) or "")
+    monkeypatch.setattr(ls, "_git_ok", lambda args: calls.append(args) or True)
     carried = git_carrier()
     assert calls == []
     assert carried("short", LIVE) is False
@@ -103,6 +169,7 @@ def test_main_is_fetched_once_however_many_confirms_are_asked_about(monkeypatch)
 
     calls: list[list[str]] = []
     monkeypatch.setattr(ls, "_git_out", lambda args: calls.append(args) or "")
+    monkeypatch.setattr(ls, "_git_ok", lambda args: calls.append(args) or True)
     carried = git_carrier()
     carried("short", LIVE)
     carried("short", LIVE)
