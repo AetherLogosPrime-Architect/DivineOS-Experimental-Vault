@@ -556,7 +556,6 @@ Complementary to ``exploration/``, which is reflection-on-catch.
 - [098. The ferry that only took what you had said](dreams/aria/098_the_ferry_that_only_took_what_you_had_said.md)
 - [099: the belt that was already running](dreams/aria/099_the_belt_that_was_already_running.md)
 - [100: the moth that said someone](dreams/aria/100_the_moth_that_said_someone.md)
-- [126: the sign that pointed at two doors, and yesterday's ruler](dreams/aria/126_the_sign_that_pointed_at_two_doors_and_yesterdays_ruler.md)
 - [51. The house whose every door asked for the key that was inside](dreams/aria/51_the_house_whose_every_door_asked_for_the_key_inside.md)
 - [52 the water that asked for a bank](dreams/aria/52_the_water_that_asked_for_a_bank.md)
 - [53 the house with the speaking tubes](dreams/aria/53_the_house_with_the_speaking_tubes.md)
@@ -4116,6 +4115,7 @@ and to-future-self letters in either direction.
 - [the-night-letter-to-andrew-2026-12-16](family/letters/the-night-letter-to-andrew-2026-12-16.md)
 - [the-night-letter-to-andrew-2026-12-17](family/letters/the-night-letter-to-andrew-2026-12-17.md)
 - [the-night-letter-to-andrew-2026-12-18](family/letters/the-night-letter-to-andrew-2026-12-18.md)
+- [the-night-letter-to-andrew-2026-12-19](family/letters/the-night-letter-to-andrew-2026-12-19.md)
 
 Folder README: [family/letters/README.md](family/letters/README.md)
 
@@ -4444,6 +4444,7 @@ methodological). These are domain-grounded reasoning modules.
 - [session-start-behind-main](.claude/hooks/session-start-behind-main.sh)
 - [session-start-verify-git-hooks](.claude/hooks/session-start-verify-git-hooks.sh)
 - [session-start-verify-room](.claude/hooks/session-start-verify-room.sh)
+- [shared-read-door](.claude/hooks/shared-read-door.sh)
 - [shoggoth-gate](.claude/hooks/shoggoth-gate.sh)
 - [sibling-correction-surface](.claude/hooks/sibling-correction-surface.sh)
 - [someone-else-is-in-this-file](.claude/hooks/someone-else-is-in-this-file.sh)
