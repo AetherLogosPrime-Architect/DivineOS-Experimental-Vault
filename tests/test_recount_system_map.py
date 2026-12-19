@@ -307,22 +307,31 @@ def test_the_findings_are_rewritten_from_the_new_numbers() -> None:
     assert "commands" in texts.lower()
 
 
-def test_an_old_map_is_never_replaced_without_a_copy_of_its_own(tmp_path) -> None:
-    """2026-12-12: the date inside the map was still the October one, so the old backup name was taken, the
-    backup was skipped, and the 11-18 map was replaced with no copy while the script said it had been kept."""
+def test_an_old_map_is_never_replaced_without_a_copy_of_the_file_replaced(tmp_path) -> None:
+    """2026-12-12 and 2026-12-19: the script said the old data was kept while the file it replaced had no copy.
+    The copy is of the CURRENT file, made before the write (tests/test_the_map_is_written_per_seat.py pins it
+    in full; this one pins that a stale date inside the map no longer matters, because the name is the time)."""
     import datetime
     import json
 
-    first = {"as_of": "October 31 2026 afternoon", "marker": "the first old map"}
-    second = {"as_of": "October 31 2026 afternoon", "marker": "the second old map, same stale date"}
-    one = rc.write_backup(first, tmp_path, datetime.datetime(2026, 12, 12, 2, 21, 0))
-    two = rc.write_backup(second, tmp_path, datetime.datetime(2026, 12, 12, 2, 21, 5))
-    assert one != two
-    assert (
-        json.loads(one.read_text(encoding="utf-8"))["marker"] == "the first old map"
-    )  # not overwritten
-    assert (
-        json.loads(two.read_text(encoding="utf-8"))["marker"]
-        == "the second old map, same stale date"
+    path = tmp_path / "system_map.aether.json"
+    path.write_text(
+        json.dumps({"as_of": "October 31 2026 afternoon", "marker": "first"}), encoding="utf-8"
     )
-    assert "20261212_022105" in two.name
+    one = rc.write_seat_map(
+        tmp_path,
+        "aether",
+        {"as_of": "October 31 2026 afternoon", "marker": "second"},
+        {},
+        datetime.datetime(2026, 12, 12, 2, 21, 0),
+    )
+    two = rc.write_seat_map(
+        tmp_path,
+        "aether",
+        {"as_of": "October 31 2026 afternoon", "marker": "third"},
+        {},
+        datetime.datetime(2026, 12, 12, 2, 21, 5),
+    )
+    assert one != two
+    assert json.loads(one.read_text(encoding="utf-8"))["marker"] == "first"
+    assert json.loads(two.read_text(encoding="utf-8"))["marker"] == "second"

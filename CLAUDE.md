@@ -351,7 +351,7 @@ divineos compass-ops spectrums                     # List all ten spectrums
 divineos body                                      # Substrate vitals check
 
 # Sleep (offline consolidation)
-divineos sleep                                     # Full sleep cycle (10 phases + dream report)
+divineos sleep                                     # Full sleep cycle (11 phases + dream report)
 divineos sleep --dry-run                           # Preview what would happen
 divineos sleep --phase consolidation               # Run single phase
 divineos sleep --skip-maintenance                  # Skip VACUUM/log/cache phase
@@ -441,7 +441,7 @@ python scripts/run_mutmut.py                   # Mutation testing (critical modu
 - **Advice Tracking** — Long-term feedback loops on recommendation quality. Record advice → assess outcomes → compute success rate.
 - **Self-Critique** — Automatic craft quality assessment across 5 spectrums (elegance, thoroughness, autonomy, proportionality, communication). Trend tracking.
 - **Proactive Patterns** — Prescriptive recommendations from positive experience. Complements anticipation (warnings) with what worked well.
-- **Sleep** — Offline consolidation between sessions. Ten phases: knowledge maturity lifecycle, pruning, affect recalibration, maintenance, creative recombination, curiosity, lesson rehearsal, integrity check, loadout refresh, memory-link refill. Dream report summarizes what changed.
+- **Sleep** — Offline consolidation between sessions. Eleven phases: knowledge maturity lifecycle, pruning, affect recalibration, maintenance, creative recombination, curiosity, lesson rehearsal, integrity check, loadout refresh, System Map recount, memory-link refill. Dream report summarizes what changed.
 - **Progress Dashboard** — Measurable metrics from real data: session trajectory, knowledge growth, correction trends, system health, behavioral indicators. Three output modes (full, brief, export markdown).
 - **Lifecycle Self-Enforcement** — The OS manages its own session lifecycle from within. Every CLI command is a lifecycle checkpoint: session registration, atexit extraction, periodic checkpoints. Hooks become optional scaffolding.
 - **Tiered Engagement Enforcement** — Two-level gate system. Light gate (~20 code actions) clears with any OS thinking command (context, decide, feel). Deep gate (~30 code actions) requires knowledge-consulting commands (ask, recall, briefing). Prevents shallow engagement from masking drift.

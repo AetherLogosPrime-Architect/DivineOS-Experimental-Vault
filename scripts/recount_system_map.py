@@ -18,9 +18,11 @@ from __future__ import annotations
 
 import datetime
 import json
+import os
 import re
 import subprocess
 import sys
+import tempfile
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -53,6 +55,9 @@ class House:
     fires_texts: dict[str, str]
     message_texts: dict[str, str]
     notes: list[str] = field(default_factory=list)
+    evidence: dict[str, dict] = field(
+        default_factory=dict
+    )  # receipts per part name; empty is the honest default
 
 
 # --------------------------------------------------------------------------- pure recount rules
@@ -143,12 +148,51 @@ def command_parts(house: House) -> list[dict]:
             mode, p = "text", "Named only in messages and help text: " + _label(msgs[c])
         else:
             mode, p = "manual", "Named by nothing: works only if I remember"
-        out.append({"n": c, "p": p, "k": "command", "fx": [], "d": "", "t": 0, "mode": mode})
+        out.append(
+            {
+                "n": c,
+                "p": p,
+                "k": "command",
+                "fx": [],
+                "d": "",
+                "t": 0,
+                "mode": mode,
+                "described": False,
+            }
+        )
     return out
 
 
 def _flat(fams: list[dict]) -> list[dict]:
     return [m for f in fams for sy in f["systems"] for m in sy["members"]]
+
+
+RECEIPTS = ("tested_red_first", "ran_live_aether", "ran_live_aria", "on_main_same_blob")
+HOOK_IS_A_WIRE = "a hook is a wire; only the structure behind it can be certified"
+
+
+def certify(part: dict, evidence: dict) -> dict:
+    """Whether a part is certified, and if not which receipts are missing. Never typed: worked out from receipts.
+
+    Dad 2026-12-19: only structure can earn a mark, and every part needs one. Reachable (named by a test, a
+    caller, a hook) is a different fact from ran, so nothing here reads the counts above. A part is certified
+    only when it is described and all four receipts are on record: the test seen failing first, a live run in
+    each house, and the blob on main. A live run from before the file last changed no longer counts, and one
+    house's run never stands for the other. No evidence at all is the normal state, and it reads as not certified.
+    """
+    if part["k"] == "hook":
+        return {"certified": False, "missing": [HOOK_IS_A_WIRE]}
+    missing = [] if part.get("described") is True else ["described"]
+    changed = part.get("d") or ""
+    for name in RECEIPTS:
+        receipt = evidence.get(name)
+        if not receipt:
+            missing.append(name)
+        elif (
+            name.startswith("ran_live") and changed and str((receipt or {}).get("on", "")) < changed
+        ):
+            missing.append(name)
+    return {"certified": not missing, "missing": missing}
 
 
 def _pl(n: int, one: str, many: str) -> str:
@@ -162,22 +206,42 @@ def _findings(fams: list[dict], report: dict, today: str) -> list[dict]:
     auto_h = [m for m in parts if m["k"] == "hook" and m["mode"] == "auto"]
     unrecorded = sum(1 for m in auto_h if m.get("f") is None)
     recorded = len(auto_h) - unrecorded
-    uncalled = sum(1 for m in parts if m["k"] == "module" and (m.get("c") or 0) + (m.get("w") or 0) == 0)
+    uncalled = sum(
+        1 for m in parts if m["k"] == "module" and (m.get("c") or 0) + (m.get("w") or 0) == 0
+    )
     waiting = sum(1 for m in parts if m.get("fx"))
     nothing_test = sum(1 for m in parts if m["k"] != "command" and m.get("t", 0) == 0)
     return [
-        {"title": f"Manual: {manual} commands work only if I remember them", "tone": "red",
-         "text": f"Of {cmds} commands, {manual} are named by no hook, skill, setting, message or help text. Each should be automated or linked to memory."},
-        {"title": f"Automatic: {len(auto_h)} hooks fire by themselves", "tone": "blue",
-         "text": f"{recorded} have a firing count; {unrecorded} have no record because the firing log cannot see python hooks or hooks a router runs. No record is not the same as never."},
-        {"title": "Does it work? Still unknown", "tone": "",
-         "text": f"No part has a recorded live success. {nothing_test} parts are named by no test at all."},
-        {"title": f"Parts nothing calls: {uncalled}", "tone": "red",
-         "text": "Program files with no caller found. A list to check, not a list of dead code."},
-        {"title": f"Parts with a fix waiting: {waiting}", "tone": "blue",
-         "text": "Parts touched by a change still waiting to go in."},
-        {"title": f"Since the last count: {len(report['added'])} added, {len(report['gone'])} gone", "tone": "",
-         "text": f"Recounted {today}. New parts carry titles only until someone describes them; gone parts are listed in the recount report."},
+        {
+            "title": f"Manual: {manual} commands work only if I remember them",
+            "tone": "red",
+            "text": f"Of {cmds} commands, {manual} are named by no hook, skill, setting, message or help text. Each should be automated or linked to memory.",
+        },
+        {
+            "title": f"Automatic: {len(auto_h)} hooks fire by themselves",
+            "tone": "blue",
+            "text": f"{recorded} have a firing count; {unrecorded} have no record because the firing log cannot see python hooks or hooks a router runs. No record is not the same as never.",
+        },
+        {
+            "title": "Does it work? Still unknown",
+            "tone": "",
+            "text": f"No part has a recorded live success. {nothing_test} parts are named by no test at all.",
+        },
+        {
+            "title": f"Parts nothing calls: {uncalled}",
+            "tone": "red",
+            "text": "Program files with no caller found. A list to check, not a list of dead code.",
+        },
+        {
+            "title": f"Parts with a fix waiting: {waiting}",
+            "tone": "blue",
+            "text": "Parts touched by a change still waiting to go in.",
+        },
+        {
+            "title": f"Since the last count: {len(report['added'])} added, {len(report['gone'])} gone",
+            "tone": "",
+            "text": f"Recounted {today}. New parts carry titles only until someone describes them; gone parts are listed in the recount report.",
+        },
     ]
 
 
@@ -192,7 +256,40 @@ LIMITS = (
 )
 
 
-def recount(old: dict, house: House, today: str) -> tuple[dict, dict]:
+def only_in_this_checkout(here: list[str], on_main: list[str]) -> list[str]:
+    """What exists in one seat's checkout and not on main: its own line, so a seat's extra parts never read as main's."""
+    return sorted(set(here) - set(on_main))
+
+
+def export_tree(repo: Path, ref: str, dest: Path) -> str:
+    """Write the files of `ref` (a commit, not a checkout) into `dest`; return the commit that was counted.
+
+    Two seats must count the SAME commit or their numbers can never be compared (836 on main's tree against 901
+    on one seat's checkout, 2026-12-19). An unreadable ref stops the recount: an empty export would print a map
+    of nothing and look like a result.
+    """
+    sha = subprocess.run(
+        ["git", "-C", str(repo), "rev-parse", "--verify", f"{ref}^{{commit}}"],
+        capture_output=True, text=True, encoding="utf-8", errors="replace",
+    )
+    if sha.returncode != 0:
+        raise RuntimeError(f"cannot read {ref} in {repo}: {sha.stderr.strip()}")
+    packed = subprocess.run(["git", "-C", str(repo), "archive", "--format=tar", ref], capture_output=True)
+    if packed.returncode != 0:
+        raise RuntimeError(f"cannot export {ref} from {repo}: {packed.stderr.decode('utf-8', 'replace').strip()}")
+    import io
+    import tarfile
+
+    dest.mkdir(parents=True, exist_ok=True)
+    with tarfile.open(fileobj=io.BytesIO(packed.stdout)) as tar:
+        for member in tar.getmembers():
+            if member.issym() or member.islnk():
+                continue  # a link is not a part, and Windows cannot always make one
+            tar.extract(member, dest, filter="data")
+    return sha.stdout.strip()
+
+
+def recount(old: dict, house: House, today: str, counted: dict | None = None) -> tuple[dict, dict]:
     old_modules = {m["n"] for m in _flat(old["families"]) if m["k"] == "module"}
     old_hooks = {m["n"] for m in _flat(old["families"]) if m["k"] == "hook"}
     live_modules, live_hooks = set(house.modules), set(house.hook_files)
@@ -206,11 +303,19 @@ def recount(old: dict, house: House, today: str) -> tuple[dict, dict]:
                 if m["k"] == "command":
                     continue  # the command family is rebuilt from the real command tree below
                 if m["k"] == "module":
-                    (members.append(recount_module(m, house)) if m["n"] in live_modules else gone.append(m["n"]))
+                    (
+                        members.append(recount_module(m, house))
+                        if m["n"] in live_modules
+                        else gone.append(m["n"])
+                    )
                 elif m["k"] == "hook":
-                    (members.append(recount_hook(m, house)) if m["n"] in live_hooks else gone.append(m["n"]))
+                    (
+                        members.append(recount_hook(m, house))
+                        if m["n"] in live_hooks
+                        else gone.append(m["n"])
+                    )
                 else:
-                    members.append(m)
+                    members.append(dict(m))
             if members:
                 systems.append({**sy, "members": members})
         if systems:
@@ -219,9 +324,18 @@ def recount(old: dict, house: House, today: str) -> tuple[dict, dict]:
     cmd_family = next((f for f in old["families"] if f["title"] == COMMAND_FAMILY_TITLE), None)
     if cmd_family or house.commands:
         parts = command_parts(house)
-        base = cmd_family or {"key": "commands", "title": COMMAND_FAMILY_TITLE, "blurb": "Every divineos command, sorted by how it reaches me."}
+        base = cmd_family or {
+            "key": "commands",
+            "title": COMMAND_FAMILY_TITLE,
+            "blurb": "Every divineos command, sorted by how it reaches me.",
+        }
         systems = [
-            {"name": COMMAND_SYSTEMS[mode], "what": "", "why": "", "members": [p for p in parts if p["mode"] == mode]}
+            {
+                "name": COMMAND_SYSTEMS[mode],
+                "what": "",
+                "why": "",
+                "members": [p for p in parts if p["mode"] == mode],
+            }
             for mode in ("auto", "text", "manual")
         ]
         fams.append({**base, "systems": [s for s in systems if s["members"]]})
@@ -229,28 +343,78 @@ def recount(old: dict, house: House, today: str) -> tuple[dict, dict]:
     added_hooks = sorted(live_hooks - old_hooks)
     if added_modules or added_hooks:
         newm = [
-            recount_module({"n": n, "p": "Not yet described: found at the recount of " + today + ".", "k": "module", "fx": [], "d": "", "t": 0, "c": 0, "w": 0, "mode": "part"}, house)
+            recount_module(
+                {
+                    "n": n,
+                    "p": "Not yet described: found at the recount of " + today + ".",
+                    "k": "module",
+                    "fx": [],
+                    "d": "",
+                    "t": 0,
+                    "c": 0,
+                    "w": 0,
+                    "mode": "part",
+                    "described": False,
+                },
+                house,
+            )
             for n in added_modules
         ] + [
-            recount_hook({"n": n, "p": "Not yet described: found at the recount of " + today + ".", "k": "hook", "fx": [], "d": "", "t": 0, "mode": "helper", "e": [], "f": None}, house)
+            recount_hook(
+                {
+                    "n": n,
+                    "p": "Not yet described: found at the recount of " + today + ".",
+                    "k": "hook",
+                    "fx": [],
+                    "d": "",
+                    "t": 0,
+                    "mode": "helper",
+                    "e": [],
+                    "f": None,
+                    "described": False,
+                },
+                house,
+            )
             for n in added_hooks
         ]
-        fams.insert(-1 if fams and fams[-1]["title"] == COMMAND_FAMILY_TITLE else len(fams), {
-            "key": "added", "title": "Added since the last count",
-            "blurb": "Parts the last map never had. Titles only until someone describes them.",
-            "systems": [{"name": "New code and hooks", "what": "Found by the recount, not yet described in plain words.", "why": "They are in the house and nothing has said what they are for.", "members": newm}],
-        })
+        fams.insert(
+            -1 if fams and fams[-1]["title"] == COMMAND_FAMILY_TITLE else len(fams),
+            {
+                "key": "added",
+                "title": "Added since the last count",
+                "blurb": "Parts the last map never had. Titles only until someone describes them.",
+                "systems": [
+                    {
+                        "name": "New code and hooks",
+                        "what": "Found by the recount, not yet described in plain words.",
+                        "why": "They are in the house and nothing has said what they are for.",
+                        "members": newm,
+                    }
+                ],
+            },
+        )
     parts_all = _flat(fams)
-    unrecorded = sorted(m["n"] for m in parts_all if m["k"] == "hook" and m["mode"] == "auto" and m.get("f") is None)
+    for m in parts_all:
+        m.setdefault(
+            "described", True
+        )  # parts carried from the described base were described by the helpers
+        m["cert"] = certify(m, house.evidence.get(m["n"], {}))
+    unrecorded = sorted(
+        m["n"] for m in parts_all if m["k"] == "hook" and m["mode"] == "auto" and m.get("f") is None
+    )
     report = {
         "added": added_modules + added_hooks,
         "gone": sorted(gone),
         "not_recounted": [
             "whether any part works (no live success is recorded for any part)",
-            f"firing of {len(unrecorded)} automatic hooks (python hooks and hooks a router runs leave no row in the log): " + ", ".join(unrecorded[:12]) + (" ..." if len(unrecorded) > 12 else ""),
+            f"firing of {len(unrecorded)} automatic hooks (python hooks and hooks a router runs leave no row in the log): "
+            + ", ".join(unrecorded[:12])
+            + (" ..." if len(unrecorded) > 12 else ""),
             "descriptions of existing parts (kept from the last map as written)",
         ],
-        "counts": {k: sum(1 for m in parts_all if m["k"] == k) for k in ("module", "hook", "command")},
+        "counts": {
+            k: sum(1 for m in parts_all if m["k"] == k) for k in ("module", "hook", "command")
+        },
     }
     window = house.notes[0] if house.notes else "an unknown start"
     new = {
@@ -260,7 +424,21 @@ def recount(old: dict, house: House, today: str) -> tuple[dict, dict]:
         "limits": LIMITS.format(today=today, window=window),
         "families": fams,
         "findings": _findings(fams, report, today),
+        "states": {
+            "parts": len(parts_all),
+            "certified": sum(1 for m in parts_all if m["cert"]["certified"]),
+            "hooks_are_wires": sum(1 for m in parts_all if m["k"] == "hook"),
+            # How many structures are missing each receipt: a flat zero reads as work not yet done, not as failure.
+            "missing": {
+                name: sum(
+                    1 for m in parts_all if m["k"] != "hook" and name in m["cert"]["missing"]
+                )
+                for name in ("described", *RECEIPTS)
+            },
+        },
     }
+    if counted is not None:
+        new["counted"] = counted
     return new, report
 
 
@@ -274,8 +452,14 @@ def _read(p: Path) -> str:
         return ""
 
 
-def _git_dates() -> dict[str, str]:
-    out = subprocess.run(["git", "-C", str(ROOT), "log", "--name-only", "--format=@@%cs"], capture_output=True, text=True, encoding="utf-8", errors="replace").stdout
+def _git_dates(repo: Path = ROOT, ref: str = "HEAD") -> dict[str, str]:
+    out = subprocess.run(
+        ["git", "-C", str(repo), "log", ref, "--name-only", "--format=@@%cs"],
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
+    ).stdout
     dates: dict[str, str] = {}
     cur = ""
     for line in out.splitlines():
@@ -286,8 +470,15 @@ def _git_dates() -> dict[str, str]:
     return dates
 
 
-def _open_pr_files() -> dict[str, list[int]]:
-    r = subprocess.run(["gh", "pr", "list", "--state", "open", "--limit", "300", "--json", "number,files"], capture_output=True, text=True, encoding="utf-8", errors="replace", cwd=str(ROOT))
+def _open_pr_files(repo: Path = ROOT) -> dict[str, list[int]]:
+    r = subprocess.run(
+        ["gh", "pr", "list", "--state", "open", "--limit", "300", "--json", "number,files"],
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
+        cwd=str(repo),
+    )
     touches: dict[str, list[int]] = {}
     if r.returncode != 0:
         return touches
@@ -297,10 +488,10 @@ def _open_pr_files() -> dict[str, list[int]]:
     return touches
 
 
-def _walk_commands() -> list[str]:
+def _walk_commands(root: Path = ROOT) -> list[str]:
     import click
 
-    sys.path.insert(0, str(ROOT / "src"))
+    sys.path.insert(0, str(root / "src"))
     from divineos.cli import cli
 
     names: list[str] = []
@@ -317,20 +508,31 @@ def _walk_commands() -> list[str]:
     return sorted(names)
 
 
-def collect_house() -> House:
-    src = ROOT / "src" / "divineos"
+def collect_house(root: Path = ROOT, git_repo: Path = ROOT, ref: str = "HEAD") -> House:
+    """Read the house from `root`'s files. With an exported tree, `git_repo` and `ref` still say where dates come from."""
+    src = root / "src" / "divineos"
     py = sorted(p for p in src.rglob("*.py") if "__pycache__" not in p.parts)
     modules = [p.relative_to(src).as_posix() for p in py]
     src_texts = {p.relative_to(src).as_posix(): _read(p) for p in py}
-    tests = {p.name: _read(p) for p in (ROOT / "tests").rglob("*.py")}
-    hooks_dir = ROOT / ".claude" / "hooks"
-    hook_paths = sorted(p for p in hooks_dir.iterdir() if p.is_file() and p.suffix in (".sh", ".py"))
-    settings_text = _read(ROOT / ".claude" / "settings.json")
+    tests = {p.name: _read(p) for p in (root / "tests").rglob("*.py")}
+    hooks_dir = root / ".claude" / "hooks"
+    hook_paths = sorted(
+        p for p in hooks_dir.iterdir() if p.is_file() and p.suffix in (".sh", ".py")
+    )
+    settings_text = _read(root / ".claude" / "settings.json")
     runner = {f".claude/hooks/{p.name}": _read(p) for p in hook_paths}
-    runner.update({f"scripts/{p.name}": _read(p) for p in (ROOT / "scripts").glob("*") if p.suffix in (".py", ".sh")})
+    runner.update(
+        {
+            f"scripts/{p.name}": _read(p)
+            for p in (root / "scripts").glob("*")
+            if p.suffix in (".py", ".sh")
+        }
+    )
     runner[".claude/settings.json"] = settings_text
-    skills = {str(p.relative_to(ROOT)): _read(p) for p in (ROOT / ".claude" / "skills").rglob("*.md")}
-    fires = dict(runner) | skills | {"CLAUDE.md": _read(ROOT / "CLAUDE.md")}
+    skills = {
+        str(p.relative_to(root)): _read(p) for p in (root / ".claude" / "skills").rglob("*.md")
+    }
+    fires = dict(runner) | skills | {"CLAUDE.md": _read(root / "CLAUDE.md")}
     events: dict[str, list[str]] = {}
     try:
         for event, groups in json.loads(settings_text)["hooks"].items():
@@ -358,18 +560,35 @@ def collect_house() -> House:
                 starts[d["hook"]] = starts.get(d["hook"], 0) + 1
                 ts = d.get("ts_ms")
                 first = ts if first is None or (ts and ts < first) else first
-    window = ("since " + datetime.datetime.fromtimestamp(first / 1000).strftime("%Y-%m-%d")) if first else "an unknown start"
+    window = (
+        ("since " + datetime.datetime.fromtimestamp(first / 1000).strftime("%Y-%m-%d"))
+        if first
+        else "an unknown start"
+    )
     own = {
-        "own_words_link_stop.py": sum(1 for _ in _read(HOME / "own_words_log.jsonl").splitlines() if _.strip()),
-        "memory_saved_warm.py": sum(1 for _ in _read(HOME / "memory_warm_log.jsonl").splitlines() if '"started"' in _),
+        "own_words_link_stop.py": sum(
+            1 for _ in _read(HOME / "own_words_log.jsonl").splitlines() if _.strip()
+        ),
+        "memory_saved_warm.py": sum(
+            1 for _ in _read(HOME / "memory_warm_log.jsonl").splitlines() if '"started"' in _
+        ),
     }
     own = {k: v for k, v in own.items() if v}
     return House(
-        modules=modules, src_texts=src_texts, test_texts=tests, runner_texts=runner,
-        last_changed=_git_dates(), open_pr_touches=_open_pr_files(),
-        hook_files=[p.name for p in hook_paths], hook_events=events, router_children=router,
-        hook_start_counts=starts, own_logs=own, commands=_walk_commands(),
-        fires_texts=fires, message_texts={f"src/divineos/{k}": v for k, v in src_texts.items()},
+        modules=modules,
+        src_texts=src_texts,
+        test_texts=tests,
+        runner_texts=runner,
+        last_changed=_git_dates(git_repo, ref),
+        open_pr_touches=_open_pr_files(git_repo),
+        hook_files=[p.name for p in hook_paths],
+        hook_events=events,
+        router_children=router,
+        hook_start_counts=starts,
+        own_logs=own,
+        commands=_walk_commands(root),
+        fires_texts=fires,
+        message_texts={f"src/divineos/{k}": v for k, v in src_texts.items()},
         notes=[window],
     )
 
@@ -387,14 +606,25 @@ def _replace_const(page: str, name: str, value) -> str:
 
 def render_page(page: str, data: dict, ci: str, ci_date: str) -> str:
     """The System Map page with its data replaced and its own code left alone."""
-    page = _replace_const(page, "DATA", {"limits": data["limits"], "window": data.get("window", ""), "ci": ci, "ci_date": ci_date})
+    page = _replace_const(
+        page,
+        "DATA",
+        {"limits": data["limits"], "window": data.get("window", ""), "ci": ci, "ci_date": ci_date},
+    )
     page = _replace_const(page, "FAMS", data["families"])
     page = _replace_const(page, "FINDINGS", data["findings"])
     return _replace_const(page, "ASOF", data["as_of"])
 
 
 def _latest_main_ci() -> tuple[str, str]:
-    r = subprocess.run(["gh", "run", "list", "--branch", "main", "--limit", "1", "--json", "conclusion,createdAt"], capture_output=True, text=True, encoding="utf-8", errors="replace", cwd=str(ROOT))
+    r = subprocess.run(
+        ["gh", "run", "list", "--branch", "main", "--limit", "1", "--json", "conclusion,createdAt"],
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
+        cwd=str(ROOT),
+    )
     try:
         row = json.loads(r.stdout)[0]
         return row.get("conclusion") or "unknown", (row.get("createdAt") or "")[:10]
@@ -407,10 +637,18 @@ def main(argv: list[str]) -> int:
         i = argv.index("--page")
         template, out = Path(argv[i + 1]), Path(argv[i + 2])
         html = template.read_text(encoding="utf-8")
-        data = json.loads((MAPS / "system_map.json").read_text(encoding="utf-8"))
+        # The page is built from this seat's own recount; the shared file is no longer written by any recount.
+        seat_file = seat_map_path(MAPS, detect_seat())
+        data = json.loads(
+            (seat_file if seat_file.exists() else MAPS / "system_map.json").read_text(encoding="utf-8")
+        )
         ci, ci_date = _latest_main_ci()
         page = render_page(html, data, ci=ci, ci_date=ci_date)
-        body = page[page.index("<body>") + len("<body>") : page.rindex("</body>")] if "<body>" in page else page
+        body = (
+            page[page.index("<body>") + len("<body>") : page.rindex("</body>")]
+            if "<body>" in page
+            else page
+        )
         out.write_text(body, encoding="utf-8")
         print(f"page body written to {out} ({len(body)} chars; main's last run: {ci} on {ci_date})")
         return 0
@@ -420,11 +658,37 @@ def main(argv: list[str]) -> int:
     # and is only ever replaced by hand, when someone has described the new parts.
     described = MAPS / "system_map_described.json"
     if not described.exists():
-        described.write_text((MAPS / "system_map.json").read_text(encoding="utf-8"), encoding="utf-8")
+        described.write_text(
+            (MAPS / "system_map.json").read_text(encoding="utf-8"), encoding="utf-8"
+        )
     old = json.loads(described.read_text(encoding="utf-8"))
-    house = collect_house()
+    seat = argv[argv.index("--seat") + 1] if "--seat" in argv else detect_seat()
+    ref = argv[argv.index("--ref") + 1] if "--ref" in argv else "origin/main"
+    fetched = subprocess.run(
+        ["git", "-C", str(ROOT), "fetch", "-q", "origin", "main"], capture_output=True, text=True, timeout=180
+    )
+    if fetched.returncode != 0:
+        print(f"could not fetch origin/main ({fetched.stderr.strip()[:120]}): counting what it was at the last fetch")
     today = datetime.date.today().isoformat()
-    new, report = recount(old, house, today)
+    # Importing the exported tree's command line opens a log file inside it that stays open until this process
+    # ends, and Windows will not delete an open file, so cleanup errors are ignored (the folder is the OS's to sweep).
+    with tempfile.TemporaryDirectory(prefix="map_tree_", ignore_cleanup_errors=True) as tmp:
+        tree = Path(tmp) / "tree"
+        commit = export_tree(ROOT, ref, tree)
+        house = collect_house(tree, ROOT, ref)
+        here = [
+            p.relative_to(ROOT / "src" / "divineos").as_posix()
+            for p in (ROOT / "src" / "divineos").rglob("*.py")
+            if "__pycache__" not in p.parts
+        ]
+        counted = {
+            "commit": commit,
+            "ref": ref,
+            "seat": seat,
+            "only_in_this_checkout": only_in_this_checkout(here, house.modules),
+        }
+        new, report = recount(old, house, today, counted=counted)
+    print(f"counted {ref} at {commit[:9]} for seat {seat}; {len(counted['only_in_this_checkout'])} modules exist only in this checkout")
     c = report["counts"]
     print(f"recounted {today}: {c['module']} modules, {c['hook']} hooks, {c['command']} commands")
     print(f"added since the last map: {len(report['added'])}; gone: {len(report['gone'])}")
@@ -432,26 +696,48 @@ def main(argv: list[str]) -> int:
         print("not recounted:", line)
     if "--report" in argv:
         return 0
-    backup = write_backup(old, MAPS, datetime.datetime.now())
-    (MAPS / "system_map.json").write_text(json.dumps(new), encoding="utf-8")
-    (MAPS / "system_map_recount_report.json").write_text(json.dumps(report, indent=1), encoding="utf-8")
-    print("wrote", MAPS / "system_map.json", f"(the old data kept as {backup.name})")
+    kept = write_seat_map(MAPS, seat, new, report, datetime.datetime.now())
+    print(
+        "wrote",
+        seat_map_path(MAPS, seat),
+        f"(the file it replaced kept as {kept.name})" if kept else "(nothing to keep: first write)",
+    )
     return 0
 
 
-def write_backup(old: dict, maps_dir: Path, now: datetime.datetime) -> Path:
-    """Save the old map in a file of its own before it is replaced, and never overwrite an earlier backup.
+def seat_map_path(maps_dir: Path, seat: str | None) -> Path:
+    """The file one seat's recount writes. Never the shared file: two seats writing one file undo each other."""
+    return maps_dir / f"system_map.{seat or 'unknown-seat'}.json"
 
-    The name is the old map's own date. When that name is already taken, the time is added to it. This matters
-    because a recount did not always update the date inside the map: on 2026-12-12 the date was still the
-    October one, the old name existed, the backup was skipped, and the 11-18 map was replaced with no copy
-    while the message claimed it had been kept."""
-    safe = re.sub(r"[^A-Za-z0-9]+", "_", str(old.get("as_of", "unknown"))).strip("_")
-    backup = maps_dir / f"system_map_before_recount_{safe}.json"
-    if backup.exists():
-        backup = maps_dir / f"system_map_before_recount_{safe}_{now:%Y%m%d_%H%M%S}.json"
-    backup.write_text(json.dumps(old), encoding="utf-8")
-    return backup
+
+def write_seat_map(maps_dir: Path, seat: str | None, new: dict, report: dict, now: datetime.datetime) -> Path | None:
+    """Write this seat's map and report, KEEPING the file being replaced; returns where it was kept, or None.
+
+    2026-12-12 and again 2026-12-19: a recount replaced the map and the only backup it made was of an older base,
+    not of the file it replaced, while the message said the old data had been kept. So the copy is of the CURRENT
+    file, made before the write, named by the time, and never over an earlier copy made in the same second.
+    """
+    path = seat_map_path(maps_dir, seat)
+    kept = None
+    if path.exists():
+        kept = path.with_name(f"{path.stem}_before_{now:%Y%m%d_%H%M%S}.json")
+        n = 1
+        while kept.exists():
+            kept = path.with_name(f"{path.stem}_before_{now:%Y%m%d_%H%M%S}_{n}.json")
+            n += 1
+        kept.write_bytes(path.read_bytes())
+    path.write_text(json.dumps(new), encoding="utf-8")
+    seat_report = maps_dir / f"system_map_recount_report.{seat or 'unknown-seat'}.json"
+    seat_report.write_text(json.dumps(report, indent=1), encoding="utf-8")
+    return kept
+
+
+def detect_seat() -> str | None:
+    """Which seat this checkout is, asked of the house in its own process so the recount's imports stay clean."""
+    code = "from divineos.core.sibling_audit_rounds import this_seat; print(this_seat() or '')"
+    env = {**os.environ, "PYTHONPATH": str(ROOT / "src") + os.pathsep + os.environ.get("PYTHONPATH", "")}
+    r = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, encoding="utf-8", errors="replace", env=env, cwd=str(ROOT))
+    return r.stdout.strip() or None if r.returncode == 0 else None
 
 
 if __name__ == "__main__":

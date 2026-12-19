@@ -20,8 +20,10 @@ Six phases:
 
 import re
 import sqlite3
+import sys
 import time
 from dataclasses import dataclass, field
+from pathlib import Path
 from typing import Any
 
 from loguru import logger
@@ -107,6 +109,10 @@ class DreamReport:
     # that would make the phase look permanently unnecessary.
     loadout_drift_before: dict[str, int] = field(default_factory=dict)
     loadout_result: dict[str, Any] = field(default_factory=dict)
+    # Phase: System Map recount (2026-12-19). What the recount script did this cycle: ok, exit code,
+    # whether it timed out or was missing, and its last line. Never a bare True: the page's date moving
+    # is the proof, this is the reason when it did not.
+    map_recount_result: dict[str, Any] = field(default_factory=dict)
     # Phase: memory-link refill (2026-09-24). Counts from the vector drawer's
     # fill: items asked about, already stored, computed now.
     memory_link_refill: dict[str, Any] = field(default_factory=dict)
@@ -729,6 +735,53 @@ def _phase_loadout_refresh(report: DreamReport) -> None:
 
     report.loadout_drift_before = loadout_drift()
     report.loadout_result = write_loadout()
+
+
+MAP_RECOUNT_SCRIPT = Path(__file__).resolve().parents[3] / "scripts" / "recount_system_map.py"
+MAP_RECOUNT_TIMEOUT = 600
+
+
+def _phase_map_recount(report: DreamReport) -> None:
+    """Recount the System Map, so the page's numbers and date move at every compaction without anyone remembering.
+
+    Dad 2026-12-19: the map is good and not trustworthy, and it is a day stale. The recount script had no
+    caller: it ran when someone typed it. Sleep already runs between sessions and the recount is idempotent,
+    so this is its caller. It runs as its own process with a time limit (the recount asks GitHub for open pull
+    requests and loads the whole command tree), and every outcome is recorded in the report: a failure, a
+    hang and a missing script are three different findings and none of them may stop the rest of sleep.
+    """
+    import subprocess
+
+    result: dict[str, Any] = {
+        "ok": False,
+        "missing": False,
+        "timed_out": False,
+        "returncode": None,
+        "last_line": "",
+    }
+    if not MAP_RECOUNT_SCRIPT.exists():
+        result["missing"] = True
+        report.map_recount_result = result
+        return
+    try:
+        done = subprocess.run(
+            [sys.executable, str(MAP_RECOUNT_SCRIPT)],
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+            timeout=MAP_RECOUNT_TIMEOUT,
+            check=False,
+        )
+    except subprocess.TimeoutExpired:
+        result["timed_out"] = True
+        report.map_recount_result = result
+        return
+    lines = [ln for ln in (done.stdout or "").splitlines() if ln.strip()]
+    result.update(
+        ok=done.returncode == 0, returncode=done.returncode, last_line=lines[-1] if lines else ""
+    )
+    report.map_recount_result = result
 
 
 def _phase_memory_link_refill(report: DreamReport) -> None:
@@ -1446,6 +1499,8 @@ _PHASES: list[tuple[str, Any]] = [
     # month, reading "(none yet)" over 222 explorations. In-process (scan +
     # one write), so deliberately not in _SUBPROCESS_PHASES.
     ("loadout_refresh", _phase_loadout_refresh),
+    # 2026-12-19: the System Map's recount had no caller. In-process because it starts its own process.
+    ("map_recount", _phase_map_recount),
     ("memory_link_refill", _phase_memory_link_refill),
 ]
 
@@ -1540,7 +1595,8 @@ def run_sleep(skip_maintenance: bool = False, _in_process_only: bool = False) ->
 
     Args:
         skip_maintenance: Skip the upkeep phases (useful for testing): VACUUM,
-            logs and caches, and the memory-link refill, which fills a cache
+            logs and caches, the System Map recount (it asks GitHub and loads the
+            whole command tree), and the memory-link refill, which fills a cache
             of vectors and on an empty drawer takes most of a minute.
         _in_process_only: Run ALL phases in-process, bypassing the
             subprocess architecture. For tests only — tests use empty
@@ -1550,7 +1606,7 @@ def run_sleep(skip_maintenance: bool = False, _in_process_only: bool = False) ->
     report = DreamReport(started_at=time.time())
 
     for phase_name, phase_fn in _PHASES:
-        if skip_maintenance and phase_name in ("maintenance", "memory_link_refill"):
+        if skip_maintenance and phase_name in ("maintenance", "memory_link_refill", "map_recount"):
             continue
         phase_started = time.perf_counter()
         try:
