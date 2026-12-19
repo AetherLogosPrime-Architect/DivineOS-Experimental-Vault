@@ -21,7 +21,7 @@ from __future__ import annotations
 import json
 import re
 import subprocess
-from collections.abc import Iterable, Mapping
+from collections.abc import Callable, Iterable, Mapping
 from dataclasses import dataclass
 from datetime import date
 from pathlib import Path
@@ -253,6 +253,76 @@ def _at_head(shas: Iterable[str], head_sha: str) -> bool:
     )
 
 
+def same_change(
+    old_prefix: str,
+    live_head: str,
+    *,
+    resolve: Callable[[str], str | None],
+    patch_id_of: Callable[[str], str | None],
+) -> bool:
+    """True only when both heads carry the same branch change, by patch-id.
+
+    The merge gate has this rung already (`validate_external_ai_confirm`): after a clean
+    catch-up the tree moves and the reviewed change does not. The board did not ask it, so a
+    merge of main into a branch read as a changed fix (Dad 2026-12-19). Every way of not being
+    able to tell, an old head that is gone or ambiguous, a patch-id that cannot be computed,
+    is False: could not tell is never a pass.
+    """
+    old = resolve(old_prefix)
+    if not old:
+        return False
+    before, after = patch_id_of(old), patch_id_of(live_head)
+    return bool(before) and before == after
+
+
+def _git_out(args: list[str]) -> str:
+    try:
+        done = subprocess.run(
+            ["git", *args],
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+            timeout=60,
+            check=False,
+        )
+    except (subprocess.SubprocessError, OSError):
+        return ""
+    return done.stdout.strip() if done.returncode == 0 else ""
+
+
+def git_carrier(*, main_ref: str = "origin/main", fetch: bool = True) -> Callable[[str, str], bool]:
+    """The real comparison, over this repository's git: ``carried(old_prefix, live_head)``.
+
+    ``fetch`` brings main and a head the board does not hold yet; without a current main the
+    two patch-ids would be taken against different floors and always differ, which is safe
+    (reads CHANGED) but defeats the point. The CLI import is lazy: core must not pull the
+    whole command layer in at load, and the patch-id is computed there once, not copied here.
+    """
+    from divineos.cli.audit_commands import compute_branch_patch_id
+
+    if fetch:
+        _git_out(["fetch", "-q", "origin", "main"])
+
+    def resolve(prefix: str) -> str | None:
+        if len(prefix) < _MIN_SHA:
+            return None
+        full = _git_out(["rev-parse", "--verify", "--quiet", f"{prefix}^{{commit}}"])
+        return full or None
+
+    def carried(old_prefix: str, live_head: str) -> bool:
+        if fetch and not _git_out(["rev-parse", "--verify", "--quiet", f"{live_head}^{{commit}}"]):
+            _git_out(["fetch", "-q", "origin", live_head])
+        return same_change(
+            old_prefix,
+            live_head,
+            resolve=resolve,
+            patch_id_of=lambda ref: compute_branch_patch_id(ref, main_ref),
+        )
+
+    return carried
+
+
 def classify(
     *,
     pr: int,
@@ -264,11 +334,13 @@ def classify(
     today: date,
     her_hold: tuple[date | None, str, str] | None = None,
     confirm_days: Mapping[int, list[tuple[date | None, str]]] | None = None,
+    carried: Callable[[str, str], bool] | None = None,
 ) -> Status:
     """The one label for a fix, and the one next step.
 
     READY holds only when her confirm names the live head and the board holds
-    nothing else. A head that cannot be read can never be READY.
+    nothing else. A head that cannot be read can never be READY. A confirm at an
+    older head counts as at this one when ``carried`` says the change is the same.
     """
     held = tuple(held_stations)
     shas = confirms.get(pr, [])
@@ -315,6 +387,20 @@ def classify(
                 "clear what is held, then it is ready",
             )
         return Status(READY, "she confirmed this head; nothing else held", f"stamp-ready {pr}")
+    if (
+        shas
+        and carried is not None
+        and any(len(sha) >= _MIN_SHA and carried(sha, head_sha) for sha in shas)
+    ):
+        across = "she confirmed an older head; the change is the same across a clean catch-up"
+        across += " (same change, patch-id matches)"
+        if held:
+            return Status(
+                CONFIRMED,
+                f"{across}; still held by {', '.join(held)}",
+                "clear what is held, then it is ready",
+            )
+        return Status(READY, f"{across}; nothing else held", f"stamp-ready {pr}")
     if shas:
         return Status(
             CHANGED,
@@ -339,6 +425,7 @@ def classify_pile(
     on: date,
     held_by_pr: Mapping[int, tuple[str, ...]] | None,
     unread_board: tuple[str, ...] = ("board",),
+    carried: Callable[[str, str], bool] | None = None,
 ) -> list[tuple[dict, Status]]:
     """Label every open PR.
 
@@ -368,6 +455,7 @@ def classify_pile(
                     today=on,
                     her_hold=holds.get(number),
                     confirm_days=confirm_days,
+                    carried=carried,
                 ),
             )
         )

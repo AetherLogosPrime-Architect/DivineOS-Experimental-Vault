@@ -42,6 +42,7 @@ from divineos.core.landing_status import (
     UNKNOWN,
     Status,
     classify_pile,
+    git_carrier,
     letters_read_line,
     open_prs,
     read_letters,
@@ -186,7 +187,9 @@ def register(cli: click.Group) -> None:
         # A board that could not be read holds everything (classify_pile): could
         # not look is not a pass, so READY is impossible without it.
         letters = read_letters()
-        rows = classify_pile(prs, letters, today(), held)
+        # A confirm at an older head carries when the branch's own change is the same (Dad
+        # 2026-12-19): the board asks the rung the merge gate already has, not only the hash.
+        rows = classify_pile(prs, letters, today(), held, carried=git_carrier())
         rounds_unreadable = ""
         try:
             all_rounds: list | None = list_rounds(limit=500)
