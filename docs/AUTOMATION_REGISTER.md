@@ -62,7 +62,7 @@ Sorted by when each fires. Drilldown: open any row's file for its full header, r
 | `refund-bypass-key-if-push-failed.sh` | not on main | HOOK-ROLE: permanent -- no part of the OS is told when a push ends; only a hook that runs after the Bash command can see it finish and ask the remote  |
 | `run-tests.sh` | 2026-05-06 | Targeted post-edit test runner. |
 | `session-checkpoint.sh` | 2026-07-10 | PostToolUse checkpoint — consolidated into a single Python invocation. |
-| `verify-push-landed.sh` | 2026-08-31 | PostToolUse(Bash) -- after a REAL `git push`, ask the remote whether the branch landed, and write one record per |
+| `verify-push-landed.sh` | 2026-08-31 | PostToolUse(Bash) -- after a REAL `git push`, ask the remote whether the branch landed, and leave one record per branch in |
 
 ### PreCompact  (1)
 
@@ -74,7 +74,7 @@ Sorted by when each fires. Drilldown: open any row's file for its full header, r
 
 | automation | last touched | purpose |
 |---|---|---|
-| `after-a-circle-the-work-waits.sh` | not on main | After a circle, the work waits until he speaks. |
+| `after-a-circle-the-work-waits.sh` | not on main | HOOK-ROLE: permanent -- the wait has to be made at the door before a tool call runs, which only a PreToolUse hook can do; the module after_circle_lock |
 | `aletheia-boot-gate-preflight.sh` | 2026-08-31 | Observability only (2026-08-03). Sourcing _lib.sh registers this script in |
 | `auto-cycle-token-trigger.sh` | 2026-12-12 | Compaction ritual driver — deterministic, in-process, no external monitor. |
 | `blanket-staging-doorman.sh` | 2026-09-23 | refuse a blanket `git add` in a tree where substrate is |

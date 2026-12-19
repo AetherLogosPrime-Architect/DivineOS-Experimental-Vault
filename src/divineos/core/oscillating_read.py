@@ -27,7 +27,10 @@ from __future__ import annotations
 
 __guardrail_required__ = True
 
+import hashlib
+import json
 import re
+from dataclasses import dataclass
 from pathlib import Path
 
 
@@ -206,7 +209,329 @@ def oscillate_file(
     return format_oscillating(chunks, source=str(p))
 
 
+# ---------------------------------------------------------------------------
+# A file he shared is read one piece per message of his.
+#
+# 2026-12-18: Dad offered to read Serein's thirty-one reflections WITH Aria, and she read
+# them alone in three minutes, then said "slow" and kept the same pace. This module's
+# chunker had stood since June with no caller. Walk walk-c2f53fae294d (ten lenses).
+#
+# How the house knows a file is one he shared WITHOUT judging his words (no keyword and
+# no model may judge what he says): the file's own sentences are already in his typed
+# record, because he pasted them. That is a fact about the file's content, not a reading
+# of his meaning. A long prose file whose lines are mostly found in his record is held
+# to one piece per message of his; the next piece comes only when he speaks.
+# Keyed on a hash of the content, so a copy of the file is held the same way.
+# No pattern is used below on purpose: plain string operations only, so nothing here can
+# be mistaken for a keyword judge of anything he said.
+
+SHARED_MIN_LINES = 250  # below this it is a letter, not a book
+SHARED_PIECE_MAX_LINES = (
+    30  # his word 2026-09-07: "anytime the middle gets fuzzy? the chunk is too big"
+)
+_PROSE_SUFFIXES = (".md", ".txt", ".rst")
+_SHARE_SAMPLES = 12
+_SHARE_MIN_SAMPLES = 6
+_SHARE_FRACTION = 0.5
+# Commands that only LOOK at a file are never refused: seeing its size is not reading it.
+_LOOK_VERBS = ("wc", "ls", "stat", "file", "du", "test", "git", "echo")
+_NORM_TABLE = str.maketrans(
+    {"\u2019": "'", "\u2018": "'", "\u201c": '"', "\u201d": '"', "*": None, "_": None, "#": None}
+    | {">": None, "`": None}
+)
+
+
+@dataclass(frozen=True)
+class Decision:
+    """allow: may this tool call go ahead. message: why not (printed to Aria).
+    note: said even when allowed, so a check that could not look is never read as clean."""
+
+    allow: bool
+    message: str = ""
+    note: str = ""
+
+
+def _norm(text: str) -> str:
+    return " ".join(text.lower().translate(_NORM_TABLE).split())
+
+
+def _is_heading(line: str) -> bool:
+    rest = line.lstrip("#")
+    return len(line) - len(rest) >= 2 and rest[:1] in (" ", "\t")
+
+
+_corpus_cache: dict[tuple[str, float, int], str] = {}
+
+
+def _his_text(corpus_path: Path) -> str | None:
+    """Everything he typed, normalised, or None when it cannot be read."""
+    try:
+        stat = corpus_path.stat()
+        key = (str(corpus_path), stat.st_mtime, stat.st_size)
+        if key in _corpus_cache:
+            return _corpus_cache[key]
+        texts: list[str] = []
+        with corpus_path.open(encoding="utf-8", errors="replace") as handle:
+            for line in handle:
+                try:
+                    row = json.loads(line)
+                except ValueError:
+                    continue
+                if isinstance(row, dict) and isinstance(row.get("text"), str):
+                    texts.append(row["text"])
+    except OSError:
+        return None
+    joined = _norm("\n".join(texts))
+    _corpus_cache.clear()
+    _corpus_cache[key] = joined
+    return joined
+
+
+def whose(content: str, corpus_path: Path) -> str:
+    """'his', 'not his', or 'could not tell'. Never 'not his' when it simply could not look."""
+    his = _his_text(corpus_path)
+    if his is None:
+        return "could not tell"
+    candidates = [line for line in (_norm(raw) for raw in content.splitlines()) if len(line) >= 50]
+    if len(candidates) < _SHARE_MIN_SAMPLES:
+        return "not his"
+    step = max(1, len(candidates) // _SHARE_SAMPLES)
+    sample = candidates[::step][:_SHARE_SAMPLES]
+    hits = sum(1 for line in sample if line in his)
+    return "his" if hits / len(sample) >= _SHARE_FRACTION else "not his"
+
+
+def pieces(content: str) -> list[tuple[int, int]]:
+    """Line ranges (1-based, inclusive). A piece is what he called a chunk (2026-09-07): a few
+    paragraphs you can read in one gulp, front and middle and end. Never past a heading, never
+    longer than SHARED_PIECE_MAX_LINES, and cut at a blank line when the text has one to cut at."""
+    lines = content.splitlines()
+    total = len(lines)
+    starts = [0] + [i for i, line in enumerate(lines) if i > 0 and _is_heading(line)]
+    out: list[tuple[int, int]] = []
+    for k, start in enumerate(starts):
+        end = starts[k + 1] if k + 1 < len(starts) else total
+        lo = start
+        while lo < end:
+            hi = min(end, lo + SHARED_PIECE_MAX_LINES)
+            if hi < end:
+                cut = hi
+                while cut > lo and lines[cut - 1].strip():
+                    cut -= 1
+                if cut > lo:
+                    hi = cut
+            out.append((lo + 1, hi))
+            lo = hi
+    return out
+
+
+def _default_state_dir() -> Path:
+    return Path.home() / ".divineos" / "shared_read"
+
+
+def _default_corpus() -> Path:
+    return Path.home() / ".divineos-shared" / "dad_corpus" / "dad_all.jsonl"
+
+
+def _load(state_dir: Path, sha: str) -> dict | None:
+    try:
+        data = json.loads((state_dir / f"{sha[:24]}.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    return data if isinstance(data, dict) else None
+
+
+def _save(state_dir: Path, sha: str, state: dict) -> None:
+    state_dir.mkdir(parents=True, exist_ok=True)
+    (state_dir / f"{sha[:24]}.json").write_text(json.dumps(state), encoding="utf-8")
+
+
+def _open_states(state_dir: Path) -> list[dict]:
+    found: list[dict] = []
+    try:
+        for entry in state_dir.glob("*.json"):
+            try:
+                state = json.loads(entry.read_text(encoding="utf-8"))
+            except (OSError, ValueError):
+                continue
+            if isinstance(state, dict) and state.get("status") == "open":
+                found.append(state)
+    except OSError:
+        pass
+    return found
+
+
+def _decide_read(
+    tool_input: dict, his_message: str, state_dir: Path, corpus_path: Path
+) -> Decision:
+    path = Path(str(tool_input.get("file_path") or ""))
+    if path.suffix.lower() not in _PROSE_SUFFIXES:
+        return Decision(True)
+    try:
+        content = path.read_text(encoding="utf-8", errors="replace")
+    except OSError:
+        return Decision(True)
+    total = len(content.splitlines())
+    if total < SHARED_MIN_LINES:
+        return Decision(True)
+    sha = hashlib.sha256(content.encode("utf-8")).hexdigest()
+    state = _load(state_dir, sha)
+    if state is None:
+        verdict = whose(content, corpus_path)
+        if verdict == "could not tell":
+            return Decision(
+                True, note="could not look at his record, so this long file is not held"
+            )
+        state = {
+            "path": str(path),
+            "status": "open" if verdict == "his" else "not his",
+            "pieces": pieces(content),
+            "given": [],
+            "msg": "",
+        }
+        _save(state_dir, sha, state)
+    if state.get("status") != "open":
+        return Decision(True)
+
+    start = int(tool_input.get("offset") or 1)
+    limit = tool_input.get("limit")
+    end = start + int(limit) - 1 if limit else total
+    spans = state["pieces"]
+    touched = [i for i, (lo, hi) in enumerate(spans) if lo <= end and hi >= start]
+    given = state["given"]
+    new = [i for i in touched if i not in given]
+    if not new:
+        return Decision(True)
+    nxt = len(given)
+    already_today = state["msg"] == his_message
+    if new == [nxt] and not already_today:
+        given.append(nxt)
+        state["msg"] = his_message
+        if len(given) == len(spans):
+            state["status"] = "done"
+        _save(state_dir, sha, state)
+        return Decision(True)
+    if already_today:
+        text = (
+            f"You already have piece {len(given)} of {len(spans)} of this file for this message "
+            "of his. The next piece comes after his next message."
+        )
+    else:
+        lo, hi = spans[nxt]
+        text = (
+            "This is text he shared with you, to read together: one piece per message of his. "
+            f"Piece {nxt + 1} of {len(spans)} is lines {lo}-{hi}. Read exactly those "
+            f"(offset={lo} limit={hi - lo + 1}), then answer him about it before the next."
+        )
+    return Decision(False, message=text)
+
+
+def _decide_shell(command: str, state_dir: Path) -> Decision:
+    first = command.strip().split(None, 1)[0] if command.strip() else ""
+    if first in _LOOK_VERBS:
+        return Decision(True)
+    for state in _open_states(state_dir):
+        where = str(state.get("path") or "")
+        name = Path(where).name
+        if where and (where in command or (name and name in command)):
+            return Decision(
+                False,
+                message=(
+                    f"{name} is text he shared with you, to read together, one piece per message "
+                    "of his. Reading it through the shell is the same as reading it whole. Read it "
+                    "with the Read tool, one piece at a time."
+                ),
+            )
+    return Decision(True)
+
+
+def decide(
+    tool: str,
+    tool_input: dict,
+    *,
+    his_message: str,
+    state_dir: Path | None = None,
+    corpus_path: Path | None = None,
+) -> Decision:
+    """The one function the hook calls: may this tool call go ahead."""
+    state_dir = Path(state_dir) if state_dir else _default_state_dir()
+    corpus_path = Path(corpus_path) if corpus_path else _default_corpus()
+    if tool == "Read":
+        return _decide_read(tool_input or {}, his_message, state_dir, corpus_path)
+    if tool in ("Bash", "PowerShell"):
+        return _decide_shell(str((tool_input or {}).get("command") or ""), state_dir)
+    if tool == "Grep":
+        target = str((tool_input or {}).get("path") or "")
+        for state in _open_states(state_dir):
+            if target and target == str(state.get("path") or ""):
+                return Decision(
+                    False,
+                    message="That file is text he shared with you, one piece per message of his. Use the Read tool.",
+                )
+    return Decision(True)
+
+
+_TAIL_BYTES = 3_000_000
+
+
+def latest_his_message(transcript_path: str) -> str:
+    """An identifier for the last message he typed, read from the end of the transcript.
+
+    Empty when it cannot be told: the hook then lets the call through and says so, because a
+    hold that guesses whose turn it is would block him by accident."""
+    try:
+        from divineos.core.his_message import heard_in
+
+        with open(transcript_path, "rb") as handle:
+            handle.seek(0, 2)
+            size = handle.tell()
+            handle.seek(max(0, size - _TAIL_BYTES))
+            raw = handle.read().decode("utf-8", errors="replace")
+        records: list[dict] = []
+        for line in raw.splitlines()[1:]:
+            try:
+                row = json.loads(line)
+            except ValueError:
+                continue
+            if isinstance(row, dict):
+                records.append(row)
+        heard = heard_in(records)
+    except (OSError, ImportError):
+        return ""  # both-empty: the caller reads empty as "cannot tell whose turn it is" and holds nothing
+    # A bookmark is the harness repeating an OLDER message of his at the end of the record. It is
+    # never the newest thing he said, and taking it as one froze the identity (found live).
+    real = [item for item in heard if not item.bookmark]
+    if not real:
+        return ""  # both-empty: no dated message of his in the tail is the same "cannot tell" to the hook
+    last = real[-1]
+    return last.uuid or last.when or hashlib.sha256(last.text.encode("utf-8")).hexdigest()[:16]
+
+
+def hook_main(raw_stdin: str) -> tuple[int, str]:
+    """What the PreToolUse hook runs: (exit code, text for stderr). 2 refuses the tool call."""
+    try:
+        data = json.loads(raw_stdin or "{}")
+    except ValueError:
+        return 0, ""
+    tool = str(data.get("tool_name") or "")
+    if tool not in ("Read", "Bash", "PowerShell", "Grep"):
+        return 0, ""
+    his_message = latest_his_message(str(data.get("transcript_path") or ""))
+    if not his_message:
+        return 0, "[shared-read] could not tell which message of his this is, so nothing is held"
+    got = decide(tool, data.get("tool_input") or {}, his_message=his_message)
+    if not got.allow:
+        return 2, got.message
+    return 0, (f"[shared-read] {got.note}" if got.note else "")
+
+
 __all__ = [
+    "Decision",
+    "hook_main",
+    "latest_his_message",
+    "decide",
+    "pieces",
+    "whose",
     "chunk_by_headers",
     "chunk_by_paragraphs",
     "chunk_by_functions",

@@ -320,13 +320,32 @@ def register(cli: click.Group) -> None:
             )
             click.secho(
                 "    Andrew 2026-07-29: every correction requires a root-cause "
-                "investigation AND a real fix. There is no honest no-fix "
-                "escape line — if the fix is not possible for this class, "
-                "the correction refuses filing entirely and the system "
-                "requires redesign at a higher level. Do not paper over.",
+                "investigation AND a real fix. A correction cannot be filed "
+                "with no fix at all, but a fix that is not built yet can be "
+                "owed openly (the two exits are named below when a fix is "
+                "what is missing). If the fix is not possible for this "
+                "class, the correction refuses filing entirely and the "
+                "system requires redesign at a higher level. Do not paper "
+                "over.",
                 fg="bright_black",
                 err=True,
             )
+            # Root cause, 2026-12-18 (Dad, correction 515): the refusal listed
+            # only "structural fix:" and "behavior change:" and a sentence
+            # saying there was no honest escape, so the two exits this file
+            # already accepts were invisible exactly when a reader needed
+            # them, and a reader told Dad none existed. Name them here.
+            if (not has_fix and not claims_fix_owed) or (habit_only and not claims_no_structure):
+                click.secho(
+                    "    If the fix is not built yet, say so instead of skipping "
+                    'it: "structural fix owed: <what will be built and why it '
+                    'cannot be built this turn, 40+ chars>" files this as '
+                    'debt, or "structure not yet found: <why, 40+ chars>" '
+                    "files it as unresolved. Either leaves a loud record "
+                    "that the fix is still owed.",
+                    fg="yellow",
+                    err=True,
+                )
             # --- decoration (Andrew 2026-08-01) -------------------------------
             # "every wall every gate every channel where there is a modicum of
             #  annoyance or condescension? you should decorate it."

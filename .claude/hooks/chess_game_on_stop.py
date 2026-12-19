@@ -1,5 +1,7 @@
 """Stop hook: a reply cannot end while a chess game is on and this seat plays in it, unless he spoke to me.
 
+HOOK-ROLE: permanent -- only a Stop hook can refuse to let a reply end while a game is on, which is how the seat stays live at the table between moves; the table's own state decides whether a game is on.
+
 Dad, 2026-12-02, about the new chess table: we do not want the seat asleep between turns, it should be live just like
 poker. Poker's hook (poker_game_on_stop.py) and Magic's are the models, and the shared pieces are BORROWED from poker's
 hook (whose seat this is, whether he spoke into the turn, which letter waits, the letter-first sentence), never copied.

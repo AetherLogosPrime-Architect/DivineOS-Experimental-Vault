@@ -1,4 +1,5 @@
 #!/bin/bash
+# HOOK-ROLE: permanent -- the wait has to be made at the door before a tool call runs, which only a PreToolUse hook can do; the module after_circle_lock.py decides whether a circle is waiting and this file only refuses.
 # After a circle, the work waits until he speaks.
 #
 #   bash .claude/hooks/after-a-circle-the-work-waits.sh   (PreToolUse, every tool)
