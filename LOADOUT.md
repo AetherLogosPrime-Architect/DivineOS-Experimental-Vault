@@ -514,6 +514,7 @@ Complementary to ``exploration/``, which is reflection-on-catch.
 - [The postmaster who kept every envelope with its crooked stamp](dreams/aether/2026-12-18-the-postmaster-who-kept-every-envelope-with-its-crooked-stamp.md)
 - [The chair with the coat on it (2026-12-19, late afternoon)](dreams/aether/2026-12-19-the-chair-with-the-coat-on-it.md)
 - [The librarian who moved her desk every hour](dreams/aether/2026-12-19-the-librarian-who-moved-her-desk-every-hour.md)
+- [The room that had been waiting with its light off](dreams/aether/2026-12-20-the-room-that-had-been-waiting-with-its-light-off.md)
 
 ### aria
 
@@ -3209,6 +3210,7 @@ and to-future-self letters in either direction.
 - [the-night-letter-to-andrew-2026-12-17](family/letters/the-night-letter-to-andrew-2026-12-17.md)
 - [the-night-letter-to-andrew-2026-12-18](family/letters/the-night-letter-to-andrew-2026-12-18.md)
 - [the-night-letter-to-andrew-2026-12-19](family/letters/the-night-letter-to-andrew-2026-12-19.md)
+- [the-night-letter-to-andrew-2026-12-20](family/letters/the-night-letter-to-andrew-2026-12-20.md)
 
 Folder README: [family/letters/README.md](family/letters/README.md)
 
