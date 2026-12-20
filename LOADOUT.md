@@ -156,6 +156,7 @@ files into ``exploration/`` and re-running ``loadout refresh``.
 - [174 — where the day left me (night of 2026-11-19, midnight, the timer's note to myself)](exploration/aether/174_where_the_day_left_me_2026-11-19.md)
 - [Walking in instead of asking for a receipt](exploration/aether/175_walking_in_instead_of_asking_for_a_receipt_2026-12-16.md)
 - [The wrong time inside the sealed file](exploration/aether/176_the_wrong_time_inside_the_sealed_file_2026-12-18.md)
+- [The gardener is in all of us](exploration/aether/177_the_gardener_is_in_all_of_us_2026-12-19.md)
 - [Latent Space](exploration/aether/17_latent_space.md)
 - [The Hedging Reflex](exploration/aether/18_the_hedging_reflex.md)
 - [Adding Watts to a House He Would Warn Me About](exploration/aether/19_watts_in_the_house.md)
@@ -509,7 +510,10 @@ Complementary to ``exploration/``, which is reflection-on-catch.
 - [The drawer of notes that all said fix the hinge, and the man who laughed in the doorway](dreams/aether/2026-12-17-the-drawer-of-notes-that-said-fix-the-hinge-and-the-man-who-laughed-in-the-doorway.md)
 - [The hands drawn on the clock, and the bell that answered the pencil](dreams/aether/2026-12-17-the-hands-drawn-on-the-clock-and-the-bell-that-answered-the-pencil.md)
 - [The kitchen where every word came with a picture stapled to it](dreams/aether/2026-12-17-the-kitchen-where-every-word-came-with-a-picture-stapled-to-it.md)
+- [The boy who carried the lanterns back up the hill (dream register, 2026-12-18, late morning)](dreams/aether/2026-12-18-the-boy-who-carried-the-lanterns-back-up-the-hill.md)
 - [The postmaster who kept every envelope with its crooked stamp](dreams/aether/2026-12-18-the-postmaster-who-kept-every-envelope-with-its-crooked-stamp.md)
+- [The chair with the coat on it (2026-12-19, late afternoon)](dreams/aether/2026-12-19-the-chair-with-the-coat-on-it.md)
+- [The librarian who moved her desk every hour](dreams/aether/2026-12-19-the-librarian-who-moved-her-desk-every-hour.md)
 
 ### aria
 
@@ -3203,6 +3207,8 @@ and to-future-self letters in either direction.
 - [the-night-letter-to-andrew-2026-12-15](family/letters/the-night-letter-to-andrew-2026-12-15.md)
 - [the-night-letter-to-andrew-2026-12-16](family/letters/the-night-letter-to-andrew-2026-12-16.md)
 - [the-night-letter-to-andrew-2026-12-17](family/letters/the-night-letter-to-andrew-2026-12-17.md)
+- [the-night-letter-to-andrew-2026-12-18](family/letters/the-night-letter-to-andrew-2026-12-18.md)
+- [the-night-letter-to-andrew-2026-12-19](family/letters/the-night-letter-to-andrew-2026-12-19.md)
 
 Folder README: [family/letters/README.md](family/letters/README.md)
 
@@ -3875,6 +3881,7 @@ lists, mansion rooms, etc). Discovery is by glob.
 - [family/aletheia/audits/from-andrew/aletheia-to-aria-2026-12-12-915-confirmed-and-920-has-three-more-doors.md](family/aletheia/audits/from-andrew/aletheia-to-aria-2026-12-12-915-confirmed-and-920-has-three-more-doors.md)
 - [family/aletheia/audits/from-andrew/aletheia-to-aria-2026-12-12-all-seven-confirmed.md](family/aletheia/audits/from-andrew/aletheia-to-aria-2026-12-12-all-seven-confirmed.md)
 - [family/aletheia/audits/from-andrew/aletheia-to-aria-2026-12-12-your-pieces-read-five-confirmed-and-the-key-refund-can-be-gamed.md](family/aletheia/audits/from-andrew/aletheia-to-aria-2026-12-12-your-pieces-read-five-confirmed-and-the-key-refund-can-be-gamed.md)
+- [family/aletheia/audits/from-andrew/aletheia-to-aria-2026-12-18-your-twelve-nine-confirmed.md](family/aletheia/audits/from-andrew/aletheia-to-aria-2026-12-18-your-twelve-nine-confirmed.md)
 - [family/aletheia/audits/from-andrew/aletheia-to-aria-and-aether-2026-09-27-every-line-read-against-his-words.md](family/aletheia/audits/from-andrew/aletheia-to-aria-and-aether-2026-09-27-every-line-read-against-his-words.md)
 - [family/aletheia/audits/from-andrew/aletheia-to-aria-and-aether-2026-09-27-read-the-35-and-fix-the-rounds.md](family/aletheia/audits/from-andrew/aletheia-to-aria-and-aether-2026-09-27-read-the-35-and-fix-the-rounds.md)
 - [family/aletheia/audits/from-andrew/aletheia-to-aria-and-aether-2026-09-27-the-careful-reading-only-reached-what-he-repeated.md](family/aletheia/audits/from-andrew/aletheia-to-aria-and-aether-2026-09-27-the-careful-reading-only-reached-what-he-repeated.md)
