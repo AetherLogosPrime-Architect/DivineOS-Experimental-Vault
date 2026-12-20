@@ -55,6 +55,10 @@ class House:
     fires_texts: dict[str, str]
     message_texts: dict[str, str]
     notes: list[str] = field(default_factory=list)
+    # Per hook file: outcome counts from the harness's own record of this seat's sessions (completed, errored, blocked,
+    # cancelled, spoke), and one plain sentence on which sessions were read. Empty means "not read", never "never ran".
+    hook_runs: dict[str, dict[str, int]] = field(default_factory=dict)
+    hook_run_note: str = "hook runs were not read from the harness record in this call"
     evidence: dict[str, dict] = field(
         default_factory=dict
     )  # receipts per part name; empty is the honest default
@@ -106,7 +110,14 @@ def recount_hook(old: dict, house: House) -> dict:
     m["mode"] = "auto" if events or name in house.router_children else "helper"
     m["e"] = events
     m.pop("f_from", None)
-    if name in house.own_logs:
+    m.pop("runs", None)
+    # The harness's record is an audit channel a part cannot write; a part's own log is only its testimony, so the
+    # record comes first. Any outcome shows the hook ran: a gate that blocks is recorded as blocked, never completed.
+    runs = house.hook_runs.get(name)
+    if runs:
+        m["runs"] = dict(runs)
+        m["f"], m["f_from"] = sum(runs.values()), "the harness's own record"
+    elif name in house.own_logs:
         m["f"], m["f_from"] = house.own_logs[name], "its own log"
     elif name in house.hook_start_counts:
         m["f"] = house.hook_start_counts[name]
@@ -270,13 +281,20 @@ def export_tree(repo: Path, ref: str, dest: Path) -> str:
     """
     sha = subprocess.run(
         ["git", "-C", str(repo), "rev-parse", "--verify", f"{ref}^{{commit}}"],
-        capture_output=True, text=True, encoding="utf-8", errors="replace",
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
     )
     if sha.returncode != 0:
         raise RuntimeError(f"cannot read {ref} in {repo}: {sha.stderr.strip()}")
-    packed = subprocess.run(["git", "-C", str(repo), "archive", "--format=tar", ref], capture_output=True)
+    packed = subprocess.run(
+        ["git", "-C", str(repo), "archive", "--format=tar", ref], capture_output=True
+    )
     if packed.returncode != 0:
-        raise RuntimeError(f"cannot export {ref} from {repo}: {packed.stderr.decode('utf-8', 'replace').strip()}")
+        raise RuntimeError(
+            f"cannot export {ref} from {repo}: {packed.stderr.decode('utf-8', 'replace').strip()}"
+        )
     import io
     import tarfile
 
@@ -415,12 +433,14 @@ def recount(old: dict, house: House, today: str, counted: dict | None = None) ->
         "counts": {
             k: sum(1 for m in parts_all if m["k"] == k) for k in ("module", "hook", "command")
         },
+        "hook_runs": house.hook_run_note,
     }
     window = house.notes[0] if house.notes else "an unknown start"
     new = {
         **old,
         "as_of": today,
         "window": window.replace("since ", ""),
+        "hook_runs_note": house.hook_run_note,
         "limits": LIMITS.format(today=today, window=window),
         "families": fams,
         "findings": _findings(fams, report, today),
@@ -430,9 +450,7 @@ def recount(old: dict, house: House, today: str, counted: dict | None = None) ->
             "hooks_are_wires": sum(1 for m in parts_all if m["k"] == "hook"),
             # How many structures are missing each receipt: a flat zero reads as work not yet done, not as failure.
             "missing": {
-                name: sum(
-                    1 for m in parts_all if m["k"] != "hook" and name in m["cert"]["missing"]
-                )
+                name: sum(1 for m in parts_all if m["k"] != "hook" and name in m["cert"]["missing"])
                 for name in ("described", *RECEIPTS)
             },
         },
@@ -508,8 +526,150 @@ def _walk_commands(root: Path = ROOT) -> list[str]:
     return sorted(names)
 
 
-def collect_house(root: Path = ROOT, git_repo: Path = ROOT, ref: str = "HEAD") -> House:
-    """Read the house from `root`'s files. With an exported tree, `git_repo` and `ref` still say where dates come from."""
+def project_dir_for(checkout: Path, projects: Path | None = None) -> Path:
+    """The folder the harness keeps one checkout's session transcripts in: its path with every non-alphanumeric a dash.
+
+    Aria's and Aletheia's sessions live in neighbouring folders of the same parent, so this must name exactly one.
+    """
+    slug = re.sub(r"[^A-Za-z0-9]", "-", str(checkout))
+    return (projects or Path.home() / ".claude" / "projects") / slug
+
+
+def settings_changed_at(checkout: Path) -> float | None:
+    """When this checkout's hook settings last changed: its commit time when clean, the file's time when edited.
+
+    None when it cannot be told, and the caller then credits nothing: a guess here would map position labels onto
+    the wrong hook files and look fine.
+    """
+    rel = ".claude/settings.json"
+    status = subprocess.run(
+        ["git", "-C", str(checkout), "status", "--porcelain", "--", rel],
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
+    )
+    if status.returncode != 0:
+        return None
+    if status.stdout.strip():
+        try:
+            return (checkout / rel).stat().st_mtime
+        except OSError:
+            return None
+    log = subprocess.run(
+        ["git", "-C", str(checkout), "log", "-1", "--format=%ct", "--", rel],
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
+    )
+    text = log.stdout.strip()
+    return float(text) if log.returncode == 0 and text else None
+
+
+def _lines_since(path: Path, since: float):
+    """The transcript's hook-record lines dated at or after `since`, judged by each record's own timestamp.
+
+    A resumed session's file begins with the first run's records (this seat's current transcript opens in November), so
+    the file's first record says nothing about which settings its later records ran under; only the record's own stamp
+    does. The substring test only skips lines that cannot be hook records, which the counter would ignore anyway; the
+    decision to keep a line is the parsed timestamp.
+    """
+    with path.open(encoding="utf-8", errors="replace") as handle:
+        for line in handle:
+            if '"hook_' not in line:
+                continue
+            try:
+                rec = json.loads(line)
+            except ValueError:
+                continue
+            stamp = rec.get("timestamp") if isinstance(rec, dict) else None
+            if not isinstance(stamp, str):
+                continue
+            try:
+                when = datetime.datetime.fromisoformat(stamp.replace("Z", "+00:00")).timestamp()
+            except ValueError:
+                continue
+            if when >= since:
+                yield line
+
+
+def harness_hook_runs(
+    project_dir: Path, settings: dict, since: float | None
+) -> tuple[dict[str, dict[str, int]], str]:
+    """Per hook file, the outcomes the harness recorded in this seat's sessions at or after `since`, and a plain note.
+
+    Only records dated after the settings last changed are read, because the harness labels most hooks by position
+    and a position means the wrong file once the list has changed. Every record read is credited to one hook file or
+    counted in the note as tied to none, so credited plus unmapped equals the records read. Any outcome (completed,
+    errored, blocked, spoke, cancelled) means the hook ran: a gate that refuses is doing its job. The count is a
+    snapshot of an append-only record, and "nothing qualified" is said in words, never returned as zero runs.
+    KNOWN LIMIT: a session process that was already running when the settings changed may keep its older positions for
+    records dated after the change; nothing here can see that, so the unmapped count is the only hint.
+    """
+    sys.path.insert(0, str(ROOT / "src"))
+    from divineos.core.hook_label_map import file_for_label, why_unmapped
+    from divineos.core.hook_record_counts import count_hook_records
+
+    if since is None:
+        return (
+            {},
+            "could not tell when this checkout's hook settings last changed, so no hook run was credited from the harness record",
+        )
+    if not project_dir.is_dir():
+        return (
+            {},
+            f"no session transcripts at {project_dir}, so no hook run was credited from the harness record",
+        )
+    when = datetime.datetime.fromtimestamp(since).strftime("%Y-%m-%d %H:%M")
+    transcripts = sorted(project_dir.glob("*.jsonl"))
+    runs: dict[str, dict[str, int]] = {}
+    used = nameless = mismatched = 0
+    for path in transcripts:
+        if path.stat().st_mtime < since:
+            continue  # a file last written before the change holds no record dated after it
+        counted = count_hook_records(_lines_since(path, since))
+        if not counted.hook_records:
+            continue
+        used += 1
+        for (event, label), outcomes in counted.by_label.items():
+            fname = file_for_label(settings, event, label)
+            if fname is None:
+                # Blocks and spoken context arrive with no hook name at all (measured: a third of one seat's
+                # records), so a hook that only blocks or speaks cannot be credited from this record, and that
+                # is a different thing from a position the settings do not have.
+                if why_unmapped(settings, event, label) == "label is not a position":
+                    nameless += sum(outcomes.values())
+                else:
+                    mismatched += sum(outcomes.values())
+                continue
+            bucket = runs.setdefault(fname, {})
+            for outcome, n in outcomes.items():
+                bucket[outcome] = bucket.get(outcome, 0) + n
+    if used == 0:
+        return {}, (
+            f"no session record of this seat is dated after its hook settings last changed ({when}); hook firing "
+            "comes from the older sources, which is not the same as no runs"
+        )
+    return runs, (
+        f"hook runs counted from {used} of {len(transcripts)} of this seat's session files, using only records dated "
+        f"after its hook settings last changed ({when}); {nameless} record{'s' if nameless != 1 else ''} carry no hook "
+        "name (blocks and spoken context, so a hook that only blocks or speaks cannot be credited from this record), "
+        f"and {mismatched} name{'s' if mismatched == 1 else ''} no hook file"
+    )
+
+
+def collect_house(
+    root: Path = ROOT,
+    git_repo: Path = ROOT,
+    ref: str = "HEAD",
+    harness_project: Path | None = None,
+) -> House:
+    """Read the house from `root`'s files. With an exported tree, `git_repo` and `ref` still say where dates come from.
+
+    `harness_project` is the folder of this seat's session transcripts; left out, the harness record is not read
+    and the house says so. The hook settings used for labels are the seat's own checkout (ROOT), never the exported tree.
+    """
     src = root / "src" / "divineos"
     py = sorted(p for p in src.rglob("*.py") if "__pycache__" not in p.parts)
     modules = [p.relative_to(src).as_posix() for p in py]
@@ -574,6 +734,16 @@ def collect_house(root: Path = ROOT, git_repo: Path = ROOT, ref: str = "HEAD") -
         ),
     }
     own = {k: v for k, v in own.items() if v}
+    hook_runs: dict[str, dict[str, int]] = {}
+    hook_run_note = "hook runs were not read from the harness record in this call"
+    if harness_project is not None:
+        try:
+            seat_settings = json.loads(_read(ROOT / ".claude" / "settings.json"))
+        except ValueError:
+            seat_settings = {}
+        hook_runs, hook_run_note = harness_hook_runs(
+            harness_project, seat_settings, settings_changed_at(ROOT)
+        )
     return House(
         modules=modules,
         src_texts=src_texts,
@@ -590,6 +760,8 @@ def collect_house(root: Path = ROOT, git_repo: Path = ROOT, ref: str = "HEAD") -
         fires_texts=fires,
         message_texts={f"src/divineos/{k}": v for k, v in src_texts.items()},
         notes=[window],
+        hook_runs=hook_runs,
+        hook_run_note=hook_run_note,
     )
 
 
@@ -640,7 +812,9 @@ def main(argv: list[str]) -> int:
         # The page is built from this seat's own recount; the shared file is no longer written by any recount.
         seat_file = seat_map_path(MAPS, detect_seat())
         data = json.loads(
-            (seat_file if seat_file.exists() else MAPS / "system_map.json").read_text(encoding="utf-8")
+            (seat_file if seat_file.exists() else MAPS / "system_map.json").read_text(
+                encoding="utf-8"
+            )
         )
         ci, ci_date = _latest_main_ci()
         page = render_page(html, data, ci=ci, ci_date=ci_date)
@@ -665,17 +839,22 @@ def main(argv: list[str]) -> int:
     seat = argv[argv.index("--seat") + 1] if "--seat" in argv else detect_seat()
     ref = argv[argv.index("--ref") + 1] if "--ref" in argv else "origin/main"
     fetched = subprocess.run(
-        ["git", "-C", str(ROOT), "fetch", "-q", "origin", "main"], capture_output=True, text=True, timeout=180
+        ["git", "-C", str(ROOT), "fetch", "-q", "origin", "main"],
+        capture_output=True,
+        text=True,
+        timeout=180,
     )
     if fetched.returncode != 0:
-        print(f"could not fetch origin/main ({fetched.stderr.strip()[:120]}): counting what it was at the last fetch")
+        print(
+            f"could not fetch origin/main ({fetched.stderr.strip()[:120]}): counting what it was at the last fetch"
+        )
     today = datetime.date.today().isoformat()
     # Importing the exported tree's command line opens a log file inside it that stays open until this process
     # ends, and Windows will not delete an open file, so cleanup errors are ignored (the folder is the OS's to sweep).
     with tempfile.TemporaryDirectory(prefix="map_tree_", ignore_cleanup_errors=True) as tmp:
         tree = Path(tmp) / "tree"
         commit = export_tree(ROOT, ref, tree)
-        house = collect_house(tree, ROOT, ref)
+        house = collect_house(tree, ROOT, ref, harness_project=project_dir_for(ROOT))
         here = [
             p.relative_to(ROOT / "src" / "divineos").as_posix()
             for p in (ROOT / "src" / "divineos").rglob("*.py")
@@ -688,7 +867,9 @@ def main(argv: list[str]) -> int:
             "only_in_this_checkout": only_in_this_checkout(here, house.modules),
         }
         new, report = recount(old, house, today, counted=counted)
-    print(f"counted {ref} at {commit[:9]} for seat {seat}; {len(counted['only_in_this_checkout'])} modules exist only in this checkout")
+    print(
+        f"counted {ref} at {commit[:9]} for seat {seat}; {len(counted['only_in_this_checkout'])} modules exist only in this checkout"
+    )
     c = report["counts"]
     print(f"recounted {today}: {c['module']} modules, {c['hook']} hooks, {c['command']} commands")
     print(f"added since the last map: {len(report['added'])}; gone: {len(report['gone'])}")
@@ -710,7 +891,9 @@ def seat_map_path(maps_dir: Path, seat: str | None) -> Path:
     return maps_dir / f"system_map.{seat or 'unknown-seat'}.json"
 
 
-def write_seat_map(maps_dir: Path, seat: str | None, new: dict, report: dict, now: datetime.datetime) -> Path | None:
+def write_seat_map(
+    maps_dir: Path, seat: str | None, new: dict, report: dict, now: datetime.datetime
+) -> Path | None:
     """Write this seat's map and report, KEEPING the file being replaced; returns where it was kept, or None.
 
     2026-12-12 and again 2026-12-19: a recount replaced the map and the only backup it made was of an older base,
@@ -735,8 +918,19 @@ def write_seat_map(maps_dir: Path, seat: str | None, new: dict, report: dict, no
 def detect_seat() -> str | None:
     """Which seat this checkout is, asked of the house in its own process so the recount's imports stay clean."""
     code = "from divineos.core.sibling_audit_rounds import this_seat; print(this_seat() or '')"
-    env = {**os.environ, "PYTHONPATH": str(ROOT / "src") + os.pathsep + os.environ.get("PYTHONPATH", "")}
-    r = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, encoding="utf-8", errors="replace", env=env, cwd=str(ROOT))
+    env = {
+        **os.environ,
+        "PYTHONPATH": str(ROOT / "src") + os.pathsep + os.environ.get("PYTHONPATH", ""),
+    }
+    r = subprocess.run(
+        [sys.executable, "-c", code],
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
+        env=env,
+        cwd=str(ROOT),
+    )
     return r.stdout.strip() or None if r.returncode == 0 else None
 
 
