@@ -357,8 +357,10 @@ def test_going_in_leaving_and_stopping_are_all_written_to_the_room_log_outside_t
     entry.leave()
     room.stop(name, requested_by="test")
     kinds = [row["kind"] for row in _log(tmp_path)]
-    assert kinds == ["enter", "leave", "stop"]
+    # Going in now puts the clean copy back first (2026-12-20, Aletheia's finding 2), so the entry's own stop and
+    # revert are logged before the enter row; the order after that is the one this test was written to pin.
+    assert kinds == ["stop", "revert", "enter", "leave", "stop"]
     stop_row = _log(tmp_path)[-1]
     assert stop_row["room"] == name and stop_row["running_after"] is False
-    enter_row = _log(tmp_path)[0]
+    enter_row = [row for row in _log(tmp_path) if row["kind"] == "enter"][0]
     assert enter_row["who"] == "aether" and enter_row["watcher"] == "aria"

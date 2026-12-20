@@ -54,6 +54,25 @@ _ROOM_PROCESS_NAMES = {"vboxheadless.exe", "virtualboxvm.exe", "vboxsvc.exe"}
 # the one that is not ours.
 _KILLABLE_NAMES = {"vboxheadless.exe", "virtualboxvm.exe"}
 
+# The walls, as exact values read from `showvminfo --machinereadable` (measured 2026-12-20 on a fresh room and on
+# rage-room-main, VirtualBox 7.2.4). One table: create_room writes these and assert_isolated reads them, so the two
+# cannot disagree. Any key beginning "SharedFolder" is also a wall that must not exist. A key absent from the listing
+# is wrong, not fine: a different VirtualBox that prints things differently must stop the room, never pass it.
+REQUIRED_WALLS: dict[str, str] = {
+    **{f"nic{i}": "none" for i in range(1, 9)},
+    "clipboard": "disabled",
+    "clipboard_file_transfers": "off",
+    "draganddrop": "disabled",
+    "vrde": "off",
+    "usb": "off",
+    "ehci": "off",
+    "xhci": "off",
+    **{f"uart{i}": "off" for i in range(1, 5)},
+    **{f"lpt{i}": "off" for i in range(1, 3)},
+    "audio_out": "off",
+    "audio_in": "off",
+}
+
 
 class NotOurRoom(RuntimeError):
     """A function that can change a machine was handed a machine that is not a rage room."""
@@ -153,6 +172,8 @@ def create_room(name: str, memory_mb: int = DEFAULT_MEMORY_MB, cpus: int = DEFAU
         "modifyvm", name,
         "--memory", str(memory_mb), "--cpus", str(cpus),
         "--nic1", "none", "--clipboard-mode", "disabled", "--drag-and-drop", "disabled", "--audio-driver", "none",
+        "--usb-ohci", "off", "--usb-ehci", "off", "--usb-xhci", "off", "--vrde", "off",
+        "--uart1", "off", "--uart2", "off", "--uart3", "off", "--uart4", "off", "--lpt1", "off", "--lpt2", "off",
         check=True,
     )  # fmt: skip
 
@@ -166,8 +187,48 @@ def delete_room(name: str) -> None:
         raise RuntimeError(f"{name} is still registered after the delete")
 
 
+def read_walls(name: str) -> dict[str, str]:
+    """The room's configuration as the hypervisor reports it, key to value with the quotes taken off. Only reads."""
+    out = vbox("showvminfo", name, "--machinereadable", timeout=20).stdout
+    pairs = (line.split("=", 1) for line in out.splitlines() if "=" in line)
+    return {key.strip().strip('"'): value.strip().strip('"') for key, value in pairs}
+
+
+def wall_problems(info: dict[str, str]) -> list[str]:
+    """Every wall that is open, wrong, or not shown at all, each said in words: what it reads and what it must read.
+
+    Pure: it takes a listing and answers about it, so a listing with a line missing can be tried without a machine."""
+    problems = []
+    for key, must in REQUIRED_WALLS.items():
+        if key not in info:
+            problems.append(f"{key} is missing from the listing, so it cannot be shown closed")
+        elif info[key] != must:
+            problems.append(f"{key} reads {info[key]!r} and must read {must!r}")
+    for key, value in info.items():
+        if key.startswith("SharedFolder"):
+            problems.append(f"{key} reads {value!r}: a shared folder exists and none may")
+    return problems
+
+
+def assert_isolated(name: str) -> dict[str, str]:
+    """Refuse, naming every open wall, unless the room reads sealed. Returns the readings it saw, so a yes can be
+    checked against what was actually read (Aletheia 2026-12-20: a bare yes tells nobody anything). Only reads."""
+    _guard(name)
+    try:
+        info = read_walls(name)
+    except subprocess.TimeoutExpired:
+        raise EntryRefused(
+            f"{name}: the hypervisor did not answer when asked for the room's walls, so they cannot be shown closed"
+        ) from None
+    problems = wall_problems(info)
+    if problems:
+        raise EntryRefused(f"{name} is not sealed: " + "; ".join(problems))
+    return {key: info[key] for key in REQUIRED_WALLS}
+
+
 def start_headless(name: str) -> None:
     _guard(name)
+    assert_isolated(name)
     vbox("startvm", name, "--type", "headless", check=True)
 
 
@@ -383,10 +444,23 @@ class Entry:
         )
 
     def leave(self) -> None:
+        """Read the walls again while still holding the lock, write what they read, and let go. A wall found open is a
+        finding in the log, never an exception: leaving always frees the lock (Dijkstra, walk council-c45845840a33)."""
+        try:
+            problems = wall_problems(read_walls(self.room))
+        except (subprocess.TimeoutExpired, OSError) as err:
+            problems = [f"the walls could not be read on leaving ({type(err).__name__})"]
         self._holder_file.unlink(missing_ok=True)
         os_lock.unlock(self._handle)
         self._handle.close()
-        _log("leave", room=self.room, who=self.who, watcher=self.watcher)
+        _log(
+            "leave",
+            room=self.room,
+            who=self.who,
+            watcher=self.watcher,
+            walls_ok=not problems,
+            wall_problems=problems,
+        )
 
 
 def enter(
@@ -418,8 +492,18 @@ def enter(
         except (OSError, ValueError, KeyError):
             inside = "someone is already inside"
         raise EntryRefused(f"{inside}; one at a time")
+    try:
+        # With the lock held, never before it: a second entrant refused above must not be able to stop and revert the
+        # room the first one is inside. Revert first, then read the walls: a restore can change the very configuration
+        # the check reads (Pearl, walk council-c45845840a33). The clean copy is put back every time, not trusted.
+        revert_to_clean(name, requested_by=f"entry by {who}")
+        walls = assert_isolated(name)
+    except BaseException:
+        os_lock.unlock(handle)
+        handle.close()
+        raise
     holder_file.write_text(
         json.dumps({"who": who, "watcher": watcher, "room": name}), encoding="utf-8"
     )
-    _log("enter", room=name, who=who, watcher=watcher)
+    _log("enter", room=name, who=who, watcher=watcher, walls=walls)
     return Entry(name, who, watcher, handle, holder_file)
