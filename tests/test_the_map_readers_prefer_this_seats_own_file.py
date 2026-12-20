@@ -8,6 +8,7 @@ the shared file only when this seat has none yet, and a broken seat file is loud
 from __future__ import annotations
 
 import json
+import sys
 from pathlib import Path
 
 import pytest
@@ -68,6 +69,36 @@ def test_a_broken_seat_file_is_loud_and_never_replaced_by_the_stale_shared_file(
     (maps_home / "system_map.aether.json").write_text("{not json", encoding="utf-8")
     with pytest.raises(mc.MapUnreadable):
         mc.load_system()
+
+
+def test_the_briefing_line_names_the_file_it_read_so_two_files_with_one_date_cannot_be_confused(
+    maps_home: Path,
+) -> None:
+    _write(maps_home / "system_map.aether.json", "2026-12-19")
+    data = mc.load_system()
+    assert data["source_file"] == "system_map.aether.json"
+    assert "read from system_map.aether.json" in mc.standing_block(data, None, "2026-12-19")
+    _write(maps_home / "system_map.json", "2026-12-19")
+    shared = mc.load_system(maps_home / "system_map.json")
+    assert "read from system_map.json" in mc.standing_block(shared, None, "2026-12-19")
+
+
+def test_the_reader_spells_the_seat_file_the_way_the_recount_writes_it(maps_home: Path) -> None:
+    import importlib.util
+
+    root = Path(__file__).resolve().parents[1]
+    spec = importlib.util.spec_from_file_location(
+        "recount_system_map_for_name", root / "scripts" / "recount_system_map.py"
+    )
+    assert spec and spec.loader
+    recount = importlib.util.module_from_spec(spec)
+    sys.modules["recount_system_map_for_name"] = (
+        recount  # the script defines dataclasses, which look their module up by name
+    )
+    spec.loader.exec_module(recount)
+    written = recount.seat_map_path(maps_home, "aether")
+    _write(written, "the recount's own file")
+    assert mc.system_map_path() == written
 
 
 def test_an_explicit_path_is_read_as_given(maps_home: Path, tmp_path: Path) -> None:

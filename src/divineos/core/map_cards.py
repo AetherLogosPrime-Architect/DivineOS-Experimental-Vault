@@ -46,8 +46,34 @@ def _load(path: Path, key: str) -> dict:
     return data
 
 
+def _this_seat() -> str | None:
+    from divineos.core.sibling_audit_rounds import this_seat
+
+    return this_seat()
+
+
+def system_map_path() -> Path:
+    """The System Map file this seat reads: its own recount, or the shared one only if it has none yet.
+
+    The sleep recount writes ``system_map.<seat>.json`` and never the shared file, so the shared file is only a
+    picture older than any recount (Dad 2026-12-19: the map must be trustworthy). A seat that has not carried the
+    recount yet, or a seat that cannot be told, reads the shared file, and the briefing names which file it read.
+    The spelling of the seat's file name is the recount's own (scripts/recount_system_map.py seat_map_path); a test
+    holds the two together.
+    """
+    seat = _this_seat()
+    if seat:
+        own = maps_dir() / f"system_map.{seat}.json"
+        if own.exists():
+            return own
+    return maps_dir() / "system_map.json"
+
+
 def load_system(path: Path | None = None) -> dict:
-    return _load(path or maps_dir() / "system_map.json", "families")
+    chosen = path or system_map_path()
+    data = _load(chosen, "families")
+    data["source_file"] = chosen.name
+    return data
 
 
 def load_change(path: Path | None = None) -> dict:
@@ -225,6 +251,7 @@ def standing_block(system: dict | None, change: dict | None, today: str) -> str:
         lines.append(
             f"System Map: {_plural(len(fams), 'family', 'families')}, {_plural(len(parts), 'part', 'parts')}, "
             f"counted {system.get('as_of', 'on an unknown date')}"
+            + (f", read from {system['source_file']}" if system.get("source_file") else "")
             + (
                 f" ({age} days ago, OLD: recount before trusting a number)"
                 if old and age is not None
