@@ -1,6 +1,6 @@
 # The room checks its own walls and starts clean (draft, 2026-12-20, Aether)
 
-**Status: DRAFT. Nothing built yet.** Born of Aletheia's reading of `room.py` (her letter 2026-12-20 07:19, findings 2 and 3), whose fingerprints matched mine. Extends the module from `docs/drafts/the_rage_room_isolated_copy_its_proof_and_a_stop_that_lives_outside_draft_2026-11-21.md` and `the_room_stop_must_finish_on_a_crashed_machine_draft_2026-11-21.md`. Pre-existence checked 2026-12-20 ~8:50 AM: no `assert_isolated` anywhere in `src/` or `docs/drafts/`; the only `showvminfo` use is `vm_state` in `room.py`. Her finding 1 (the watcher's "I am here" proof) is NOT in this draft: it is the watcher's rule, Aria's ground, and goes to her first.
+**Status: DRAFT, WALKED (council-c45845840a33, fifteen lenses loaded one by one). Tests next, then the code.** Born of Aletheia's reading of `room.py` (her letter 2026-12-20 07:19, findings 2 and 3), whose fingerprints matched mine. Extends the module from `docs/drafts/the_rage_room_isolated_copy_its_proof_and_a_stop_that_lives_outside_draft_2026-11-21.md` and `the_room_stop_must_finish_on_a_crashed_machine_draft_2026-11-21.md`. Pre-existence checked 2026-12-20 ~8:50 AM: no `assert_isolated` anywhere in `src/` or `docs/drafts/`; the only `showvminfo` use is `vm_state` in `room.py`. Her finding 1 (the watcher's "I am here" proof) is NOT in this draft: it is the watcher's rule, Aria's ground, and goes to her first.
 
 ## What is wrong today (read from the code, then measured on the real room)
 
