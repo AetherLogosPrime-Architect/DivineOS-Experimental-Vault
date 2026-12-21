@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll fix that check and file the bypass again, but only when",
+  "promise_text": "I'll fix that check and file the bypass again, but only when you say so",
+  "detected_at_ts": 1796754985.4074953,
+  "detected_at_iso": "2026-12-08T18:36:25Z",
+  "turn_index": 8300
+}

@@ -1,0 +1,15 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll fix it: a line per database as it goes, and a limit on",
+  "promise_text": "I'll fix it: a line per database as it goes, and a limit on how long one copy may take before it stops loudly",
+  "detected_at_ts": 1795565856.5298,
+  "detected_at_iso": "2026-11-25T00:17:36Z",
+  "turn_index": 2645,
+  "waiting_on": [
+    {
+      "who": "backlog entry: the backup prints one line per database only after all are copied",
+      "at": 1796103667.9825764,
+      "turn": 2645
+    }
+  ]
+}

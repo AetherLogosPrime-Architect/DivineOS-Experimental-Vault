@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll remove the first only after the real one passes its che",
+  "promise_text": "I'll remove the first only after the real one passes its checks, and I'll write down why",
+  "detected_at_ts": 1795552647.5160394,
+  "detected_at_iso": "2026-11-24T20:37:27Z",
+  "turn_index": 2007
+}

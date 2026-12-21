@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll write him back with what I found as soon as you've had",
+  "promise_text": "I'll write him back with what I found as soon as you've had a moment to read, since I've just talked with you",
+  "detected_at_ts": 1797120392.3685033,
+  "detected_at_iso": "2026-12-13T00:06:32Z",
+  "turn_index": 8742
+}

@@ -1,0 +1,13 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll check that\", from about 40 minutes ago, five of my turn",
+  "promise_text": "I'll check that\", from about 40 minutes ago, five of my turns old",
+  "detected_at_ts": 1794632285.4312437,
+  "detected_at_iso": "2026-11-14T04:58:05Z",
+  "turn_index": 799,
+  "closed": {
+    "kind": "false-alarm",
+    "reason": "My own reply quoted the earlier promise to say it was kept; the recorder read the quotation as a new promise, the same defect Aether found",
+    "at": 1794632991.722945
+  }
+}

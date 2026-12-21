@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll check the stage when it finishes, and the #875 push is",
+  "promise_text": "I'll check the stage when it finishes, and the #875 push is running alongside it",
+  "detected_at_ts": 1796922311.4385662,
+  "detected_at_iso": "2026-12-10T17:05:11Z",
+  "turn_index": 8540
+}

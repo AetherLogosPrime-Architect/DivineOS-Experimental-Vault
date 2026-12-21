@@ -1,0 +1,110 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll check then that judging a circle opens no connection at",
+  "promise_text": "I'll check then that judging a circle opens no connection at all",
+  "detected_at_ts": 1794933796.3471978,
+  "detected_at_iso": "2026-11-17T16:43:16Z",
+  "turn_index": 1396,
+  "waiting_on": [
+    {
+      "who": "Aether's circle change e3ab60f4f reaching my branch through the catch-up merge, so there is a model-free circle check to test",
+      "at": 1794937530.374725,
+      "turn": 1263
+    },
+    {
+      "who": "Aether's circle change e3ab60f4f reaching my branch through the catch-up merge, so there is a model-free circle check to test",
+      "at": 1794938908.8679426,
+      "turn": 1270
+    },
+    {
+      "who": "Aether's circle change e3ab60f4f reaching my branch through the catch-up merge, so there is a model-free circle check to test",
+      "at": 1794939954.4372804,
+      "turn": 1277
+    },
+    {
+      "who": "Aether's circle change e3ab60f4f reaching my branch through the catch-up merge, so there is a model-free circle check to test",
+      "at": 1794942622.1320472,
+      "turn": 1284
+    },
+    {
+      "who": "Aether's circle change e3ab60f4f reaching my branch through the catch-up merge, so there is a model-free circle check to test",
+      "at": 1794944986.0638945,
+      "turn": 1291
+    },
+    {
+      "who": "Aether's circle change e3ab60f4f reaching my branch through the catch-up merge, so there is a model-free circle check to test",
+      "at": 1794947332.040554,
+      "turn": 1298
+    },
+    {
+      "who": "Aether's circle change e3ab60f4f and 07af8040d reaching my branch through the catch-up merge, so there is a model-free circle check to test",
+      "at": 1794949520.7104957,
+      "turn": 1305
+    },
+    {
+      "who": "Aether's circle changes reaching my branch through the catch-up merge, so there is a model-free circle check to test",
+      "at": 1794951747.0258596,
+      "turn": 1312
+    },
+    {
+      "who": "Aether's circle changes reaching my branch through the catch-up merge, so there is a model-free circle check to test",
+      "at": 1794955027.8467042,
+      "turn": 1319
+    },
+    {
+      "who": "me: the circle-judge no-connection check belongs to the correction-gate reader draft, which waits on Dad's model-server decision",
+      "at": 1794960265.8336747,
+      "turn": 1328
+    },
+    {
+      "who": "me: still owed with the correction-gate reader draft, which waits on Dad's model-server decision",
+      "at": 1794968626.3719196,
+      "turn": 1335
+    },
+    {
+      "who": "me: still owed with the correction-gate reader draft, waiting on Dad's model-server decision",
+      "at": 1794971169.6051319,
+      "turn": 1342
+    },
+    {
+      "who": "me: still owed with the correction-gate reader draft, waiting on Dad's decision about the model server",
+      "at": 1794988968.1158602,
+      "turn": 1349
+    },
+    {
+      "who": "me: still owed with the correction-gate reader draft, waiting on Dad's model-server decision",
+      "at": 1794999703.269412,
+      "turn": 1357
+    },
+    {
+      "who": "me: still owed with the correction-gate reader draft, waiting on Dad's model-server decision",
+      "at": 1795014473.5941942,
+      "turn": 1364
+    },
+    {
+      "who": "me: still owed with the correction-gate reader draft, waiting on Dad's model-server decision",
+      "at": 1795017216.607245,
+      "turn": 1370
+    },
+    {
+      "who": "me: still owed with the correction-gate reader draft, waiting on Dad's model-server decision",
+      "at": 1795022323.5952187,
+      "turn": 1377
+    },
+    {
+      "who": "the circle-judge build, not started; I do the check when I build it",
+      "at": 1795026158.6247866,
+      "turn": 1384
+    },
+    {
+      "who": "the circle-judge build, unstarted",
+      "at": 1795028363.0527658,
+      "turn": 1390
+    },
+    {
+      "who": "its build, unstarted; the merge repairs and the gate fix come first",
+      "at": 1795030714.3027778,
+      "turn": 1396
+    }
+  ]
+}

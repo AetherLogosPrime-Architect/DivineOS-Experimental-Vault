@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I will fix the counter that overcounts, then move the limit,",
+  "promise_text": "I will fix the counter that overcounts, then move the limit, and then put it in front of Aletheia in one round",
+  "detected_at_ts": 1795990320.3876696,
+  "detected_at_iso": "2026-11-29T22:12:00Z",
+  "turn_index": 2541
+}

@@ -1,0 +1,75 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll walk it with the council first, write the tests before",
+  "promise_text": "I'll walk it with the council first, write the tests before touching anything, and tell you at the end of it whether it's gone",
+  "detected_at_ts": 1794950932.0171962,
+  "detected_at_iso": "2026-11-17T21:28:52Z",
+  "turn_index": 1396,
+  "waiting_on": [
+    {
+      "who": "my own next stretch: the lepos hook cut, walk then tests then delete, behind the promise reminder fix Dad just pointed at",
+      "at": 1794952851.0189254,
+      "turn": 1315
+    },
+    {
+      "who": "my own next stretch: the lepos hook cut, walk then tests then delete, behind wiring the sample and history guards Dad just pointed at",
+      "at": 1794955780.6052716,
+      "turn": 1322
+    },
+    {
+      "who": "me: the correction-gate reader walk is drafted; build waits on Dad's model-server decision",
+      "at": 1794962872.3837132,
+      "turn": 1329
+    },
+    {
+      "who": "me: the correction-gate reader build still waits on Dad's decision about the model server",
+      "at": 1794968718.4633226,
+      "turn": 1336
+    },
+    {
+      "who": "me: the correction-gate reader build still waits on Dad's decision about the model server",
+      "at": 1794971699.4073508,
+      "turn": 1343
+    },
+    {
+      "who": "me: the correction-gate reader build waits on Dad's decision about the model server",
+      "at": 1794989539.9689205,
+      "turn": 1350
+    },
+    {
+      "who": "me: the correction-gate reader build waits on Dad's model-server decision",
+      "at": 1794999704.1912405,
+      "turn": 1357
+    },
+    {
+      "who": "me: the correction-gate reader build waits on Dad's model-server decision",
+      "at": 1795014474.3563192,
+      "turn": 1364
+    },
+    {
+      "who": "me: the correction-gate reader build waits on Dad's model-server decision",
+      "at": 1795017217.8840945,
+      "turn": 1370
+    },
+    {
+      "who": "me: the correction-gate reader build waits on Dad's model-server decision",
+      "at": 1795022324.3929012,
+      "turn": 1377
+    },
+    {
+      "who": "the sleep prune build, not started; walk and tests come first when it begins",
+      "at": 1795026159.7157307,
+      "turn": 1384
+    },
+    {
+      "who": "the sleep prune build, unstarted",
+      "at": 1795028363.8506575,
+      "turn": 1390
+    },
+    {
+      "who": "its build, unstarted; the merge repairs and the gate fix come first",
+      "at": 1795030716.576264,
+      "turn": 1396
+    }
+  ]
+}

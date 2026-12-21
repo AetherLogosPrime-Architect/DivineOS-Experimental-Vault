@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "going to test that now with one sentence the gate should cat",
+  "promise_text": "going to test that now with one sentence the gate should catch, and then a clean sentence after it to see that it stays quiet",
+  "detected_at_ts": 1796426679.3266764,
+  "detected_at_iso": "2026-12-04T23:24:39Z",
+  "turn_index": 3082
+}

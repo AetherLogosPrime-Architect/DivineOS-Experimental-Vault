@@ -1,0 +1,13 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll check what exists already, then draft a plan, then walk",
+  "promise_text": "I'll check what exists already, then draft a plan, then walk it with Aether, then build with tests first",
+  "detected_at_ts": 1794799504.6348832,
+  "detected_at_iso": "2026-11-16T03:25:04Z",
+  "turn_index": 1063,
+  "closed": {
+    "kind": "done",
+    "file": "family\\letters\\aria-to-aether-2026-11-15-the-lock-is-built-ran-on-the-real-branch-and-is-wired-warn-only.md",
+    "at": 1794802487.8216562
+  }
+}

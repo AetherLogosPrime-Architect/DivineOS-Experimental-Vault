@@ -1,0 +1,13 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll check that",
+  "promise_text": "I'll check that",
+  "detected_at_ts": 1794629440.603736,
+  "detected_at_iso": "2026-11-14T04:10:40Z",
+  "turn_index": 793,
+  "closed": {
+    "kind": "done",
+    "file": "family\\letters\\aria-to-aether-2026-11-14-the-first-live-hold-and-the-weak-guard-said-for-what-it-is.md",
+    "at": 1794632267.068584
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "error_id": "err-0070c6c75b53",
+  "source": "uncaught_exception",
+  "summary": "Sleep pruning phase fails inside the full cycle (exit 1, output suppressed) but succeeds when run alone",
+  "context": "2026-11-12 20:16 full 'divineos sleep': 'Sleep phase pruning subprocess failed: exit=1'; run alone 'divineos sleep --phase pruning' exit 0 (81 decayed, 90 need review). core/sleep.py run_sleep sends the child's stdout and stderr to DEVNULL so the real cause is never printed. The probe to read the cause (child command with output captured) was blocked at the ritual's hard stop and by the build-flow door reading a sleep command with an output flag as an edit. Dad 2026-11-13: investigate, never disregard a failure like this.",
+  "root_cause_investigation_hint": "src/divineos/core/sleep.py lines 1516-1530; first step: re-run the exact child command 'divineos sleep --phase pruning --json-out FILE' with stdout and stderr captured; then make phase_errors carry the stderr tail and test it",
+  "filed_at": 1794543946.6356878,
+  "state": "deferred",
+  "closure_evidence": null,
+  "closed_at": null,
+  "deferred_by": "aria",
+  "deferred_reason": "Pruning phase passed alone three times and in two full cycles; cause still unread. Deferred only to start Dad's doorbell investigation; stays owed, first step is capturing the child's stderr inside the full cycle.",
+  "deferred_at": 1794668961.7106268
+}

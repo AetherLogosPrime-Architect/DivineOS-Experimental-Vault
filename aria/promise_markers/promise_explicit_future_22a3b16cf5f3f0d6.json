@@ -1,0 +1,45 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll build with it, because the cheap road there is the one",
+  "promise_text": "I'll build with it, because the cheap road there is the one I can see most clearly",
+  "detected_at_ts": 1794974040.6043546,
+  "detected_at_iso": "2026-11-18T03:54:00Z",
+  "turn_index": 1393,
+  "waiting_on": [
+    {
+      "who": "me: the reminder fix (a measure that looks at done against waiting-on, and a close that costs something) is drafted but not built",
+      "at": 1794992498.014714,
+      "turn": 1354
+    },
+    {
+      "who": "me: the promise-reminder fix (measure done against waiting-on, close that costs something) is drafted, not built; I will start it with Dad awake",
+      "at": 1795010785.0084722,
+      "turn": 1361
+    },
+    {
+      "who": "me: the promise-reminder fix is drafted and Test 0 is run; Aether has not attacked it yet, and I will not build until he has",
+      "at": 1795016508.4643974,
+      "turn": 1367
+    },
+    {
+      "who": "Aether: the promise-reminder fix is drafted and Test 0 is run; I build after he attacks it",
+      "at": 1795018040.4536748,
+      "turn": 1374
+    },
+    {
+      "who": "Aether: piece one of the promise reminder fix (the clock) is built and committed; piece two (the free waiting-on exit) is designed and waits for his attack",
+      "at": 1795024445.8095229,
+      "turn": 1381
+    },
+    {
+      "who": "the walk-weight build with Aether; unbuilt",
+      "at": 1795027392.389822,
+      "turn": 1387
+    },
+    {
+      "who": "the walk-weight build with Aether, unbuilt",
+      "at": 1795029448.7091405,
+      "turn": 1393
+    }
+  ]
+}

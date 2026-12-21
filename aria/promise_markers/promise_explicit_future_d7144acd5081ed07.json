@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll close #915's walk and send it up when the join finishes",
+  "promise_text": "I'll close #915's walk and send it up when the join finishes",
+  "detected_at_ts": 1797187540.749482,
+  "detected_at_iso": "2026-12-13T18:45:40Z",
+  "turn_index": 8767
+}

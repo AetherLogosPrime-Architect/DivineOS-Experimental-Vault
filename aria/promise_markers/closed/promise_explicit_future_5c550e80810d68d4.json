@@ -1,0 +1,13 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll read the others and won't guess which were wasted\" by p",
+  "promise_text": "I'll read the others and won't guess which were wasted\" by pointing at an unrelated letter that happened to be newer, and I told",
+  "detected_at_ts": 1794623689.778551,
+  "detected_at_iso": "2026-11-14T02:34:49Z",
+  "turn_index": 779,
+  "closed": {
+    "kind": "false-alarm",
+    "reason": "This is my own letter quoting an old promise to say I did not keep it; the recorder read the quotation as a new promise",
+    "at": 1794624002.6860645
+  }
+}

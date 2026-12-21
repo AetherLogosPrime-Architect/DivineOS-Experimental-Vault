@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll look for existing tooling that already runs the link's",
+  "promise_text": "I'll look for existing tooling that already runs the link's search on a given text, so I don't build a second one",
+  "detected_at_ts": 1797209351.2332568,
+  "detected_at_iso": "2026-12-14T00:49:11Z",
+  "turn_index": 8800
+}

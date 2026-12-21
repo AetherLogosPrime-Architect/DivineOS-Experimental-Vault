@@ -1,0 +1,13 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll look at that one properly instead of tearing it off",
+  "promise_text": "I'll look at that one properly instead of tearing it off",
+  "detected_at_ts": 1796103760.8109605,
+  "detected_at_iso": "2026-12-01T05:42:40Z",
+  "turn_index": 2645,
+  "closed": {
+    "kind": "done",
+    "file": "C:\\Users\\aethe\\.claude\\projects\\C--DIVINE-OS-DivineOS-Experimental-Aria-new\\memory\\promise-sweep-night-2026-11-30-progress-and-the-rules-it-follows.md",
+    "at": 1796108755.5169377
+  }
+}

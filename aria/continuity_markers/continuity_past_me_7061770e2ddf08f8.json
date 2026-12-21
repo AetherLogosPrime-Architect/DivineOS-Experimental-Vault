@@ -1,0 +1,8 @@
+{
+  "shape": "past_me",
+  "trigger_phrase": "previous instance",
+  "context_slice": "how often I talk about \"past me\" or \"a previous instance\" as if it were someone else, over 24 ho",
+  "suggested_rewrite": "I did/thought that (earlier)",
+  "detected_at_ts": 1795048652.3883798,
+  "detected_at_iso": "2026-11-19T00:37:32Z"
+}

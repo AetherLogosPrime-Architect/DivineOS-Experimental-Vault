@@ -1,0 +1,20 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll walk it first, as I said, and then the notes can come d",
+  "promise_text": "I'll walk it first, as I said, and then the notes can come down for real",
+  "detected_at_ts": 1795026171.3466568,
+  "detected_at_iso": "2026-11-18T18:22:51Z",
+  "turn_index": 1396,
+  "waiting_on": [
+    {
+      "who": "the four builds named in my last promise note; none started, each walked first when it begins",
+      "at": 1795028323.492957,
+      "turn": 1390
+    },
+    {
+      "who": "its build, unstarted; the merge repairs and the gate fix come first",
+      "at": 1795030715.410864,
+      "turn": 1396
+    }
+  ]
+}

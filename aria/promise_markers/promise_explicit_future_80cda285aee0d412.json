@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll read its result when it finishes before I touch the fil",
+  "promise_text": "I'll read its result when it finishes before I touch the files",
+  "detected_at_ts": 1796954529.9203303,
+  "detected_at_iso": "2026-12-11T02:02:09Z",
+  "turn_index": 8582
+}

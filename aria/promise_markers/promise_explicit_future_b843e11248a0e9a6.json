@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll push again once the merge is clean",
+  "promise_text": "I'll push again once the merge is clean",
+  "detected_at_ts": 1795862142.4355645,
+  "detected_at_iso": "2026-11-28T10:35:42Z",
+  "turn_index": 2438
+}

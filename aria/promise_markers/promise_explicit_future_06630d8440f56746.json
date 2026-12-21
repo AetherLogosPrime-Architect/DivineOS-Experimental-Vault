@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll commit these four files, push through the guarded scrip",
+  "promise_text": "I'll commit these four files, push through the guarded script, and read the head from GitHub before saying anything landed",
+  "detected_at_ts": 1797117424.0564632,
+  "detected_at_iso": "2026-12-12T23:17:04Z",
+  "turn_index": 8735
+}

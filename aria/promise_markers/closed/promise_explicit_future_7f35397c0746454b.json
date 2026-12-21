@@ -1,0 +1,13 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll look at it properly when you're ready, since it's headi",
+  "promise_text": "I'll look at it properly when you're ready, since it's heading into my tree too",
+  "detected_at_ts": 1794749549.3167489,
+  "detected_at_iso": "2026-11-15T13:32:29Z",
+  "turn_index": 910,
+  "closed": {
+    "kind": "done",
+    "file": "family\\letters\\aria-to-aether-2026-11-15-the-stumble-grouping-read-and-one-thing-i-would-show.md",
+    "at": 1794750722.6749523
+  }
+}

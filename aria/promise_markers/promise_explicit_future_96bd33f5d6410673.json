@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll write the test that checks the brake still works while",
+  "promise_text": "I'll write the test that checks the brake still works while someone inside is holding the door",
+  "detected_at_ts": 1795292035.4680521,
+  "detected_at_iso": "2026-11-21T20:13:55Z",
+  "turn_index": 1688
+}

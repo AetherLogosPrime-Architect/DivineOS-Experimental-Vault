@@ -1,0 +1,13 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "going to read the update's release notes",
+  "promise_text": "going to read the update's release notes",
+  "detected_at_ts": 1794678221.6273937,
+  "detected_at_iso": "2026-11-14T17:43:41Z",
+  "turn_index": 829,
+  "closed": {
+    "kind": "false-alarm",
+    "reason": "Same sentence I already closed as a misread: it is Aether's plan to read the release notes, and the recorder took it again from a later reply that repeated it. Not my promise.",
+    "at": 1794685667.0007882
+  }
+}

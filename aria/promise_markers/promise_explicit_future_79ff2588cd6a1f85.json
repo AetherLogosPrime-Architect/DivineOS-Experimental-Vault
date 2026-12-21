@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll read the squares the same way, looking for text like th",
+  "promise_text": "I'll read the squares the same way, looking for text like that",
+  "detected_at_ts": 1795837412.0568562,
+  "detected_at_iso": "2026-11-28T03:43:32Z",
+  "turn_index": 2357
+}

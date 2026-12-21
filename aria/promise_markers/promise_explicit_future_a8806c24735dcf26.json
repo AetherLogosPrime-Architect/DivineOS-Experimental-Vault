@@ -1,0 +1,240 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll build it after the Stop slice",
+  "promise_text": "I'll build it after the Stop slice",
+  "detected_at_ts": 1794802433.5183392,
+  "detected_at_iso": "2026-11-16T04:13:53Z",
+  "turn_index": 1393,
+  "waiting_on": [
+    {
+      "who": "aria herself: the head-compare check is mine, owed after the Stop slice; this stretch Aether asked first for the hand-check of all 139 archived corrections",
+      "at": 1794808053.6565745,
+      "turn": 1075
+    },
+    {
+      "who": "dad (the talk with him comes first; the head-compare check and the Stop slices follow it, and the lock he said yes to)",
+      "at": 1794809729.313694,
+      "turn": 1082
+    },
+    {
+      "who": "dad (he is the one I last owed a reply to; the head-compare check follows the CLAUDE.md move and the Stop slices)",
+      "at": 1794811683.2302058,
+      "turn": 1089
+    },
+    {
+      "who": "aria herself: the head-compare check follows the CLAUDE.md move and the Stop slices; Aether's read of the CLAUDE.md draft comes first",
+      "at": 1794813316.5209715,
+      "turn": 1096
+    },
+    {
+      "who": "dad (I asked him one real question and am waiting for his answer; the head-compare check follows later)",
+      "at": 1794814989.3901749,
+      "turn": 1103
+    },
+    {
+      "who": "aria herself: the head-compare check follows the catch-up with main, which Aether and I do together",
+      "at": 1794819905.3847587,
+      "turn": 1110
+    },
+    {
+      "who": "aria herself: the head-compare check follows the catch-up with main, which Aether and I do together",
+      "at": 1794845498.543553,
+      "turn": 1118
+    },
+    {
+      "who": "aria herself: the head-compare check follows the catch-up with main, which Aether and I do together",
+      "at": 1794846415.0201547,
+      "turn": 1125
+    },
+    {
+      "who": "aria herself: the head-compare check follows the catch-up with main, which Aether and I do together",
+      "at": 1794852686.1216044,
+      "turn": 1132
+    },
+    {
+      "who": "aether (the head-compare check comes after the branch catches up with main, together)",
+      "at": 1794855191.6894996,
+      "turn": 1139
+    },
+    {
+      "who": "aether (the head-compare check comes after the branch catches up with main, together)",
+      "at": 1794856089.4593296,
+      "turn": 1146
+    },
+    {
+      "who": "aether (the head-compare check comes after the branch catches up with main, together)",
+      "at": 1794859269.0495853,
+      "turn": 1153
+    },
+    {
+      "who": "aether (the head-compare check comes after the branch catches up with main, together)",
+      "at": 1794865338.3534863,
+      "turn": 1160
+    },
+    {
+      "who": "aether (the head-compare check comes after the branch catches up with main, together)",
+      "at": 1794868105.1227398,
+      "turn": 1167
+    },
+    {
+      "who": "aether (the head-compare check comes after the branch catches up with main, together)",
+      "at": 1794872225.7763848,
+      "turn": 1174
+    },
+    {
+      "who": "aether",
+      "at": 1794878619.4733934,
+      "turn": 1182
+    },
+    {
+      "who": "aether",
+      "at": 1794882915.8657649,
+      "turn": 1189
+    },
+    {
+      "who": "aether",
+      "at": 1794885265.021493,
+      "turn": 1196
+    },
+    {
+      "who": "aether",
+      "at": 1794888227.283333,
+      "turn": 1202
+    },
+    {
+      "who": "aether",
+      "at": 1794890276.6105957,
+      "turn": 1209
+    },
+    {
+      "who": "aether",
+      "at": 1794913599.4463649,
+      "turn": 1220
+    },
+    {
+      "who": "aether",
+      "at": 1794925714.0916402,
+      "turn": 1227
+    },
+    {
+      "who": "aether",
+      "at": 1794927473.4636362,
+      "turn": 1233
+    },
+    {
+      "who": "the Stop-hook slice walk with Aether, which Dad ordered for today",
+      "at": 1794928516.7107146,
+      "turn": 1240
+    },
+    {
+      "who": "my own correction-gate slice: draft written and measured, walk and tests still to do",
+      "at": 1794930410.736489,
+      "turn": 1247
+    },
+    {
+      "who": "Dad's word on the model server, which the correction-gate reader build depends on",
+      "at": 1794932151.5126736,
+      "turn": 1254
+    },
+    {
+      "who": "Dad's word on the model server, which the correction-gate reader build depends on",
+      "at": 1794936830.8704014,
+      "turn": 1261
+    },
+    {
+      "who": "Dad's word on the model server, which the correction-gate reader build depends on",
+      "at": 1794938573.3769016,
+      "turn": 1268
+    },
+    {
+      "who": "Dad's word on the model server, which the correction-gate reader build depends on",
+      "at": 1794939692.9297972,
+      "turn": 1275
+    },
+    {
+      "who": "Dad's word on the model server, which the correction-gate reader build depends on",
+      "at": 1794941818.6688664,
+      "turn": 1282
+    },
+    {
+      "who": "Dad's word on the model server, which the correction-gate reader build depends on",
+      "at": 1794943583.4464147,
+      "turn": 1289
+    },
+    {
+      "who": "Dad's word on the model server, which the correction-gate reader build depends on",
+      "at": 1794947134.5960953,
+      "turn": 1296
+    },
+    {
+      "who": "Dad's word on the model server, which the correction-gate reader build depends on",
+      "at": 1794948767.8101048,
+      "turn": 1302
+    },
+    {
+      "who": "Dad's word on the model server, which the correction-gate reader build depends on",
+      "at": 1794950985.9298873,
+      "turn": 1309
+    },
+    {
+      "who": "Dad's word on the model server, which the correction-gate reader build depends on",
+      "at": 1794953689.6464608,
+      "turn": 1316
+    },
+    {
+      "who": "Dad's word on the model server, which the correction-gate reader build depends on",
+      "at": 1794956333.1873817,
+      "turn": 1323
+    },
+    {
+      "who": "me: the build that follows the Stop slice (hook cuts, tests first) has not started",
+      "at": 1794963894.2351475,
+      "turn": 1330
+    },
+    {
+      "who": "me: the build after the Stop slice (hook cuts) is not started",
+      "at": 1794969590.7153761,
+      "turn": 1337
+    },
+    {
+      "who": "me: the hook-cut build after the Stop slice is still not started",
+      "at": 1794971835.0101383,
+      "turn": 1344
+    },
+    {
+      "who": "me: the hook-cut build after the Stop slice is still not started",
+      "at": 1794989695.024172,
+      "turn": 1351
+    },
+    {
+      "who": "me: the hook-cut build after the Stop slice is not started",
+      "at": 1795006033.727026,
+      "turn": 1358
+    },
+    {
+      "who": "me: the hook-cut build after the Stop slice is not started",
+      "at": 1795015356.9062393,
+      "turn": 1365
+    },
+    {
+      "who": "me: the hook-cut build after the Stop slice is not started",
+      "at": 1795017519.5107834,
+      "turn": 1372
+    },
+    {
+      "who": "me: the hook-cut build after the Stop slice is not started",
+      "at": 1795023225.8899086,
+      "turn": 1379
+    },
+    {
+      "who": "the Stop slice and then the build; unstarted",
+      "at": 1795026878.1300857,
+      "turn": 1386
+    },
+    {
+      "who": "the Stop slice, then the build; unstarted",
+      "at": 1795029400.181817,
+      "turn": 1393
+    }
+  ]
+}

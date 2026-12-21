@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll read the new head from GitHub when it finishes, then as",
+  "promise_text": "I'll read the new head from GitHub when it finishes, then ask Aletheia to re-read it",
+  "detected_at_ts": 1796937241.0740004,
+  "detected_at_iso": "2026-12-10T21:14:01Z",
+  "turn_index": 8550
+}

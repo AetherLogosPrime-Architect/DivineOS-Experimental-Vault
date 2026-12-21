@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll build that next, and I'll wait for your word before I r",
+  "promise_text": "I'll build that next, and I'll wait for your word before I run the last step, since that one commits and publishes",
+  "detected_at_ts": 1796761315.770366,
+  "detected_at_iso": "2026-12-08T20:21:55Z",
+  "turn_index": 8327
+}

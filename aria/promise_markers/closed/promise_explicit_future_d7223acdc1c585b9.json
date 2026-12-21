@@ -1,0 +1,25 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll check in again when one is finished",
+  "promise_text": "I'll check in again when one is finished",
+  "detected_at_ts": 1794951569.7771797,
+  "detected_at_iso": "2026-11-17T21:39:29Z",
+  "turn_index": 1324,
+  "waiting_on": [
+    {
+      "who": "my own next finished piece: I come up to Dad at its end, a standing way of working and not a task that ends",
+      "at": 1794954003.0451667,
+      "turn": 1317
+    },
+    {
+      "who": "my own next finished piece: I come up to Dad at its end, a standing way of working and not a task that ends",
+      "at": 1794956461.3081007,
+      "turn": 1324
+    }
+  ],
+  "closed": {
+    "kind": "false-alarm",
+    "reason": "a promise to check in with Dad as work pieces finish; I have been coming up for air at the end of each slice, and this is not a separate task",
+    "at": 1794965082.1278198
+  }
+}

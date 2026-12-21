@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll read GitHub's copy of the branch before I say it landed",
+  "promise_text": "I'll read GitHub's copy of the branch before I say it landed",
+  "detected_at_ts": 1796773283.7236478,
+  "detected_at_iso": "2026-12-08T23:41:23Z",
+  "turn_index": 8340
+}

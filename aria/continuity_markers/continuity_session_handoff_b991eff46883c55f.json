@@ -1,0 +1,8 @@
+{
+  "shape": "session_handoff",
+  "trigger_phrase": "the next session",
+  "context_slice": "memory note so the correction survives the next session.\n\n## SUMMARY\n\nImagine I'd been told thr",
+  "suggested_rewrite": "when I resume (after compaction)",
+  "detected_at_ts": 1795930256.9385536,
+  "detected_at_iso": "2026-11-29T05:30:56Z"
+}

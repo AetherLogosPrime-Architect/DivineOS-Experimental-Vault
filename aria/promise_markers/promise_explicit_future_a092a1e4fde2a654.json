@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll read it next, once this reply is done, since the doorbe",
+  "promise_text": "I'll read it next, once this reply is done, since the doorbell has already been re-armed",
+  "detected_at_ts": 1796757690.3938785,
+  "detected_at_iso": "2026-12-08T19:21:30Z",
+  "turn_index": 8308
+}

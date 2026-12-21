@@ -1,0 +1,13 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll look at why",
+  "promise_text": "I'll look at why",
+  "detected_at_ts": 1794682665.612025,
+  "detected_at_iso": "2026-11-14T18:57:45Z",
+  "turn_index": 833,
+  "closed": {
+    "kind": "false-alarm",
+    "reason": "A conditional I wrote before the echo arrived: I would look at why only if it did not show up. It did show up in my context, so the condition never happened and there is nothing to look at.",
+    "at": 1794688058.4115198
+  }
+}

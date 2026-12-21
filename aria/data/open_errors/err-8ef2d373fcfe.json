@@ -1,0 +1,14 @@
+{
+  "error_id": "err-8ef2d373fcfe",
+  "source": "other",
+  "summary": "Two small defects found at the end of the day: walk credit accepts a lens with no finding applied, and the secret redactor flags a harmless filename",
+  "context": "(1) Aether 2026-11-12 letter 429: in a walk, 'divineos walk credit' let him credit Hoare before any finding was applied to that lens; credit does not check a finding exists (core/council_walk.py credit_seat). (2) 'divineos rest done kin --wrote family/letters/...task-in-it-after-the-long-day.md' printed 'SECRET REDACTED ... openai-api-key': the letters name contains 'task-in-it-after-the-long-day', and the substring 'sk-in-it-after-the-long-day' matches an sk- key pattern. Both are small and found by looking; neither was disregarded.",
+  "root_cause_investigation_hint": "core/council_walk.py credit_seat; the secret redactor's openai-api-key pattern (core/secret_redactor.py): require a minimum length and no hyphen-word shape, with a test that a hyphenated filename passes",
+  "filed_at": 1794546430.4353554,
+  "state": "deferred",
+  "closure_evidence": null,
+  "closed_at": null,
+  "deferred_by": "aria",
+  "deferred_reason": "Two small defects found at day end, neither touches tonight's Smallville work; deferred so the session Dad asked for can start, both stay owed.",
+  "deferred_at": 1794640875.7181325
+}

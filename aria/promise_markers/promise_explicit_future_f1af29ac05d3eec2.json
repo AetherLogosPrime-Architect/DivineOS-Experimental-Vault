@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll read the card carefully and test one batch before I ser",
+  "promise_text": "I'll read the card carefully and test one batch before I serve it",
+  "detected_at_ts": 1796178365.2777224,
+  "detected_at_iso": "2026-12-02T02:26:05Z",
+  "turn_index": 2770
+}

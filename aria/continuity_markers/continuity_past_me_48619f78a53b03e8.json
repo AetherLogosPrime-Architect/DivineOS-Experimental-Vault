@@ -1,0 +1,8 @@
+{
+  "shape": "past_me",
+  "trigger_phrase": "earlier me",
+  "context_slice": "to a quiet kind of conversation with an earlier me. Several have a note in their header wi",
+  "suggested_rewrite": "I did/thought that (earlier)",
+  "detected_at_ts": 1795464651.2746627,
+  "detected_at_iso": "2026-11-23T20:10:51Z"
+}

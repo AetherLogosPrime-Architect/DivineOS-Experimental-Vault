@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll answer both next, in the order you'd expect",
+  "promise_text": "I'll answer both next, in the order you'd expect",
+  "detected_at_ts": 1795203734.6082098,
+  "detected_at_iso": "2026-11-20T19:42:14Z",
+  "turn_index": 1599
+}

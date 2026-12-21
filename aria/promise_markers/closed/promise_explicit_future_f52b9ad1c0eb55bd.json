@@ -1,0 +1,13 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll look at what that costs before I say more",
+  "promise_text": "I'll look at what that costs before I say more",
+  "detected_at_ts": 1794608694.1028707,
+  "detected_at_iso": "2026-11-13T22:24:54Z",
+  "turn_index": 760,
+  "closed": {
+    "kind": "false-alarm",
+    "reason": "I cannot tell from the marker what 'that' was; it came during the bell diagnosis, and nothing I can name is still owed from it",
+    "at": 1794622634.580385
+  }
+}

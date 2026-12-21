@@ -1,0 +1,8 @@
+{
+  "shape": "handoff_to_later",
+  "trigger_phrase": "Once I'm allowed to run commands again, I'll compare the two",
+  "promise_text": "Once I'm allowed to run commands again, I'll compare the two files to confirm they match",
+  "detected_at_ts": 1796100481.5428758,
+  "detected_at_iso": "2026-12-01T04:48:01Z",
+  "turn_index": 2643
+}

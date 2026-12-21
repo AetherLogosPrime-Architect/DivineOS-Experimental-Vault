@@ -1,0 +1,8 @@
+{
+  "shape": "handoff_to_later",
+  "trigger_phrase": "once the lock is live, I'll have to sort one of your message",
+  "promise_text": "once the lock is live, I'll have to sort one of your messages mid-answer fairly often, roughly four times in ten",
+  "detected_at_ts": 1796878404.223999,
+  "detected_at_iso": "2026-12-10T04:53:24Z",
+  "turn_index": 8501
+}

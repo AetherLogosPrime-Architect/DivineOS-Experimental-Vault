@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll build my own as the default (installed from my tree, fi",
+  "promise_text": "I'll build my own as the default (installed from my tree, first on my path) and stop using the shared one",
+  "detected_at_ts": 1795059814.4968858,
+  "detected_at_iso": "2026-11-19T03:43:34Z",
+  "turn_index": 1464
+}

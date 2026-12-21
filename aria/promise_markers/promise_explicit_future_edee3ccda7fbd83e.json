@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll push when the commit lands",
+  "promise_text": "I'll push when the commit lands",
+  "detected_at_ts": 1797045668.1075552,
+  "detected_at_iso": "2026-12-12T03:21:08Z",
+  "turn_index": 8677
+}

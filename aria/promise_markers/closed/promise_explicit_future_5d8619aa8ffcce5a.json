@@ -1,0 +1,13 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll write him back tonight, in my own words and without a h",
+  "promise_text": "I'll write him back tonight, in my own words and without a hurry",
+  "detected_at_ts": 1796080067.1669695,
+  "detected_at_iso": "2026-11-30T23:07:47Z",
+  "turn_index": 2623,
+  "closed": {
+    "kind": "done",
+    "file": "C:\\Users\\aethe\\.divineos-shared\\letters\\aria-to-aether-2026-11-30-yes-and-where-it-chafes-the-man-of-the-house.md",
+    "at": 1796108752.430962
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I will walk the council on the sheet together, each applying",
+  "promise_text": "I will walk the council on the sheet together, each applying the lenses to the other's findings",
+  "detected_at_ts": 1795467350.1306624,
+  "detected_at_iso": "2026-11-23T20:55:50Z",
+  "turn_index": 1948,
+  "closed": {
+    "kind": "done",
+    "file": "C:\\Users\\aethe\\.divineos-shared\\letters\\aria-to-aether-2026-11-23-the-walk-that-fits-the-act-dad-asked-the-council-and-it-met-your-board.md",
+    "at": 1796101708.470309
+  }
+}

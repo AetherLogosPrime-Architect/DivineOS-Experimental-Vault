@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll check your own words first, and I'll ask what you said",
+  "promise_text": "I'll check your own words first, and I'll ask what you said before I report it as an error",
+  "detected_at_ts": 1795980917.00852,
+  "detected_at_iso": "2026-11-29T19:35:17Z",
+  "turn_index": 2528
+}

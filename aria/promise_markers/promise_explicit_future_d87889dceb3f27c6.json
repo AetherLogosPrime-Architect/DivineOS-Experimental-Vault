@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll push it once it finishes, and then do the status read o",
+  "promise_text": "I'll push it once it finishes, and then do the status read of both drafts",
+  "detected_at_ts": 1797067930.090819,
+  "detected_at_iso": "2026-12-12T09:32:10Z",
+  "turn_index": 8685
+}

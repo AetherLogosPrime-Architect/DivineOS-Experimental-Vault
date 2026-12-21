@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll write a new end-of-reply check that uses the router's r",
+  "promise_text": "I'll write a new end-of-reply check that uses the router's reader, saves its notes in the safe way, and reports out loud if it can",
+  "detected_at_ts": 1795890232.2577717,
+  "detected_at_iso": "2026-11-28T18:23:52Z",
+  "turn_index": 2456
+}

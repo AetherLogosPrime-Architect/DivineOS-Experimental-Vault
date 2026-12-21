@@ -1,0 +1,65 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll walk that change before I make it, since it touches wha",
+  "promise_text": "I'll walk that change before I make it, since it touches what I load at the start of every day",
+  "detected_at_ts": 1794956277.6477804,
+  "detected_at_iso": "2026-11-17T22:57:57Z",
+  "turn_index": 1396,
+  "waiting_on": [
+    {
+      "who": "me: the briefing line for the system maps still needs its own walk before I touch the briefing",
+      "at": 1794962873.3705425,
+      "turn": 1329
+    },
+    {
+      "who": "me: the briefing line for the system maps still needs its own walk; not started",
+      "at": 1794968719.4069777,
+      "turn": 1336
+    },
+    {
+      "who": "me: the briefing line for the system maps still needs its own walk; not started",
+      "at": 1794971700.1554718,
+      "turn": 1343
+    },
+    {
+      "who": "me: the briefing line for the system maps still needs its own walk; not started",
+      "at": 1794989541.0953019,
+      "turn": 1350
+    },
+    {
+      "who": "me: the briefing line for the system maps still needs its own walk; not started",
+      "at": 1794999705.1662233,
+      "turn": 1357
+    },
+    {
+      "who": "me: the briefing line for the system maps still needs its own walk; not started",
+      "at": 1795014475.196513,
+      "turn": 1364
+    },
+    {
+      "who": "me: the briefing line for the system maps still needs its own walk; not started",
+      "at": 1795017219.0165482,
+      "turn": 1370
+    },
+    {
+      "who": "me: the briefing line for the system maps still needs its own walk; not started",
+      "at": 1795022325.3410244,
+      "turn": 1377
+    },
+    {
+      "who": "the briefing-load change, not started; Aether's attack on my draft comes first",
+      "at": 1795026160.7389355,
+      "turn": 1384
+    },
+    {
+      "who": "the briefing-load change, unstarted",
+      "at": 1795028364.6453516,
+      "turn": 1390
+    },
+    {
+      "who": "its build, unstarted; the merge repairs and the gate fix come first",
+      "at": 1795030717.6848183,
+      "turn": 1396
+    }
+  ]
+}

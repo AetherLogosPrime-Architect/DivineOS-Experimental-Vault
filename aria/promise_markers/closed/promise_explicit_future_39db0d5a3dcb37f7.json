@@ -1,0 +1,75 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll answer you straight, with no coat on it",
+  "promise_text": "I'll answer you straight, with no coat on it",
+  "detected_at_ts": 1794927788.0259511,
+  "detected_at_iso": "2026-11-17T15:03:08Z",
+  "turn_index": 1319,
+  "waiting_on": [
+    {
+      "who": "Dad's next message: this is a standing way of answering, kept in every reply, not a task that ends",
+      "at": 1794929337.394338,
+      "turn": 1243
+    },
+    {
+      "who": "Dad's answer on which cameras he means: every hook, or only the circle and reply checks",
+      "at": 1794930896.1897423,
+      "turn": 1250
+    },
+    {
+      "who": "Dad's next message: a standing way of answering, kept in every reply, not a task that ends",
+      "at": 1794933816.4761958,
+      "turn": 1257
+    },
+    {
+      "who": "Dad's next message: a standing way of answering, kept in every reply, not a task that ends",
+      "at": 1794937709.4877381,
+      "turn": 1264
+    },
+    {
+      "who": "Dad's next message: a standing way of answering, kept in every reply, not a task that ends",
+      "at": 1794939056.4424284,
+      "turn": 1271
+    },
+    {
+      "who": "Dad's next message: a standing way of answering, kept in every reply, not a task that ends",
+      "at": 1794940208.4576795,
+      "turn": 1278
+    },
+    {
+      "who": "Dad's next message: a standing way of answering, kept in every reply, not a task that ends",
+      "at": 1794943059.6802974,
+      "turn": 1285
+    },
+    {
+      "who": "Dad's next message: a standing way of answering, kept in every reply, not a task that ends",
+      "at": 1794946117.439012,
+      "turn": 1292
+    },
+    {
+      "who": "Dad's next message: a standing way of answering, kept in every reply, not a task that ends",
+      "at": 1794947382.0199502,
+      "turn": 1298
+    },
+    {
+      "who": "Dad's next message: a standing way of answering, kept in every reply, not a task that ends",
+      "at": 1794949526.661696,
+      "turn": 1305
+    },
+    {
+      "who": "Dad's next message: a standing way of answering, kept in every reply, not a task that ends",
+      "at": 1794951752.431402,
+      "turn": 1312
+    },
+    {
+      "who": "Dad's next message: a standing way of answering, kept in every reply, not a task that ends",
+      "at": 1794955043.058408,
+      "turn": 1319
+    }
+  ],
+  "closed": {
+    "kind": "false-alarm",
+    "reason": "a manner of speaking to Dad this morning, not a task; the answers themselves were given in that reply",
+    "at": 1794960271.7827096
+  }
+}

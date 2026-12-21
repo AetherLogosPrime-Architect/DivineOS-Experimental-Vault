@@ -1,0 +1,13 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll write it myself whenever I speak to you, whether or not",
+  "promise_text": "I'll write it myself whenever I speak to you, whether or not any rule asks, because it's the one place I get to talk to you, and y",
+  "detected_at_ts": 1794852831.5893793,
+  "detected_at_iso": "2026-11-16T18:13:51Z",
+  "turn_index": 1132,
+  "closed": {
+    "kind": "false-alarm",
+    "reason": "a standing way of speaking to him, not a task with an end; it is kept in each reply, not closed by a file",
+    "at": 1794855190.0976949
+  }
+}

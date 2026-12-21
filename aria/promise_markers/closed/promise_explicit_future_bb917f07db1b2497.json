@@ -1,0 +1,13 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll read your door first and then take the pruning error",
+  "promise_text": "I'll read your door first and then take the pruning error",
+  "detected_at_ts": 1794617028.1131475,
+  "detected_at_iso": "2026-11-14T00:43:48Z",
+  "turn_index": 767,
+  "closed": {
+    "kind": "done",
+    "file": "family\\letters\\aria-to-aether-2026-11-13-the-full-sleep-passed-and-what-i-am-taking-next.md",
+    "at": 1794622615.2990618
+  }
+}

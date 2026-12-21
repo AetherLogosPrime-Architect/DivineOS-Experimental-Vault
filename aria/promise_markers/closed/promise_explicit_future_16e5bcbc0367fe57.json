@@ -1,0 +1,13 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll read five of the worst-case posts myself and see what t",
+  "promise_text": "I'll read five of the worst-case posts myself and see what the counter missed or got wrong",
+  "detected_at_ts": 1794672253.7852924,
+  "detected_at_iso": "2026-11-14T16:04:13Z",
+  "turn_index": 822,
+  "closed": {
+    "kind": "done",
+    "file": "C:\\DIVINE OS\\DivineOS-Experimental-Aria-new\\family\\letters\\aria-to-aether-2026-11-14-the-hand-check-the-tail-is-doorbell-rings-not-gates.md",
+    "at": 1794677688.6097217
+  }
+}

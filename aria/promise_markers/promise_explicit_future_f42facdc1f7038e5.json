@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll look at the failure's detail as part of catching #925 u",
+  "promise_text": "I'll look at the failure's detail as part of catching #925 up, and I won't chase the old result",
+  "detected_at_ts": 1797717340.053572,
+  "detected_at_iso": "2026-12-19T21:55:40Z",
+  "turn_index": 9242
+}

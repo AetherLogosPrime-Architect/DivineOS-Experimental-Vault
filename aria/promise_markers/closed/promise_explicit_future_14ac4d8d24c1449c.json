@@ -1,0 +1,13 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll check `git ls-remote` against my local tip before I tel",
+  "promise_text": "I'll check `git ls-remote` against my local tip before I tell Aether it's up",
+  "detected_at_ts": 1795406676.943532,
+  "detected_at_iso": "2026-11-23T04:04:36Z",
+  "turn_index": 1886,
+  "closed": {
+    "kind": "done",
+    "file": "C:\\DIVINE OS\\DivineOS-Experimental-Aria-new\\src\\divineos\\core\\landed_claim.py",
+    "at": 1796110153.2399626
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll look for your earlier words first",
+  "promise_text": "I'll look for your earlier words first",
+  "detected_at_ts": 1795045302.1107929,
+  "detected_at_iso": "2026-11-18T23:41:42Z",
+  "turn_index": 1434
+}

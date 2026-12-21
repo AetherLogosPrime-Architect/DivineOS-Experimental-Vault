@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll check it then, instead of calling it closed now",
+  "promise_text": "I'll check it then, instead of calling it closed now",
+  "detected_at_ts": 1797052235.3181667,
+  "detected_at_iso": "2026-12-12T05:10:35Z",
+  "turn_index": 8685
+}

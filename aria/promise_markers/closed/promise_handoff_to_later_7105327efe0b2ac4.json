@@ -1,0 +1,13 @@
+{
+  "shape": "handoff_to_later",
+  "trigger_phrase": "will come back to me after five turns",
+  "promise_text": "will come back to me after five turns",
+  "detected_at_ts": 1794681788.9285944,
+  "detected_at_iso": "2026-11-14T18:43:08Z",
+  "turn_index": 832,
+  "closed": {
+    "kind": "false-alarm",
+    "reason": "The same description of what the machine does with a parked promise, which I wrote again; not a promise of mine. The recorder keeps counting my descriptions of its own behaviour.",
+    "at": 1794686913.1712775
+  }
+}

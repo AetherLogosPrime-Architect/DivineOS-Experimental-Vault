@@ -1,0 +1,25 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll commit them when you want me to",
+  "promise_text": "I'll commit them when you want me to",
+  "detected_at_ts": 1794796993.4431634,
+  "detected_at_iso": "2026-11-16T02:43:13Z",
+  "turn_index": 1071,
+  "waiting_on": [
+    {
+      "who": "dad (committing is his word to give; letters and drafts sit uncommitted until he says)",
+      "at": 1794799513.1058445,
+      "turn": 1064
+    },
+    {
+      "who": "dad (committing is his word to give; tonight's letters, drafts, the lock module, tests and script sit uncommitted until he says)",
+      "at": 1794805355.4701083,
+      "turn": 1071
+    }
+  ],
+  "closed": {
+    "kind": "false-alarm",
+    "reason": "the condition 'when you want me to' was withdrawn by Dad himself: he said I never need his permission to commit; I committed afe754c16 and the letters",
+    "at": 1794808940.0519564
+  }
+}

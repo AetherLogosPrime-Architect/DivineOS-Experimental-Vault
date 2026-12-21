@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll check each one with `linkage why`",
+  "promise_text": "I'll check each one with `linkage why`",
+  "detected_at_ts": 1795054585.1453235,
+  "detected_at_iso": "2026-11-19T02:16:25Z",
+  "turn_index": 1452
+}

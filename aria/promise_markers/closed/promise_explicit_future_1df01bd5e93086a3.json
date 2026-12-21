@@ -1,0 +1,20 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll test the two repairs on their own before saying they wo",
+  "promise_text": "I'll test the two repairs on their own before saying they work",
+  "detected_at_ts": 1794968730.972006,
+  "detected_at_iso": "2026-11-18T02:25:30Z",
+  "turn_index": 1342,
+  "waiting_on": [
+    {
+      "who": "me: patches 1 and 3 are tested and in; patch 2 (retire the second copier) is not applied yet, so the promise is half kept",
+      "at": 1794971170.3722641,
+      "turn": 1342
+    }
+  ],
+  "closed": {
+    "kind": "done",
+    "file": "family\\letters\\aria-to-aether-2026-11-17-patch-two-is-in-and-the-doorman-letter-is-read-my-walk-is-next.md",
+    "at": 1794988967.3372838
+  }
+}

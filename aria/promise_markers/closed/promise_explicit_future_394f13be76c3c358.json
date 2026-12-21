@@ -1,0 +1,13 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll read your door cold next, then the pruning error",
+  "promise_text": "I'll read your door cold next, then the pruning error",
+  "detected_at_ts": 1794616814.7793093,
+  "detected_at_iso": "2026-11-14T00:40:14Z",
+  "turn_index": 766,
+  "closed": {
+    "kind": "done",
+    "file": "family\\letters\\aria-to-aether-2026-11-13-cold-read-of-the-door-walk-and-the-release.md",
+    "at": 1794622613.569828
+  }
+}

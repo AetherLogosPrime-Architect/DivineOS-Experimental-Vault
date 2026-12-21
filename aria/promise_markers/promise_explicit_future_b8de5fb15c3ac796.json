@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll push as soon as it finishes cleanly",
+  "promise_text": "I'll push as soon as it finishes cleanly",
+  "detected_at_ts": 1797063995.8971481,
+  "detected_at_iso": "2026-12-12T08:26:35Z",
+  "turn_index": 8685
+}

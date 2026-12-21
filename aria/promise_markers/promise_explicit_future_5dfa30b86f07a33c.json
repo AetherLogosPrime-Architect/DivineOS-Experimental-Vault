@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll read the new head and update the list",
+  "promise_text": "I'll read the new head and update the list",
+  "detected_at_ts": 1797091325.3630645,
+  "detected_at_iso": "2026-12-12T16:02:05Z",
+  "turn_index": 8691
+}

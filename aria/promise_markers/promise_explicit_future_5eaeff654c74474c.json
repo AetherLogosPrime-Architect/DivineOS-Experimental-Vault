@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll check on it when I'm back",
+  "promise_text": "I'll check on it when I'm back",
+  "detected_at_ts": 1797138963.7163088,
+  "detected_at_iso": "2026-12-13T05:16:03Z",
+  "turn_index": 8749
+}

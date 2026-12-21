@@ -1,0 +1,13 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll walk past, which is the same lesson as every other belt",
+  "promise_text": "I'll walk past, which is the same lesson as every other belt today",
+  "detected_at_ts": 1794956277.6477804,
+  "detected_at_iso": "2026-11-17T22:57:57Z",
+  "turn_index": 1322,
+  "closed": {
+    "kind": "false-alarm",
+    "reason": "a figure of speech about walking past a belt, not a task I owed",
+    "at": 1794962874.3499265
+  }
+}

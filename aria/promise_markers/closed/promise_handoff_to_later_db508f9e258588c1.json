@@ -1,0 +1,13 @@
+{
+  "shape": "handoff_to_later",
+  "trigger_phrase": "Once his downloads finish, I'll use what's already on your m",
+  "promise_text": "Once his downloads finish, I'll use what's already on your machine and not pull anything again",
+  "detected_at_ts": 1794719144.1791706,
+  "detected_at_iso": "2026-11-15T05:05:44Z",
+  "turn_index": 889,
+  "closed": {
+    "kind": "done",
+    "file": "C:\\Users\\aethe\\.divineos-shared\\workbench\\aria_bot_long_run_20_moments_4_models_2026-11-14.txt",
+    "at": 1794729951.4202733
+  }
+}

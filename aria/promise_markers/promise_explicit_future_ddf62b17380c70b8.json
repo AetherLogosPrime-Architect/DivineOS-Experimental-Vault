@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll build it as one stack, with the shared function first,",
+  "promise_text": "I'll build it as one stack, with the shared function first, then the 21 and the 3, then a test that fails whenever a source file t",
+  "detected_at_ts": 1795468348.0324967,
+  "detected_at_iso": "2026-11-23T21:12:28Z",
+  "turn_index": 1949
+}

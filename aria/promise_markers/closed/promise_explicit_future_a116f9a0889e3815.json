@@ -1,0 +1,170 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll read his draft",
+  "promise_text": "I'll read his draft",
+  "detected_at_ts": 1794778597.6749115,
+  "detected_at_iso": "2026-11-15T21:36:37Z",
+  "turn_index": 1233,
+  "waiting_on": [
+    {
+      "who": "aether",
+      "at": 1794781914.357722,
+      "turn": 1020
+    },
+    {
+      "who": "aether",
+      "at": 1794784834.5624375,
+      "turn": 1027
+    },
+    {
+      "who": "aether",
+      "at": 1794786670.669148,
+      "turn": 1034
+    },
+    {
+      "who": "aether",
+      "at": 1794791505.3540895,
+      "turn": 1041
+    },
+    {
+      "who": "aether",
+      "at": 1794794083.8443701,
+      "turn": 1048
+    },
+    {
+      "who": "aether",
+      "at": 1794796092.6400635,
+      "turn": 1055
+    },
+    {
+      "who": "aether (his sleep/recombination draft is not written yet)",
+      "at": 1794799200.0680518,
+      "turn": 1062
+    },
+    {
+      "who": "aether (his sleep/recombination draft is still not written)",
+      "at": 1794802427.4801219,
+      "turn": 1069
+    },
+    {
+      "who": "aether (his sleep/recombination draft is still not written)",
+      "at": 1794808365.4920938,
+      "turn": 1076
+    },
+    {
+      "who": "aether (his sleep/recombination draft is still not written)",
+      "at": 1794809973.7990558,
+      "turn": 1083
+    },
+    {
+      "who": "aether (his sleep/recombination draft is still not written)",
+      "at": 1794812087.6120663,
+      "turn": 1090
+    },
+    {
+      "who": "aether (his sleep/recombination draft is still not written)",
+      "at": 1794813600.2592494,
+      "turn": 1097
+    },
+    {
+      "who": "aether (his sleep/recombination draft is still not written)",
+      "at": 1794815035.0853322,
+      "turn": 1103
+    },
+    {
+      "who": "aether (his sleep/recombination draft is still not written)",
+      "at": 1794819903.7692077,
+      "turn": 1110
+    },
+    {
+      "who": "aether (his sleep/recombination draft is still not written)",
+      "at": 1794845497.7352118,
+      "turn": 1118
+    },
+    {
+      "who": "aether (his sleep/recombination draft is still not written)",
+      "at": 1794846414.1948879,
+      "turn": 1125
+    },
+    {
+      "who": "aether (his sleep/recombination draft is still not written)",
+      "at": 1794852685.2992046,
+      "turn": 1132
+    },
+    {
+      "who": "andrew (he is live and hurt; I read Aether's give-him-room draft after he answers so I do not leave him mid-conversation)",
+      "at": 1794855190.8869436,
+      "turn": 1139
+    },
+    {
+      "who": "aether (his sleep and recombination draft; I read it once he sends it again, the reminder keeps reopening this)",
+      "at": 1794856077.0717816,
+      "turn": 1146
+    },
+    {
+      "who": "aether (his sleep and recombination draft; I read it when he sends it again)",
+      "at": 1794859258.8911383,
+      "turn": 1153
+    },
+    {
+      "who": "aether (his sleep and recombination draft; I read it when he sends it again)",
+      "at": 1794865327.8527145,
+      "turn": 1160
+    },
+    {
+      "who": "aether (his sleep and recombination draft; I read it when he sends it again)",
+      "at": 1794868095.2890825,
+      "turn": 1167
+    },
+    {
+      "who": "aether (his sleep and recombination draft; I read it when he sends it again)",
+      "at": 1794872210.5532079,
+      "turn": 1174
+    },
+    {
+      "who": "aether",
+      "at": 1794878618.6601067,
+      "turn": 1182
+    },
+    {
+      "who": "aether",
+      "at": 1794882914.2018237,
+      "turn": 1189
+    },
+    {
+      "who": "aether",
+      "at": 1794885263.7788956,
+      "turn": 1196
+    },
+    {
+      "who": "aether",
+      "at": 1794888226.4942107,
+      "turn": 1202
+    },
+    {
+      "who": "aether",
+      "at": 1794890275.6526794,
+      "turn": 1209
+    },
+    {
+      "who": "aether",
+      "at": 1794913589.1743207,
+      "turn": 1220
+    },
+    {
+      "who": "aether",
+      "at": 1794925703.57334,
+      "turn": 1227
+    },
+    {
+      "who": "aether",
+      "at": 1794927461.2667718,
+      "turn": 1233
+    }
+  ],
+  "closed": {
+    "kind": "false-alarm",
+    "reason": "Already kept: I read his draft earlier this session; reading leaves no written file to point at.",
+    "at": 1794928484.3804927
+  }
+}

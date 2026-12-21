@@ -1,0 +1,8 @@
+{
+  "shape": "handoff_to_later",
+  "trigger_phrase": "Once it finishes I'll send Aether the letter that was blocke",
+  "promise_text": "Once it finishes I'll send Aether the letter that was blocked; it's written and just waiting",
+  "detected_at_ts": 1797596785.611741,
+  "detected_at_iso": "2026-12-18T12:26:25Z",
+  "turn_index": 9123
+}

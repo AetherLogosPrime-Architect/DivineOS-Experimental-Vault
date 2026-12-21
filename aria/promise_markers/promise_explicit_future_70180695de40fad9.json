@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll read the right record this morning",
+  "promise_text": "I'll read the right record this morning",
+  "detected_at_ts": 1796562481.8475525,
+  "detected_at_iso": "2026-12-06T13:08:01Z",
+  "turn_index": 8138
+}

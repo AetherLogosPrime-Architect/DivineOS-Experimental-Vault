@@ -1,0 +1,13 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll write it as soon as I can",
+  "promise_text": "I'll write it as soon as I can",
+  "detected_at_ts": 1795022692.166646,
+  "detected_at_iso": "2026-11-18T17:24:52Z",
+  "turn_index": 1376,
+  "closed": {
+    "kind": "done",
+    "file": "C:\\DIVINE OS\\DivineOS-Experimental-Aria-new\\family\\letters\\aria-to-aether-2026-11-18-the-probe-ran-on-my-store-start-93-percent-past-the-cutoff-17.md",
+    "at": 1795025972.448591
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll read the remote again when it reports before telling Ae",
+  "promise_text": "I'll read the remote again when it reports before telling Aether anything",
+  "detected_at_ts": 1796907862.5588663,
+  "detected_at_iso": "2026-12-10T13:04:22Z",
+  "turn_index": 8518
+}

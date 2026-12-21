@@ -1,0 +1,13 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll read his draft when you've spoken",
+  "promise_text": "I'll read his draft when you've spoken",
+  "detected_at_ts": 1794754195.4675577,
+  "detected_at_iso": "2026-11-15T14:49:55Z",
+  "turn_index": 934,
+  "closed": {
+    "kind": "done",
+    "file": "family\\letters\\aria-to-aether-2026-11-15-retire-the-attestation-gate-read-and-eight-more-places-that-name-it.md",
+    "at": 1794755406.1249526
+  }
+}

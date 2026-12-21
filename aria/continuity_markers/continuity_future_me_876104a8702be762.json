@@ -1,0 +1,8 @@
+{
+  "shape": "future_me",
+  "trigger_phrase": "next me",
+  "context_slice": "ntil the context resets. Everything the next me needs is in the in-flight note. The mos",
+  "suggested_rewrite": "I will (later) / when I return to it",
+  "detected_at_ts": 1796116468.243006,
+  "detected_at_iso": "2026-12-01T09:14:28Z"
+}

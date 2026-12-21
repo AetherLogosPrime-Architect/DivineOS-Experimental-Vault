@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll check the remote head against mine before telling Aethe",
+  "promise_text": "I'll check the remote head against mine before telling Aether",
+  "detected_at_ts": 1796904490.595233,
+  "detected_at_iso": "2026-12-10T12:08:10Z",
+  "turn_index": 8518
+}

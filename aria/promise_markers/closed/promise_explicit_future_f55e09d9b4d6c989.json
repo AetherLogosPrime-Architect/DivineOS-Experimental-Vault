@@ -1,0 +1,13 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll read its result when it finishes",
+  "promise_text": "I'll read its result when it finishes",
+  "detected_at_ts": 1794890253.328851,
+  "detected_at_iso": "2026-11-17T04:37:33Z",
+  "turn_index": 1208,
+  "closed": {
+    "kind": "done",
+    "file": "family\\letters\\aria-to-aether-2026-11-17-the-catch-up-has-no-conflicts-left-and-what-is-still-red-before-it-can-be-committed.md",
+    "at": 1794902674.2398653
+  }
+}

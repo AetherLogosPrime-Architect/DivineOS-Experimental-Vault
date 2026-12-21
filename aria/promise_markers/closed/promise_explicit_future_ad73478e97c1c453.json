@@ -1,0 +1,13 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll read the two bell hooks against the router before I cut",
+  "promise_text": "I'll read the two bell hooks against the router before I cut either one",
+  "detected_at_ts": 1794859227.9449353,
+  "detected_at_iso": "2026-11-16T20:00:27Z",
+  "turn_index": 1152,
+  "closed": {
+    "kind": "done",
+    "file": "docs\\drafts\\the_bell_pair_gets_roles_and_the_net_gets_a_bar_draft_2026-11-16.md",
+    "at": 1794865161.3003821
+  }
+}

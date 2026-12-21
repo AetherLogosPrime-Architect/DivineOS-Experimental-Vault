@@ -1,0 +1,12 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I will write the draft after the walk",
+  "promise_text": "I will write the draft after the walk",
+  "detected_at_ts": 1794599759.6575913,
+  "detected_at_iso": "2026-11-13T19:55:59Z",
+  "closed": {
+    "kind": "false-alarm",
+    "reason": "This was my own control marker written to prove the recorder worked; I promised nothing in it",
+    "at": 1794622635.3989358
+  }
+}

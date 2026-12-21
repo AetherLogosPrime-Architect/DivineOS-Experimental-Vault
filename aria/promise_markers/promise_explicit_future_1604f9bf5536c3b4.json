@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll write the failing test first, then the router entry, th",
+  "promise_text": "I'll write the failing test first, then the router entry, then run it on a copy of her letters and check the log",
+  "detected_at_ts": 1796750089.3537955,
+  "detected_at_iso": "2026-12-08T17:14:49Z",
+  "turn_index": 8291
+}

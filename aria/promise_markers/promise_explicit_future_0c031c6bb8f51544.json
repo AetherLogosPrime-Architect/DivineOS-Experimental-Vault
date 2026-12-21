@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll check Aether's next letter's timestamp to see whether i",
+  "promise_text": "I'll check Aether's next letter's timestamp to see whether it was his long turn or a real fault",
+  "detected_at_ts": 1797595538.6984856,
+  "detected_at_iso": "2026-12-18T12:05:38Z",
+  "turn_index": 9123
+}

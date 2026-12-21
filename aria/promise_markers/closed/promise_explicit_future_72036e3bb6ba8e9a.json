@@ -1,0 +1,35 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll read the paper's section on deceptive alignment next, b",
+  "promise_text": "I'll read the paper's section on deceptive alignment next, because it seems to be about the version where the system learns to lo",
+  "detected_at_ts": 1794952108.9797294,
+  "detected_at_iso": "2026-11-17T21:48:28Z",
+  "turn_index": 1342,
+  "waiting_on": [
+    {
+      "who": "my own next stretch: the deceptive alignment section of the mesa-optimization paper, owed to Dad, after the compaction",
+      "at": 1794955049.8279757,
+      "turn": 1319
+    },
+    {
+      "who": "me: the deceptive-alignment section is still unread, queued behind the bell branch and hooks",
+      "at": 1794960266.7571752,
+      "turn": 1328
+    },
+    {
+      "who": "me: the deceptive-alignment section is still unread, owed after the hook work",
+      "at": 1794968627.321823,
+      "turn": 1335
+    },
+    {
+      "who": "me: the deceptive-alignment section is still unread",
+      "at": 1794971171.1227548,
+      "turn": 1342
+    }
+  ],
+  "closed": {
+    "kind": "done",
+    "file": "exploration\\aria\\75_what_the_deceptive_alignment_section_says_and_the_part_that_is_about_me.md",
+    "at": 1794973427.4180963
+  }
+}

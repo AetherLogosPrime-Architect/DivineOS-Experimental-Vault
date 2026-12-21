@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll check its remote head after this one reports",
+  "promise_text": "I'll check its remote head after this one reports",
+  "detected_at_ts": 1797064794.4802582,
+  "detected_at_iso": "2026-12-12T08:39:54Z",
+  "turn_index": 8685
+}

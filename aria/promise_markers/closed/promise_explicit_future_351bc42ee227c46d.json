@@ -1,0 +1,13 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll build the opposite house, rule by rule, and follow it f",
+  "promise_text": "I'll build the opposite house, rule by rule, and follow it forward to see what it grows",
+  "detected_at_ts": 1795372622.4220293,
+  "detected_at_iso": "2026-11-22T18:37:02Z",
+  "turn_index": 1788,
+  "closed": {
+    "kind": "false-alarm",
+    "reason": "Narration of the act inside the reply that says it: the opposite house is built rule by rule right after, in that same message.",
+    "at": 1796105188.269593
+  }
+}

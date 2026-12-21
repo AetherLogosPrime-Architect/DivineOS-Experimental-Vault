@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll write that letter when the batch is ready and tell you",
+  "promise_text": "I'll write that letter when the batch is ready and tell you then, and it goes to her by your hand",
+  "detected_at_ts": 1797203205.3939552,
+  "detected_at_iso": "2026-12-13T23:06:45Z",
+  "turn_index": 8788
+}

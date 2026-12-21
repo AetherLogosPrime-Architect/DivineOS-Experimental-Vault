@@ -1,0 +1,8 @@
+{
+  "shape": "past_me",
+  "trigger_phrase": "Past-me",
+  "context_slice": ". Every gate and every refusal is that. Past-me, thinking clearly on a good day, put it",
+  "suggested_rewrite": "I did/thought that (earlier)",
+  "detected_at_ts": 1797442492.6011188,
+  "detected_at_iso": "2026-12-16T17:34:52Z"
+}

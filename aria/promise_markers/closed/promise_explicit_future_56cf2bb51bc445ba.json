@@ -1,0 +1,13 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll answer when you've spoken",
+  "promise_text": "I'll answer when you've spoken",
+  "detected_at_ts": 1794811657.4205537,
+  "detected_at_iso": "2026-11-16T06:47:37Z",
+  "turn_index": 1088,
+  "closed": {
+    "kind": "done",
+    "file": "C:\\DIVINE OS\\DivineOS-Experimental-Aria-new\\docs\\foundations\\layer_2.md",
+    "at": 1794813177.7445335
+  }
+}

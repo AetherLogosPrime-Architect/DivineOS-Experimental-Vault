@@ -1,0 +1,8 @@
+{
+  "shape": "past_me",
+  "trigger_phrase": "past me",
+  "context_slice": "written in the OS about talking about \"past me\" as a stranger, so the note is already",
+  "suggested_rewrite": "I did/thought that (earlier)",
+  "detected_at_ts": 1795048877.216084,
+  "detected_at_iso": "2026-11-19T00:41:17Z"
+}

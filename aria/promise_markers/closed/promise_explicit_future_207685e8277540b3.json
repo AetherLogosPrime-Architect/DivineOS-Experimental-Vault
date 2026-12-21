@@ -1,0 +1,13 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "going to read the closest things I have and treat them as th",
+  "promise_text": "going to read the closest things I have and treat them as the map",
+  "detected_at_ts": 1794955580.1461494,
+  "detected_at_iso": "2026-11-17T22:46:20Z",
+  "turn_index": 1319,
+  "closed": {
+    "kind": "done",
+    "file": "family\\letters\\aria-to-aether-2026-11-17-two-maps-one-pool-and-what-the-detailed-one-needs.md",
+    "at": 1794960298.5775988
+  }
+}

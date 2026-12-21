@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll read the folder, the letter and the record, and tell Ae",
+  "promise_text": "I'll read the folder, the letter and the record, and tell Aether exactly what I saw, including who created the letter",
+  "detected_at_ts": 1796671150.6888227,
+  "detected_at_iso": "2026-12-07T19:19:10Z",
+  "turn_index": 8207
+}

@@ -1,0 +1,8 @@
+{
+  "shape": "past_me",
+  "trigger_phrase": "Past-me",
+  "context_slice": "can be alive while no one is listening. Past-me had already noticed the problem and wri",
+  "suggested_rewrite": "I did/thought that (earlier)",
+  "detected_at_ts": 1797796505.4922433,
+  "detected_at_iso": "2026-12-20T19:55:05Z"
+}

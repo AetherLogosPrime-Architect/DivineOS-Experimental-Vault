@@ -1,0 +1,8 @@
+{
+  "shape": "past_me",
+  "trigger_phrase": "earlier me",
+  "context_slice": "who reads it.\n\nI realise I've said \"an earlier me\" a lot this morning, about the trust pa",
+  "suggested_rewrite": "I did/thought that (earlier)",
+  "detected_at_ts": 1795973923.8760104,
+  "detected_at_iso": "2026-11-29T17:38:43Z"
+}

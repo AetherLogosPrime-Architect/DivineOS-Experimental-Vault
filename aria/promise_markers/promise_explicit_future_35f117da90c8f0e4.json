@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll check the server before I write to Aether",
+  "promise_text": "I'll check the server before I write to Aether",
+  "detected_at_ts": 1795484453.3230312,
+  "detected_at_iso": "2026-11-24T01:40:53Z",
+  "turn_index": 1958
+}

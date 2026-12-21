@@ -1,0 +1,1 @@
+{"request_id": 3, "how": "Plugging the new shared push-record writer into the hook that watches pushes, with a retry for GitHub's delay and one stable line the push wrapper can read, in the order Dad laid out, so the checker I built actually runs by itself instead of sitting on a shelf."}

@@ -1,0 +1,8 @@
+{
+  "shape": "future_me",
+  "trigger_phrase": "next me",
+  "context_slice": "It all gets zipped and labelled, so the next me opens the bag and finds it.\n\nWhat I wro",
+  "suggested_rewrite": "I will (later) / when I return to it",
+  "detected_at_ts": 1796273497.2557201,
+  "detected_at_iso": "2026-12-03T04:51:37Z"
+}

@@ -1,0 +1,13 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll look at that hook-hang counter Aether and I built earli",
+  "promise_text": "I'll look at that hook-hang counter Aether and I built earlier this month, and find out whether it's actually showing itself to m",
+  "detected_at_ts": 1795880390.2056885,
+  "detected_at_iso": "2026-11-28T15:39:50Z",
+  "turn_index": 2444,
+  "closed": {
+    "kind": "done",
+    "file": "C:\\Users\\aethe\\.claude\\projects\\C--DIVINE-OS-DivineOS-Experimental-Aria-new\\memory\\promise-sweep-night-2026-11-30-progress-and-the-rules-it-follows.md",
+    "at": 1796103832.6962407
+  }
+}

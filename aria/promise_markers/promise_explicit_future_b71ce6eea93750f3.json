@@ -1,0 +1,65 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll walk each before I plug it in, because a machine that's",
+  "promise_text": "I'll walk each before I plug it in, because a machine that's been dark for months may have a loose part, and I'd rather find out",
+  "detected_at_ts": 1794955754.2163956,
+  "detected_at_iso": "2026-11-17T22:49:14Z",
+  "turn_index": 1396,
+  "waiting_on": [
+    {
+      "who": "me: the four dark guards each need their own walk before wiring; none plugged in yet",
+      "at": 1794960267.59184,
+      "turn": 1328
+    },
+    {
+      "who": "me: the four dark guards each still need their own walk before wiring",
+      "at": 1794968628.0755067,
+      "turn": 1335
+    },
+    {
+      "who": "me: the patch 3 walk is done, but the four dark guards still each need their own walk",
+      "at": 1794971171.8700638,
+      "turn": 1342
+    },
+    {
+      "who": "me: the four dark guards each still need their own walk before wiring",
+      "at": 1794988968.8977494,
+      "turn": 1349
+    },
+    {
+      "who": "me: the four dark guards each still need their own walk before wiring",
+      "at": 1794999706.2071023,
+      "turn": 1357
+    },
+    {
+      "who": "me: the four dark guards each still need their own walk before wiring",
+      "at": 1795014475.9785094,
+      "turn": 1364
+    },
+    {
+      "who": "me: the four dark guards each still need their own walk before wiring",
+      "at": 1795017219.8769686,
+      "turn": 1370
+    },
+    {
+      "who": "me: the four dark guards each still need their own walk before wiring",
+      "at": 1795022326.1154394,
+      "turn": 1377
+    },
+    {
+      "who": "the four dark guards, each its own walk when I reach them",
+      "at": 1795026161.7299573,
+      "turn": 1384
+    },
+    {
+      "who": "the four dark guards, unstarted",
+      "at": 1795028365.4456315,
+      "turn": 1390
+    },
+    {
+      "who": "its build, unstarted; the merge repairs and the gate fix come first",
+      "at": 1795030718.5044613,
+      "turn": 1396
+    }
+  ]
+}

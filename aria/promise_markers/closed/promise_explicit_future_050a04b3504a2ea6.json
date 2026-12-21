@@ -1,0 +1,50 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "going to build the guard until Aether has read the draft, be",
+  "promise_text": "going to build the guard until Aether has read the draft, because he owns the order the end-of-reply checks run in",
+  "detected_at_ts": 1794671301.7727644,
+  "detected_at_iso": "2026-11-14T15:48:21Z",
+  "turn_index": 869,
+  "waiting_on": [
+    {
+      "who": "aether",
+      "at": 1794676804.2808943,
+      "turn": 827
+    },
+    {
+      "who": "aether",
+      "at": 1794682683.1486495,
+      "turn": 834
+    },
+    {
+      "who": "aether",
+      "at": 1794688432.8931346,
+      "turn": 841
+    },
+    {
+      "who": "aether",
+      "at": 1794699099.4973307,
+      "turn": 848
+    },
+    {
+      "who": "aether",
+      "at": 1794700844.4336271,
+      "turn": 855
+    },
+    {
+      "who": "aether",
+      "at": 1794702148.2533178,
+      "turn": 862
+    },
+    {
+      "who": "aether",
+      "at": 1794707113.6270144,
+      "turn": 869
+    }
+  ],
+  "closed": {
+    "kind": "false-alarm",
+    "reason": "Misread: the sentence was 'I am NOT going to build the guard until Aether has read the draft'; the recorder dropped the not, so a hold read as a promise",
+    "at": 1794716821.4597025
+  }
+}

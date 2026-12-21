@@ -1,0 +1,1 @@
+{"status": "could_not_check", "reason": "local branch $B not found, so there is no sha to compare", "branch": "$B", "remote": "origin", "sha": "", "remote_tip": "", "source": "hook", "pr_state": "unknown", "checked_at": "2026-12-18T17:15:11Z"}

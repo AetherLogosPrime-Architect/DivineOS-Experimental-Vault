@@ -1,0 +1,50 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I will build a small check so this mix-up gets caught next t",
+  "promise_text": "I will build a small check so this mix-up gets caught next time without anyone having to remember",
+  "detected_at_ts": 1794796486.6460016,
+  "detected_at_iso": "2026-11-16T02:34:46Z",
+  "turn_index": 1103,
+  "waiting_on": [
+    {
+      "who": "dad (the build flow resumes after the poker pause; I told Aether in the llama letter it is not tonight)",
+      "at": 1794799200.982402,
+      "turn": 1062
+    },
+    {
+      "who": "aria herself: the head-compare check is mine to build after the Stop-door slice; Dad said go ahead, so it no longer waits on him",
+      "at": 1794802428.2785556,
+      "turn": 1069
+    },
+    {
+      "who": "aria herself: the head-compare check is mine; this stretch is the corrections review Aether and Dad asked for, then the Stop slice, then this",
+      "at": 1794808367.755554,
+      "turn": 1076
+    },
+    {
+      "who": "dad (the talk comes first; this head-compare check is mine to build afterward)",
+      "at": 1794809974.599072,
+      "turn": 1083
+    },
+    {
+      "who": "aria herself: the head-compare check follows the CLAUDE.md move and the Stop slices",
+      "at": 1794812088.7588801,
+      "turn": 1090
+    },
+    {
+      "who": "aria herself: the head-compare check follows the CLAUDE.md move and the Stop slices",
+      "at": 1794813602.335364,
+      "turn": 1097
+    },
+    {
+      "who": "dad (my question to him is open; the head-compare check follows the catch-up with main)",
+      "at": 1794815035.8825102,
+      "turn": 1103
+    }
+  ],
+  "closed": {
+    "kind": "false-alarm",
+    "reason": "duplicate of promise a8806c24735dcf26: the same head-compare check, recorded twice",
+    "at": 1794819904.5711067
+  }
+}

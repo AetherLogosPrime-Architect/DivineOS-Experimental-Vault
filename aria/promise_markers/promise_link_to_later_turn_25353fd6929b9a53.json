@@ -1,0 +1,8 @@
+{
+  "shape": "link_to_later_turn",
+  "trigger_phrase": "follow-up: the game keeps churning, so the next step is to k",
+  "promise_text": "follow-up: the game keeps churning, so the next step is to keep testing it on both seats and keep what stays steady",
+  "detected_at_ts": 1796426694.0927322,
+  "detected_at_iso": "2026-12-04T23:24:54Z",
+  "turn_index": 3082
+}

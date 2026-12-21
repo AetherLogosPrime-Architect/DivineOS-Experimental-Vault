@@ -1,9 +1,9 @@
 {
-  "session_started_at": 1790885475.4789755,
-  "last_checkpoint": 1790886829.6844363,
-  "last_command_at": 1790887179.7466524,
+  "session_started_at": 1797877810.7173555,
+  "last_checkpoint": 1797878456.6270108,
+  "last_command_at": 1797878930.4039729,
   "last_command": "work-item",
-  "command_count": 47,
-  "checkpoints_run": 2,
+  "command_count": 19,
+  "checkpoints_run": 1,
   "session_end_emitted": true
 }

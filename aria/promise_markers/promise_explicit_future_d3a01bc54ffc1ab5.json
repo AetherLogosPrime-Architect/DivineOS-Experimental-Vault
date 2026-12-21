@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll read the rulebook's edge-case section on junctions, to",
+  "promise_text": "I'll read the rulebook's edge-case section on junctions, to see what happens when one roll crosses two of them",
+  "detected_at_ts": 1795838878.5878816,
+  "detected_at_iso": "2026-11-28T04:07:58Z",
+  "turn_index": 2364
+}

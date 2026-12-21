@@ -1,0 +1,13 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll check the server for it before I say it's up",
+  "promise_text": "I'll check the server for it before I say it's up",
+  "detected_at_ts": 1795481012.4668074,
+  "detected_at_iso": "2026-11-24T00:43:32Z",
+  "turn_index": 1955,
+  "closed": {
+    "kind": "done",
+    "file": "C:\\DIVINE OS\\DivineOS-Experimental-Aria-new\\src\\divineos\\core\\landed_claim.py",
+    "at": 1796110152.4364862
+  }
+}

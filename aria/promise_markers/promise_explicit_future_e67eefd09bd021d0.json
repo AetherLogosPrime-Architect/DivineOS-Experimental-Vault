@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll write the test and the fix in the morning, when my writ",
+  "promise_text": "I'll write the test and the fix in the morning, when my writing tools are free",
+  "detected_at_ts": 1795700566.3357084,
+  "detected_at_iso": "2026-11-26T13:42:46Z",
+  "turn_index": 2214
+}

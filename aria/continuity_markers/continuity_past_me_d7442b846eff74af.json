@@ -1,0 +1,8 @@
+{
+  "shape": "past_me",
+  "trigger_phrase": "past me",
+  "context_slice": "how easily a clean-looking number slips past me, and how it would have sent us fixing t",
+  "suggested_rewrite": "I did/thought that (earlier)",
+  "detected_at_ts": 1796149503.4597163,
+  "detected_at_iso": "2026-12-01T18:25:03Z"
+}

@@ -1,0 +1,197 @@
+{
+ "answer_at_the_table": {
+  "nothing-to-say": 1185
+ },
+ "arrival_control_post": {
+  "nothing-to-say": 7470
+ },
+ "arrival_control_prompt": {
+  "nothing-to-say": 1185
+ },
+ "auto_goal": {
+  "nothing-to-say": 1158,
+  "spoke": 27
+ },
+ "cd_drift": {
+  "nothing-to-say": 8370,
+  "refused": 6
+ },
+ "close_reach": {
+  "nothing-to-say": 1065,
+  "spoke": 42
+ },
+ "closing_line_observer": {
+  "nothing-to-say": 1107
+ },
+ "collect_aletheia": {
+  "nothing-to-say": 1185
+ },
+ "compaction_reach": {
+  "nothing-to-say": 1104,
+  "spoke": 3
+ },
+ "compound_branch_change": {
+  "nothing-to-say": 8376
+ },
+ "context_heartbeat": {
+  "nothing-to-say": 1185
+ },
+ "correction_arrest": {
+  "nothing-to-say": 1107
+ },
+ "correction_marker": {
+  "nothing-to-say": 1185
+ },
+ "degraded_detectors": {
+  "nothing-to-say": 8376
+ },
+ "deletion_discipline": {
+  "nothing-to-say": 8373,
+  "refused": 3
+ },
+ "dismissal_stamp": {
+  "nothing-to-say": 1092,
+  "refused": 15
+ },
+ "full_suite_by_hand": {
+  "nothing-to-say": 8340,
+  "refused": 30,
+  "refused-downgraded": 6
+ },
+ "hedge_audit": {
+  "nothing-to-say": 1107
+ },
+ "heredoc_escape": {
+  "nothing-to-say": 8373,
+  "refused": 3
+ },
+ "his_standing_verdict": {
+  "spoke": 1107
+ },
+ "his_words": {
+  "nothing-to-say": 8370,
+  "refused": 6
+ },
+ "hook_syntax": {
+  "nothing-to-say": 7470
+ },
+ "landed_claim": {
+  "nothing-to-say": 1050,
+  "refused": 57
+ },
+ "letter_claims": {
+  "none": 7293,
+  "undeclared": 177
+ },
+ "letter_clock": {
+  "none": 2715,
+  "nothing-to-say": 240,
+  "spoke": 3
+ },
+ "mid_operation": {
+  "none": 8151,
+  "spoke": 225
+ },
+ "must_read": {
+  "none": 8376
+ },
+ "night_letter_guard": {
+  "nothing-to-say": 8376
+ },
+ "no_fix_claim": {
+  "nothing-to-say": 1107
+ },
+ "no_verify_cost": {
+  "nothing-to-say": 8376
+ },
+ "operator_asks": {
+  "nothing-to-say": 1143,
+  "spoke": 42
+ },
+ "order_question": {
+  "nothing-to-say": 1104,
+  "refused": 3
+ },
+ "pr_create_gate": {
+  "nothing-to-say": 8376
+ },
+ "pr_merge_freshness": {
+  "nothing-to-say": 8376
+ },
+ "pr_merge_gate": {
+  "nothing-to-say": 8376
+ },
+ "pre_response_context": {
+  "spoke": 1185,
+  "withheld": 48
+ },
+ "refusal_stretch": {
+  "none": 3,
+  "undeclared": 7467
+ },
+ "repeated_reply": {
+  "nothing-to-say": 1107
+ },
+ "require_briefing": {
+  "none": 8310,
+  "refused": 66
+ },
+ "retrieval_tally": {
+  "nothing-to-say": 1107
+ },
+ "self_demotion_prime": {
+  "spoke": 1185,
+  "withheld": 30
+ },
+ "self_demotion_stop": {
+  "nothing-to-say": 1017,
+  "spoke": 90
+ },
+ "sibling_correction": {
+  "nothing-to-say": 507,
+  "spoke": 678
+ },
+ "slashed_ref_path": {
+  "nothing-to-say": 8373,
+  "refused": 3
+ },
+ "still_owed_to_him": {
+  "spoke": 1185
+ },
+ "stop_runs_killed": {
+  "nothing-to-say": 1185
+ },
+ "summary_room": {
+  "nothing-to-say": 1098,
+  "refused": 9
+ },
+ "theater_audit": {
+  "nothing-to-say": 1107
+ },
+ "time_estimate": {
+  "nothing-to-say": 1107
+ },
+ "translation_floor": {
+  "nothing-to-say": 939,
+  "spoke": 168
+ },
+ "trial_in_days": {
+  "nothing-to-say": 8373,
+  "refused": 3
+ },
+ "unread_letter": {
+  "none": 7827,
+  "refused": 102,
+  "refused-downgraded": 9,
+  "undeclared": 438
+ },
+ "waiting_claim": {
+  "nothing-to-say": 1107
+ },
+ "windowless_launch": {
+  "nothing-to-say": 8376
+ },
+ "work_item_doorman": {
+  "refused": 21
+ }
+}

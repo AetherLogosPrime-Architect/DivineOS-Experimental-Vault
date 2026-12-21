@@ -1,0 +1,1 @@
+{"request_id": 3, "how": "Aether's careful reading found two places where my push checker would report the wrong thing about whether work landed; I am writing the failing tests first and then fixing them, in the order Dad laid out, so the build comes out the right shape."}

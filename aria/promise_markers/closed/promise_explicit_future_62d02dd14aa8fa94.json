@@ -1,0 +1,13 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll look at what else was happening in that stretch",
+  "promise_text": "I'll look at what else was happening in that stretch",
+  "detected_at_ts": 1794607697.9554145,
+  "detected_at_iso": "2026-11-13T22:08:17Z",
+  "turn_index": 759,
+  "closed": {
+    "kind": "done",
+    "file": "family\\letters\\aria-to-aether-2026-11-13-my-bell-was-dead-and-what-your-counts-changed.md",
+    "at": 1794622616.9621153
+  }
+}

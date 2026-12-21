@@ -1,0 +1,13 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll look for a way to stop me writing to him in chat, so it",
+  "promise_text": "I'll look for a way to stop me writing to him in chat, so it doesn't depend on my remembering",
+  "detected_at_ts": 1794669613.552337,
+  "detected_at_iso": "2026-11-14T15:20:13Z",
+  "turn_index": 814,
+  "closed": {
+    "kind": "done",
+    "file": "C:\\DIVINE OS\\DivineOS-Experimental-Aria-new\\docs\\drafts\\a_reply_to_dad_never_speaks_to_aether_draft_2026-11-14.md",
+    "at": 1794671280.6142714
+  }
+}

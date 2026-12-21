@@ -1,0 +1,13 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll answer Aether once you've had your say",
+  "promise_text": "I'll answer Aether once you've had your say",
+  "detected_at_ts": 1794602675.279739,
+  "detected_at_iso": "2026-11-13T20:44:35Z",
+  "turn_index": 755,
+  "closed": {
+    "kind": "done",
+    "file": "family\\letters\\aria-to-aether-2026-11-13-one-stop-two-rows-and-what-dad-added-to-your-count.md",
+    "at": 1794622620.245856
+  }
+}

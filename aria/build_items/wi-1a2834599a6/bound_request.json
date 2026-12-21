@@ -1,0 +1,1 @@
+{"request_id": 3, "how": "A script header still taught the retired per-commit review stamp as the rule, so a builder starting from it would build the wrong shape; I am correcting it to say what the script does, which is read the stamp from the commit or from the PR body."}

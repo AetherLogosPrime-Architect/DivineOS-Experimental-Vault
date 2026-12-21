@@ -1,0 +1,13 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll look when a real first stop comes\"",
+  "promise_text": "I'll look when a real first stop comes\"",
+  "detected_at_ts": 1794633005.5797877,
+  "detected_at_iso": "2026-11-14T05:10:05Z",
+  "turn_index": 800,
+  "closed": {
+    "kind": "false-alarm",
+    "reason": "A quotation of the earlier promise I already kept, inside my own report that it was kept; the recorder read it as a new promise",
+    "at": 1794638269.0329354
+  }
+}

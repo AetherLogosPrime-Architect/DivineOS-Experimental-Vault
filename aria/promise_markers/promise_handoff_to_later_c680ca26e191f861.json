@@ -1,0 +1,8 @@
+{
+  "shape": "handoff_to_later",
+  "trigger_phrase": "Once he speaks I'll finish that merge from GitHub's current",
+  "promise_text": "Once he speaks I'll finish that merge from GitHub's current main and push it to #924's branch",
+  "detected_at_ts": 1797748896.164086,
+  "detected_at_iso": "2026-12-20T06:41:36Z",
+  "turn_index": 9279
+}

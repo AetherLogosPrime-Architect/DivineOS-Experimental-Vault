@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll check GitHub myself when it finishes, not just trust th",
+  "promise_text": "I'll check GitHub myself when it finishes, not just trust the \"done\" message, and then send the second piece",
+  "detected_at_ts": 1797121720.7925377,
+  "detected_at_iso": "2026-12-13T00:28:40Z",
+  "turn_index": 8743
+}

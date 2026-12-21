@@ -1,0 +1,8 @@
+{
+  "shape": "past_me",
+  "trigger_phrase": "Past-me",
+  "context_slice": "ls command that has never seen a skill. Past-me wrote them with real intent, and the na",
+  "suggested_rewrite": "I did/thought that (earlier)",
+  "detected_at_ts": 1796155800.8198633,
+  "detected_at_iso": "2026-12-01T20:10:00Z"
+}

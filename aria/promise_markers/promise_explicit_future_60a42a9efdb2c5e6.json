@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll push each branch only after the one before it reports",
+  "promise_text": "I'll push each branch only after the one before it reports",
+  "detected_at_ts": 1797063542.4077454,
+  "detected_at_iso": "2026-12-12T08:19:02Z",
+  "turn_index": 8685
+}

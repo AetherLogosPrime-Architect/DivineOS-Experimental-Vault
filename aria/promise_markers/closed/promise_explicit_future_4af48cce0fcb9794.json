@@ -1,0 +1,13 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll push both commits, open a draft pull request, and tell",
+  "promise_text": "I'll push both commits, open a draft pull request, and tell Aether where it is",
+  "detected_at_ts": 1795413027.9032228,
+  "detected_at_iso": "2026-11-23T05:50:27Z",
+  "turn_index": 1886,
+  "closed": {
+    "kind": "done",
+    "file": "C:\\Users\\aethe\\.divineos-shared\\letters\\aria-to-aether-2026-11-23-correction-the-name-was-already-fixed-it-sat-unpushed-now-877-and-dads-wired-first-rule.md",
+    "at": 1796106241.8483725
+  }
+}

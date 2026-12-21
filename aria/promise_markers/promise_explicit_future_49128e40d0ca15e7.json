@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll write a failing test for the close refusal first, then",
+  "promise_text": "I'll write a failing test for the close refusal first, then build it, and only then walk any lens",
+  "detected_at_ts": 1796751476.4381194,
+  "detected_at_iso": "2026-12-08T17:37:56Z",
+  "turn_index": 8295
+}

@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll read it and test it first",
+  "promise_text": "I'll read it and test it first",
+  "detected_at_ts": 1796191068.3236208,
+  "detected_at_iso": "2026-12-02T05:57:48Z",
+  "turn_index": 2823
+}

@@ -1,0 +1,25 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll fix mine through the whole route and tell you why in pl",
+  "promise_text": "I'll fix mine through the whole route and tell you why in plain words when I do",
+  "detected_at_ts": 1794774117.8631098,
+  "detected_at_iso": "2026-11-15T20:21:57Z",
+  "turn_index": 1015,
+  "waiting_on": [
+    {
+      "who": "aether",
+      "at": 1794775239.7563002,
+      "turn": 1008
+    },
+    {
+      "who": "aether",
+      "at": 1794779060.5786345,
+      "turn": 1015
+    }
+  ],
+  "closed": {
+    "kind": "done",
+    "file": ".claude\\hooks\\dads_room_stop.py",
+    "at": 1794779963.565984
+  }
+}

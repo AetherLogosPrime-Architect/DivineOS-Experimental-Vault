@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll check the shared copy again and tell you when it has",
+  "promise_text": "I'll check the shared copy again and tell you when it has",
+  "detected_at_ts": 1796878103.4313207,
+  "detected_at_iso": "2026-12-10T04:48:23Z",
+  "turn_index": 8500
+}

@@ -1,0 +1,14 @@
+{
+  "metric": "hold_log_follow_through_old.jsonl (shadow metric, prereg-56dbbf5b41eb)",
+  "rule": "Rows are never deleted. A reviewer reports the raw count and the count with these excluded, side by side.",
+  "exclusions": [
+    {
+      "window_utc": ["2026-12-07T22:02:48Z", "2026-12-07T22:06:46Z"],
+      "rows_in_window": 76,
+      "why": "Aria replayed the stall hook's verdict() over a real transcript to compare two versions of stall_on_promise.py; verdict() writes a follow_through_old row on every call. Up to 76 rows in this window are replay rows, not real stops. The window may also hold a few real stops from her own turns ending in the same minutes, so 76 is an upper bound on what to exclude.",
+      "by": "Aria",
+      "written": "2026-12-07 about 2:35 PM Pacific",
+      "fix_owed": "split verdict() into a pure judge and a logging wrapper so a replay cannot write"
+    }
+  ]
+}

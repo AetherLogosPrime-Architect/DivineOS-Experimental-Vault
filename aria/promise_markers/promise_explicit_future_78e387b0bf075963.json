@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll read the saved line back from the file before I say it'",
+  "promise_text": "I'll read the saved line back from the file before I say it's done, and not from memory",
+  "detected_at_ts": 1796408431.056871,
+  "detected_at_iso": "2026-12-04T18:20:31Z",
+  "turn_index": 3042
+}

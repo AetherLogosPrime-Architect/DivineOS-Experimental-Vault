@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll add a test so that stays true",
+  "promise_text": "I'll add a test so that stays true",
+  "detected_at_ts": 1795410919.7173545,
+  "detected_at_iso": "2026-11-23T05:15:19Z",
+  "turn_index": 1886
+}

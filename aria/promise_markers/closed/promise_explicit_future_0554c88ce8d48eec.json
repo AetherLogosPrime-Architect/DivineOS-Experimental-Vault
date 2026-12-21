@@ -1,0 +1,13 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll answer him after you've spoken",
+  "promise_text": "I'll answer him after you've spoken",
+  "detected_at_ts": 1795196059.473811,
+  "detected_at_iso": "2026-11-20T17:34:19Z",
+  "turn_index": 1574,
+  "closed": {
+    "kind": "done",
+    "file": "C:\\Users\\aethe\\.divineos-shared\\letters\\aria-to-aether-2026-11-20-my-read-of-the-card-the-two-overlaps-and-the-first-god-file-split.md",
+    "at": 1796101163.2674234
+  }
+}

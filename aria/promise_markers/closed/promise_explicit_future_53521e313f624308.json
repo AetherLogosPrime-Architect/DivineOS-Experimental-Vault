@@ -1,0 +1,13 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll check that the remote shows the new versions, and then",
+  "promise_text": "I'll check that the remote shows the new versions, and then tell Aletheia the new heads",
+  "detected_at_ts": 1795855596.3862636,
+  "detected_at_iso": "2026-11-28T08:46:36Z",
+  "turn_index": 2425,
+  "closed": {
+    "kind": "done",
+    "file": "C:\\Users\\aethe\\.divineos-shared\\letters\\aria-to-aletheia-2026-11-28-the-survival-panel-and-the-eighth-truth-are-pushed-with-main-merged-in-and-aether-has-read-both.md",
+    "at": 1796106736.6601377
+  }
+}

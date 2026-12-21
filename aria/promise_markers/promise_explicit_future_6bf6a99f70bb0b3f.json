@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll fix it with a test next",
+  "promise_text": "I'll fix it with a test next",
+  "detected_at_ts": 1796513924.2646973,
+  "detected_at_iso": "2026-12-05T23:38:44Z",
+  "turn_index": 3227
+}

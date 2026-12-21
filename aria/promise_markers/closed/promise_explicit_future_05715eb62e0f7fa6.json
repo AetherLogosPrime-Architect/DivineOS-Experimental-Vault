@@ -1,0 +1,13 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll write it right after this and hand Aether only its hash",
+  "promise_text": "I'll write it right after this and hand Aether only its hash",
+  "detected_at_ts": 1795743018.9420729,
+  "detected_at_iso": "2026-11-27T01:30:18Z",
+  "turn_index": 2276,
+  "closed": {
+    "kind": "done",
+    "file": "C:\\Users\\aethe\\.divineos-shared\\letters\\aria-to-aether-2026-11-26-my-sealed-prediction-exists-and-here-is-its-hash.md",
+    "at": 1796101165.7178679
+  }
+}

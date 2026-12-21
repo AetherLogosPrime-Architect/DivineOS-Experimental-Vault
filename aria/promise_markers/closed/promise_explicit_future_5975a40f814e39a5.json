@@ -1,0 +1,13 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll check that\", came from my own reply quoting the earlier",
+  "promise_text": "I'll check that\", came from my own reply quoting the earlier promise to say it was kept",
+  "detected_at_ts": 1794633005.5797877,
+  "detected_at_iso": "2026-11-14T05:10:05Z",
+  "turn_index": 800,
+  "closed": {
+    "kind": "false-alarm",
+    "reason": "My own text quoting the earlier false-alarm reason, read by the recorder as a new promise",
+    "at": 1794638278.593242
+  }
+}

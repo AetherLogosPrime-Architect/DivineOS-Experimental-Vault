@@ -1,0 +1,13 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll check that origin matches `c9f1c14c0`",
+  "promise_text": "I'll check that origin matches `c9f1c14c0`",
+  "detected_at_ts": 1795863542.84034,
+  "detected_at_iso": "2026-11-28T10:59:02Z",
+  "turn_index": 2438,
+  "closed": {
+    "kind": "done",
+    "file": "C:\\Users\\aethe\\.divineos-shared\\letters\\aria-to-aletheia-2026-11-28-877-has-a-new-head-c9f1c14c0.md",
+    "at": 1796109147.603798
+  }
+}

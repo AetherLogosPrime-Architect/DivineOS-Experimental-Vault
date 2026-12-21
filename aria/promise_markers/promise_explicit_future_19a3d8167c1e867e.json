@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll check the settings file and the gates before I touch an",
+  "promise_text": "I'll check the settings file and the gates before I touch anything, and then I'll wire the collector in with the test and log the",
+  "detected_at_ts": 1796749834.7540524,
+  "detected_at_iso": "2026-12-08T17:10:34Z",
+  "turn_index": 8290
+}

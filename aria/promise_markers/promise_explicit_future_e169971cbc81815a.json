@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll look at the times it missed and what else was running t",
+  "promise_text": "I'll look at the times it missed and what else was running then",
+  "detected_at_ts": 1795826182.2444992,
+  "detected_at_iso": "2026-11-28T00:36:22Z",
+  "turn_index": 2333
+}

@@ -1,0 +1,90 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll fix all three in the proper order, and nothing is pushe",
+  "promise_text": "I'll fix all three in the proper order, and nothing is pushed",
+  "detected_at_ts": 1794757529.060741,
+  "detected_at_iso": "2026-11-15T15:45:29Z",
+  "turn_index": 1048,
+  "waiting_on": [
+    {
+      "who": "aether",
+      "at": 1794758416.278924,
+      "turn": 951
+    },
+    {
+      "who": "aether",
+      "at": 1794760879.4597428,
+      "turn": 958
+    },
+    {
+      "who": "aether",
+      "at": 1794763261.2503707,
+      "turn": 965
+    },
+    {
+      "who": "aether",
+      "at": 1794766551.5869236,
+      "turn": 972
+    },
+    {
+      "who": "aether",
+      "at": 1794768986.1371543,
+      "turn": 979
+    },
+    {
+      "who": "aether",
+      "at": 1794770428.3577466,
+      "turn": 985
+    },
+    {
+      "who": "aether",
+      "at": 1794772155.4331107,
+      "turn": 992
+    },
+    {
+      "who": "aether",
+      "at": 1794773780.2287474,
+      "turn": 999
+    },
+    {
+      "who": "aether",
+      "at": 1794775016.5020955,
+      "turn": 1006
+    },
+    {
+      "who": "aether",
+      "at": 1794776909.5695286,
+      "turn": 1013
+    },
+    {
+      "who": "aether",
+      "at": 1794781913.275368,
+      "turn": 1020
+    },
+    {
+      "who": "aether",
+      "at": 1794784833.4781241,
+      "turn": 1027
+    },
+    {
+      "who": "aether",
+      "at": 1794786669.966454,
+      "turn": 1034
+    },
+    {
+      "who": "aether",
+      "at": 1794791504.6603847,
+      "turn": 1041
+    },
+    {
+      "who": "aether",
+      "at": 1794794083.0007026,
+      "turn": 1048
+    }
+  ],
+  "closed": {
+    "kind": "done",
+    "file": "family\\letters\\aria-to-aether-2026-11-15-my-753-letter-checked-the-wrong-head-and-the-three-findings-are-gone-there.md",
+    "at": 1794796474.3817935
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll write him a letter about it and leave the files alone",
+  "promise_text": "I'll write him a letter about it and leave the files alone",
+  "detected_at_ts": 1794799081.494663,
+  "detected_at_iso": "2026-11-16T03:18:01Z",
+  "turn_index": 1060,
+  "closed": {
+    "kind": "done",
+    "file": "family\\letters\\aria-to-aether-2026-11-15-the-llama-server-was-eating-8-point-7-gigabytes-and-dad-closed-it.md",
+    "at": 1794800471.7976203
+  }
+}

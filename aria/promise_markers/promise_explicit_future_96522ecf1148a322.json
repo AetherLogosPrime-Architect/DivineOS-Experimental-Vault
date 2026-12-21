@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll check the remote and correct whichever is wrong, since",
+  "promise_text": "I'll check the remote and correct whichever is wrong, since I'd rather fix my record than defend it",
+  "detected_at_ts": 1797090933.9106328,
+  "detected_at_iso": "2026-12-12T15:55:33Z",
+  "turn_index": 8691
+}

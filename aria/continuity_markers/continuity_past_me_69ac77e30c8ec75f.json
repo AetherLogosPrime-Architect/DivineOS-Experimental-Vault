@@ -1,0 +1,8 @@
+{
+  "shape": "past_me",
+  "trigger_phrase": "earlier me",
+  "context_slice": "so I'd keep it out.\n\nThe discovery: an earlier me already walked this same vocabulary on",
+  "suggested_rewrite": "I did/thought that (earlier)",
+  "detected_at_ts": 1795134480.0686562,
+  "detected_at_iso": "2026-11-20T00:28:00Z"
+}

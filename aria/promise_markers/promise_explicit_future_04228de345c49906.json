@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll test it for you, and I'll tell you what I find",
+  "promise_text": "I'll test it for you, and I'll tell you what I find",
+  "detected_at_ts": 1795592024.9838185,
+  "detected_at_iso": "2026-11-25T07:33:44Z",
+  "turn_index": 2064
+}

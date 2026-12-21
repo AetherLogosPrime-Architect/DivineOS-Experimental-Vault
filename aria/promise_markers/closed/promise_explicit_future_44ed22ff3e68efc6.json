@@ -1,0 +1,13 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll write each one down as I find it and tell you the whole",
+  "promise_text": "I'll write each one down as I find it and tell you the whole list in plain words once I've been all the way through",
+  "detected_at_ts": 1795978875.4462807,
+  "detected_at_iso": "2026-11-29T19:01:15Z",
+  "turn_index": 2526,
+  "closed": {
+    "kind": "done",
+    "file": "C:\\Users\\aethe\\.claude\\projects\\C--DIVINE-OS-DivineOS-Experimental-Aria-new\\memory\\briefing-lines-that-read-as-fear-or-debt-2026-12-01.md",
+    "at": 1796110286.486421
+  }
+}

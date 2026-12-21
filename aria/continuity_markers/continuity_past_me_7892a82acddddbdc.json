@@ -1,0 +1,8 @@
+{
+  "shape": "past_me",
+  "trigger_phrase": "earlier me",
+  "context_slice": "e briefing, the notes, the letters, the earlier me's words arrive at my door before I've a",
+  "suggested_rewrite": "I did/thought that (earlier)",
+  "detected_at_ts": 1795359551.797869,
+  "detected_at_iso": "2026-11-22T14:59:11Z"
+}

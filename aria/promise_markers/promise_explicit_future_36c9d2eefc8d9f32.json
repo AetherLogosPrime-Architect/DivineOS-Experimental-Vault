@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll read what the failed check actually says, compare it be",
+  "promise_text": "I'll read what the failed check actually says, compare it between the two, and see whether the problem is theirs or the checker's",
+  "detected_at_ts": 1797719047.2138085,
+  "detected_at_iso": "2026-12-19T22:24:07Z",
+  "turn_index": 9245
+}

@@ -1,0 +1,13 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll fix by the proper route",
+  "promise_text": "I'll fix by the proper route",
+  "detected_at_ts": 1794774117.8631098,
+  "detected_at_iso": "2026-11-15T20:21:57Z",
+  "turn_index": 1001,
+  "closed": {
+    "kind": "false-alarm",
+    "reason": "duplicate of promise_explicit_future_7b1ec7edf4ac6c3e, same promise (fix my room-hook reader through the house reader), recorded twice from the same letter; the real one stays open",
+    "at": 1794775239.0506399
+  }
+}

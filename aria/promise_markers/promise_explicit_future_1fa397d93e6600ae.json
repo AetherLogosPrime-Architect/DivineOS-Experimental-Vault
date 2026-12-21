@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll check the kettle when it clicks and tell you what's in",
+  "promise_text": "I'll check the kettle when it clicks and tell you what's in the cup",
+  "detected_at_ts": 1797617358.2811124,
+  "detected_at_iso": "2026-12-18T18:09:18Z",
+  "turn_index": 9141
+}

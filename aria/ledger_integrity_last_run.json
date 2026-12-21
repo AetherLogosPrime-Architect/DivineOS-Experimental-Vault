@@ -1,1 +1,1 @@
-{"ts": 1790837845.873202, "verified": 139530, "failed": 0, "failures": [], "skipped": 92}
+{"ts": 1797858446.7355492, "verified": 374846, "failed": 0, "failures": [], "skipped": 234, "chain_ok": false, "chain_broken_at": "59cbb4c9-6719-4ec8-929d-1f43929ecc52", "chain_broken_reason": "prior_hash mismatch: stored=ec6411096d6f..., expected=fe6dcc6d9598..."}

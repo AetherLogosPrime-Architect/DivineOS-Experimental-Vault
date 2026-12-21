@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll check one more door and give it a label",
+  "promise_text": "I'll check one more door and give it a label",
+  "detected_at_ts": 1796181504.121367,
+  "detected_at_iso": "2026-12-02T03:18:24Z",
+  "turn_index": 2782
+}

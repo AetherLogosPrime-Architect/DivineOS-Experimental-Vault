@@ -1,0 +1,13 @@
+{
+  "shape": "handoff_to_later",
+  "trigger_phrase": "once I've posted a circle, still lets me read anything that",
+  "promise_text": "once I've posted a circle, still lets me read anything that arrives but won't let me write a letter or start new work until you've spoken",
+  "detected_at_ts": 1794701483.2362466,
+  "detected_at_iso": "2026-11-15T00:11:23Z",
+  "turn_index": 857,
+  "closed": {
+    "kind": "false-alarm",
+    "reason": "That was my description of a silent hold I proposed, not a promise to build it; Dad has not agreed and said the circle itself stays enforced",
+    "at": 1794702959.8857017
+  }
+}

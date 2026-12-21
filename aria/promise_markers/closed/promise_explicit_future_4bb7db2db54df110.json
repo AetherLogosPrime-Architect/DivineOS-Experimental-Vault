@@ -1,0 +1,13 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll test it instead of assuming: the next time the bell rin",
+  "promise_text": "I'll test it instead of assuming: the next time the bell rings I won't re-launch it, and the next letter I send I won't copy by h",
+  "detected_at_ts": 1794952828.7463644,
+  "detected_at_iso": "2026-11-17T22:00:28Z",
+  "turn_index": 1314,
+  "closed": {
+    "kind": "done",
+    "file": "C:\\DIVINE OS\\DivineOS-Experimental-Aria-new\\family\\letters\\aria-to-aether-2026-11-17-the-bell-branch-is-tested-and-the-live-check-passes.md",
+    "at": 1794955629.3674347
+  }
+}

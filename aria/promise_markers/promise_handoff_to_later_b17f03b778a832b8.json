@@ -1,0 +1,8 @@
+{
+  "shape": "handoff_to_later",
+  "trigger_phrase": "Once that's filed, I'll watch the next few of your messages",
+  "promise_text": "Once that's filed, I'll watch the next few of your messages and read what the collector logged",
+  "detected_at_ts": 1796751214.8377628,
+  "detected_at_iso": "2026-12-08T17:33:34Z",
+  "turn_index": 8293
+}

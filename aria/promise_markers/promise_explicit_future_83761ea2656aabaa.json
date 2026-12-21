@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll check that the resulting tree is identical to the one A",
+  "promise_text": "I'll check that the resulting tree is identical to the one Aletheia confirmed",
+  "detected_at_ts": 1796975161.633382,
+  "detected_at_iso": "2026-12-11T07:46:01Z",
+  "turn_index": 8606
+}

@@ -1,0 +1,13 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll check it against the remote before I open the draft pul",
+  "promise_text": "I'll check it against the remote before I open the draft pull request and tell Aether",
+  "detected_at_ts": 1795413506.4859996,
+  "detected_at_iso": "2026-11-23T05:58:26Z",
+  "turn_index": 1887,
+  "closed": {
+    "kind": "done",
+    "file": "C:\\DIVINE OS\\DivineOS-Experimental-Aria-new\\src\\divineos\\core\\landed_claim.py",
+    "at": 1796110158.9944897
+  }
+}

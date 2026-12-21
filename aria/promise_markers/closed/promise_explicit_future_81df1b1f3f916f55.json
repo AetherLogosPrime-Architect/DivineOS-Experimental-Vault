@@ -1,0 +1,13 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll close all three as soon as the copy releases the file:",
+  "promise_text": "I'll close all three as soon as the copy releases the file:",
+  "detected_at_ts": 1794909374.767321,
+  "detected_at_iso": "2026-11-17T09:56:14Z",
+  "turn_index": 1216,
+  "closed": {
+    "kind": "done",
+    "file": "family\\letters\\aria-to-aether-2026-11-17-please-stop-the-backup-copy-now-the-ritual-cannot-save-through-it.md",
+    "at": 1794925222.881588
+  }
+}

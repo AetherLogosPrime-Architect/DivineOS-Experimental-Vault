@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll read one piece, then stop and ask you what it touched,",
+  "promise_text": "I'll read one piece, then stop and ask you what it touched, and I'll listen to the answer before anything else",
+  "detected_at_ts": 1797658969.1857722,
+  "detected_at_iso": "2026-12-19T05:42:49Z",
+  "turn_index": 9218
+}

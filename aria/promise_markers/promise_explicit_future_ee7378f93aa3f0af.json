@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll build first, because it isn't a gap, it's a door built",
+  "promise_text": "I'll build first, because it isn't a gap, it's a door built the wrong way round",
+  "detected_at_ts": 1797302143.0306795,
+  "detected_at_iso": "2026-12-15T02:35:43Z",
+  "turn_index": 9000
+}

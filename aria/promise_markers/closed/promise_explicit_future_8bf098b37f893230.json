@@ -1,0 +1,13 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll answer him when I next surface from work, and I'm holdi",
+  "promise_text": "I'll answer him when I next surface from work, and I'm holding here for Dad",
+  "detected_at_ts": 1795054429.5949662,
+  "detected_at_iso": "2026-11-19T02:13:49Z",
+  "turn_index": 1451,
+  "closed": {
+    "kind": "false-alarm",
+    "reason": "Time-boxed hold from 2026-11-19/20 ('until you have spoken'): Dad has spoken many times since, the letters of that stretch were answered in the letters folder, and the standing rule now lives in the memory note about answering letters. Nothing is left to hold.",
+    "at": 1796110186.3063745
+  }
+}

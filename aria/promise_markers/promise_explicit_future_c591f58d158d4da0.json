@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll check it by git when the wrapper reports",
+  "promise_text": "I'll check it by git when the wrapper reports",
+  "detected_at_ts": 1796119344.7131588,
+  "detected_at_iso": "2026-12-01T10:02:24Z",
+  "turn_index": 2672
+}

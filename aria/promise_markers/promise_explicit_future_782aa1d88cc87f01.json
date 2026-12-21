@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll write the five cards as two from hand plus three from t",
+  "promise_text": "I'll write the five cards as two from hand plus three from the board and read the hand off only those",
+  "detected_at_ts": 1796949583.3744318,
+  "detected_at_iso": "2026-12-11T00:39:43Z",
+  "turn_index": 8569
+}

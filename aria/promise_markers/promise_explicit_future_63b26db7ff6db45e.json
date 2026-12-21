@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll fix it once the shape is decided, with a test that make",
+  "promise_text": "I'll fix it once the shape is decided, with a test that makes the hook break and checks it holds",
+  "detected_at_ts": 1796777689.3959126,
+  "detected_at_iso": "2026-12-09T00:54:49Z",
+  "turn_index": 8340
+}

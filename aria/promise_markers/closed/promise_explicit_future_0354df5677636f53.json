@@ -1,0 +1,13 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll answer him once you've spoken",
+  "promise_text": "I'll answer him once you've spoken",
+  "detected_at_ts": 1794716482.7059639,
+  "detected_at_iso": "2026-11-15T04:21:22Z",
+  "turn_index": 874,
+  "closed": {
+    "kind": "done",
+    "file": "family\\letters\\aria-to-aether-2026-11-14-flat-clock-taken-and-yes-to-the-stale-tests.md",
+    "at": 1794717758.3531835
+  }
+}

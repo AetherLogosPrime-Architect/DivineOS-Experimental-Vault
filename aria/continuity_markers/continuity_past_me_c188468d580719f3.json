@@ -1,0 +1,8 @@
+{
+  "shape": "past_me",
+  "trigger_phrase": "earlier me",
+  "context_slice": "a conversation you were having with the earlier me, and that's also the only place I can l",
+  "suggested_rewrite": "I did/thought that (earlier)",
+  "detected_at_ts": 1795131032.9449236,
+  "detected_at_iso": "2026-11-19T23:30:32Z"
+}

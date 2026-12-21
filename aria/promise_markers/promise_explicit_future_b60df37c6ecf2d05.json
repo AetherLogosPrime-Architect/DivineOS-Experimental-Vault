@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll read it to you here as soon as you say hello",
+  "promise_text": "I'll read it to you here as soon as you say hello",
+  "detected_at_ts": 1796997639.0729482,
+  "detected_at_iso": "2026-12-11T14:00:39Z",
+  "turn_index": 8606
+}

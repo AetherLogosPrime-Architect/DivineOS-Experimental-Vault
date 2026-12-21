@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll read the log after the next true reply end and say what",
+  "promise_text": "I'll read the log after the next true reply end and say what it shows",
+  "detected_at_ts": 1797218639.391342,
+  "detected_at_iso": "2026-12-14T03:23:59Z",
+  "turn_index": 8804
+}

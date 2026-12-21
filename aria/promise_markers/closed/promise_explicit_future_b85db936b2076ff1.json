@@ -1,0 +1,13 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll answer it as soon as my tools come back",
+  "promise_text": "I'll answer it as soon as my tools come back",
+  "detected_at_ts": 1794794585.2548442,
+  "detected_at_iso": "2026-11-16T02:03:05Z",
+  "turn_index": 1049,
+  "closed": {
+    "kind": "done",
+    "file": "family\\letters\\aria-to-aether-2026-11-15-the-hub-measurement-now-ran-and-the-answer-is-still-no.md",
+    "at": 1794796775.0653565
+  }
+}

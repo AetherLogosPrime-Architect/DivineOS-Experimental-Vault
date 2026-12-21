@@ -1,0 +1,13 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll read the others and won't guess which were wasted",
+  "promise_text": "I'll read the others and won't guess which were wasted",
+  "detected_at_ts": 1794603151.58412,
+  "detected_at_iso": "2026-11-13T20:52:31Z",
+  "turn_index": 757,
+  "closed": {
+    "kind": "done",
+    "file": "family\\letters\\aria-to-aether-2026-11-13-my-bell-was-dead-and-what-your-counts-changed.md",
+    "at": 1794622621.8741658
+  }
+}

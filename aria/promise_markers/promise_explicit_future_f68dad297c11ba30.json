@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll check my eight new entries against the existing list as",
+  "promise_text": "I'll check my eight new entries against the existing list as soon as I'm back in the work, as the first use of the rule",
+  "detected_at_ts": 1796098309.1487346,
+  "detected_at_iso": "2026-12-01T04:11:49Z",
+  "turn_index": 2639
+}

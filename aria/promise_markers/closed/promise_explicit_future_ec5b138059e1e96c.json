@@ -1,0 +1,13 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll add it to my letter to Aether so the replacement is bui",
+  "promise_text": "I'll add it to my letter to Aether so the replacement is built to tell the difference",
+  "detected_at_ts": 1794750682.8665116,
+  "detected_at_iso": "2026-11-15T13:51:22Z",
+  "turn_index": 915,
+  "closed": {
+    "kind": "done",
+    "file": "family\\letters\\aria-to-aether-2026-11-15-yes-to-the-line-for-the-build-flow-doc.md",
+    "at": 1794751549.234487
+  }
+}

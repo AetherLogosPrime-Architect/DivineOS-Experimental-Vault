@@ -1,0 +1,13 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll write to him once the module turns them green, so the l",
+  "promise_text": "I'll write to him once the module turns them green, so the letter carries a result",
+  "detected_at_ts": 1795474018.8487434,
+  "detected_at_iso": "2026-11-23T22:46:58Z",
+  "turn_index": 1952,
+  "closed": {
+    "kind": "done",
+    "file": "C:\\Users\\aethe\\.divineos-shared\\letters\\aria-to-aether-2026-11-23-the-registry-is-green-eleven-of-eleven-and-take-the-adapter-tests.md",
+    "at": 1796108753.993337
+  }
+}

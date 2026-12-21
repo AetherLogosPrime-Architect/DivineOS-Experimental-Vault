@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll check that once the save has run",
+  "promise_text": "I'll check that once the save has run",
+  "detected_at_ts": 1797304478.5791008,
+  "detected_at_iso": "2026-12-15T03:14:38Z",
+  "turn_index": 9004
+}

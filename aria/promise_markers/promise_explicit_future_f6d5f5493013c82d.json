@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll verify it on GitHub when it reports",
+  "promise_text": "I'll verify it on GitHub when it reports",
+  "detected_at_ts": 1796899387.1731434,
+  "detected_at_iso": "2026-12-10T10:43:07Z",
+  "turn_index": 8518
+}

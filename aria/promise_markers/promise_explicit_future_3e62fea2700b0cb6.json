@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll write a per-message list for my side so the two lists c",
+  "promise_text": "I'll write a per-message list for my side so the two lists can be laid against the shared collection by date",
+  "detected_at_ts": 1795985455.8336906,
+  "detected_at_iso": "2026-11-29T20:50:55Z",
+  "turn_index": 2530
+}

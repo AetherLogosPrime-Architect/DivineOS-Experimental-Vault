@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll close the stale structural-fix row once the commit land",
+  "promise_text": "I'll close the stale structural-fix row once the commit lands",
+  "detected_at_ts": 1796662366.8998947,
+  "detected_at_iso": "2026-12-07T16:52:46Z",
+  "turn_index": 8191
+}

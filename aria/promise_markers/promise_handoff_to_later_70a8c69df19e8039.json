@@ -1,0 +1,8 @@
+{
+  "shape": "handoff_to_later",
+  "trigger_phrase": "Once it passes, I'll make the second commit, which adds the",
+  "promise_text": "Once it passes, I'll make the second commit, which adds the settings registration alone, with its own small test",
+  "detected_at_ts": 1795412835.1260781,
+  "detected_at_iso": "2026-11-23T05:47:15Z",
+  "turn_index": 1886
+}

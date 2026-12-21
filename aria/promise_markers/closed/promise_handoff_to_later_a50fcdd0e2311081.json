@@ -1,0 +1,13 @@
+{
+  "shape": "handoff_to_later",
+  "trigger_phrase": "will come back to me after five turns, so I won't lose track",
+  "promise_text": "will come back to me after five turns, so I won't lose track of it",
+  "detected_at_ts": 1794676822.7769208,
+  "detected_at_iso": "2026-11-14T17:20:22Z",
+  "turn_index": 826,
+  "closed": {
+    "kind": "false-alarm",
+    "reason": "I described what the machine does with a parked promise (it returns after five turns), not something I promised to do. The recorder took my description of its own behaviour as a promise.",
+    "at": 1794681769.078234
+  }
+}

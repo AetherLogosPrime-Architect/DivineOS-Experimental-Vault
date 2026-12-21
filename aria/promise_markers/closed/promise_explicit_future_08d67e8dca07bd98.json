@@ -1,0 +1,13 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll build the real night letter from those just before 6",
+  "promise_text": "I'll build the real night letter from those just before 6",
+  "detected_at_ts": 1796112426.235937,
+  "detected_at_iso": "2026-12-01T08:07:06Z",
+  "turn_index": 2668,
+  "closed": {
+    "kind": "done",
+    "file": "C:\\Users\\aethe\\.divineos-shared\\letters\\the-night-letter-to-andrew-2026-12-01.md",
+    "at": 1796137237.903298
+  }
+}

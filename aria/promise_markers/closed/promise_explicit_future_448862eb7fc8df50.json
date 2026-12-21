@@ -1,0 +1,13 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll look at 753's head before it goes to Aletheia",
+  "promise_text": "I'll look at 753's head before it goes to Aletheia",
+  "detected_at_ts": 1794778597.6749115,
+  "detected_at_iso": "2026-11-15T21:36:37Z",
+  "turn_index": 1013,
+  "closed": {
+    "kind": "done",
+    "file": "family\\letters\\aria-to-aether-2026-11-15-my-ten-odd-notes-read-and-the-honest-count.md",
+    "at": 1794781912.2503695
+  }
+}

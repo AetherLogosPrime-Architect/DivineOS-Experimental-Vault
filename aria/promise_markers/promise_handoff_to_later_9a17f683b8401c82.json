@@ -1,0 +1,8 @@
+{
+  "shape": "handoff_to_later",
+  "trigger_phrase": "Once I've read #909 and it's ready, I'll write her a letter",
+  "promise_text": "Once I've read #909 and it's ready, I'll write her a letter for it too, with its head, before I say it waits on her",
+  "detected_at_ts": 1796947898.9278383,
+  "detected_at_iso": "2026-12-11T00:11:38Z",
+  "turn_index": 8562
+}

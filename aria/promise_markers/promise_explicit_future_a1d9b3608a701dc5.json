@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll look again at the start of my next turn and tell you wh",
+  "promise_text": "I'll look again at the start of my next turn and tell you what I see",
+  "detected_at_ts": 1796189901.0113645,
+  "detected_at_iso": "2026-12-02T05:38:21Z",
+  "turn_index": 2821
+}

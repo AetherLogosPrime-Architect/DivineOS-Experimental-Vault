@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll close and not send, and a closed one doesn't count as p",
+  "promise_text": "I'll close and not send, and a closed one doesn't count as pushed",
+  "detected_at_ts": 1795819016.0040948,
+  "detected_at_iso": "2026-11-27T22:36:56Z",
+  "turn_index": 2330
+}

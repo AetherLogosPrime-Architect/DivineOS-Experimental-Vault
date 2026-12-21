@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll write your answer into the plan and tell Aether, so it'",
+  "promise_text": "I'll write your answer into the plan and tell Aether, so it's recorded and not just in tonight's conversation",
+  "detected_at_ts": 1796112702.6314857,
+  "detected_at_iso": "2026-12-01T08:11:42Z",
+  "turn_index": 2671
+}

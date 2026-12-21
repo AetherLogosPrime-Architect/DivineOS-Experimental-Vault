@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll build it on a fresh branch off main, as the original en",
+  "promise_text": "I'll build it on a fresh branch off main, as the original entry asked, with the tests first",
+  "detected_at_ts": 1796098379.053718,
+  "detected_at_iso": "2026-12-01T04:12:59Z",
+  "turn_index": 2639
+}

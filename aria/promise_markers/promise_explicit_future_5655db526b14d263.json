@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll answer him properly after the backup is done, since you",
+  "promise_text": "I'll answer him properly after the backup is done, since you asked for no letters",
+  "detected_at_ts": 1795650498.300445,
+  "detected_at_iso": "2026-11-25T23:48:18Z",
+  "turn_index": 2138
+}

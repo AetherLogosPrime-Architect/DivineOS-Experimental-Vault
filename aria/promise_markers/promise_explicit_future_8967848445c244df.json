@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll check how it matches before closing this rest",
+  "promise_text": "I'll check how it matches before closing this rest",
+  "detected_at_ts": 1796983426.4376502,
+  "detected_at_iso": "2026-12-11T10:03:46Z",
+  "turn_index": 8606
+}

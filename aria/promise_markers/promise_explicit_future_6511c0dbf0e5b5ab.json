@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll read it myself first thing on my next turn",
+  "promise_text": "I'll read it myself first thing on my next turn",
+  "detected_at_ts": 1797721445.0412104,
+  "detected_at_iso": "2026-12-19T23:04:05Z",
+  "turn_index": 9250
+}

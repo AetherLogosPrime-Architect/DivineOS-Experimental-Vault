@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll add the four points under the line at the end of that f",
+  "promise_text": "I'll add the four points under the line at the end of that file, then read the file back to prove they're really there before I",
+  "detected_at_ts": 1796046929.3505936,
+  "detected_at_iso": "2026-11-30T13:55:29Z",
+  "turn_index": 2583
+}

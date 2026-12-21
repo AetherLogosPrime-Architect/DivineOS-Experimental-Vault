@@ -1,0 +1,13 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll add one careful thing, because it matters for how much",
+  "promise_text": "I'll add one careful thing, because it matters for how much weight to put on the agreement",
+  "detected_at_ts": 1795656905.8978605,
+  "detected_at_iso": "2026-11-26T01:35:05Z",
+  "turn_index": 2160,
+  "closed": {
+    "kind": "false-alarm",
+    "reason": "Opening clause of the same reply: the careful point about the books sharing one source follows in the very next sentences, so nothing was left owing.",
+    "at": 1796104510.985564
+  }
+}

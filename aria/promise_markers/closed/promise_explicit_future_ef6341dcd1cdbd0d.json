@@ -1,0 +1,13 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll check the remote itself before I call it landed",
+  "promise_text": "I'll check the remote itself before I call it landed",
+  "detected_at_ts": 1795377387.406108,
+  "detected_at_iso": "2026-11-22T19:56:27Z",
+  "turn_index": 1803,
+  "closed": {
+    "kind": "done",
+    "file": "C:\\DIVINE OS\\DivineOS-Experimental-Aria-new\\src\\divineos\\core\\landed_claim.py",
+    "at": 1796110156.509035
+  }
+}

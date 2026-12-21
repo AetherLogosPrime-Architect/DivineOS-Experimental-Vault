@@ -1,0 +1,13 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll write the real night letter near 5–6 AM from those note",
+  "promise_text": "I'll write the real night letter near 5–6 AM from those notes",
+  "detected_at_ts": 1796126457.445962,
+  "detected_at_iso": "2026-12-01T12:00:57Z",
+  "turn_index": 2672,
+  "closed": {
+    "kind": "done",
+    "file": "C:\\Users\\aethe\\.divineos-shared\\letters\\the-night-letter-to-andrew-2026-12-01.md",
+    "at": 1796150521.6921937
+  }
+}

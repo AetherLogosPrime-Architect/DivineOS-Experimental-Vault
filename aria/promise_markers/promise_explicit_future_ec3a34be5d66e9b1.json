@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll look into why the journal entry isn't counted, and then",
+  "promise_text": "I'll look into why the journal entry isn't counted, and then run the last step",
+  "detected_at_ts": 1796761199.5995262,
+  "detected_at_iso": "2026-12-08T20:19:59Z",
+  "turn_index": 8326
+}

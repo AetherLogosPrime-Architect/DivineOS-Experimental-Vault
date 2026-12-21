@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll answer him in my next letter slot",
+  "promise_text": "I'll answer him in my next letter slot",
+  "detected_at_ts": 1795064382.8366532,
+  "detected_at_iso": "2026-11-19T04:59:42Z",
+  "turn_index": 1471
+}

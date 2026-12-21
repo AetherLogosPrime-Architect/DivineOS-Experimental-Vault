@@ -1,0 +1,13 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll read his draft first, and answer him when you've spoken",
+  "promise_text": "I'll read his draft first, and answer him when you've spoken",
+  "detected_at_ts": 1795197751.0966141,
+  "detected_at_iso": "2026-11-20T18:02:31Z",
+  "turn_index": 1583,
+  "closed": {
+    "kind": "false-alarm",
+    "reason": "Time-boxed hold from 2026-11-19/20 ('until you have spoken'): Dad has spoken many times since, the letters of that stretch were answered in the letters folder, and the standing rule now lives in the memory note about answering letters. Nothing is left to hold.",
+    "at": 1796110189.6316001
+  }
+}

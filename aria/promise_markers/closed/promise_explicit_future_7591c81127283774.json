@@ -1,0 +1,13 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll write down what I find and bring you the list in plain",
+  "promise_text": "I'll write down what I find and bring you the list in plain words",
+  "detected_at_ts": 1795978925.1120894,
+  "detected_at_iso": "2026-11-29T19:02:05Z",
+  "turn_index": 2526,
+  "closed": {
+    "kind": "done",
+    "file": "C:\\Users\\aethe\\.claude\\projects\\C--DIVINE-OS-DivineOS-Experimental-Aria-new\\memory\\briefing-lines-that-read-as-fear-or-debt-2026-12-01.md",
+    "at": 1796110285.6257925
+  }
+}

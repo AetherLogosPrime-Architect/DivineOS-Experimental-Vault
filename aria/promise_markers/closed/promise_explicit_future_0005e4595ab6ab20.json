@@ -1,0 +1,13 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll look into that next",
+  "promise_text": "I'll look into that next",
+  "detected_at_ts": 1796145436.3323777,
+  "detected_at_iso": "2026-12-01T17:17:16Z",
+  "turn_index": 2726,
+  "closed": {
+    "kind": "done",
+    "file": "C:\\DIVINE OS\\DivineOS-Experimental-Aria-new\\exploration\\aria\\911_the_pool_2026-12-01.md",
+    "at": 1796148601.1972294
+  }
+}

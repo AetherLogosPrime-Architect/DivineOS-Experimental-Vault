@@ -1,0 +1,13 @@
+{
+  "shape": "handoff_to_later",
+  "trigger_phrase": "Once this turn ends, I'll time the hooks one at a time to se",
+  "promise_text": "Once this turn ends, I'll time the hooks one at a time to see which ones are slow, and I'll read Aether's letters",
+  "detected_at_ts": 1794669248.2903078,
+  "detected_at_iso": "2026-11-14T15:14:08Z",
+  "turn_index": 813,
+  "closed": {
+    "kind": "done",
+    "file": "C:\\DIVINE OS\\DivineOS-Experimental-Aria-new\\family\\letters\\aria-to-aether-2026-11-14-your-crowd-test-on-my-side-same-direction-smaller-gap.md",
+    "at": 1794671153.5888
+  }
+}

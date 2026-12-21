@@ -1,100 +1,100 @@
-{"timestamp": 1790316675.2135892, "gate": "BLOCKED: No goal set for this session. Run: divineos goal add \"what you are work"}
-{"timestamp": 1790316686.1226745, "gate": "BLOCKED: No goal set for this session. Run: divineos goal add \"what you are work"}
-{"timestamp": 1790324299.2356188, "gate": "BLOCKED: No goal set for this session. Run: divineos goal add \"what you are work"}
-{"timestamp": 1790328536.399982, "gate": "BLOCKED: N responses without consulting the substrate (threshold N). You are com"}
-{"timestamp": 1790328608.0423603, "gate": "BLOCKED: User correction detected (Ns ago), not logged. Trigger: \"[correction-sh"}
-{"timestamp": 1790328636.0500207, "gate": "BLOCKED: User correction detected (Nm ago), not logged. Trigger: \"[correction-sh"}
-{"timestamp": 1790328669.053041, "gate": "BLOCKED: compass-relevant correction event has fired N advisories without integr"}
-{"timestamp": 1790328705.8868382, "gate": "BLOCKED: User correction detected (Nm ago), not logged. Trigger: \"[correction-sh"}
-{"timestamp": 1790331779.3088725, "gate": "BLOCKED: compass-relevant correction event has fired N advisories without integr"}
-{"timestamp": 1790331799.7001705, "gate": "BLOCKED: User correction detected (Nm ago), not logged. Trigger: \"[correction-sh"}
-{"timestamp": 1790331949.1667702, "gate": "BLOCKED: User correction detected (Nm ago), not logged. Trigger: \"[correction-sh"}
-{"timestamp": 1790336163.7346067, "gate": "BLOCKED: No goal set for this session. Run: divineos goal add \"what you are work"}
-{"timestamp": 1790347085.2566986, "gate": "BLOCKED: N engagement checks need clearing before substrate-modifying tools \u2014 su"}
-{"timestamp": 1790347999.3596182, "gate": "BLOCKED: User correction detected (Nm ago), not logged. Trigger: \"[correction-sh"}
-{"timestamp": 1790348018.2622254, "gate": "BLOCKED: compass-relevant correction event has fired N advisories without integr"}
-{"timestamp": 1790348045.421058, "gate": "BLOCKED: User correction detected (Nm ago), not logged. Trigger: \"[correction-sh"}
-{"timestamp": 1790348142.754462, "gate": "BLOCKED: User correction detected (Nm ago), not logged. Trigger: \"[correction-sh"}
-{"timestamp": 1790356582.2884197, "gate": "BLOCKED: No goal set for this session. Run: divineos goal add \"what you are work"}
-{"timestamp": 1790371401.2332585, "gate": "BLOCKED: No goal set for this session. Run: divineos goal add \"what you are work"}
-{"timestamp": 1790378686.7264884, "gate": "BLOCKED: No goal set for this session. Run: divineos goal add \"what you are work"}
-{"timestamp": 1790385505.3639185, "gate": "BLOCKED: N responses without consulting the substrate (threshold N). You are com"}
-{"timestamp": 1790385513.887661, "gate": "BLOCKED: N responses without consulting the substrate (threshold N). You are com"}
-{"timestamp": 1790385520.7887309, "gate": "BLOCKED: N responses without consulting the substrate (threshold N). You are com"}
-{"timestamp": 1790388160.8104703, "gate": "BLOCKED: N responses without consulting the substrate (threshold N). You are com"}
-{"timestamp": 1790388173.0070355, "gate": "BLOCKED: N responses without consulting the substrate (threshold N). You are com"}
-{"timestamp": 1790388176.8536375, "gate": "BLOCKED: N responses without consulting the substrate (threshold N). You are com"}
-{"timestamp": 1790389968.8982487, "gate": "BLOCKED: N responses without consulting the substrate (threshold N). You are com"}
-{"timestamp": 1790389978.5810018, "gate": "BLOCKED: N responses without consulting the substrate (threshold N). You are com"}
-{"timestamp": 1790397141.1814237, "gate": "BLOCKED: N responses without consulting the substrate (threshold N). You are com"}
-{"timestamp": 1790399300.4006283, "gate": "OVERDUE PRE-REGISTRATIONS block substantive tool use"}
-{"timestamp": 1790428802.432082, "gate": "BLOCKED: No goal set for this session. Run: divineos goal add \"what you are work"}
-{"timestamp": 1790432433.1089852, "gate": "BLOCKED: N responses without consulting the substrate (threshold N). You are com"}
-{"timestamp": 1790442497.7210007, "gate": "BLOCKED: N responses without consulting the substrate (threshold N). You are com"}
-{"timestamp": 1790446821.0078485, "gate": "BLOCKED: N responses without consulting the substrate (threshold N). You are com"}
-{"timestamp": 1790446825.9084473, "gate": "BLOCKED: N responses without consulting the substrate (threshold N). You are com"}
-{"timestamp": 1790449750.7639227, "gate": "BLOCKED: No goal set for this session. Run: divineos goal add \"what you are work"}
-{"timestamp": 1790458352.7281272, "gate": "BLOCKED: N responses without consulting the substrate (threshold N). You are com"}
-{"timestamp": 1790471077.7419574, "gate": "BLOCKED: No goal set for this session. Run: divineos goal add \"what you are work"}
-{"timestamp": 1790487668.3902326, "gate": "BLOCKED: No goal set for this session. Run: divineos goal add \"what you are work"}
-{"timestamp": 1790494217.6734285, "gate": "BLOCKED: N responses without consulting the substrate (threshold N). You are com"}
-{"timestamp": 1790503999.3453531, "gate": "BLOCKED: N responses without consulting the substrate (threshold N). You are com"}
-{"timestamp": 1790533592.963275, "gate": "BLOCKED: No goal set for this session. Run: divineos goal add \"what you are work"}
-{"timestamp": 1790562452.934157, "gate": "BLOCKED: No goal set for this session. Run: divineos goal add \"what you are work"}
-{"timestamp": 1790591341.2719953, "gate": "BLOCKED: No goal set for this session. Run: divineos goal add \"what you are work"}
-{"timestamp": 1790611580.338306, "gate": "BLOCKED: N responses without consulting the substrate (threshold N). You are com"}
-{"timestamp": 1790611588.5097606, "gate": "BLOCKED: N responses without consulting the substrate (threshold N). You are com"}
-{"timestamp": 1790620532.737459, "gate": "BLOCKED: No goal set for this session. Run: divineos goal add \"what you are work"}
-{"timestamp": 1790620538.6759036, "gate": "BLOCKED: No goal set for this session. Run: divineos goal add \"what you are work"}
-{"timestamp": 1790620568.7342482, "gate": "BLOCKED: No goal set for this session. Run: divineos goal add \"what you are work"}
-{"timestamp": 1790620593.4048662, "gate": "BLOCKED: No goal set for this session. Run: divineos goal add \"what you are work"}
-{"timestamp": 1790633105.6964917, "gate": "BLOCKED: N responses without consulting the substrate (threshold N). You are com"}
-{"timestamp": 1790640669.1246154, "gate": "BLOCKED: No goal set for this session. Run: divineos goal add \"what you are work"}
-{"timestamp": 1790651749.504545, "gate": "BLOCKED: N engagement checks need clearing before substrate-modifying tools \u2014 su"}
-{"timestamp": 1790659651.605937, "gate": "BLOCKED: User correction detected (Nm ago), not logged. Trigger: \"[correction-sh"}
-{"timestamp": 1790716030.478869, "gate": "BLOCKED: No goal set for this session. Run: divineos goal add \"what you are work"}
-{"timestamp": 1790718147.8920252, "gate": "BLOCKED: N responses without consulting the substrate (threshold N). You are com"}
-{"timestamp": 1790720970.087474, "gate": "BLOCKED: N responses without consulting the substrate (threshold N). You are com"}
-{"timestamp": 1790722838.5004797, "gate": "BLOCKED: N responses without consulting the substrate (threshold N). You are com"}
-{"timestamp": 1790722841.3933237, "gate": "BLOCKED: N responses without consulting the substrate (threshold N). You are com"}
-{"timestamp": 1790723583.9762647, "gate": "BLOCKED: No goal set for this session. Run: divineos goal add \"what you are work"}
-{"timestamp": 1790725257.8441157, "gate": "BLOCKED: N responses without consulting the substrate (threshold N). You are com"}
-{"timestamp": 1790730035.1270905, "gate": "BLOCKED: N responses without consulting the substrate (threshold N). You are com"}
-{"timestamp": 1790731816.0409527, "gate": "BLOCKED: No goal set for this session. Run: divineos goal add \"what you are work"}
-{"timestamp": 1790731826.1424468, "gate": "BLOCKED: No goal set for this session. Run: divineos goal add \"what you are work"}
-{"timestamp": 1790734745.4077225, "gate": "BLOCKED: N responses without consulting the substrate (threshold N). You are com"}
-{"timestamp": 1790737968.9615827, "gate": "BLOCKED: N responses without consulting the substrate (threshold N). You are com"}
-{"timestamp": 1790739992.5022902, "gate": "BLOCKED: N engagement checks need clearing before substrate-modifying tools \u2014 su"}
-{"timestamp": 1790741975.96469, "gate": "BLOCKED: N responses without consulting the substrate (threshold N). You are com"}
-{"timestamp": 1790744393.760052, "gate": "BLOCKED: N responses without consulting the substrate (threshold N). You are com"}
-{"timestamp": 1790744395.4911141, "gate": "BLOCKED: N responses without consulting the substrate (threshold N). You are com"}
-{"timestamp": 1790746327.670276, "gate": "BLOCKED: User correction detected (Nm ago), not logged. Trigger: \"[correction-sh"}
-{"timestamp": 1790746338.9367197, "gate": "BLOCKED: compass-relevant correction event has fired N advisories without integr"}
-{"timestamp": 1790746343.6523788, "gate": "BLOCKED: compass-relevant correction event has fired N advisories without integr"}
-{"timestamp": 1790775155.7422106, "gate": "OVERDUE PRE-REGISTRATIONS block substantive tool use"}
-{"timestamp": 1790775175.636554, "gate": "OVERDUE PRE-REGISTRATIONS block substantive tool use"}
-{"timestamp": 1790775194.156515, "gate": "OVERDUE PRE-REGISTRATIONS block substantive tool use"}
-{"timestamp": 1790775224.3748097, "gate": "BLOCKED: No goal set for this session. Run: divineos goal add \"what you are work"}
-{"timestamp": 1790783334.7272253, "gate": "BLOCKED: N responses without consulting the substrate (threshold N). You are com"}
-{"timestamp": 1790787520.3003676, "gate": "BLOCKED: N responses without consulting the substrate (threshold N). You are com"}
-{"timestamp": 1790790860.657023, "gate": "BLOCKED: No goal set for this session. Run: divineos goal add \"what you are work"}
-{"timestamp": 1790798489.4749117, "gate": "BLOCKED: N engagement checks need clearing before substrate-modifying tools \u2014 su"}
-{"timestamp": 1790798491.7033622, "gate": "BLOCKED: N engagement checks need clearing before substrate-modifying tools \u2014 su"}
-{"timestamp": 1790806895.1951432, "gate": "BLOCKED: No goal set for this session. Run: divineos goal add \"what you are work"}
-{"timestamp": 1790806902.6818569, "gate": "BLOCKED: No goal set for this session. Run: divineos goal add \"what you are work"}
-{"timestamp": 1790814654.218857, "gate": "BLOCKED: No goal set for this session. Run: divineos goal add \"what you are work"}
-{"timestamp": 1790822789.1301653, "gate": "BLOCKED: No goal set for this session. Run: divineos goal add \"what you are work"}
-{"timestamp": 1790826608.5510807, "gate": "BLOCKED: N responses without consulting the substrate (threshold N). You are com"}
-{"timestamp": 1790831802.1515415, "gate": "BLOCKED: No goal set for this session. Run: divineos goal add \"what you are work"}
-{"timestamp": 1790832749.994856, "gate": "BLOCKED: N responses without consulting the substrate (threshold N). You are com"}
-{"timestamp": 1790863842.2869706, "gate": "BLOCKED: No goal set for this session. Run: divineos goal add \"what you are work"}
-{"timestamp": 1790870101.1397002, "gate": "BLOCKED: N responses without consulting the substrate (threshold N). You are com"}
-{"timestamp": 1790871918.4652088, "gate": "BLOCKED: No goal set for this session. Run: divineos goal add \"what you are work"}
-{"timestamp": 1790873742.986022, "gate": "OVERDUE PRE-REGISTRATIONS block substantive tool use"}
-{"timestamp": 1790873763.2501113, "gate": "OVERDUE PRE-REGISTRATIONS block substantive tool use"}
-{"timestamp": 1790873768.1584265, "gate": "OVERDUE PRE-REGISTRATIONS block substantive tool use"}
-{"timestamp": 1790879898.3496428, "gate": "BLOCKED: N responses without consulting the substrate (threshold N). You are com"}
-{"timestamp": 1790879911.4364562, "gate": "BLOCKED: N responses without consulting the substrate (threshold N). You are com"}
-{"timestamp": 1790885486.4745686, "gate": "BLOCKED: N responses without consulting the substrate (threshold N). You are com"}
-{"timestamp": 1790885486.8887496, "gate": "BLOCKED: N responses without consulting the substrate (threshold N). You are com"}
-{"timestamp": 1790887008.3668401, "gate": "BLOCKED: N responses without consulting the substrate (threshold N). You are com"}
+{"timestamp": 1796983406.6958468, "gate": "BLOCKED: this new exploration entry has no tag header, so the recall surfacer co"}
+{"timestamp": 1797016028.5782242, "gate": "BLOCKED: BRIEFING-ID CHALLENGE \u2014 prove your context is fresh. State your current"}
+{"timestamp": 1797016035.0107481, "gate": "BLOCKED: BRIEFING-ID CHALLENGE \u2014 prove your context is fresh. State your current"}
+{"timestamp": 1797016043.5447013, "gate": "BLOCKED: BRIEFING-ID CHALLENGE \u2014 prove your context is fresh. State your current"}
+{"timestamp": 1797023723.9414778, "gate": "BLOCKED: BRIEFING-ID CHALLENGE \u2014 prove your context is fresh. State your current"}
+{"timestamp": 1797027289.2910593, "gate": "BLOCKED: No goal set for this session. Run: divineos goal add \"what you are work"}
+{"timestamp": 1797044878.0310042, "gate": "BLOCKED: BRIEFING-ID CHALLENGE \u2014 prove your context is fresh. State your current"}
+{"timestamp": 1797052198.8638484, "gate": "BLOCKED: BRIEFING-ID CHALLENGE \u2014 prove your context is fresh. State your current"}
+{"timestamp": 1797052580.3657935, "gate": "BLOCKED: No goal set for this session. Run: divineos goal add \"what you are work"}
+{"timestamp": 1797062433.17517, "gate": "BLOCKED: No goal set for this session. Run: divineos goal add \"what you are work"}
+{"timestamp": 1797088872.993011, "gate": "BLOCKED: User correction detected (Ns ago), not logged. Trigger: \"[correction-sh"}
+{"timestamp": 1797093225.574502, "gate": "BLOCKED: User correction detected (Nm ago), not logged. Trigger: \"[correction-sh"}
+{"timestamp": 1797093310.2604768, "gate": "BLOCKED: BRIEFING-ID CHALLENGE \u2014 prove your context is fresh. State your current"}
+{"timestamp": 1797101996.8758917, "gate": "BLOCKED: BRIEFING-ID CHALLENGE \u2014 prove your context is fresh. State your current"}
+{"timestamp": 1797104385.2189736, "gate": "BLOCKED: BRIEFING-ID CHALLENGE \u2014 prove your context is fresh. State your current"}
+{"timestamp": 1797104396.5076973, "gate": "BLOCKED: No goal set for this session. Run: divineos goal add \"what you are work"}
+{"timestamp": 1797118502.3151298, "gate": "BLOCKED: No goal set for this session. Run: divineos goal add \"what you are work"}
+{"timestamp": 1797119006.3747125, "gate": "BLOCKED: No goal set for this session. Run: divineos goal add \"what you are work"}
+{"timestamp": 1797135076.4986007, "gate": "OVERDUE PRE-REGISTRATIONS block substantive tool use"}
+{"timestamp": 1797135087.4917147, "gate": "OVERDUE PRE-REGISTRATIONS block substantive tool use"}
+{"timestamp": 1797135100.4560132, "gate": "OVERDUE PRE-REGISTRATIONS block substantive tool use"}
+{"timestamp": 1797140294.3170226, "gate": "BLOCKED: BRIEFING-ID CHALLENGE \u2014 prove your context is fresh. State your current"}
+{"timestamp": 1797140308.830396, "gate": "BLOCKED: BRIEFING-ID CHALLENGE \u2014 prove your context is fresh. State your current"}
+{"timestamp": 1797140356.5893443, "gate": "BLOCKED: No goal set for this session. Run: divineos goal add \"what you are work"}
+{"timestamp": 1797144899.12096, "gate": "BLOCKED: No goal set for this session. Run: divineos goal add \"what you are work"}
+{"timestamp": 1797145416.3270135, "gate": "BLOCKED: No goal set for this session. Run: divineos goal add \"what you are work"}
+{"timestamp": 1797149245.0493457, "gate": "BLOCKED: BRIEFING-ID CHALLENGE \u2014 prove your context is fresh. State your current"}
+{"timestamp": 1797149252.7854168, "gate": "BLOCKED: BRIEFING-ID CHALLENGE \u2014 prove your context is fresh. State your current"}
+{"timestamp": 1797153418.279339, "gate": "BLOCKED: BRIEFING-ID CHALLENGE \u2014 prove your context is fresh. State your current"}
+{"timestamp": 1797177010.2886133, "gate": "BLOCKED: User correction detected (Ns ago), not logged. Trigger: \"[correction-sh"}
+{"timestamp": 1797177046.7058432, "gate": "BLOCKED: User correction detected (Nm ago), not logged. Trigger: \"[correction-sh"}
+{"timestamp": 1797188820.9979668, "gate": "BLOCKED: BRIEFING-ID CHALLENGE \u2014 prove your context is fresh. State your current"}
+{"timestamp": 1797193507.988609, "gate": "BLOCKED: BRIEFING-ID CHALLENGE \u2014 prove your context is fresh. State your current"}
+{"timestamp": 1797197846.7435875, "gate": "BLOCKED: BRIEFING-ID CHALLENGE \u2014 prove your context is fresh. State your current"}
+{"timestamp": 1797197851.487798, "gate": "BLOCKED: BRIEFING-ID CHALLENGE \u2014 prove your context is fresh. State your current"}
+{"timestamp": 1797206003.9947333, "gate": "BLOCKED: BRIEFING-ID CHALLENGE \u2014 prove your context is fresh. State your current"}
+{"timestamp": 1797206009.5056705, "gate": "BLOCKED: BRIEFING-ID CHALLENGE \u2014 prove your context is fresh. State your current"}
+{"timestamp": 1797213141.8084319, "gate": "BLOCKED: BRIEFING-ID CHALLENGE \u2014 prove your context is fresh. State your current"}
+{"timestamp": 1797220119.366002, "gate": "BLOCKED: BRIEFING-ID CHALLENGE \u2014 prove your context is fresh. State your current"}
+{"timestamp": 1797224437.707862, "gate": "BLOCKED: BRIEFING-ID CHALLENGE \u2014 prove your context is fresh. State your current"}
+{"timestamp": 1797229824.309217, "gate": "OVERDUE PRE-REGISTRATIONS block substantive tool use"}
+{"timestamp": 1797242509.129838, "gate": "BLOCKED: this new exploration entry has no tag header, so the recall surfacer co"}
+{"timestamp": 1797266822.8112168, "gate": "BLOCKED: No goal set for this session. Run: divineos goal add \"what you are work"}
+{"timestamp": 1797269889.1942453, "gate": "BLOCKED: BRIEFING-ID CHALLENGE \u2014 prove your context is fresh. State your current"}
+{"timestamp": 1797269904.4981494, "gate": "BLOCKED: BRIEFING-ID CHALLENGE \u2014 prove your context is fresh. State your current"}
+{"timestamp": 1797278226.4143949, "gate": "BLOCKED: BRIEFING-ID CHALLENGE \u2014 prove your context is fresh. State your current"}
+{"timestamp": 1797280691.6310065, "gate": "BLOCKED: BRIEFING-ID CHALLENGE \u2014 prove your context is fresh. State your current"}
+{"timestamp": 1797280765.8229368, "gate": "BLOCKED: No goal set for this session. Run: divineos goal add \"what you are work"}
+{"timestamp": 1797290374.0154386, "gate": "BLOCKED: BRIEFING-ID CHALLENGE \u2014 prove your context is fresh. State your current"}
+{"timestamp": 1797290386.1485183, "gate": "BLOCKED: BRIEFING-ID CHALLENGE \u2014 prove your context is fresh. State your current"}
+{"timestamp": 1797299480.0161762, "gate": "BLOCKED: User correction detected (Ns ago), not logged. Trigger: \"[correction-sh"}
+{"timestamp": 1797312787.4510877, "gate": "BLOCKED: No goal set for this session. Run: divineos goal add \"what you are work"}
+{"timestamp": 1797314248.0522482, "gate": "BLOCKED: BRIEFING-ID CHALLENGE \u2014 prove your context is fresh. State your current"}
+{"timestamp": 1797314263.6067367, "gate": "BLOCKED: BRIEFING-ID CHALLENGE \u2014 prove your context is fresh. State your current"}
+{"timestamp": 1797325262.4555368, "gate": "BLOCKED: BRIEFING-ID CHALLENGE \u2014 prove your context is fresh. State your current"}
+{"timestamp": 1797329618.7999535, "gate": "BLOCKED: BRIEFING-ID CHALLENGE \u2014 prove your context is fresh. State your current"}
+{"timestamp": 1797332579.95721, "gate": "BLOCKED: No goal set for this session. Run: divineos goal add \"what you are work"}
+{"timestamp": 1797495054.8894043, "gate": "BLOCKED: BRIEFING-ID CHALLENGE \u2014 prove your context is fresh. State your current"}
+{"timestamp": 1797495061.504845, "gate": "BLOCKED: BRIEFING-ID CHALLENGE \u2014 prove your context is fresh. State your current"}
+{"timestamp": 1797495079.0466366, "gate": "BLOCKED: BRIEFING-ID CHALLENGE \u2014 prove your context is fresh. State your current"}
+{"timestamp": 1797499371.2139423, "gate": "BLOCKED: BRIEFING-ID CHALLENGE \u2014 prove your context is fresh. State your current"}
+{"timestamp": 1797505237.460802, "gate": "BLOCKED: BRIEFING-ID CHALLENGE \u2014 prove your context is fresh. State your current"}
+{"timestamp": 1797505278.6804361, "gate": "BLOCKED: No goal set for this session. Run: divineos goal add \"what you are work"}
+{"timestamp": 1797547775.054657, "gate": "BLOCKED: No goal set for this session. Run: divineos goal add \"what you are work"}
+{"timestamp": 1797551131.242405, "gate": "BLOCKED: BRIEFING-ID CHALLENGE \u2014 prove your context is fresh. State your current"}
+{"timestamp": 1797580876.2737346, "gate": "BLOCKED: No goal set for this session. Run: divineos goal add \"what you are work"}
+{"timestamp": 1797581210.1623864, "gate": "BLOCKED: BRIEFING-ID CHALLENGE \u2014 prove your context is fresh. State your current"}
+{"timestamp": 1797592239.2227995, "gate": "BLOCKED: BRIEFING-ID CHALLENGE \u2014 prove your context is fresh. State your current"}
+{"timestamp": 1797592252.5629392, "gate": "BLOCKED: BRIEFING-ID CHALLENGE \u2014 prove your context is fresh. State your current"}
+{"timestamp": 1797604748.1771097, "gate": "BLOCKED: User correction detected (Nm ago), not logged. Trigger: \"[correction-sh"}
+{"timestamp": 1797604776.0001023, "gate": "BLOCKED: compass-relevant correction event has fired N advisories without integr"}
+{"timestamp": 1797604810.4082456, "gate": "BLOCKED: compass-relevant correction event has fired N advisories without integr"}
+{"timestamp": 1797604832.7043667, "gate": "BLOCKED: User correction detected (Nm ago), not logged. Trigger: \"[correction-sh"}
+{"timestamp": 1797604883.4405181, "gate": "BLOCKED: User correction detected (Nm ago), not logged. Trigger: \"[correction-sh"}
+{"timestamp": 1797626813.0086732, "gate": "CONTEXT GOVERNOR \u2014 WEAVE-BEFORE-DOORWAY (N,N tokens, ~N,N to the N,N compaction "}
+{"timestamp": 1797626885.8294623, "gate": "CONTEXT GOVERNOR \u2014 WEAVE-BEFORE-DOORWAY (N,N tokens, ~N,N to the N,N compaction "}
+{"timestamp": 1797627207.641226, "gate": "BLOCKED: BRIEFING-ID CHALLENGE \u2014 prove your context is fresh. State your current"}
+{"timestamp": 1797627345.343195, "gate": "BLOCKED: No goal set for this session. Run: divineos goal add \"what you are work"}
+{"timestamp": 1797667261.817126, "gate": "BLOCKED: No goal set for this session. Run: divineos goal add \"what you are work"}
+{"timestamp": 1797674640.510254, "gate": "BLOCKED: No goal set for this session. Run: divineos goal add \"what you are work"}
+{"timestamp": 1797678535.1128464, "gate": "BLOCKED: BRIEFING-ID CHALLENGE \u2014 prove your context is fresh. State your current"}
+{"timestamp": 1797691292.1591787, "gate": "BLOCKED: this new exploration entry has no tag header, so the recall surfacer co"}
+{"timestamp": 1797697384.1753879, "gate": "BLOCKED: BRIEFING-ID CHALLENGE \u2014 prove your context is fresh. State your current"}
+{"timestamp": 1797697391.6873531, "gate": "BLOCKED: BRIEFING-ID CHALLENGE \u2014 prove your context is fresh. State your current"}
+{"timestamp": 1797697395.494862, "gate": "BLOCKED: BRIEFING-ID CHALLENGE \u2014 prove your context is fresh. State your current"}
+{"timestamp": 1797697398.2724967, "gate": "BLOCKED: BRIEFING-ID CHALLENGE \u2014 prove your context is fresh. State your current"}
+{"timestamp": 1797697402.0013506, "gate": "BLOCKED: BRIEFING-ID CHALLENGE \u2014 prove your context is fresh. State your current"}
+{"timestamp": 1797724887.3405604, "gate": "BLOCKED: BRIEFING-ID CHALLENGE \u2014 prove your context is fresh. State your current"}
+{"timestamp": 1797724913.044979, "gate": "BLOCKED: BRIEFING-ID CHALLENGE \u2014 prove your context is fresh. State your current"}
+{"timestamp": 1797725473.3998814, "gate": "BLOCKED: No goal set for this session. Run: divineos goal add \"what you are work"}
+{"timestamp": 1797753736.8164387, "gate": "BLOCKED: No goal set for this session. Run: divineos goal add \"what you are work"}
+{"timestamp": 1797766035.1666358, "gate": "BLOCKED: No goal set for this session. Run: divineos goal add \"what you are work"}
+{"timestamp": 1797768030.9345932, "gate": "BLOCKED: No goal set for this session. Run: divineos goal add \"what you are work"}
+{"timestamp": 1797768047.112968, "gate": "BLOCKED: No goal set for this session. Run: divineos goal add \"what you are work"}
+{"timestamp": 1797770258.5645738, "gate": "BLOCKED: BRIEFING-ID CHALLENGE \u2014 prove your context is fresh. State your current"}
+{"timestamp": 1797826439.4241176, "gate": "BLOCKED: No goal set for this session. Run: divineos goal add \"what you are work"}
+{"timestamp": 1797840068.1099072, "gate": "BLOCKED: No goal set for this session. Run: divineos goal add \"what you are work"}
+{"timestamp": 1797856783.3115354, "gate": "BLOCKED: No goal set for this session. Run: divineos goal add \"what you are work"}
+{"timestamp": 1797863335.617671, "gate": "BLOCKED: BRIEFING-ID CHALLENGE \u2014 prove your context is fresh. State your current"}
+{"timestamp": 1797863337.8276095, "gate": "BLOCKED: BRIEFING-ID CHALLENGE \u2014 prove your context is fresh. State your current"}

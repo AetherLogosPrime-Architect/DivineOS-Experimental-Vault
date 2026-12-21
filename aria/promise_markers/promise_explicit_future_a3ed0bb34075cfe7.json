@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll check that file directly before I say anything about it",
+  "promise_text": "I'll check that file directly before I say anything about it, and I won't count the append as done until I have",
+  "detected_at_ts": 1796737531.2022793,
+  "detected_at_iso": "2026-12-08T13:45:31Z",
+  "turn_index": 8260
+}

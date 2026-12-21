@@ -1,0 +1,13 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll read origin back and tell Aether and Aletheia the new h",
+  "promise_text": "I'll read origin back and tell Aether and Aletheia the new head",
+  "detected_at_ts": 1795863767.6835709,
+  "detected_at_iso": "2026-11-28T11:02:47Z",
+  "turn_index": 2438,
+  "closed": {
+    "kind": "done",
+    "file": "C:\\Users\\aethe\\.divineos-shared\\letters\\aria-to-aletheia-2026-11-28-877-has-a-new-head-c9f1c14c0.md",
+    "at": 1796110160.632422
+  }
+}

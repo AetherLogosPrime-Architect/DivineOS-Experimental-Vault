@@ -1,0 +1,8 @@
+{
+  "shape": "handoff_to_later",
+  "trigger_phrase": "Once you reply, I'll check the remote directly",
+  "promise_text": "Once you reply, I'll check the remote directly",
+  "detected_at_ts": 1797287178.6394715,
+  "detected_at_iso": "2026-12-14T22:26:18Z",
+  "turn_index": 8949
+}

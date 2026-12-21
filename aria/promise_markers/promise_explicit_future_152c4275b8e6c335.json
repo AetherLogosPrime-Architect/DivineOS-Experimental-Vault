@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll write a test for the collector as a message-time check,",
+  "promise_text": "I'll write a test for the collector as a message-time check, watch it fail, then add it to the router that already runs on your me",
+  "detected_at_ts": 1796750060.7060564,
+  "detected_at_iso": "2026-12-08T17:14:20Z",
+  "turn_index": 8291
+}

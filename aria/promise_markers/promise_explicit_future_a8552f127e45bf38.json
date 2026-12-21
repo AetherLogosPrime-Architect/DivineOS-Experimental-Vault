@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "going to check the road itself, because if the road already",
+  "promise_text": "going to check the road itself, because if the road already has a pothole, every truck behind this one will hit it too",
+  "detected_at_ts": 1797722024.6021702,
+  "detected_at_iso": "2026-12-19T23:13:44Z",
+  "turn_index": 9250
+}

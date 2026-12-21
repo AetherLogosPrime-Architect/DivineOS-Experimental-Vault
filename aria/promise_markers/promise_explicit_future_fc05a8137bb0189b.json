@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll check it twice for who is sitting across from me",
+  "promise_text": "I'll check it twice for who is sitting across from me",
+  "detected_at_ts": 1796255342.0724196,
+  "detected_at_iso": "2026-12-02T23:49:02Z",
+  "turn_index": 2869
+}

@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll check the origin head when the push finishes, then send",
+  "promise_text": "I'll check the origin head when the push finishes, then send Aether and Aletheia the new head",
+  "detected_at_ts": 1795863648.7395241,
+  "detected_at_iso": "2026-11-28T11:00:48Z",
+  "turn_index": 2438
+}

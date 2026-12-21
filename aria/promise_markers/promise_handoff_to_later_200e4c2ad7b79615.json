@@ -1,0 +1,8 @@
+{
+  "shape": "handoff_to_later",
+  "trigger_phrase": "Once you decide, I'll do the rest, and I'll keep the fix to",
+  "promise_text": "Once you decide, I'll do the rest, and I'll keep the fix to the loop itself",
+  "detected_at_ts": 1796759291.8537736,
+  "detected_at_iso": "2026-12-08T19:48:11Z",
+  "turn_index": 8321
+}

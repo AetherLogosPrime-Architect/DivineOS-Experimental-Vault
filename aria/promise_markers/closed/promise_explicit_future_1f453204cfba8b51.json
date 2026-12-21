@@ -1,0 +1,13 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll build the merged list next, and I'll tell you when it's",
+  "promise_text": "I'll build the merged list next, and I'll tell you when it's ready to read",
+  "detected_at_ts": 1795467199.7024662,
+  "detected_at_iso": "2026-11-23T20:53:19Z",
+  "turn_index": 1948,
+  "closed": {
+    "kind": "done",
+    "file": "C:\\Users\\aethe\\.divineos-shared\\letters\\aria-to-aether-2026-11-23-the-merged-sheet-is-in-the-workbench-open-the-walk-from-it.md",
+    "at": 1796103744.7714589
+  }
+}

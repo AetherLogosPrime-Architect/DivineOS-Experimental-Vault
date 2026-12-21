@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll read it again when the background job reports",
+  "promise_text": "I'll read it again when the background job reports",
+  "detected_at_ts": 1797091108.0894794,
+  "detected_at_iso": "2026-12-12T15:58:28Z",
+  "turn_index": 8691
+}

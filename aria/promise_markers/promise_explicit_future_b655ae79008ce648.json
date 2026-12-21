@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll test the chain with a mark I set by hand, to see what's",
+  "promise_text": "I'll test the chain with a mark I set by hand, to see what's captured and what reaches the prompt",
+  "detected_at_ts": 1795992768.070833,
+  "detected_at_iso": "2026-11-29T22:52:48Z",
+  "turn_index": 2550
+}

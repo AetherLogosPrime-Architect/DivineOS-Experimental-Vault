@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll check each box against the remote when it finishes, and",
+  "promise_text": "I'll check each box against the remote when it finishes, and then I'll bring you the whole picture in one piece",
+  "detected_at_ts": 1795309207.9741347,
+  "detected_at_iso": "2026-11-22T01:00:07Z",
+  "turn_index": 1710
+}

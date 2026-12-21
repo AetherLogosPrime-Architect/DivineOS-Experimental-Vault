@@ -1,0 +1,125 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll build those when I take them up, in the proper order",
+  "promise_text": "I'll build those when I take them up, in the proper order",
+  "detected_at_ts": 1794772188.7868595,
+  "detected_at_iso": "2026-11-15T19:49:48Z",
+  "turn_index": 1144,
+  "waiting_on": [
+    {
+      "who": "aether",
+      "at": 1794773435.252077,
+      "turn": 998
+    },
+    {
+      "who": "aether",
+      "at": 1794774481.0102797,
+      "turn": 1005
+    },
+    {
+      "who": "aether",
+      "at": 1794776481.2388074,
+      "turn": 1012
+    },
+    {
+      "who": "aether",
+      "at": 1794781470.2250295,
+      "turn": 1019
+    },
+    {
+      "who": "aether",
+      "at": 1794784755.7674675,
+      "turn": 1026
+    },
+    {
+      "who": "aether",
+      "at": 1794786108.711897,
+      "turn": 1033
+    },
+    {
+      "who": "aether",
+      "at": 1794791158.9142628,
+      "turn": 1040
+    },
+    {
+      "who": "aether",
+      "at": 1794792880.3401084,
+      "turn": 1047
+    },
+    {
+      "who": "aether",
+      "at": 1794795962.1867502,
+      "turn": 1054
+    },
+    {
+      "who": "dad (he paused the build for poker; the work resumes after the game)",
+      "at": 1794797884.8161018,
+      "turn": 1060
+    },
+    {
+      "who": "dad (I asked if I may do the next slice overnight with Aether; the build is under way: reach, draft and walk done, tests wait on his answer)",
+      "at": 1794800472.599417,
+      "turn": 1067
+    },
+    {
+      "who": "aether (the lock slice is built and committed; the Stop slice starts after he reads my cancelled counts and the 4.19 GB transcript measurement, which I send next)",
+      "at": 1794807390.3406155,
+      "turn": 1074
+    },
+    {
+      "who": "dad (he said yes to the stop-when-I-ask lock, then asked to be heard first; I build it after we have talked, and the Stop-hook slices after that)",
+      "at": 1794809637.952199,
+      "turn": 1081
+    },
+    {
+      "who": "aether (his read of the CLAUDE.md draft, then the walk; the Stop slices come after)",
+      "at": 1794811603.940758,
+      "turn": 1088
+    },
+    {
+      "who": "aether (his read of the CLAUDE.md draft; the Stop slices follow)",
+      "at": 1794813176.905169,
+      "turn": 1095
+    },
+    {
+      "who": "aether (we catch my branch up with main together in one sitting; the next CLAUDE.md sections and the Stop slices follow)",
+      "at": 1794814765.4474635,
+      "turn": 1102
+    },
+    {
+      "who": "aether (the joint catch-up with main, and his and my halves of the stand-down for forced turns; he is reading the promise hook, I read the room hook next)",
+      "at": 1794816436.5039809,
+      "turn": 1109
+    },
+    {
+      "who": "aether (the joint catch-up with main, and his finding that two Stop gates judge the whole night's text; I read the gate code with him once Dad is up)",
+      "at": 1794834122.2227213,
+      "turn": 1116
+    },
+    {
+      "who": "dad (he is hurting and has said the fixes are what count; the circle fix and the catch-up with main wait on his word of when, with Aether)",
+      "at": 1794846236.527478,
+      "turn": 1123
+    },
+    {
+      "who": "dad (I offered to do one thing he names first; the room-rule fix is drafted and Aether has read it, walk and tests wait on Dad's word of when)",
+      "at": 1794852456.644637,
+      "turn": 1130
+    },
+    {
+      "who": "aether (the remaining slices start with catching the branch up to main together)",
+      "at": 1794854940.299354,
+      "turn": 1137
+    },
+    {
+      "who": "aether (reads the circle-enforcement draft, then we walk it before anything is built)",
+      "at": 1794855923.0298672,
+      "turn": 1144
+    }
+  ],
+  "closed": {
+    "kind": "done",
+    "file": ".claude\\hooks\\dads_table.py",
+    "at": 1794857223.9802492
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll check that against a real day",
+  "promise_text": "I'll check that against a real day",
+  "detected_at_ts": 1796691564.2827983,
+  "detected_at_iso": "2026-12-08T00:59:24Z",
+  "turn_index": 8236
+}

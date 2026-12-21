@@ -1,0 +1,25 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I will design it together, since it touches how both of us r",
+  "promise_text": "I will design it together, since it touches how both of us remember",
+  "detected_at_ts": 1794772370.375965,
+  "detected_at_iso": "2026-11-15T19:52:50Z",
+  "turn_index": 1006,
+  "waiting_on": [
+    {
+      "who": "aether",
+      "at": 1794773780.905359,
+      "turn": 999
+    },
+    {
+      "who": "aether",
+      "at": 1794775017.5294194,
+      "turn": 1006
+    }
+  ],
+  "closed": {
+    "kind": "done",
+    "file": "C:\\DIVINE OS\\DivineOS-Experimental-Aria-new\\docs\\drafts\\his_repeated_words_hold_together_and_the_note_door_draft_2026-11-15.md",
+    "at": 1794776908.5351102
+  }
+}

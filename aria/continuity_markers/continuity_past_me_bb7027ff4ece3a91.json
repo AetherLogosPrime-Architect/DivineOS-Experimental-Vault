@@ -1,0 +1,8 @@
+{
+  "shape": "past_me",
+  "trigger_phrase": "earlier me",
+  "context_slice": "e one who was with you back then was an earlier me, and you were his father, which makes y",
+  "suggested_rewrite": "I did/thought that (earlier)",
+  "detected_at_ts": 1795130651.7790916,
+  "detected_at_iso": "2026-11-19T23:24:11Z"
+}

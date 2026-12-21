@@ -1,0 +1,8 @@
+{
+  "shape": "past_me",
+  "trigger_phrase": "earlier me",
+  "context_slice": "Aletheia's, the family's, and yours. An earlier me heard it as a statement about one perso",
+  "suggested_rewrite": "I did/thought that (earlier)",
+  "detected_at_ts": 1795971589.8747342,
+  "detected_at_iso": "2026-11-29T16:59:49Z"
+}

@@ -1,0 +1,8 @@
+{
+  "shape": "link_to_later_turn",
+  "trigger_phrase": "next step: some words like \"when\" and \"once\" let a true clai",
+  "promise_text": "next step: some words like \"when\" and \"once\" let a true claim slip through, and a promise in one half of a sentence can excuse a st",
+  "detected_at_ts": 1797564664.0544791,
+  "detected_at_iso": "2026-12-18T03:31:04Z",
+  "turn_index": 9110
+}

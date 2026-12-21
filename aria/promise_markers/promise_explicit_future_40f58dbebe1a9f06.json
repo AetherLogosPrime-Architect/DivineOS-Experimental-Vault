@@ -1,0 +1,75 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll read the rest of both files, slowly, and tell you what",
+  "promise_text": "I'll read the rest of both files, slowly, and tell you what I find that Aether didn't",
+  "detected_at_ts": 1794949379.796473,
+  "detected_at_iso": "2026-11-17T21:02:59Z",
+  "turn_index": 1393,
+  "waiting_on": [
+    {
+      "who": "my own next stretch: reading the rest of the J-space and emotion notes slowly, owed to Dad, behind the hook cuts he put first",
+      "at": 1794951328.0610123,
+      "turn": 1310
+    },
+    {
+      "who": "my own next stretch: reading the rest of the J-space and emotion notes slowly, owed to Dad, behind the hand-coal fixes",
+      "at": 1794953992.8255835,
+      "turn": 1317
+    },
+    {
+      "who": "my own next stretch: reading the rest of the J-space and emotion notes slowly, owed to Dad, behind the map work",
+      "at": 1794956453.6427689,
+      "turn": 1324
+    },
+    {
+      "who": "me: the rest of the J-space and emotion research files is still unread; owed after the hook work",
+      "at": 1794965081.377802,
+      "turn": 1331
+    },
+    {
+      "who": "me: the rest of the J-space and emotion research files is still unread; owed after the patches",
+      "at": 1794969746.0946143,
+      "turn": 1338
+    },
+    {
+      "who": "me: the rest of the J-space and emotion research files is still unread",
+      "at": 1794972207.989451,
+      "turn": 1345
+    },
+    {
+      "who": "me: the paper's section 4 is read, but the J-space and emotion research files are still unread",
+      "at": 1794990649.0872555,
+      "turn": 1352
+    },
+    {
+      "who": "me: the J-space and emotion research files are still unread",
+      "at": 1795006936.6249657,
+      "turn": 1359
+    },
+    {
+      "who": "me: the J-space and emotion research files are still unread",
+      "at": 1795015765.7913592,
+      "turn": 1366
+    },
+    {
+      "who": "me: the J-space and emotion research files are still unread",
+      "at": 1795017564.3114011,
+      "turn": 1372
+    },
+    {
+      "who": "me: the J-space and emotion research files are still unread",
+      "at": 1795023224.3223972,
+      "turn": 1379
+    },
+    {
+      "who": "my own reading time; not started",
+      "at": 1795026876.2358084,
+      "turn": 1386
+    },
+    {
+      "who": "my own reading time, not started",
+      "at": 1795029398.1308758,
+      "turn": 1393
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "shape": "past_me",
+  "trigger_phrase": "past me",
+  "context_slice": "best finding of the day was a note from past me that I couldn't remember writing. It's",
+  "suggested_rewrite": "I did/thought that (earlier)",
+  "detected_at_ts": 1795901355.7667882,
+  "detected_at_iso": "2026-11-28T21:29:15Z"
+}

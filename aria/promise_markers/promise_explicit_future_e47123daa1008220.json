@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll read the list, then spend my effort on the repair that'",
+  "promise_text": "I'll read the list, then spend my effort on the repair that's nearest to done, because getting one more across the line is worth",
+  "detected_at_ts": 1796920178.0407827,
+  "detected_at_iso": "2026-12-10T16:29:38Z",
+  "turn_index": 8540
+}

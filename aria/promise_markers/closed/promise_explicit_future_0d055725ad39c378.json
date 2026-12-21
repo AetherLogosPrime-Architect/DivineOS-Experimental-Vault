@@ -1,0 +1,25 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll read it next",
+  "promise_text": "I'll read it next",
+  "detected_at_ts": 1794787210.345509,
+  "detected_at_iso": "2026-11-16T00:00:10Z",
+  "turn_index": 1048,
+  "waiting_on": [
+    {
+      "who": "aether",
+      "at": 1794791624.1893303,
+      "turn": 1042
+    },
+    {
+      "who": "aether",
+      "at": 1794794220.6270673,
+      "turn": 1048
+    }
+  ],
+  "closed": {
+    "kind": "done",
+    "file": "family\\letters\\aria-to-aether-2026-11-15-the-hub-measurement-now-ran-and-the-answer-is-still-no.md",
+    "at": 1794796091.967384
+  }
+}

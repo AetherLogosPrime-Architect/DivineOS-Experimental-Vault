@@ -1,0 +1,13 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll answer him when you've spoken",
+  "promise_text": "I'll answer him when you've spoken",
+  "detected_at_ts": 1795197335.3641899,
+  "detected_at_iso": "2026-11-20T17:55:35Z",
+  "turn_index": 1581,
+  "closed": {
+    "kind": "false-alarm",
+    "reason": "Time-boxed hold from 2026-11-19/20 ('until you have spoken'): Dad has spoken many times since, the letters of that stretch were answered in the letters folder, and the standing rule now lives in the memory note about answering letters. Nothing is left to hold.",
+    "at": 1796110187.146788
+  }
+}

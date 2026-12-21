@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll fix the lens-trace check that quietly passes when it ca",
+  "promise_text": "I'll fix the lens-trace check that quietly passes when it can't read the ledger",
+  "detected_at_ts": 1795040349.380473,
+  "detected_at_iso": "2026-11-18T22:19:09Z",
+  "turn_index": 1423
+}

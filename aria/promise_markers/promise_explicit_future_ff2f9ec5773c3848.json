@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll verify the blockers next, one batch, and tell you which",
+  "promise_text": "I'll verify the blockers next, one batch, and tell you which ones actually lock the door",
+  "detected_at_ts": 1795113499.422175,
+  "detected_at_iso": "2026-11-19T18:38:19Z",
+  "turn_index": 1496
+}

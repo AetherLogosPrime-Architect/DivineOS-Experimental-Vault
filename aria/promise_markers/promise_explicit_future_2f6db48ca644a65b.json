@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll read what's on it before we change that file, and tell",
+  "promise_text": "I'll read what's on it before we change that file, and tell Aether whether it's already landed, out of date, or still unique work",
+  "detected_at_ts": 1795040199.6120129,
+  "detected_at_iso": "2026-11-18T22:16:39Z",
+  "turn_index": 1422
+}

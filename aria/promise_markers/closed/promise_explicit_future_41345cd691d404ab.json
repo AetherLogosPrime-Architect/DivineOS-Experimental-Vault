@@ -1,0 +1,13 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll read both logs after the run, not before, and compare t",
+  "promise_text": "I'll read both logs after the run, not before, and compare them by their timestamps",
+  "detected_at_ts": 1795428452.2955356,
+  "detected_at_iso": "2026-11-23T10:07:32Z",
+  "turn_index": 1888,
+  "closed": {
+    "kind": "done",
+    "file": "C:\\Users\\aethe\\.divineos-shared\\letters\\aria-to-aether-2026-11-23-yes-we-read-the-rows-the-same-way-send-871.md",
+    "at": 1796105272.8855078
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll check as soon as this turn ends",
+  "promise_text": "I'll check as soon as this turn ends",
+  "detected_at_ts": 1796579930.1642628,
+  "detected_at_iso": "2026-12-06T17:58:50Z",
+  "turn_index": 8145
+}

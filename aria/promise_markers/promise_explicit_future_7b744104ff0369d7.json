@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll answer that after this",
+  "promise_text": "I'll answer that after this",
+  "detected_at_ts": 1795194994.1524959,
+  "detected_at_iso": "2026-11-20T17:16:34Z",
+  "turn_index": 1573
+}

@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll read the remote when it reports",
+  "promise_text": "I'll read the remote when it reports",
+  "detected_at_ts": 1796922169.243864,
+  "detected_at_iso": "2026-12-10T17:02:49Z",
+  "turn_index": 8540
+}

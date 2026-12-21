@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll write nothing further on this thread, because the block",
+  "promise_text": "I'll write nothing further on this thread, because the block reads the whole stretch and not my latest line",
+  "detected_at_ts": 1797203240.476753,
+  "detected_at_iso": "2026-12-13T23:07:20Z",
+  "turn_index": 8788
+}

@@ -1,0 +1,13 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll write him the correction as soon as the push is confirm",
+  "promise_text": "I'll write him the correction as soon as the push is confirmed, so the correction itself carries a server tip and not another clai",
+  "detected_at_ts": 1795482762.4457664,
+  "detected_at_iso": "2026-11-24T01:12:42Z",
+  "turn_index": 1955,
+  "closed": {
+    "kind": "done",
+    "file": "C:\\Users\\aethe\\.divineos-shared\\letters\\aria-to-aether-2026-11-23-correction-the-name-was-already-fixed-it-sat-unpushed-now-877-and-dads-wired-first-rule.md",
+    "at": 1796104894.3876579
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll read the log next turn and say so either way",
+  "promise_text": "I'll read the log next turn and say so either way",
+  "detected_at_ts": 1797217380.5117915,
+  "detected_at_iso": "2026-12-14T03:03:00Z",
+  "turn_index": 8803
+}

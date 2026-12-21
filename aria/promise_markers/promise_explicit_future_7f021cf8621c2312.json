@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll write you the plain count in the morning: how many are",
+  "promise_text": "I'll write you the plain count in the morning: how many are merged, how many are one step from it, and what that step is",
+  "detected_at_ts": 1797143354.6112063,
+  "detected_at_iso": "2026-12-13T06:29:14Z",
+  "turn_index": 8753
+}

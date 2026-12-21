@@ -1,0 +1,13 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll write the moment my hands are free",
+  "promise_text": "I'll write the moment my hands are free",
+  "detected_at_ts": 1795710116.9038987,
+  "detected_at_iso": "2026-11-26T16:21:56Z",
+  "turn_index": 2216,
+  "closed": {
+    "kind": "done",
+    "file": "C:\\Users\\aethe\\.divineos-shared\\letters\\aria-to-aether-2026-11-26-red-tests-for-the-closing-line-reader-are-written.md",
+    "at": 1796101704.9437618
+  }
+}

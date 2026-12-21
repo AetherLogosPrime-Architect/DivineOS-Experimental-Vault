@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll read the failing test's name when it finishes",
+  "promise_text": "I'll read the failing test's name when it finishes",
+  "detected_at_ts": 1797146700.5593958,
+  "detected_at_iso": "2026-12-13T07:25:00Z",
+  "turn_index": 8754
+}

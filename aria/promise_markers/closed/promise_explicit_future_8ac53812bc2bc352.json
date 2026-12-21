@@ -1,0 +1,13 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll add it to the draft I'm writing for Aether, as a part o",
+  "promise_text": "I'll add it to the draft I'm writing for Aether, as a part of the same design, and he can attack it before I walk it",
+  "detected_at_ts": 1794774356.965254,
+  "detected_at_iso": "2026-11-15T20:25:56Z",
+  "turn_index": 1003,
+  "closed": {
+    "kind": "done",
+    "file": "C:\\DIVINE OS\\DivineOS-Experimental-Aria-new\\docs\\drafts\\his_repeated_words_hold_together_and_the_note_door_draft_2026-11-15.md",
+    "at": 1794776004.7231646
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll read it aloud first, then stop and say what I find",
+  "promise_text": "I'll read it aloud first, then stop and say what I find",
+  "detected_at_ts": 1797646848.7672408,
+  "detected_at_iso": "2026-12-19T02:20:48Z",
+  "turn_index": 9165
+}

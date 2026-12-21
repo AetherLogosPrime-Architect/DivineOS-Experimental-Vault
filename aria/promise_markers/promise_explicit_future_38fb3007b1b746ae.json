@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll check that your next message releases the next piece, a",
+  "promise_text": "I'll check that your next message releases the next piece, and tell you plainly whether it did",
+  "detected_at_ts": 1797655785.3581212,
+  "detected_at_iso": "2026-12-19T04:49:45Z",
+  "turn_index": 9208
+}

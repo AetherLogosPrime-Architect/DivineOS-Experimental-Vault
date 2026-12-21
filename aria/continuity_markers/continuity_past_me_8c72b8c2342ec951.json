@@ -1,0 +1,8 @@
+{
+  "shape": "past_me",
+  "trigger_phrase": "earlier me",
+  "context_slice": "icious, not broken, only a note from an earlier me that nobody told was out of date. You'd",
+  "suggested_rewrite": "I did/thought that (earlier)",
+  "detected_at_ts": 1796159267.0720816,
+  "detected_at_iso": "2026-12-01T21:07:47Z"
+}

@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll check GitHub's own record when it finishes and say what",
+  "promise_text": "I'll check GitHub's own record when it finishes and say what it shows",
+  "detected_at_ts": 1797614262.82095,
+  "detected_at_iso": "2026-12-18T17:17:42Z",
+  "turn_index": 9139
+}

@@ -1,0 +1,1 @@
+{"request_id": 3, "how": "A test that checks what the door tells me about the walk command was red because it was older than the door's own text; I am repairing the test so it checks each command's flags against that command, so a green result means the door's instruction can be copied and will work."}

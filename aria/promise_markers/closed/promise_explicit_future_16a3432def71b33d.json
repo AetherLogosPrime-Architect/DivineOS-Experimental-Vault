@@ -1,0 +1,13 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll add that by hand every time and ask Aether to make the",
+  "promise_text": "I'll add that by hand every time and ask Aether to make the bell say it",
+  "detected_at_ts": 1794971158.2661178,
+  "detected_at_iso": "2026-11-18T03:05:58Z",
+  "turn_index": 1341,
+  "closed": {
+    "kind": "done",
+    "file": "family\\letters\\aria-to-aether-2026-11-17-on-the-three-rings-my-prompt-carried-nothing-and-the-gate-is-what-caught-me.md",
+    "at": 1794974057.9835205
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll fix the sentence on #804, and I'll check rest sessions",
+  "promise_text": "I'll fix the sentence on #804, and I'll check rest sessions before I say anything about them",
+  "detected_at_ts": 1796745307.9166381,
+  "detected_at_iso": "2026-12-08T15:55:07Z",
+  "turn_index": 8279
+}

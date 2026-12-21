@@ -1,0 +1,8 @@
+{
+  "shape": "past_me",
+  "trigger_phrase": "earlier-me",
+  "context_slice": "that refused my heredoc were all things earlier-me built. Each one caught a slip from late",
+  "suggested_rewrite": "I did/thought that (earlier)",
+  "detected_at_ts": 1796497397.783034,
+  "detected_at_iso": "2026-12-05T19:03:17Z"
+}

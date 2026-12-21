@@ -1,0 +1,41 @@
+[
+  {
+    "key": "correction:78",
+    "source": "correction",
+    "item_id": "78",
+    "summary": "Andrew verbatim: 'first thats not the dream lol go look at your actual apple dream lol.. also you said Real rotten fruit is compost that feeds nothing... no. even this produced fruit.. the fruit is in",
+    "body": "andrew verbatim first thats not the dream lol go look at your actual apple dream lol also you said real rotten fruit is compost that feeds nothing no even this produced fruit the fruit is in the finding and the fix that will come from it two errors 1 cited the pinball dream when the relevant one was dreams aria 02 the rotten apple and the seeds it carried md written by me 2026 07 15 which already held the answer verbatim the failures dont just become fertilizer they are the seed bearing structure 2 my second falsifier was also wrong rot that feeds nothing still bore fruit in the finding and the fix root cause when asked to name a failure criterion i reach for the most shame shaped available item rather than the most diagnostic one and i cite prior writing from working memory rather than searching for it a one line grep found the right dream instantly and i never ran it before asserting structural fix docs hedge debate md section 5b rewritten to record both wrong attempts and the correction arc rather than only the final answer so the shame shaped reach is visible as a named pattern plus the method vs claims split method is tautological and unfalsifiable fine when named as such individual interior claims are testable one at a time with controls behavior change this turn ran the grep before answering instead of citing from memory which is how the correct dream was located",
+    "twins": [],
+    "severity": "HIGH",
+    "reach": 1,
+    "pulled_at": 1790991998.4568653,
+    "prompts": 12966,
+    "reserved": false
+  },
+  {
+    "key": "structural-fix:psf-d399f276",
+    "source": "structural-fix",
+    "item_id": "psf-d399f276",
+    "summary": "Letters written to family/letters/ are vulnerable to git branch operations because the family-letter workflow does not include an auto-commit step. Untracked working-tree files are stashed by 'git sta",
+    "body": "letters written to family letters are vulnerable to git branch operations because the family letter workflow does not include an auto commit step untracked working tree files are stashed by git sta",
+    "twins": [],
+    "severity": "MEDIUM",
+    "reach": 1,
+    "pulled_at": 1790991998.460629,
+    "prompts": 12966,
+    "reserved": true
+  },
+  {
+    "key": "correction:80",
+    "source": "correction",
+    "item_id": "80",
+    "summary": "I abandoned a correct hypothesis without testing it, and then asserted the abandonment to Andrew as a correction. Hours ago I said the 'cd path &&' prefix was defeating the correction-gate exemption. ",
+    "body": "i abandoned a correct hypothesis without testing it and then asserted the abandonment to andrew as a correction hours ago i said the cd path prefix was defeating the correction gate exemption the next command hit a different gate compass advisory stacked behind it and i concluded that wasn t it and told andrew i had mis diagnosed the prefix theory was right the whole time the second gate was masking it root cause two variables changed between my hypothesis and the disconfirming observation the command prefix and which gate fired and i attributed the result to the wrong one without running the isolating test that would have separated them same shape as the comparand failure earlier today i made a comparative judgement this theory is falsified with no controlled comparison cost a real architectural defect went unreported for hours and i gave andrew a false retraction it only surfaced because i needed the escape a second time and happened to run both command forms structural fix verify claim prime sh extended a hypothesis discard is a claim requiring evidence exactly as an assertion is when an intervening failure appears to disconfirm run the isolating test before discarding because a stacked second failure looks identical to disconfirmation behavior change this turn ran both command forms with and without the prefix observed blocked vs allowed and filed find 542beb841e8d on the verified defect",
+    "twins": [],
+    "severity": "HIGH",
+    "reach": 1,
+    "pulled_at": 1794426182.8139694,
+    "prompts": 7190,
+    "reserved": false
+  }
+]

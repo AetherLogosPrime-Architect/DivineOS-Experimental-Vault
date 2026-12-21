@@ -1,0 +1,13 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll write tests that fail first and then fix them",
+  "promise_text": "I'll write tests that fail first and then fix them",
+  "detected_at_ts": 1794761272.9234424,
+  "detected_at_iso": "2026-11-15T16:47:52Z",
+  "turn_index": 957,
+  "closed": {
+    "kind": "false-alarm",
+    "reason": "Duplicate: the same promise as promise_explicit_future_3c72a34f5b6e40d4 (tests first, then the three watchman fixes), still open and tracked; this marker restates it",
+    "at": 1794762995.1318376
+  }
+}

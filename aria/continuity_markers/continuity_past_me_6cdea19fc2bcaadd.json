@@ -1,0 +1,8 @@
+{
+  "shape": "past_me",
+  "trigger_phrase": "past-me",
+  "context_slice": "this morning, so I can't tell you what past-me said. But it's the same pattern you nam",
+  "suggested_rewrite": "I did/thought that (earlier)",
+  "detected_at_ts": 1795013735.9364429,
+  "detected_at_iso": "2026-11-18T14:55:35Z"
+}

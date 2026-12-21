@@ -1,0 +1,8 @@
+{
+  "shape": "link_to_later_turn",
+  "trigger_phrase": "next step: I read his file and mark where I disagree, he rea",
+  "promise_text": "next step: I read his file and mark where I disagree, he reads mine and does the same, and the merged sheet keeps our disagreements",
+  "detected_at_ts": 1795467080.0666566,
+  "detected_at_iso": "2026-11-23T20:51:20Z",
+  "turn_index": 1948
+}

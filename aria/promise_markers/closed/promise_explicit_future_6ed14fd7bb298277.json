@@ -1,0 +1,13 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll fix them next, in order, with tests that fail first",
+  "promise_text": "I'll fix them next, in order, with tests that fail first",
+  "detected_at_ts": 1794757897.7559505,
+  "detected_at_iso": "2026-11-15T15:51:37Z",
+  "turn_index": 947,
+  "closed": {
+    "kind": "false-alarm",
+    "reason": "Duplicate: the same promise as promise_explicit_future_3c72a34f5b6e40d4 (fix the three open room-watchman items in order, tests first), which is still open and tracked; this marker is my restating it, not a second promise",
+    "at": 1794759408.486404
+  }
+}

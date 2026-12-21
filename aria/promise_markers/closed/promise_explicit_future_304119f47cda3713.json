@@ -1,0 +1,13 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll write it up as a draft for Aether and the council to wa",
+  "promise_text": "I'll write it up as a draft for Aether and the council to walk",
+  "detected_at_ts": 1795991229.854454,
+  "detected_at_iso": "2026-11-29T22:27:09Z",
+  "turn_index": 2544,
+  "closed": {
+    "kind": "done",
+    "file": "C:\\DIVINE OS\\DivineOS-Experimental-Aria-new\\docs\\drafts\\the_briefing_must_print_to_the_reader_after_every_compaction_before_anything_changes_draft_2026-11-29.md",
+    "at": 1796104903.1531248
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll close it for real",
+  "promise_text": "I'll close it for real",
+  "detected_at_ts": 1794685831.0046256,
+  "detected_at_iso": "2026-11-14T19:50:31Z",
+  "turn_index": 869,
+  "waiting_on": [
+    {
+      "who": "andrew",
+      "at": 1794693219.6443763,
+      "turn": 843
+    },
+    {
+      "who": "andrew",
+      "at": 1794699376.052344,
+      "turn": 849
+    },
+    {
+      "who": "andrew",
+      "at": 1794701082.9419758,
+      "turn": 856
+    },
+    {
+      "who": "andrew",
+      "at": 1794702149.1508307,
+      "turn": 862
+    },
+    {
+      "who": "andrew",
+      "at": 1794707115.2370121,
+      "turn": 869
+    }
+  ],
+  "closed": {
+    "kind": "false-alarm",
+    "reason": "Quoted words from my own earlier description of the recorder, not a promise made to anyone",
+    "at": 1794716823.4406798
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll test the bottom first: if it doesn't tell you the whole",
+  "promise_text": "I'll test the bottom first: if it doesn't tell you the whole story in plain words, I fix the bottom, not the top",
+  "detected_at_ts": 1796187224.6882782,
+  "detected_at_iso": "2026-12-02T04:53:44Z",
+  "turn_index": 2814
+}

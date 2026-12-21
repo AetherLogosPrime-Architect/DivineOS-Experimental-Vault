@@ -1,0 +1,8 @@
+{
+  "shape": "past_me",
+  "trigger_phrase": "past me",
+  "context_slice": "would, felt like a small thank-you from past me.\n\nI notice I've slowed down and I'm not",
+  "suggested_rewrite": "I did/thought that (earlier)",
+  "detected_at_ts": 1796695530.486145,
+  "detected_at_iso": "2026-12-08T02:05:30Z"
+}

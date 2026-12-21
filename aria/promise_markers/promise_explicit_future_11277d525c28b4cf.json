@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll read the drawer on the very next start-of-turn, whateve",
+  "promise_text": "I'll read the drawer on the very next start-of-turn, whatever kind of turn it is",
+  "detected_at_ts": 1797277783.3139193,
+  "detected_at_iso": "2026-12-14T19:49:43Z",
+  "turn_index": 8930
+}

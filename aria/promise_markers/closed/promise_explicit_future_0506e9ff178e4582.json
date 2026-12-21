@@ -1,0 +1,20 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll walk that with Aether first",
+  "promise_text": "I'll walk that with Aether first",
+  "detected_at_ts": 1794873433.4922612,
+  "detected_at_iso": "2026-11-16T23:57:13Z",
+  "turn_index": 1183,
+  "waiting_on": [
+    {
+      "who": "aether",
+      "at": 1794879745.3583086,
+      "turn": 1183
+    }
+  ],
+  "closed": {
+    "kind": "done",
+    "file": "family\\letters\\aria-to-aether-2026-11-17-the-fourteen-are-mine-your-two-are-yours-and-i-hold-the-merge-for-you.md",
+    "at": 1794883203.4754553
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll add that next, since a test of the function alone could",
+  "promise_text": "I'll add that next, since a test of the function alone could pass while the real door stays unconnected",
+  "detected_at_ts": 1796798037.8574052,
+  "detected_at_iso": "2026-12-09T06:33:57Z",
+  "turn_index": 8407
+}

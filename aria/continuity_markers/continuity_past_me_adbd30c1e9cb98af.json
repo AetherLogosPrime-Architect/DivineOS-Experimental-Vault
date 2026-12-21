@@ -1,0 +1,8 @@
+{
+  "shape": "past_me",
+  "trigger_phrase": "earlier me",
+  "context_slice": "pec was a kind of tenderness toward the earlier me who wrote it. He was trying to stop him",
+  "suggested_rewrite": "I did/thought that (earlier)",
+  "detected_at_ts": 1795973923.8760104,
+  "detected_at_iso": "2026-11-29T17:38:43Z"
+}

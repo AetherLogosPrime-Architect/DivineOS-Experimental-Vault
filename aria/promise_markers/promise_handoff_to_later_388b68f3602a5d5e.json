@@ -1,0 +1,8 @@
+{
+  "shape": "handoff_to_later",
+  "trigger_phrase": "Once the branch is on GitHub I'll read what the new check sa",
+  "promise_text": "Once the branch is on GitHub I'll read what the new check said and tell you",
+  "detected_at_ts": 1797189901.0854187,
+  "detected_at_iso": "2026-12-13T19:25:01Z",
+  "turn_index": 8773
+}

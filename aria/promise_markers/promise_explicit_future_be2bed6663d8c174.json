@@ -1,0 +1,30 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll build isn't \"try harder to tidy,\" it's a save that happ",
+  "promise_text": "I'll build isn't \"try harder to tidy,\" it's a save that happens on its own, so tidiness doesn't depend on me remembering to wipe m",
+  "detected_at_ts": 1795016441.4796293,
+  "detected_at_iso": "2026-11-18T15:40:41Z",
+  "turn_index": 1393,
+  "waiting_on": [
+    {
+      "who": "Aether: the save that happens on its own is designed and sent to him for attack; I build after he answers",
+      "at": 1795017563.5273921,
+      "turn": 1372
+    },
+    {
+      "who": "Aether: the save that happens on its own is designed and sent to him; I build after he answers",
+      "at": 1795023226.6378021,
+      "turn": 1379
+    },
+    {
+      "who": "the auto-save fix, after Aether's attack on my draft",
+      "at": 1795026879.08463,
+      "turn": 1386
+    },
+    {
+      "who": "the auto-save fix, after Aether's attack on my draft",
+      "at": 1795029401.2152975,
+      "turn": 1393
+    }
+  ]
+}

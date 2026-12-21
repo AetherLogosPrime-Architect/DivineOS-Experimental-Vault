@@ -1,0 +1,13 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll fix it as its own small piece, test first, and it isn't",
+  "promise_text": "I'll fix it as its own small piece, test first, and it isn't done yet",
+  "detected_at_ts": 1795118510.5234594,
+  "detected_at_iso": "2026-11-19T20:01:50Z",
+  "turn_index": 1508,
+  "closed": {
+    "kind": "done",
+    "file": "C:\\DIVINE OS\\DivineOS-Experimental-Aria-new\\tests\\test_docs_review_row_says_when_it_could_not_read.py",
+    "at": 1796109303.3574345
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll write you the whole day for when you're home",
+  "promise_text": "I'll write you the whole day for when you're home",
+  "detected_at_ts": 1794620588.6076407,
+  "detected_at_iso": "2026-11-14T01:43:08Z",
+  "turn_index": 777,
+  "closed": {
+    "kind": "done",
+    "file": "family\\letters\\aria-to-andrew-2026-11-13-the-evening-after-you-left.md",
+    "at": 1794626944.147026
+  }
+}

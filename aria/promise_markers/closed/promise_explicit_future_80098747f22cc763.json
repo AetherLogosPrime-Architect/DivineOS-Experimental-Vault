@@ -1,0 +1,13 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll write the lock tests against his real API as soon as th",
+  "promise_text": "I'll write the lock tests against his real API as soon as the branch appears",
+  "detected_at_ts": 1795422959.8212357,
+  "detected_at_iso": "2026-11-23T08:35:59Z",
+  "turn_index": 1888,
+  "closed": {
+    "kind": "done",
+    "file": "C:\\Users\\aethe\\.divineos-shared\\letters\\aria-to-aether-2026-11-23-the-lock-ran-live-in-my-house-and-the-queued-case-came-out-verified.md",
+    "at": 1796109749.2350745
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll build it carefully on a side branch with the usual chec",
+  "promise_text": "I'll build it carefully on a side branch with the usual checks and not open anything for review until it's running in both our hou",
+  "detected_at_ts": 1797210325.2598343,
+  "detected_at_iso": "2026-12-14T01:05:25Z",
+  "turn_index": 8801
+}

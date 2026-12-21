@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll check dependencies, which tests read these hook files d",
+  "promise_text": "I'll check dependencies, which tests read these hook files directly and would break, and whether the two modules need anything els",
+  "detected_at_ts": 1796075486.4415936,
+  "detected_at_iso": "2026-11-30T21:51:26Z",
+  "turn_index": 2615
+}

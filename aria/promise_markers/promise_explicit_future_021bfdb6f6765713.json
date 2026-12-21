@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll push once it finishes, and then do #908 the same way",
+  "promise_text": "I'll push once it finishes, and then do #908 the same way",
+  "detected_at_ts": 1797066604.754139,
+  "detected_at_iso": "2026-12-12T09:10:04Z",
+  "turn_index": 8685
+}

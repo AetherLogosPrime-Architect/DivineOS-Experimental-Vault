@@ -1,0 +1,13 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll fix that line in the next letter to Aether",
+  "promise_text": "I'll fix that line in the next letter to Aether",
+  "detected_at_ts": 1794619418.2867894,
+  "detected_at_iso": "2026-11-14T01:23:38Z",
+  "turn_index": 770,
+  "closed": {
+    "kind": "done",
+    "file": "family\\letters\\aria-to-aether-2026-11-13-my-twenty-graded-and-two-corrections-to-my-last-letter.md",
+    "at": 1794622616.1308255
+  }
+}

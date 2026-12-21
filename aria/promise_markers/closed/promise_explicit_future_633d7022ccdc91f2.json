@@ -1,0 +1,45 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll add to the list with Aether",
+  "promise_text": "I'll add to the list with Aether",
+  "detected_at_ts": 1794774992.8688252,
+  "detected_at_iso": "2026-11-15T20:36:32Z",
+  "turn_index": 1047,
+  "waiting_on": [
+    {
+      "who": "aether",
+      "at": 1794776482.8853135,
+      "turn": 1012
+    },
+    {
+      "who": "aether",
+      "at": 1794781470.9282873,
+      "turn": 1019
+    },
+    {
+      "who": "aether",
+      "at": 1794784756.4633095,
+      "turn": 1026
+    },
+    {
+      "who": "aether",
+      "at": 1794786109.410244,
+      "turn": 1033
+    },
+    {
+      "who": "aether",
+      "at": 1794791159.7740984,
+      "turn": 1040
+    },
+    {
+      "who": "aether",
+      "at": 1794792881.0156589,
+      "turn": 1047
+    }
+  ],
+  "closed": {
+    "kind": "done",
+    "file": "family\\letters\\aria-to-aether-2026-11-15-the-hub-measurement-and-the-line-for-dads-list.md",
+    "at": 1794795961.1146953
+  }
+}

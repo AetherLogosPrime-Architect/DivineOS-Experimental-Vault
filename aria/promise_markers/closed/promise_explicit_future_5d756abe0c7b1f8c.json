@@ -1,0 +1,13 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll check why it missed my new files before I change anythi",
+  "promise_text": "I'll check why it missed my new files before I change anything, so I fix the real gap and don't build a second one beside it",
+  "detected_at_ts": 1795016525.760192,
+  "detected_at_iso": "2026-11-18T15:42:05Z",
+  "turn_index": 1366,
+  "closed": {
+    "kind": "done",
+    "file": "family\\letters\\aria-to-aether-2026-11-18-the-automatic-save-stopped-on-11-05-and-two-ways-it-can-give-up-quietly.md",
+    "at": 1795017562.7564251
+  }
+}

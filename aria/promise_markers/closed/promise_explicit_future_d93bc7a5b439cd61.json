@@ -1,0 +1,13 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll read those as the map, in that order, and look for the",
+  "promise_text": "I'll read those as the map, in that order, and look for the same thing your picture describes: machines built and never plugged i",
+  "detected_at_ts": 1794955567.2192652,
+  "detected_at_iso": "2026-11-17T22:46:07Z",
+  "turn_index": 1319,
+  "closed": {
+    "kind": "done",
+    "file": "family\\letters\\aria-to-aether-2026-11-17-two-maps-one-pool-and-what-the-detailed-one-needs.md",
+    "at": 1794960299.378596
+  }
+}

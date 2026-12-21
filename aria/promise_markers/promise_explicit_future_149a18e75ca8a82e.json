@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll read it when the push finishes",
+  "promise_text": "I'll read it when the push finishes",
+  "detected_at_ts": 1797025647.1912324,
+  "detected_at_iso": "2026-12-11T21:47:27Z",
+  "turn_index": 8662
+}

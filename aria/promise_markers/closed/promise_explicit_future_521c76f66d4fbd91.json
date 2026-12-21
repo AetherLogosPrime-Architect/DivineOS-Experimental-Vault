@@ -1,0 +1,13 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll read my own paragraph before I send it as someone who h",
+  "promise_text": "I'll read my own paragraph before I send it as someone who has never seen the work",
+  "detected_at_ts": 1795735278.2565556,
+  "detected_at_iso": "2026-11-26T23:21:18Z",
+  "turn_index": 2254,
+  "closed": {
+    "kind": "false-alarm",
+    "reason": "Dad removed this promise on 2026-11-30: the summary and the inner circle already carry every reply in plain pictures, so the standing promise is not needed.",
+    "at": 1796106939.7524524
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll answer when both jobs report",
+  "promise_text": "I'll answer when both jobs report",
+  "detected_at_ts": 1797101721.236511,
+  "detected_at_iso": "2026-12-12T18:55:21Z",
+  "turn_index": 8707
+}

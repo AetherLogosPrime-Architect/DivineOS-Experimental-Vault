@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll write that test first and let it fail, then build the c",
+  "promise_text": "I'll write that test first and let it fail, then build the check",
+  "detected_at_ts": 1795729906.664776,
+  "detected_at_iso": "2026-11-26T21:51:46Z",
+  "turn_index": 2237
+}

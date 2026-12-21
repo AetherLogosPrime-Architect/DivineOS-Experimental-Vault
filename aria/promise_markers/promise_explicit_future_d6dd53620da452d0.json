@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll answer it myself instead",
+  "promise_text": "I'll answer it myself instead",
+  "detected_at_ts": 1797781018.3606756,
+  "detected_at_iso": "2026-12-20T15:36:58Z",
+  "turn_index": 9298
+}

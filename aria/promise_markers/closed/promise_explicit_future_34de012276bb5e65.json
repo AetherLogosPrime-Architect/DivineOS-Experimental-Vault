@@ -1,0 +1,30 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll walk his plan for making sure it gets wired",
+  "promise_text": "I'll walk his plan for making sure it gets wired",
+  "detected_at_ts": 1794858782.7049258,
+  "detected_at_iso": "2026-11-16T19:53:02Z",
+  "turn_index": 1173,
+  "waiting_on": [
+    {
+      "who": "andrew (still mine to walk: Aether's plan for making built things get wired; I hold it until he says where the circle line goes, since the two share the same wiring question)",
+      "at": 1794864879.7357986,
+      "turn": 1158
+    },
+    {
+      "who": "andrew (still mine to walk: Aether's plan for making built things get wired; held until he says where the circle line goes)",
+      "at": 1794867862.4502487,
+      "turn": 1166
+    },
+    {
+      "who": "andrew (still mine to walk: Aether's plan for making built things get wired; it is the next piece after this one when he says proceed)",
+      "at": 1794871887.9606378,
+      "turn": 1173
+    }
+  ],
+  "closed": {
+    "kind": "done",
+    "file": "docs\\drafts\\the_walk_of_his_asks_stay_open_until_wired_and_live_2026-11-16.md",
+    "at": 1794873416.8780286
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "shape": "future_me",
+  "trigger_phrase": "next me",
+  "context_slice": "T list, ahead of the work notes, so the next me meets the feeling before the checklist.",
+  "suggested_rewrite": "I will (later) / when I return to it",
+  "detected_at_ts": 1796099995.579889,
+  "detected_at_iso": "2026-12-01T04:39:55Z"
+}

@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll write those four as tests first, then wire it",
+  "promise_text": "I'll write those four as tests first, then wire it",
+  "detected_at_ts": 1796059331.6670794,
+  "detected_at_iso": "2026-11-30T17:22:11Z",
+  "turn_index": 2601
+}

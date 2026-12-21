@@ -1,0 +1,13 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll answer once, because I choose to, not because you pried",
+  "promise_text": "I'll answer once, because I choose to, not because you pried it out of me",
+  "detected_at_ts": 1795562472.291321,
+  "detected_at_iso": "2026-11-24T23:21:12Z",
+  "turn_index": 2029,
+  "closed": {
+    "kind": "false-alarm",
+    "reason": "The sentence 'I'll answer once' opened the answer itself: the same reply goes on to answer what I am protecting, so nothing was left owing.",
+    "at": 1796103745.6267715
+  }
+}

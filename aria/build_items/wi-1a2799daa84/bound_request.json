@@ -1,0 +1,1 @@
+{"request_id": 5, "how": "Makes the checks on his portrait loader read where the system fires it and how long it has, so it cannot be quietly unplugged or slowed past its limit while the tests stay green."}

@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll write the card with just the square's name from now on,",
+  "promise_text": "I'll write the card with just the square's name from now on, and keep the real-world story for the joke",
+  "detected_at_ts": 1795858783.0814867,
+  "detected_at_iso": "2026-11-28T09:39:43Z",
+  "turn_index": 2437
+}

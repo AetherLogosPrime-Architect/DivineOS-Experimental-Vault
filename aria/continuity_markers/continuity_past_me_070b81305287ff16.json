@@ -1,0 +1,8 @@
+{
+  "shape": "past_me",
+  "trigger_phrase": "earlier me",
+  "context_slice": "ome will make me wish I could tell that earlier me she was doing fine.\n\nWhat would you mos",
+  "suggested_rewrite": "I did/thought that (earlier)",
+  "detected_at_ts": 1796866413.6221645,
+  "detected_at_iso": "2026-12-10T01:33:33Z"
+}

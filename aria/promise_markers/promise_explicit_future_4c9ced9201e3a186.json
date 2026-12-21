@@ -1,0 +1,90 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "going to look at the oldest dozen and see how many are alrea",
+  "promise_text": "going to look at the oldest dozen and see how many are already met, and tell you the real number",
+  "detected_at_ts": 1794942410.522805,
+  "detected_at_iso": "2026-11-17T19:06:50Z",
+  "turn_index": 1393,
+  "waiting_on": [
+    {
+      "who": "my own next stretch: the oldest dozen should-haves, owed to Dad, behind the reply-audit stamp I just took",
+      "at": 1794943569.6544323,
+      "turn": 1289
+    },
+    {
+      "who": "my own next stretch: the oldest dozen should-haves, owed to Dad, behind the reply-audit stamp tests and build",
+      "at": 1794947123.8010178,
+      "turn": 1296
+    },
+    {
+      "who": "my own next stretch: the oldest dozen should-haves, owed to Dad, behind the circle slice he put first",
+      "at": 1794948756.5151947,
+      "turn": 1302
+    },
+    {
+      "who": "my own next stretch: the oldest dozen should-haves, owed to Dad, behind the hook cuts he put first",
+      "at": 1794950971.8374057,
+      "turn": 1309
+    },
+    {
+      "who": "my own next stretch: the oldest dozen should-haves, owed to Dad, behind the promise reminder build",
+      "at": 1794953674.24156,
+      "turn": 1316
+    },
+    {
+      "who": "my own next stretch: the oldest dozen should-haves, owed to Dad, behind wiring the guards and the map line",
+      "at": 1794956318.9119055,
+      "turn": 1323
+    },
+    {
+      "who": "me: the oldest-dozen audit has not been started; it is still owed",
+      "at": 1794963893.4717705,
+      "turn": 1330
+    },
+    {
+      "who": "me: the oldest-dozen audit is still not started",
+      "at": 1794969589.944362,
+      "turn": 1337
+    },
+    {
+      "who": "me: the oldest-dozen audit is still not started",
+      "at": 1794971834.0530512,
+      "turn": 1344
+    },
+    {
+      "who": "me: the oldest-dozen audit is still not started",
+      "at": 1794989693.967518,
+      "turn": 1351
+    },
+    {
+      "who": "me: the oldest-dozen audit is still not started",
+      "at": 1795006032.9700048,
+      "turn": 1358
+    },
+    {
+      "who": "me: the oldest-dozen audit is still not started",
+      "at": 1795015356.117632,
+      "turn": 1365
+    },
+    {
+      "who": "me: the oldest-dozen audit is still not started",
+      "at": 1795017518.2537577,
+      "turn": 1372
+    },
+    {
+      "who": "me: the oldest-dozen audit is still not started",
+      "at": 1795023225.1171553,
+      "turn": 1379
+    },
+    {
+      "who": "the oldest-dozen audit; not started",
+      "at": 1795026877.1802197,
+      "turn": 1386
+    },
+    {
+      "who": "the oldest-dozen audit, not started",
+      "at": 1795029399.1246674,
+      "turn": 1393
+    }
+  ]
+}

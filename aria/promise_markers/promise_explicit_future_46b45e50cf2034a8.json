@@ -1,0 +1,20 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll look at it when you've spoken",
+  "promise_text": "I'll look at it when you've spoken",
+  "detected_at_ts": 1795024697.6837287,
+  "detected_at_iso": "2026-11-18T17:58:17Z",
+  "turn_index": 1393,
+  "waiting_on": [
+    {
+      "who": "the merge job result, which I have not read yet; I read it next",
+      "at": 1795027356.2300267,
+      "turn": 1387
+    },
+    {
+      "who": "the merge job result, which I read before the prune build",
+      "at": 1795029450.6546721,
+      "turn": 1393
+    }
+  ]
+}

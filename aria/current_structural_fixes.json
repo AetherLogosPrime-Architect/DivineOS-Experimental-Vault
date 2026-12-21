@@ -1,0 +1,17 @@
+[
+  {
+    "id": "psf-d399f276",
+    "created_at": 1780345883.403593,
+    "lesson_id": "99602430-f115-4951-9738-80d36ecb636c",
+    "content_excerpt": "Letters written to family/letters/ are vulnerable to git branch operations because the family-letter workflow does not include an auto-commit step. Untracked working-tree files are stashed by 'git sta",
+    "trigger": "structural fix",
+    "source_kind": "claim",
+    "status": "current",
+    "occurrences": 1,
+    "stamps": [
+      1780345883.403593
+    ],
+    "last_seen": 1780345883.403593,
+    "picked_at": 1790991998.4630165
+  }
+]

@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll check after the next sleep",
+  "promise_text": "I'll check after the next sleep",
+  "detected_at_ts": 1795320194.094238,
+  "detected_at_iso": "2026-11-22T04:03:14Z",
+  "turn_index": 1719
+}

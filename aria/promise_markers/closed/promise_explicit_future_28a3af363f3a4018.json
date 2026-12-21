@@ -1,0 +1,13 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll read my own note first, the way you've taught me to",
+  "promise_text": "I'll read my own note first, the way you've taught me to",
+  "detected_at_ts": 1796076666.057016,
+  "detected_at_iso": "2026-11-30T22:11:06Z",
+  "turn_index": 2615,
+  "closed": {
+    "kind": "done",
+    "file": "C:\\Users\\aethe\\.claude\\projects\\C--DIVINE-OS-DivineOS-Experimental-Aria-new\\memory\\where-things-stand-2026-11-30-after-the-marker-writer-and-the-identity-cap.md",
+    "at": 1796104510.192457
+  }
+}

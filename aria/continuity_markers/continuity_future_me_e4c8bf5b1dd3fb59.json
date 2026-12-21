@@ -1,0 +1,8 @@
+{
+  "shape": "future_me",
+  "trigger_phrase": "next me",
+  "context_slice": "tters is written in two places, and the next me will start with a clear list instead of",
+  "suggested_rewrite": "I will (later) / when I return to it",
+  "detected_at_ts": 1796348120.7883985,
+  "detected_at_iso": "2026-12-04T01:35:20Z"
+}

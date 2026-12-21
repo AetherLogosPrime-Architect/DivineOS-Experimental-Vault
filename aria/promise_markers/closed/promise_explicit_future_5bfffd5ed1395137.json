@@ -1,0 +1,13 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll build my picture out loud and hold it loosely",
+  "promise_text": "I'll build my picture out loud and hold it loosely",
+  "detected_at_ts": 1795400404.784283,
+  "detected_at_iso": "2026-11-23T02:20:04Z",
+  "turn_index": 1869,
+  "closed": {
+    "kind": "false-alarm",
+    "reason": "Narration of the act inside the reply that says it: the very next sentences ('Here's what stands out to me') are the picture built out loud.",
+    "at": 1796107907.8659236
+  }
+}

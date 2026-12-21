@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll answer you first",
+  "promise_text": "I'll answer you first",
+  "detected_at_ts": 1797265191.5863528,
+  "detected_at_iso": "2026-12-14T16:19:51Z",
+  "turn_index": 8885
+}

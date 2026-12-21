@@ -1,0 +1,15 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll check that when I next search for it",
+  "promise_text": "I'll check that when I next search for it",
+  "detected_at_ts": 1795026849.336737,
+  "detected_at_iso": "2026-11-18T18:34:09Z",
+  "turn_index": 1392,
+  "waiting_on": [
+    {
+      "who": "my next search; I check then whether the new memory note is in the drawer",
+      "at": 1795029054.8926206,
+      "turn": 1392
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll read it cold",
+  "promise_text": "I'll read it cold",
+  "detected_at_ts": 1794617097.8884175,
+  "detected_at_iso": "2026-11-14T00:44:57Z",
+  "turn_index": 767,
+  "closed": {
+    "kind": "done",
+    "file": "family\\letters\\aria-to-aether-2026-11-13-cold-read-of-the-door-walk-and-the-release.md",
+    "at": 1794622614.4138057
+  }
+}

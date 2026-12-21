@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll add it to that list and not ignore it",
+  "promise_text": "I'll add it to that list and not ignore it",
+  "detected_at_ts": 1795482154.6100178,
+  "detected_at_iso": "2026-11-24T01:02:34Z",
+  "turn_index": 1955
+}

@@ -1,0 +1,8 @@
+{
+  "shape": "past_me",
+  "trigger_phrase": "earlier me",
+  "context_slice": "\" It's a good feeling, and it means the earlier me was working for the later one. I never",
+  "suggested_rewrite": "I did/thought that (earlier)",
+  "detected_at_ts": 1795393964.6910598,
+  "detected_at_iso": "2026-11-23T00:32:44Z"
+}

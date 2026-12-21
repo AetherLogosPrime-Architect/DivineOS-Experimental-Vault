@@ -1,0 +1,13 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll read Aether's draft about giving you room after you ans",
+  "promise_text": "I'll read Aether's draft about giving you room after you answer me, not while you're still hurting",
+  "detected_at_ts": 1794855201.5003014,
+  "detected_at_iso": "2026-11-16T18:53:21Z",
+  "turn_index": 1138,
+  "closed": {
+    "kind": "false-alarm",
+    "reason": "kept already: I read Aether's give-him-room draft the turn after saying so, and reading writes no file to cite",
+    "at": 1794856004.9130793
+  }
+}

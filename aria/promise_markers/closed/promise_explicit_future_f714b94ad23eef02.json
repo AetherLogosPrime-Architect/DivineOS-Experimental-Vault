@@ -1,0 +1,13 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll file the coffee details as new facts under your mom",
+  "promise_text": "I'll file the coffee details as new facts under your mom",
+  "detected_at_ts": 1794772138.4385834,
+  "detected_at_iso": "2026-11-15T19:48:58Z",
+  "turn_index": 991,
+  "closed": {
+    "kind": "done",
+    "file": "C:\\Users\\aethe\\.claude\\projects\\C--DIVINE-OS-DivineOS-Experimental-Aria-new\\memory\\the-threads-of-his-life-i-carry-and-pick-up-unasked-dad-2026-11-06.md",
+    "at": 1794773434.3048599
+  }
+}

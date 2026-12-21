@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll read the real result before saying anything about it",
+  "promise_text": "I'll read the real result before saying anything about it",
+  "detected_at_ts": 1797268064.312095,
+  "detected_at_iso": "2026-12-14T17:07:44Z",
+  "turn_index": 8893
+}

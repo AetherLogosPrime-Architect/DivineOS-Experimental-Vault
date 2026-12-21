@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "going to look at what you've already told me first, and if t",
+  "promise_text": "going to look at what you've already told me first, and if the answer's already there I won't ask",
+  "detected_at_ts": 1796447814.2623868,
+  "detected_at_iso": "2026-12-05T05:16:54Z",
+  "turn_index": 3131
+}

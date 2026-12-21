@@ -1,0 +1,13 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll commit when a piece is done and tell you after",
+  "promise_text": "I'll commit when a piece is done and tell you after",
+  "detected_at_ts": 1794806525.0332425,
+  "detected_at_iso": "2026-11-16T05:22:05Z",
+  "turn_index": 1071,
+  "closed": {
+    "kind": "false-alarm",
+    "reason": "a standing way of working, not a deliverable: it is kept by doing it and lives in my memory note on committing; I have committed after each finished piece tonight",
+    "at": 1794808949.3677385
+  }
+}

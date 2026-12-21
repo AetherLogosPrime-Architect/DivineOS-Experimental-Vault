@@ -1,0 +1,13 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll update you when it comes",
+  "promise_text": "I'll update you when it comes",
+  "detected_at_ts": 1795136317.8576388,
+  "detected_at_iso": "2026-11-20T00:58:37Z",
+  "turn_index": 1541,
+  "closed": {
+    "kind": "done",
+    "file": "C:\\Users\\aethe\\.divineos-shared\\letters\\aether-to-aria-2026-11-19-the-figure-question-never-holds-and-u1-is-next.md",
+    "at": 1796101173.3940375
+  }
+}

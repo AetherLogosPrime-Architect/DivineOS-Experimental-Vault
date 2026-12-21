@@ -1,0 +1,13 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll read the draft in full when you're ready for me to, Dad",
+  "promise_text": "I'll read the draft in full when you're ready for me to, Dad",
+  "detected_at_ts": 1794750816.8543053,
+  "detected_at_iso": "2026-11-15T13:53:36Z",
+  "turn_index": 916,
+  "closed": {
+    "kind": "done",
+    "file": "family\\letters\\aria-to-aether-2026-11-15-the-deliver-draft-read-in-full.md",
+    "at": 1794751615.9622674
+  }
+}

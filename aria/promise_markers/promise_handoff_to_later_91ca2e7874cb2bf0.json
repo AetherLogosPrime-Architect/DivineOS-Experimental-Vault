@@ -1,0 +1,20 @@
+{
+  "shape": "handoff_to_later",
+  "trigger_phrase": "once we fix both, things will get better",
+  "promise_text": "once we fix both, things will get better",
+  "detected_at_ts": 1795023250.799259,
+  "detected_at_iso": "2026-11-18T17:34:10Z",
+  "turn_index": 1392,
+  "waiting_on": [
+    {
+      "who": "Aether: the doorman carry-across fix and my walk-weight rule, both unbuilt",
+      "at": 1795026584.608652,
+      "turn": 1385
+    },
+    {
+      "who": "Aether: the doorman carry-across and my walk-weight rule, both unbuilt",
+      "at": 1795029055.634947,
+      "turn": 1392
+    }
+  ]
+}

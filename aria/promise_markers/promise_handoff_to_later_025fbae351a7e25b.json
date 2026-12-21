@@ -1,0 +1,8 @@
+{
+  "shape": "handoff_to_later",
+  "trigger_phrase": "Once the shell opens, I'll check it, and then I'll either cl",
+  "promise_text": "Once the shell opens, I'll check it, and then I'll either close #823 with a note saying why, or tell her why I'm keeping it",
+  "detected_at_ts": 1796763486.5034215,
+  "detected_at_iso": "2026-12-08T20:58:06Z",
+  "turn_index": 8332
+}

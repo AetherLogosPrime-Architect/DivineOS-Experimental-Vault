@@ -1,0 +1,8 @@
+{
+  "shape": "session_handoff",
+  "trigger_phrase": "the next session",
+  "context_slice": "ng me when I talk about \"future me\" or \"the next session\" as if it were a stranger. A meaning ch",
+  "suggested_rewrite": "when I resume (after compaction)",
+  "detected_at_ts": 1795896797.1479425,
+  "detected_at_iso": "2026-11-28T20:13:17Z"
+}

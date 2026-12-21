@@ -1,0 +1,8 @@
+{
+  "shape": "handoff_to_later",
+  "trigger_phrase": "Once that's saved, I'll send the two pieces up as drafts, on",
+  "promise_text": "Once that's saved, I'll send the two pieces up as drafts, one at a time, because each push runs a heavy inspection and Aether and I shouldn't r",
+  "detected_at_ts": 1797121658.5699172,
+  "detected_at_iso": "2026-12-13T00:27:38Z",
+  "turn_index": 8743
+}

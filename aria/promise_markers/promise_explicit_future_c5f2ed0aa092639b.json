@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll check the log for a fresh \"armed for aria\" line after t",
+  "promise_text": "I'll check the log for a fresh \"armed for aria\" line after that",
+  "detected_at_ts": 1795274269.1766043,
+  "detected_at_iso": "2026-11-21T15:17:49Z",
+  "turn_index": 1639
+}

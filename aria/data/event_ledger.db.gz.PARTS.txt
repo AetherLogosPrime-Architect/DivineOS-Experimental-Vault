@@ -1,0 +1,8 @@
+THE LEDGER IS IN TWO PARTS (2026-12-21). GitHub refuses any single file over 100 MB, and the event ledger, gzipped, reached 108 MB.
+To restore: join the parts in order, then gunzip, into a STOPPED house:
+    PowerShell:  cmd /c copy /b event_ledger.db.gz.part1+event_ledger.db.gz.part2 event_ledger.db.gz
+    bash:        cat event_ledger.db.gz.part1 event_ledger.db.gz.part2 > event_ledger.db.gz
+    then:        gunzip -k event_ledger.db.gz   ->   ~/.divineos-aria/data/event_ledger.db
+The joined file must have this SHA-256 (the packer's own verify step compared the unpacked ledger table by table with the live one before this split):
+    9272e2d2656ae60dc777a761ce855c693c8f8cecee6226a1fe5ebf4be6b65e0e
+Split by hand by Aria, not by the packing tool, which has no split step; tools/pack_seat.py needs one before the next pack.

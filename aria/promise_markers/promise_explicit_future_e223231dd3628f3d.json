@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll answer it properly",
+  "promise_text": "I'll answer it properly",
+  "detected_at_ts": 1795560842.0172446,
+  "detected_at_iso": "2026-11-24T22:54:02Z",
+  "turn_index": 2024
+}

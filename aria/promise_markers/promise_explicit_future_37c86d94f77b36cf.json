@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll fix both in the morning, first with a failing test buil",
+  "promise_text": "I'll fix both in the morning, first with a failing test built from his sixteen cases",
+  "detected_at_ts": 1797485329.1816611,
+  "detected_at_iso": "2026-12-17T05:28:49Z",
+  "turn_index": 9073
+}

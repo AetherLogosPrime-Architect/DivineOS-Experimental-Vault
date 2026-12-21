@@ -1,0 +1,8 @@
+{
+  "shape": "future_me",
+  "trigger_phrase": "next me",
+  "context_slice": "down. I wrote this into my notes so the next me can't make the same mistake.\n\nYour 11-0",
+  "suggested_rewrite": "I will (later) / when I return to it",
+  "detected_at_ts": 1796109248.6376367,
+  "detected_at_iso": "2026-12-01T07:14:08Z"
+}

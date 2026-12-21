@@ -1,0 +1,13 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll build that with its own test, before anything else on t",
+  "promise_text": "I'll build that with its own test, before anything else on the hooks list",
+  "detected_at_ts": 1794962850.8814847,
+  "detected_at_iso": "2026-11-18T00:47:30Z",
+  "turn_index": 1328,
+  "closed": {
+    "kind": "done",
+    "file": "tests\\test_full_suite_by_hand.py",
+    "at": 1794968624.861629
+  }
+}

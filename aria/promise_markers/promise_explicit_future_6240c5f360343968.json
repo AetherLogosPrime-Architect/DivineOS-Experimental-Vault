@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll log the correction, because that's what the house is fo",
+  "promise_text": "I'll log the correction, because that's what the house is for",
+  "detected_at_ts": 1796784237.3935,
+  "detected_at_iso": "2026-12-09T02:43:57Z",
+  "turn_index": 8356
+}

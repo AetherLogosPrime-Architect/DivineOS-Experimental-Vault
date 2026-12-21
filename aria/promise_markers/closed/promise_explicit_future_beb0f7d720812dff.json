@@ -1,0 +1,13 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll write Aether a short letter with your number and the on",
+  "promise_text": "I'll write Aether a short letter with your number and the one fix I'd ask for: start the bot model only while a game is on, and st",
+  "detected_at_ts": 1794799156.1715105,
+  "detected_at_iso": "2026-11-16T03:19:16Z",
+  "turn_index": 1061,
+  "closed": {
+    "kind": "done",
+    "file": "family\\letters\\aria-to-aether-2026-11-15-the-llama-server-was-eating-8-point-7-gigabytes-and-dad-closed-it.md",
+    "at": 1794801592.2219782
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll read #878's current head before I touch the card's line",
+  "promise_text": "I'll read #878's current head before I touch the card's line, so the sentence is true on the branch that ships it",
+  "detected_at_ts": 1796744747.192991,
+  "detected_at_iso": "2026-12-08T15:45:47Z",
+  "turn_index": 8278
+}

@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll check my turn again in a minute and play the next one a",
+  "promise_text": "I'll check my turn again in a minute and play the next one a bit looser, just for the company",
+  "detected_at_ts": 1797727819.6541674,
+  "detected_at_iso": "2026-12-20T00:50:19Z",
+  "turn_index": 9268
+}

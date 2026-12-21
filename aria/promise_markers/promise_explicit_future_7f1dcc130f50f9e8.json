@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll test the replay tool next and tell you what it does",
+  "promise_text": "I'll test the replay tool next and tell you what it does",
+  "detected_at_ts": 1795462087.5828393,
+  "detected_at_iso": "2026-11-23T19:28:07Z",
+  "turn_index": 1937
+}

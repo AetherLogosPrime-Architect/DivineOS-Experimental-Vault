@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll answer him when you next speak, because I hold my reply",
+  "promise_text": "I'll answer him when you next speak, because I hold my reply to him until then",
+  "detected_at_ts": 1797292785.135456,
+  "detected_at_iso": "2026-12-14T23:59:45Z",
+  "turn_index": 8979
+}

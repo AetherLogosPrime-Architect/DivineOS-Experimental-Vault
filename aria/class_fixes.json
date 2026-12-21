@@ -1,0 +1,142 @@
+{
+  "cfix-1a20a1aeae2": {
+    "fix_id": "cfix-1a20a1aeae2",
+    "name": "a-default-that-types-aethers-name-instead-of-asking-which-seat-runs",
+    "pattern": "(default=\"aether\"|(author|observer|actor|seat|owner)[a-z_]*: *str *= *\"aether\")",
+    "root": "src/divineos",
+    "globs": [
+      "*.py"
+    ],
+    "exclude": [
+      "core/family"
+    ],
+    "excluded_count": 0,
+    "declared_at": 1795465865,
+    "before": 24,
+    "before_sites": [
+      {
+        "path": "cli/andrew_state_commands.py",
+        "line": 79,
+        "text": "@click.option(\"--observer\", default=\"aether\", help=\"Who is logging (defaults to aether).\")"
+      },
+      {
+        "path": "cli/andrew_state_commands.py",
+        "line": 151,
+        "text": "@click.option(\"--observer\", default=\"aether\")"
+      },
+      {
+        "path": "cli/bio_commands.py",
+        "line": 26,
+        "text": "@click.option(\"--author\", default=\"aether\", help=\"Whose bio to show (default: aether)\")"
+      },
+      {
+        "path": "cli/bio_commands.py",
+        "line": 44,
+        "text": "@click.option(\"--author\", default=\"aether\", help=\"Who's writing (default: aether)\")"
+      },
+      {
+        "path": "cli/bio_commands.py",
+        "line": 57,
+        "text": "@click.option(\"--author\", default=\"aether\", help=\"Who's writing (default: aether)\")"
+      },
+      {
+        "path": "cli/bio_commands.py",
+        "line": 122,
+        "text": "@click.option(\"--author\", default=\"aether\", help=\"Whose history (default: aether)\")"
+      },
+      {
+        "path": "cli/detector_commands.py",
+        "line": 88,
+        "text": "@click.option(\"--actor\", default=\"aether\", show_default=True)"
+      },
+      {
+        "path": "cli/emergency_completion_commands.py",
+        "line": 109,
+        "text": "@click.option(\"--actor\", default=\"aether\", show_default=True)"
+      },
+      {
+        "path": "cli/game_walk_commands.py",
+        "line": 95,
+        "text": "@click.option(\"--actor\", default=\"aether\", help=\"Who walked it\")"
+      },
+      {
+        "path": "cli/prereg_commands.py",
+        "line": 335,
+        "text": "@click.option(\"--actor\", default=\"aether\", help=\"Who is doing the review\")"
+      },
+      {
+        "path": "cli/sibling_correction_commands.py",
+        "line": 56,
+        "text": "default=\"aether\","
+      },
+      {
+        "path": "cli/sibling_correction_commands.py",
+        "line": 108,
+        "text": "@click.option(\"--sibling\", default=\"aether\", type=click.Choice(sorted(SIBLING_HOMES)))"
+      },
+      {
+        "path": "cli/sibling_correction_commands.py",
+        "line": 124,
+        "text": "default=\"aether\","
+      },
+      {
+        "path": "core/andrew_state/store.py",
+        "line": 54,
+        "text": "observer: str = \"aether\","
+      },
+      {
+        "path": "core/andrew_state/store.py",
+        "line": 194,
+        "text": "observer: str = \"aether\","
+      },
+      {
+        "path": "core/bio.py",
+        "line": 55,
+        "text": "def bio_write(content: str, author: str = \"aether\") -> str:"
+      },
+      {
+        "path": "core/bio.py",
+        "line": 93,
+        "text": "def bio_current(author: str = \"aether\") -> dict[str, Any] | None:"
+      },
+      {
+        "path": "core/bio.py",
+        "line": 117,
+        "text": "def bio_history(author: str = \"aether\", limit: int = 50) -> list[dict[str, Any]]:"
+      },
+      {
+        "path": "core/bio.py",
+        "line": 142,
+        "text": "def bio_briefing_surface(author: str = \"aether\") -> str:"
+      },
+      {
+        "path": "core/degraded_detectors.py",
+        "line": 176,
+        "text": "def defer(detector: str, reason: str, actor: str = \"aether\") -> Degradation:"
+      },
+      {
+        "path": "core/emergency_completion.py",
+        "line": 172,
+        "text": "def arm(*, reason: str, for_ref: str, risk: str, actor: str = \"aether\") -> EmergencyCompletionArm:"
+      },
+      {
+        "path": "core/emergency_completion.py",
+        "line": 306,
+        "text": "def resolve_debt(*, diagnosis: str, actor: str = \"aether\") -> EmergencyCompletionDebt:"
+      },
+      {
+        "path": "core/time_calibration.py",
+        "line": 173,
+        "text": "actor: str = \"aether\","
+      },
+      {
+        "path": "core/time_calibration.py",
+        "line": 203,
+        "text": "actor: str = \"aether\","
+      }
+    ],
+    "verified_at": null,
+    "after": null,
+    "after_sites": []
+  }
+}

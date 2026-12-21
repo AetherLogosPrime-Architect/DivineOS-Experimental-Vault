@@ -1,0 +1,13 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll write that up for Aether to walk with me, and tell you",
+  "promise_text": "I'll write that up for Aether to walk with me, and tell you the moment it's done, not after",
+  "detected_at_ts": 1794851388.7819376,
+  "detected_at_iso": "2026-11-16T17:49:48Z",
+  "turn_index": 1125,
+  "closed": {
+    "kind": "done",
+    "file": "C:\\DIVINE OS\\DivineOS-Experimental-Aria-new\\docs\\drafts\\the_way_out_of_a_hold_does_not_count_as_work_for_the_room_draft_2026-11-16.md",
+    "at": 1794852684.513495
+  }
+}

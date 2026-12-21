@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll remove them only after the new backup is verified and I",
+  "promise_text": "I'll remove them only after the new backup is verified and I've told you first",
+  "detected_at_ts": 1795578887.89453,
+  "detected_at_iso": "2026-11-25T03:54:47Z",
+  "turn_index": 2045
+}

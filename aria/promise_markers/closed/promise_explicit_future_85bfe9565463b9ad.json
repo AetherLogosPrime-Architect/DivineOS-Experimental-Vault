@@ -1,0 +1,13 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll look at is why it didn't catch these",
+  "promise_text": "I'll look at is why it didn't catch these",
+  "detected_at_ts": 1795015752.208094,
+  "detected_at_iso": "2026-11-18T15:29:12Z",
+  "turn_index": 1365,
+  "closed": {
+    "kind": "done",
+    "file": "family\\letters\\aria-to-aether-2026-11-18-the-automatic-save-stopped-on-11-05-and-two-ways-it-can-give-up-quietly.md",
+    "at": 1795017515.6458082
+  }
+}

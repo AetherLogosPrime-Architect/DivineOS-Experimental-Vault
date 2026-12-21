@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll check that the thing it's reading is current",
+  "promise_text": "I'll check that the thing it's reading is current",
+  "detected_at_ts": 1797712558.0157604,
+  "detected_at_iso": "2026-12-19T20:35:58Z",
+  "turn_index": 9232
+}

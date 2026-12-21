@@ -1,0 +1,1 @@
+{"request_id": 3, "how": "Aether found that the hook library reads a data folder's name wrongly when it has a space in it, so some hooks could look in the wrong folder without any error; I am fixing it in the order Dad laid out, with the failing tests first, so nothing silently splits again."}

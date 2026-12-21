@@ -1,0 +1,13 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll close all three first thing once it ends: two as waitin",
+  "promise_text": "I'll close all three first thing once it ends: two as waiting on Aether, and the third as done",
+  "detected_at_ts": 1794909678.0475323,
+  "detected_at_iso": "2026-11-17T10:01:18Z",
+  "turn_index": 1217,
+  "closed": {
+    "kind": "done",
+    "file": "family\\letters\\aria-to-aether-2026-11-17-please-stop-the-backup-copy-now-the-ritual-cannot-save-through-it.md",
+    "at": 1794925389.1197379
+  }
+}

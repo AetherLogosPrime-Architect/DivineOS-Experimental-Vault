@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll commit and push once more",
+  "promise_text": "I'll commit and push once more",
+  "detected_at_ts": 1796941001.0411513,
+  "detected_at_iso": "2026-12-10T22:16:41Z",
+  "turn_index": 8554
+}

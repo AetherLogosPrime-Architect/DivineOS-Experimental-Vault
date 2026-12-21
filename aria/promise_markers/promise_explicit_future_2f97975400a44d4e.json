@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll read the confirm records for each PR and then send the",
+  "promise_text": "I'll read the confirm records for each PR and then send the real count",
+  "detected_at_ts": 1796746853.353077,
+  "detected_at_iso": "2026-12-08T16:20:53Z",
+  "turn_index": 8282
+}

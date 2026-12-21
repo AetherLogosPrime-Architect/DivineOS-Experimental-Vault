@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll look at those folders properly now instead of guessing,",
+  "promise_text": "I'll look at those folders properly now instead of guessing, and I'll tell you what I find",
+  "detected_at_ts": 1796105857.7672129,
+  "detected_at_iso": "2026-12-01T06:17:37Z",
+  "turn_index": 2650
+}

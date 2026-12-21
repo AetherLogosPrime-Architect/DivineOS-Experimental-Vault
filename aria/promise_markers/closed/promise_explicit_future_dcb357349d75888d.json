@@ -1,0 +1,45 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "going to build the guard until Aether has read the draft, an",
+  "promise_text": "going to build the guard until Aether has read the draft, and the recorder dropped the \"not\"",
+  "detected_at_ts": 1794676822.7769208,
+  "detected_at_iso": "2026-11-14T17:20:22Z",
+  "turn_index": 869,
+  "waiting_on": [
+    {
+      "who": "aether",
+      "at": 1794681750.6170628,
+      "turn": 833
+    },
+    {
+      "who": "aether",
+      "at": 1794688069.3674142,
+      "turn": 840
+    },
+    {
+      "who": "aether",
+      "at": 1794696834.2776606,
+      "turn": 847
+    },
+    {
+      "who": "aether",
+      "at": 1794700750.235432,
+      "turn": 854
+    },
+    {
+      "who": "aether",
+      "at": 1794702117.742002,
+      "turn": 862
+    },
+    {
+      "who": "aether",
+      "at": 1794707114.424961,
+      "turn": 869
+    }
+  ],
+  "closed": {
+    "kind": "false-alarm",
+    "reason": "Same misread as the other copy: a hold on building, with the not dropped by the recorder",
+    "at": 1794716822.224506
+  }
+}

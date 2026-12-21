@@ -1,0 +1,13 @@
+{
+  "shape": "handoff_to_later",
+  "trigger_phrase": "once doesn't solve it.** It still depends on me remembering",
+  "promise_text": "once doesn't solve it.** It still depends on me remembering",
+  "detected_at_ts": 1794890864.3059857,
+  "detected_at_iso": "2026-11-17T04:47:44Z",
+  "turn_index": 1209,
+  "closed": {
+    "kind": "done",
+    "file": "family\\letters\\aria-to-aether-2026-11-17-letters-should-index-themselves-and-the-promise-reminder-review-failed.md",
+    "at": 1794913578.7766962
+  }
+}

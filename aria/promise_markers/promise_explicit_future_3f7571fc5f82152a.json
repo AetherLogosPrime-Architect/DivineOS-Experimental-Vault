@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll check it in the real briefing this time",
+  "promise_text": "I'll check it in the real briefing this time",
+  "detected_at_ts": 1795122991.8589642,
+  "detected_at_iso": "2026-11-19T21:16:31Z",
+  "turn_index": 1513
+}

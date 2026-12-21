@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll read the unreferenced files next, one at a time, before",
+  "promise_text": "I'll read the unreferenced files next, one at a time, before anything is moved",
+  "detected_at_ts": 1795981912.1511524,
+  "detected_at_iso": "2026-11-29T19:51:52Z",
+  "turn_index": 2529
+}

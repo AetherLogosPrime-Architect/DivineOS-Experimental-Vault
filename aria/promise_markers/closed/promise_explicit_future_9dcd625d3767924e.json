@@ -1,0 +1,13 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll read his red tests cold when he sends them",
+  "promise_text": "I'll read his red tests cold when he sends them",
+  "detected_at_ts": 1795778944.2911866,
+  "detected_at_iso": "2026-11-27T11:29:04Z",
+  "turn_index": 2294,
+  "closed": {
+    "kind": "done",
+    "file": "C:\\Users\\aethe\\.divineos-shared\\letters\\aria-to-aether-2026-11-27-cold-read-of-the-rotation-red-tests-which-could-pass-wrong.md",
+    "at": 1796110161.4527407
+  }
+}

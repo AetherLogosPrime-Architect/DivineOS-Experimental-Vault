@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll test whether my next reply actually picks it up, which",
+  "promise_text": "I'll test whether my next reply actually picks it up, which will prove the shared file reaches my seat",
+  "detected_at_ts": 1796188944.8969588,
+  "detected_at_iso": "2026-12-02T05:22:24Z",
+  "turn_index": 2820
+}

@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "going to read the fifth one next whenever you say go",
+  "promise_text": "going to read the fifth one next whenever you say go",
+  "detected_at_ts": 1797562222.9470415,
+  "detected_at_iso": "2026-12-18T02:50:22Z",
+  "turn_index": 9104
+}

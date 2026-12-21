@@ -1,0 +1,13 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll fix that by writing to a temporary file and swapping it",
+  "promise_text": "I'll fix that by writing to a temporary file and swapping it into place in one step, and I'll test it by cutting the write off o",
+  "detected_at_ts": 1795890025.7737284,
+  "detected_at_iso": "2026-11-28T18:20:25Z",
+  "turn_index": 2456,
+  "closed": {
+    "kind": "done",
+    "file": "C:\\DIVINE OS\\DivineOS-Experimental-Aria-new\\src\\divineos\\core\\atomic_io.py",
+    "at": 1796109463.9544318
+  }
+}

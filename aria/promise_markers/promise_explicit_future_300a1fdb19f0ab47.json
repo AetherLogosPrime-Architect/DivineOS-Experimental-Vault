@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll check next time",
+  "promise_text": "I'll check next time",
+  "detected_at_ts": 1795723291.3252804,
+  "detected_at_iso": "2026-11-26T20:01:31Z",
+  "turn_index": 2225
+}

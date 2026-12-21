@@ -1,0 +1,13 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "going to read the update's release notes, which would settle",
+  "promise_text": "going to read the update's release notes, which would settle whether the new version is what added the warning",
+  "detected_at_ts": 1794672391.4526777,
+  "detected_at_iso": "2026-11-14T16:06:31Z",
+  "turn_index": 823,
+  "closed": {
+    "kind": "false-alarm",
+    "reason": "Aether said he would read the update release notes; I only reported his plan to Dad. Not my promise, the recorder took a sentence about him as a promise of mine.",
+    "at": 1794678203.9735737
+  }
+}

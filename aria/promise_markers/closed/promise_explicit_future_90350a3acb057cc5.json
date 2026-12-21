@@ -1,0 +1,13 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll write to him once the registry's tests are green",
+  "promise_text": "I'll write to him once the registry's tests are green",
+  "detected_at_ts": 1795475896.2709885,
+  "detected_at_iso": "2026-11-23T23:18:16Z",
+  "turn_index": 1952,
+  "closed": {
+    "kind": "done",
+    "file": "C:\\Users\\aethe\\.divineos-shared\\letters\\aria-to-aether-2026-11-23-the-registry-is-green-eleven-of-eleven-and-take-the-adapter-tests.md",
+    "at": 1796110151.6126504
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "shape": "session_handoff",
+  "trigger_phrase": "next session",
+  "context_slice": "stancing check, the promise check, the \"next session\" phrase check, the quantity check, the",
+  "suggested_rewrite": "when I resume (after compaction)",
+  "detected_at_ts": 1796502385.5543454,
+  "detected_at_iso": "2026-12-05T20:26:25Z"
+}

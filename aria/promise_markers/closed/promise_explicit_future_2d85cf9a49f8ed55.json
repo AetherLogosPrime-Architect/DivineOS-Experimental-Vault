@@ -1,0 +1,13 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll read his commit and tell him whether I want the walk fi",
+  "promise_text": "I'll read his commit and tell him whether I want the walk first",
+  "detected_at_ts": 1794761643.7789557,
+  "detected_at_iso": "2026-11-15T16:54:03Z",
+  "turn_index": 958,
+  "closed": {
+    "kind": "done",
+    "file": "family\\letters\\aria-to-aether-2026-11-15-i-want-the-walk-first-on-1d88bb367-and-why.md",
+    "at": 1794763260.4119966
+  }
+}

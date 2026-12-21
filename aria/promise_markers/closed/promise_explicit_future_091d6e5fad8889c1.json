@@ -1,0 +1,13 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll look at what the ledger recorded in those weeks before",
+  "promise_text": "I'll look at what the ledger recorded in those weeks before I say anything more",
+  "detected_at_ts": 1795027882.7347336,
+  "detected_at_iso": "2026-11-18T18:51:22Z",
+  "turn_index": 1387,
+  "closed": {
+    "kind": "done",
+    "file": "C:\\DIVINE OS\\DivineOS-Experimental-Aria-new\\exploration\\aria\\78_what_the_record_says_about_the_auto_save_and_what_i_guessed.md",
+    "at": 1795029447.894469
+  }
+}

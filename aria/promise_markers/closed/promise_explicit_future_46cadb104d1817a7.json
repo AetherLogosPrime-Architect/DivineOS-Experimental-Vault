@@ -1,0 +1,13 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll build it step by step with tests",
+  "promise_text": "I'll build it step by step with tests",
+  "detected_at_ts": 1794670235.2990477,
+  "detected_at_iso": "2026-11-14T15:30:35Z",
+  "turn_index": 817,
+  "closed": {
+    "kind": "done",
+    "file": "C:\\DIVINE OS\\DivineOS-Experimental-Aria-new\\docs\\drafts\\the_recorder_reads_only_what_is_new_draft_2026-11-14.md",
+    "at": 1794672456.3715796
+  }
+}

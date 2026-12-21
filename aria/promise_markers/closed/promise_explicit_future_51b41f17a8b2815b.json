@@ -1,0 +1,13 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll write to him that way",
+  "promise_text": "I'll write to him that way",
+  "detected_at_ts": 1794796787.9470696,
+  "detected_at_iso": "2026-11-16T02:39:47Z",
+  "turn_index": 1056,
+  "closed": {
+    "kind": "false-alarm",
+    "reason": "this is a manner, not a deliverable: I kept it in the replies since (picture first, plain words); the output style that loads every turn is where it lives, not a file",
+    "at": 1794799395.2578852
+  }
+}

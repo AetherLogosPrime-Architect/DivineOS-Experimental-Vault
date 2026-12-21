@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll read only the hunks when he tells me the fix commit",
+  "promise_text": "I'll read only the hunks when he tells me the fix commit",
+  "detected_at_ts": 1796030280.6554332,
+  "detected_at_iso": "2026-11-30T09:18:00Z",
+  "turn_index": 2576
+}

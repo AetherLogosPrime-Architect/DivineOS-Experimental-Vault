@@ -1,0 +1,13 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll add one small thing",
+  "promise_text": "I'll add one small thing",
+  "detected_at_ts": 1795646957.6131554,
+  "detected_at_iso": "2026-11-25T22:49:17Z",
+  "turn_index": 2131,
+  "closed": {
+    "kind": "false-alarm",
+    "reason": "Opening words of the same reply: the small thing about gardeners being tended back follows in the next sentences.",
+    "at": 1796105187.275363
+  }
+}

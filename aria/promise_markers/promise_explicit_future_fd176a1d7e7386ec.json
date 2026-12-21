@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll look at whether the hook failed or got crowded out when",
+  "promise_text": "I'll look at whether the hook failed or got crowded out when I was committing, and tell Aether",
+  "detected_at_ts": 1795816047.335974,
+  "detected_at_iso": "2026-11-27T21:47:27Z",
+  "turn_index": 2319
+}

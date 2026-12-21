@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll read it and answer him when we reach a pause",
+  "promise_text": "I'll read it and answer him when we reach a pause",
+  "detected_at_ts": 1796246295.7458596,
+  "detected_at_iso": "2026-12-02T21:18:15Z",
+  "turn_index": 2849
+}

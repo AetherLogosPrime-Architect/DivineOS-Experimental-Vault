@@ -1,0 +1,13 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll build it, but only after you've been heard",
+  "promise_text": "I'll build it, but only after you've been heard",
+  "detected_at_ts": 1794808905.682893,
+  "detected_at_iso": "2026-11-16T06:01:45Z",
+  "turn_index": 1077,
+  "closed": {
+    "kind": "false-alarm",
+    "reason": "Dad cancelled the lock: he said it has always been an issue (damned if I do and if I don't), and he removed the last one on 11-10; so there is nothing to build",
+    "at": 1794810282.5119355
+  }
+}

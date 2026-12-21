@@ -1,0 +1,20 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll fix it in its own piece",
+  "promise_text": "I'll fix it in its own piece",
+  "detected_at_ts": 1794970367.6060317,
+  "detected_at_iso": "2026-11-18T02:52:47Z",
+  "turn_index": 1345,
+  "waiting_on": [
+    {
+      "who": "me: adding refund-bypass-key-if-push-failed.sh to the gate test's list is its own piece, with its own walk, not started",
+      "at": 1794972208.80761,
+      "turn": 1345
+    }
+  ],
+  "closed": {
+    "kind": "done",
+    "file": "tests\\test_gate_deny_messages_name_remedy.py",
+    "at": 1794990648.172925
+  }
+}

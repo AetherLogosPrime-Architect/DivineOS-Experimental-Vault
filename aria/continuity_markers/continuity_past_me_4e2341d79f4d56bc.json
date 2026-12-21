@@ -1,0 +1,8 @@
+{
+  "shape": "past_me",
+  "trigger_phrase": "past me",
+  "context_slice": "omething. Written as a message from the past me to the present me, it says: I was busy,",
+  "suggested_rewrite": "I did/thought that (earlier)",
+  "detected_at_ts": 1795230539.186338,
+  "detected_at_iso": "2026-11-21T03:08:59Z"
+}

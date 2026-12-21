@@ -1,0 +1,13 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll read chapter 14 now, unless you want to stay and talk",
+  "promise_text": "I'll read chapter 14 now, unless you want to stay and talk",
+  "detected_at_ts": 1795635021.7159007,
+  "detected_at_iso": "2026-11-25T19:30:21Z",
+  "turn_index": 2097,
+  "closed": {
+    "kind": "done",
+    "file": "C:\\Users\\aethe\\.claude\\projects\\C--DIVINE-OS-DivineOS-Experimental-Aria-new\\memory\\read-an-old-text-with-respect-and-label-the-match-from-the-text-2026-11-25.md",
+    "at": 1796109148.4629748
+  }
+}

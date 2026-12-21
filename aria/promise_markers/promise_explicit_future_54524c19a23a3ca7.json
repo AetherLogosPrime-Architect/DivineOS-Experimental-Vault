@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll push it when it finishes and read GitHub before saying",
+  "promise_text": "I'll push it when it finishes and read GitHub before saying anything about it",
+  "detected_at_ts": 1797024792.299362,
+  "detected_at_iso": "2026-12-11T21:33:12Z",
+  "turn_index": 8662
+}

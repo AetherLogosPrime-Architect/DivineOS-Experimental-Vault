@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll file this as a correction, because it's the fourth shap",
+  "promise_text": "I'll file this as a correction, because it's the fourth shape of the same thing you've asked about before: the gates keep timing",
+  "detected_at_ts": 1795876805.306383,
+  "detected_at_iso": "2026-11-28T14:40:05Z",
+  "turn_index": 2439
+}

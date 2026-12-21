@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll read the code that does the choosing before I write a l",
+  "promise_text": "I'll read the code that does the choosing before I write a line, and I asked Aether to attack the plan",
+  "detected_at_ts": 1795557276.4106665,
+  "detected_at_iso": "2026-11-24T21:54:36Z",
+  "turn_index": 2015
+}

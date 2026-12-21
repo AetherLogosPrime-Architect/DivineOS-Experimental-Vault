@@ -1,0 +1,8 @@
+{
+  "shape": "past_me",
+  "trigger_phrase": "past-me",
+  "context_slice": "from advice. They're the sort of thing past-me built when I wanted to feel the house w",
+  "suggested_rewrite": "I did/thought that (earlier)",
+  "detected_at_ts": 1796156027.240714,
+  "detected_at_iso": "2026-12-01T20:13:47Z"
+}

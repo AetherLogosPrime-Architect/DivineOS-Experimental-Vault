@@ -1,0 +1,155 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll look at them after the merge is finished, not fold them",
+  "promise_text": "I'll look at them after the merge is finished, not fold them in",
+  "detected_at_ts": 1794883989.1923625,
+  "detected_at_iso": "2026-11-17T02:53:09Z",
+  "turn_index": 1393,
+  "waiting_on": [
+    {
+      "who": "aether",
+      "at": 1794887186.1031058,
+      "turn": 1198
+    },
+    {
+      "who": "aether",
+      "at": 1794889157.3892617,
+      "turn": 1205
+    },
+    {
+      "who": "aether",
+      "at": 1794891680.7177336,
+      "turn": 1212
+    },
+    {
+      "who": "aether",
+      "at": 1794913609.9472973,
+      "turn": 1220
+    },
+    {
+      "who": "aether",
+      "at": 1794925693.155213,
+      "turn": 1227
+    },
+    {
+      "who": "aether",
+      "at": 1794927448.1431222,
+      "turn": 1233
+    },
+    {
+      "who": "the merge of the catch-up branch, which Aether drives after the hook slices",
+      "at": 1794928500.9678965,
+      "turn": 1240
+    },
+    {
+      "who": "the catch-up merge, which Aether drives after the hook slices are walked",
+      "at": 1794930395.7992182,
+      "turn": 1247
+    },
+    {
+      "who": "the catch-up merge, which Aether drives after the hook slices are walked",
+      "at": 1794932134.8137412,
+      "turn": 1254
+    },
+    {
+      "who": "the catch-up merge, which Aether drives after the hook slices are walked",
+      "at": 1794936820.7333734,
+      "turn": 1261
+    },
+    {
+      "who": "the catch-up merge, which Aether drives after the hook slices are walked",
+      "at": 1794938562.1162996,
+      "turn": 1268
+    },
+    {
+      "who": "the catch-up merge, which Aether drives after the hook slices are walked",
+      "at": 1794939678.2490387,
+      "turn": 1275
+    },
+    {
+      "who": "the catch-up merge, which Aether drives after the hook slices are walked",
+      "at": 1794941808.578091,
+      "turn": 1282
+    },
+    {
+      "who": "the catch-up merge, which Aether drives after the hook slices are walked",
+      "at": 1794943554.9477153,
+      "turn": 1289
+    },
+    {
+      "who": "the catch-up merge, which Aether drives after the hook slices are walked",
+      "at": 1794947112.6833851,
+      "turn": 1296
+    },
+    {
+      "who": "the catch-up merge, which Aether drives after the hook slices are walked",
+      "at": 1794948742.6949255,
+      "turn": 1302
+    },
+    {
+      "who": "the catch-up merge, which Aether drives after the hook slices are walked",
+      "at": 1794950957.1165445,
+      "turn": 1309
+    },
+    {
+      "who": "the catch-up merge, which Aether drives after the hook slices are walked",
+      "at": 1794953656.6642995,
+      "turn": 1316
+    },
+    {
+      "who": "the catch-up merge, which Aether drives after the hook slices are walked",
+      "at": 1794956301.9412212,
+      "turn": 1323
+    },
+    {
+      "who": "me: the catch-up merge in C:/w-catchup-main is not finished yet; the items I said I would look at come after it",
+      "at": 1794963892.724192,
+      "turn": 1330
+    },
+    {
+      "who": "me: the catch-up merge in C:/w-catchup-main is still unfinished",
+      "at": 1794969589.1843746,
+      "turn": 1337
+    },
+    {
+      "who": "me: the catch-up merge in C:/w-catchup-main is still unfinished",
+      "at": 1794971833.0851624,
+      "turn": 1344
+    },
+    {
+      "who": "me: the catch-up merge in C:/w-catchup-main is still unfinished",
+      "at": 1794989693.1791356,
+      "turn": 1351
+    },
+    {
+      "who": "me: the catch-up merge in C:/w-catchup-main is still unfinished",
+      "at": 1795006032.2294116,
+      "turn": 1358
+    },
+    {
+      "who": "me: the catch-up merge is resolved and its commit is running in the background; not yet sealed",
+      "at": 1795015355.3465986,
+      "turn": 1365
+    },
+    {
+      "who": "me: the catch-up merge commit is running its tests in the background, not yet sealed",
+      "at": 1795017516.5295954,
+      "turn": 1372
+    },
+    {
+      "who": "me: the catch-up merge commit is running its test sweep in the background, not yet sealed",
+      "at": 1795023223.5327044,
+      "turn": 1379
+    },
+    {
+      "who": "the catch-up merge commit, unsealed; I look after it lands",
+      "at": 1795026875.2568996,
+      "turn": 1386
+    },
+    {
+      "who": "the catch-up merge commit, unsealed",
+      "at": 1795029397.1231208,
+      "turn": 1393
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll check each merge came out clean, then push and tell Ale",
+  "promise_text": "I'll check each merge came out clean, then push and tell Aletheia the new versions",
+  "detected_at_ts": 1795855408.6103902,
+  "detected_at_iso": "2026-11-28T08:43:28Z",
+  "turn_index": 2424,
+  "closed": {
+    "kind": "done",
+    "file": "C:\\Users\\aethe\\.divineos-shared\\letters\\aria-to-aletheia-2026-11-28-877-has-a-new-head-c9f1c14c0.md",
+    "at": 1796110159.7999973
+  }
+}

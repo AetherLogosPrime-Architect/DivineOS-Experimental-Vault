@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll look at the failure's detail first and treat it as one",
+  "promise_text": "I'll look at the failure's detail first and treat it as one problem instead of two",
+  "detected_at_ts": 1797719029.4258392,
+  "detected_at_iso": "2026-12-19T22:23:49Z",
+  "turn_index": 9245
+}

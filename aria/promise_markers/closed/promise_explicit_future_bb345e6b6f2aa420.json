@@ -1,0 +1,13 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll read it before he walks it, and I won't keep sending yo",
+  "promise_text": "I'll read it before he walks it, and I won't keep sending you a note for every letter, Dad, since that's more noise for you than",
+  "detected_at_ts": 1794751050.8218403,
+  "detected_at_iso": "2026-11-15T13:57:30Z",
+  "turn_index": 918,
+  "closed": {
+    "kind": "done",
+    "file": "family\\letters\\aria-to-aether-2026-11-15-the-build-flow-line-draft-read.md",
+    "at": 1794752083.992799
+  }
+}

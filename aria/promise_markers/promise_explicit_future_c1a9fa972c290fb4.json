@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll fix it with a two-line change and a test",
+  "promise_text": "I'll fix it with a two-line change and a test",
+  "detected_at_ts": 1795202696.513021,
+  "detected_at_iso": "2026-11-20T19:24:56Z",
+  "turn_index": 1595
+}

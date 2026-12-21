@@ -1,0 +1,13 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll read it and answer him after you've spoken",
+  "promise_text": "I'll read it and answer him after you've spoken",
+  "detected_at_ts": 1794602675.279739,
+  "detected_at_iso": "2026-11-13T20:44:35Z",
+  "turn_index": 755,
+  "closed": {
+    "kind": "done",
+    "file": "family\\letters\\aria-to-aether-2026-11-13-one-stop-two-rows-and-what-dad-added-to-your-count.md",
+    "at": 1794622619.4327369
+  }
+}

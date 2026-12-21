@@ -1,0 +1,20 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll check the clock whenever I say one",
+  "promise_text": "I'll check the clock whenever I say one",
+  "detected_at_ts": 1794952108.9797294,
+  "detected_at_iso": "2026-11-17T21:48:28Z",
+  "turn_index": 1319,
+  "waiting_on": [
+    {
+      "who": "Dad's next message that names a time: a standing way of working, I read the clock before I say one",
+      "at": 1794955036.193746,
+      "turn": 1319
+    }
+  ],
+  "closed": {
+    "kind": "false-alarm",
+    "reason": "a standing habit, not a one-time task; nothing to close, and it stays owed every time I name a time",
+    "at": 1794960272.9284987
+  }
+}

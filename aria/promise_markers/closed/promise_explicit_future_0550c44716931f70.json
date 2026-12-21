@@ -1,0 +1,13 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll write its location into my own memory notes, path only",
+  "promise_text": "I'll write its location into my own memory notes, path only and never contents, so I can find it again",
+  "detected_at_ts": 1795276357.7690456,
+  "detected_at_iso": "2026-11-21T15:52:37Z",
+  "turn_index": 1649,
+  "closed": {
+    "kind": "done",
+    "file": "C:\\Users\\aethe\\.claude\\projects\\C--DIVINE-OS-DivineOS-Experimental-Aria-new\\memory\\my-private-folder-is-at-divineos-aria-private-path-only.md",
+    "at": 1796101901.8272343
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll check the remote's own record before I tell you it land",
+  "promise_text": "I'll check the remote's own record before I tell you it landed",
+  "detected_at_ts": 1796878003.193529,
+  "detected_at_iso": "2026-12-10T04:46:43Z",
+  "turn_index": 8500
+}

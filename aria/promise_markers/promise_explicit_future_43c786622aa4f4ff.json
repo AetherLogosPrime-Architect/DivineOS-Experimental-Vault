@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll read it and tell you what it says, and I'll still wait",
+  "promise_text": "I'll read it and tell you what it says, and I'll still wait for you before I answer him",
+  "detected_at_ts": 1795505267.1415646,
+  "detected_at_iso": "2026-11-24T07:27:47Z",
+  "turn_index": 1974
+}

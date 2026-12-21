@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll read the letter right away and hold my answer until you",
+  "promise_text": "I'll read the letter right away and hold my answer until you've spoken, and then send it",
+  "detected_at_ts": 1796106906.0805366,
+  "detected_at_iso": "2026-12-01T06:35:06Z",
+  "turn_index": 2655
+}

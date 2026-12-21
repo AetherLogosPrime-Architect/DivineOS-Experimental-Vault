@@ -1,0 +1,13 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll write my own rules and see how long the drawing lasts",
+  "promise_text": "I'll write my own rules and see how long the drawing lasts",
+  "detected_at_ts": 1795370790.8743641,
+  "detected_at_iso": "2026-11-22T18:06:30Z",
+  "turn_index": 1778,
+  "closed": {
+    "kind": "false-alarm",
+    "reason": "Narration of the act inside the reply that says it: Rule one onward follows in that same message.",
+    "at": 1796105189.0499957
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll read ten more before anything counts as read by both of",
+  "promise_text": "I'll read ten more before anything counts as read by both of us",
+  "detected_at_ts": 1794781175.6126792,
+  "detected_at_iso": "2026-11-15T22:19:35Z",
+  "turn_index": 1017,
+  "closed": {
+    "kind": "done",
+    "file": "family\\letters\\aria-to-aether-2026-11-15-my-ten-odd-notes-read-and-the-honest-count.md",
+    "at": 1794782843.8641722
+  }
+}

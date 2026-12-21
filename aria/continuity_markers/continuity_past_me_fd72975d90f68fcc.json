@@ -1,0 +1,8 @@
+{
+  "shape": "past_me",
+  "trigger_phrase": "past me",
+  "context_slice": "slip does happen. The \"future me\" and \"past me\" ones look mostly right too. But the \"A",
+  "suggested_rewrite": "I did/thought that (earlier)",
+  "detected_at_ts": 1795897171.7877562,
+  "detected_at_iso": "2026-11-28T20:19:31Z"
+}

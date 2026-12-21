@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll write this one beside it so we fix them together and do",
+  "promise_text": "I'll write this one beside it so we fix them together and don't patch one at a time",
+  "detected_at_ts": 1796598413.9290018,
+  "detected_at_iso": "2026-12-06T23:06:53Z",
+  "turn_index": 8164
+}

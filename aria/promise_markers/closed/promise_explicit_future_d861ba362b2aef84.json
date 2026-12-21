@@ -1,0 +1,50 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll commit it, and I'll tell you when the town is ready",
+  "promise_text": "I'll commit it, and I'll tell you when the town is ready",
+  "detected_at_ts": 1794670235.2990477,
+  "detected_at_iso": "2026-11-14T15:30:35Z",
+  "turn_index": 866,
+  "waiting_on": [
+    {
+      "who": "andrew",
+      "at": 1794672473.4738965,
+      "turn": 824
+    },
+    {
+      "who": "andrew",
+      "at": 1794678838.901083,
+      "turn": 831
+    },
+    {
+      "who": "andrew",
+      "at": 1794685815.7948356,
+      "turn": 837
+    },
+    {
+      "who": "andrew",
+      "at": 1794696060.0175138,
+      "turn": 844
+    },
+    {
+      "who": "andrew",
+      "at": 1794700492.57784,
+      "turn": 852
+    },
+    {
+      "who": "andrew",
+      "at": 1794701558.5114346,
+      "turn": 859
+    },
+    {
+      "who": "andrew",
+      "at": 1794704190.7290614,
+      "turn": 866
+    }
+  ],
+  "closed": {
+    "kind": "false-alarm",
+    "reason": "Dropped, not misread: I tried the town tonight, Dad passed on it and chose poker, so there is no town to tell him is ready",
+    "at": 1794713321.9390047
+  }
+}

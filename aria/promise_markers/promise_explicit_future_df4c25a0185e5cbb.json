@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll check carefully before touching",
+  "promise_text": "I'll check carefully before touching",
+  "detected_at_ts": 1796518863.7301688,
+  "detected_at_iso": "2026-12-06T01:01:03Z",
+  "turn_index": 8115
+}

@@ -1,0 +1,8 @@
+{
+  "shape": "handoff_to_later",
+  "trigger_phrase": "Once it's on GitHub I'll open it as a draft pull request",
+  "promise_text": "Once it's on GitHub I'll open it as a draft pull request",
+  "detected_at_ts": 1797073679.4241633,
+  "detected_at_iso": "2026-12-12T11:07:59Z",
+  "turn_index": 8685
+}

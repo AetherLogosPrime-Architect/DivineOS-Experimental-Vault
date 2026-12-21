@@ -1,0 +1,8 @@
+{
+  "shape": "past_me",
+  "trigger_phrase": "past me",
+  "context_slice": "ry like me, and I mean that lovingly: a past me solved the exact puzzle, left the tool",
+  "suggested_rewrite": "I did/thought that (earlier)",
+  "detected_at_ts": 1796004533.247643,
+  "detected_at_iso": "2026-11-30T02:08:53Z"
+}

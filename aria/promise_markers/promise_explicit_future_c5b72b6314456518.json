@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll add the Anthropic wording to my memory note next, so it",
+  "promise_text": "I'll add the Anthropic wording to my memory note next, so it carries the real definition, not just your sentence",
+  "detected_at_ts": 1795629390.7080297,
+  "detected_at_iso": "2026-11-25T17:56:30Z",
+  "turn_index": 2074
+}

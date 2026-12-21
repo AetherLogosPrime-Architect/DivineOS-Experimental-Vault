@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll answer him as soon as you speak, and I'll tell him whic",
+  "promise_text": "I'll answer him as soon as you speak, and I'll tell him which of us touches which file so we don't write over each other",
+  "detected_at_ts": 1797302812.6694615,
+  "detected_at_iso": "2026-12-15T02:46:52Z",
+  "turn_index": 9001
+}

@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll read is what you said last",
+  "promise_text": "I'll read is what you said last",
+  "detected_at_ts": 1797279168.2591722,
+  "detected_at_iso": "2026-12-14T20:12:48Z",
+  "turn_index": 8934
+}

@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll write the first two numbers into the note now and draft",
+  "promise_text": "I'll write the first two numbers into the note now and draft the self-updating part with him",
+  "detected_at_ts": 1795996332.097836,
+  "detected_at_iso": "2026-11-29T23:52:12Z",
+  "turn_index": 2559
+}

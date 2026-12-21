@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll check it directly before I say anything about it again,",
+  "promise_text": "I'll check it directly before I say anything about it again, and nothing of mine has been pushed",
+  "detected_at_ts": 1797694301.9943101,
+  "detected_at_iso": "2026-12-19T15:31:41Z",
+  "turn_index": 9222
+}

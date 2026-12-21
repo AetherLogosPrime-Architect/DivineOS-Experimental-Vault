@@ -1,0 +1,60 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll look at the map again once the bell is settled",
+  "promise_text": "I'll look at the map again once the bell is settled",
+  "detected_at_ts": 1794957497.9646137,
+  "detected_at_iso": "2026-11-17T23:18:17Z",
+  "turn_index": 1393,
+  "waiting_on": [
+    {
+      "who": "me: the bell is settled (committed d5ddaeea5), so the map look is now next; not started",
+      "at": 1794965360.787629,
+      "turn": 1332
+    },
+    {
+      "who": "me: the map look is still not started; the bell patches come first",
+      "at": 1794969896.6275194,
+      "turn": 1339
+    },
+    {
+      "who": "me: the map look is still not started; the research reading comes first tonight",
+      "at": 1794972842.9043748,
+      "turn": 1346
+    },
+    {
+      "who": "me: the bell is settled, the map look is next and not started",
+      "at": 1794990696.790406,
+      "turn": 1353
+    },
+    {
+      "who": "me: the map look is still not started",
+      "at": 1795007015.138923,
+      "turn": 1360
+    },
+    {
+      "who": "me: the map look is still not started; the catch-up merge comes first",
+      "at": 1795016456.7714548,
+      "turn": 1367
+    },
+    {
+      "who": "me: the map look is still not started",
+      "at": 1795018041.2094946,
+      "turn": 1374
+    },
+    {
+      "who": "me: the map look is still not started",
+      "at": 1795024446.577775,
+      "turn": 1381
+    },
+    {
+      "who": "the system map task; the bell patch is merged in my seat but not sealed",
+      "at": 1795027393.1187077,
+      "turn": 1387
+    },
+    {
+      "who": "the system map task, after the merge seals",
+      "at": 1795029449.6405728,
+      "turn": 1393
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll look at whether it arrives",
+  "promise_text": "I'll look at whether it arrives",
+  "detected_at_ts": 1795045914.6750016,
+  "detected_at_iso": "2026-11-18T23:51:54Z",
+  "turn_index": 1436
+}

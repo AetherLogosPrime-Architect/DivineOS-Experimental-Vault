@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll check the server for the new tip when the run ends and",
+  "promise_text": "I'll check the server for the new tip when the run ends and tell you, not before",
+  "detected_at_ts": 1795485352.4692528,
+  "detected_at_iso": "2026-11-24T01:55:52Z",
+  "turn_index": 1959
+}

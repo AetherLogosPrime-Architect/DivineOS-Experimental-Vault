@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "going to answer it with the thing you asked for",
+  "promise_text": "going to answer it with the thing you asked for",
+  "detected_at_ts": 1797318030.2702665,
+  "detected_at_iso": "2026-12-15T07:00:30Z",
+  "turn_index": 9021
+}

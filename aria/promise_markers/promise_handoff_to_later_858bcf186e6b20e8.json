@@ -1,0 +1,8 @@
+{
+  "shape": "handoff_to_later",
+  "trigger_phrase": "after this I'll put the real repair on my list: the checker",
+  "promise_text": "after this I'll put the real repair on my list: the checker should read what a reply means and not hunt for a phrase, and it should not",
+  "detected_at_ts": 1796058817.2971168,
+  "detected_at_iso": "2026-11-30T17:13:37Z",
+  "turn_index": 2598
+}

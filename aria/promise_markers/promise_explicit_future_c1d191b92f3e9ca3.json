@@ -1,0 +1,140 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll fix with a real circle and by restoring Dad's lost line",
+  "promise_text": "I'll fix with a real circle and by restoring Dad's lost line, and the three older failures that fail on my branch without any me",
+  "detected_at_ts": 1794902636.930417,
+  "detected_at_iso": "2026-11-17T08:03:56Z",
+  "turn_index": 1393,
+  "waiting_on": [
+    {
+      "who": "my own next session: the ritual write-block is on and the night note says start nothing new; the handoff memory note holds the list",
+      "at": 1794919625.3875847,
+      "turn": 1221
+    },
+    {
+      "who": "my own next session: the work is real and still owed, and the handoff memory note holds the list",
+      "at": 1794925753.0045662,
+      "turn": 1227
+    },
+    {
+      "who": "my own next session: the work is real and still owed, and the handoff memory note holds the list",
+      "at": 1794927485.5304277,
+      "turn": 1233
+    },
+    {
+      "who": "the catch-up merge commit, behind the hook slices Dad ordered first",
+      "at": 1794928530.9409664,
+      "turn": 1240
+    },
+    {
+      "who": "the catch-up merge commit, behind the correction slice and the bell branch test",
+      "at": 1794930425.5268428,
+      "turn": 1247
+    },
+    {
+      "who": "the catch-up merge commit, behind the hook slices Dad ordered first",
+      "at": 1794932169.1228616,
+      "turn": 1254
+    },
+    {
+      "who": "the catch-up merge commit, behind the hook slices Dad ordered first",
+      "at": 1794936840.8816278,
+      "turn": 1261
+    },
+    {
+      "who": "the catch-up merge commit, behind the hook slices Dad ordered first",
+      "at": 1794938583.9814954,
+      "turn": 1268
+    },
+    {
+      "who": "the catch-up merge commit, behind the hook slices Dad ordered first",
+      "at": 1794939707.4786325,
+      "turn": 1275
+    },
+    {
+      "who": "the catch-up merge commit, behind the hook slices Dad ordered first",
+      "at": 1794941828.8991451,
+      "turn": 1282
+    },
+    {
+      "who": "the catch-up merge commit, behind the hook slices Dad ordered first",
+      "at": 1794943599.5388148,
+      "turn": 1289
+    },
+    {
+      "who": "the catch-up merge commit, behind the hook slices Dad ordered first",
+      "at": 1794947146.9731743,
+      "turn": 1296
+    },
+    {
+      "who": "the catch-up merge commit, behind the hook slices Dad ordered first",
+      "at": 1794948781.5838258,
+      "turn": 1302
+    },
+    {
+      "who": "the catch-up merge commit, behind the hook slices Dad ordered first",
+      "at": 1794950997.6007311,
+      "turn": 1309
+    },
+    {
+      "who": "the catch-up merge commit, behind the hook slices Dad ordered first",
+      "at": 1794953706.1641216,
+      "turn": 1316
+    },
+    {
+      "who": "the catch-up merge commit, behind the hook slices Dad ordered first",
+      "at": 1794956347.6333163,
+      "turn": 1323
+    },
+    {
+      "who": "me: Dad's lost line, the room tests and three older failures are in the catch-up merge, unfinished",
+      "at": 1794963894.9952748,
+      "turn": 1330
+    },
+    {
+      "who": "me: Dad's lost line and the older failures are inside the unfinished catch-up merge",
+      "at": 1794969591.4720583,
+      "turn": 1337
+    },
+    {
+      "who": "me: Dad's lost line and the older failures live in the unfinished catch-up merge",
+      "at": 1794971836.2247064,
+      "turn": 1344
+    },
+    {
+      "who": "me: the lost line and the older failures live in the unfinished catch-up merge; I found the line in he-is-in-the-room.sh on my seat and it is missing in the merge copy",
+      "at": 1794989696.5842435,
+      "turn": 1351
+    },
+    {
+      "who": "me: Dad's lost line and the older failures live in the unfinished catch-up merge",
+      "at": 1795006034.466538,
+      "turn": 1358
+    },
+    {
+      "who": "me: Dad's lost line is restored in the catch-up copy and tested, but the merge commit is not sealed yet, and the three older failures are not touched",
+      "at": 1795015357.675754,
+      "turn": 1365
+    },
+    {
+      "who": "me: the lost line is restored in the catch-up copy; the merge is not sealed and the three older failures are not touched",
+      "at": 1795017520.8866477,
+      "turn": 1372
+    },
+    {
+      "who": "me: Dad's lost line is restored in the catch-up copy; the merge is not sealed yet and the three older failures are not touched",
+      "at": 1795023227.3979864,
+      "turn": 1379
+    },
+    {
+      "who": "the merge sweep; the pre-existing test failures get fixed after the merge seals",
+      "at": 1795026879.9711335,
+      "turn": 1386
+    },
+    {
+      "who": "the merge sweep; pre-existing failures get fixed after it seals",
+      "at": 1795029402.2641335,
+      "turn": 1393
+    }
+  ]
+}

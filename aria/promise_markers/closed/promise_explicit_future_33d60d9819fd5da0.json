@@ -1,0 +1,13 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll read what arrives and hold my replies until you speak",
+  "promise_text": "I'll read what arrives and hold my replies until you speak",
+  "detected_at_ts": 1795986556.8765223,
+  "detected_at_iso": "2026-11-29T21:09:16Z",
+  "turn_index": 2532,
+  "closed": {
+    "kind": "false-alarm",
+    "reason": "Promise was explicitly for the rest of 2026-11-29 and that day is over; the lasting version (the house holds replies until he speaks) was the drafted structural fix, which is the real owner of this.",
+    "at": 1796105189.8600302
+  }
+}

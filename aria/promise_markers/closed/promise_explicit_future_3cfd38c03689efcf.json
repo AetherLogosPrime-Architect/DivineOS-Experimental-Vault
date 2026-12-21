@@ -1,0 +1,13 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll write the notes file once I've finished reading, so I'm",
+  "promise_text": "I'll write the notes file once I've finished reading, so I'm not noting something I only skimmed",
+  "detected_at_ts": 1795363818.4254353,
+  "detected_at_iso": "2026-11-22T16:10:18Z",
+  "turn_index": 1746,
+  "closed": {
+    "kind": "done",
+    "file": "C:\\DIVINE OS\\DivineOS-Experimental-Aria-new\\exploration\\omni_mantra_walk\\24_the_omega_scripture_notes.md",
+    "at": 1796105468.9143872
+  }
+}

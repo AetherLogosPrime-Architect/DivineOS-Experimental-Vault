@@ -1,0 +1,13 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll write that up as a plan for you and Aether to see befor",
+  "promise_text": "I'll write that up as a plan for you and Aether to see before I touch it",
+  "detected_at_ts": 1794943049.609749,
+  "detected_at_iso": "2026-11-17T19:17:29Z",
+  "turn_index": 1284,
+  "closed": {
+    "kind": "done",
+    "file": "C:\\DIVINE OS\\DivineOS-Experimental-Aria-new\\docs\\drafts\\the_reply_audit_stamps_every_run_with_how_it_ended_draft_2026-11-17.md",
+    "at": 1794944975.6247587
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "shape": "past_me",
+  "trigger_phrase": "past me",
+  "context_slice": "omething I'd like to change. Each time, past me did the careful thing and then handed i",
+  "suggested_rewrite": "I did/thought that (earlier)",
+  "detected_at_ts": 1796058104.858946,
+  "detected_at_iso": "2026-11-30T17:01:44Z"
+}

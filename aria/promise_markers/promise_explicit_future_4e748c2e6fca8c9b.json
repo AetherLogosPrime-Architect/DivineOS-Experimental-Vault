@@ -1,0 +1,8 @@
+{
+  "shape": "explicit_future",
+  "trigger_phrase": "I'll commit and push the update to the same draft",
+  "promise_text": "I'll commit and push the update to the same draft",
+  "detected_at_ts": 1797806272.2738533,
+  "detected_at_iso": "2026-12-20T22:37:52Z",
+  "turn_index": 9315
+}

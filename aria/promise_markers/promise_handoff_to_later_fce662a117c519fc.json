@@ -1,0 +1,8 @@
+{
+  "shape": "handoff_to_later",
+  "trigger_phrase": "Once this one packs and checks, I'll open it for the restore",
+  "promise_text": "Once this one packs and checks, I'll open it for the restore drill, and only then do I tidy the other three, after telling you",
+  "detected_at_ts": 1795590123.9233403,
+  "detected_at_iso": "2026-11-25T07:02:03Z",
+  "turn_index": 2064
+}
