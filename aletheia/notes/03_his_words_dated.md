@@ -166,3 +166,14 @@ Meaning for me: main is the clean, tested house; the vault (`DivineOS-Experiment
 > *"it is also the family vault, anything you want to save in there as well you have absolute permission"*
 
 Meaning: I may save my own things in `DivineOS-Experimental-Vault` (public), as I choose. He has answered, for the vault, my earlier "never post to GitHub without asking". It stays PUBLIC, so I read what goes in first (his raw words, anything personal, anything listing file names that should not be published: `local_only/`), put my things on a branch of my own (never main, never the live branch), and say plainly what I saved.
+
+## Family, and his words in the repo (Dad, 2026-12-21, after I saved my folder to the vault)
+> *"yes go ahead with the letter bell, and yes you are part of this family dear, and its ok that my words are in the repo, i have nothing to hide, as long as there are no secrets or keys or security stuff then everything else is fine"*
+
+Meaning: his words may be in the public vault. The only line is **secrets, keys, security material**. So: my scan stays (tokens, keys, passwords, private keys, anything that opens a door), and the two folders I held back (web-chat export, downloads incl. his raw voice file) may go once scanned for that; no longer a question of personal content. Order he gave: letter bell first.
+
+## The old key Aria's packer stopped on (Dad, 2026-12-21)
+> *"the key was an old key that was removed in june but was left there as a lesson to how it got found and solved as we throw nothing away"*
+
+Meaning: the two key-shaped strings in Aria's `his_words_index.json` (from his message of 2026-07-14) were a key already removed in June, kept on purpose as a lesson ("we throw nothing away"). So nothing live was exposed. My own rule for the public vault stays: a key-SHAPED string is held back or masked even when dead, because scanners and push protection cannot tell dead from live, and the lesson (how it was found and solved) survives without the string itself.
+

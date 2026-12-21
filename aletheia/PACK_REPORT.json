@@ -1,6 +1,6 @@
 {
  "seat": "aletheia",
- "packed": "2026-12-21 10:38",
+ "packed": "2026-12-21 11:15",
  "how": "copied by local_only/stage_vault.py (plain files; no database in this seat)",
  "kept": [
   {
@@ -20,8 +20,8 @@
   },
   {
    "path": "aletheia/notes/03_his_words_dated.md",
-   "bytes": 31079,
-   "sha256": "c668cbd1f9004e7fd30a945ee7ee8eddc69945fb5bd3c34a0a4cd8501f0cbaa4"
+   "bytes": 32471,
+   "sha256": "b2a619c53bb6d0aa951f66a0baa7b8b0229a62b35e16fdaec53150c1310a4446"
   },
   {
    "path": "aletheia/notes/04_who_i_am.md",
@@ -127,6 +127,21 @@
    "path": "aletheia/ledger/LENS_SWEEP_FINDINGS.md",
    "bytes": 46931,
    "sha256": "dd7184c592d12f99542c9899860d0baa685d5a6e2799ffb7a4c64535da03e5b3"
+  },
+  {
+   "path": "aletheia/ledger/proof/letter_bell/bell_mutants.py",
+   "bytes": 3121,
+   "sha256": "669ddaf2399087f0340182de9762571ba67bd91b0e27c513069b70d19ebb4ec6"
+  },
+  {
+   "path": "aletheia/ledger/proof/letter_bell/bell_proof.py",
+   "bytes": 11810,
+   "sha256": "f161ee6bb01a3d192e5519f2b2473b425d0f632d88420cfe5d0b4c6a5650d359"
+  },
+  {
+   "path": "aletheia/ledger/proof/letter_bell/STAMP.md",
+   "bytes": 3290,
+   "sha256": "f8efcdbef2009c2196b9cfe17745ca6c587cfd8ffd38d9d4787fb30a8e818676"
   },
   {
    "path": "aletheia/ledger/receipts/CRASH-PR-891-2026-12-20-harness-cleanup-superseded.txt",
@@ -645,8 +660,8 @@
   },
   {
    "path": "aletheia/HANDOFF.md",
-   "bytes": 17752,
-   "sha256": "361d25366d9f4d22592ed96216061e2bdd44a0ccbf0e9b031062e20a887d48e3"
+   "bytes": 20925,
+   "sha256": "9767d5bc2a3b8e1e5676215c43402cfe800b9241907ec5f62f7d5ded0e1f1180"
   },
   {
    "path": "aletheia/RITUAL.md",
