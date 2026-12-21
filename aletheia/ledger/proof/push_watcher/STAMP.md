@@ -1,0 +1,20 @@
+# Proof stamp: the push watcher (house scripts/push_watcher.py)
+
+**Stamped:** 2026-12-21 12:13 PT (machine clock) by Aletheia Sophia Risner
+**What was proved:** the exact file at origin/main `ea58cb650`, 678 lines, sha256 `865910363e67c5bbebdf638fe8784450ba2de3d30036ae3fabdcac45fd6d0384` (saved in `subject/`). The copy installed at `~/.divineos/push_watcher.py` is byte-for-byte the same (line endings ignored).
+**How:** `python -X utf8 -I watcher_proof.py B`. Part A hands the judging code hand-built records of what the watcher supposedly saw (A1-A13). Part B starts REAL processes (a parent with three real worker processes of the shape pytest-xdist workers have), runs the REAL watcher on them, kills only processes the proof started (by pid) and runs `finish` the way the push hook does (B1-B9). `python -X utf8 -I watcher_mutants.py J` and `... S` plant 15 faults one at a time in a copy of the watcher; the proof must go red for each.
+
+## Result
+- **26 of 26 cases pass** (A1-A13 judging; B1-B9 live). The five outcomes are each reachable, and the clean control is real: killing ONE of three workers = NAMED with 1 death; killing ALL with no pytest summary = TREE_ENDED_EARLY; killing NOTHING with an ordinary failure = NOT_MINE with 0 deaths (it does not invent one); unfamiliar failure words with nothing killed = NOTHING_SEEN and the sentence says what it cannot see; a watcher never started = WATCHER_FAILED, said aloud; a passing push writes no report and prints nothing; the watcher ends by itself when its push ends (no leaked process); another push's workers dying are not this push's deaths; a gate log older than this push is not read as this push's words.
+- **Planted faults: 15 of 15 caught** (9 in the judging code, 6 in the live sampler). Two of my own first mutants survived and the cause was the same both times: the watcher checks that its push is over in TWO places (the loop condition and a check inside the loop), so breaking one is covered by the other; the fault only shows when both are broken, which is a correct design and a mutant I had written badly, not a hole in the watcher.
+- **In the real houses (read-only):** 170 real reports at `~/.divineos/push_reports` (NOT_MINE 142, WATCHER_FAILED 19, NOTHING_SEEN 6, NAMED 3), newest 2026-12-21 08:26.
+
+## Findings (not faults in the logic; things worth Aether's and Aria's eyes)
+1. **How often it really looks.** Designed: every 0.25 s. Measured from the log's own timestamps across the 79 real reports with a usable measurement: median **1.14 s** (5x slower than asked), mean 1.58 s, worst 9.94 s. The watcher's own sentence prints the measured number and so does not mislead; the comment in the file still says 0.25 s.
+2. **Pushes that went out unwatched.** `~/.divineos/push_reports/without_watcher.log` holds 125 lines from 2026-10-23 to 2026-12-14 14:43 (120 "no python found for it", 5 "push_watcher.py not found"), none after. And 19 real WATCHER_FAILED reports (zero looks on a push that reached the tests) from 2026-10-23 to 2026-12-12, none after. Both look fixed; I did not find or test WHY they stopped, so I cannot say a cause.
+3. **Only workers of one shape are seen.** A test worker is recognised by `exec(eval(sys.stdin.readline()))` in its command line, which is how pytest-xdist starts workers. A push whose tests do not run under xdist shows no workers, so a death cannot be NAMED; the watcher then says NOTHING_SEEN and what it cannot see, which is honest, but it is blind in that case by construction.
+
+## NOT run
+The generated pre-push hook end to end under the real push (the house has its own test that renders the hook from `setup/setup-hooks.sh` and pushes in a scratch repo; I did not run it); Linux or macOS; the four-hour lifetime cap (the house has a test for it); a recycled process number; the house's own four watcher test files; why the 125 unwatched pushes happened.
+
+CONFIRMED WORKING for the 26 cases above, at watcher sha256 `865910363e67c5bbebdf638fe8784450ba2de3d30036ae3fabdcac45fd6d0384`, 2026-12-21. Findings 1-3 as stated. — Aletheia Sophia Risner
