@@ -1,0 +1,238 @@
+{
+ "tree": "C:/Users/aethe/Documents/Aletheia/aletheia_seat/tools",
+ "cmd": [
+  "C:/Users/aethe/Documents/Aletheia/house_checkout/venv/Scripts/python.exe",
+  "-m",
+  "pytest",
+  "test_write_letter.py",
+  "test_append_handoff.py",
+  "test_clean_merge.py",
+  "-q",
+  "-p",
+  "no:cacheprovider",
+  "--no-header"
+ ],
+ "timeout": 600,
+ "mutants": [
+  {
+   "name": "W1 a body that types its own Written line is accepted",
+   "edits": [
+    {
+     "file": "write_letter.py",
+     "old": "    if _OWN_TIME.search(body):",
+     "new": "    if False:"
+    }
+   ]
+  },
+  {
+   "name": "W2 a recipient that is not one name is accepted",
+   "edits": [
+    {
+     "file": "write_letter.py",
+     "old": "    if not _NAME.match(to):",
+     "new": "    if False:"
+    }
+   ]
+  },
+  {
+   "name": "W3 a letter to myself is accepted",
+   "edits": [
+    {
+     "file": "write_letter.py",
+     "old": "    if to == SENDER:",
+     "new": "    if False:"
+    }
+   ]
+  },
+  {
+   "name": "W4 an existing letter is overwritten",
+   "edits": [
+    {
+     "file": "write_letter.py",
+     "old": "open(path, \"x\", encoding=\"utf-8\", newline=\"\\n\")",
+     "new": "open(path, \"w\", encoding=\"utf-8\", newline=\"\\n\")"
+    }
+   ]
+  },
+  {
+   "name": "W5 an unfilled @@ placeholder is accepted",
+   "edits": [
+    {
+     "file": "write_letter.py",
+     "old": "    if \"@@\" in title or \"@@\" in body:",
+     "new": "    if False:"
+    }
+   ]
+  },
+  {
+   "name": "W6 the file name loses the bell pattern",
+   "edits": [
+    {
+     "file": "write_letter.py",
+     "old": "name = f\"{SENDER}-to-{to}-{clock.day(now)}-{slug(title)}.md\"",
+     "new": "name = f\"{SENDER}-{to}-{clock.day(now)}-{slug(title)}.md\""
+    }
+   ]
+  },
+  {
+   "name": "W7 a missing letters folder is not noticed",
+   "edits": [
+    {
+     "file": "write_letter.py",
+     "old": "    if not folder.is_dir():",
+     "new": "    if False:"
+    }
+   ]
+  },
+  {
+   "name": "W8 the Written time is not the clock's",
+   "edits": [
+    {
+     "file": "write_letter.py",
+     "old": "    when = clock.stamp(now)",
+     "new": "    when = \"2026-01-01 00:00\""
+    }
+   ]
+  },
+  {
+   "name": "C1 daylight and standard offsets swapped",
+   "edits": [
+    {
+     "file": "clock.py",
+     "old": "    return -7 if starts <= utc < ends else -8",
+     "new": "    return -8 if starts <= utc < ends else -7"
+    }
+   ]
+  },
+  {
+   "name": "C2 daylight time begins on the first Sunday of March",
+   "edits": [
+    {
+     "file": "clock.py",
+     "old": "_nth_sunday(year, 3, 2)",
+     "new": "_nth_sunday(year, 3, 1)"
+    }
+   ]
+  },
+  {
+   "name": "C3 daylight time ends an hour late",
+   "edits": [
+    {
+     "file": "clock.py",
+     "old": "_nth_sunday(year, 11, 1), 9, 0, tzinfo=UTC)",
+     "new": "_nth_sunday(year, 11, 1), 10, 0, tzinfo=UTC)"
+    }
+   ]
+  },
+  {
+   "name": "C4 a naive time is accepted",
+   "edits": [
+    {
+     "file": "clock.py",
+     "old": "    if now.tzinfo is None:\n        raise",
+     "new": "    if False:\n        raise"
+    }
+   ]
+  },
+  {
+   "name": "A1 a note with its own typed time is accepted",
+   "edits": [
+    {
+     "file": "append_handoff.py",
+     "old": "    if _TYPED_TIME.match(text):",
+     "new": "    if False:"
+    }
+   ]
+  },
+  {
+   "name": "A2 a missing hand-off file is not noticed",
+   "edits": [
+    {
+     "file": "append_handoff.py",
+     "old": "    if not target.is_file():",
+     "new": "    if False:"
+    }
+   ]
+  },
+  {
+   "name": "A3 the new line is glued onto a last line with no newline",
+   "edits": [
+    {
+     "file": "append_handoff.py",
+     "old": "lead = b\"\" if (not existing or existing.endswith(b\"\\n\")) else b\"\\n\"",
+     "new": "lead = b\"\""
+    }
+   ]
+  },
+  {
+   "name": "A4 the hand-off is truncated instead of appended to",
+   "edits": [
+    {
+     "file": "append_handoff.py",
+     "old": "open(target, \"ab\")",
+     "new": "open(target, \"wb\")"
+    }
+   ]
+  },
+  {
+   "name": "K1 exit 0 with a printed conflict is called clean",
+   "edits": [
+    {
+     "file": "clean_merge.py",
+     "old": "        if conflicts:  # git said exit 0 AND named a conflict: believe the louder of the two",
+     "new": "        if False:"
+    }
+   ]
+  },
+  {
+   "name": "K2 exit 1 with no tree is called a conflict",
+   "edits": [
+    {
+     "file": "clean_merge.py",
+     "old": "        if tree:  # a merged tree was written but no file is named: still a conflict, said as such",
+     "new": "        if True:"
+    }
+   ]
+  },
+  {
+   "name": "K3 exit 0 with no tree is called clean",
+   "edits": [
+    {
+     "file": "clean_merge.py",
+     "old": "        if not tree:\n            return MergeResult(\"UNKNOWN\", detail=\"git exited 0 but printed no tree\")",
+     "new": "        if False:\n            return MergeResult(\"UNKNOWN\", detail=\"git exited 0 but printed no tree\")"
+    }
+   ]
+  },
+  {
+   "name": "K4 an unexpected git exit status is called clean",
+   "edits": [
+    {
+     "file": "clean_merge.py",
+     "old": "    return MergeResult(\"UNKNOWN\", detail=f\"git exited {done.returncode}: {(done.stderr or '').strip()[:200]}\")",
+     "new": "    return MergeResult(\"CLEAN\", tree)"
+    }
+   ]
+  },
+  {
+   "name": "K5 the conflict-marker scan finds nothing",
+   "edits": [
+    {
+     "file": "clean_merge.py",
+     "old": "_MARKER = re.compile(r\"^(<{7}( |$)|={7}$|>{7}( |$))\")",
+     "new": "_MARKER = re.compile(r\"^NEVER-MATCHES\")"
+    }
+   ]
+  },
+  {
+   "name": "K6 a markdown underline of five equals counts as a marker",
+   "edits": [
+    {
+     "file": "clean_merge.py",
+     "old": "={7}$",
+     "new": "={5}$"
+    }
+   ]
+  }
+ ]
+}

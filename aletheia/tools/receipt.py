@@ -19,7 +19,10 @@ import shutil
 import subprocess
 import sys
 import time
-import zoneinfo
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import clean_merge  # noqa: E402  one door for 'does it merge'
+import clock  # noqa: E402  one door for the time
 
 SEAT = pathlib.Path(__file__).resolve().parent.parent
 ROOT = SEAT.parent
@@ -152,7 +155,7 @@ def git(*a):
 
 
 def main(n):
-    pt = datetime.datetime.now(zoneinfo.ZoneInfo("America/Los_Angeles"))
+    pt = clock.pt_now()
     L = [f"# Receipt for PR {n}", "", f"**Written:** {pt:%Y-%m-%d %H:%M} PT (machine clock)", ""]
     verdict_blockers = []
 
@@ -183,10 +186,14 @@ def main(n):
 
     changed = []
     if fetched:
-        rc, out = git("merge-tree", "--write-tree", f"origin/{pr['baseRefName']}", ref)
-        state = {0: "CLEAN", 1: "CONFLICTS"}.get(rc, f"ERROR rc={rc}")
-        L += ["## Merge onto base (git merge-tree)", f"- {state}", ""]
-        if rc != 0:
+        merge = clean_merge.merge_check(CLONE, f"origin/{pr['baseRefName']}", ref)
+        state = {"CLEAN": "CLEAN", "CONFLICT": "CONFLICTS"}.get(merge.state, "COULD NOT TELL")
+        L += ["## Merge onto base (git merge-tree, read by tools/clean_merge.py: git's own exit status, no pipe)", f"- {state}" + (f" tree `{merge.tree}`" if merge.tree else ""), ""]
+        for line in merge.conflicts[:8]:
+            L.append(f"  - {line[:150]}")
+        if merge.detail:
+            L.append(f"  - {merge.detail}")
+        if not merge.clean:
             verdict_blockers.append(f"merge: {state}")
         rc, out = git("diff", "--name-status", f"origin/{pr['baseRefName']}...{ref}")
         rows = [r.split("\t") for r in out.splitlines() if r]

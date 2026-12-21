@@ -125,3 +125,12 @@ def test_a_folder_that_frees_up_on_the_second_try_is_removed(tmp_path, monkeypat
     monkeypatch.setattr(receipt.shutil, "rmtree", flaky)
     receipt.cleanup(folder)
     assert not folder.exists()
+
+
+# --- one door for the time and one for the merge check (2026-12-21: I guessed a clock time, and I read git's exit
+# status through a pipe and called conflicting merges clean). The receipt must use the tested tools, and no private copy.
+def test_the_receipt_reads_the_time_and_the_merge_through_the_tested_tools():
+    src = pathlib.Path(receipt.__file__).read_text(encoding="utf-8")
+    assert "clock.pt_now()" in src and "clean_merge.merge_check(" in src
+    assert "zoneinfo" not in src, "this machine's Python has no time-zone database: the receipt must use tools/clock.py"
+    assert '"merge-tree"' not in src and "'merge-tree'" not in src, "a private copy of the merge check is how the pipe mistake came back"

@@ -1,0 +1,130 @@
+"""Does this head merge cleanly onto main? Asked of git itself, never through a pipe. Mine, in my seat.
+
+    python clean_merge.py <repo> <base-ref> <head-sha> [--extract DIR --paths src tests/conftest.py]
+
+Exit code: 0 = CLEAN, 1 = CONFLICT, 2 = COULD NOT TELL (never printed as clean).
+
+Why (2026-12-21): I ran `MT=$(git merge-tree --write-tree main head | head -1); echo ${PIPESTATUS[0]}`, which
+printed 0 for merges that CONFLICTED, and wrote "merges clean" for six pull requests on it (two of the others
+really conflicted). A pipe replaces git's exit status with the last command's. This tool:
+- runs git once, with no pipe, and reads ITS exit status (0 clean, 1 conflicts; anything else is an error);
+- also reads the conflict lines ("CONFLICT (...)") out of git's own output, and refuses to call a merge clean if
+  git said one while exiting 0;
+- when it extracts the merged files, scans them for raw conflict markers, a second door that does not rely on
+  the exit status at all;
+- treats every error (unknown head, unreadable repo, git missing) as COULD NOT TELL, never as clean.
+"""
+from __future__ import annotations
+
+import argparse
+import io
+import pathlib
+import re
+import subprocess
+import sys
+import tarfile
+from dataclasses import dataclass, field
+
+_MARKER = re.compile(r"^(<{7}( |$)|={7}$|>{7}( |$))")
+_SUFFIXES = (".py", ".md", ".sh", ".json", ".toml", ".txt", ".yml", ".yaml", ".cfg")
+
+
+@dataclass
+class MergeResult:
+    state: str  # "CLEAN", "CONFLICT" or "UNKNOWN"
+    tree: str = ""
+    conflicts: list[str] = field(default_factory=list)
+    detail: str = ""
+
+    @property
+    def clean(self) -> bool:
+        return self.state == "CLEAN"
+
+    @property
+    def exit_code(self) -> int:
+        return {"CLEAN": 0, "CONFLICT": 1}.get(self.state, 2)
+
+
+def _git(repo: pathlib.Path | str, *args: str, binary: bool = False) -> subprocess.CompletedProcess:
+    return subprocess.run(["git", "--no-optional-locks", "-C", str(repo), *args], capture_output=True, text=not binary, timeout=300)
+
+
+def merge_check(repo: pathlib.Path | str, base: str, head: str) -> MergeResult:
+    try:
+        done = _git(repo, "merge-tree", "--write-tree", base, head)
+    except (OSError, subprocess.SubprocessError) as exc:
+        return MergeResult("UNKNOWN", detail=f"could not run git: {exc}")
+    lines = (done.stdout or "").splitlines()
+    conflicts = [ln for ln in lines if ln.startswith("CONFLICT")]
+    tree = lines[0].strip() if lines and re.fullmatch(r"[0-9a-f]{40,64}", lines[0].strip()) else ""
+    if done.returncode == 0:
+        if conflicts:  # git said exit 0 AND named a conflict: believe the louder of the two
+            return MergeResult("CONFLICT", tree, conflicts, "git exited 0 but printed conflict lines")
+        if not tree:
+            return MergeResult("UNKNOWN", detail="git exited 0 but printed no tree")
+        return MergeResult("CLEAN", tree)
+    if done.returncode == 1:
+        if conflicts:
+            return MergeResult("CONFLICT", tree, conflicts)
+        if tree:  # a merged tree was written but no file is named: still a conflict, said as such
+            return MergeResult("CONFLICT", tree, [], "git exited 1 without naming a file")
+        # exit 1 with no tree and no conflict line is what git does for a bad head too: that is an error, not a verdict
+        return MergeResult("UNKNOWN", detail=f"git exited 1 with no tree and no conflict: {(done.stderr or '').strip()[:200]}")
+    return MergeResult("UNKNOWN", detail=f"git exited {done.returncode}: {(done.stderr or '').strip()[:200]}")
+
+
+def extract(repo: pathlib.Path | str, tree: str, dest: pathlib.Path | str, paths: list[str]) -> list[str]:
+    """Write `paths` of `tree` under `dest`; returns the files that still hold raw conflict markers."""
+    done = _git(repo, "archive", "--format=tar", tree, *paths, binary=True)
+    if done.returncode != 0:
+        raise RuntimeError(f"git archive failed: {done.stderr.decode('utf-8', 'replace')[:200]}")
+    dest = pathlib.Path(dest)
+    dest.mkdir(parents=True, exist_ok=True)
+    with tarfile.open(fileobj=io.BytesIO(done.stdout)) as tar:
+        tar.extractall(dest, filter="data")
+    return markers_in(dest)
+
+
+def markers_in(folder: pathlib.Path | str) -> list[str]:
+    bad = []
+    for path in pathlib.Path(folder).rglob("*"):
+        if path.is_file() and path.suffix in _SUFFIXES:
+            try:
+                text = path.read_text(encoding="utf-8", errors="replace")
+            except OSError:
+                continue
+            if any(_MARKER.match(line) for line in text.splitlines()):
+                bad.append(str(path))
+    return bad
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("repo")
+    ap.add_argument("base")
+    ap.add_argument("head")
+    ap.add_argument("--extract")
+    ap.add_argument("--paths", nargs="*", default=["src"])
+    args = ap.parse_args(argv)
+    result = merge_check(args.repo, args.base, args.head)
+    if result.state == "CLEAN":
+        print(f"CLEAN tree={result.tree}")
+    elif result.state == "CONFLICT":
+        print(f"CONFLICT ({len(result.conflicts)}) {result.detail}".rstrip())
+        for line in result.conflicts:
+            print("  " + line[:160])
+    else:
+        print(f"COULD NOT TELL: {result.detail}")
+    if result.tree and args.extract and result.state in ("CLEAN", "CONFLICT"):
+        bad = extract(args.repo, result.tree, args.extract, args.paths)
+        print(f"extracted to {args.extract}; files with raw conflict markers: {len(bad)}")
+        for b in bad[:8]:
+            print("  " + b)
+        if bad and result.state == "CLEAN":
+            print("DISAGREEMENT: git said clean but conflict markers are in the files; treat as CONFLICT")
+            return 1
+    return result.exit_code
+
+
+if __name__ == "__main__":
+    sys.exit(main())

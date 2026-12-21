@@ -1,0 +1,116 @@
+{
+ "tree": "C:/Users/aethe/Documents/Aletheia/aletheia_seat/tools",
+ "cmd": [
+  "C:/Users/aethe/Documents/Aletheia/house_checkout/venv/Scripts/python.exe",
+  "-m",
+  "pytest",
+  "test_stack_test.py",
+  "-q",
+  "-p",
+  "no:cacheprovider",
+  "--no-header"
+ ],
+ "timeout": 600,
+ "mutants": [
+  {
+   "name": "T1 a head that conflicts is not noticed",
+   "edits": [
+    {
+     "file": "stack_test.py",
+     "old": "        if merge.state == \"CONFLICT\":",
+     "new": "        if False:"
+    }
+   ]
+  },
+  {
+   "name": "T2 a run with no result line returns zeros (the 2026-12-21 mistake)",
+   "edits": [
+    {
+     "file": "stack_test.py",
+     "old": "    if line is None:\n        raise NoSummary(\"no result line in the test output (the run did not run, or crashed): \" + output.strip()[-200:])",
+     "new": "    if line is None:\n        return Counts()"
+    }
+   ]
+  },
+  {
+   "name": "T3 the control runs files that do not exist on main",
+   "edits": [
+    {
+     "file": "stack_test.py",
+     "old": "main_files = [f for f in stack_files if (main_tree / f).is_file()]",
+     "new": "main_files = stack_files"
+    }
+   ]
+  },
+  {
+   "name": "T4 every failure is blamed on the heads, main's own too",
+   "edits": [
+    {
+     "file": "stack_test.py",
+     "old": "new = sorted(stack_fail - main_fail)",
+     "new": "new = sorted(stack_fail)"
+    }
+   ]
+  },
+  {
+   "name": "T5 only src and tests are extracted",
+   "edits": [
+    {
+     "file": "stack_test.py",
+     "old": "_git(repo, \"archive\", \"--format=tar\", commit, binary=True)",
+     "new": "_git(repo, \"archive\", \"--format=tar\", commit, \"src\", \"tests\", binary=True)"
+    }
+   ]
+  },
+  {
+   "name": "T6 helper files count as test files",
+   "edits": [
+    {
+     "file": "stack_test.py",
+     "old": "glob(\"test_*.py\")",
+     "new": "glob(\"*.py\")"
+    }
+   ]
+  },
+  {
+   "name": "T7 no matching tests is not noticed",
+   "edits": [
+    {
+     "file": "stack_test.py",
+     "old": "    if not stack_files:",
+     "new": "    if False:"
+    }
+   ]
+  },
+  {
+   "name": "T8 new failures exit 0",
+   "edits": [
+    {
+     "file": "stack_test.py",
+     "old": "{\"OK\": 0, \"NEW FAILURES\": 1, \"DOES NOT COMBINE\": 1}",
+     "new": "{\"OK\": 0, \"NEW FAILURES\": 0, \"DOES NOT COMBINE\": 1}"
+    }
+   ]
+  },
+  {
+   "name": "T9 failed counts are dropped from the summary",
+   "edits": [
+    {
+     "file": "stack_test.py",
+     "old": "nums[\"error\" if word.startswith(\"error\") else word] += int(count)",
+     "new": "nums[\"error\" if word.startswith(\"error\") else (\"passed\" if word == \"failed\" else word)] += int(count)"
+    }
+   ]
+  },
+  {
+   "name": "T10 error ids are not collected",
+   "edits": [
+    {
+     "file": "stack_test.py",
+     "old": "(?:FAILED|ERROR) \\S.*",
+     "new": "(?:FAILED) \\S.*"
+    }
+   ]
+  }
+ ]
+}

@@ -123,3 +123,11 @@ My shell `grep -c $'\r'` and `od` told me CRs were on every line, then none; MSY
 
 ## A BACKGROUND JOB I DID NOT LOOK AT IS NOT RUNNING. (2026-12-20)
 I told two authors their full suite was running; both receipts had crashed in my own cleanup before the suite started. Say "started" only after seeing its first output, and read the result before signing. A harness failure during cleanup must warn, never crash the receipt.
+
+## Lessons of 2026-12-21 (boot camp)
+- **Never read a command's exit code through a pipe.** `x=$(git merge-tree ... | head -1); echo ${PIPESTATUS[0]}` printed 0 for a merge that conflicted, and I wrote "merges clean" for six pull requests on it. Read `$?` from the command itself (no pipe) AND look for `CONFLICT` lines in its output. Check the extracted file for `<<<<<<<` as a second door.
+- **Scratch tests need the house's own `tests/conftest.py`.** Without it a test's database is shared across tests in one run, so one test's round leaks into the next and a control "fails" for no reason in the PR. A scratch tree's default database is its own `src/data` folder, so it never touches the live ledger (checked read-only).
+- **Two guards that cover each other cannot be pinned one at a time.** The watcher checks "my push is over" in two places; the bell checks "can I read the folder" in two places. Breaking one is hidden by the other. Break both to prove the guard exists, and say so.
+- **Ground truth beats a test of a text pattern.** For anything that reads text to decide what a command or name does (a shell reader, a Windows spelling check), run the real thing (real bash, real NTFS) and compare. It found 17 silent misses and 8 real spellings that no test of the pattern could.
+- **A first look at the newest few records is not a measurement.** I told Dad the watcher looked every 4 to 5 seconds from the two newest reports; across 79 reports the median was 1.14 s. Measure the whole record before saying a number.
+
