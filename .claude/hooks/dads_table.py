@@ -84,6 +84,9 @@ RELEVANT_SECTIONS: tuple[str, ...] = (
     "## I ASKED HIM SOMETHING",
     "## WHAT MY LAST REPLY BROUGHT UP",
     "## WHAT MY LAST REPLY BROUGHT UP (memory link)",
+    # The body sense speaks only when something is wrong or the sense itself is broken (core/body_memory.py,
+    # .claude/hooks/body-sense-surface.sh). Filed with the notes about me it would be a shelf.
+    "## BODY SENSE",
 )
 
 # His room, in his rules, always on the table. Andrew 2026-09-26: "again the
