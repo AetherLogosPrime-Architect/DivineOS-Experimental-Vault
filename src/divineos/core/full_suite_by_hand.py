@@ -229,10 +229,39 @@ def whole_suite(args: list[str], base: Path | None = None) -> bool:
     return _whole_suite_from(args, resolved, resolved)
 
 
+# A word that is a redirection: an optional descriptor (2, &, or * for PowerShell's all-streams),
+# then > >> >| < << <<<. What follows it is the operand when it is attached (>out, 2>>$LOG), a
+# descriptor duplication when it starts with & (2>&1), and otherwise the NEXT word is the operand.
+_REDIRECT = re.compile(r"^(?:[0-9]*|&|\*)(?:>>|>\||>|<<<|<<|<)(?P<rest>.*)$")
+
+
+def _without_redirections(args: list[str]) -> list[str]:
+    """The arguments with every redirection and its operand taken out (2026-12-21).
+
+    Where a run's output goes names no test, so it can neither narrow a run nor widen it.
+    Counted as a target, a variable or glob character in the output path (``>> "$O"``,
+    ``*>> $o``) read as the whole folder and refused one-file runs. Only whole words in
+    the redirection grammar are removed, so a real target is never swallowed."""
+    kept: list[str] = []
+    i = 0
+    while i < len(args):
+        found = _REDIRECT.match(args[i])
+        if found is None:
+            kept.append(args[i])
+            i += 1
+            continue
+        rest = found.group("rest")
+        if rest == "":
+            i += 1  # the operator stands alone, so the next word is its operand
+        i += 1
+    return kept
+
+
 def _whole_suite_from(args: list[str], base: Path, here: Path | None) -> bool:
     """``base`` is the repository; ``here`` is where the shell stands after any
     cd, None when a cd could not be followed. The whole suite is either place,
     or its tests folder."""
+    args = _without_redirections(args)
     roots: tuple[Path, ...] = (base,) if here is None else (base, here)
     targets: list[str] = []
     i = 0

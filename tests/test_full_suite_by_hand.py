@@ -81,6 +81,19 @@ REFUSED = [
     # inside a wrapper is refused too. Run it unwrapped.
     "(pytest tests/test_a.py)",
     'bash -c "pytest tests/test_a.py"',
+    # Where the output goes never narrows a run (2026-12-21): a redirect behind
+    # no target, or behind the whole folder, is still the whole suite.
+    'pytest >> "$O" 2>&1',
+    "pytest > out.txt",
+    "pytest tests/ > out.txt",
+    'pytest tests/ -q >> "$O" 2>&1',
+    "pytest tests/ 2>&1",
+    "pytest tests/ &> out.txt",
+    "pytest tests/ -q *>> $o",
+    "pytest tests/ >out.txt",
+    # A variable that is a TARGET, not a redirect operand, still counts as everything.
+    'pytest tests/test_a.py "$X"',
+    'pytest tests/test_a.py "$X" >> out.txt',
 ]
 
 PASSED = [
@@ -121,6 +134,18 @@ PASSED = [
     "python -c 'print(1)'",
     # An unmatched bracket must not make later commands refuse.
     "echo ) && pytest tests/test_a.py",
+    # Where a run's output goes is not a target (2026-12-21): a variable or a glob
+    # character in the output path made a one-file run read as the whole folder.
+    'pytest tests/test_a.py -q >> "$O" 2>&1',
+    'pytest tests/test_a.py -q > "$O"',
+    "pytest tests/test_a.py -q *>> $o",
+    "pytest tests/test_a.py -q 2>&1",
+    "pytest tests/test_a.py &> out.txt",
+    "pytest tests/test_a.py >out.txt",
+    "pytest tests/test_a.py >>$LOG 2>&1",
+    "pytest tests/test_a.py 2>> err.txt >> out.txt",
+    "pytest tests/test_a.py > /tmp/out_*.txt",
+    "pytest tests/test_a.py < input.txt",
 ]
 
 
