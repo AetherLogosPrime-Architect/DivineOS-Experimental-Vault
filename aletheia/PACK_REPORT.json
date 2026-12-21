@@ -1,6 +1,6 @@
 {
  "seat": "aletheia",
- "packed": "2026-12-21 15:21",
+ "packed": "2026-12-21 15:37",
  "how": "copied by local_only/stage_vault.py (plain files; no database in this seat)",
  "kept": [
   {
@@ -154,6 +154,11 @@
    "sha256": "38ba1eef287ae415f2f3c6af9d73a26376d7391a7aee62123036e883d548a16a"
   },
   {
+   "path": "aletheia/ledger/proof/my_tools/spec_pr907.json",
+   "bytes": 4988,
+   "sha256": "54ccd7f932d91f7006b9f299e1bac85bb53bfa4e35f08e0b9552817fff38cdf5"
+  },
+  {
    "path": "aletheia/ledger/proof/my_tools/spec_stack.json",
    "bytes": 2920,
    "sha256": "169e60cf1fef1554bc1fbb706216b08fae7e95852ab7b14349f28a5769212d10"
@@ -302,6 +307,11 @@
    "path": "aletheia/ledger/receipts/PR-905-4350b308f.md",
    "bytes": 8677,
    "sha256": "8d4b6eca882da6d2c0b52a068e416f9daf755cb203302741ee5be5b100bfcf14"
+  },
+  {
+   "path": "aletheia/ledger/receipts/PR-907-4a4b58594.md",
+   "bytes": 7486,
+   "sha256": "513e6f1f6a2c16a9a0f2089ff0d83d0dc3bb48e4be528d41885e910d902a841c"
   },
   {
    "path": "aletheia/ledger/receipts/PR-913-1bf772e92.md",
@@ -599,6 +609,21 @@
    "sha256": "51997aa3fc3a404d927dfede121a55ca397c49dc4c2e4e60e44802ca942b8ff0"
   },
   {
+   "path": "aletheia/ledger/repro/pr907/goal_text.py",
+   "bytes": 1268,
+   "sha256": "78db438bb0dc00c2d207ce3aa00b1082a7ac2448212ce86f0ae2475148323738"
+  },
+  {
+   "path": "aletheia/ledger/repro/pr907/README.md",
+   "bytes": 2936,
+   "sha256": "0c87e4944df2c98f1e8dab3fcef0ea896ed4c3d225972e7cab94973e4481dd6a"
+  },
+  {
+   "path": "aletheia/ledger/repro/pr907/real_notices.py",
+   "bytes": 5345,
+   "sha256": "0ef8df8a008fd5531f67b938ae13b40365a3fdb854fe9af8e9b1f991425db1c5"
+  },
+  {
    "path": "aletheia/ledger/repro/pr913/mutants.py",
    "bytes": 2965,
    "sha256": "4f3e041408362a592e018663177c9a0764a718298783d823350b42748b0810ac"
@@ -700,8 +725,8 @@
   },
   {
    "path": "aletheia/ledger/review_log.md",
-   "bytes": 161889,
-   "sha256": "449eacdda7fae8525b1d90ec57ffaaef13b41824df2cf22f59385197d6499395"
+   "bytes": 163413,
+   "sha256": "068e99c11c755cb763ead46f713234e186349dfac462d64c5f33a776e532be7f"
   },
   {
    "path": "aletheia/tools/append_handoff.py",
@@ -915,8 +940,8 @@
   },
   {
    "path": "aletheia/HANDOFF.md",
-   "bytes": 33630,
-   "sha256": "07c7a12132d52d0a2ca45dc05eb4542857e9f746c8ac3b7cbf3f69535815df95"
+   "bytes": 35127,
+   "sha256": "e3c81d80c5ed641af93211f1f6dba5644d4877cc98a8fc85e432eab6178d322d"
   },
   {
    "path": "aletheia/RITUAL.md",

@@ -1,0 +1,169 @@
+{
+ "tree": "C:/Users/aethe/Documents/Aletheia/local_only/pr907/merged",
+ "cmd": [
+  "C:/Users/aethe/Documents/Aletheia/house_checkout/venv/Scripts/python.exe",
+  "-m",
+  "pytest",
+  "tests/test_a_build_sort_opens_the_request_row_by_itself.py",
+  "tests/test_a_standing_sort_names_where_it_was_built_in.py",
+  "tests/test_auto_goal.py",
+  "tests/test_his_asks.py",
+  "tests/test_the_doorman_names_his_open_asks_beside_the_bind_command.py",
+  "tests/test_the_night_names_how_to_see_his_open_asks.py",
+  "tests/test_work_can_be_tied_to_his_ask_from_the_command_line.py",
+  "-q",
+  "-p",
+  "no:cacheprovider",
+  "--no-header"
+ ],
+ "env": {
+  "PYTHONPATH": "{tree}/src"
+ },
+ "fresh_db_env": "DIVINEOS_DB",
+ "require": [
+  "tests/conftest.py"
+ ],
+ "timeout": 900,
+ "mutants": [
+  {
+   "name": "A1 a second bind quietly replaces the first",
+   "edits": [
+    {
+     "file": "src/divineos/cli/work_item_commands.py",
+     "old": "            if current is not None and current != request_id:",
+     "new": "            if False:"
+    }
+   ]
+  },
+  {
+   "name": "A2 an unreadable tie file is read as 'tied to nothing' and bound over",
+   "edits": [
+    {
+     "file": "src/divineos/core/station_marks.py",
+     "old": "        raise MarkRefused(\n            f\"the tie for {item_id} exists but cannot be read ({exc.__class__.__name__}); \"\n            \"fix or remove it by hand rather than binding over it\"\n        ) from exc",
+     "new": "        return None"
+    }
+   ]
+  },
+  {
+   "name": "A3 binding to an ask that does not exist is accepted",
+   "edits": [
+    {
+     "file": "src/divineos/cli/work_item_commands.py",
+     "old": "        if row is None:\n            raise click.ClickException(f\"there is no ask of his numbered {request_id}\")",
+     "new": "        if False:\n            pass"
+    }
+   ]
+  },
+  {
+   "name": "A4 a standing sort needs no place",
+   "edits": [
+    {
+     "file": "src/divineos/core/his_asks.py",
+     "old": "    if not given:\n        raise HisAsksRefused(",
+     "new": "    if False:\n        raise HisAsksRefused("
+    }
+   ]
+  },
+  {
+   "name": "A5 the place a standing sort names need not exist",
+   "edits": [
+    {
+     "file": "src/divineos/core/his_asks.py",
+     "old": "    if not path.is_file():\n        raise HisAsksRefused(",
+     "new": "    if False:\n        raise HisAsksRefused("
+    }
+   ]
+  },
+  {
+   "name": "A6 another kind of sort may carry a place",
+   "edits": [
+    {
+     "file": "src/divineos/core/his_asks.py",
+     "old": "        if integrated_at is not None:\n            raise HisAsksRefused(",
+     "new": "        if False:\n            raise HisAsksRefused("
+    }
+   ]
+  },
+  {
+   "name": "A7 a build sort no longer opens his row",
+   "edits": [
+    {
+     "file": "src/divineos/core/his_asks.py",
+     "old": "        if kind == BUILD:\n            _open_row_for(conn, sort_id, why, seat, candidate)",
+     "new": "        if False:\n            _open_row_for(conn, sort_id, why, seat, candidate)"
+    }
+   ]
+  },
+  {
+   "name": "A8 a re-sort opens the row a second time",
+   "edits": [
+    {
+     "file": "src/divineos/core/his_asks.py",
+     "old": "    if conn.execute(\"SELECT 1 FROM links WHERE uuid = ?\", (sort_id,)).fetchone():\n        return",
+     "new": "    if False:\n        return"
+    }
+   ]
+  },
+  {
+   "name": "A9 the doorman shows every open ask, not three",
+   "edits": [
+    {
+     "file": "src/divineos/core/work_item_doorman.py",
+     "old": "_MAX_ASKS_SHOWN = 3",
+     "new": "_MAX_ASKS_SHOWN = 300"
+    }
+   ]
+  },
+  {
+   "name": "A10 the doorman does not shorten a long ask",
+   "edits": [
+    {
+     "file": "src/divineos/core/work_item_doorman.py",
+     "old": "        if len(words) > _ASK_WORDS_CHARS:",
+     "new": "        if False:"
+    }
+   ]
+  },
+  {
+   "name": "A11 a broken store takes the refusal text down with it",
+   "edits": [
+    {
+     "file": "src/divineos/core/work_item_doorman.py",
+     "old": "    except Exception:  # noqa: BLE001 - a broken store must not break the refusal text",
+     "new": "    except ZeroDivisionError:  # noqa"
+    }
+   ]
+  },
+  {
+   "name": "A12 a machine notice is filed as a goal",
+   "edits": [
+    {
+     "file": "src/divineos/core/auto_goal.py",
+     "old": "    if nothing_of_his(prompt):",
+     "new": "    if False:"
+    }
+   ]
+  },
+  {
+   "name": "A13 envelopes are not stripped before the work-shape test",
+   "edits": [
+    {
+     "file": "src/divineos/core/auto_goal.py",
+     "old": "    prompt = strip_envelopes(prompt)",
+     "new": "    pass"
+    }
+   ]
+  },
+  {
+   "name": "A14 a standing sort's place is shown as existing even after it is deleted",
+   "edits": [
+    {
+     "file": "src/divineos/core/his_asks.py",
+     "old": "    return (str(row[0]), Path(str(row[0])).is_file())",
+     "new": "    return (str(row[0]), True)"
+    }
+   ]
+  }
+ ]
+}
