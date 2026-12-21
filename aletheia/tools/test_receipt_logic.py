@@ -1,0 +1,127 @@
+"""The first tests my receipt harness has had. Run:
+    <venv python> -m pytest -q aletheia_seat/tools/test_receipt_logic.py
+Each test names the real failure it pins."""
+import pathlib
+import sys
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import receipt  # noqa: E402
+
+
+def test_test_only_pr_is_not_called_hollow():
+    # found by the Nyarlathotep lens: no code to put back means the negative run equals the positive run
+    b = receipt.judge_controls(rc_pos=0, rc_neg=0, out_neg="", code_changed=False)
+    assert not any("HOLLOW" in x for x in b)
+    assert any("test-only PR" in x for x in b), "a test-only PR must still carry a blocker, never read as clean"
+
+
+def test_real_hollow_is_still_called_hollow():
+    b = receipt.judge_controls(rc_pos=0, rc_neg=0, out_neg="", code_changed=True)
+    assert any("HOLLOW" in x for x in b)
+
+
+def test_collection_error_is_not_a_good_negative_control():
+    # Aether, 2026-12-19: an import error (pytest exit 2) proves only that an import exists
+    b = receipt.judge_controls(rc_pos=0, rc_neg=2, out_neg="1 error", code_changed=True)
+    assert any("COLLECTION" in x for x in b)
+
+
+def test_nothing_collected_is_not_a_good_negative_control():
+    b = receipt.judge_controls(rc_pos=0, rc_neg=5, out_neg="", code_changed=True)
+    assert any("no tests" in x for x in b)
+
+
+def test_a_real_assertion_failure_is_a_clean_negative_control():
+    b = receipt.judge_controls(rc_pos=0, rc_neg=1, out_neg="1 failed", code_changed=True)
+    assert b == []
+
+
+def test_red_at_the_head_is_always_a_blocker():
+    b = receipt.judge_controls(rc_pos=1, rc_neg=1, out_neg="", code_changed=True)
+    assert any("do not pass at the head" in x for x in b)
+
+
+def test_a_parametrised_id_with_a_dash_is_kept_whole(tmp_path):
+    # Aria, 2026-12-19: splitting a text line at ' - ' cut 'test_x[a - b]' in half
+    xml = tmp_path / "j.xml"
+    xml.write_text(
+        '<testsuites><testsuite><testcase classname="t" name="test_x[a - b]">'
+        '<failure message="boom"/></testcase></testsuite></testsuites>',
+        encoding="utf-8",
+    )
+    res = receipt.junit_results(xml)
+    assert res == {"t::test_x[a - b]": ("failure", "boom")}
+
+
+def test_an_unreadable_xml_is_none_not_empty(tmp_path):
+    # empty must never stand in for "could not read"
+    bad = tmp_path / "bad.xml"
+    bad.write_text("not xml", encoding="utf-8")
+    assert receipt.junit_results(bad) is None
+
+
+def test_checkout_folder_names_are_normalised_in_messages():
+    m = r"File C:\x\wt\pr919-alonehead-195930\src\a.py"
+    assert "pr919-alonehead-195930" not in receipt._norm(m)
+
+
+def test_a_prs_tests_run_with_the_home_redirected_away_from_the_live_one(tmp_path):
+    # 2026-12-20: running a PR's tests on the host could write into the live home; the harness now redirects it
+    e = receipt.isolated_env({"PATH": "x", "DIVINEOS_HOME": "C:/live/.divineos", "USERPROFILE": "C:/live"}, tmp_path)
+    assert e["DIVINEOS_HOME"].startswith(str(tmp_path)) and "live" not in e["DIVINEOS_HOME"]
+    assert e["USERPROFILE"] == str(tmp_path) and e["HOME"] == str(tmp_path)
+    assert e["PATH"] == "x"  # nothing else is lost
+
+
+def test_triage_keeps_the_last_blocker_on_the_list(tmp_path):
+    # 2026-12-20: the reader dropped the final blocker, so 'full suite not run' alone read as 'none found'
+    import triage
+    rec = tmp_path / "PR-1-abc.md"
+    rec.write_text(
+        "# Receipt for PR 1\n\n## GitHub says\n- title: T\n- state: OPEN draft=False base=main\n\n"
+        "## Blockers the harness found\n- full suite not run\n\n**NOT A VERDICT.** x\n", encoding="utf-8")
+    assert triage.summarise(rec)["blockers"] == ["full suite not run"]
+    rec.write_text(rec.read_text(encoding="utf-8").replace("- full suite not run\n", "- a\n- b\n- c\n"), encoding="utf-8")
+    assert triage.summarise(rec)["blockers"] == ["a", "b", "c"]
+    rec.write_text(rec.read_text(encoding="utf-8").replace("- a\n- b\n- c\n", "- none (that is not the same as confirmed)\n"), encoding="utf-8")
+    assert len(triage.summarise(rec)["blockers"]) == 1
+
+
+def test_a_folder_windows_will_not_release_is_a_warning_not_a_crash(tmp_path, monkeypatch, capsys):
+    # 2026-12-20: two full-suite receipts (#891, #893) died with PermissionError [WinError 32] while tidying their own
+    # temporary checkout, before the suite started. A cleanup that cannot finish must say so and let the receipt go on.
+    folder = tmp_path / "locked"
+    folder.mkdir()
+    monkeypatch.setattr(receipt, "run", lambda *a, **k: (0, ""))
+    monkeypatch.setattr(receipt, "git", lambda *a, **k: (0, ""))
+    monkeypatch.setattr(receipt.time, "sleep", lambda s: None)
+    calls = {"n": 0}
+
+    def locked(*a, **k):
+        calls["n"] += 1
+        raise PermissionError(32, "the process cannot access the file because it is being used by another process")
+
+    monkeypatch.setattr(receipt.shutil, "rmtree", locked)
+    receipt.cleanup(folder)  # must not raise
+    assert calls["n"] > 1, "a locked folder must be retried, not given up on at the first refusal"
+    assert "WARNING: could not remove" in capsys.readouterr().out
+
+
+def test_a_folder_that_frees_up_on_the_second_try_is_removed(tmp_path, monkeypatch):
+    folder = tmp_path / "late"
+    folder.mkdir()
+    monkeypatch.setattr(receipt, "run", lambda *a, **k: (0, ""))
+    monkeypatch.setattr(receipt, "git", lambda *a, **k: (0, ""))
+    monkeypatch.setattr(receipt.time, "sleep", lambda s: None)
+    real = receipt.shutil.rmtree
+    state = {"n": 0}
+
+    def flaky(path, *a, **k):
+        state["n"] += 1
+        if state["n"] == 1:
+            raise PermissionError(32, "in use")
+        return real(path, *a, **k)
+
+    monkeypatch.setattr(receipt.shutil, "rmtree", flaky)
+    receipt.cleanup(folder)
+    assert not folder.exists()

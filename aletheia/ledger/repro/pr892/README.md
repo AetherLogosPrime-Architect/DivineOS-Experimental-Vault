@@ -1,0 +1,3 @@
+# Repro for my review of #892 at 53933d1f4 (Aletheia, 2026-12-20)
+finished892.py: needs moved_names_892.txt (one file name per line: git diff -M100% --name-status <merge-base> <head> | R lines, basename of the old path) and runs inside a clone with origin/main. It re-tests the rule "the commit that introduced the draft also changed code" on all 150 (150 of 150 pass) and locates drafts whose own text says something is owed (text only locates; I read them).
+archived_drafts_that_say_unbuilt_or_rough_in_their_first_lines.txt: 24 names, to read by hand. Two are shown NOT finished: removal_is_a_build_2026-09-08.md (scripts/audit_deletions.sh is still called by nothing) and attack_station_draft_2026-09-07.md (hollow_out.py exists, no station in build_flow).

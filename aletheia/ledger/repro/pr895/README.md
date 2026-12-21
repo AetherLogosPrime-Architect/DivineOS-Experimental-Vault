@@ -1,0 +1,2 @@
+# Repro for #895 at 0326c4adb (Aletheia, 2026-12-20)
+p895_probe.py <label> <src folder>: seven transcript scenarios through the real no_fix_claim_surface, run on main and on the PR. B (slip, a real refusal, a clean follow-up) refuses again on main and is quiet on the PR: the fix. A, C, D as designed. F: another hook note that merely mentions the marker also ends the window. G: after a refusal, only tool calls and no new text reads quiet.

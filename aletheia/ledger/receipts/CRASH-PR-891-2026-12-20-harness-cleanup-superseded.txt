@@ -1,0 +1,31 @@
+Traceback (most recent call last):
+  File "C:\Users\aethe\AppData\Local\Programs\Python\Python313\Lib\shutil.py", line 631, in _rmtree_unsafe
+    os.rmdir(path)
+    ~~~~~~~~^^^^^^
+PermissionError: [WinError 32] The process cannot access the file because it is being used by another process: 'C:\\Users\\aethe\\Documents\\Aletheia\\house_checkout\\wt\\pr891-alonehead-140552'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\aethe\Documents\Aletheia\aletheia_seat\tools\receipt.py", line 360, in <module>
+    sys.exit(main(int(sys.argv[1])))
+             ~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Users\aethe\Documents\Aletheia\aletheia_seat\tools\receipt.py", line 310, in main
+    hr = alone(ref, "alonehead")
+  File "C:\Users\aethe\Documents\Aletheia\aletheia_seat\tools\receipt.py", line 308, in alone
+    cleanup(w)
+    ~~~~~~~^^^
+  File "C:\Users\aethe\Documents\Aletheia\aletheia_seat\tools\receipt.py", line 134, in cleanup
+    shutil.rmtree(d, ignore_errors=False, onerror=_rw) if pathlib.Path(d).exists() else None
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\aethe\AppData\Local\Programs\Python\Python313\Lib\shutil.py", line 790, in rmtree
+    return _rmtree_unsafe(path, onexc)
+  File "C:\Users\aethe\AppData\Local\Programs\Python\Python313\Lib\shutil.py", line 635, in _rmtree_unsafe
+    onexc(os.rmdir, path, err)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\aethe\AppData\Local\Programs\Python\Python313\Lib\shutil.py", line 754, in onexc
+    return onerror(func, path, exc_info)
+  File "C:\Users\aethe\Documents\Aletheia\aletheia_seat\tools\receipt.py", line 133, in _rw
+    f(p)
+    ~^^^
+PermissionError: [WinError 32] The process cannot access the file because it is being used by another process: 'C:\\Users\\aethe\\Documents\\Aletheia\\house_checkout\\wt\\pr891-alonehead-140552'

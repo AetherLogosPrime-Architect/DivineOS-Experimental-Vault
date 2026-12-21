@@ -1,0 +1,2 @@
+# Repro for my review of #893 at c29c2217e (Aletheia, 2026-12-20)
+grant.py <PR src folder>: parses the PR's docs/cloud_run_branches.txt, saves nothing, asks GitHub (via a saved `gh pr list --state open --json number,headRefName,headRefOid,createdAt` as open.json next to it; edit D at the top) which open claude/ requests the list grants (0 of 7 today), retries Aether's two attacks, and tries pin lengths. The seven mutations were done by hand on build_flow.py: each of the seven grant checks replaced by `if False:` turns one test red.
