@@ -81,3 +81,56 @@ def test_a_short_signed_hash_matches_the_full_live_head_and_prints_the_full_one(
     live = "52612ea9b3e011958a60fb0537b9c234535bc98e"
     ok, out = cl.decide(887, ("CONFIRMS", "52612ea9b"), live, "CLEAN", "d")
     assert ok and live in out
+
+
+def test_drift_names_a_merge_past_my_line_and_a_moved_open_head_and_nothing_else():
+    import confirm_lines as cl
+    newest = {1: ("CONFIRMS", "aaaaaaaaa"), 2: ("HOLD", "bbbbbbbbb"), 3: ("CONFIRMS", "ccccccccc"), 4: ("WITHDRAWN", "ddddddddd"), 5: ("CONFIRMS", "eeeeeeeee"), 6: ("CONFIRMS", "fffffffff")}
+    live = {1: ("OPEN", "aaaaaaaaaXXXX"), 2: ("OPEN", "newhead00"), 3: ("MERGED", "other0000"), 4: ("OPEN", "zzzzzzzzz"), 5: ("CLOSED", "yyyyyyyyy")}
+    got = cl.drift(newest, live)
+    assert got == ["DRIFT  #2: my HOLD named bbbbbbbbb, the live head is newhead00",
+                   "MERGED PAST MY LINE  #3: my CONFIRMS named ccccccccc, it merged at other0000"]
+    # 1: same head (prefix) is quiet; 4: withdrawn is quiet; 5: closed is quiet; 6: not in the live list is quiet
+
+
+def test_newest_by_pr_takes_the_last_line_for_each_pr():
+    import confirm_lines as cl
+    text = "HOLD: #10 at 1111111aaaa\nCONFIRMS: #10 at 2222222bbbb\nCONFIRMS: #11 at 3333333cccc\n"
+    assert cl.newest_by_pr(text) == {10: ("CONFIRMS", "2222222bbbb"), 11: ("CONFIRMS", "3333333cccc")}
+
+
+def test_watch_never_says_all_quiet_when_github_could_not_answer(tmp_path, monkeypatch, capsys):
+    import confirm_lines as cl
+    log = tmp_path / "log.md"
+    log.write_text("CONFIRMS: #7 at 1234567abcd\n", encoding="utf-8")
+    monkeypatch.setattr(cl, "live_all", lambda *a, **k: None)
+    assert cl.main(["--watch", "--log", str(log)]) == 2
+    assert "cannot say nothing drifted" in capsys.readouterr().out
+    monkeypatch.setattr(cl, "live_all", lambda *a, **k: ({7: ("MERGED", "ffffffff0000")}, set()))
+    assert cl.main(["--watch", "--log", str(log)]) == 1
+    assert "MERGED PAST MY LINE  #7" in capsys.readouterr().out
+    monkeypatch.setattr(cl, "live_all", lambda *a, **k: ({7: ("OPEN", "1234567abcd9999")}, set()))
+    assert cl.main(["--watch", "--log", str(log)]) == 0
+    assert "no signed PR has moved" in capsys.readouterr().out
+
+
+def test_an_open_pr_with_auto_merge_on_and_a_moved_head_is_flagged_louder():
+    import confirm_lines as cl
+    newest = {1: ("CONFIRMS", "aaaaaaaaa"), 2: ("CONFIRMS", "bbbbbbbbb")}
+    live = {1: ("OPEN", "newhead01"), 2: ("OPEN", "newhead02")}
+    got = cl.drift(newest, live, armed={1})
+    assert "AUTO-MERGE IS ON" in got[0] and "#1" in got[0]
+    assert "AUTO-MERGE" not in got[1] and "#2" in got[1]
+    assert all("AUTO-MERGE" not in line for line in cl.drift(newest, live, armed=None))
+    # a matching head on an armed PR is not drift at all
+    assert cl.drift({3: ("CONFIRMS", "cccccccc")}, {3: ("OPEN", "cccccccc99")}, armed={3}) == []
+
+
+def test_the_pr_list_is_read_into_heads_and_the_armed_set():
+    import confirm_lines as cl
+    rows = [{"number": 1, "state": "OPEN", "headRefOid": "aaa", "autoMergeRequest": {"enabledBy": {"login": "x"}}},
+            {"number": 2, "state": "MERGED", "headRefOid": "bbb", "autoMergeRequest": None},
+            {"number": 3, "state": "OPEN", "headRefOid": "ccc"}]
+    live, armed = cl.parse_pr_list(rows)
+    assert live == {1: ("OPEN", "aaa"), 2: ("MERGED", "bbb"), 3: ("OPEN", "ccc")}
+    assert armed == {1}

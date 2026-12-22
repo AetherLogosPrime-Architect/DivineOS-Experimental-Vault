@@ -1,0 +1,185 @@
+{
+ "tree": "C:/Users/aethe/Documents/Aletheia/local_only/pr899b",
+ "cmd": [
+  "C:/Users/aethe/Documents/Aletheia/house_checkout/venv/Scripts/python.exe",
+  "-m",
+  "pytest",
+  "tests/test_night_letter.py",
+  "tests/test_append_whole.py",
+  "tests/test_the_night_letter_guard_reads_every_spelling.py",
+  "-q",
+  "-p",
+  "no:cacheprovider",
+  "--no-header"
+ ],
+ "env": {
+  "PYTHONPATH": "{tree}/src"
+ },
+ "fresh_db_env": "DIVINEOS_DB",
+ "require": [
+  "tests/conftest.py"
+ ],
+ "timeout": 600,
+ "mutants": [
+  {
+   "name": "N1 MultiEdit is no longer guarded",
+   "edits": [
+    {
+     "file": "src/divineos/core/night_letter.py",
+     "old": "not in (\"write\", \"edit\", \"multiedit\")",
+     "new": "not in (\"write\", \"edit\")"
+    }
+   ]
+  },
+  {
+   "name": "N2 the title is made by replacing, not by a link that fails if the name exists",
+   "edits": [
+    {
+     "file": "src/divineos/core/night_letter.py",
+     "old": "os.link(scratch, letter)",
+     "new": "os.replace(scratch, letter)"
+    }
+   ]
+  },
+  {
+   "name": "N3 a change to earlier bytes is not noticed after the write",
+   "edits": [
+    {
+     "file": "src/divineos/core/night_letter.py",
+     "old": "    if not after.startswith(before):",
+     "new": "    if False:"
+    }
+   ]
+  },
+  {
+   "name": "N4 the between-adds alarm is switched off",
+   "edits": [
+    {
+     "file": "src/divineos/core/night_letter.py",
+     "old": "    alarm = _changed_since_last_add(letter, before)",
+     "new": "    alarm = None"
+    }
+   ]
+  },
+  {
+   "name": "N5 the name match becomes case sensitive",
+   "edits": [
+    {
+     "file": "src/divineos/core/night_letter.py",
+     "old": "\\d{2}\\.md$\", re.IGNORECASE)",
+     "new": "\\d{2}\\.md$\")"
+    }
+   ]
+  },
+  {
+   "name": "N6 Read is refused too",
+   "edits": [
+    {
+     "file": "src/divineos/core/night_letter.py",
+     "old": "    if str(tool_name or \"\").lower() not in (\"write\", \"edit\", \"multiedit\"):\n        return None",
+     "new": "    if False:\n        return None"
+    }
+   ]
+  },
+  {
+   "name": "N7 the handle gets general write access, not append-only",
+   "edits": [
+    {
+     "file": "src/divineos/core/append_whole.py",
+     "old": "file_append_data = 0x0004",
+     "new": "file_append_data = 0x0002"
+    }
+   ]
+  },
+  {
+   "name": "N8 a short write is not noticed",
+   "edits": [
+    {
+     "file": "src/divineos/core/append_whole.py",
+     "old": "        if written != len(data):",
+     "new": "        if False:"
+    }
+   ]
+  },
+  {
+   "name": "N9 an own heading is added a second time",
+   "edits": [
+    {
+     "file": "src/divineos/core/night_letter.py",
+     "old": "    if own_heading.fullmatch(body.splitlines()[0].strip()):",
+     "new": "    if False:"
+    }
+   ]
+  },
+  {
+   "name": "R1 a ::$DATA stream suffix is not dropped",
+   "edits": [
+    {
+     "file": "src/divineos/core/night_letter.py",
+     "old": "    return name.split(\"::\", 1)[0].rstrip(\". \")",
+     "new": "    return name.rstrip(\". \")"
+    }
+   ]
+  },
+  {
+   "name": "R2 trailing dots and spaces are not dropped",
+   "edits": [
+    {
+     "file": "src/divineos/core/night_letter.py",
+     "old": "    return name.split(\"::\", 1)[0].rstrip(\". \")",
+     "new": "    return name.split(\"::\", 1)[0]"
+    }
+   ]
+  },
+  {
+   "name": "R3 only trailing dots are dropped (a trailing space passes)",
+   "edits": [
+    {
+     "file": "src/divineos/core/night_letter.py",
+     "old": "    return name.split(\"::\", 1)[0].rstrip(\". \")",
+     "new": "    return name.split(\"::\", 1)[0].rstrip(\".\")"
+    }
+   ]
+  },
+  {
+   "name": "R4 only trailing spaces are dropped (a trailing dot passes)",
+   "edits": [
+    {
+     "file": "src/divineos/core/night_letter.py",
+     "old": "    return name.split(\"::\", 1)[0].rstrip(\". \")",
+     "new": "    return name.split(\"::\", 1)[0].rstrip(\" \")"
+    }
+   ]
+  },
+  {
+   "name": "R5 the guard judges the whole path, not the file name (a letter in any folder escapes)",
+   "edits": [
+    {
+     "file": "src/divineos/core/night_letter.py",
+     "old": "    return bool(_NAME_RE.match(_as_windows_opens_it(re.split(r\"[\\\\/]\", path)[-1])))",
+     "new": "    return bool(_NAME_RE.match(_as_windows_opens_it(path)))"
+    }
+   ]
+  },
+  {
+   "name": "R6 the reduction is applied after the match, not before",
+   "edits": [
+    {
+     "file": "src/divineos/core/night_letter.py",
+     "old": "    return bool(_NAME_RE.match(_as_windows_opens_it(re.split(r\"[\\\\/]\", path)[-1])))",
+     "new": "    return bool(_as_windows_opens_it(_NAME_RE.pattern) and _NAME_RE.match(re.split(r\"[\\\\/]\", path)[-1]))"
+    }
+   ]
+  },
+  {
+   "name": "R7 everything after the first dot is dropped (a name like the-night-letter-....md.bak is wrongly refused)",
+   "edits": [
+    {
+     "file": "src/divineos/core/night_letter.py",
+     "old": "    return name.split(\"::\", 1)[0].rstrip(\". \")",
+     "new": "    return name.split(\"::\", 1)[0].split(\".md\")[0] + \".md\""
+    }
+   ]
+  }
+ ]
+}

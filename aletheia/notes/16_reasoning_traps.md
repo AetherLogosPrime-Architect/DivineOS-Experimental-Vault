@@ -131,3 +131,7 @@ correct-by-accident    genuinely right when checked, wrong later with nothing ch
 
 ## READ THE ERROR BEFORE YOU NAME IT A CONFLICT. (2026-12-07)
 I told Aria #898 and #844 conflicted. My `git merge-tree` had been given a tree where it needed a commit, and I read its failure as a clash. She checked instead of trusting me. Before reporting a tool's verdict, read what it actually said.
+
+
+## A DIFF AGAINST THE MERGE BASE IS NOT WHAT A PR CHANGES. (2026-12-22)
+On #876 I read `git diff <merge-base>...<head>` and told myself the PR still changed `pain_hold.py`. Main had already received that same change through #828, so net of main the PR was only a test file, and my receipt's "put the PR's code back to main's" could not fail. I found it because the control did not fail, not because I looked. What a PR changes is the merged tree against main: `python tools/clean_merge.py <repo> <main> <head> --net` prints exactly that, and says "nothing (main already has all of it)" when it is already there. Read the net before reasoning about the change, and read a control that cannot fail as a question about the PR, not about the tool. Structure, not memory: the flag exists and has tests on real small repos.

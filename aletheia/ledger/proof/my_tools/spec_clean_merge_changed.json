@@ -71,6 +71,36 @@
      "new": "as_posix().replace('/', chr(92)) in changed]"
     }
    ]
+  },
+  {
+   "name": "N1 the net view diffs the merge base instead of main (the #876 mistake)",
+   "edits": [
+    {
+     "file": "clean_merge.py",
+     "old": "    done = _git(repo, \"diff\", \"--stat\", base, tree)",
+     "new": "    done = _git(repo, \"diff\", \"--stat\", base + \"~0\", tree) if False else _git(repo, \"diff\", \"--stat\", base + \"^\", tree)"
+    }
+   ]
+  },
+  {
+   "name": "N2 an empty net is printed as a blank, not 'nothing'",
+   "edits": [
+    {
+     "file": "clean_merge.py",
+     "old": "    return f\"NET OF {base[:12]}:\\n{out}\" if out else f\"NET OF {base[:12]}: nothing (main already has all of it)\"",
+     "new": "    return f\"NET OF {base[:12]}:\\n{out}\""
+    }
+   ]
+  },
+  {
+   "name": "N3 --net prints even when not asked",
+   "edits": [
+    {
+     "file": "clean_merge.py",
+     "old": "        if args.net:\n            print(net_of_base",
+     "new": "        if True:\n            print(net_of_base"
+    }
+   ]
   }
  ]
 }

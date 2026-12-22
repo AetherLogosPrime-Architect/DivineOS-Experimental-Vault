@@ -1,0 +1,194 @@
+{
+ "tree": "C:/Users/aethe/Documents/Aletheia/local_only/pr827b",
+ "env": {
+  "PYTHONPATH": "{tree}/src"
+ },
+ "fresh_db_env": "DIVINEOS_DB",
+ "require": [
+  "tests/conftest.py"
+ ],
+ "timeout": 900,
+ "cmd": [
+  "C:/Users/aethe/Documents/Aletheia/house_checkout/venv/Scripts/python.exe",
+  "-m",
+  "pytest",
+  "tests/test_divineos_running_lists_what_the_os_started.py",
+  "-q",
+  "-p",
+  "no:cacheprovider",
+  "--no-header",
+  "-x"
+ ],
+ "mutants": [
+  {
+   "name": "R1 the program path may swallow a second absolute path (the PR's fix undone)",
+   "edits": [
+    {
+     "file": "src/divineos/core/running_processes.py",
+     "old": "(?!\\s(?:[A-Za-z]:)?/)",
+     "new": ""
+    }
+   ]
+  },
+  {
+   "name": "R2 a space then a hyphen no longer ends the folder path",
+   "edits": [
+    {
+     "file": "src/divineos/core/running_processes.py",
+     "old": "(?:(?!\\s-)(?!\\s(?:[A-Za-z]:)?/).)*?/",
+     "new": "(?:(?!\\s(?:[A-Za-z]:)?/).)*?/"
+    }
+   ]
+  },
+  {
+   "name": "R3 any python -c counts as ours",
+   "edits": [
+    {
+     "file": "src/divineos/core/running_processes.py",
+     "old": "            return \"execnet\" in \" \".join(rest[i + 1 :]).lower()",
+     "new": "            return True"
+    }
+   ]
+  },
+  {
+   "name": "R4 any python -m module counts as ours",
+   "edits": [
+    {
+     "file": "src/divineos/core/running_processes.py",
+     "old": "            return rest[i + 1].split(\".\")[0].lower() in _NAMES",
+     "new": "            return True"
+    }
+   ]
+  },
+  {
+   "name": "R5 -W and -X take no value (their value read as the script)",
+   "edits": [
+    {
+     "file": "src/divineos/core/running_processes.py",
+     "old": "        i += 2 if rest[i] in (\"-W\", \"-X\") else 1",
+     "new": "        i += 1"
+    }
+   ]
+  },
+  {
+   "name": "R6 a parent of 1 counts as an orphan",
+   "edits": [
+    {
+     "file": "src/divineos/core/running_processes.py",
+     "old": "                orphan=row.ppid > 1 and not parent_alive,",
+     "new": "                orphan=not parent_alive,"
+    }
+   ]
+  },
+  {
+   "name": "R7 reparented is never noted",
+   "edits": [
+    {
+     "file": "src/divineos/core/running_processes.py",
+     "old": "                reparented=row.ppid == 1,",
+     "new": "                reparented=False,"
+    }
+   ]
+  },
+  {
+   "name": "R8 the command lists itself",
+   "edits": [
+    {
+     "file": "src/divineos/core/running_processes.py",
+     "old": "        if row.pid == skip_pid:\n            continue\n",
+     "new": ""
+    }
+   ]
+  },
+  {
+   "name": "R9 oldest is not first",
+   "edits": [
+    {
+     "file": "src/divineos/core/running_processes.py",
+     "old": "key=lambda e: e.age_seconds, reverse=True",
+     "new": "key=lambda e: e.age_seconds, reverse=False"
+    }
+   ]
+  },
+  {
+   "name": "R10 the repo's scripts folder no longer marks a process as ours",
+   "edits": [
+    {
+     "file": "src/divineos/core/running_processes.py",
+     "old": "    if scripts_dir.lower() in flat.lower():\n        return True\n",
+     "new": ""
+    }
+   ]
+  },
+  {
+   "name": "R11 a relative scripts/ path no longer marks a process as ours",
+   "edits": [
+    {
+     "file": "src/divineos/core/running_processes.py",
+     "old": "    if _RELATIVE_SCRIPT.search(flat):\n        return True\n",
+     "new": ""
+    }
+   ]
+  },
+  {
+   "name": "R12 a long command line is not cut",
+   "edits": [
+    {
+     "file": "src/divineos/core/running_processes.py",
+     "old": "    return flat[: _ONE_LINE_LIMIT - 3] + \"...\"",
+     "new": "    return flat"
+    }
+   ]
+  },
+  {
+   "name": "R13 uv run / poetry run launchers are not recognised",
+   "edits": [
+    {
+     "file": "src/divineos/core/running_processes.py",
+     "old": "    if _DIRECT_EXE.match(flat) or _LAUNCHER.match(flat):",
+     "new": "    if _DIRECT_EXE.match(flat):"
+    }
+   ]
+  },
+  {
+   "name": "R14 py.test is not a name",
+   "edits": [
+    {
+     "file": "src/divineos/core/running_processes.py",
+     "old": "_NAMES = {\"divineos\", \"pytest\", \"py.test\"}",
+     "new": "_NAMES = {\"divineos\", \"pytest\"}"
+    }
+   ]
+  },
+  {
+   "name": "R15 program names are case-sensitive",
+   "edits": [
+    {
+     "file": "src/divineos/core/running_processes.py",
+     "old": "(?:\\.exe)?(?:\\s|$)\", re.IGNORECASE\n)\n_FIRST_SCRIPT",
+     "new": "(?:\\.exe)?(?:\\s|$)\"\n)\n_FIRST_SCRIPT"
+    }
+   ]
+  },
+  {
+   "name": "R16 a process with an unreadable command line is not skipped (empty parts)",
+   "edits": [
+    {
+     "file": "src/divineos/core/running_processes.py",
+     "old": "        parts = info.get(\"cmdline\") or []",
+     "new": "        parts = info[\"cmdline\"]"
+    }
+   ]
+  },
+  {
+   "name": "R17 the command is not registered",
+   "edits": [
+    {
+     "file": "src/divineos/cli/__init__.py",
+     "old": "running_commands.register(cli)",
+     "new": "pass"
+    }
+   ]
+  }
+ ]
+}

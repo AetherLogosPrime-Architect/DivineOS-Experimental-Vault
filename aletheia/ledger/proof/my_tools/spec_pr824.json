@@ -1,0 +1,93 @@
+{
+ "tree": "C:/Users/aethe/Documents/Aletheia/local_only/pr824b",
+ "env": {
+  "PYTHONPATH": "{tree}/src"
+ },
+ "fresh_db_env": "DIVINEOS_DB",
+ "require": [
+  "tests/conftest.py"
+ ],
+ "timeout": 600,
+ "cmd": [
+  "C:/Users/aethe/Documents/Aletheia/house_checkout/venv/Scripts/python.exe",
+  "-m",
+  "pytest",
+  "tests/test_harness_notices_are_not_his_words.py",
+  "-q",
+  "-p",
+  "no:cacheprovider",
+  "--no-header"
+ ],
+ "mutants": [
+  {
+   "name": "Q1 a closing tag followed by a carriage return is no longer accepted (the CRLF fix undone)",
+   "edits": [
+    {
+     "file": "src/divineos/core/his_message.py",
+     "old": "(?=\\r?\\n|\\Z)\",",
+     "new": "(?=\\n|\\Z)\","
+    }
+   ]
+  },
+  {
+   "name": "Q2 the HTML-escaped form is not recognised",
+   "edits": [
+    {
+     "file": "src/divineos/core/his_message.py",
+     "old": "r\"^[ \\t]*(?:<|&lt;)(system-reminder|task-notification)\\b[^>\\n]*?(?:>|&gt;)\"",
+     "new": "r\"^[ \\t]*(?:<)(system-reminder|task-notification)\\b[^>\\n]*?(?:>)\""
+    }
+   ]
+  },
+  {
+   "name": "Q3 the banner line is not cut",
+   "edits": [
+    {
+     "file": "src/divineos/core/his_message.py",
+     "old": "    cut = _NOTICE_BANNER.sub(\" \", _NOTICE_BLOCK.sub(\" \", original))",
+     "new": "    cut = _NOTICE_BLOCK.sub(\" \", original)"
+    }
+   ]
+  },
+  {
+   "name": "Q4 a banner mentioned mid-sentence is cut too (the line-start anchor dropped)",
+   "edits": [
+    {
+     "file": "src/divineos/core/his_message.py",
+     "old": "r\"^[ \\t]*\\[SYSTEM NOTIFICATION\\b[^\\n]*$\"",
+     "new": "r\"[ \\t]*\\[SYSTEM NOTIFICATION\\b[^\\n]*\""
+    }
+   ]
+  },
+  {
+   "name": "Q5 a pair he typed inside his own sentence is cut (the line-start anchor on blocks dropped)",
+   "edits": [
+    {
+     "file": "src/divineos/core/his_message.py",
+     "old": "r\"^[ \\t]*(?:<|&lt;)(system-reminder|task-notification)",
+     "new": "r\"[ \\t]*(?:<|&lt;)(system-reminder|task-notification)"
+    }
+   ]
+  },
+  {
+   "name": "Q6 an unchanged text comes back stripped instead of as it was",
+   "edits": [
+    {
+     "file": "src/divineos/core/his_message.py",
+     "old": "    return original if cut == original else cut.strip()",
+     "new": "    return cut.strip()"
+    }
+   ]
+  },
+  {
+   "name": "Q7 a task-notification is no longer a notice",
+   "edits": [
+    {
+     "file": "src/divineos/core/his_message.py",
+     "old": "(system-reminder|task-notification)\\b[^>\\n]*?(?:>|&gt;)\"\n    r\"(?:(?!(?:<|&lt;)\\1\\b)[\\s\\S])*?",
+     "new": "(system-reminder)\\b[^>\\n]*?(?:>|&gt;)\"\n    r\"(?:(?!(?:<|&lt;)\\1\\b)[\\s\\S])*?"
+    }
+   ]
+  }
+ ]
+}

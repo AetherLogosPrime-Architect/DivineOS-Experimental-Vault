@@ -49,6 +49,18 @@ def _git(repo: pathlib.Path | str, *args: str, binary: bool = False) -> subproce
     return subprocess.run(["git", "--no-optional-locks", "-C", str(repo), *args], capture_output=True, text=not binary, timeout=300)
 
 
+def net_of_base(repo: pathlib.Path | str, base: str, tree: str) -> str:
+    """What the PR changes NET OF base: base against the merged tree, never the PR against its old merge base.
+
+    A diff against the merge base also lists changes that main has since received some other way (#876, 2026-12-21:
+    its source change had already landed through #828, and the three-dot diff made it look new)."""
+    done = _git(repo, "diff", "--stat", base, tree)
+    if done.returncode != 0:
+        return f"net of {base}: could not be read ({(done.stderr or '').strip()[:120]})"
+    out = (done.stdout or "").rstrip()
+    return f"NET OF {base[:12]}:\n{out}" if out else f"NET OF {base[:12]}: nothing (main already has all of it)"
+
+
 def merge_check(repo: pathlib.Path | str, base: str, head: str) -> MergeResult:
     try:
         done = _git(repo, "merge-tree", "--write-tree", base, head)
@@ -124,10 +136,13 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("head")
     ap.add_argument("--extract")
     ap.add_argument("--paths", nargs="*", default=["src"])
+    ap.add_argument("--net", action="store_true", help="when clean, print what the PR changes NET OF base (base vs the merged tree)")
     args = ap.parse_args(argv)
     result = merge_check(args.repo, args.base, args.head)
     if result.state == "CLEAN":
         print(f"CLEAN tree={result.tree}")
+        if args.net:
+            print(net_of_base(args.repo, args.base, result.tree))
     elif result.state == "CONFLICT":
         print(f"CONFLICT ({len(result.conflicts)}) {result.detail}".rstrip())
         for line in result.conflicts:

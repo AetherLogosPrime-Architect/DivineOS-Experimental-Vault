@@ -1,0 +1,206 @@
+{
+ "tree": "C:/Users/aethe/Documents/Aletheia/local_only/pr869d",
+ "cmd": [
+  "C:/Users/aethe/Documents/Aletheia/house_checkout/venv/Scripts/python.exe",
+  "-m",
+  "pytest",
+  "tests/test_memory_saved_warm.py",
+  "tests/test_the_memory_folder_lane_keeps_each_seat_apart_and_can_be_switched_off.py",
+  "tests/test_the_memory_folder_lane_keeps_out_what_the_shelf_holds.py",
+  "tests/test_the_memory_warm_door_is_registered.py",
+  "-q",
+  "-p",
+  "no:cacheprovider",
+  "--no-header"
+ ],
+ "env": {
+  "PYTHONPATH": "{tree}/src"
+ },
+ "fresh_db_env": "DIVINEOS_DB",
+ "require": [
+  "tests/conftest.py"
+ ],
+ "timeout": 900,
+ "mutants": [
+  {
+   "name": "W1 the off switch is ignored",
+   "edits": [
+    {
+     "file": "src/divineos/core/memory_saved_warm.py",
+     "old": "        if p[\"off\"].exists():",
+     "new": "        if False:"
+    }
+   ]
+  },
+  {
+   "name": "W2 both seats share one home again",
+   "edits": [
+    {
+     "file": "src/divineos/core/memory_saved_warm.py",
+     "old": "    return divineos_home()\n\n\ndef _seat",
+     "new": "    return Path.home() / '.divineos'\n\n\ndef _seat"
+    }
+   ]
+  },
+  {
+   "name": "W3 the MEMORY.md index counts as a memory file",
+   "edits": [
+    {
+     "file": "src/divineos/core/memory_saved_warm.py",
+     "old": "    return p.parent == folder and p.suffix == \".md\" and p.name != \"MEMORY.md\"",
+     "new": "    return p.parent == folder and p.suffix == \".md\""
+    }
+   ]
+  },
+  {
+   "name": "W4 any file in the memory folder counts, not only .md",
+   "edits": [
+    {
+     "file": "src/divineos/core/memory_saved_warm.py",
+     "old": "    return p.parent == folder and p.suffix == \".md\" and p.name != \"MEMORY.md\"",
+     "new": "    return p.parent == folder and p.name != \"MEMORY.md\""
+    }
+   ]
+  },
+  {
+   "name": "W6 a save during a run leaves no pending flag",
+   "edits": [
+    {
+     "file": "src/divineos/core/memory_saved_warm.py",
+     "old": "            p[\"pending\"].write_text(\"1\", encoding=\"utf-8\")",
+     "new": "            pass"
+    }
+   ]
+  },
+  {
+   "name": "W7 the log forgets which seat ran",
+   "edits": [
+    {
+     "file": "src/divineos/core/memory_saved_warm.py",
+     "old": "{\"t\": time.time(), \"seat\": _seat(), **entry}",
+     "new": "{\"t\": time.time(), **entry}"
+    }
+   ]
+  },
+  {
+   "name": "W8 the hook acts on any tool, not only Write, Edit and MultiEdit",
+   "edits": [
+    {
+     "file": ".claude/hooks/memory_saved_warm.py",
+     "old": "    if data.get(\"tool_name\") not in (\"Write\", \"Edit\", \"MultiEdit\"):",
+     "new": "    if False:"
+    }
+   ]
+  },
+  {
+   "name": "W9 a broken hook BLOCKS the write (exits non-zero)",
+   "edits": [
+    {
+     "file": ".claude/hooks/memory_saved_warm.py",
+     "old": "        sys.exit(0)\n",
+     "new": "        sys.exit(1)\n"
+    }
+   ]
+  },
+  {
+   "name": "W10 the lane's run uses the machine's python, not this checkout's",
+   "edits": [
+    {
+     "file": "src/divineos/core/memory_saved_warm.py",
+     "old": "    return str(candidate)\n    return sys.executable",
+     "new": "    return sys.executable\n    return sys.executable"
+    }
+   ]
+  },
+  {
+   "name": "L1 a run is never seen as live (a second warm starts on top of a running one)",
+   "edits": [
+    {
+     "file": "src/divineos/core/memory_saved_warm.py",
+     "old": "        return not os_file_lock.is_free(lock)",
+     "new": "        return False"
+    }
+   ]
+  },
+  {
+   "name": "L2 a run is always seen as live (nothing ever starts)",
+   "edits": [
+    {
+     "file": "src/divineos/core/memory_saved_warm.py",
+     "old": "        return not os_file_lock.is_free(lock)",
+     "new": "        return True"
+    }
+   ]
+  },
+  {
+   "name": "L3 the old judgment by the lock file's AGE is back (30 minutes)",
+   "edits": [
+    {
+     "file": "src/divineos/core/memory_saved_warm.py",
+     "old": "        return not os_file_lock.is_free(lock)",
+     "new": "        import time as _t\n        return (_t.time() - lock.stat().st_mtime) < 1800"
+    }
+   ]
+  },
+  {
+   "name": "L4 the run does not take the system's lock",
+   "edits": [
+    {
+     "file": "src/divineos/core/memory_saved_warm.py",
+     "old": "        with os_file_lock.held(p[\"lock\"], wait_seconds=0):\n            _run_rounds(p, base, warm, have_vectors)",
+     "new": "        _run_rounds(p, base, warm, have_vectors)"
+    }
+   ]
+  },
+  {
+   "name": "L5 a refused lock leaves no pending flag (the save is lost)",
+   "edits": [
+    {
+     "file": "src/divineos/core/memory_saved_warm.py",
+     "old": "    except os_file_lock.LockBusy:\n        p[\"pending\"].write_text(\n            \"1\", encoding=\"utf-8\"\n        )  # a run already holds it and will go round again",
+     "new": "    except os_file_lock.LockBusy:\n        pass"
+    }
+   ]
+  },
+  {
+   "name": "L6 the left-queue warning is said when a run IS live",
+   "edits": [
+    {
+     "file": "src/divineos/core/memory_saved_warm.py",
+     "old": "        if p[\"queue\"].exists() and p[\"queue\"].stat().st_size > 0 and not run_is_live:",
+     "new": "        if p[\"queue\"].exists() and p[\"queue\"].stat().st_size > 0 and run_is_live:"
+    }
+   ]
+  },
+  {
+   "name": "L7 the note embed is uncapped again",
+   "edits": [
+    {
+     "file": "src/divineos/core/memory_linkage_retriever.py",
+     "old": "        embedding = _embed_text_impl(content[:_NOTE_EMBED_CHARS])",
+     "new": "        embedding = _embed_text_impl(content)"
+    }
+   ]
+  },
+  {
+   "name": "L8 the item keeps only the capped text as its content (a phrase far down escapes the hold)",
+   "edits": [
+    {
+     "file": "src/divineos/core/memory_linkage_retriever.py",
+     "old": "                id=f\"memory-{md_path.stem}\",\n                source=\"wall\",\n                tier=\"topic\",\n                title=title,\n                content=content,\n",
+     "new": "                id=f\"memory-{md_path.stem}\",\n                source=\"wall\",\n                tier=\"topic\",\n                title=title,\n                content=content[:_NOTE_EMBED_CHARS],\n"
+    }
+   ]
+  },
+  {
+   "name": "L9 the embed cap is ten times larger",
+   "edits": [
+    {
+     "file": "src/divineos/core/memory_linkage_retriever.py",
+     "old": "_NOTE_EMBED_CHARS = 2000",
+     "new": "_NOTE_EMBED_CHARS = 20000"
+    }
+   ]
+  }
+ ]
+}

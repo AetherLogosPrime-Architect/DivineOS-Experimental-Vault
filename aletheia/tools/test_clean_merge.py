@@ -189,3 +189,26 @@ def test_a_base_git_does_not_know_makes_every_file_count_not_none(repo, tmp_path
     result = cm.merge_check(repo, "main", head)
     assert cm.changed_files(repo, "0" * 40, result.tree) is None
     assert len(cm.extract(repo, result.tree, tmp_path / "out", ["."], base="0" * 40)) == 1
+
+
+def test_net_of_base_does_not_list_a_change_main_already_has(repo, capsys):
+    # the real mistake (#876): the branch changes a.py, and main ALSO got the same change another way. Against the
+    # merge base the PR looks like it changes a.py; net of main it does not, and only its new file is left.
+    head = _branch(repo, "feat", {"a.py": "x = 2\n", "added_by_pr.py": "z = 1\n"})
+    commit(repo, {"a.py": "x = 2\n"}, "main gets the same change by another route")
+    assert cm.main([str(repo), "main", head, "--net"]) == 0
+    out = capsys.readouterr().out
+    assert "added_by_pr.py" in out and "a.py |" not in out.replace("added_by_pr.py", "")
+
+
+def test_net_of_base_says_so_when_main_has_all_of_it(repo, capsys):
+    head = _branch(repo, "feat", {"a.py": "x = 2\n"})
+    commit(repo, {"a.py": "x = 2\n"}, "main gets the same change by another route")
+    assert cm.main([str(repo), "main", head, "--net"]) == 0
+    assert "nothing (main already has all of it)" in capsys.readouterr().out
+
+
+def test_net_is_off_unless_asked(repo, capsys):
+    head = _branch(repo, "feat", {"new.py": "z = 1\n"})
+    cm.main([str(repo), "main", head])
+    assert "NET OF" not in capsys.readouterr().out

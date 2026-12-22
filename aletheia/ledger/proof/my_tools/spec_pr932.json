@@ -1,0 +1,89 @@
+{
+ "tree": "C:/Users/aethe/Documents/Aletheia/local_only/pr932b",
+ "env": {
+  "PYTHONPATH": "{tree}/src"
+ },
+ "fresh_db_env": "DIVINEOS_DB",
+ "require": [
+  "tests/conftest.py"
+ ],
+ "timeout": 600,
+ "cmd": [
+  "C:/Users/aethe/Documents/Aletheia/house_checkout/venv/Scripts/python.exe",
+  "-m",
+  "pytest",
+  "tests/test_check_tests_pin.py",
+  "tests/test_keeping_him.py",
+  "tests/test_opinion_store.py",
+  "tests/test_post_response_audit_enforcement_pin.py",
+  "tests/test_pre_tool_use_gate_enforcement_pin.py",
+  "tests/test_removal_notes_bookkeeping.py",
+  "tests/test_the_pin_check_skips_a_test_file_the_branch_deleted.py",
+  "-q",
+  "-p",
+  "no:cacheprovider",
+  "--no-header"
+ ],
+ "mutants": [
+  {
+   "name": "F1 the filter is gone (the old crash is back)",
+   "edits": [
+    {
+     "file": "scripts/check_tests_pin.py",
+     "old": "out = _git(\"diff\", \"--name-only\", \"--diff-filter=ACMR\", f\"{base}...HEAD\")",
+     "new": "out = _git(\"diff\", \"--name-only\", f\"{base}...HEAD\")"
+    }
+   ]
+  },
+  {
+   "name": "F2 renames are no longer listed (ACM)",
+   "edits": [
+    {
+     "file": "scripts/check_tests_pin.py",
+     "old": "out = _git(\"diff\", \"--name-only\", \"--diff-filter=ACMR\", f\"{base}...HEAD\")",
+     "new": "out = _git(\"diff\", \"--name-only\", \"--diff-filter=ACM\", f\"{base}...HEAD\")"
+    }
+   ]
+  },
+  {
+   "name": "F3 copies and renames are no longer listed (AM)",
+   "edits": [
+    {
+     "file": "scripts/check_tests_pin.py",
+     "old": "out = _git(\"diff\", \"--name-only\", \"--diff-filter=ACMR\", f\"{base}...HEAD\")",
+     "new": "out = _git(\"diff\", \"--name-only\", \"--diff-filter=AM\", f\"{base}...HEAD\")"
+    }
+   ]
+  },
+  {
+   "name": "F4 only DELETED files are listed (D: inverted)",
+   "edits": [
+    {
+     "file": "scripts/check_tests_pin.py",
+     "old": "out = _git(\"diff\", \"--name-only\", \"--diff-filter=ACMR\", f\"{base}...HEAD\")",
+     "new": "out = _git(\"diff\", \"--name-only\", \"--diff-filter=D\", f\"{base}...HEAD\")"
+    }
+   ]
+  },
+  {
+   "name": "F5 deleted files are listed again, with the others (ACMRD)",
+   "edits": [
+    {
+     "file": "scripts/check_tests_pin.py",
+     "old": "out = _git(\"diff\", \"--name-only\", \"--diff-filter=ACMR\", f\"{base}...HEAD\")",
+     "new": "out = _git(\"diff\", \"--name-only\", \"--diff-filter=ACMRD\", f\"{base}...HEAD\")"
+    }
+   ]
+  },
+  {
+   "name": "F6 only added files are listed (A): a changed test is never checked",
+   "edits": [
+    {
+     "file": "scripts/check_tests_pin.py",
+     "old": "out = _git(\"diff\", \"--name-only\", \"--diff-filter=ACMR\", f\"{base}...HEAD\")",
+     "new": "out = _git(\"diff\", \"--name-only\", \"--diff-filter=A\", f\"{base}...HEAD\")"
+    }
+   ]
+  }
+ ]
+}

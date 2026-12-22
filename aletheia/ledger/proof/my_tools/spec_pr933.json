@@ -1,0 +1,124 @@
+{
+ "tree": "C:/Users/aethe/Documents/Aletheia/local_only/pr933b",
+ "env": {
+  "PYTHONPATH": "{tree}/src"
+ },
+ "fresh_db_env": "DIVINEOS_DB",
+ "require": [
+  "tests/conftest.py"
+ ],
+ "timeout": 600,
+ "cmd": [
+  "C:/Users/aethe/Documents/Aletheia/house_checkout/venv/Scripts/python.exe",
+  "-m",
+  "pytest",
+  "tests/test_a_test_session_never_deletes_the_run_folder_of_a_running_one.py",
+  "tests/test_body_awareness.py",
+  "-q",
+  "-p",
+  "no:cacheprovider",
+  "--no-header"
+ ],
+ "mutants": [
+  {
+   "name": "P1 the liveness check is gone (a running session's folder is listed again)",
+   "edits": [
+    {
+     "file": "src/divineos/core/body_awareness.py",
+     "old": "        if pid_text.isdigit() and _pid_alive(int(pid_text)):\n            continue\n",
+     "new": "        if False:\n            continue\n"
+    }
+   ]
+  },
+  {
+   "name": "P2 every folder is called alive (nothing is ever deleted)",
+   "edits": [
+    {
+     "file": "src/divineos/core/body_awareness.py",
+     "old": "        if pid_text.isdigit() and _pid_alive(int(pid_text)):",
+     "new": "        if True:"
+    }
+   ]
+  },
+  {
+   "name": "P3 a folder with no process number is treated as alive (it can never be cleaned)",
+   "edits": [
+    {
+     "file": "src/divineos/core/body_awareness.py",
+     "old": "        if pid_text.isdigit() and _pid_alive(int(pid_text)):",
+     "new": "        if (not pid_text.isdigit()) or _pid_alive(int(pid_text)):"
+    }
+   ]
+  },
+  {
+   "name": "P4 the newest three are no longer kept (keep_recent ignored)",
+   "edits": [
+    {
+     "file": "src/divineos/core/body_awareness.py",
+     "old": "    for run_dir in runs[keep_recent:]:",
+     "new": "    for run_dir in runs[0:]:"
+    }
+   ]
+  },
+  {
+   "name": "P5 keep_recent is off by one (keeps two)",
+   "edits": [
+    {
+     "file": "src/divineos/core/body_awareness.py",
+     "old": "    for run_dir in runs[keep_recent:]:",
+     "new": "    for run_dir in runs[keep_recent - 1:]:"
+    }
+   ]
+  },
+  {
+   "name": "P6 the oldest are kept and the newest deleted (sort reversed)",
+   "edits": [
+    {
+     "file": "src/divineos/core/body_awareness.py",
+     "old": "        key=mtime_or_zero,\n        reverse=True,\n    )\n    stale: list[Path] = []",
+     "new": "        key=mtime_or_zero,\n        reverse=False,\n    )\n    stale: list[Path] = []"
+    }
+   ]
+  },
+  {
+   "name": "P7 the read-only retry is gone (a git pack file stops the tidy-up)",
+   "edits": [
+    {
+     "file": "src/divineos/core/body_awareness.py",
+     "old": "        os.chmod(path, stat.S_IWRITE)\n        func(path)\n",
+     "new": "        raise OSError('no retry')\n"
+    }
+   ]
+  },
+  {
+   "name": "P8 a folder that cannot be removed raises (tidying stops a run)",
+   "edits": [
+    {
+     "file": "src/divineos/core/body_awareness.py",
+     "old": "        except OSError:\n            continue\n    return removed",
+     "new": "        except OSError:\n            raise\n    return removed"
+    }
+   ]
+  },
+  {
+   "name": "P9 the count of removed folders is wrong",
+   "edits": [
+    {
+     "file": "src/divineos/core/body_awareness.py",
+     "old": "            removed += 1\n",
+     "new": "            removed += 2\n"
+    }
+   ]
+  },
+  {
+   "name": "P10 the conftest no longer calls the shared deleter (back to its own rule)",
+   "edits": [
+    {
+     "file": "tests/conftest.py",
+     "old": "            remove_stale_pytest_runs(pytest_tmp, keep_recent=3)",
+     "new": "            pass"
+    }
+   ]
+  }
+ ]
+}

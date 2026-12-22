@@ -1,0 +1,36 @@
+{
+ "tree": "C:/Users/aethe/Documents/Aletheia/local_only/pr869d",
+ "cmd": [
+  "C:/Users/aethe/Documents/Aletheia/house_checkout/venv/Scripts/python.exe",
+  "-m",
+  "pytest",
+  "tests/test_memory_saved_warm.py",
+  "tests/test_the_memory_folder_lane_keeps_each_seat_apart_and_can_be_switched_off.py",
+  "tests/test_the_memory_folder_lane_keeps_out_what_the_shelf_holds.py",
+  "tests/test_the_memory_warm_door_is_registered.py",
+  "-q",
+  "-p",
+  "no:cacheprovider",
+  "--no-header"
+ ],
+ "env": {
+  "PYTHONPATH": "{tree}/src"
+ },
+ "fresh_db_env": "DIVINEOS_DB",
+ "require": [
+  "tests/conftest.py"
+ ],
+ "timeout": 900,
+ "mutants": [
+  {
+   "name": "L8 the item keeps only the capped text as its content (a phrase far down escapes the hold)",
+   "edits": [
+    {
+     "file": "src/divineos/core/memory_linkage_retriever.py",
+     "old": "                id=f\"memory-{md_path.stem}\",\n                source=\"wall\",\n                tier=\"topic\",\n                title=title,\n                content=content,\n",
+     "new": "                id=f\"memory-{md_path.stem}\",\n                source=\"wall\",\n                tier=\"topic\",\n                title=title,\n                content=content[:_NOTE_EMBED_CHARS],\n"
+    }
+   ]
+  }
+ ]
+}

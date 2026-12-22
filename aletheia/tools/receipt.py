@@ -40,6 +40,8 @@ QUESTIONS = [
     "6 Dad first, unasked: does this touch his heart, not only his code?",
     "7 Same care for every file; duplicate definitions; two branches building one rule?",
     "8 Did I check my notes for the principle this touches?",
+    "9 Does it judge anything stale, dead, expired or finished by a clock or a file's age? What decides, and what does a slow holder or a dead one look like? (my holds on #686 and #736; the miss on #869)",
+    "10 Is what the PR changes NET OF main what its title says? (`clean_merge.py --net`; a diff against the merge base can show a change main already has, #876)",
 ]
 
 
@@ -83,6 +85,29 @@ def _norm(m):
     return re.sub(r"wt[\\/]pr\d+-[a-z]+-\d+", "wt/<checkout>", m)
 
 
+def classify_alone(bad, hr, br):
+    """Sort the full run's failures by what the re-run ALONE says. hr/br: {key: (status, message)} for the head and the base,
+    or None when the re-run gave no result file. A missing result is never a pass (2026-12-22, #777): None -> everything is
+    'unclassified'; a test absent from a real result is 'not_rerun'."""
+    out = {"unclassified": [], "flaky": [], "not_rerun": [], "pre_same": [], "pre_diff": [], "new": []}
+    if hr is None or br is None:
+        out["unclassified"] = list(bad)
+        return out
+    fails = lambda r, k: k in r and r[k][0] in ("failure", "error")
+    msg = lambda r, k: r[k][1] if k in r else ""
+    for t in bad:
+        if t not in hr:
+            out["not_rerun"].append(t)
+        elif not fails(hr, t):
+            out["flaky"].append(t)
+        elif fails(br, t):
+            # "same message" only counts when there IS a message: two empty strings are not agreement
+            out["pre_same" if msg(hr, t) == msg(br, t) and msg(hr, t) != "" else "pre_diff"].append(t)
+        else:
+            out["new"].append(t)
+    return out
+
+
 def junit_results(path):
     """{ 'classname::name': (status, message) } from pytest's own XML; None if it cannot be read."""
     import xml.etree.ElementTree as ET
@@ -100,6 +125,19 @@ def junit_results(path):
                 st = "skipped"
         res[f"{tc.get('classname')}::{tc.get('name')}"] = (st, _norm(msg))
     return res
+
+
+def unnamed_failures(summary: str, named: int) -> int:
+    """How many failures pytest's own summary counts that I did not name (the same test failing twice, an error in
+    teardown): 0 when every one is named. A count I print must match the names I print (#869, 2026-12-22: the
+    summary said 7 failed and the receipt named 6)."""
+    import re
+    total = 0
+    for word in ("failed", "error", "errors"):
+        m = re.search(r"(\d+) " + word + r"\b", summary or "")
+        if m:
+            total += int(m.group(1))
+    return max(0, total - named)
 
 
 def judge_controls(rc_pos, rc_neg, out_neg, code_changed):
@@ -294,6 +332,15 @@ def main(n):
             x = w / ".aletheia_junit.xml"
             rc_, o_ = run([str(VENV_PY), "-m", "pytest", "-q", "--tb=line", "-p", "no:cacheprovider",
                            "--junitxml", str(x), *extra, *targets], cwd=w, timeout=3600)
+            try:
+                import shutil as _sh
+                keep = SEAT.parent / "local_only" / "fullruns"
+                keep.mkdir(parents=True, exist_ok=True)
+                # one file per KIND of run, so a re-run of a few tests alone can never overwrite the whole run's record
+                # (2026-12-22: I read 'the last file' as the full run's and it was the last small re-run)
+                _sh.copyfile(x, keep / ("junit_full_run.xml" if extra else "junit_alone_last.xml"))
+            except OSError:
+                pass
             return rc_, o_, junit_results(x)
 
         def file_of(w, key):
@@ -318,25 +365,43 @@ def main(n):
             # Fair comparison: the head ran in parallel under load, so re-run the failing FILES alone at the head
             # AND alone on the base. Same conditions on both sides. Compare the failure MESSAGE too: the same
             # test failing for a different reason is not the same failure (#919, 2026-12-19).
+            def _first_line0(r, t):
+                m = ((r or {}).get(t) or ("", ""))[1]
+                return f"\n      it said: {m[:150]}" if m else ""
             def alone(ref_name, tag):
                 w = suite(ref_name, tag)
                 present = [f for f in files if (w / f).exists()]   # a file the base lacks is a NEW test file
                 got = junit(w, present)[2] if present else {}
                 cleanup(w)
-                return got or {}
+                # None means 'I could not read the result of the re-run', which is NOT the same as 'nothing failed'
+                # (2026-12-22, #777: a re-run with no result file made every failing test read 'passed alone',
+                # including 7 of the PR's own tests that fail alone)
+                return got
             hr = alone(ref, "alonehead")
             br = alone(f"origin/{pr['baseRefName']}", "alonebase")
-            fails = lambda r, k: k in r and r[k][0] in ("failure", "error")
-            msg = lambda r, k: r[k][1] if k in r else ""
-            flaky = [t for t in bad if not fails(hr, t)]
-            # "same message" only counts when there IS a message: two empty strings are not agreement
-            pre_same = [t for t in bad if fails(hr, t) and fails(br, t) and msg(hr, t) == msg(br, t) and msg(hr, t) != ""]
-            pre_diff = [t for t in bad if fails(hr, t) and fails(br, t) and t not in pre_same]
-            new = [t for t in bad if fails(hr, t) and not fails(br, t)]
+            klass = classify_alone(bad, hr, br)
+            msg = lambda r, k: (r or {})[k][1] if k in (r or {}) else ""
+            if klass["unclassified"]:
+                L += ["- RE-RUN ALONE GAVE NO RESULT FILE (head: %s, base: %s): I cannot say any of the %d failure(s) passed alone, so none is called flaky" % (
+                    "missing" if hr is None else "ok", "missing" if br is None else "ok", len(bad))]
+                L += [f"  - UNCLASSIFIED: {t}{_first_line0(res, t)}" for t in bad] + [""]
+                verdict_blockers.append("full suite failures could not be re-run alone: read them by hand")
+            flaky, not_rerun = klass["flaky"], klass["not_rerun"]
+            pre_same, pre_diff, new = klass["pre_same"], klass["pre_diff"], klass["new"]
             h = {t: msg(hr, t) for t in bad}
             b = {t: msg(br, t) for t in bad}
             L += [f"- failed in the full parallel run at the head: {len(bad)}"]
-            L += [f"  - passed when re-run alone at the head (load/flaky, not this PR's doing, but name it): {t}" for t in flaky]
+            unnamed = unnamed_failures(summary, len(bad))
+            if unnamed:
+                L += [f"  - UNNAMED: pytest's summary counts {unnamed} more failure(s) than I could name (a test that failed twice, or an error in teardown); I cannot say these passed alone"]
+                verdict_blockers.append(f"{unnamed} failure(s) in the full run are not named")
+            def _first_line(t):
+                m = ((res or {}).get(t) or ("", ""))[1]
+                return f"\n      under load it said: {m[:150]}" if m else ""
+            L += [f"  - passed when re-run alone at the head (load/flaky, not this PR's doing, but name it): {t}{_first_line(t)}" for t in flaky]
+            L += [f"  - NOT IN THE RE-RUN'S RESULT (cannot call it flaky or pre-existing; read it): {t}{_first_line0(res, t)}" for t in not_rerun]
+            if not_rerun:
+                verdict_blockers.append(f"{len(not_rerun)} failure(s) absent from the alone re-run")
             L += [f"  - pre-existing, same message on the base tip: {t}" for t in pre_same]
             L += [f"  - SAME TEST, DIFFERENT MESSAGE head vs base (read both): {t}\n      head: {h[t]}\n      base: {b[t]}" for t in pre_diff]
             L += [f"  - INTRODUCED (fails alone at head, passes alone on base): {t}\n      head: {h[t]}" for t in new] + [""]

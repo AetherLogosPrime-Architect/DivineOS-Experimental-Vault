@@ -1,0 +1,116 @@
+{
+ "tree": "C:/Users/aethe/Documents/Aletheia/aletheia_seat/tools",
+ "cmd": [
+  "C:/Users/aethe/Documents/Aletheia/house_checkout/venv/Scripts/python.exe",
+  "-m",
+  "pytest",
+  "test_confirm_lines.py",
+  "-q",
+  "-p",
+  "no:cacheprovider",
+  "--no-header"
+ ],
+ "timeout": 300,
+ "mutants": [
+  {
+   "name": "D1 a merge past my line is not reported",
+   "edits": [
+    {
+     "file": "confirm_lines.py",
+     "old": "        if state == \"MERGED\":\n            lines.append(f\"MERGED PAST MY LINE",
+     "new": "        if False:\n            lines.append(f\"MERGED PAST MY LINE"
+    }
+   ]
+  },
+  {
+   "name": "D2 a moved open head is not reported",
+   "edits": [
+    {
+     "file": "confirm_lines.py",
+     "old": "        elif state == \"OPEN\":",
+     "new": "        elif False:"
+    }
+   ]
+  },
+  {
+   "name": "D3 a withdrawn line is checked too",
+   "edits": [
+    {
+     "file": "confirm_lines.py",
+     "old": "        if kind == \"WITHDRAWN\" or n not in live:",
+     "new": "        if n not in live:"
+    }
+   ]
+  },
+  {
+   "name": "D4 a closed PR is reported",
+   "edits": [
+    {
+     "file": "confirm_lines.py",
+     "old": "        elif state == \"OPEN\":",
+     "new": "        elif state in (\"OPEN\", \"CLOSED\"):"
+    }
+   ]
+  },
+  {
+   "name": "D5 a head that matches by prefix is reported as drift",
+   "edits": [
+    {
+     "file": "confirm_lines.py",
+     "old": "        if not head or head.startswith(sha) or sha.startswith(head):",
+     "new": "        if not head:"
+    }
+   ]
+  },
+  {
+   "name": "D6 a PR GitHub did not list is reported",
+   "edits": [
+    {
+     "file": "confirm_lines.py",
+     "old": "        if kind == \"WITHDRAWN\" or n not in live:\n            continue\n        state, head = live[n]",
+     "new": "        if kind == \"WITHDRAWN\":\n            continue\n        state, head = live.get(n, (\"OPEN\", \"unknown00\"))"
+    }
+   ]
+  },
+  {
+   "name": "D7 the watch says all quiet when GitHub could not answer",
+   "edits": [
+    {
+     "file": "confirm_lines.py",
+     "old": "            print(\"could not read the PR list from GitHub: I cannot say nothing drifted\")\n            return 2",
+     "new": "            print(\"no signed PR has moved or merged past my line\")\n            return 0"
+    }
+   ]
+  },
+  {
+   "name": "D8 the auto-merge warning is never shown",
+   "edits": [
+    {
+     "file": "confirm_lines.py",
+     "old": "            tail = \"  <<< AUTO-MERGE IS ON: it will merge the first head that goes green\" if armed and n in armed else \"\"",
+     "new": "            tail = \"\""
+    }
+   ]
+  },
+  {
+   "name": "D9 the auto-merge warning is shown on every drifting PR",
+   "edits": [
+    {
+     "file": "confirm_lines.py",
+     "old": "if armed and n in armed else \"\"",
+     "new": "if True else \"\""
+    }
+   ]
+  },
+  {
+   "name": "D10 the armed set is read from the wrong field (nothing is ever armed)",
+   "edits": [
+    {
+     "file": "confirm_lines.py",
+     "old": "{int(r[\"number\"]) for r in rows if r.get(\"autoMergeRequest\")})",
+     "new": "set())"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,175 @@
+{
+ "tree": "C:/Users/aethe/Documents/Aletheia/local_only/pr886b",
+ "env": {
+  "PYTHONPATH": "{tree}/src"
+ },
+ "fresh_db_env": "DIVINEOS_DB",
+ "require": [
+  "tests/conftest.py"
+ ],
+ "timeout": 900,
+ "cmd": [
+  "C:/Users/aethe/Documents/Aletheia/house_checkout/venv/Scripts/python.exe",
+  "-m",
+  "pytest",
+  "tests/test_cold_read_starter.py",
+  "tests/test_the_starter_page_tells_git_the_truth_on_real_repos.py",
+  "tests/test_the_doc_count_checker_survives_a_comma_before_the_word_tests.py",
+  "-q",
+  "-p",
+  "no:cacheprovider",
+  "--no-header"
+ ],
+ "mutants": [
+  {
+   "name": "M1 files are compared tip to tip, not from where the branch started (two dots)",
+   "edits": [
+    {
+     "file": "src/divineos/core/cold_read_starter.py",
+     "old": "f\"{base}...{head}\")\n    return sorted",
+     "new": "f\"{base}..{head}\")\n    return sorted"
+    }
+   ]
+  },
+  {
+   "name": "M2 symbols read the wrong comparison (two dots)",
+   "edits": [
+    {
+     "file": "src/divineos/core/cold_read_starter.py",
+     "old": "\"diff\", \"-U0\", f\"{base}...{head}\"",
+     "new": "\"diff\", \"-U0\", f\"{base}..{head}\""
+    }
+   ]
+  },
+  {
+   "name": "M3 the without-change run does not remove the change",
+   "edits": [
+    {
+     "file": "src/divineos/core/cold_read_starter.py",
+     "old": "                if at_base:\n                    _git(worktree, \"checkout\", base, \"--\", path)\n                else:\n                    (worktree / path).unlink(missing_ok=True)\n",
+     "new": "                pass\n"
+    }
+   ]
+  },
+  {
+   "name": "M4 files the change ADDED are not deleted in the without run",
+   "edits": [
+    {
+     "file": "src/divineos/core/cold_read_starter.py",
+     "old": "                    (worktree / path).unlink(missing_ok=True)\n",
+     "new": "                    pass\n"
+    }
+   ]
+  },
+  {
+   "name": "M5 a skip needs no reason",
+   "edits": [
+    {
+     "file": "src/divineos/core/cold_read_starter.py",
+     "old": "    if not ablate and not skip_reason:",
+     "new": "    if False:"
+    }
+   ]
+  },
+  {
+   "name": "M6 errors are not counted as failures",
+   "edits": [
+    {
+     "file": "src/divineos/core/cold_read_starter.py",
+     "old": "bad = int(suite.get(\"failures\", \"0\")) + int(suite.get(\"errors\", \"0\"))",
+     "new": "bad = int(suite.get(\"failures\", \"0\"))"
+    }
+   ]
+  },
+  {
+   "name": "M7 skipped tests count as passed",
+   "edits": [
+    {
+     "file": "src/divineos/core/cold_read_starter.py",
+     "old": "    return total - bad - skipped, bad",
+     "new": "    return total - bad, bad"
+    }
+   ]
+  },
+  {
+   "name": "M8 'cannot catch the change' is never said",
+   "edits": [
+    {
+     "file": "src/divineos/core/cold_read_starter.py",
+     "old": "    if without_failed == 0:\n        detail +=",
+     "new": "    if False:\n        detail +="
+    }
+   ]
+  },
+  {
+   "name": "M9 the temporary worktree is never removed",
+   "edits": [
+    {
+     "file": "src/divineos/core/cold_read_starter.py",
+     "old": "            subprocess.run(\n                [\"git\", \"-C\", str(repo), \"worktree\", \"remove\", \"--force\", str(worktree)],\n                capture_output=True,\n            )\n",
+     "new": "            pass\n"
+    }
+   ]
+  },
+  {
+   "name": "M10 a change with no tests runs something anyway",
+   "edits": [
+    {
+     "file": "src/divineos/core/cold_read_starter.py",
+     "old": "    if not tests:\n        return Ablation(False, \"not run: the change touches no tests\")",
+     "new": "    if False:\n        pass"
+    }
+   ]
+  },
+  {
+   "name": "M11 a slot is pre-filled with a guessed positive",
+   "edits": [
+    {
+     "file": "src/divineos/core/cold_read_starter.py",
+     "old": "Write this after reading and running, before your first finding. Name something observable about\nthe CHANGE: a test, a function, a line, a number. Not the author, and not \"this part exists\".\n\nunfilled",
+     "new": "Write this after reading and running, before your first finding. Name something observable about\nthe CHANGE: a test, a function, a line, a number. Not the author, and not \"this part exists\".\n\nthe tests pass"
+    }
+   ]
+  },
+  {
+   "name": "M12 the command writes the page when --out is not given",
+   "edits": [
+    {
+     "file": "src/divineos/cli/cold_read_commands.py",
+     "old": "        else:\n            click.echo(text)",
+     "new": "        else:\n            Path('page_written_by_mutant.md').write_text(text, encoding='utf-8')"
+    }
+   ]
+  },
+  {
+   "name": "C1 the checker's old pattern is back (a lone comma crashes it)",
+   "edits": [
+    {
+     "file": "scripts/check_doc_counts.py",
+     "old": "(\\d[\\d,]*)\\+?\\s+tests",
+     "new": "([\\d,]+)\\+?\\s+tests"
+    }
+   ]
+  },
+  {
+   "name": "C2 a thousands comma is no longer read (15,284 reads as 284)",
+   "edits": [
+    {
+     "file": "scripts/check_doc_counts.py",
+     "old": "(\\d[\\d,]*)\\+?\\s+tests",
+     "new": "(\\d+)\\+?\\s+tests"
+    }
+   ]
+  },
+  {
+   "name": "C3 a trailing plus is no longer read (2,608+ is lost)",
+   "edits": [
+    {
+     "file": "scripts/check_doc_counts.py",
+     "old": "(\\d[\\d,]*)\\+?\\s+tests",
+     "new": "(\\d[\\d,]*)\\s+tests"
+    }
+   ]
+  }
+ ]
+}

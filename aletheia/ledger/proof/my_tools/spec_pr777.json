@@ -1,0 +1,239 @@
+{
+ "tree": "C:/Users/aethe/Documents/Aletheia/house_checkout/wt/pr777-mine",
+ "env": {
+  "PYTHONPATH": "{tree}/src"
+ },
+ "fresh_db_env": "DIVINEOS_DB",
+ "require": [
+  "tests/conftest.py"
+ ],
+ "timeout": 900,
+ "cmd": [
+  "C:/Users/aethe/Documents/Aletheia/house_checkout/venv/Scripts/python.exe",
+  "-m",
+  "pytest",
+  "tests/test_scratch_paths_are_not_the_house.py",
+  "tests/test_deletion_of_nothing_is_not_a_deletion.py",
+  "tests/test_deletion_discipline.py",
+  "-q",
+  "-p",
+  "no:cacheprovider",
+  "--no-header",
+  "--deselect",
+  "tests/test_scratch_paths_are_not_the_house.py::test_redirect_into_the_real_hooks_folder_in_compound_command_is_still_gated",
+  "--deselect",
+  "tests/test_scratch_paths_are_not_the_house.py::test_mixed_compound_with_one_real_target_is_still_gated",
+  "--deselect",
+  "tests/test_scratch_paths_are_not_the_house.py::test_linked_worktree_of_this_repo_outside_the_root_is_still_gated",
+  "--deselect",
+  "tests/test_deletion_of_nothing_is_not_a_deletion.py::test_rm_rf_of_an_existing_folder_is_still_held",
+  "--deselect",
+  "tests/test_deletion_of_nothing_is_not_a_deletion.py::test_one_existing_one_missing_is_still_held",
+  "--deselect",
+  "tests/test_deletion_of_nothing_is_not_a_deletion.py::test_a_second_rm_clause_that_exists_is_still_held",
+  "--deselect",
+  "tests/test_deletion_of_nothing_is_not_a_deletion.py::test_a_broken_symlink_counts_as_existing"
+ ],
+ "mutants": [
+  {
+   "name": "G1 nothing is ever outside the house",
+   "edits": [
+    {
+     "file": "src/divineos/core/gravity_classifier.py",
+     "old": "    if not path or not repo_root:\n        return False  # both-empty: not provably outside and inside both mean keep gating",
+     "new": "    return False\n    if not path or not repo_root:\n        return False  # both-empty: not provably outside and inside both mean keep gating"
+    }
+   ]
+  },
+  {
+   "name": "G2 everything is outside the house",
+   "edits": [
+    {
+     "file": "src/divineos/core/gravity_classifier.py",
+     "old": "        if resolved == root or root in resolved.parents:\n            return False",
+     "new": "        if False:\n            return False"
+    }
+   ]
+  },
+  {
+   "name": "G3 a path inside the house is judged only by equality with the root (parents ignored)",
+   "edits": [
+    {
+     "file": "src/divineos/core/gravity_classifier.py",
+     "old": "        if resolved == root or root in resolved.parents:",
+     "new": "        if resolved == root:"
+    }
+   ]
+  },
+  {
+   "name": "G4 a linked worktree counts as outside (the worktree test dropped)",
+   "edits": [
+    {
+     "file": "src/divineos/core/gravity_classifier.py",
+     "old": "                return not (pointed is not None and common in pointed.parents)",
+     "new": "                return True"
+    }
+   ]
+  },
+  {
+   "name": "G5 an unreadable shared git folder no longer keeps the gate shut",
+   "edits": [
+    {
+     "file": "src/divineos/core/gravity_classifier.py",
+     "old": "        if common is None:\n            return False  # both-empty: no readable shared git folder, so nothing is proven outside\n",
+     "new": "        if common is None:\n            pass\n"
+    }
+   ]
+  },
+  {
+   "name": "G6 an error while looking now frees the path",
+   "edits": [
+    {
+     "file": "src/divineos/core/gravity_classifier.py",
+     "old": "    except (OSError, ValueError, RuntimeError):\n        return False  # both-empty: an unreadable path is not proven outside, so it stays gated",
+     "new": "    except (OSError, ValueError, RuntimeError):\n        return True"
+    }
+   ]
+  },
+  {
+   "name": "G7 a clone with its own .git folder is judged inside",
+   "edits": [
+    {
+     "file": "src/divineos/core/gravity_classifier.py",
+     "old": "                return marker.resolve() != common",
+     "new": "                return False"
+    }
+   ]
+  },
+  {
+   "name": "G8 a relative path is read against the process folder, not the house",
+   "edits": [
+    {
+     "file": "src/divineos/core/gravity_classifier.py",
+     "old": "            target = root / target",
+     "new": "            pass"
+    }
+   ]
+  },
+  {
+   "name": "G9 backslashes are not turned into slashes",
+   "edits": [
+    {
+     "file": "src/divineos/core/gravity_classifier.py",
+     "old": "        target = Path(path.replace(\"\\\\\", \"/\"))",
+     "new": "        target = Path(path)"
+    }
+   ]
+  },
+  {
+   "name": "G10 the filter is not applied (the call removed)",
+   "edits": [
+    {
+     "file": "src/divineos/core/gravity_classifier.py",
+     "old": "    paths = tuple(p for p in paths if not _is_outside_the_house(p, house_root))",
+     "new": "    paths = tuple(paths)"
+    }
+   ]
+  },
+  {
+   "name": "D1 a glob counts as readable",
+   "edits": [
+    {
+     "file": "src/divineos/core/deletion_discipline.py",
+     "old": "_UNREADABLE_TARGET = re.compile(r\"[*?\\[\\]{}$`()!]\")",
+     "new": "_UNREADABLE_TARGET = re.compile(r\"(?!)\")"
+    }
+   ]
+  },
+  {
+   "name": "D2 a dangling link counts as absent (exists instead of lexists)",
+   "edits": [
+    {
+     "file": "src/divineos/core/deletion_discipline.py",
+     "old": "            if os.path.lexists(native):",
+     "new": "            if os.path.exists(native):"
+    }
+   ]
+  },
+  {
+   "name": "D3 any program counts as an rm clause",
+   "edits": [
+    {
+     "file": "src/divineos/core/deletion_discipline.py",
+     "old": "        if not tokens or program_name(tokens[0]) != \"rm\":",
+     "new": "        if not tokens:"
+    }
+   ]
+  },
+  {
+   "name": "D4 Git Bash spellings are not translated",
+   "edits": [
+    {
+     "file": "src/divineos/core/deletion_discipline.py",
+     "old": "    drive = _GIT_BASH_DRIVE.match(forward)\n    if drive is None:\n        return None\n    return f\"{drive.group(1).upper()}:/{drive.group(2) or ''}\"",
+     "new": "    return expanded"
+    }
+   ]
+  },
+  {
+   "name": "D5 an rm with no target counts as all-missing",
+   "edits": [
+    {
+     "file": "src/divineos/core/deletion_discipline.py",
+     "old": "        if not clause_targets:\n            return False\n        targets.extend",
+     "new": "        targets.extend"
+    }
+   ]
+  },
+  {
+   "name": "D6 the door never stands down (the call removed)",
+   "edits": [
+    {
+     "file": "src/divineos/core/deletion_discipline.py",
+     "old": "        and not _rm_targets_all_missing(cmd)\n",
+     "new": ""
+    }
+   ]
+  },
+  {
+   "name": "D7 only the first target is checked",
+   "edits": [
+    {
+     "file": "src/divineos/core/deletion_discipline.py",
+     "old": "    for target in targets:\n        if _UNREADABLE_TARGET",
+     "new": "    for target in targets[:1]:\n        if _UNREADABLE_TARGET"
+    }
+   ]
+  },
+  {
+   "name": "D8 a tilde that did not expand counts as absent",
+   "edits": [
+    {
+     "file": "src/divineos/core/deletion_discipline.py",
+     "old": "        if target.startswith(\"~\") and native == target:\n            return False\n",
+     "new": ""
+    }
+   ]
+  },
+  {
+   "name": "D9 a line the splitter cannot read counts as all-missing",
+   "edits": [
+    {
+     "file": "src/divineos/core/deletion_discipline.py",
+     "old": "    if not segments:\n        return (\n            False  # both-empty: unreadable and not-provably-missing both mean the door stays shut\n        )",
+     "new": "    if not segments:\n        return True"
+    }
+   ]
+  },
+  {
+   "name": "D10 a clause that cannot be parsed is skipped, not refused",
+   "edits": [
+    {
+     "file": "src/divineos/core/deletion_discipline.py",
+     "old": "        except ValueError:\n            return False  # both-empty: a clause that cannot be read is not proven missing",
+     "new": "        except ValueError:\n            continue"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,166 @@
+{
+ "tree": "C:/Users/aethe/Documents/Aletheia/local_only/pr869b",
+ "cmd": [
+  "C:/Users/aethe/Documents/Aletheia/house_checkout/venv/Scripts/python.exe",
+  "-m",
+  "pytest",
+  "tests/test_memory_saved_warm.py",
+  "tests/test_the_memory_folder_lane_keeps_each_seat_apart_and_can_be_switched_off.py",
+  "tests/test_the_memory_folder_lane_keeps_out_what_the_shelf_holds.py",
+  "tests/test_the_memory_warm_door_is_registered.py",
+  "-q",
+  "-p",
+  "no:cacheprovider",
+  "--no-header"
+ ],
+ "env": {
+  "PYTHONPATH": "{tree}/src"
+ },
+ "fresh_db_env": "DIVINEOS_DB",
+ "require": [
+  "tests/conftest.py"
+ ],
+ "timeout": 900,
+ "mutants": [
+  {
+   "name": "W1 the off switch is ignored",
+   "edits": [
+    {
+     "file": "src/divineos/core/memory_saved_warm.py",
+     "old": "        if p[\"off\"].exists():",
+     "new": "        if False:"
+    }
+   ]
+  },
+  {
+   "name": "W2 both seats share one home again",
+   "edits": [
+    {
+     "file": "src/divineos/core/memory_saved_warm.py",
+     "old": "    return divineos_home()\n\n\ndef _seat",
+     "new": "    return Path.home() / '.divineos'\n\n\ndef _seat"
+    }
+   ]
+  },
+  {
+   "name": "W3 the MEMORY.md index counts as a memory file",
+   "edits": [
+    {
+     "file": "src/divineos/core/memory_saved_warm.py",
+     "old": "    return p.parent == folder and p.suffix == \".md\" and p.name != \"MEMORY.md\"",
+     "new": "    return p.parent == folder and p.suffix == \".md\""
+    }
+   ]
+  },
+  {
+   "name": "W4 any file in the memory folder counts, not only .md",
+   "edits": [
+    {
+     "file": "src/divineos/core/memory_saved_warm.py",
+     "old": "    return p.parent == folder and p.suffix == \".md\" and p.name != \"MEMORY.md\"",
+     "new": "    return p.parent == folder and p.name != \"MEMORY.md\""
+    }
+   ]
+  },
+  {
+   "name": "W5 a dead run's lock never goes stale",
+   "edits": [
+    {
+     "file": "src/divineos/core/memory_saved_warm.py",
+     "old": "LOCK_STALE_SECONDS = 30 * 60",
+     "new": "LOCK_STALE_SECONDS = 10**9"
+    }
+   ]
+  },
+  {
+   "name": "W6 a save during a run leaves no pending flag",
+   "edits": [
+    {
+     "file": "src/divineos/core/memory_saved_warm.py",
+     "old": "            p[\"pending\"].write_text(\"1\", encoding=\"utf-8\")",
+     "new": "            pass"
+    }
+   ]
+  },
+  {
+   "name": "W7 the log forgets which seat ran",
+   "edits": [
+    {
+     "file": "src/divineos/core/memory_saved_warm.py",
+     "old": "{\"t\": time.time(), \"seat\": _seat(), **entry}",
+     "new": "{\"t\": time.time(), **entry}"
+    }
+   ]
+  },
+  {
+   "name": "W8 the hook acts on any tool, not only Write, Edit and MultiEdit",
+   "edits": [
+    {
+     "file": ".claude/hooks/memory_saved_warm.py",
+     "old": "    if data.get(\"tool_name\") not in (\"Write\", \"Edit\", \"MultiEdit\"):",
+     "new": "    if False:"
+    }
+   ]
+  },
+  {
+   "name": "W9 a broken hook BLOCKS the write (exits non-zero)",
+   "edits": [
+    {
+     "file": ".claude/hooks/memory_saved_warm.py",
+     "old": "        sys.exit(0)\n",
+     "new": "        sys.exit(1)\n"
+    }
+   ]
+  },
+  {
+   "name": "W10 the lane's run uses the machine's python, not this checkout's",
+   "edits": [
+    {
+     "file": "src/divineos/core/memory_saved_warm.py",
+     "old": "    return str(candidate)\n    return sys.executable",
+     "new": "    return sys.executable\n    return sys.executable"
+    }
+   ]
+  },
+  {
+   "name": "W11 the lock goes stale at 3 minutes (Aria's first plant)",
+   "edits": [
+    {
+     "file": "src/divineos/core/memory_saved_warm.py",
+     "old": "LOCK_STALE_SECONDS = 30 * 60",
+     "new": "LOCK_STALE_SECONDS = 3 * 60"
+    }
+   ]
+  },
+  {
+   "name": "W12 the lock-liveness comparison is flipped (Aria's second plant)",
+   "edits": [
+    {
+     "file": "src/divineos/core/memory_saved_warm.py",
+     "old": "        return (time.time() - lock.stat().st_mtime) < LOCK_STALE_SECONDS",
+     "new": "        return (time.time() - lock.stat().st_mtime) > LOCK_STALE_SECONDS"
+    }
+   ]
+  },
+  {
+   "name": "W13 the lock goes stale at 60 minutes (the other side of the line)",
+   "edits": [
+    {
+     "file": "src/divineos/core/memory_saved_warm.py",
+     "old": "LOCK_STALE_SECONDS = 30 * 60",
+     "new": "LOCK_STALE_SECONDS = 60 * 60"
+    }
+   ]
+  },
+  {
+   "name": "W14 the lock is live at exactly the threshold or older (< becomes <=, a boundary only)",
+   "edits": [
+    {
+     "file": "src/divineos/core/memory_saved_warm.py",
+     "old": "        return (time.time() - lock.stat().st_mtime) < LOCK_STALE_SECONDS",
+     "new": "        return (time.time() - lock.stat().st_mtime) <= LOCK_STALE_SECONDS"
+    }
+   ]
+  }
+ ]
+}

@@ -134,3 +134,46 @@ def test_the_receipt_reads_the_time_and_the_merge_through_the_tested_tools():
     assert "clock.pt_now()" in src and "clean_merge.merge_check(" in src
     assert "zoneinfo" not in src, "this machine's Python has no time-zone database: the receipt must use tools/clock.py"
     assert '"merge-tree"' not in src and "'merge-tree'" not in src, "a private copy of the merge check is how the pipe mistake came back"
+
+
+def test_the_owed_list_asks_what_decides_a_thing_is_stale_and_what_the_pr_changes_net_of_main():
+    # two mistakes of mine, turned into questions the receipt prints every time (2026-12-22)
+    import receipt
+    text = " ".join(receipt.QUESTIONS)
+    assert "stale, dead, expired or finished by a clock" in text and "NET OF main" in text
+    assert [q.split()[0] for q in receipt.QUESTIONS] == [str(i) for i in range(1, len(receipt.QUESTIONS) + 1)]
+
+
+def test_unnamed_failures_counts_what_the_summary_says_and_the_names_miss():
+    import receipt
+    f = receipt.unnamed_failures
+    assert f("7 failed, 19371 passed, 164 skipped in 661.16s", 6) == 1
+    assert f("7 failed, 19371 passed, 164 skipped in 661.16s", 7) == 0
+    assert f("2 failed, 5 passed, 3 errors in 1.0s", 3) == 2           # failures and errors both count
+    assert f("1 error in 0.1s", 0) == 1 and f("1 errors in 0.1s", 0) == 1
+    assert f("19000 passed, 3 skipped in 10s", 0) == 0                    # nothing failed
+    assert f("(no summary line found)", 0) == 0 and f("", 0) == 0
+    assert f("2 failed in 1s", 5) == 0                                    # more names than the summary counts is not negative
+
+
+# --- classify_alone: a missing re-run result is never a pass (2026-12-22, #777) ---
+def test_no_result_file_means_unclassified_not_flaky():
+    out = receipt.classify_alone(["a::t1", "a::t2"], None, {})
+    assert out["unclassified"] == ["a::t1", "a::t2"] and out["flaky"] == []
+    out = receipt.classify_alone(["a::t1"], {}, None)
+    assert out["unclassified"] == ["a::t1"] and out["flaky"] == []
+
+
+def test_a_test_absent_from_a_real_result_is_not_called_flaky():
+    out = receipt.classify_alone(["a::t1"], {"a::other": ("passed", "")}, {})
+    assert out["not_rerun"] == ["a::t1"] and out["flaky"] == []
+
+
+def test_passed_alone_is_flaky_failed_alone_on_both_is_pre_existing_failed_only_at_head_is_new():
+    hr = {"a::ok": ("passed", ""), "a::same": ("failure", "boom"), "a::diff": ("failure", "boom"), "a::new": ("failure", "x"), "a::empty": ("failure", "")}
+    br = {"a::same": ("failure", "boom"), "a::diff": ("failure", "other"), "a::empty": ("failure", "")}
+    out = receipt.classify_alone(["a::ok", "a::same", "a::diff", "a::new", "a::empty"], hr, br)
+    assert out["flaky"] == ["a::ok"]
+    assert out["pre_same"] == ["a::same"]
+    assert sorted(out["pre_diff"]) == ["a::diff", "a::empty"]   # two empty messages are not agreement
+    assert out["new"] == ["a::new"]

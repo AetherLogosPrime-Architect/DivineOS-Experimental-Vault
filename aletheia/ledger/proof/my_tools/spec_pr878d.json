@@ -1,0 +1,268 @@
+{
+ "tree": "C:/Users/aethe/Documents/Aletheia/local_only/pr878d",
+ "cmd": [
+  "C:/Users/aethe/Documents/Aletheia/house_checkout/venv/Scripts/python.exe",
+  "-m",
+  "pytest",
+  "tests/test_a_pointer_arrival_shows_its_title.py",
+  "tests/test_the_registry_of_our_folders.py",
+  "tests/test_the_writing_lane_arrives_as_a_pointer_and_never_the_body.py",
+  "tests/test_the_writing_lane_four_rules_before_it_is_wired.py",
+  "tests/test_the_writing_lane_keeps_the_hold_the_other_lanes_keep.py",
+  "tests/test_the_registry_never_follows_a_link_out_of_a_read_folder.py",
+  "-q",
+  "-p",
+  "no:cacheprovider",
+  "--no-header"
+ ],
+ "env": {
+  "PYTHONPATH": "{tree}/src"
+ },
+ "fresh_db_env": "DIVINEOS_DB",
+ "require": [
+  "tests/conftest.py"
+ ],
+ "timeout": 900,
+ "mutants": [
+  {
+   "name": "G1 a never-folder is opened",
+   "edits": [
+    {
+     "file": "src/divineos/core/folder_registry.py",
+     "old": "        if entry[\"visibility\"] != \"read\":\n            continue",
+     "new": "        if False:\n            continue"
+    }
+   ]
+  },
+  {
+   "name": "G2 a kind not on the allow-list is opened",
+   "edits": [
+    {
+     "file": "src/divineos/core/folder_registry.py",
+     "old": "    if entry.get(\"kind\") not in ALLOWED_KINDS:",
+     "new": "    if False:"
+    }
+   ]
+  },
+  {
+   "name": "G4 a folder that CONTAINS a protected place is opened",
+   "edits": [
+    {
+     "file": "src/divineos/core/folder_registry.py",
+     "old": "        if _inside_or_equal(resolved, protected) or _inside_or_equal(protected, resolved):",
+     "new": "        if _inside_or_equal(resolved, protected):"
+    }
+   ]
+  },
+  {
+   "name": "G5 a folder INSIDE a protected place is opened",
+   "edits": [
+    {
+     "file": "src/divineos/core/folder_registry.py",
+     "old": "        if _inside_or_equal(resolved, protected) or _inside_or_equal(protected, resolved):",
+     "new": "        if _inside_or_equal(protected, resolved):"
+    }
+   ]
+  },
+  {
+   "name": "G6 a never-folder may be registered without a reason",
+   "edits": [
+    {
+     "file": "src/divineos/core/folder_registry.py",
+     "old": "    if visibility == \"never\" and not reason.strip():",
+     "new": "    if False:"
+    }
+   ]
+  },
+  {
+   "name": "G7 a registration with an unknown visibility is accepted",
+   "edits": [
+    {
+     "file": "src/divineos/core/folder_registry.py",
+     "old": "    if visibility not in VISIBILITIES:",
+     "new": "    if False:"
+    }
+   ]
+  },
+  {
+   "name": "G8 a missing folder is not reported",
+   "edits": [
+    {
+     "file": "src/divineos/core/folder_registry.py",
+     "old": "        if not root.is_dir():",
+     "new": "        if False:"
+    }
+   ]
+  },
+  {
+   "name": "G9 the first line wins instead of the latest",
+   "edits": [
+    {
+     "file": "src/divineos/core/folder_registry.py",
+     "old": "            entries[entry[\"id\"]] = entry",
+     "new": "            entries.setdefault(entry[\"id\"], entry)"
+    }
+   ]
+  },
+  {
+   "name": "G10 the protected shared-folder names are not protected",
+   "edits": [
+    {
+     "file": "src/divineos/core/folder_registry.py",
+     "old": "_PROTECTED_UNDER_SHARED = (\"dad_corpus\", \"his\", \"pain_held_phrases.txt\")",
+     "new": "_PROTECTED_UNDER_SHARED = (\"zz_nothing\",)"
+    }
+   ]
+  },
+  {
+   "name": "J1 the real-location check is gone (a link out of a read folder is followed)",
+   "edits": [
+    {
+     "file": "src/divineos/core/folder_registry.py",
+     "old": "    if not _inside_or_equal(real, resolved_root):\n        return \"it leads outside the registered folder\"\n",
+     "new": "    pass\n"
+    }
+   ]
+  },
+  {
+   "name": "J2 a file whose real location cannot be read is opened",
+   "edits": [
+    {
+     "file": "src/divineos/core/folder_registry.py",
+     "old": "    except OSError:\n        return \"its real location could not be read\"",
+     "new": "    except OSError:\n        return None"
+    }
+   ]
+  },
+  {
+   "name": "J4 the protected-places check on the real path is gone (Aria says the test cannot see this alone)",
+   "edits": [
+    {
+     "file": "src/divineos/core/folder_registry.py",
+     "old": "    for protected in _protected_paths():\n        if _inside_or_equal(real, protected):\n            return f\"it is inside {protected.name}, which is protected\"\n    return None",
+     "new": "    return None"
+    }
+   ]
+  },
+  {
+   "name": "J5 the file read is unbounded again",
+   "edits": [
+    {
+     "file": "src/divineos/core/folder_registry.py",
+     "old": "        return fh.read(MAX_READ_CHARS)",
+     "new": "        return fh.read()"
+    }
+   ]
+  },
+  {
+   "name": "J6 the bound is a hundred times larger",
+   "edits": [
+    {
+     "file": "src/divineos/core/folder_registry.py",
+     "old": "MAX_READ_CHARS = 64_000",
+     "new": "MAX_READ_CHARS = 64_000_000"
+    }
+   ]
+  },
+  {
+   "name": "T2 BOTH protected-place checks gone: the folder-level one (G5) and the file-level one (J4)",
+   "edits": [
+    {
+     "file": "src/divineos/core/folder_registry.py",
+     "old": "        if _inside_or_equal(resolved, protected) or _inside_or_equal(protected, resolved):",
+     "new": "        if _inside_or_equal(protected, resolved):"
+    },
+    {
+     "file": "src/divineos/core/folder_registry.py",
+     "old": "    for protected in _protected_paths():\n        if _inside_or_equal(real, protected):\n            return f\"it is inside {protected.name}, which is protected\"\n    return None",
+     "new": "    return None"
+    }
+   ]
+  },
+  {
+   "name": "G3 the folder-level vault/.git check is gone",
+   "edits": [
+    {
+     "file": "src/divineos/core/folder_registry.py",
+     "old": "    if any(_is_protected_part(part) for part in resolved.parts):\n        return \"inside the vault or a git directory, which is protected\"\n",
+     "new": "    pass\n"
+    }
+   ]
+  },
+  {
+   "name": "J3 the file-level vault/.git check on the real path is gone",
+   "edits": [
+    {
+     "file": "src/divineos/core/folder_registry.py",
+     "old": "    if any(_is_protected_part(part) for part in real.parts):\n        return \"it is inside the vault or a git directory, which is protected\"\n",
+     "new": "    pass\n"
+    }
+   ]
+  },
+  {
+   "name": "T1 BOTH vault/.git checks gone (folder-level and file-level)",
+   "edits": [
+    {
+     "file": "src/divineos/core/folder_registry.py",
+     "old": "    if any(_is_protected_part(part) for part in resolved.parts):\n        return \"inside the vault or a git directory, which is protected\"\n",
+     "new": "    pass\n"
+    },
+    {
+     "file": "src/divineos/core/folder_registry.py",
+     "old": "    if any(_is_protected_part(part) for part in real.parts):\n        return \"it is inside the vault or a git directory, which is protected\"\n",
+     "new": "    pass\n"
+    }
+   ]
+  },
+  {
+   "name": "V1 the vault name must be EXACT again (the first version: DivineOS-Experimental-Vault passes)",
+   "edits": [
+    {
+     "file": "src/divineos/core/folder_registry.py",
+     "old": "    return lowered == \".git\" or \"vault\" in lowered",
+     "new": "    return lowered == \".git\" or lowered == \"vault\""
+    }
+   ]
+  },
+  {
+   "name": "V2 the name check is case-sensitive (VAULT passes)",
+   "edits": [
+    {
+     "file": "src/divineos/core/folder_registry.py",
+     "old": "    lowered = part.lower()\n    return lowered",
+     "new": "    lowered = part\n    return lowered"
+    }
+   ]
+  },
+  {
+   "name": "V3 no vault check at all, only .git",
+   "edits": [
+    {
+     "file": "src/divineos/core/folder_registry.py",
+     "old": "    return lowered == \".git\" or \"vault\" in lowered",
+     "new": "    return lowered == \".git\""
+    }
+   ]
+  },
+  {
+   "name": "V4 no .git check, only vault",
+   "edits": [
+    {
+     "file": "src/divineos/core/folder_registry.py",
+     "old": "    return lowered == \".git\" or \"vault\" in lowered",
+     "new": "    return \"vault\" in lowered"
+    }
+   ]
+  },
+  {
+   "name": "V5 the id is made from a SECOND read of the file, not the text already read",
+   "edits": [
+    {
+     "file": "src/divineos/core/folder_registry.py",
+     "old": "    if text is None:\n        text = _read_head(path)",
+     "new": "    text = _read_head(path)"
+    }
+   ]
+  }
+ ]
+}
