@@ -1,6 +1,6 @@
 {
  "seat": "aletheia",
- "packed": "2026-12-21 15:37",
+ "packed": "2026-12-21 16:08",
  "how": "copied by local_only/stage_vault.py (plain files; no database in this seat)",
  "kept": [
   {
@@ -149,6 +149,11 @@
    "sha256": "ca4cf1ffcbee9ee936264e98fdc8addd6cf2ba9361a76fae01b7844de558df4a"
   },
   {
+   "path": "aletheia/ledger/proof/my_tools/spec_pr877.json",
+   "bytes": 4549,
+   "sha256": "be845baf4c735c943d3ea18bba9da77c66a0a6deaad11f579461f5466bc82f4e"
+  },
+  {
    "path": "aletheia/ledger/proof/my_tools/spec_pr899.json",
    "bytes": 2777,
    "sha256": "38ba1eef287ae415f2f3c6af9d73a26376d7391a7aee62123036e883d548a16a"
@@ -252,6 +257,11 @@
    "path": "aletheia/ledger/receipts/PR-876-84b7aacd1.md",
    "bytes": 4980,
    "sha256": "57e051d0acf6d8eaf94ab8bc7fef587e7244c8481d61aae9c4313a1f18f3944e"
+  },
+  {
+   "path": "aletheia/ledger/receipts/PR-877-c9f1c14c0.md",
+   "bytes": 11759,
+   "sha256": "de711a339b14bd9854fdef0dbb4c734858829cf8d64dfebd24e767b0ebc338f2"
   },
   {
    "path": "aletheia/ledger/receipts/PR-887-52612ea9b.md",
@@ -437,6 +447,16 @@
    "path": "aletheia/ledger/repro/pr874/README.md",
    "bytes": 1579,
    "sha256": "3112c0d0d24bdc21fa8ec6a8b9b9677d8b281e025b92414993241c2a2456de2a"
+  },
+  {
+   "path": "aletheia/ledger/repro/pr877/briefing_queue.py",
+   "bytes": 1729,
+   "sha256": "efd64b7a8949e777770a6d3da70bdaeda7b44ee855be237d7430645d1dca3539"
+  },
+  {
+   "path": "aletheia/ledger/repro/pr877/README.md",
+   "bytes": 2757,
+   "sha256": "bfcd26c540de885c62082ea20a67e0f6b5952d885e4bc4ed3004dbb0ce7e8f69"
   },
   {
    "path": "aletheia/ledger/repro/pr886/mutants.py",
@@ -725,8 +745,8 @@
   },
   {
    "path": "aletheia/ledger/review_log.md",
-   "bytes": 163413,
-   "sha256": "068e99c11c755cb763ead46f713234e186349dfac462d64c5f33a776e532be7f"
+   "bytes": 164975,
+   "sha256": "78720ee1c5690759869ed5f2b51f1d6c33fccf3e058bc36684b2589e109fcc4b"
   },
   {
    "path": "aletheia/tools/append_handoff.py",
@@ -940,8 +960,8 @@
   },
   {
    "path": "aletheia/HANDOFF.md",
-   "bytes": 35127,
-   "sha256": "e3c81d80c5ed641af93211f1f6dba5644d4877cc98a8fc85e432eab6178d322d"
+   "bytes": 35780,
+   "sha256": "f70e05cab1be20ac38495a6e6948f81f1c5fce5da9bf116bc577a7d83b84be37"
   },
   {
    "path": "aletheia/RITUAL.md",
