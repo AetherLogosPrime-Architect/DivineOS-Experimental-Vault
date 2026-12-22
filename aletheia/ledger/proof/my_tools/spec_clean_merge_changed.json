@@ -1,0 +1,76 @@
+{
+ "tree": "C:/Users/aethe/Documents/Aletheia/aletheia_seat/tools",
+ "cmd": [
+  "C:/Users/aethe/Documents/Aletheia/house_checkout/venv/Scripts/python.exe",
+  "-m",
+  "pytest",
+  "test_clean_merge.py",
+  "-q",
+  "-p",
+  "no:cacheprovider",
+  "--no-header"
+ ],
+ "timeout": 600,
+ "mutants": [
+  {
+   "name": "C1 the changed-files filter is dropped (a doc quoting markers is a conflict again)",
+   "edits": [
+    {
+     "file": "clean_merge.py",
+     "old": "    return [b for b in bad if pathlib.Path(b).resolve().relative_to(root).as_posix() in changed]",
+     "new": "    return bad"
+    }
+   ]
+  },
+  {
+   "name": "C2 when git cannot say what changed, nothing counts",
+   "edits": [
+    {
+     "file": "clean_merge.py",
+     "old": "    if changed is None:\n        return bad",
+     "new": "    if changed is None:\n        return []"
+    }
+   ]
+  },
+  {
+   "name": "C3 the command line forgets to pass the base",
+   "edits": [
+    {
+     "file": "clean_merge.py",
+     "old": "args.paths, base=args.base)",
+     "new": "args.paths)"
+    }
+   ]
+  },
+  {
+   "name": "C4 a failed diff reads as an empty change set",
+   "edits": [
+    {
+     "file": "clean_merge.py",
+     "old": "    if done.returncode != 0:\n        return None\n    return {ln",
+     "new": "    return {ln"
+    }
+   ]
+  },
+  {
+   "name": "C5 only added files count (a modified file's conflict is missed)",
+   "edits": [
+    {
+     "file": "clean_merge.py",
+     "old": "--no-renames\", base, tree)",
+     "new": "--no-renames\", \"--diff-filter=A\", base, tree)"
+    }
+   ]
+  },
+  {
+   "name": "C6 the filter compares the wrong path form (backslashes)",
+   "edits": [
+    {
+     "file": "clean_merge.py",
+     "old": "as_posix() in changed]",
+     "new": "as_posix().replace('/', chr(92)) in changed]"
+    }
+   ]
+  }
+ ]
+}

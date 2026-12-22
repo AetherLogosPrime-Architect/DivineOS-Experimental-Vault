@@ -150,3 +150,42 @@ def test_the_command_line_exit_codes(repo, capsys):
     assert cm.main([str(repo), "main", "0" * 40]) == 2
     out = capsys.readouterr().out
     assert "CLEAN tree=" in out and "CONFLICT (" in out and "COULD NOT TELL" in out
+
+
+def test_a_doc_on_main_that_quotes_marker_lines_is_not_a_conflict_in_a_whole_tree_extract(repo, tmp_path, capsys):
+    # the real case: workbench/pr293_guardrail_conflicts.md on main quotes marker lines as text; a whole-tree
+    # extract flagged it and the tool called a clean merge a CONFLICT
+    commit(repo, {"docs/about_conflicts.md": "example:\n<<<<<<< HEAD\nmine\n=======\ntheirs\n>>>>>>> other\n"}, "doc quotes markers")
+    head = _branch(repo, "feat", {"new.py": "z = 1\n"})
+    assert cm.main([str(repo), "main", head, "--extract", str(tmp_path / "out"), "--paths", "."]) == 0
+    assert "files with raw conflict markers: 0" in capsys.readouterr().out
+    # and without a base the old behaviour (every file counts) is still there
+    result = cm.merge_check(repo, "main", head)
+    assert len(cm.extract(repo, result.tree, tmp_path / "out2", ["."])) == 1
+
+
+def test_a_real_conflict_in_a_whole_tree_extract_is_still_found(repo, tmp_path, capsys):
+    # nested on purpose: a path with a slash must still match what git reports
+    commit(repo, {"docs/about_conflicts.md": "<<<<<<< HEAD\nm\n=======\nt\n>>>>>>> o\n", "src/pkg/m.py": "x = 1\n"}, "doc quotes markers")
+    head = _branch(repo, "feat", {"src/pkg/m.py": "x = 2\n"})
+    commit(repo, {"src/pkg/m.py": "x = 3\n"}, "main edits the same line")
+    assert cm.main([str(repo), "main", head, "--extract", str(tmp_path / "out"), "--paths", "."]) == 1
+    out = capsys.readouterr().out
+    assert "CONFLICT (" in out and "m.py" in out
+    assert "files with raw conflict markers: 1" in out and "about_conflicts" not in out.split("raw conflict markers")[1]
+
+
+def test_if_git_cannot_say_what_changed_every_file_counts(repo, tmp_path, monkeypatch):
+    commit(repo, {"docs/about_conflicts.md": "<<<<<<< HEAD\nm\n=======\nt\n>>>>>>> o\n"}, "doc quotes markers")
+    head = _branch(repo, "feat", {"new.py": "z = 1\n"})
+    result = cm.merge_check(repo, "main", head)
+    monkeypatch.setattr(cm, "changed_files", lambda *a, **k: None)
+    assert len(cm.extract(repo, result.tree, tmp_path / "out", ["."], base="main")) == 1
+
+
+def test_a_base_git_does_not_know_makes_every_file_count_not_none(repo, tmp_path):
+    commit(repo, {"docs/about_conflicts.md": "<<<<<<< HEAD\nm\n=======\nt\n>>>>>>> o\n"}, "doc quotes markers")
+    head = _branch(repo, "feat", {"new.py": "z = 1\n"})
+    result = cm.merge_check(repo, "main", head)
+    assert cm.changed_files(repo, "0" * 40, result.tree) is None
+    assert len(cm.extract(repo, result.tree, tmp_path / "out", ["."], base="0" * 40)) == 1

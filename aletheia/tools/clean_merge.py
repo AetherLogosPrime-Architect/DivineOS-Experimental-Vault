@@ -73,8 +73,20 @@ def merge_check(repo: pathlib.Path | str, base: str, head: str) -> MergeResult:
     return MergeResult("UNKNOWN", detail=f"git exited {done.returncode}: {(done.stderr or '').strip()[:200]}")
 
 
-def extract(repo: pathlib.Path | str, tree: str, dest: pathlib.Path | str, paths: list[str]) -> list[str]:
-    """Write `paths` of `tree` under `dest`; returns the files that still hold raw conflict markers."""
+def changed_files(repo: pathlib.Path | str, base: str, tree: str) -> set[str] | None:
+    """Repo-relative paths (forward slashes) that differ between `base` and the merge `tree`; None if git could not say."""
+    done = _git(repo, "diff-tree", "-r", "--name-only", "--no-renames", base, tree)
+    if done.returncode != 0:
+        return None
+    return {ln.strip() for ln in (done.stdout or "").splitlines() if ln.strip()}
+
+
+def extract(repo: pathlib.Path | str, tree: str, dest: pathlib.Path | str, paths: list[str], base: str | None = None) -> list[str]:
+    """Write `paths` of `tree` under `dest`; returns the files that still hold raw conflict markers.
+
+    With `base`, only files the merge changed count: a doc already on main that QUOTES marker lines (one does,
+    workbench/pr293_guardrail_conflicts.md) is not a conflict, and a whole-tree extract flagged it. If git cannot
+    say what changed, every file counts (could-not-tell is not nothing)."""
     done = _git(repo, "archive", "--format=tar", tree, *paths, binary=True)
     if done.returncode != 0:
         raise RuntimeError(f"git archive failed: {done.stderr.decode('utf-8', 'replace')[:200]}")
@@ -82,7 +94,14 @@ def extract(repo: pathlib.Path | str, tree: str, dest: pathlib.Path | str, paths
     dest.mkdir(parents=True, exist_ok=True)
     with tarfile.open(fileobj=io.BytesIO(done.stdout)) as tar:
         tar.extractall(dest, filter="data")
-    return markers_in(dest)
+    bad = markers_in(dest)
+    if base is None:
+        return bad
+    changed = changed_files(repo, base, tree)
+    if changed is None:
+        return bad
+    root = pathlib.Path(dest).resolve()
+    return [b for b in bad if pathlib.Path(b).resolve().relative_to(root).as_posix() in changed]
 
 
 def markers_in(folder: pathlib.Path | str) -> list[str]:
@@ -116,7 +135,7 @@ def main(argv: list[str] | None = None) -> int:
     else:
         print(f"COULD NOT TELL: {result.detail}")
     if result.tree and args.extract and result.state in ("CLEAN", "CONFLICT"):
-        bad = extract(args.repo, result.tree, args.extract, args.paths)
+        bad = extract(args.repo, result.tree, args.extract, args.paths, base=args.base)
         print(f"extracted to {args.extract}; files with raw conflict markers: {len(bad)}")
         for b in bad[:8]:
             print("  " + b)

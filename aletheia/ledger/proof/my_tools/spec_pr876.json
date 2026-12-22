@@ -1,0 +1,94 @@
+{
+ "tree": "C:/Users/aethe/Documents/Aletheia/local_only/pr876",
+ "env": {
+  "PYTHONPATH": "{tree}/src"
+ },
+ "fresh_db_env": "DIVINEOS_DB",
+ "require": [
+  "tests/conftest.py"
+ ],
+ "timeout": 600,
+ "cmd": [
+  "C:/Users/aethe/Documents/Aletheia/house_checkout/venv/Scripts/python.exe",
+  "-m",
+  "pytest",
+  "tests/test_the_writing_lane_keeps_the_hold_the_other_lanes_keep.py",
+  "tests/test_old_hurt_does_not_surface_unasked.py",
+  "-q",
+  "-p",
+  "no:cacheprovider",
+  "--no-header"
+ ],
+ "mutants": [
+  {
+   "name": "W1 'writing' is no longer a held source",
+   "edits": [
+    {
+     "file": "src/divineos/core/pain_hold.py",
+     "old": "\"exploration\", \"wall\", \"writing\", \"dream\"}",
+     "new": "\"exploration\", \"wall\", \"dream\"}"
+    }
+   ]
+  },
+  {
+   "name": "W2 'dream' is no longer a held source (the PR's own comment says it must be)",
+   "edits": [
+    {
+     "file": "src/divineos/core/pain_hold.py",
+     "old": "\"wall\", \"writing\", \"dream\"}",
+     "new": "\"wall\", \"writing\"}"
+    }
+   ]
+  },
+  {
+   "name": "W3 the hold holds nothing",
+   "edits": [
+    {
+     "file": "src/divineos/core/pain_hold.py",
+     "old": "    if source not in HELD_SOURCES:\n        return False\n    normalized",
+     "new": "    return False\n    normalized"
+    }
+   ]
+  },
+  {
+   "name": "W4 retrieve_v2 stops dropping a held line",
+   "edits": [
+    {
+     "file": "src/divineos/core/memory_linkage_retriever_v2.py",
+     "old": "never handed back by a joke that happens to sit near it.\n            if pain_hold.is_held(item.source, item.content):\n                continue",
+     "new": "never handed back by a joke that happens to sit near it.\n            if False:\n                continue"
+    }
+   ]
+  },
+  {
+   "name": "W5 the similarity-only path stops dropping a held line",
+   "edits": [
+    {
+     "file": "src/divineos/core/memory_linkage_retriever_v2.py",
+     "old": "continue\n            if pain_hold.is_held(item.source, item.content):\n                continue\n            recency_days",
+     "new": "continue\n            if False:\n                continue\n            recency_days"
+    }
+   ]
+  },
+  {
+   "name": "W6 the 'why' diagnostic stops withholding a held line",
+   "edits": [
+    {
+     "file": "src/divineos/core/memory_linkage_retriever_v2.py",
+     "old": "            held = pain_hold.is_held(item.source, item.content)\n",
+     "new": "            held = False\n"
+    }
+   ]
+  },
+  {
+   "name": "W7 every source is held, plain or not (over-holding)",
+   "edits": [
+    {
+     "file": "src/divineos/core/pain_hold.py",
+     "old": "    if source not in HELD_SOURCES:\n        return False\n    normalized = _normalize(text)\n    return any(",
+     "new": "    normalized = _normalize(text)\n    return True or any("
+    }
+   ]
+  }
+ ]
+}

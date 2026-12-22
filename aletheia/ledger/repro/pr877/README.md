@@ -16,3 +16,6 @@ F10: emergency_completion's `_actor` default returning a typed name survives (th
 
 ## NOT run
 The ten changed commands from Aria's real home in a real session (the PR's own stated blocker: "NOT WIRED INTO A REAL SESSION YET"); my fake-home run covers only the briefing queue.
+
+## 2026-12-21 evening: new head df157c685 (the one-line fix)
+`briefing_truth.py` (run it from the extracted merged tree, with the house venv python): the REAL `briefing --full` command from each pretend seat, in scratch folders, with the family queue stubbed to record who was asked. At df157c685: aether asks 'aether', aria asks 'aria' (each sees its own item). Negative control (the old typed-name line put back in the scratch copy): aria asks 'aether' and is shown Aether's item. Whole PR suite 171 pass; 62 fail + 9 errors with main's code. Planted faults 15 of 15 noticed (spec_pr877b.json), including the one that survived last time (emergency completion's actor typed). Full suite 3 failed of ~18,250: 2 pre-existing, 1 timing flake that passes alone (receipt PR-877-df157c685.md).

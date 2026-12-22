@@ -1,0 +1,76 @@
+{
+ "tree": "C:/Users/aethe/Documents/Aletheia/aletheia_seat/tools",
+ "cmd": [
+  "C:/Users/aethe/Documents/Aletheia/house_checkout/venv/Scripts/python.exe",
+  "-m",
+  "pytest",
+  "test_house_git.py",
+  "-q",
+  "-p",
+  "no:cacheprovider",
+  "--no-header"
+ ],
+ "timeout": 300,
+ "mutants": [
+  {
+   "name": "H1 any verb is allowed (a write can slip through)",
+   "edits": [
+    {
+     "file": "house_git.py",
+     "old": "    if args[0] not in READ_ONLY:",
+     "new": "    if False:"
+    }
+   ]
+  },
+  {
+   "name": "H2 git runs in the folder I am standing in, not the repo",
+   "edits": [
+    {
+     "file": "house_git.py",
+     "old": "[\"git\", \"--no-optional-locks\", \"-C\", str(repo), *args]",
+     "new": "[\"git\", \"--no-optional-locks\", *args]"
+    }
+   ]
+  },
+  {
+   "name": "H3 no arguments runs bare git",
+   "edits": [
+    {
+     "file": "house_git.py",
+     "old": "    if not args:\n        return 2",
+     "new": "    if False:\n        return 2"
+    }
+   ]
+  },
+  {
+   "name": "H4 a failing git command is reported as success",
+   "edits": [
+    {
+     "file": "house_git.py",
+     "old": "    return done.returncode, done.stdout, done.stderr",
+     "new": "    return 0, done.stdout, done.stderr"
+    }
+   ]
+  },
+  {
+   "name": "H5 the default repo points somewhere else",
+   "edits": [
+    {
+     "file": "house_git.py",
+     "old": "\"house_checkout\" / \"main\"",
+     "new": "\"house_checkout\""
+    }
+   ]
+  },
+  {
+   "name": "H6 'push' is added to the allowed verbs",
+   "edits": [
+    {
+     "file": "house_git.py",
+     "old": "\"blame\", \"fetch\"}",
+     "new": "\"blame\", \"fetch\", \"push\"}"
+    }
+   ]
+  }
+ ]
+}

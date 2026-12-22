@@ -1,0 +1,178 @@
+{
+ "tree": "C:/Users/aethe/Documents/Aletheia/local_only/pr877b",
+ "cmd": [
+  "C:/Users/aethe/Documents/Aletheia/house_checkout/venv/Scripts/python.exe",
+  "-m",
+  "pytest",
+  "tests/test_no_default_types_a_seat_name.py",
+  "tests/test_the_acting_seat_is_one_function_and_no_actor_is_typed_in.py",
+  "tests/test_the_last_pickers_that_guess_a_seat.py",
+  "tests/test_an_unknown_seat_owns_no_switch_and_no_page.py",
+  "tests/test_sibling_corrections.py",
+  "tests/test_the_briefing_queue_and_emergency_actor_follow_the_seat.py",
+  "-q",
+  "-p",
+  "no:cacheprovider",
+  "--no-header"
+ ],
+ "env": {
+  "PYTHONPATH": "{tree}/src"
+ },
+ "fresh_db_env": "DIVINEOS_DB",
+ "require": [
+  "tests/conftest.py"
+ ],
+ "timeout": 900,
+ "mutants": [
+  {
+   "name": "F1 acting_seat falls back to a typed name when it cannot tell",
+   "edits": [
+    {
+     "file": "src/divineos/core/sibling_audit_rounds.py",
+     "old": "return this_seat() or \"unknown-seat\"",
+     "new": "return this_seat() or \"aether\""
+    }
+   ]
+  },
+  {
+   "name": "F2 the briefing queue defaults to Aether again",
+   "edits": [
+    {
+     "file": "src/divineos/core/family_queue_surface.py",
+     "old": "        recipient = acting_seat()\n",
+     "new": "        recipient = \"aether\"\n"
+    }
+   ]
+  },
+  {
+   "name": "F3 an unknown seat reads as an empty queue, not as 'cannot tell'",
+   "edits": [
+    {
+     "file": "src/divineos/core/family_queue_surface.py",
+     "old": "        if recipient == \"unknown-seat\":\n            return \"[family queue] cannot tell which seat this is, so no queue was read.\"",
+     "new": "        if False:\n            return \"\""
+    }
+   ]
+  },
+  {
+   "name": "F4 the sibling commands guess instead of refusing",
+   "edits": [
+    {
+     "file": "src/divineos/cli/sibling_correction_commands.py",
+     "old": "    if seat is None:\n        raise click.UsageError(",
+     "new": "    if False:\n        raise click.UsageError("
+    }
+   ]
+  },
+  {
+   "name": "F5 --sibling defaults to Aether again",
+   "edits": [
+    {
+     "file": "src/divineos/cli/sibling_correction_commands.py",
+     "old": "@click.option(\"--sibling\", default=None, type=click.Choice(sorted(SIBLING_HOMES)))",
+     "new": "@click.option(\"--sibling\", default=\"aether\", type=click.Choice(sorted(SIBLING_HOMES)))"
+    }
+   ]
+  },
+  {
+   "name": "F6 --me defaults to Aria again",
+   "edits": [
+    {
+     "file": "src/divineos/cli/sibling_correction_commands.py",
+     "old": "@click.option(\"--me\", default=None, type=click.Choice(sorted(SIBLING_HOMES)))",
+     "new": "@click.option(\"--me\", default=\"aria\", type=click.Choice(sorted(SIBLING_HOMES)))"
+    }
+   ]
+  },
+  {
+   "name": "F7 bio resolves to a typed name",
+   "edits": [
+    {
+     "file": "src/divineos/core/bio.py",
+     "old": "    return acting_seat()\n\n\ndef bio_write",
+     "new": "    return \"aether\"\n\n\ndef bio_write"
+    }
+   ]
+  },
+  {
+   "name": "F8 a bio page can be written for 'unknown-seat'",
+   "edits": [
+    {
+     "file": "src/divineos/core/bio.py",
+     "old": "    if author == \"unknown-seat\":",
+     "new": "    if False:"
+    }
+   ]
+  },
+  {
+   "name": "F9 the bio command's --author default is Aether again",
+   "edits": [
+    {
+     "file": "src/divineos/cli/bio_commands.py",
+     "old": "@click.option(\"--author\", default=None, help=\"Whose bio to show (default: this seat's own)\")",
+     "new": "@click.option(\"--author\", default=\"aether\", help=\"Whose bio to show (default: this seat's own)\")"
+    }
+   ]
+  },
+  {
+   "name": "F10 emergency completion's actor is typed again",
+   "edits": [
+    {
+     "file": "src/divineos/core/emergency_completion.py",
+     "old": "    from divineos.core.sibling_audit_rounds import acting_seat\n\n    return acting_seat()",
+     "new": "    return \"aether\""
+    }
+   ]
+  },
+  {
+   "name": "F11 time calibration's actor is typed again",
+   "edits": [
+    {
+     "file": "src/divineos/core/time_calibration.py",
+     "old": "            record_prediction(est, actor=acting_seat(), task_hint=est.context[:120])",
+     "new": "            record_prediction(est, actor=\"aether\", task_hint=est.context[:120])"
+    }
+   ]
+  },
+  {
+   "name": "F12 other_seat names a seat even when this one cannot be told",
+   "edits": [
+    {
+     "file": "src/divineos/core/sibling_audit_rounds.py",
+     "old": "    me = this_seat()\n    if me is None:\n        return None\n    others",
+     "new": "    me = this_seat() or 'aether'\n    others"
+    }
+   ]
+  },
+  {
+   "name": "G1 the briefing's caller passes the typed name aether again",
+   "edits": [
+    {
+     "file": "src/divineos/cli/knowledge_commands.py",
+     "old": "            family_queue_block = _fmt_family_queue()\n",
+     "new": "            family_queue_block = _fmt_family_queue(\"aether\")\n"
+    }
+   ]
+  },
+  {
+   "name": "G2 the briefing's caller passes a typed name as a keyword",
+   "edits": [
+    {
+     "file": "src/divineos/cli/knowledge_commands.py",
+     "old": "            family_queue_block = _fmt_family_queue()\n",
+     "new": "            family_queue_block = _fmt_family_queue(recipient=\"aria\")\n"
+    }
+   ]
+  },
+  {
+   "name": "G3 the briefing's caller is renamed so the scan finds no call",
+   "edits": [
+    {
+     "file": "src/divineos/cli/knowledge_commands.py",
+     "old": "            family_queue_block = _fmt_family_queue()\n",
+     "new": "            family_queue_block = _fmt_family_queue.__call__(\"aether\")\n"
+    }
+   ]
+  }
+ ]
+}

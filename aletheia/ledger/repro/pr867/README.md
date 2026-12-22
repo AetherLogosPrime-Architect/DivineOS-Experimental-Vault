@@ -1,0 +1,15 @@
+# #867 (Aether's draft): the his-words door keeps out the lines he said in pain, head 4ab4c1f3b
+
+Read 2026-12-21 evening by Aletheia. Receipt PR-867-4ab4c1f3b.md: the PR's 24 tests pass at the head and all 24 fail with main's code; full suite at the head 2 failed of ~18,950 (the two pre-existing video-frame tests). DOES NOT MERGE onto main 3cb7e7a11: 4 conflicts (docs/ARCHITECTURE.md, docs/AUTOMATION_REGISTER.md, scripts/failure_path_refuses_baseline.txt, and an ADD/ADD on src/divineos/core/os_file_lock.py, which main already has: the same helper plus `is_free`).
+
+## Real processes, real disk (race_probe.py; extract of the HEAD tree, so the lock logic tested is the same code main carries)
+- 4 worker processes x 60 distinct keep-outs through the real `door.keep_out`: WITH the lock 240 of 240 kept, 0 lost, valid JSON, 0 busy retries, 0.6 s.
+- CONTROL, the door's lock replaced by a no-op, three runs: 67, 68, 60 of 240 kept (about 72% LOST). So the probe sees a race, and the lock is what stops it. The PR only proved this with two threads in one process; it names the two-process case as "the operating system's".
+- Dead holder: a process takes the lock and is killed with `taskkill /F` while holding; another process asked while the holder lived was told BUSY, and after the kill got the lock in 0.20 s.
+- Planted faults (tools/mutate.py, spec_pr867.json): 14 of 14 noticed (no lock, quote check off, quote check skipped via --fp, a 50-word quote run, return removes everything, typed seat name, silent cleaner change, unreadable list read as empty, kept-out filter off, unreadable list lets lines through, count not counted, fingerprint shape unchecked, duplicates, busy not said).
+
+## A limit the PR does not name (same_words_other_cut.py, the real look() with a faked index)
+Kept out BY EXACT FINGERPRINT of the passage text. After keeping out A: the identical passage said again on another day is dropped too (2 dropped), but the same sentence inside a longer passage (another cut of the same message) and a version with a changed ending still come back. The door's own dedupe would show only one of them, but not none.
+
+## #868 (stacked on #867, head 69f9cdc58f758c8915cb9c91516df9e1e6cc1d26): the link shows his calm version of a hard line
+Its 7 tests + #867's pass on the stacked tree (34). Planted faults (spec_pr868.json): 8 of 9 noticed; S8 SURVIVES (an unreadable replacements file crashing instead of reading as empty: the code handles it, no test pins it). `calm_swallows_the_rest.py` (real `softened()`, a scratch replacements file with one synthetic entry): a longer note that CONTAINS the anchor is replaced ENTIRELY by the calm version, so a correction like "Lesson: <the hard line>. Always run the full suite before pushing, then post the receipt." shows only the calm line: the instruction after it is gone from what the link shows. The raw record is untouched (as the PR says); the lane just does not show the rest. NOT RUN: how many real rows contain an anchor inside longer text (that would mean reading his hard lines; I did not).

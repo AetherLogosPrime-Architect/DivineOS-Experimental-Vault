@@ -15,3 +15,11 @@ Binding: a second bind cannot quietly replace the first; an unreadable tie file 
   4. (named by the PR, and a regression from main) a notice cut off, then his real words: nothing filed; main filed his words.
 - Cause (`goal_text.py`, `harness_envelopes.strip_envelopes`, an existing shared function the PR newly routes filing through): it deletes any literal envelope tag, whether the tag is a wrapper or a MENTION in his sentence, to the end if it never closes; it does not know the bracketed banner.
 - Not run: his-voice and the night notes' schedule (the PR says the night half is built against a rewrite not on main).
+
+## 2026-12-21 evening: new head f61ecbbb8 ("keeps his words whole when a machine tag sits in or after his sentence")
+Receipt PR-907-f61ecbbb8.md: PR tests 193 pass; 42 fail with main's code; full suite 3 of ~18,360 failed (2 pre-existing, 1 timing test that passes alone). Merges clean onto main 3cb7e7a11 (tree 6c1fb33ad8).
+`real_notices.py <src>` on the merged tree, same probe as before, three things:
+1. FIXED, my three mixed shapes (a tag mentioned in his sentence; a closed pair inside it; his words then the bracketed banner). Tests now pin the filed TEXT.
+2. REGRESSION A: a banner-LED task notification whose summary is a work-shaped sentence is FILED as his goal again: `<summary>Background command "Run the full-suite receipt for #905 ..." completed ...` (old head 4a4b58594: nothing filed; main: filed). Cause: `_his_part` calls the shared stripper only when the message begins with "<"; a notice that begins with the bracketed banner then the tag block keeps the whole block. The bell-re-armed notice still files nothing only because its summary is not work-shaped.
+3. REGRESSION B: his sentence that QUOTES the banner mid-sentence ("When you see [SYSTEM NOTIFICATION - NOT USER INPUT] please build a tool that tells it apart from me") is cut at the banner to "When you see", not work-shaped, nothing filed (old head: filed whole).
+Planted faults on the new code (spec_pr907b.json): the old 13 are noticed; B1 (_his_part strips nothing at all) SURVIVES, B4 survives, B5 (the repair: strip also when the banner leads) survives: the PR's tests never pin the shape a real notice has.

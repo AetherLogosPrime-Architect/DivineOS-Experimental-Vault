@@ -1,0 +1,118 @@
+{
+ "tree": "C:/Users/aethe/Documents/Aletheia/local_only/pr868",
+ "env": {
+  "PYTHONPATH": "{tree}/src"
+ },
+ "fresh_db_env": "DIVINEOS_DB",
+ "require": [
+  "tests/conftest.py"
+ ],
+ "timeout": 900,
+ "cmd": [
+  "C:/Users/aethe/Documents/Aletheia/house_checkout/venv/Scripts/python.exe",
+  "-m",
+  "pytest",
+  "tests/test_the_link_shows_his_calm_version.py",
+  "tests/test_his_words_door.py",
+  "tests/test_his_words_bundle.py",
+  "tests/test_memory_link_reconnected.py",
+  "tests/test_memory_linkage_retriever_adapters.py",
+  "tests/test_the_he_said_this_before_door_keeps_out_the_lines_he_said_in_pain.py",
+  "-q",
+  "-p",
+  "no:cacheprovider",
+  "--no-header"
+ ],
+ "mutants": [
+  {
+   "name": "S1 the label ignores the day he said it",
+   "edits": [
+    {
+     "file": "src/divineos/core/his_words_door.py",
+     "old": "                f\"[his calmer version of the same lesson, said {said}]\" if said else SOFTENED_LABEL",
+     "new": "                SOFTENED_LABEL"
+    }
+   ]
+  },
+  {
+   "name": "S2 the retriever never shows the calm version",
+   "edits": [
+    {
+     "file": "src/divineos/core/memory_linkage_retriever.py",
+     "old": "    return softened(text) or text",
+     "new": "    return text"
+    }
+   ]
+  },
+  {
+   "name": "S3 corrections lane asks the shelf with the CALM text only (the order Aria's cold read fixed)",
+   "edits": [
+    {
+     "file": "src/divineos/core/memory_linkage_retriever.py",
+     "old": "        if on_the_shelf(raw_text, text, embedding):\n            continue\n        title =",
+     "new": "        if on_the_shelf(text, text, embedding):\n            continue\n        title ="
+    }
+   ]
+  },
+  {
+   "name": "S4 worklist lane asks the shelf with the calm text only",
+   "edits": [
+    {
+     "file": "src/divineos/core/memory_linkage_retriever.py",
+     "old": "        if on_the_shelf(raw_text, text, embedding):\n            continue\n        items.append(",
+     "new": "        if on_the_shelf(text, text, embedding):\n            continue\n        items.append("
+    }
+   ]
+  },
+  {
+   "name": "S5 corrections lane does not swap to the calm version",
+   "edits": [
+    {
+     "file": "src/divineos/core/memory_linkage_retriever.py",
+     "old": "        text = _calm_or_same(text)\n        timestamp",
+     "new": "        timestamp"
+    }
+   ]
+  },
+  {
+   "name": "S6 worklist lane does not swap to the calm version",
+   "edits": [
+    {
+     "file": "src/divineos/core/memory_linkage_retriever.py",
+     "old": "        text = _calm_or_same(\n            text\n        )  # his calm version where he has given one (2026-11-16); the record is untouched\n",
+     "new": "        pass\n"
+    }
+   ]
+  },
+  {
+   "name": "S7 any text gets the first calm version (anchor not required)",
+   "edits": [
+    {
+     "file": "src/divineos/core/his_words_door.py",
+     "old": "        if anchor and anchor in plain:",
+     "new": "        if anchor:"
+    }
+   ]
+  },
+  {
+   "name": "S8 an unreadable replacements file raises",
+   "edits": [
+    {
+     "file": "src/divineos/core/his_words_door.py",
+     "old": "    except (OSError, ValueError):\n        return []\n    triples = []",
+     "new": "    except OSError:\n        return []\n    triples = []"
+    }
+   ]
+  },
+  {
+   "name": "S9 a calm version with no 'said' day is dropped",
+   "edits": [
+    {
+     "file": "src/divineos/core/his_words_door.py",
+     "old": "                    str(entry.get(\"said\") or \"\"),",
+     "new": "                    \"\","
+    }
+   ]
+  }
+ ]
+}

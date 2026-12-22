@@ -1,0 +1,165 @@
+{
+ "tree": "C:/Users/aethe/Documents/Aletheia/local_only/pr867",
+ "env": {
+  "PYTHONPATH": "{tree}/src"
+ },
+ "fresh_db_env": "DIVINEOS_DB",
+ "require": [
+  "tests/conftest.py"
+ ],
+ "timeout": 900,
+ "cmd": [
+  "C:/Users/aethe/Documents/Aletheia/house_checkout/venv/Scripts/python.exe",
+  "-m",
+  "pytest",
+  "tests/test_the_he_said_this_before_door_keeps_out_the_lines_he_said_in_pain.py",
+  "tests/test_the_kept_out_list_survives_two_writers_and_a_cleaner_change.py",
+  "tests/test_his_words_door.py",
+  "-q",
+  "-p",
+  "no:cacheprovider",
+  "--no-header"
+ ],
+ "mutants": [
+  {
+   "name": "K1 the writer takes no lock",
+   "edits": [
+    {
+     "file": "src/divineos/core/his_words_door.py",
+     "old": "        with os_file_lock.held(path.with_name(path.name + \".lock\"), LOCK_WAIT_SECONDS):\n            yield",
+     "new": "        yield"
+    }
+   ]
+  },
+  {
+   "name": "K2 a reason that quotes the passage is never noticed",
+   "edits": [
+    {
+     "file": "src/divineos/core/his_words_door.py",
+     "old": "    pw, ww = _words(passage).split(), \" \" + _words(why) + \" \"",
+     "new": "    return False\n    pw, ww = _words(passage).split(), \" \" + _words(why) + \" \""
+    }
+   ]
+  },
+  {
+   "name": "K3 keeping out by fingerprint skips the quote check",
+   "edits": [
+    {
+     "file": "src/divineos/core/his_words_door.py",
+     "old": "        known = _passage_for(\n            key, index_dir\n        )  # the game-walk's leak: quoting via --fp skipped the check",
+     "new": "        known = \"\""
+    }
+   ]
+  },
+  {
+   "name": "K4 only a 50-word run counts as a quote",
+   "edits": [
+    {
+     "file": "src/divineos/core/his_words_door.py",
+     "old": "    5  # five words in a row of the passage, found in the reason, is a quote and not a description",
+     "new": "    50"
+    }
+   ]
+  },
+  {
+   "name": "K5 putting a line back removes every entry",
+   "edits": [
+    {
+     "file": "src/divineos/core/his_words_door.py",
+     "old": "        left = [e for e in entries if e[\"fp\"] != key]",
+     "new": "        left = []"
+    }
+   ]
+  },
+  {
+   "name": "K6 with no identity the keeper is the typed name aether",
+   "edits": [
+    {
+     "file": "src/divineos/core/his_words_door.py",
+     "old": "        raise ValueError(\"say who you are: pass --by <name>, or set this seat's identity\") from exc",
+     "new": "        return \"aether\""
+    }
+   ]
+  },
+  {
+   "name": "K7 a list made under another cleaner says nothing",
+   "edits": [
+    {
+     "file": "src/divineos/core/his_words_door.py",
+     "old": "    if not isinstance(stamped, str) or not stamped or stamped == CLEANER:\n        return \"\"",
+     "new": "    if True:\n        return \"\""
+    }
+   ]
+  },
+  {
+   "name": "K8 an unreadable (not JSON) list reads as empty",
+   "edits": [
+    {
+     "file": "src/divineos/core/his_words_door.py",
+     "old": "        raise KeptOutUnreadable(f\"not valid JSON: {exc}\") from exc",
+     "new": "        return []"
+    }
+   ]
+  },
+  {
+   "name": "K9 the door does not drop a kept-out line",
+   "edits": [
+    {
+     "file": "src/divineos/core/his_words_door.py",
+     "old": "        if fingerprint(p.text) in kept:",
+     "new": "        if False:"
+    }
+   ]
+  },
+  {
+   "name": "K10 an unreadable list lets lines through, saying nothing",
+   "edits": [
+    {
+     "file": "src/divineos/core/his_words_door.py",
+     "old": "        reason = f\"his words not searched: the kept-out list could not be read ({exc})\"\n        return Door([], [], looked=False, reason=reason)",
+     "new": "        kept = set()"
+    }
+   ]
+  },
+  {
+   "name": "K11 the count of lines kept out is not counted",
+   "edits": [
+    {
+     "file": "src/divineos/core/his_words_door.py",
+     "old": "            dropped += 1  # before softening and counting: as if the line were not there",
+     "new": "            dropped += 0"
+    }
+   ]
+  },
+  {
+   "name": "K12 a fingerprint of any shape is accepted",
+   "edits": [
+    {
+     "file": "src/divineos/core/his_words_door.py",
+     "old": "        if not re.fullmatch(r\"[0-9a-f]{16}\", key):",
+     "new": "        if False:"
+    }
+   ]
+  },
+  {
+   "name": "K13 keeping the same line twice adds it twice",
+   "edits": [
+    {
+     "file": "src/divineos/core/his_words_door.py",
+     "old": "        if any(e[\"fp\"] == key for e in entries):\n            return key",
+     "new": "        if False:\n            return key"
+    }
+   ]
+  },
+  {
+   "name": "K14 a refusal for a busy list is not raised (the lock wait ends silently)",
+   "edits": [
+    {
+     "file": "src/divineos/core/his_words_door.py",
+     "old": "        raise KeptOutBusy(\n            \"another writer holds the kept-out list; nothing was changed, try again in a moment\"\n        ) from exc",
+     "new": "        return"
+    }
+   ]
+  }
+ ]
+}
