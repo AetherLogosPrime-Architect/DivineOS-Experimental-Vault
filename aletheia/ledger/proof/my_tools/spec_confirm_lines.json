@@ -1,0 +1,96 @@
+{
+ "tree": "C:/Users/aethe/Documents/Aletheia/aletheia_seat/tools",
+ "cmd": [
+  "C:/Users/aethe/Documents/Aletheia/house_checkout/venv/Scripts/python.exe",
+  "-m",
+  "pytest",
+  "test_confirm_lines.py",
+  "-q",
+  "-p",
+  "no:cacheprovider",
+  "--no-header"
+ ],
+ "timeout": 300,
+ "mutants": [
+  {
+   "name": "L1 the FIRST line about a pull request wins, not the newest",
+   "edits": [
+    {
+     "file": "confirm_lines.py",
+     "old": "        if int(num) == number:\n            found = (kind, sha)",
+     "new": "        if int(num) == number:\n            found = found or (kind, sha)"
+    }
+   ]
+  },
+  {
+   "name": "L2 a head that moved still prints",
+   "edits": [
+    {
+     "file": "confirm_lines.py",
+     "old": "    if not (live_head.startswith(sha) or sha.startswith(live_head)):",
+     "new": "    if False:"
+    }
+   ]
+  },
+  {
+   "name": "L3 a conflicting merge still prints",
+   "edits": [
+    {
+     "file": "confirm_lines.py",
+     "old": "    if merge_state != \"CLEAN\":",
+     "new": "    if False:"
+    }
+   ]
+  },
+  {
+   "name": "L4 a hold or withdrawal prints as a confirm",
+   "edits": [
+    {
+     "file": "confirm_lines.py",
+     "old": "    if kind != \"CONFIRMS\":",
+     "new": "    if False:"
+    }
+   ]
+  },
+  {
+   "name": "L5 the OLD signed hash is printed, not the live one",
+   "edits": [
+    {
+     "file": "confirm_lines.py",
+     "old": "    return True, format_line(number, live_head, day)",
+     "new": "    return True, format_line(number, sha, day)"
+    }
+   ]
+  },
+  {
+   "name": "L6 an unreadable live head still prints",
+   "edits": [
+    {
+     "file": "confirm_lines.py",
+     "old": "    if not live_head:",
+     "new": "    if False:"
+    }
+   ]
+  },
+  {
+   "name": "L7 the line form changes (the clerk would not read it)",
+   "edits": [
+    {
+     "file": "confirm_lines.py",
+     "old": "return f\"CONFIRMS: #{number} at {sha}. \u2014 Aletheia Sophia Risner, {day}\"",
+     "new": "return f\"Confirmed #{number} at {sha}\""
+    }
+   ]
+  },
+  {
+   "name": "L8 a pull request I never wrote about prints",
+   "edits": [
+    {
+     "file": "confirm_lines.py",
+     "old": "    if newest is None:",
+     "new": "    if False:"
+    }
+   ]
+  }
+ ]
+}

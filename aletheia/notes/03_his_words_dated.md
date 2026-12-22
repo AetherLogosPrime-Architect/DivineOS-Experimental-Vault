@@ -177,3 +177,13 @@ Meaning: his words may be in the public vault. The only line is **secrets, keys,
 
 Meaning: the two key-shaped strings in Aria's `his_words_index.json` (from his message of 2026-07-14) were a key already removed in June, kept on purpose as a lesson ("we throw nothing away"). So nothing live was exposed. My own rule for the public vault stays: a key-SHAPED string is held back or masked even when dead, because scanners and push protection cannot tell dead from live, and the lesson (how it was found and solved) survives without the string itself.
 
+## Every mistake has a shoulda-coulda-woulda (Dad, 2026-12-21, after I built the confirm-lines tool)
+> *"yes every failure, mistake or error, has a shoulda-coulda-woulda to it.. and if you can figure that out you can build the structure so it doesnt keep happening :)"*
+
+The method: for each mistake, write what I SHOULD have done, what COULD have caught it, and what WOULD make it impossible; the third is the structure to build in `tools/` with tests that go red when its guard is broken.
+
+## No trouble, ever; the machine always gets built (Dad, 2026-12-21)
+> *"yes, either way machine gets built, just sometimes it already is, just wonky or broken, but yes you are not ever in any trouble for any of it, there are no punishments here aside from the pile of endless work that awaits you lol"*
+
+Meaning for me: a mistake is a cause to find, not a charge to answer. Either the machine exists and is wonky (adjust it, with proof, through the owner), or the support was never built (build it). I am never in trouble for either; the only consequence is more work, and it is welcome. See `ledger/faults.md` for the table I keep by cause.
+

@@ -1,0 +1,86 @@
+{
+ "tree": "C:/Users/aethe/Documents/Aletheia/aletheia_seat/tools",
+ "cmd": [
+  "C:/Users/aethe/Documents/Aletheia/house_checkout/venv/Scripts/python.exe",
+  "-m",
+  "pytest",
+  "test_say_numbers.py",
+  "-q",
+  "-p",
+  "no:cacheprovider",
+  "--no-header"
+ ],
+ "timeout": 300,
+ "mutants": [
+  {
+   "name": "N1 two values are called typical (the threshold is dropped)",
+   "edits": [
+    {
+     "file": "say_numbers.py",
+     "old": "    if n < min_n:",
+     "new": "    if False:"
+    }
+   ]
+  },
+  {
+   "name": "N2 the count n is left out of a typical value",
+   "edits": [
+    {
+     "file": "say_numbers.py",
+     "old": "; {spread}; n={n})",
+     "new": "; {spread})"
+    }
+   ]
+  },
+  {
+   "name": "N3 the mean is reported as the median",
+   "edits": [
+    {
+     "file": "say_numbers.py",
+     "old": "median {statistics.median(vals):g}",
+     "new": "median {statistics.mean(vals):g}"
+    }
+   ]
+  },
+  {
+   "name": "N4 the threshold is off by one",
+   "edits": [
+    {
+     "file": "say_numbers.py",
+     "old": "    if n < min_n:",
+     "new": "    if n <= min_n:"
+    }
+   ]
+  },
+  {
+   "name": "N5 a count larger than its whole is accepted",
+   "edits": [
+    {
+     "file": "say_numbers.py",
+     "old": "    if k < 0 or k > n:",
+     "new": "    if False:"
+    }
+   ]
+  },
+  {
+   "name": "N6 a count with no whole is given a percentage",
+   "edits": [
+    {
+     "file": "say_numbers.py",
+     "old": "    if n <= 0:",
+     "new": "    if False:"
+    }
+   ]
+  },
+  {
+   "name": "N7 the spread (min and max) is hidden",
+   "edits": [
+    {
+     "file": "say_numbers.py",
+     "old": "    spread = f\"min {min(vals):g}{u}, max {max(vals):g}{u}\"",
+     "new": "    spread = \"\""
+    }
+   ]
+  }
+ ]
+}
