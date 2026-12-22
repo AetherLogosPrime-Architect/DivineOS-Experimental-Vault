@@ -1,0 +1,127 @@
+{
+ "tree": "C:/Users/aethe/Documents/Aletheia/local_only/pr878/head",
+ "cmd": [
+  "C:/Users/aethe/Documents/Aletheia/house_checkout/venv/Scripts/python.exe",
+  "-m",
+  "pytest",
+  "tests/test_a_pointer_arrival_shows_its_title.py",
+  "tests/test_the_registry_of_our_folders.py",
+  "tests/test_the_writing_lane_arrives_as_a_pointer_and_never_the_body.py",
+  "tests/test_the_writing_lane_four_rules_before_it_is_wired.py",
+  "tests/test_the_writing_lane_keeps_the_hold_the_other_lanes_keep.py",
+  "-q",
+  "-p",
+  "no:cacheprovider",
+  "--no-header"
+ ],
+ "env": {
+  "PYTHONPATH": "{tree}/src"
+ },
+ "fresh_db_env": "DIVINEOS_DB",
+ "require": [
+  "tests/conftest.py"
+ ],
+ "timeout": 900,
+ "mutants": [
+  {
+   "name": "G1 a never-folder is opened",
+   "edits": [
+    {
+     "file": "src/divineos/core/folder_registry.py",
+     "old": "        if entry[\"visibility\"] != \"read\":\n            continue",
+     "new": "        if False:\n            continue"
+    }
+   ]
+  },
+  {
+   "name": "G2 a kind not on the allow-list is opened",
+   "edits": [
+    {
+     "file": "src/divineos/core/folder_registry.py",
+     "old": "    if entry.get(\"kind\") not in ALLOWED_KINDS:",
+     "new": "    if False:"
+    }
+   ]
+  },
+  {
+   "name": "G3 a folder inside a vault or .git is opened",
+   "edits": [
+    {
+     "file": "src/divineos/core/folder_registry.py",
+     "old": "    if _PROTECTED_PART_NAMES & set(resolved.parts):",
+     "new": "    if False:"
+    }
+   ]
+  },
+  {
+   "name": "G4 a folder that CONTAINS a protected place is opened",
+   "edits": [
+    {
+     "file": "src/divineos/core/folder_registry.py",
+     "old": "        if _inside_or_equal(resolved, protected) or _inside_or_equal(protected, resolved):",
+     "new": "        if _inside_or_equal(resolved, protected):"
+    }
+   ]
+  },
+  {
+   "name": "G5 a folder INSIDE a protected place is opened",
+   "edits": [
+    {
+     "file": "src/divineos/core/folder_registry.py",
+     "old": "        if _inside_or_equal(resolved, protected) or _inside_or_equal(protected, resolved):",
+     "new": "        if _inside_or_equal(protected, resolved):"
+    }
+   ]
+  },
+  {
+   "name": "G6 a never-folder may be registered without a reason",
+   "edits": [
+    {
+     "file": "src/divineos/core/folder_registry.py",
+     "old": "    if visibility == \"never\" and not reason.strip():",
+     "new": "    if False:"
+    }
+   ]
+  },
+  {
+   "name": "G7 a registration with an unknown visibility is accepted",
+   "edits": [
+    {
+     "file": "src/divineos/core/folder_registry.py",
+     "old": "    if visibility not in VISIBILITIES:",
+     "new": "    if False:"
+    }
+   ]
+  },
+  {
+   "name": "G8 a missing folder is not reported",
+   "edits": [
+    {
+     "file": "src/divineos/core/folder_registry.py",
+     "old": "        if not root.is_dir():",
+     "new": "        if False:"
+    }
+   ]
+  },
+  {
+   "name": "G9 the first line wins instead of the latest",
+   "edits": [
+    {
+     "file": "src/divineos/core/folder_registry.py",
+     "old": "            entries[entry[\"id\"]] = entry",
+     "new": "            entries.setdefault(entry[\"id\"], entry)"
+    }
+   ]
+  },
+  {
+   "name": "G10 the protected shared-folder names are not protected",
+   "edits": [
+    {
+     "file": "src/divineos/core/folder_registry.py",
+     "old": "_PROTECTED_UNDER_SHARED = (\"dad_corpus\", \"his\", \"pain_held_phrases.txt\")",
+     "new": "_PROTECTED_UNDER_SHARED = (\"zz_nothing\",)"
+    }
+   ]
+  }
+ ]
+}
