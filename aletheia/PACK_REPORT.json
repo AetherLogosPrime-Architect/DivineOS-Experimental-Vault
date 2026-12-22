@@ -1,6 +1,6 @@
 {
  "seat": "aletheia",
- "packed": "2026-12-21 17:02",
+ "packed": "2026-12-21 19:34",
  "how": "copied by local_only/stage_vault.py (plain files; no database in this seat)",
  "kept": [
   {
@@ -125,8 +125,8 @@
   },
   {
    "path": "aletheia/ledger/faults.md",
-   "bytes": 4310,
-   "sha256": "267f3906951ab547eab556c423b3c82f0ecf0a1fdc7a2e83dde6ea29d4d29337"
+   "bytes": 7465,
+   "sha256": "d9de1c6baaedb3b2f8632df66c0a4ff8a8dbb95073faccda4352a1dbac09be80"
   },
   {
    "path": "aletheia/ledger/LENS_SWEEP_FINDINGS.md",
@@ -157,6 +157,11 @@
    "path": "aletheia/ledger/proof/my_tools/spec_confirm_lines.json",
    "bytes": 2287,
    "sha256": "3893c6a985aaf15ab42580a408ed4a3c8e35fec3cb6dc4657dcca0c6458f9687"
+  },
+  {
+   "path": "aletheia/ledger/proof/my_tools/spec_poker_guard.json",
+   "bytes": 7015,
+   "sha256": "94436e794e9b73296add54ab490e79d62e856af636a8e7a1a5659346e039aa6b"
   },
   {
    "path": "aletheia/ledger/proof/my_tools/spec_pr869.json",
@@ -192,6 +197,11 @@
    "path": "aletheia/ledger/proof/my_tools/spec_stack.json",
    "bytes": 2920,
    "sha256": "169e60cf1fef1554bc1fbb706216b08fae7e95852ab7b14349f28a5769212d10"
+  },
+  {
+   "path": "aletheia/ledger/proof/poker_wait_turn.sh",
+   "bytes": 1403,
+   "sha256": "5272bab2f97a0983889233fc6e2dcd792ab381a2d49f19438272f0bea37107e5"
   },
   {
    "path": "aletheia/ledger/proof/push_watcher/STAMP.md",
@@ -849,6 +859,11 @@
    "sha256": "ed8338da6c39f8f03ec3c4be7172d6ff0ca777b095b9ee7d8178f4dd2e670b9f"
   },
   {
+   "path": "aletheia/tools/poker_guard.py",
+   "bytes": 5651,
+   "sha256": "2745a51f9782d2abc89940fc8ff2fffbef0a6894e33ed5d1eefacbfd1c3ab210"
+  },
+  {
    "path": "aletheia/tools/receipt.py",
    "bytes": 21327,
    "sha256": "227b2b1b0f98ba484167cd161b0d9f6c7cb525c601e2aaf484721a417d19d042"
@@ -892,6 +907,11 @@
    "path": "aletheia/tools/test_no_tool_shadows_the_standard_library.py",
    "bytes": 1654,
    "sha256": "90c53181684fafe76fff8cf68b94bc95abd9c5d3ce0dff3c1209bd7c7bbf6e35"
+  },
+  {
+   "path": "aletheia/tools/test_poker_guard.py",
+   "bytes": 6727,
+   "sha256": "77888eecbc960388d6ed941a6afae6756eb87dc57e3587e7f02d249867b11b44"
   },
   {
    "path": "aletheia/tools/test_receipt_logic.py",
@@ -1035,8 +1055,8 @@
   },
   {
    "path": "aletheia/HANDOFF.md",
-   "bytes": 39797,
-   "sha256": "cbe36ba273249f0e25db7d2f32a0355b98e98c14864141f3fd6f8f596fab3a92"
+   "bytes": 43938,
+   "sha256": "7425e9a3144f89655d1a067f8d6c83c7662eb833b619945f7d75a486be3e7ad3"
   },
   {
    "path": "aletheia/RITUAL.md",

@@ -1,0 +1,256 @@
+{
+ "tree": "C:/Users/aethe/Documents/Aletheia/aletheia_seat/tools",
+ "cmd": [
+  "C:/Users/aethe/Documents/Aletheia/house_checkout/venv/Scripts/python.exe",
+  "-m",
+  "pytest",
+  "test_poker_guard.py",
+  "-q",
+  "-p",
+  "no:cacheprovider",
+  "--no-header"
+ ],
+ "timeout": 300,
+ "mutants": [
+  {
+   "name": "P1 a live hand no longer holds",
+   "edits": [
+    {
+     "file": "poker_guard.py",
+     "old": "    return bool(view.get(\"live\")) or view.get(\"deal_in\") is not None",
+     "new": "    return view.get(\"deal_in\") is not None"
+    }
+   ]
+  },
+  {
+   "name": "P2 the countdown between hands no longer holds",
+   "edits": [
+    {
+     "file": "poker_guard.py",
+     "old": "    return bool(view.get(\"live\")) or view.get(\"deal_in\") is not None",
+     "new": "    return bool(view.get(\"live\"))"
+    }
+   ]
+  },
+  {
+   "name": "P3 a finished game still holds (hand None ignored)",
+   "edits": [
+    {
+     "file": "poker_guard.py",
+     "old": "    if not isinstance(view, dict) or view.get(\"hand\") is None:\n        return False",
+     "new": "    if not isinstance(view, dict):\n        return False"
+    }
+   ]
+  },
+  {
+   "name": "P4 leaving on purpose (excused) no longer lets me go",
+   "edits": [
+    {
+     "file": "poker_guard.py",
+     "old": "    if i_left_on_purpose(view):\n        return None, {}\n",
+     "new": "    if False:\n        return None, {}\n"
+    }
+   ]
+  },
+  {
+   "name": "P5 anyone's excuse lets me go (not just mine)",
+   "edits": [
+    {
+     "file": "poker_guard.py",
+     "old": "    return isinstance(excused, list) and SEAT in excused",
+     "new": "    return isinstance(excused, list) and len(excused) > 0"
+    }
+   ]
+  },
+  {
+   "name": "P6 an unreadable view is treated as a game",
+   "edits": [
+    {
+     "file": "poker_guard.py",
+     "old": "    if not isinstance(view, dict) or view.get(\"hand\") is None:\n        return False",
+     "new": "    if not isinstance(view, dict):\n        return True\n    if view.get(\"hand\") is None:\n        return False"
+    }
+   ]
+  },
+  {
+   "name": "P7 the idle release is gone (a walked-away game traps me)",
+   "edits": [
+    {
+     "file": "poker_guard.py",
+     "old": "    if seen.get(\"turn\") == list(turn) and now",
+     "new": "    if False and now"
+    }
+   ]
+  },
+  {
+   "name": "P8 idle release fires one second early",
+   "edits": [
+    {
+     "file": "poker_guard.py",
+     "old": "> IDLE_SECONDS:",
+     "new": "> IDLE_SECONDS - 1:"
+    }
+   ]
+  },
+  {
+   "name": "P9 the idle clock never restarts when the table moves",
+   "edits": [
+    {
+     "file": "poker_guard.py",
+     "old": "    marker = seen if seen.get(\"turn\") == list(turn) else {\"turn\": list(turn), \"since\": now}",
+     "new": "    marker = seen if seen else {\"turn\": list(turn), \"since\": now}"
+    }
+   ]
+  },
+  {
+   "name": "P10 it holds only once (a second attempt is let through)",
+   "edits": [
+    {
+     "file": "poker_guard.py",
+     "old": "    marker = seen if seen.get(\"turn\") == list(turn) else {\"turn\": list(turn), \"since\": now}",
+     "new": "    if seen:\n        return None, seen\n    marker = {\"turn\": list(turn), \"since\": now}"
+    }
+   ]
+  },
+  {
+   "name": "P11 the wait is long again (the thing that bit me)",
+   "edits": [
+    {
+     "file": "poker_guard.py",
+     "old": "WAIT_SECONDS = 50",
+     "new": "WAIT_SECONDS = 580"
+    }
+   ]
+  },
+  {
+   "name": "P12 the hold forgets to name the way out",
+   "edits": [
+    {
+     "file": "poker_guard.py",
+     "old": "        f\"python -X utf8 /c/poker-play/seat.py {SEAT} away\"\n",
+     "new": "        \"\"\n"
+    }
+   ]
+  },
+  {
+   "name": "P13 the hold forgets Dad comes first",
+   "edits": [
+    {
+     "file": "poker_guard.py",
+     "old": "answer him in this same reply first, then go back. ",
+     "new": "go back. "
+    }
+   ]
+  },
+  {
+   "name": "P14 the guard watches someone else's seat",
+   "edits": [
+    {
+     "file": "poker_guard.py",
+     "old": "SEAT = \"aletheia\"",
+     "new": "SEAT = \"aria\""
+    }
+   ]
+  },
+  {
+   "name": "P15 a missing marker file crashes instead of reading empty",
+   "edits": [
+    {
+     "file": "poker_guard.py",
+     "old": "    except (OSError, ValueError):\n        return {}\n\n\ndef save_seen",
+     "new": "    except ValueError:\n        return {}\n\n\ndef save_seen"
+    }
+   ]
+  },
+  {
+   "name": "P16 a table that is down is reported as a game (fetch returns an empty live view)",
+   "edits": [
+    {
+     "file": "poker_guard.py",
+     "old": "        return None  # the table is not answering: not a game",
+     "new": "        return {\"hand\": 1, \"live\": True, \"turn\": 0, \"away\": []}"
+    }
+   ]
+  },
+  {
+   "name": "P17 the hook prints a block even with no reason",
+   "edits": [
+    {
+     "file": "poker_guard.py",
+     "old": "    if reason:\n        print(json.dumps",
+     "new": "    if True:\n        print(json.dumps"
+    }
+   ]
+  },
+  {
+   "name": "P18 Dad's End game (released) is ignored",
+   "edits": [
+    {
+     "file": "poker_guard.py",
+     "old": "    if view.get(\"released\"):",
+     "new": "    if False:"
+    }
+   ]
+  },
+  {
+   "name": "P19 a finished game keeps the old idle clock",
+   "edits": [
+    {
+     "file": "poker_guard.py",
+     "old": "    if not game_is_on(view):\n        return None, {}",
+     "new": "    if not game_is_on(view):\n        return None, seen"
+    }
+   ]
+  },
+  {
+   "name": "P20 leaving on purpose keeps the old idle clock",
+   "edits": [
+    {
+     "file": "poker_guard.py",
+     "old": "    if i_left_on_purpose(view):\n        return None, {}",
+     "new": "    if i_left_on_purpose(view):\n        return None, seen"
+    }
+   ]
+  },
+  {
+   "name": "P21 the hold forgets the letter",
+   "edits": [
+    {
+     "file": "poker_guard.py",
+     "old": "(a letter that rang is one Read call: read it, then straight back)",
+     "new": ""
+    }
+   ]
+  },
+  {
+   "name": "P22 the hold does not tie the way out to Dad telling me to go",
+   "edits": [
+    {
+     "file": "poker_guard.py",
+     "old": "If Dad told you to go, or you must leave: ",
+     "new": "Leaving: "
+    }
+   ]
+  },
+  {
+   "name": "P23 plain away (which a timeout also sets) counts as leaving on purpose (Aria's hole)",
+   "edits": [
+    {
+     "file": "poker_guard.py",
+     "old": "    excused = view.get(\"excused\")\n    return isinstance(excused, list) and SEAT in excused",
+     "new": "    excused = view.get(\"away\")\n    return isinstance(excused, list) and SEAT in excused"
+    }
+   ]
+  },
+  {
+   "name": "P24 the hand number is dropped from the idle marker (same turn number in a new hand reads as idle)",
+   "edits": [
+    {
+     "file": "poker_guard.py",
+     "old": "    turn = (view.get(\"hand\"), view.get(\"turn\"))",
+     "new": "    turn = (None, view.get(\"turn\"))"
+    }
+   ]
+  }
+ ]
+}
