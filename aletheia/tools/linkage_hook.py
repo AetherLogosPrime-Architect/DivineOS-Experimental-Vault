@@ -31,7 +31,7 @@ def worth_searching(prompt):
     return len(text) >= SHORT and not text.startswith(MACHINE_OPENERS)
 
 
-def ask(message, secret, port=PORT, timeout=6.0):
+def ask(message, secret, port=PORT, timeout=10.0):
     """The helper's answer: the hit dict or None. Raises OSError/ValueError when it cannot be asked."""
     req = urllib.request.Request(f"http://127.0.0.1:{port}/", data=json.dumps({"message": message}).encode("utf-8"),
                                  headers={"Content-Type": "application/json", "X-Seat-Secret": secret})
@@ -89,7 +89,7 @@ def render(hit):
     return f"From your own notes, maybe relevant ({hit['note']}, changed {hit['day']}): \"{hit['sentence']}\""
 
 
-def run(data, ask_fn=ask, start_fn=start_helper, state=STATE):
+def run(data, ask_fn=ask, start_fn=start_helper, state=STATE, up_fn=None):
     """The text to print, or '' for nothing."""
     prompt = data.get("prompt") or ""
     if not worth_searching(prompt):
@@ -103,6 +103,10 @@ def run(data, ask_fn=ask, start_fn=start_helper, state=STATE):
             raise OSError("no helper has started yet")
         hit = ask_fn(prompt, secret)
     except (OSError, ValueError) as exc:      # not listening, refused, timed out, or nonsense back
+        if secret and (up_fn or listening)():
+            # up, and it did not answer: that is slow or broken, and starting a second one would help neither
+            return (f"Memory search did not answer ({type(exc).__name__}) though its helper is up, so nothing was looked up for this message. "
+                    "That does not mean there is nothing to remember. local_only/linkage/timing.log says how long answers have been taking.")
         try:
             start_fn()
             waking = "I have started it; it will answer from the next message or so."

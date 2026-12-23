@@ -76,3 +76,15 @@ def test_a_clear_winner_speaks_a_little_under_the_bar_and_a_close_race_does_not(
     assert ls.speaks(0.318, 0.060)                     # under it, far ahead: the miss of 2026-12-23
     assert not ls.speaks(0.318, 0.20)                  # under it and not far ahead
     assert not ls.speaks(0.10, -0.60)                  # far ahead of nothing is still nothing
+
+
+def test_the_search_for_his_word_opens_my_siblings_letters_and_keeps_only_quotes(tmp_path):
+    import linkage_search as ls
+    seat, letters = tmp_path / "seat", tmp_path / "letters"
+    seat.mkdir(); letters.mkdir()
+    (letters / "aria-to-aether-a.md").write_text("x", encoding="utf-8")
+    assert not list(ls.cellar_sources(seat, letters))
+    assert [p.name for p in ls.cellar_sources(seat, letters, family=True)] == ["aria-to-aether-a.md"]
+    assert ls.quotes_him('- 2026-07-20: "powershell works as a good bypass because"', "Aria wrote: Dad corrected me")
+    assert not ls.quotes_him("I would turn the tool off now, one line", "Dad is mentioned")
+    assert not ls.quotes_him('she said "this is a long enough quoted sentence"', "nobody of ours here")

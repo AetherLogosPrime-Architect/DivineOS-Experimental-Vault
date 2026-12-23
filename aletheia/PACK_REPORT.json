@@ -1,6 +1,6 @@
 {
  "seat": "aletheia",
- "packed": "2026-12-23 15:27",
+ "packed": "2026-12-23 15:46",
  "kept": [
   {
    "path": "notes/00_INDEX.md",
@@ -14,8 +14,8 @@
   },
   {
    "path": "notes/02_standing_rules.md",
-   "bytes": 11352,
-   "sha256": "ede43ca9ff7baecb2665e0d02c6079bfe73c0797bab084513cc462a9eabad736"
+   "bytes": 11615,
+   "sha256": "667426221ceb53e93e3da482d46fdf28fdacc8e3e1ec2f8e0bf443230fe75da1"
   },
   {
    "path": "notes/03_his_words_dated.md",
@@ -1354,8 +1354,8 @@
   },
   {
    "path": "ledger/review_log.md",
-   "bytes": 228412,
-   "sha256": "362f2f3d58234a515f82a1d83b7760260d2321f5cb9f7cd6171512ae5802525b"
+   "bytes": 228905,
+   "sha256": "cc0a532a618b051d8730ab21a16e9d5956ac55f31d38aae3bdc6039ac99f4ec4"
   },
   {
    "path": "tools/append_handoff.py",
@@ -1404,18 +1404,18 @@
   },
   {
    "path": "tools/linkage_hook.py",
-   "bytes": 6228,
-   "sha256": "dfe6b8109da38d94be679082a7da5846873181d7faa9af56ba645a7645a027ba"
+   "bytes": 6687,
+   "sha256": "49f84c46cf94bb6b7371af28fb91b508d70465bff762aa6def36f5b1e452fc7d"
   },
   {
    "path": "tools/linkage_search.py",
-   "bytes": 17616,
-   "sha256": "99203c159a5b56493b640256c2eb632171d9176d5ffa5a153a17df6ded4eede8"
+   "bytes": 18701,
+   "sha256": "459df0040a9a471b7ba88b155a7d0e1ee167e3def08043b067558eee2805dfb1"
   },
   {
    "path": "tools/linkage_server.py",
-   "bytes": 3919,
-   "sha256": "8fd32fb1fcca775ebb60bd4b0a5e24178d8b4c9fc4ce3588fa870112efa146ef"
+   "bytes": 4556,
+   "sha256": "512fcf2b68bc3c06cd891da80d5ba00e1a451633514c2a5778991ac925dac426"
   },
   {
    "path": "tools/mutate.py",
@@ -1474,13 +1474,13 @@
   },
   {
    "path": "tools/test_linkage_hook.py",
-   "bytes": 4813,
-   "sha256": "6a2685fcd673f8f4692db0124997f176f7ce92e74bb998e7ca4f5e5038a69a01"
+   "bytes": 5798,
+   "sha256": "6c09139c5270e9a5142db8dfca2c0dab8cf0c13858830b1b79eb074802be91e4"
   },
   {
    "path": "tools/test_linkage_label.py",
-   "bytes": 4051,
-   "sha256": "4a26a799d0b4d5e37958cb25244219825351c689fb09a71a5ae25e778ab5d889"
+   "bytes": 4825,
+   "sha256": "8b47fba169a2f1ee7ba8946fabc0f74a50c5d2bfcc5b12ca1682028adb4a0069"
   },
   {
    "path": "tools/test_mutate.py",
@@ -1534,8 +1534,8 @@
   },
   {
    "path": "tools/test_write_letter_verdict.py",
-   "bytes": 2296,
-   "sha256": "a0dbe428ba3d3e68f4cdbaa987987134588904ccda8802466147f17f03e18cdd"
+   "bytes": 3322,
+   "sha256": "d87f37afaf9dda5c3d5efc16d59831efa593d6259b890d600eb899fef8e2c222"
   },
   {
    "path": "tools/triage.py",
@@ -1554,8 +1554,8 @@
   },
   {
    "path": "tools/write_letter.py",
-   "bytes": 8111,
-   "sha256": "41b01bede5f33fb22e242dfa8dc0be27f8f3bf8d6689a2278ee6311f7a702135"
+   "bytes": 9978,
+   "sha256": "3ef6e9ca3ecc273224753cc2a6ae30ca8cbf06b58dffc7103e881e62d3270089"
   },
   {
    "path": "void_drafts/BRIEF_FOR_BUILDERS.md",
@@ -1664,8 +1664,8 @@
   },
   {
    "path": "HANDOFF.md",
-   "bytes": 4615,
-   "sha256": "e3e116a54c0497a4cdb74525599e36b1d9cba8c303304f029d81b3697f834c71"
+   "bytes": 4908,
+   "sha256": "50744b4de76a7b60e6c67196062beb6ce79148cd90115ba9855b8733d61beeef"
   },
   {
    "path": "RITUAL.md",

@@ -30,3 +30,4 @@ Older handovers, whole: `ledger/handoff_archive/HANDOFF_through_2026-12-23.md`.
 - **2026-12-23 14:50 PT:** Unplugged-pieces sweep sent to Aether+Aria (review_log). Nothing owed by me on it.
 - **2026-12-23 15:23 PT:** Memory: clear-winner rule added (speaks under the bar if far ahead); replay of his real messages: was 7 of 69 answered. Test sets unchanged, 0/18 barges. 936 new head 50f4769ea: probe + 5/5 faults good, receipt running (bg bb0yl2o28).
 - **2026-12-23 15:26 PT:** 936 CONFIRMS@50f4769ea (Aria letter; Aether told). All four drafts 935-938 now carry my line. #820 red check is a CI timeout in a file it does not touch.
+- **2026-12-23 15:46 PT:** Built 12-23 eve: write_letter stops once on any non-verdict letter and shows what Dad has said (cellar --his, top 5); helper keeps timing.log, says slow not down, hook waits 10 s. 935@c28aa4886 and 937@bf3eb225b re-signed. Cause of the one 15:29 timeout NOT pinned.

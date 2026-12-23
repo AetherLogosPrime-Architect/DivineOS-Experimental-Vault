@@ -886,3 +886,7 @@ No verdict. Sent to Aether and Aria: check_guards_have_callers.py is run by noth
 
 ## 2026-12-23 15:26 PT (main 772b6810): #936 new head
 CONFIRMS: #936 at 50f4769eab2534a72298459913ff3c779e5c782b (replaces HOLD at ad3ea8e63). Full run 19447 passed, 4 counted = 2 pre-existing + push-watcher counted twice (passes alone); 29 pass / 7 fail with main code; 5/5 planted (spec_pr936); helper probe on the real surface. receipts/PR-936-50f4769ea.md.
+
+## 2026-12-23 15:35 PT (main 772b6810): #935 and #937 re-signed; one recommendation WITHDRAWN
+CONFIRMS: #935 at c28aa48865a43e4bd463056ffabe793f2db01b0a. CONFIRMS: #937 at bf3eb225b6b20bdb47e7991d26a5a40b23281b54. Delta: one docs/drafts file each; suite not re-run.
+WITHDRAWN: my advice (earlier today) to set CLAUDE_CODE_USE_POWERSHELL_TOOL=0 and force guards onto PowerShell. Dad ruled 2026-12-07: PowerShell is his emergency key, not to be blocked. I advised without looking for his word.

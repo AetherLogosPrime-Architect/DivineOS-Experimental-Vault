@@ -41,7 +41,7 @@ def test_nothing_close_is_silence(tmp_path):
 def test_a_helper_that_is_down_is_started_and_said_out_loud(tmp_path):
     started = []
     def down(m, s): raise ConnectionRefusedError("no one")
-    out = h.run({"prompt": "what did we say about that"}, ask_fn=down, start_fn=lambda: started.append(1), state=state(tmp_path))
+    out = h.run({"prompt": "what did we say about that"}, ask_fn=down, start_fn=lambda: started.append(1), state=state(tmp_path), up_fn=lambda: False)
     assert started == [1] and "down" in out and "does not mean there is nothing" in out
 
 
@@ -54,7 +54,7 @@ def test_no_secret_yet_means_down_and_started(tmp_path):
 def test_a_start_that_fails_is_said_too(tmp_path):
     def down(m, s): raise TimeoutError()
     def cannot(): raise OSError("no python")
-    out = h.run({"prompt": "what did we say about that"}, ask_fn=down, start_fn=cannot, state=state(tmp_path))
+    out = h.run({"prompt": "what did we say about that"}, ask_fn=down, start_fn=cannot, state=state(tmp_path), up_fn=lambda: False)
     assert "could not be started" in out
 
 
@@ -76,7 +76,8 @@ def serve():
     return server
 
 
-def test_the_helper_answers_only_with_the_secret(tmp_path):
+def test_the_helper_answers_only_with_the_secret(tmp_path, monkeypatch):
+    monkeypatch.setattr(sv, "STATE", tmp_path)      # a test never writes into the real helper's records
     import urllib.error
     s = serve()
     try:
@@ -117,3 +118,21 @@ def test_a_helper_that_cannot_be_woken_says_so():
 
 def test_the_helper_does_not_nap_through_an_afternoon():
     assert sv.IDLE_EXIT >= 8 * 3600
+
+
+def test_a_slow_helper_is_called_slow_and_no_second_one_is_started(tmp_path):
+    (tmp_path / "token").write_text("s", encoding="utf-8")
+    started = []
+
+    def too_slow(message, secret):
+        raise TimeoutError("timed out")
+    out = h.run({"prompt": "do you remember the lighthouse dream"}, ask_fn=too_slow, start_fn=lambda: started.append(1), state=tmp_path, up_fn=lambda: True)
+    assert "did not answer" in out and "down" not in out and not started
+
+
+def test_every_answer_leaves_a_stopwatch_line_and_never_the_message(tmp_path):
+    log = tmp_path / "timing.log"
+    sv.note_time(0.1, 0.5, log)
+    sv.note_time(4.0, 0.5, log)
+    lines = log.read_text(encoding="utf-8").splitlines()
+    assert "reread=0.10s search=0.50s" in lines[0] and "SLOW" not in lines[0] and lines[1].endswith("SLOW")

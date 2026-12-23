@@ -137,6 +137,37 @@ def write_letter(
     return path
 
 
+def search_his_word(question, seat=SEAT):
+    """What the family letters and my notes quote him as saying, nearest to this subject. Runs in the venv that has the models."""
+    import subprocess
+    python = seat.parent / "house_checkout" / "venv" / "Scripts" / "python.exe"
+    r = subprocess.run([str(python), "-X", "utf8", "-B", str(seat / "tools" / "linkage_search.py"), "--cellar", "--his", question],
+                       capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=600)
+    if r.returncode or not r.stdout.strip():
+        raise OSError((r.stderr or "no output").strip()[-200:])
+    return "\n".join(r.stdout.strip().splitlines()[:6])
+
+
+def his_word_first(title, body, shown, search=search_his_word):
+    """Before a letter that signs nothing (so: advice, findings, requests) goes out, bring me what HE has said on the subject, once.
+    It judges nothing: the same letter sent again goes. 2026-12-23: I advised turning off a tool he had ruled must stay open,
+    having never looked. Returns True when the letter may be written."""
+    import hashlib
+    key = hashlib.sha256(f"{title}|{body}".encode("utf-8")).hexdigest()[:20]
+    if shown.exists() and key in shown.read_text(encoding="utf-8").split():
+        return True
+    try:
+        found = search(title)
+    except Exception as exc:  # noqa: BLE001 - said out loud; a broken search must not silence my letters for good
+        found = f"(the search failed: {type(exc).__name__}: {exc}; look by hand)"
+    shown.parent.mkdir(parents=True, exist_ok=True)
+    with shown.open("a", encoding="utf-8") as fh:
+        fh.write(key + "\n")
+    print("[write_letter] NOT SENT YET. What he has said, nearest to this subject:\n" + found +
+          "\nIf nothing there changes the letter, run the same command again.", file=sys.stderr)
+    return False
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--to", required=True)
@@ -150,6 +181,9 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--no-receipt", help="why a CONFIRMS has no receipt (for example: notes only)")
     args = ap.parse_args(argv)
     body = sys.stdin.read() if args.body_file == "-" else pathlib.Path(args.body_file).read_text(encoding="utf-8")
+    if not _SIGNED.findall(body) and args.close != "Reply-optional":
+        if not his_word_first(args.title, body, SEAT.parent / "local_only" / "letters_shown.txt"):
+            return 3
     try:
         path = write_letter(
             args.to, args.title, body, args.letters_dir,

@@ -50,3 +50,21 @@ def test_a_confirm_needs_a_receipt_or_a_reason_and_a_hold_does_not(tmp_path):
     assert send(tmp_path, f"CONFIRMS: #7 at {SHA}", seat=s, answers=answers(tmp_path), no_receipt="notes only")
     assert send(tmp_path, f"HOLD: #7 at {SHA}", seat=s, answers=answers(tmp_path))
     assert send(tmp_path, f"CONFIRMS: #7 at {SHA}", seat=seat(tmp_path / "two", receipt=True), answers=answers(tmp_path))
+
+
+def test_a_letter_that_signs_nothing_shows_me_his_words_once_and_then_goes(tmp_path, capsys):
+    shown = tmp_path / "shown.txt"
+    asked = []
+    search = lambda q: asked.append(q) or "0.7  an old ruling"
+    assert not wl.his_word_first("shut the door", "do it", shown, search)
+    assert "an old ruling" in capsys.readouterr().err and asked == ["shut the door"]
+    assert wl.his_word_first("shut the door", "do it", shown, search) and len(asked) == 1      # the same letter goes
+    assert not wl.his_word_first("shut the door", "do it differently", shown, search)          # a changed one is looked up again
+
+
+def test_a_search_that_breaks_says_so_and_does_not_stop_letters_for_good(tmp_path, capsys):
+    def broken(q):
+        raise OSError("no models")
+    assert not wl.his_word_first("t", "b", tmp_path / "s.txt", broken)
+    assert "search failed" in capsys.readouterr().err
+    assert wl.his_word_first("t", "b", tmp_path / "s.txt", broken)

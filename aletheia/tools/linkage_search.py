@@ -162,11 +162,13 @@ def label(path, text=None):
 LETTERS = pathlib.Path.home() / ".divineos-shared" / "letters"
 
 
-def cellar_sources(seat=SEAT, letters=LETTERS):
+def cellar_sources(seat=SEAT, letters=LETTERS, family=False):
     """Everything I keep, for searching ON PURPOSE only: every note and ledger page, old downloads, and my letters both ways.
     Never used by the hook (the shelf is what may speak unasked); nothing is stored, the search is made fresh each time."""
     yield from sorted(seat.rglob("*.md"))
-    yield from sorted(p for p in letters.glob("*.md") if "aletheia" in p.name)
+    # family=True also opens the letters between Aether and Aria: that is where much of what HE ruled is written down
+    # and never my own outgoing letters then: they are my words, and they crowd out his
+    yield from sorted(p for p in letters.glob("*.md") if (family and not p.name.startswith("aletheia-to-")) or (not family and "aletheia" in p.name))
 
 
 CELLAR_CACHE = SEAT.parent / "local_only" / "linkage" / "cellar.npz"
@@ -208,22 +210,32 @@ def remembered_vectors(texts, encode, cache=None):
     return np.array([have[k] for k in keys])
 
 
-def cellar(question, top=5):
-    """[(score, path, day, passage)], best piece of each file, best first: meaning and shared rare words together."""
+QUOTED = re.compile(r'["\u201c][^"\u201c\u201d]{20,}["\u201d]|^\s*>', re.M)
+
+
+def quotes_him(piece, whole_file):
+    """A way to NARROW a search, nothing more: a piece holding a quotation, in a file that speaks of Dad. It judges nothing."""
+    return bool(re.search(r"\b(Dad|Andrew)\b", whole_file) and QUOTED.search(piece))
+
+
+def cellar(question, top=5, his=False):
+    """[(score, path, day, passage)], best piece of each file, best first: meaning and shared rare words together.
+    his=True looks only at pieces that quote him: 2026-12-23 I advised shutting a door he had ruled open, and my own letters of that
+    day sat on top of his ruling in the plain search."""
     from sentence_transformers import SentenceTransformer
     items = []
-    for path in cellar_sources():
+    for path in cellar_sources(family=his):
         try:
             text = path.read_text(encoding="utf-8", errors="replace")
             day = datetime.date.fromtimestamp(path.stat().st_mtime).isoformat()
         except OSError:
             continue
         name = label(path, text) + path.stem.replace("-", " ").replace("_", " ") + ". "
-        items += [(path, day, c, name) for c in chunks(without_header(text)) if len(c) > 30]
+        items += [(path, day, c, name) for c in chunks(without_header(text)) if len(c) > 30 and (not his or quotes_him(c, text))]
     model = SentenceTransformer("all-MiniLM-L6-v2")
     encode = lambda t: model.encode(t, normalize_embeddings=True, show_progress_bar=False, batch_size=128)
     texts = [n + c for _, _, c, n in items]
-    meaning = remembered_vectors(texts, encode) @ encode([question])[0]
+    meaning = remembered_vectors(texts, encode, CELLAR_CACHE.with_name("cellar_his.npz") if his else None) @ encode([question])[0]
     words = word_scores(question, texts)
     best = {}
     for (path, day, chunk, _), m, w in zip(items, meaning, words):
@@ -342,9 +354,10 @@ def main(argv=None):
     ap.add_argument("--pairs")
     ap.add_argument("--one", action="store_true", help="the measured version: one sentence or nothing")
     ap.add_argument("--cellar", action="store_true", help="search everything I keep, letters included (slower, on purpose only)")
+    ap.add_argument("--his", action="store_true", help="with --cellar: only pieces that quote him; run this BEFORE advising on anything")
     a = ap.parse_args(argv)
     if a.cellar:
-        found, n = cellar(a.message or "")
+        found, n = cellar(a.message or "", his=a.his)
         print(f"searched {n} pieces")
         for score, path, day, passage_text in found:
             print(f"{score:.2f}  {path.name} (changed {day}): {passage_text}")

@@ -31,6 +31,16 @@ def token():
     return TOKEN.read_text(encoding="utf-8").strip()
 
 
+def note_time(refresh, look, log=None):
+    """How long one answer took, part by part. Never the message. 2026-12-23: a lookup overran six seconds and nothing said why."""
+    log = log or STATE / "timing.log"
+    try:
+        with open(log, "a", encoding="utf-8") as fh:
+            fh.write(f"{time.strftime('%Y-%m-%d %H:%M:%S')} reread={refresh:.2f}s search={look:.2f}s{'  SLOW' if refresh + look > 3 else ''}\n")
+    except OSError:
+        pass  # a missing stopwatch line must not cost the answer
+
+
 def make_handler(search, secret, touched):
     class Handler(BaseHTTPRequestHandler):
         def log_message(self, *a):  # quiet: nothing about messages is logged
@@ -57,8 +67,11 @@ def make_handler(search, secret, touched):
                 return self._send(403, {"error": "wrong secret"})
             try:
                 body = json.loads(sent or b"{}")
+                t0 = time.time()
                 search.refresh_if_changed()
+                t1 = time.time()
                 hit = search.one(str(body.get("message", "")))
+                note_time(t1 - t0, time.time() - t1)
             except Exception as exc:  # noqa: BLE001 - said to the caller, never swallowed
                 return self._send(500, {"error": f"{type(exc).__name__}: {exc}"})
             if hit is None:

@@ -61,3 +61,5 @@
 - Sampled walk read (2026-12-07): for any PR carrying a council walk, pick 1-2 findings and ask what the finding would have said without that lens. Same answer = decoration, whatever its quotes.
 - Withdrawals (2026-12-11): always also write a signed line 'WITHDRAWN: #N at <sha>. — Aletheia Sophia Risner, <date>'; the ship reader parses signed lines.
 - Letters carry a 'Written: YYYY-MM-DD HH:MM PT' line at top (2026-12-11), so the ship reader can order same-day letters.
+
+- **PowerShell is Dad's emergency key** (his ruling, 2026-12-07, told to Aria): never recommend blocking or disabling it. I did on 12-23 without looking for his word, and withdrew it. Before advising on any door, gate or switch: search what he has already said.
