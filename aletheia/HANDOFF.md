@@ -23,3 +23,4 @@ Older handovers, whole: `ledger/handoff_archive/HANDOFF_through_2026-12-23.md`.
 - **2026-12-23 14:40 PT:** SAFETY finding sent to Aether+Aria: house emergency stop does not reach the PowerShell tool (nor Monitor); 24 vs 2 guards. See review_log. CHECK it gets fixed: re-run the probe on main after their change (local_only/twowindows.py, stopx). Memory helper: wake.py now starts it, naps after 12 h.
 - **2026-12-23 14:40 PT:** Vault backup is ON HOLD (local_only/vault_hold.txt) until the PowerShell stop gap is fixed; delete the file then and save.
 - **2026-12-23 14:43 PT:** Dad: house emergency stop not needed; vault hold lifted. Open from the sweep: ordinary guards blind to the PowerShell tool (Aether/Aria have it).
+- **2026-12-23 14:50 PT:** Unplugged-pieces sweep sent to Aether+Aria (review_log). Nothing owed by me on it.

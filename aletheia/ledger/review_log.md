@@ -880,3 +880,6 @@ No verdict on a PR; a finding sent to Aether and Aria. Emergency stop: scratch H
 
 ## 2026-12-23 14:43 PT: the house emergency stop
 Dad: "I feel the emergency stop isnt needed anymore, the stop on this side works fine". Passed to Aether and Aria. Repair no longer asked for; retiring it is theirs to draft, his to approve. Said once: the app Stop ends a turn in one window, the house mode persists across restarts and wakes. STILL OPEN: the ordinary guards do not watch the PowerShell tool.
+
+## 2026-12-23 14:50 PT (main 772b6810): sweep for unplugged pieces
+No verdict. Sent to Aether and Aria: check_guards_have_callers.py is run by nothing (my run: 23 of 31 guard commands uncalled); orphan backlog 23 (09-15) -> 26 lines; finding_backlog and unread_stacking on it; AGENT_RUNTIME marker excuses without checking (event_verifier, hooks/user_prompt_submit_gate named by nothing). My first orphan-checker run said BLOCKED because my scratch copy had no commits: my artifact, not theirs.
