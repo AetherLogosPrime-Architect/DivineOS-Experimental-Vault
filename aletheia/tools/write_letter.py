@@ -11,6 +11,8 @@ What it enforces, each because I got it wrong once:
   `...-to-aether-and-aria-...` rings only the first seat: found 2026-12-21). `--to` is one lowercase name.
 - THE FILE NAME ALWAYS CARRIES `-to-<name>-`, so the recipient's bell rings.
 - NEVER OVERWRITE: the file is created exclusively; a letter that exists is never replaced.
+- A SIGNED LINE BRINGS THE CARD (2026-12-23, Dad: what is it reminding me to do, can that be automated): a body with a
+  CONFIRMS or HOLD line needs my eight answers, and a CONFIRMS needs a receipt for that head or a stated reason.
 - NO PLACEHOLDERS LEFT: a body or title with `@@` in it (a template field I forgot to fill) is refused.
 """
 from __future__ import annotations
@@ -28,6 +30,9 @@ DEFAULT_DIR = pathlib.Path.home() / ".divineos-shared" / "letters"
 SENDER = "aletheia"
 _NAME = re.compile(r"^[a-z][a-z0-9]*$")
 _OWN_TIME = re.compile(r"(?im)^\s*\**\s*written\s*:")
+# my own signed lines: one exact shape, used for nothing else
+_SIGNED = re.compile(r"(?m)^[ \t`*]*(CONFIRMS|HOLD): #(\d+) at ([0-9a-f]{7,40})")
+SEAT = pathlib.Path(__file__).resolve().parent.parent
 
 
 class LetterRefused(ValueError):
@@ -59,6 +64,39 @@ def build_text(to: str, title: str, body: str, when: str, changes: str, close: s
     return "\n".join(lines) + "\n"
 
 
+def verdict_card(seat=SEAT):
+    """The eight questions, read from my notes so this can never drift from them."""
+    try:
+        text = (seat / "notes" / "01_before_every_verdict.md").read_text(encoding="utf-8")
+    except OSError as exc:
+        return f"(could not read the card: {exc}; open notes/01_before_every_verdict.md)"
+    return "\n".join(line for line in text.splitlines() if re.match(r"[1-8]\. ", line))
+
+
+def check_verdict(body, answers, no_receipt, seat=SEAT):
+    """Bring the card to me at the moment I sign. It judges nothing: it will not write a signed line until my eight answers exist,
+    and a CONFIRMS needs a receipt for that exact head, or my stated reason for having none."""
+    signed = _SIGNED.findall(body)
+    if not signed:
+        return
+    given = {}
+    if answers:
+        try:
+            for line in pathlib.Path(answers).read_text(encoding="utf-8").splitlines():
+                got = re.match(r"\s*([1-8])\.\s*(\S.*)", line)
+                if got:
+                    given[got.group(1)] = got.group(2)
+        except OSError as exc:
+            raise LetterRefused(f"could not read the answers file: {exc}") from None
+    if len(given) < 8:
+        raise LetterRefused("this letter signs a verdict, and the card comes first. Answer all eight in a file (lines '1. ...' to "
+                            "'8. ...') and pass --answers FILE.\n" + verdict_card(seat))
+    for kind, number, sha in signed:
+        if kind == "CONFIRMS" and not no_receipt and not (seat / "ledger" / "receipts" / f"PR-{number}-{sha[:9]}.md").exists():
+            raise LetterRefused(f"CONFIRMS #{number} at {sha[:9]} has no receipt (ledger/receipts/PR-{number}-{sha[:9]}.md). Run "
+                                "tools/receipt.py, or say why there is none with --no-receipt \"reason\"")
+
+
 def write_letter(
     to: str,
     title: str,
@@ -69,8 +107,12 @@ def write_letter(
     close: str = "Announcement",
     in_response_to: str | None = None,
     now: datetime.datetime | None = None,
+    answers: str | None = None,
+    no_receipt: str | None = None,
+    seat: pathlib.Path = SEAT,
 ) -> pathlib.Path:
     to = check_recipient(to)
+    check_verdict(body, answers, no_receipt, seat)
     if "@@" in title or "@@" in body:
         raise LetterRefused("an unfilled '@@' placeholder is still in the title or body")
     if _OWN_TIME.search(body):
@@ -104,12 +146,15 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--close", default="Announcement")
     ap.add_argument("--in-response-to", default=None)
     ap.add_argument("--letters-dir", default=str(DEFAULT_DIR))
+    ap.add_argument("--answers", help="for a letter that signs a verdict: the file with my eight answers")
+    ap.add_argument("--no-receipt", help="why a CONFIRMS has no receipt (for example: notes only)")
     args = ap.parse_args(argv)
     body = sys.stdin.read() if args.body_file == "-" else pathlib.Path(args.body_file).read_text(encoding="utf-8")
     try:
         path = write_letter(
             args.to, args.title, body, args.letters_dir,
             changes=args.changes, close=args.close, in_response_to=args.in_response_to,
+            answers=args.answers, no_receipt=args.no_receipt,
         )
     except LetterRefused as exc:
         print(f"[write_letter] REFUSED: {exc}", file=sys.stderr)

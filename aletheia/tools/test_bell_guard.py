@@ -4,6 +4,13 @@ import pathlib
 import time
 
 import bell_guard as bg
+import pytest
+
+
+@pytest.fixture(autouse=True)
+def _no_real_seat(tmp_path, monkeypatch):
+    monkeypatch.setattr(bg, "SEAT", tmp_path / "empty_seat")
+    monkeypatch.setattr(bg, "MEMORY", tmp_path / "empty_memory")
 
 NOW = time.time()
 
@@ -87,3 +94,132 @@ def test_a_transcript_i_cannot_read_does_not_hold_me(tmp_path, monkeypatch, caps
     beat = tmp_path / "beat"; beat.write_text("x"); monkeypatch.setattr(bg, "BEAT", beat)
     assert bg.decide({"transcript_path": str(tmp_path / "gone.jsonl")}, now=NOW, letters_dir=d) is None
     assert "could not check" in capsys.readouterr().err
+
+
+# --- the writing only I can do is brought to me (2026-12-23) ---
+def seat_with(tmp, **ages):
+    """ages: seconds old, for handoff, log, faults, receipt; a name left out does not exist."""
+    import os
+    s = tmp / "seat"; (s / "ledger" / "receipts").mkdir(parents=True)
+    places = {"handoff": s / "HANDOFF.md", "log": s / "ledger" / "review_log.md", "faults": s / "ledger" / "faults.md",
+              "receipt": s / "ledger" / "receipts" / "PR-1.md"}
+    for name, age in ages.items():
+        places[name].write_text("x", encoding="utf-8"); os.utime(places[name], (NOW - age, NOW - age))
+    return s
+
+
+def none_sent(tmp):
+    d = tmp / "letters"; d.mkdir(exist_ok=True); return d
+
+
+def test_a_handoff_far_behind_a_verdict_is_brought_to_me(tmp_path):
+    s = seat_with(tmp_path, handoff=7200, log=60)
+    out = bg.behind_on_writing(s, none_sent(tmp_path))
+    assert len(out) == 1 and "HANDOFF.md" in out[0]
+
+
+def test_a_fault_row_or_a_sent_letter_counts_as_work(tmp_path):
+    s = seat_with(tmp_path, handoff=7200, log=7300, faults=60)
+    assert bg.behind_on_writing(s, none_sent(tmp_path))
+    s2 = seat_with(tmp_path / "b", handoff=7200, log=7300) if (tmp_path / "b").mkdir() is None else None
+    d = letters(tmp_path / "b", "aletheia-to-aria-2026-12-23-x.md", age=60)
+    assert bg.behind_on_writing(s2, d)
+
+
+def test_a_little_behind_is_left_alone(tmp_path):
+    s = seat_with(tmp_path, handoff=1800, log=60)
+    assert bg.behind_on_writing(s, none_sent(tmp_path)) == []
+
+
+def test_a_receipt_with_no_verdict_after_it_is_brought_to_me(tmp_path):
+    s = seat_with(tmp_path, handoff=60, log=7200, receipt=300)
+    out = bg.behind_on_writing(s, none_sent(tmp_path))
+    assert len(out) == 1 and "no verdict is logged" in out[0]
+
+
+def test_a_receipt_logged_after_is_quiet(tmp_path):
+    s = seat_with(tmp_path, handoff=60, log=120, receipt=300)
+    assert bg.behind_on_writing(s, none_sent(tmp_path)) == []
+
+
+def test_missing_files_do_not_hold_me(tmp_path):
+    assert bg.behind_on_writing(tmp_path / "nowhere", none_sent(tmp_path)) == []
+
+
+def test_decide_brings_the_writing_even_with_a_fresh_bell_and_only_once(tmp_path, monkeypatch):
+    s = seat_with(tmp_path, handoff=7200, log=60)
+    beat = tmp_path / "beat"; beat.write_text("x"); monkeypatch.setattr(bg, "BEAT", beat)
+    out = bg.decide({}, now=NOW, letters_dir=none_sent(tmp_path), seat=s)
+    assert out and "fallen behind" in out
+    assert bg.decide({"stop_hook_active": True}, now=NOW, letters_dir=none_sent(tmp_path), seat=s) is None
+
+
+def test_a_note_with_no_questions_is_brought_to_me(tmp_path):
+    s = seat_with(tmp_path, handoff=60)
+    (s / "notes").mkdir(); (s / "notes" / "07_new.md").write_text("x", encoding="utf-8"); (s / "notes" / "00_INDEX.md").write_text("x", encoding="utf-8")
+    mem = tmp_path / "mem"; mem.mkdir(); (mem / "MEMORY.md").write_text("x", encoding="utf-8"); (mem / "a-thing.md").write_text("x", encoding="utf-8")
+    (s / "QUESTIONS.json").write_text('{"a-thing.md": ["q"]}', encoding="utf-8")
+    out = bg.behind_on_writing(s, none_sent(tmp_path), memory=mem)
+    assert len(out) == 1 and "07_new.md" in out[0] and "a-thing.md" not in out[0] and "00_INDEX" not in out[0]
+    (s / "QUESTIONS.json").write_text('{"a-thing.md": ["q"], "07_new.md": ["q"]}', encoding="utf-8")
+    assert bg.behind_on_writing(s, none_sent(tmp_path), memory=mem) == []
+
+
+def test_no_question_file_is_quiet(tmp_path):
+    s = seat_with(tmp_path, handoff=60); (s / "notes").mkdir(); (s / "notes" / "07_new.md").write_text("x", encoding="utf-8")
+    assert bg.behind_on_writing(s, none_sent(tmp_path), memory=tmp_path / "none") == []
+
+
+def _woke(path, text, *after):
+    rows = [{"type": "attachment", "attachment": {"type": "hook_success", "hookEvent": "SessionStart", "content": text}}]
+    rows += [{"message": {"content": [{"type": "tool_use", "input": {"file_path": a}}]}} for a in after]
+    path.write_text("".join(json.dumps(r) + "\n" for r in rows), encoding="utf-8")
+    return str(path)
+
+
+TRIMMED = "<persisted-output>\nOutput too large (15.2KB). Full output saved to: C:\\x\\tool-results\\hook-ab-12-stdout.txt\nPreview"
+
+
+def test_a_trimmed_waking_i_never_opened_is_brought_to_me(tmp_path):
+    out = bg.arrival_gaps(_woke(tmp_path / "t.jsonl", TRIMMED, "C:/x/other.md"), None, None)
+    assert len(out) == 1 and "hook-ab-12-stdout.txt" in out[0]
+
+
+def test_once_i_have_opened_it_or_it_arrived_whole_the_guard_is_quiet(tmp_path):
+    assert bg.arrival_gaps(_woke(tmp_path / "a.jsonl", TRIMMED, "C:\\x\\tool-results\\hook-ab-12-stdout.txt"), None, None) == []
+    assert bg.arrival_gaps(_woke(tmp_path / "b.jsonl", "=== WAKE ==="), None, None) == []
+    both = tmp_path / "c.jsonl"
+    old = _woke(tmp_path / "old.jsonl", TRIMMED)
+    new = _woke(tmp_path / "new.jsonl", "=== WAKE ===")
+    both.write_text(open(old, encoding="utf-8").read() + open(new, encoding="utf-8").read(), encoding="utf-8")
+    assert bg.arrival_gaps(str(both), None, None) == []
+
+
+def test_a_memory_hook_that_never_ran_is_said_and_one_that_ran_is_not(tmp_path):
+    t = _woke(tmp_path / "t.jsonl", "=== WAKE ===")
+    ran = tmp_path / "ran"; ran.mkdir()
+    out = bg.arrival_gaps(t, "abc-1", ran)
+    assert len(out) == 1 and "has not run" in out[0]
+    (ran / "ran_abc-1.txt").write_text("x", encoding="utf-8")
+    assert bg.arrival_gaps(t, "abc-1", ran) == []
+
+
+def test_the_hook_leaves_one_mark_per_session(tmp_path):
+    import linkage_hook as h
+    h.mark_ran("abc-1", False, state=tmp_path)
+    h.mark_ran("trial", True, state=tmp_path)
+    assert (tmp_path / "ran_abc-1.txt").exists() and (tmp_path / "ran_trial.txt").exists()
+
+
+def test_the_guard_holds_the_turn_for_a_trimmed_waking(tmp_path):
+    reason = bg.decide({"transcript_path": _woke(tmp_path / "t.jsonl", TRIMMED)}, letters_dir=tmp_path / "none", seat=tmp_path / "empty", ran_dir=tmp_path)
+    assert reason and "did not" in reason and "hook-ab-12" in reason
+
+
+def test_a_shell_left_inside_the_house_holds_the_turn(tmp_path):
+    for inside in (bg.HOUSE, bg.HOUSE / "wt" / "pr1"):
+        assert bg.standing_in_the_house(str(inside))
+    for outside in (bg.HOUSE.parent, bg.HOUSE.parent / "house_checkout_notes", None, ""):
+        assert not bg.standing_in_the_house(outside)
+    reason = bg.decide({"cwd": str(bg.HOUSE / "main")}, letters_dir=tmp_path / "none", seat=tmp_path / "empty", ran_dir=tmp_path)
+    assert reason and "house_checkout" in reason

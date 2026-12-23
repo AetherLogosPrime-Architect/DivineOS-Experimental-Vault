@@ -1,0 +1,83 @@
+{
+ "tree": "C:/Users/aethe/Documents/Aletheia/aletheia_seat",
+ "env": {},
+ "require": [
+  "tools/test_bell_guard.py"
+ ],
+ "timeout": 300,
+ "cmd": [
+  "C:/Users/aethe/Documents/Aletheia/house_checkout/venv/Scripts/python.exe",
+  "-X",
+  "utf8",
+  "-B",
+  "-m",
+  "pytest",
+  "tools/test_bell_guard.py",
+  "-q",
+  "-p",
+  "no:cacheprovider",
+  "-x"
+ ],
+ "mutants": [
+  {
+   "name": "A1 a trimmed waking is not noticed",
+   "edits": [
+    {
+     "file": "tools/bell_guard.py",
+     "old": "\"Output too large\" in content else None",
+     "new": "\"NEVER\" in content else None"
+    }
+   ]
+  },
+  {
+   "name": "A2 opened or not, it nags",
+   "edits": [
+    {
+     "file": "tools/bell_guard.py",
+     "old": "        if not opened:\n            out.append(\"your waking",
+     "new": "        if True:\n            out.append(\"your waking"
+    }
+   ]
+  },
+  {
+   "name": "A3 a later whole waking does not clear the old one",
+   "edits": [
+    {
+     "file": "tools/bell_guard.py",
+     "old": "            cut = None          # a later",
+     "new": "            pass          # a later"
+    }
+   ]
+  },
+  {
+   "name": "A4 a silent memory hook is not noticed",
+   "edits": [
+    {
+     "file": "tools/bell_guard.py",
+     "old": "        if not (pathlib.Path(ran_dir) / f\"ran_{safe}.txt\").exists():",
+     "new": "        if False:"
+    }
+   ]
+  },
+  {
+   "name": "A5 the hook leaves one shared mark",
+   "edits": [
+    {
+     "file": "tools/linkage_hook.py",
+     "old": "(state / f\"ran_{safe}.txt\")",
+     "new": "(state / \"last_run.txt\")"
+    }
+   ]
+  },
+  {
+   "name": "A6 the guard never asks about arrival",
+   "edits": [
+    {
+     "file": "tools/bell_guard.py",
+     "old": "        if gaps:\n            return \"Something meant",
+     "new": "        if False:\n            return \"Something meant"
+    }
+   ]
+  }
+ ]
+}

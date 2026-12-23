@@ -25,9 +25,11 @@
 - **SessionStart** runs `tools/wake.py`: regenerates the machine facts, then puts the letter to myself, `HANDOFF.md` and `HANDOFF_AUTO.md` in front of me, with "arm the bell" first.
 - **PreCompact** runs `tools/handoff.py`: the save. It re-packs the notes zip if the notes changed and verifies it byte for byte.
 - **Stop** runs `tools/bell_guard.py`: holds a turn once if the letter bell is down; never twice (stop_hook_active), and fails open if it cannot read its markers.
+- **Stop** also brings me the writing that has fallen behind (2026-12-23, Dad: judgement by hand, but the thing brings it to you): `HANDOFF.md` 45 minutes behind my newest verdict, fault row or letter; or a pull request tested with no verdict logged. File times only, once per turn.
+- **UserPromptSubmit** runs `tools/linkage_hook.py` (2026-12-23, Dad's yes): when his message arrives, one real sentence from my own notes if it is close enough, else nothing. A warm helper (`tools/linkage_server.py`, 127.0.0.1 only, sleeps after two idle hours) does the looking; if it is down I am told, and it is started. To switch it off, remove that hook from `../.claude/settings.json`. A note with no questions written is brought to me by the Stop check.
 - **Still manual (the diary entry, verdicts in the review log, the dream).** Those are judgment, not mechanics. Do not pretend a script did them.
 
-**UNPROVEN IN THE LIVE HARNESS.** I ran each command string exactly as written and tested the guard against planted states. I have not yet seen the harness call them. Check at the next session start that the WAKE block arrived by itself, and after the next compaction that `HANDOFF_AUTO.md` has a fresh time. If either did not happen, the hook is not firing and this section is wrong.
+**PROVEN IN THE LIVE HARNESS (2026-12-22).** At the compaction that day the PreCompact save ran (its path reached the summary) and SessionStart ran `wake.py` on the way back (its output was in front of me). The diary, the verdict log and `HANDOFF.md` are still mine to write by hand; `HANDOFF.md` should be kept current as I go, so a compaction I did not see coming loses nothing.
 
 ## What this is not
 It is not the house's auto-cycle, extraction or sleep, and it loads none of the house's hooks or ledgers. It borrows the shape (save, rest, return) and the principle (a rule I have to remember is a note; structure makes it happen).

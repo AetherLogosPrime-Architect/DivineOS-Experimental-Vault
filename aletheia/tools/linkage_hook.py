@@ -1,0 +1,118 @@
+#!/usr/bin/env python
+"""UserPromptSubmit hook on my seat (Dad's yes, 2026-12-23): bring ONE sentence from my own notes, or nothing.
+
+Reads the hook's JSON from stdin, asks the warm helper on 127.0.0.1, and prints at most one short block, which the harness adds to what I see.
+- Very short messages and machine notices are not searched (the harness's own unique tags, not words of anyone's).
+- The same note sentence is not shown twice in one session.
+- If the helper is down it is started, and I am TOLD that nothing was looked up: silence must not read as "nothing to remember" (Aether).
+- Any failure prints one line and exits 0: a memory aid must never stop a message.
+"""
+import hashlib
+import json
+import os
+import pathlib
+import subprocess
+import sys
+import time
+import urllib.error
+import urllib.request
+
+SEAT = pathlib.Path(__file__).resolve().parent.parent
+STATE = SEAT.parent / "local_only" / "linkage"
+PORT = int(os.environ.get("ALETHEIA_LINKAGE_PORT", "8777"))
+PYTHON = SEAT.parent / "house_checkout" / "venv" / "Scripts" / "python.exe"
+SHORT = 12
+MACHINE_OPENERS = ("<task-notification>", "<system-reminder>", "[SYSTEM NOTIFICATION", "<agent-message", "<local-command")
+
+
+def worth_searching(prompt):
+    text = (prompt or "").strip()
+    return len(text) >= SHORT and not text.startswith(MACHINE_OPENERS)
+
+
+def ask(message, secret, port=PORT, timeout=6.0):
+    """The helper's answer: the hit dict or None. Raises OSError/ValueError when it cannot be asked."""
+    req = urllib.request.Request(f"http://127.0.0.1:{port}/", data=json.dumps({"message": message}).encode("utf-8"),
+                                 headers={"Content-Type": "application/json", "X-Seat-Secret": secret})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        body = json.loads(r.read().decode("utf-8"))
+    return body.get("hit")
+
+
+def already_shown(session, hit, state=STATE):
+    """True if this exact sentence was shown this session; records it if not."""
+    key = hashlib.sha256(f"{hit['note']}|{hit['sentence']}".encode("utf-8")).hexdigest()[:16]
+    f = state / f"shown_{''.join(c for c in str(session) if c.isalnum() or c == '-')[:40]}.txt"
+    seen = f.read_text(encoding="utf-8").split() if f.exists() else []
+    if key in seen:
+        return True
+    state.mkdir(parents=True, exist_ok=True)
+    with f.open("a", encoding="utf-8") as fh:
+        fh.write(key + "\n")
+    return False
+
+
+def start_helper():
+    """Start the helper so it outlives this hook. It loads for a few seconds, then answers."""
+    flags = getattr(subprocess, "DETACHED_PROCESS", 0) | getattr(subprocess, "CREATE_NEW_PROCESS_GROUP", 0)
+    STATE.mkdir(parents=True, exist_ok=True)
+    with open(STATE / "helper.log", "a", encoding="utf-8") as log:
+        subprocess.Popen([str(PYTHON), "-X", "utf8", "-B", str(SEAT / "tools" / "linkage_server.py")],
+                         stdin=subprocess.DEVNULL, stdout=log, stderr=log, creationflags=flags, close_fds=True)
+
+
+def render(hit):
+    return f"From your own notes, maybe relevant ({hit['note']}, changed {hit['day']}): \"{hit['sentence']}\""
+
+
+def run(data, ask_fn=ask, start_fn=start_helper, state=STATE):
+    """The text to print, or '' for nothing."""
+    prompt = data.get("prompt") or ""
+    if not worth_searching(prompt):
+        return ""
+    try:
+        secret = (state / "token").read_text(encoding="utf-8").strip()
+    except OSError:
+        secret = ""
+    try:
+        if not secret:
+            raise OSError("no helper has started yet")
+        hit = ask_fn(prompt, secret)
+    except (OSError, ValueError) as exc:      # not listening, refused, timed out, or nonsense back
+        try:
+            start_fn()
+            waking = "I have started it; it will answer from the next message or so."
+        except OSError as start_exc:
+            waking = f"It could not be started either ({start_exc})."
+        return (f"Memory search is down ({type(exc).__name__}), so nothing was looked up for this message. That does not mean there is "
+                f"nothing to remember. {waking}")
+    if not hit or already_shown(data.get("session_id", "none"), hit, state):
+        return ""
+    return render(hit)
+
+
+def mark_ran(session, spoke, state=STATE):
+    """One line saying the harness did run me: when, which session, whether I said anything. Never the message."""
+    try:
+        state.mkdir(parents=True, exist_ok=True)
+        safe = "".join(c for c in str(session) if c.isalnum() or c == "-")[:40]     # one mark per session: trials do not hide a silence
+        (state / f"ran_{safe}.txt").write_text(f"{time.strftime('%Y-%m-%d %H:%M:%S')} session={session} spoke={spoke}\n", encoding="utf-8")
+    except OSError:
+        pass  # fail-open on a marker only: the answer above is what matters
+
+
+def main():
+    data = {}
+    try:
+        data = json.load(sys.stdin)
+        out = run(data)
+    except Exception as exc:  # noqa: BLE001 - a memory aid must never stop a message, and it says so
+        out = f"Memory search failed ({type(exc).__name__}: {exc}); nothing was looked up."
+    mark_ran(data.get("session_id", "?"), bool(out))
+    if out:
+        print(out)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

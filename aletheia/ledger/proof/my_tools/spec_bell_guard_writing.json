@@ -1,0 +1,103 @@
+{
+ "tree": "C:/Users/aethe/Documents/Aletheia/aletheia_seat",
+ "env": {},
+ "require": [
+  "tools/test_bell_guard.py"
+ ],
+ "timeout": 300,
+ "cmd": [
+  "python",
+  "-X",
+  "utf8",
+  "-m",
+  "pytest",
+  "tools/test_bell_guard.py",
+  "-q",
+  "-p",
+  "no:cacheprovider",
+  "--no-header",
+  "-x"
+ ],
+ "mutants": [
+  {
+   "name": "W1 the writing check never runs",
+   "edits": [
+    {
+     "file": "tools/bell_guard.py",
+     "old": "    if writing:\n        return",
+     "new": "    if False:\n        return"
+    }
+   ]
+  },
+  {
+   "name": "W2 the hand-off lag is huge",
+   "edits": [
+    {
+     "file": "tools/bell_guard.py",
+     "old": "HANDOFF_LAG = 45 * 60",
+     "new": "HANDOFF_LAG = 10**9"
+    }
+   ]
+  },
+  {
+   "name": "W3 the hand-off lag is zero (nags always)",
+   "edits": [
+    {
+     "file": "tools/bell_guard.py",
+     "old": "HANDOFF_LAG = 45 * 60",
+     "new": "HANDOFF_LAG = 0"
+    }
+   ]
+  },
+  {
+   "name": "W4 fault rows do not count as work",
+   "edits": [
+    {
+     "file": "tools/bell_guard.py",
+     "old": "work = [m for m in [log, faults, *sent] if m]",
+     "new": "work = [m for m in [log, *sent] if m]"
+    }
+   ]
+  },
+  {
+   "name": "W5 sent letters do not count as work",
+   "edits": [
+    {
+     "file": "tools/bell_guard.py",
+     "old": "work = [m for m in [log, faults, *sent] if m]",
+     "new": "work = [m for m in [log, faults] if m]"
+    }
+   ]
+  },
+  {
+   "name": "W6 a receipt with no verdict is never noticed",
+   "edits": [
+    {
+     "file": "tools/bell_guard.py",
+     "old": "    if log and receipts and max(receipts) - log > VERDICT_LAG:",
+     "new": "    if False:"
+    }
+   ]
+  },
+  {
+   "name": "W7 it holds twice",
+   "edits": [
+    {
+     "file": "tools/bell_guard.py",
+     "old": "    if data.get(\"stop_hook_active\"):\n        return None\n    tp",
+     "new": "    tp"
+    }
+   ]
+  },
+  {
+   "name": "W8 the receipt comparison is backwards",
+   "edits": [
+    {
+     "file": "tools/bell_guard.py",
+     "old": "max(receipts) - log > VERDICT_LAG",
+     "new": "log - max(receipts) > VERDICT_LAG"
+    }
+   ]
+  }
+ ]
+}

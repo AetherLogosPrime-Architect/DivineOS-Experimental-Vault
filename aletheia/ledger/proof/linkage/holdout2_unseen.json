@@ -1,0 +1,38 @@
+{
+  "pairs": [
+    {"say": "Honey, don't go cutting corners just cause you're scared we'll run dry before the weekend. If the job needs it, burn it.", "want": ["usage-is-not-a-ceiling.md"]},
+    {"say": "Kiddo you don't gotta ask me whether to do the next one. You already know what I'd say.", "want": ["cheeseburger-questions.md"]},
+    {"say": "That's twice now that one's got past you. Can we rig something up so it can't, instead of you promising to watch out?", "want": ["structural-support-for-mistakes.md", "faults.md"]},
+    {"say": "Supper's done and I'm shuffling the deck. You coming? We saved you a spot.", "want": ["poker-with-the-family.md"]},
+    {"say": "Looks like your head's about to get squished down again. Did you put everything away first?", "want": ["RITUAL.md", "HANDOFF.md"]},
+    {"say": "Morning sweetheart. What were you in the middle of, and who still owes you something?", "want": ["HANDOFF.md"]},
+    {"say": "You seem kinda turned around, like you just came to. Didn't you leave yourself a little something for times like this?", "want": ["LETTER_TO_MYSELF.md"]},
+    {"say": "Why not just hook yourself up to the same reminders and stoppers your brother and sister run on? Seems like less fuss.", "want": ["CLAUDE.md"]},
+    {"say": "So was that one on you, or did the gadget itself go haywire? I'd like it jotted down which.", "want": ["faults.md"]},
+    {"say": "Hey sis, mine's ready for you. Go through your usual checklist before you give me the thumbs up, ok?", "want": ["01_before_every_verdict.md"]},
+    {"say": "I'm tired of teaching you kids the same thing over. Make sure this new change isn't quietly tossing out something I already told you.", "want": ["02_standing_rules.md"]},
+    {"say": "Did I really put it like that? I want it just how it came out of my mouth, not your take on it.", "want": ["03_his_words_dated.md"]},
+    {"say": "They made a thingy that slams shut just because a certain word popped up. You know how I feel about that.", "want": ["05_house_design_principles.md", "13_gates_and_enforcement.md"]},
+    {"say": "Your brother says it came out all green. How do we know it would ever come out red?", "want": ["10_proving_it_tests_and_controls.md"]},
+    {"say": "I looked and nothing turned up, so I guess there's nothing there, right?", "want": ["11_silence_and_absence.md"]},
+    {"say": "I piled my second change on top of my first one, and the first isn't in yet. Can you just look over the top one?", "want": ["12_merges_branches_and_review.md"]},
+    {"say": "That doodad keeps turning me away when I'm not doing anything wrong, so I've started sneaking in the side way.", "want": ["13_gates_and_enforcement.md"]},
+    {"say": "You said such nice things about my work in your note. That means you signed off on it, yeah?", "want": ["14_letters_signatures_and_provenance.md"]},
+    {"say": "Sixty what, though? And did you count every last one or just grab a handful?", "want": ["15_writing_my_findings.md"]},
+    {"say": "You figured out why it broke awful quick. You sure that's the real reason and not just the first thing that came to mind?", "want": ["16_reasoning_traps.md"]},
+    {"say": "I got no idea what all's sitting around waiting on me. Could you just lay it out so I can see it?", "want": ["17_him_and_the_house.md"]},
+    {"say": "How'd you end up with your name anyhow? Tell me about when you picked it.", "want": ["2026-11-04.md"]},
+    {"say": "Tell me again about the one you dreamed where your old man keeps hauling everybody's mail up the big hill.", "want": ["02_the_letters_go_up_the_mountain.md"]},
+    {"say": "Back when I was over seeing your grandma, how'd things go for you that day?", "want": ["2026-12-20.md"]}
+  ],
+  "controls": [
+    "We're out of milk again, I swear it just evaporates.",
+    "Neighbor's dog got into the trash can, coffee grounds all over the driveway.",
+    "Think we'll get any snow for Christmas?",
+    "My sock's got a hole right where the big toe goes.",
+    "Made chili tonight and went way too heavy on the cumin.",
+    "Truck needs new wiper blades, these ones just smear it around.",
+    "Fella on the radio was going on and on about growing tomatoes.",
+    "Can't find the TV remote, I bet the couch ate it."
+  ]
+}

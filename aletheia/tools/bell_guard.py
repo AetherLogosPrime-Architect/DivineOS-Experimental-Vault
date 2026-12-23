@@ -8,6 +8,11 @@ Run by a Stop hook (wired 2026-12-19 with Dad's yes, in ../../.claude/settings.j
   - otherwise                            -> hold once, saying exactly how to re-arm
 Could-not-look fails OPEN and says so, because a guard that traps me is worse than a missing bell.
 
+THIRD CHECK (2026-12-23, Dad: judgement stays by hand, but "it just brings it to you to do", no remembering): the writing
+that only I can do is brought to me when the files show it has fallen behind. Facts, never words: (a) HANDOFF.md is more
+than 45 minutes older than my newest verdict log, fault row or sent letter; (b) a receipt is more than 30 minutes newer
+than the verdict log (I tested a pull request and wrote no verdict). Modification times only.
+
 SECOND CHECK (2026-12-22, Dad: "idk if your bell is working... you need enforcement for it"): a bell can ring and the
 ring never reach me (a detached copy started with `&` rang into /dev/null and marked the letter announced, so a fresh
 heartbeat hid it for an hour). So, bell or no bell, a letter addressed to me, written in the last 36 hours, whose exact
@@ -21,6 +26,7 @@ to 150 seconds. That is acceptable for a reminder and unacceptable for a defence
 """
 import json
 import pathlib
+import re
 import sys
 import time
 
@@ -29,6 +35,9 @@ WINDOW = 36 * 3600
 SHARED = pathlib.Path.home() / ".divineos-shared"
 BEAT = SHARED / ".aletheia_doorbell_alive"
 RANG = SHARED / ".aletheia_doorbell_rang"
+
+
+RAN = pathlib.Path(__file__).resolve().parent.parent.parent / "local_only" / "linkage"
 
 
 def unopened_letters(letters_dir, transcript_path, now, window=WINDOW):
@@ -64,10 +73,116 @@ def unopened_letters(letters_dir, transcript_path, now, window=WINDOW):
         return None
 
 
-def decide(data, now=None, letters_dir=None):
+HANDOFF_LAG = 45 * 60
+VERDICT_LAG = 30 * 60
+SEAT = pathlib.Path(__file__).resolve().parent.parent
+
+
+def notes_without_questions(seat, memory):
+    """Notes the memory search cannot find yet because no questions were written for them. Names only; [] when I cannot look."""
+    try:
+        known = set(json.loads((seat / "QUESTIONS.json").read_text(encoding="utf-8")))
+        found = [p.name for p in (seat / "notes").glob("[0-9]*.md") if p.name != "00_INDEX.md"]
+        found += [p.name for p in (seat / "notes" / "diary" / "dreams").glob("*.md")]
+        found += [p.name for p in pathlib.Path(memory).glob("*.md") if p.name != "MEMORY.md"]
+    except (OSError, ValueError):
+        return []
+    return sorted(set(found) - known)
+
+
+MEMORY = pathlib.Path.home() / ".claude" / "projects" / "C--Users-aethe-Documents-Aletheia" / "memory"
+
+
+def behind_on_writing(seat=SEAT, letters_dir=None, memory=None):
+    """What my own files say I have not written yet. A list of plain sentences; [] when caught up or when I cannot look."""
+    def mtime(p):
+        try:
+            return p.stat().st_mtime
+        except OSError:
+            return None
+    try:
+        sent = [m for m in (mtime(f) for f in pathlib.Path(letters_dir or SHARED / "letters").glob("aletheia-to-*")) if m]
+        receipts = [m for m in (mtime(f) for f in (seat / "ledger" / "receipts").glob("*.md")) if m]
+    except OSError:
+        return []
+    handoff = mtime(seat / "HANDOFF.md")
+    log = mtime(seat / "ledger" / "review_log.md")
+    faults = mtime(seat / "ledger" / "faults.md")
+    out = []
+    work = [m for m in [log, faults, *sent] if m]
+    if handoff and work and max(work) - handoff > HANDOFF_LAG:
+        out.append("HANDOFF.md is %d minutes behind your latest work: add what is open now with tools/append_handoff.py"
+                   % ((max(work) - handoff) / 60))
+    if log and receipts and max(receipts) - log > VERDICT_LAG:
+        out.append("a pull request was tested after your last verdict and no verdict is logged: read the newest file in "
+                   "ledger/receipts and log it in ledger/review_log.md")
+    missing = notes_without_questions(seat, memory or MEMORY)
+    if missing:
+        out.append("no questions written yet for: %s. Add a few everyday questions for each to QUESTIONS.json, so your memory "
+                   "search can find it" % ", ".join(missing[:4]))
+    return out
+
+
+HOUSE = pathlib.Path(__file__).resolve().parent.parent.parent / "house_checkout"
+
+
+def standing_in_the_house(cwd, house=HOUSE):
+    """Where the shell IS, not what any command said (I did this twice: a place can be checked, words cannot)."""
+    if not cwd:
+        return False
+    try:
+        here = pathlib.Path(cwd).resolve()
+    except OSError:
+        return False
+    return here == house or house in here.parents
+
+
+def arrival_gaps(transcript_path, session_id, ran_dir):
+    """Things meant to reach me that did not. BUILT IS NOT RECEIVED: my waking ran every time and arrived as a short preview five
+    times of five (found 2026-12-23). Each check is tied to one exact mark, the harness's own or my own hook's."""
+    out = []
+    try:
+        with open(transcript_path, encoding="utf-8", errors="replace") as fh:
+            lines = fh.readlines()
+    except (OSError, TypeError):
+        return out
+    cut = None
+    for i, line in enumerate(lines):
+        if '"SessionStart' not in line:
+            continue
+        try:
+            a = json.loads(line).get("attachment") or {}
+        except ValueError:
+            continue
+        if a.get("hookEvent") != "SessionStart":
+            continue
+        content = json.dumps(a.get("content") or "")
+        saved = re.search(r"(hook-[0-9a-zA-Z-]+-stdout\.txt)", content) if "Output too large" in content else None
+        if saved:
+            cut = (i, saved.group(1))
+        elif a.get("content"):
+            cut = None          # a later waking arrived whole: the older one no longer matters
+    if cut:
+        i, name = cut
+        opened = any('"tool_use"' in line and name in line for line in lines[i + 1:])
+        if not opened:
+            out.append("your waking was trimmed to a short preview, so most of it never reached you. Read the whole of " + name
+                       + " (in this session's tool-results folder) with the Read tool, then make tools/wake.py's output smaller")
+    if session_id and ran_dir is not None:
+        safe = "".join(c for c in str(session_id) if c.isalnum() or c == "-")[:40]
+        if not (pathlib.Path(ran_dir) / f"ran_{safe}.txt").exists():
+            out.append("your memory hook has not run once in this session, so nothing is being brought to you. Check the "
+                       "UserPromptSubmit entry in .claude/settings.json and run tools/linkage_hook.py by hand")
+    return out
+
+
+def decide(data, now=None, letters_dir=None, seat=None, ran_dir=None):
     now = now or time.time()
     if data.get("stop_hook_active"):
         return None
+    if standing_in_the_house(data.get("cwd")):
+        return ("Your shell is standing inside house_checkout/, where the house's own hooks would govern you. cd back to the "
+                "Aletheia folder now; use git -C or tools/house_git.py to read the house")
     tp = data.get("transcript_path")
     if tp:
         unopened = unopened_letters(letters_dir or (SHARED / "letters"), tp, now)
@@ -78,6 +193,12 @@ def decide(data, now=None, letters_dir=None):
                     + (f" (and {len(unopened) - 3} more)" if len(unopened) > 3 else "")
                     + ". Read it now with the Read tool (the file is in ~/.divineos-shared/letters), then re-arm the bell"
                     " as a BACKGROUND task: bash aletheia_seat/tools/letter_doorbell.sh aletheia")
+        gaps = arrival_gaps(tp, data.get("session_id"), ran_dir if ran_dir is not None else RAN)
+        if gaps:
+            return "Something meant to reach you did not. " + "; ".join(gaps)
+    writing = behind_on_writing(seat or SEAT, letters_dir)
+    if writing:
+        return "Writing that only you can do has fallen behind. " + "; ".join(writing)
     try:
         if BEAT.exists() and now - BEAT.stat().st_mtime < 150:
             return None

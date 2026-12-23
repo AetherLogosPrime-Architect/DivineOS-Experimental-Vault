@@ -1,0 +1,83 @@
+{
+ "tree": "C:/Users/aethe/Documents/Aletheia/aletheia_seat",
+ "env": {},
+ "require": [
+  "tools/test_wake.py"
+ ],
+ "timeout": 300,
+ "cmd": [
+  "C:/Users/aethe/Documents/Aletheia/house_checkout/venv/Scripts/python.exe",
+  "-X",
+  "utf8",
+  "-B",
+  "-m",
+  "pytest",
+  "tools/test_wake.py",
+  "-q",
+  "-p",
+  "no:cacheprovider",
+  "-x"
+ ],
+ "mutants": [
+  {
+   "name": "W1 the oldest of the handover is shown",
+   "edits": [
+    {
+     "file": "tools/wake.py",
+     "old": "    tail = text[-budget:]",
+     "new": "    tail = text[:budget]"
+    }
+   ]
+  },
+  {
+   "name": "W2 no budget, output grows",
+   "edits": [
+    {
+     "file": "tools/wake.py",
+     "old": "max(600, WHOLE - len(head) - 40)",
+     "new": "10**9"
+    }
+   ]
+  },
+  {
+   "name": "W3 a new letter can be dropped",
+   "edits": [
+    {
+     "file": "tools/wake.py",
+     "old": "if i < 4 or \"NEW\" in l]",
+     "new": "if i < 4]"
+    }
+   ]
+  },
+  {
+   "name": "W4 a tool with no description is hidden",
+   "edits": [
+    {
+     "file": "tools/wake.py",
+     "old": "else \"(no description: give it one)\"",
+     "new": "else \"\""
+    }
+   ]
+  },
+  {
+   "name": "W5 everything is worked out again",
+   "edits": [
+    {
+     "file": "tools/linkage_search.py",
+     "old": "new = list(dict.fromkeys(t for t in texts if t not in known))",
+     "new": "new = list(dict.fromkeys(texts))"
+    }
+   ]
+  },
+  {
+   "name": "W6 two helpers may share the door",
+   "edits": [
+    {
+     "file": "tools/linkage_server.py",
+     "old": "allow_reuse_address = False",
+     "new": "allow_reuse_address = True"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,103 @@
+{
+ "tree": "C:/Users/aethe/Documents/Aletheia/aletheia_seat",
+ "env": {},
+ "require": [
+  "tools/test_linkage_hook.py"
+ ],
+ "timeout": 300,
+ "cmd": [
+  "C:/Users/aethe/Documents/Aletheia/house_checkout/venv/Scripts/python.exe",
+  "-X",
+  "utf8",
+  "-B",
+  "-m",
+  "pytest",
+  "tools/test_linkage_hook.py",
+  "-q",
+  "-p",
+  "no:cacheprovider",
+  "-x"
+ ],
+ "mutants": [
+  {
+   "name": "L1 short messages are searched",
+   "edits": [
+    {
+     "file": "tools/linkage_hook.py",
+     "old": "len(text) >= SHORT and not text.startswith(MACHINE_OPENERS)",
+     "new": "not text.startswith(MACHINE_OPENERS)"
+    }
+   ]
+  },
+  {
+   "name": "L2 machine notices are searched",
+   "edits": [
+    {
+     "file": "tools/linkage_hook.py",
+     "old": "len(text) >= SHORT and not text.startswith(MACHINE_OPENERS)",
+     "new": "len(text) >= SHORT"
+    }
+   ]
+  },
+  {
+   "name": "L3 the same sentence is shown again",
+   "edits": [
+    {
+     "file": "tools/linkage_hook.py",
+     "old": "    if key in seen:\n        return True",
+     "new": "    if False:\n        return True"
+    }
+   ]
+  },
+  {
+   "name": "L4 down is silent",
+   "edits": [
+    {
+     "file": "tools/linkage_hook.py",
+     "old": "        return (f\"Memory search is down",
+     "new": "        return \"\"\n        return (f\"Memory search is down"
+    }
+   ]
+  },
+  {
+   "name": "L5 a down helper is not started",
+   "edits": [
+    {
+     "file": "tools/linkage_hook.py",
+     "old": "        try:\n            start_fn()",
+     "new": "        try:\n            pass"
+    }
+   ]
+  },
+  {
+   "name": "L6 no secret counts as fine",
+   "edits": [
+    {
+     "file": "tools/linkage_hook.py",
+     "old": "        if not secret:\n            raise OSError(\"no helper has started yet\")",
+     "new": "        if False:\n            raise OSError(\"no helper has started yet\")"
+    }
+   ]
+  },
+  {
+   "name": "L7 the helper answers without the secret",
+   "edits": [
+    {
+     "file": "tools/linkage_server.py",
+     "old": "            if self.headers.get(\"X-Seat-Secret\") != secret:",
+     "new": "            if False:"
+    }
+   ]
+  },
+  {
+   "name": "L8 a broken search is swallowed as nothing",
+   "edits": [
+    {
+     "file": "tools/linkage_server.py",
+     "old": "                return self._send(500, {\"error\": f\"{type(exc).__name__}: {exc}\"})",
+     "new": "                return self._send(200, {\"hit\": None})"
+    }
+   ]
+  }
+ ]
+}

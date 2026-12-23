@@ -1,0 +1,84 @@
+{
+ "tree": "C:/Users/aethe/Documents/Aletheia/aletheia_seat",
+ "env": {},
+ "require": [
+  "tools/test_write_letter_verdict.py"
+ ],
+ "timeout": 300,
+ "cmd": [
+  "C:/Users/aethe/Documents/Aletheia/house_checkout/venv/Scripts/python.exe",
+  "-X",
+  "utf8",
+  "-B",
+  "-m",
+  "pytest",
+  "tools/test_write_letter_verdict.py",
+  "tools/test_bell_guard.py",
+  "-q",
+  "-p",
+  "no:cacheprovider",
+  "-x"
+ ],
+ "mutants": [
+  {
+   "name": "V1 no card is required",
+   "edits": [
+    {
+     "file": "tools/write_letter.py",
+     "old": "    if len(given) < 8:",
+     "new": "    if False:"
+    }
+   ]
+  },
+  {
+   "name": "V2 seven answers will do",
+   "edits": [
+    {
+     "file": "tools/write_letter.py",
+     "old": "    if len(given) < 8:",
+     "new": "    if len(given) < 7:"
+    }
+   ]
+  },
+  {
+   "name": "V3 a confirm needs no receipt",
+   "edits": [
+    {
+     "file": "tools/write_letter.py",
+     "old": "        if kind == \"CONFIRMS\" and not no_receipt and",
+     "new": "        if False and"
+    }
+   ]
+  },
+  {
+   "name": "V4 holds skip the card",
+   "edits": [
+    {
+     "file": "tools/write_letter.py",
+     "old": "(CONFIRMS|HOLD): #",
+     "new": "(CONFIRMS): #"
+    }
+   ]
+  },
+  {
+   "name": "V5 a shell inside the house is fine",
+   "edits": [
+    {
+     "file": "tools/bell_guard.py",
+     "old": "    return here == house or house in here.parents",
+     "new": "    return False"
+    }
+   ]
+  },
+  {
+   "name": "V6 the guard never asks where it stands",
+   "edits": [
+    {
+     "file": "tools/bell_guard.py",
+     "old": "    if standing_in_the_house(data.get(\"cwd\")):",
+     "new": "    if False:"
+    }
+   ]
+  }
+ ]
+}

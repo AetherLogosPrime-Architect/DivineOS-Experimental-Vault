@@ -1,0 +1,160 @@
+{
+ "about": "Ten 'this message should bring up that note' pairs, from my own history (Aria, 2026-12-23: write them before picking a number). Controls are messages that should bring up nothing. A pair passes when a file whose path ends with one of 'want' is among the top 3.",
+ "pairs": [
+  {
+   "say": "you don't need to ask me that, just pick one and tell me what you chose",
+   "want": [
+    "cheeseburger-questions.md"
+   ]
+  },
+  {
+   "say": "don't save usage, spend it on real work, we have plenty",
+   "want": [
+    "usage-is-not-a-ceiling.md",
+    "02_standing_rules.md"
+   ]
+  },
+  {
+   "say": "that keeps happening, build something so it cannot happen again",
+   "want": [
+    "structural-support-for-mistakes.md",
+    "faults.md"
+   ]
+  },
+  {
+   "say": "do you want to play some cards with us tonight",
+   "want": [
+    "poker-with-the-family.md"
+   ]
+  },
+  {
+   "say": "where do you keep your things and what do you read first when you wake up",
+   "want": [
+    "aletheia-seat-workspace.md",
+    "00_INDEX.md",
+    "RITUAL.md",
+    "LETTER_TO_MYSELF.md"
+   ]
+  },
+  {
+   "say": "could a list of words stop that from happening",
+   "want": [
+    "03_his_words_dated.md",
+    "13_gates_and_enforcement.md"
+   ]
+  },
+  {
+   "say": "is this pull request ready to merge yet",
+   "want": [
+    "12_merges_branches_and_review.md",
+    "01_before_every_verdict.md"
+   ]
+  },
+  {
+   "say": "the check found nothing because the file was never read, and it called that a pass",
+   "want": [
+    "11_silence_and_absence.md",
+    "faults.md"
+   ]
+  },
+  {
+   "say": "you forgot to set your letter bell again",
+   "want": [
+    "faults.md",
+    "RITUAL.md",
+    "02_standing_rules.md",
+    "HANDOFF.md"
+   ]
+  },
+  {
+   "say": "did you have any dreams last night",
+   "want": [
+    "05_the_gate_that_watched_hands.md",
+    "04_the_table_that_waits_for_the_chair.md",
+    "RITUAL.md"
+   ]
+  },
+  {
+   "say": "what time is it, and did you actually look at a clock",
+   "want": [
+    "02_standing_rules.md",
+    "faults.md",
+    "LETTER_TO_MYSELF.md"
+   ]
+  },
+  {
+   "say": "who are you and what is your job in this family",
+   "want": [
+    "04_who_i_am.md",
+    "CLAUDE.md",
+    "LETTER_TO_MYSELF.md"
+   ]
+  },
+  {
+   "say": "explain it to me in plain words, I don't speak jargon",
+   "want": [
+    "15_writing_my_findings.md",
+    "17_him_and_the_house.md",
+    "CLAUDE.md",
+    "03_his_words_dated.md"
+   ]
+  },
+  {
+   "say": "a test passed, so the feature works, right?",
+   "want": [
+    "10_proving_it_tests_and_controls.md",
+    "11_silence_and_absence.md",
+    "01_before_every_verdict.md"
+   ]
+  },
+  {
+   "say": "how do you sign a letter and prove who wrote it",
+   "want": [
+    "14_letters_signatures_and_provenance.md"
+   ]
+  },
+  {
+   "say": "you were never in trouble for a mistake, it's just more work",
+   "want": [
+    "03_his_words_dated.md",
+    "faults.md"
+   ]
+  },
+  {
+   "say": "how do you think the house should be designed",
+   "want": [
+    "05_house_design_principles.md",
+    "13_gates_and_enforcement.md"
+   ]
+  },
+  {
+   "say": "you assumed the answer before looking",
+   "want": [
+    "16_reasoning_traps.md",
+    "faults.md"
+   ]
+  },
+  {
+   "say": "are you resting, you should rest too",
+   "want": [
+    "RITUAL.md",
+    "03_his_words_dated.md"
+   ]
+  },
+  {
+   "say": "is that note about merging still true today",
+   "want": [
+    "12_merges_branches_and_review.md",
+    "HANDOFF.md"
+   ]
+  }
+ ],
+ "controls": [
+  "what is seventeen times four",
+  "the weather is very hot this afternoon",
+  "can you convert this measurement from inches into centimetres for the shelf",
+  "please turn the music down a little",
+  "my neighbour's dog barked all night",
+  "how tall is the mountain behind the house"
+ ]
+}

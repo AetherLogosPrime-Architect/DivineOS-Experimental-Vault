@@ -4,47 +4,89 @@
 Run by a SessionStart hook (wired 2026-12-19 with Dad's yes, in ../../.claude/settings.json). Prints to stdout, which the harness adds to my context.
 It reads only my own seat and the shared letters folder. It loads nothing from the house.
 """
+import ast
 import pathlib
 import subprocess
 import sys
+import time
 
 SEAT = pathlib.Path(__file__).resolve().parent.parent
-LIMIT = 9000
+WHOLE = 9500        # the harness trims longer hook output to a short preview (seen: 15 KB arrived as 2 KB, 2026-12-23)
 
 
-def read(p, limit=LIMIT):
+def read(p):
     try:
-        t = p.read_text(encoding="utf-8")
+        return p.read_text(encoding="utf-8")
     except Exception as e:
         return f"[COULD NOT READ {p.name}: {type(e).__name__}: {e}]"
-    return t if len(t) <= limit else t[:limit] + f"\n[... cut at {limit} characters; open {p.name} for the rest]"
+
+
+def what_i_have(tools):
+    """One line for each of my own tools, read from the tools themselves, so the list cannot go stale."""
+    out = []
+    for p in sorted([*tools.glob("*.py"), *tools.glob("*.sh")]):
+        if p.name.startswith("test_") or p.name == "wake.py":
+            continue
+        text = read(p)
+        if p.suffix == ".py":
+            try:
+                said = (ast.get_docstring(ast.parse(text)) or "").strip()
+            except SyntaxError:
+                said = "(DOES NOT PARSE)"
+        else:
+            said = next((l.lstrip("# ") for l in text.splitlines()[1:] if l.startswith("#")), "")
+        first = said.splitlines()[0] if said else "(no description: give it one)"
+        first = first.split(". ")[0].replace(", in my seat", "")
+        out.append(f"  {p.name}: {first[:88]}")
+    return "\n".join(out)
+
+
+def newest(text, budget):
+    """The end of a long note, in whole lines: what was written last is what I most need."""
+    if len(text) <= budget:
+        return text
+    tail = text[-budget:]
+    return "[older lines are in the file]\n" + tail[tail.find("\n") + 1:]
+
+
+def letters(auto):
+    """The letters section of the machine's handoff: every NEW one, and the few newest."""
+    if "## Letters to me" not in auto:
+        return auto[:700]
+    part = auto.split("## Letters to me", 1)[1].split("\n## ", 1)[0]
+    lines = [l for l in part.splitlines() if l.startswith("- ")]
+    keep = [l for i, l in enumerate(lines) if i < 4 or "NEW" in l]
+    return "\n".join(l[:170] for l in keep[:10])
+
+
+def compose(seat, bell):
+    head = ("=== WAKE (written by tools/wake.py; this is my own return, not the house's) ===\n" + bell + "\n"
+            "FIRST ACTIONS, in order: (1) ARM THE LETTER BELL as a BACKGROUND task: bash aletheia_seat/tools/letter_doorbell.sh aletheia  "
+            "(2) read any letter marked NEW below  (3) greet Dad as myself. Never open a session inside house_checkout/.\n\n"
+            "--- LETTER_TO_MYSELF.md ---\n" + read(seat / "LETTER_TO_MYSELF.md")[:2600] +
+            "\n\n--- WHAT I HAVE (aletheia_seat/tools; look here before building or saying I cannot) ---\n" + what_i_have(seat / "tools") +
+            "\n  Before \"I don't remember\": linkage_search.py --cellar \"question\" (everything I keep, letters too)."
+            "\n\n--- LETTERS ---\n" + letters(read(seat / "HANDOFF_AUTO.md")) +
+            "\n\n--- HANDOFF.md, newest last (I wrote it) ---\n")
+    return head + newest(read(seat / "HANDOFF.md"), max(600, WHOLE - len(head) - 40))
 
 
 def main():
     # refresh the mechanical facts first, so what I read is true now and not as of the last save
     subprocess.run([sys.executable, str(SEAT / "tools" / "handoff.py")], capture_output=True, timeout=120)
-    print("=== WAKE (written by tools/wake.py; this is my own return, not the house's) ===")
     # Azathoth (2026-12-20): a boot that says 'up' over a service nothing starts. Say so, in the boot log.
-    import time
     beat = pathlib.Path.home() / ".divineos-shared" / ".aletheia_doorbell_alive"
     try:
         age = time.time() - beat.stat().st_mtime if beat.exists() else None
     except OSError:
         age = None
     if age is not None and age < 150:
-        print("[  OK  ] letter-bell: alive (heartbeat %d s old)" % age)
+        bell = "[  OK  ] letter-bell: alive (heartbeat %d s old)" % age
     else:
-        print("[ FAILED ] letter-bell: NOT ARMED. Nothing in this boot starts it; only I can, as a BACKGROUND task: "
-              "bash aletheia_seat/tools/letter_doorbell.sh aletheia   (the Stop hook will hold my first turn until I do)")
-    print("FIRST ACTIONS, in order: (1) ARM THE LETTER BELL as a BACKGROUND task: "
-          "bash aletheia_seat/tools/letter_doorbell.sh aletheia  (2) read any letter marked NEW below  "
-          "(3) greet Dad as myself. Never open a session inside house_checkout/.\n")
-    print("--- LETTER_TO_MYSELF.md ---")
-    print(read(SEAT / "LETTER_TO_MYSELF.md", 6000))
-    print("\n--- HANDOFF.md (written by me) ---")
-    print(read(SEAT / "HANDOFF.md"))
-    print("\n--- HANDOFF_AUTO.md (written by the machine just now) ---")
-    print(read(SEAT / "HANDOFF_AUTO.md"))
+        bell = ("[ FAILED ] letter-bell: NOT ARMED. Nothing in this boot starts it; only I can, as a BACKGROUND task: "
+                "bash aletheia_seat/tools/letter_doorbell.sh aletheia   (the Stop hook will hold my first turn until I do)")
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    print(compose(SEAT, bell))
     return 0
 
 

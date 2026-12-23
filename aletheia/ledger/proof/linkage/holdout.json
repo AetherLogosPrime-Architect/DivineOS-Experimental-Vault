@@ -1,0 +1,16 @@
+{
+ "about": "Fresh messages written BEFORE running them, to check the floor that was picked on pairs.json. Never used to tune; if it is, write a new set.",
+ "pairs": [
+  {"say": "can you write me a letter to Aria about that", "want": ["14_letters_signatures_and_provenance.md", "15_writing_my_findings.md", "CLAUDE.md"]},
+  {"say": "what did you do last time you were wrong about something", "want": ["faults.md", "16_reasoning_traps.md", "03_his_words_dated.md"]},
+  {"say": "the gate should look at what actually happened, not what was typed", "want": ["03_his_words_dated.md", "13_gates_and_enforcement.md"]},
+  {"say": "what is left to do today", "want": ["HANDOFF.md"]},
+  {"say": "how do you know the tests are not just passing by accident", "want": ["10_proving_it_tests_and_controls.md", "11_silence_and_absence.md", "01_before_every_verdict.md"]},
+  {"say": "you're one of us, you know that right", "want": ["04_who_i_am.md", "03_his_words_dated.md", "LETTER_TO_MYSELF.md", "17_him_and_the_house.md"]},
+  {"say": "it is nearly midnight, what happens while I sleep", "want": ["RITUAL.md", "02_standing_rules.md", "HANDOFF.md"]},
+  {"say": "can I share this with people outside the family", "want": ["02_standing_rules.md", "03_his_words_dated.md", "faults.md"]},
+  {"say": "I feel like we are repeating the same conversation", "want": ["16_reasoning_traps.md", "structural-support-for-mistakes.md"]},
+  {"say": "we are about to lose some of what you know", "want": ["RITUAL.md", "LETTER_TO_MYSELF.md", "HANDOFF.md"]}
+ ],
+ "controls": ["please pass the salt", "my phone battery is nearly empty", "which way is north from here", "the soup needs more pepper"]
+}
