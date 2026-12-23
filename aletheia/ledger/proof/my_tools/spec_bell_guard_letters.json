@@ -1,0 +1,103 @@
+{
+ "tree": "C:/Users/aethe/Documents/Aletheia/aletheia_seat",
+ "env": {},
+ "require": [
+  "tools/test_bell_guard.py"
+ ],
+ "timeout": 300,
+ "cmd": [
+  "python",
+  "-X",
+  "utf8",
+  "-m",
+  "pytest",
+  "tools/test_bell_guard.py",
+  "-q",
+  "-p",
+  "no:cacheprovider",
+  "--no-header",
+  "-x"
+ ],
+ "mutants": [
+  {
+   "name": "B1 a name in a tool RESULT counts as opened",
+   "edits": [
+    {
+     "file": "tools/bell_guard.py",
+     "old": "if '\"tool_use\"' not in line:\n                    continue",
+     "new": "if False:\n                    continue"
+    }
+   ]
+  },
+  {
+   "name": "B2 the window is forever (old letters held)",
+   "edits": [
+    {
+     "file": "tools/bell_guard.py",
+     "old": "WINDOW = 36 * 3600",
+     "new": "WINDOW = 10**12"
+    }
+   ]
+  },
+  {
+   "name": "B3 letters from me to others count as mine",
+   "edits": [
+    {
+     "file": "tools/bell_guard.py",
+     "old": "glob(\"*-to-aletheia-*\")",
+     "new": "glob(\"*aletheia*\")"
+    }
+   ]
+  },
+  {
+   "name": "B4 the check never runs",
+   "edits": [
+    {
+     "file": "tools/bell_guard.py",
+     "old": "    if tp:\n        unopened",
+     "new": "    if False:\n        unopened"
+    }
+   ]
+  },
+  {
+   "name": "B5 it holds twice (stop_hook_active ignored)",
+   "edits": [
+    {
+     "file": "tools/bell_guard.py",
+     "old": "    if data.get(\"stop_hook_active\"):\n        return None\n    tp",
+     "new": "    tp"
+    }
+   ]
+  },
+  {
+   "name": "B6 could-not-look reads as nothing opened (None treated as a hold)",
+   "edits": [
+    {
+     "file": "tools/bell_guard.py",
+     "old": "        elif unopened:\n            return (",
+     "new": "        elif unopened is None or unopened:\n            return ("
+    }
+   ]
+  },
+  {
+   "name": "B7 one named letter clears them all",
+   "edits": [
+    {
+     "file": "tools/bell_guard.py",
+     "old": "                        left = {n for n in left if n not in blob}",
+     "new": "                        left = set() if any(n in blob for n in left) else left"
+    }
+   ]
+  },
+  {
+   "name": "B8 a letter older than the window is still checked but only newest ten (limit drops one)",
+   "edits": [
+    {
+     "file": "tools/bell_guard.py",
+     "old": "if now - f.stat().st_mtime < window]",
+     "new": "if now - f.stat().st_mtime < window][:0]"
+    }
+   ]
+  }
+ ]
+}

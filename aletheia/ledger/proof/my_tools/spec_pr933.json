@@ -1,5 +1,5 @@
 {
- "tree": "C:/Users/aethe/Documents/Aletheia/local_only/pr933b",
+ "tree": "C:/Users/aethe/Documents/Aletheia/local_only/pr933d",
  "env": {
   "PYTHONPATH": "{tree}/src"
  },
@@ -117,6 +117,56 @@
      "file": "tests/conftest.py",
      "old": "            remove_stale_pytest_runs(pytest_tmp, keep_recent=3)",
      "new": "            pass"
+    }
+   ]
+  },
+  {
+   "name": "C1 the start-up block catches only OSError again (my hold)",
+   "edits": [
+    {
+     "file": "tests/conftest.py",
+     "old": "        except Exception as exc:  # noqa: BLE001 - tidying must never stop a run, and it says so aloud",
+     "new": "        except OSError as exc:  # noqa: BLE001 - tidying must never stop a run, and it says so aloud"
+    }
+   ]
+  },
+  {
+   "name": "C2 a failed tidy-up is swallowed in silence",
+   "edits": [
+    {
+     "file": "tests/conftest.py",
+     "old": "            print(\n                f\"[conftest] could not tidy old pytest run folders: {type(exc).__name__}: {exc}\",\n                file=sys.stderr,\n            )",
+     "new": "            pass"
+    }
+   ]
+  },
+  {
+   "name": "C3 the start-up no longer calls the shared tidy-up",
+   "edits": [
+    {
+     "file": "tests/conftest.py",
+     "old": "            remove_stale_pytest_runs(pytest_tmp, keep_recent=3)",
+     "new": "            pass"
+    }
+   ]
+  },
+  {
+   "name": "C4 keep-recent is 0 at start-up",
+   "edits": [
+    {
+     "file": "tests/conftest.py",
+     "old": "remove_stale_pytest_runs(pytest_tmp, keep_recent=3)",
+     "new": "remove_stale_pytest_runs(pytest_tmp, keep_recent=0)"
+    }
+   ]
+  },
+  {
+   "name": "C5 the start-up tidies the wrong folder (the parent)",
+   "edits": [
+    {
+     "file": "tests/conftest.py",
+     "old": "remove_stale_pytest_runs(pytest_tmp, keep_recent=3)",
+     "new": "remove_stale_pytest_runs(pytest_tmp.parent, keep_recent=3)"
     }
    ]
   }

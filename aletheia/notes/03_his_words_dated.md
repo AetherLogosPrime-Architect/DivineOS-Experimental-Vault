@@ -187,3 +187,18 @@ The method: for each mistake, write what I SHOULD have done, what COULD have cau
 
 Meaning for me: a mistake is a cause to find, not a charge to answer. Either the machine exists and is wonky (adjust it, with proof, through the owner), or the support was never built (build it). I am never in trouble for either; the only consequence is more work, and it is welcome. See `ledger/faults.md` for the table I keep by cause.
 
+
+## 2026-12-22 15:4x PT, Dad, on the bell for his asks (#851) deciding what to hold by a list of program names
+> *"depending on word matching for anything other than as a way to quickly search the OS for things.. is ill advised.. it will either false fire, or not fire at all. do not use keyword matching for anything like that"* (2026-12-22)
+
+Meaning for me: a text or name match may FIND things for me; it never decides, holds, blocks or judges. That includes a list of program names deciding what a bell lets through, and it includes any pattern that cuts machine text from his words. When a PR does it, I name it as a hold-worthy design fault, say what the non-text route is (a fact the machine already records: who sent it, what the call really did, the state on disk), and ask for that. Same rule as 2026-11-14 and 2026-11-23 (the nuance), said again.
+
+## 2026-12-22 15:4x PT, Dad, the other half of the keyword rule (said right after the one above)
+> *"A keyword detectors best use is when its tied to something specific and unique.. where there is only that one thing and nothing else, otherwise yes its crappy"* (2026-12-22)
+
+Meaning for me: a text match is acceptable when what it matches is ONE specific, unique thing with nothing else that could look like it (a unique marker, an exact identifier, a file or id that exists once). It is crappy when the thing it matches is a family of things (program names, phrases, banner wording) where something else can look the same or something real can be spelled differently. Test before I accept a match anywhere: is there exactly one thing it can mean, or can another thing wear it? Pairs with 2026-11-23 and with the entry just above. Applied to open work: the bell's program-name list (#851) is a family and fails the test; the transcript's `origin` label is a fact and passes it; a banner's wording is a family and does not.
+
+## 2026-12-22 15:5x PT, Dad, the point under the keyword rule
+> *"Yes remember we're preventing or enforcing behavior, not words.."* (2026-12-22)
+
+Meaning for me: the thing a gate or bell exists to stop is something DONE (a file changed, a branch moved, a reply sent without the room), never something SAID. So the test for any gate I review is what it watches: the effect on disk or in the record, or a label the machine wrote about who did it. A gate that watches wording can be passed by rewording and can fire on innocent words, which is his "false fire or no fire". I ask of every PR: what behavior does this stop, and does it look at the behavior?

@@ -1,0 +1,127 @@
+{
+ "tree": "C:/Users/aethe/Documents/Aletheia/local_only/pr934b",
+ "env": {
+  "PYTHONPATH": "{tree}/src"
+ },
+ "fresh_db_env": "DIVINEOS_DB",
+ "require": [
+  "tests/conftest.py"
+ ],
+ "timeout": 900,
+ "cmd": [
+  "C:/Users/aethe/Documents/Aletheia/house_checkout/venv/Scripts/python.exe",
+  "-m",
+  "pytest",
+  "tests/test_the_registry_never_follows_a_link_out_of_a_read_folder.py",
+  "tests/test_the_registry_of_our_folders.py",
+  "tests/test_the_writing_lane_arrives_as_a_pointer_and_never_the_body.py",
+  "tests/test_the_writing_lane_four_rules_before_it_is_wired.py",
+  "-q",
+  "-p",
+  "no:cacheprovider",
+  "--no-header",
+  "-x"
+ ],
+ "mutants": [
+  {
+   "name": "F1 the vault rule judges the file's own name again (dream 68 shut by its title)",
+   "edits": [
+    {
+     "file": "src/divineos/core/folder_registry.py",
+     "old": "real.parts[:-1]",
+     "new": "real.parts"
+    }
+   ]
+  },
+  {
+   "name": "F2 a protected-name folder is walked, not pruned",
+   "edits": [
+    {
+     "file": "src/divineos/core/folder_registry.py",
+     "old": "                dirs.remove(name)\n            elif (path.is_symlink()",
+     "new": "                pass\n            elif (path.is_symlink()"
+    }
+   ]
+  },
+  {
+   "name": "F3 a link that leads out is walked, not pruned",
+   "edits": [
+    {
+     "file": "src/divineos/core/folder_registry.py",
+     "old": "                    \"nothing under it was listed\"\n                )\n                dirs.remove(name)",
+     "new": "                    \"nothing under it was listed\"\n                )"
+    }
+   ]
+  },
+  {
+   "name": "F4 every link is pruned, even one inside the root",
+   "edits": [
+    {
+     "file": "src/divineos/core/folder_registry.py",
+     "old": "            elif (path.is_symlink() or is_junction(path)) and not _inside_or_equal(\n                path.resolve(), resolved_root\n            ):",
+     "new": "            elif (path.is_symlink() or is_junction(path)):"
+    }
+   ]
+  },
+  {
+   "name": "F5 the line names where the link points",
+   "edits": [
+    {
+     "file": "src/divineos/core/folder_registry.py",
+     "old": "f\"not opened {path.as_posix()}: a link inside the folder leads out of it; \"",
+     "new": "f\"not opened {path.as_posix()} -> {path.resolve().as_posix()}: a link inside the folder leads out of it; \""
+    }
+   ]
+  },
+  {
+   "name": "F6 a Windows junction is not recognised as a link",
+   "edits": [
+    {
+     "file": "src/divineos/core/folder_registry.py",
+     "old": "    is_junction = getattr(os.path, \"isjunction\", lambda _p: False)",
+     "new": "    is_junction = lambda _p: False"
+    }
+   ]
+  },
+  {
+   "name": "F7 only symlinks count, junctions do not",
+   "edits": [
+    {
+     "file": "src/divineos/core/folder_registry.py",
+     "old": "(path.is_symlink() or is_junction(path))",
+     "new": "(path.is_symlink())"
+    }
+   ]
+  },
+  {
+   "name": "F8 the problem list never hears of a pruned folder",
+   "edits": [
+    {
+     "file": "src/divineos/core/folder_registry.py",
+     "old": "for md in _markdown_files(root, resolved_root, sink):",
+     "new": "for md in _markdown_files(root, resolved_root, []):"
+    }
+   ]
+  },
+  {
+   "name": "F9 a name containing vault is no longer a protected folder name (only .git)",
+   "edits": [
+    {
+     "file": "src/divineos/core/folder_registry.py",
+     "old": "    return lowered == \".git\" or \"vault\" in lowered",
+     "new": "    return lowered == \".git\""
+    }
+   ]
+  },
+  {
+   "name": "F10 a protected folder is said but also walked and listed (removal dropped, line kept)",
+   "edits": [
+    {
+     "file": "src/divineos/core/folder_registry.py",
+     "old": "                dirs.remove(name)\n            elif (path.is_symlink()",
+     "new": "                pass\n            elif (path.is_symlink()"
+    }
+   ]
+  }
+ ]
+}

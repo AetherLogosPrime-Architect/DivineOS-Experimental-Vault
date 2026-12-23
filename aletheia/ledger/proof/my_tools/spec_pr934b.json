@@ -1,0 +1,107 @@
+{
+ "tree": "C:/Users/aethe/Documents/Aletheia/local_only/pr934c",
+ "env": {
+  "PYTHONPATH": "{tree}/src"
+ },
+ "fresh_db_env": "DIVINEOS_DB",
+ "require": [
+  "tests/conftest.py"
+ ],
+ "timeout": 900,
+ "cmd": [
+  "C:/Users/aethe/Documents/Aletheia/house_checkout/venv/Scripts/python.exe",
+  "-m",
+  "pytest",
+  "tests/test_the_registry_never_follows_a_link_out_of_a_read_folder.py",
+  "tests/test_the_registry_of_our_folders.py",
+  "tests/test_the_writing_lane_arrives_as_a_pointer_and_never_the_body.py",
+  "tests/test_the_writing_lane_four_rules_before_it_is_wired.py",
+  "-q",
+  "-p",
+  "no:cacheprovider",
+  "--no-header",
+  "-x"
+ ],
+ "mutants": [
+  {
+   "name": "N1 the protected-target branch is gone",
+   "edits": [
+    {
+     "file": "src/divineos/core/folder_registry.py",
+     "old": "                elif any(_is_protected_part(part) for part in target.parts):",
+     "new": "                elif False:"
+    }
+   ]
+  },
+  {
+   "name": "N2 only the link's own name is judged, not where it leads",
+   "edits": [
+    {
+     "file": "src/divineos/core/folder_registry.py",
+     "old": "any(_is_protected_part(part) for part in target.parts)",
+     "new": "_is_protected_part(path.name)"
+    }
+   ]
+  },
+  {
+   "name": "N3 the target's own final name is not judged",
+   "edits": [
+    {
+     "file": "src/divineos/core/folder_registry.py",
+     "old": "elif any(_is_protected_part(part) for part in target.parts):",
+     "new": "elif any(_is_protected_part(part) for part in target.parts[:-1]):"
+    }
+   ]
+  },
+  {
+   "name": "N4 the line names where the link leads",
+   "edits": [
+    {
+     "file": "src/divineos/core/folder_registry.py",
+     "old": "f\"not opened {path.as_posix()}: a link inside the folder leads into the vault or \"",
+     "new": "f\"not opened {path.as_posix()} -> {target.as_posix()}: a link inside the folder leads into the vault or \""
+    }
+   ]
+  },
+  {
+   "name": "N5 a link into the vault is said but still walked",
+   "edits": [
+    {
+     "file": "src/divineos/core/folder_registry.py",
+     "old": "a git directory, which is protected; nothing under it was listed\"\n                    )\n                    dirs.remove(name)",
+     "new": "a git directory, which is protected; nothing under it was listed\"\n                    )"
+    }
+   ]
+  },
+  {
+   "name": "N6 the out-of-root test is inverted",
+   "edits": [
+    {
+     "file": "src/divineos/core/folder_registry.py",
+     "old": "                if not _inside_or_equal(target, resolved_root):",
+     "new": "                if _inside_or_equal(target, resolved_root):"
+    }
+   ]
+  },
+  {
+   "name": "N7 a link out of the folder is said but still walked",
+   "edits": [
+    {
+     "file": "src/divineos/core/folder_registry.py",
+     "old": "nothing under it was listed\"\n                    )\n                    dirs.remove(name)\n                elif any",
+     "new": "nothing under it was listed\"\n                    )\n                elif any"
+    }
+   ]
+  },
+  {
+   "name": "N8 junctions are not recognised as links",
+   "edits": [
+    {
+     "file": "src/divineos/core/folder_registry.py",
+     "old": "            elif path.is_symlink() or is_junction(path):",
+     "new": "            elif path.is_symlink():"
+    }
+   ]
+  }
+ ]
+}

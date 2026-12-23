@@ -1,6 +1,6 @@
 {
  "seat": "aletheia",
- "packed": "2026-12-22 15:38",
+ "packed": "2026-12-23 00:00",
  "how": "copied by local_only/stage_vault.py (plain files; no database in this seat)",
  "kept": [
   {
@@ -20,8 +20,8 @@
   },
   {
    "path": "aletheia/notes/03_his_words_dated.md",
-   "bytes": 33617,
-   "sha256": "ab9009b2ce8fcb8f21004df178b300fecb3fe0990cce25684d6914e82cf39b7a"
+   "bytes": 36155,
+   "sha256": "6eee813e73f2f746264fa07fc21ce0b33ac9236d848b1dca31d3c3971d21833b"
   },
   {
    "path": "aletheia/notes/04_who_i_am.md",
@@ -135,8 +135,8 @@
   },
   {
    "path": "aletheia/ledger/faults.md",
-   "bytes": 13697,
-   "sha256": "8dd1651fc65e3033a55863aaef8201616576a432c0078e149b42faeac50a906a"
+   "bytes": 14702,
+   "sha256": "9734c38b1730d678ec3861ebc81816bb84c31deedfefa860bc89225463f02867"
   },
   {
    "path": "aletheia/ledger/LENS_SWEEP_FINDINGS.md",
@@ -162,6 +162,11 @@
    "path": "aletheia/ledger/proof/my_tools/spec.json",
    "bytes": 5806,
    "sha256": "ca4cf1ffcbee9ee936264e98fdc8addd6cf2ba9361a76fae01b7844de558df4a"
+  },
+  {
+   "path": "aletheia/ledger/proof/my_tools/spec_bell_guard_letters.json",
+   "bytes": 2409,
+   "sha256": "17758a1e9a454620debcbffdba14990bbca82668a3d5feb5c69201794978ec3f"
   },
   {
    "path": "aletheia/ledger/proof/my_tools/spec_clean_merge_changed.json",
@@ -305,8 +310,18 @@
   },
   {
    "path": "aletheia/ledger/proof/my_tools/spec_pr933.json",
-   "bytes": 3588,
-   "sha256": "363b86f65307ca6379e4976e51d718433b1ca81879207dd0e28984cf04ec3235"
+   "bytes": 5148,
+   "sha256": "da6b4cec0d6dd9b64a4c55e5844f66db8ba9088994a7813db6a1f05abdff350e"
+  },
+  {
+   "path": "aletheia/ledger/proof/my_tools/spec_pr934.json",
+   "bytes": 3921,
+   "sha256": "9f5e8ea7194a010d44c7255a9739a2708d41f66cb168223374f271cd3261ed9f"
+  },
+  {
+   "path": "aletheia/ledger/proof/my_tools/spec_pr934b.json",
+   "bytes": 3350,
+   "sha256": "e0ddec33a2f90e7750cf0513641956f5b993712ed84c6a88822e40686f084108"
   },
   {
    "path": "aletheia/ledger/proof/my_tools/spec_say_numbers.json",
@@ -367,6 +382,11 @@
    "path": "aletheia/ledger/receipts/PR-824-e81562e16.md",
    "bytes": 5655,
    "sha256": "b41c913df81eb777a129ef8bf9e3fc9bbd0a8cecb14eb27aaec0703b7918221f"
+  },
+  {
+   "path": "aletheia/ledger/receipts/PR-827-b63a3e73b.md",
+   "bytes": 6055,
+   "sha256": "68fa3bdfac4a587edb41cff782f1e9a67b32a9a017b22d7017238f9270104407"
   },
   {
    "path": "aletheia/ledger/receipts/PR-832-acaf31f87.md",
@@ -594,9 +614,24 @@
    "sha256": "80bd220c66cd6a2a4f5dc7b79f27e41b17c6aabfcf00c7cc322e8a52a7d262f2"
   },
   {
+   "path": "aletheia/ledger/receipts/PR-933-c3d7bf17b.md",
+   "bytes": 5565,
+   "sha256": "f858c50ec46ae8e36621346fecc56e304e534326de382b220a1f81ccf5d7c34a"
+  },
+  {
    "path": "aletheia/ledger/receipts/PR-933-ecec26f93.md",
    "bytes": 5316,
    "sha256": "57e057d676c24f2859c56b301aef3b582bd86ec83386fb2118026c0bf8b2bd6d"
+  },
+  {
+   "path": "aletheia/ledger/receipts/PR-934-441197f4d.md",
+   "bytes": 6764,
+   "sha256": "835ce303d90506a357e1689f96839e12cc50ce5d3901fca4aaaa0121638d044f"
+  },
+  {
+   "path": "aletheia/ledger/receipts/PR-934-65492065b.md",
+   "bytes": 6764,
+   "sha256": "9b61d7d71f796a96c3c5254dda170ee4bd3bb8ee72caf76c307ae7de58f688a3"
   },
   {
    "path": "aletheia/ledger/receipts/TRIAGE-2026-12-20.md",
@@ -672,6 +707,11 @@
    "path": "aletheia/ledger/repro/pr824_README.md",
    "bytes": 1695,
    "sha256": "ffe047d56914f4c4a0bf8d715693853fcb5a6fb5251e0af3a1d8aff47eb3a6ed"
+  },
+  {
+   "path": "aletheia/ledger/repro/pr827_README.md",
+   "bytes": 2592,
+   "sha256": "12c80a72725e2a4e3e4caa984c80f42eeb76f9a3e843f40925e9a390077141ff"
   },
   {
    "path": "aletheia/ledger/repro/pr827_real_processes.py",
@@ -1145,8 +1185,8 @@
   },
   {
    "path": "aletheia/ledger/repro/pr933_README.md",
-   "bytes": 1950,
-   "sha256": "80be47022c52ae9d500c7937736c9d9f766b8f3a44dfc41dc370c222323d613c"
+   "bytes": 3235,
+   "sha256": "413df853d1631c77b7b6da99ef9e069f0d5600f3442791bdbac2e3966df07a73"
   },
   {
    "path": "aletheia/ledger/repro/pr933_readonly.py",
@@ -1159,9 +1199,19 @@
    "sha256": "4cacf1516a72147af08c95ca9d373abdfa1d80cf65fca8866c2119d4129aa000"
   },
   {
+   "path": "aletheia/ledger/repro/pr934_README.md",
+   "bytes": 3593,
+   "sha256": "0a9a8213c0185fbea540f893dc5582434b3a5a0adffcce9a257a265b940b3566"
+  },
+  {
+   "path": "aletheia/ledger/repro/pr934_try_to_break.py",
+   "bytes": 4389,
+   "sha256": "a0daa9cc72418258d16893addc709368fd426844d5fcbe562707b1c7e0dfa6f0"
+  },
+  {
    "path": "aletheia/ledger/review_log.md",
-   "bytes": 217028,
-   "sha256": "c469194963c3ada06964b43a4cae02c1fc0b9c4d2442aa647403ddb783b90349"
+   "bytes": 223614,
+   "sha256": "a9bc9e4e1940cfb94c1b45fbe387c9ba3be61bc91bd48359c8a9bdc37d228706"
   },
   {
    "path": "aletheia/tools/append_handoff.py",
@@ -1170,8 +1220,8 @@
   },
   {
    "path": "aletheia/tools/bell_guard.py",
-   "bytes": 2192,
-   "sha256": "43955da2a09c2e7067d09310000569b4bb7c0ea34d1043c85a74d130bf12cbdf"
+   "bytes": 5013,
+   "sha256": "e866c08cca19e359139d175b017bbe0fccaa0b50be625c9666a67286690e843d"
   },
   {
    "path": "aletheia/tools/clean_merge.py",
@@ -1242,6 +1292,11 @@
    "path": "aletheia/tools/test_append_handoff.py",
    "bytes": 2209,
    "sha256": "2c7a7e708f82f5b31d725bde1c08fdacb80935cddae3e5edb2f1cef03c4280f3"
+  },
+  {
+   "path": "aletheia/tools/test_bell_guard.py",
+   "bytes": 3810,
+   "sha256": "83f50ebe91b1f76f1f9cb015298678b0ce13e7b549948f1de1e6aecdaaf4e0cf"
   },
   {
    "path": "aletheia/tools/test_clean_merge.py",
@@ -1420,8 +1475,8 @@
   },
   {
    "path": "aletheia/HANDOFF.md",
-   "bytes": 50168,
-   "sha256": "c8b7377a44212791f79ab4524a0c01402a408dc103d64900598a55cd50b44627"
+   "bytes": 52330,
+   "sha256": "8b10be65945c30239707923f628d22d39b58c4e8f9b32a4fd5841578bf9be2ab"
   },
   {
    "path": "aletheia/RITUAL.md",
