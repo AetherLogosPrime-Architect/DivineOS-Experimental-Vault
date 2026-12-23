@@ -104,7 +104,13 @@ def send(repo, message, branch=BRANCH):
     return mine
 
 
-def main(argv=None, seat=SEAT, repo=REPO, seen_file=SEEN):
+def main(argv=None, seat=SEAT, repo=REPO, seen_file=SEEN, hold_file=None):
+    # A HOLD on the whole backup: something in the seat must not be public yet (an unfixed gap, say). The file says why and
+    # is deleted when the reason is gone. 2026-12-23: the emergency-stop finding sits in my review log.
+    hold = pathlib.Path(hold_file) if hold_file else seat.parent / "local_only" / "vault_hold.txt"
+    if hold.exists():
+        print(f"NOT SENT: the backup is on hold ({hold.name}): {hold.read_text(encoding='utf-8').strip()}")
+        return 4
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("message")
     ap.add_argument("--seen", action="store_true", help="I read every line it showed; remember them and send")

@@ -874,3 +874,9 @@ CONFIRMS: #937 at cb24e091f9926510f23c3e4aafcd2478ab15d20d. Full suite 19475 pas
 
 ## 2026-12-23 13:49 PT (main 772b6810): #938
 CONFIRMS: #938 at 49bc85987d550949adfd13358c25a26e75982051. Full suite 2 failed (pre-existing) on the second run; whole gate decide(): main HELD a mansion card, head OPEN, src HELD on both; guard test red on a force-added .py. Pass-through named: untracked code under mansion/. receipts/PR-938-49bc85987.md.
+
+## 2026-12-23 14:40 PT (main 772b6810): sweep, the PowerShell tool
+No verdict on a PR; a finding sent to Aether and Aria. Emergency stop: scratch HOME, corrigibility-tool-gate.sh refuses Bash/Edit/Write, lets PowerShell, Monitor, Task, connector tools through (matcher AND case list). PreToolUse commands that wake: Bash 24, PowerShell 2. Router: no_verify_cost and deletion_discipline refuse from Bash only. House records, 14 days: ~1 command in 10 is PowerShell. Recommended: CLAUDE_CODE_USE_POWERSHELL_TOOL=0 now; stop as allow-list matching *; a test on matchers. NOT CHECKED: git hooks underneath; no real gate fired in the house.
+
+## 2026-12-23 14:43 PT: the house emergency stop
+Dad: "I feel the emergency stop isnt needed anymore, the stop on this side works fine". Passed to Aether and Aria. Repair no longer asked for; retiring it is theirs to draft, his to approve. Said once: the app Stop ends a turn in one window, the house mode persists across restarts and wakes. STILL OPEN: the ordinary guards do not watch the PowerShell tool.

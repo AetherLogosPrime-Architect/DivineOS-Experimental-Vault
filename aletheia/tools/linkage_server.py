@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 """The warm helper for my memory search: holds the two small models so a message is answered in a moment, not in nine seconds.
 
-Listens on 127.0.0.1 only, wants a secret from a file in my folder on every request, and leaves by itself after two idle hours.
+Listens on 127.0.0.1 only, wants a secret from a file in my folder on every request, and leaves by itself after twelve idle hours.
 It reads my own notes (through linkage_search.OneThing) and writes only its secret and a small log in my folder's local_only.
 Run with a python that has sentence_transformers (the house venv's library is only a library; none of its code is loaded).
 """
@@ -20,7 +20,7 @@ import linkage_search  # noqa: E402
 PORT = int(os.environ.get("ALETHEIA_LINKAGE_PORT", "8777"))
 STATE = linkage_search.SEAT.parent / "local_only" / "linkage"
 TOKEN = STATE / "token"
-IDLE_EXIT = 2 * 3600
+IDLE_EXIT = 12 * 3600      # was 2 h: a slow afternoon put it to sleep before his next message (2026-12-23)
 
 
 def token():

@@ -98,3 +98,22 @@ def test_the_helper_answers_only_with_the_secret(tmp_path):
             assert e.code == 500
     finally:
         s.shutdown()
+
+
+def test_a_sleeping_helper_is_woken_before_any_message_needs_it():
+    import socket
+    started = []
+    s = socket.socket(); s.bind(("127.0.0.1", 0)); s.listen(); port = s.getsockname()[1]
+    assert "awake" in h.ensure_helper(port, lambda: started.append(1)) and not started
+    s.close()
+    assert "started now" in h.ensure_helper(port, lambda: started.append(1)) and started == [1]
+
+
+def test_a_helper_that_cannot_be_woken_says_so():
+    def boom():
+        raise OSError("no python")
+    assert "FAILED" in h.ensure_helper(1, boom)
+
+
+def test_the_helper_does_not_nap_through_an_afternoon():
+    assert sv.IDLE_EXIT >= 8 * 3600

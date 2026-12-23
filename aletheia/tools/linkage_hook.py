@@ -11,6 +11,7 @@ import hashlib
 import json
 import os
 import pathlib
+import socket
 import subprocess
 import sys
 import time
@@ -59,6 +60,29 @@ def start_helper():
     with open(STATE / "helper.log", "a", encoding="utf-8") as log:
         subprocess.Popen([str(PYTHON), "-X", "utf8", "-B", str(SEAT / "tools" / "linkage_server.py")],
                          stdin=subprocess.DEVNULL, stdout=log, stderr=log, creationflags=flags, close_fds=True)
+
+
+def listening(port=PORT):
+    """Is something holding the helper's door? A quick knock; a helper still loading its models counts as awake."""
+    try:
+        with socket.create_connection(("127.0.0.1", port), timeout=0.5):
+            return True
+    except OSError:
+        return False
+
+
+def ensure_helper(port=PORT, start_fn=start_helper):
+    """Wake the helper BEFORE a message needs it (cold start is 11-15 s, too slow to do while one waits). Returns a line for me.
+
+    2026-12-23: it had napped after two idle hours and Dad's next message got no lookup.
+    """
+    if listening(port):
+        return "[  OK  ] memory-helper: awake"
+    try:
+        start_fn()
+    except OSError as exc:
+        return f"[ FAILED ] memory-helper: asleep and could not be started ({exc})"
+    return "[  OK  ] memory-helper: was asleep, started now (ready in about 15 s)"
 
 
 def render(hit):

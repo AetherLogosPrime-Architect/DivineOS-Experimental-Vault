@@ -65,3 +65,11 @@ def test_a_second_helper_cannot_share_the_door():
         pass
     finally:
         first.server_close()
+
+
+def test_waking_wakes_the_memory_helper_and_says_so(monkeypatch):
+    import linkage_hook
+    monkeypatch.setattr(linkage_hook, "ensure_helper", lambda: "[  OK  ] memory-helper: awake")
+    assert wake.memory_line() == "[  OK  ] memory-helper: awake"
+    monkeypatch.setattr(linkage_hook, "ensure_helper", lambda: 1 / 0)
+    assert "FAILED" in wake.memory_line()

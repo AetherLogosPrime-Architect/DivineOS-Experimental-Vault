@@ -65,3 +65,12 @@ def test_nothing_changed_sends_nothing_and_a_wrong_branch_sends_nothing(tmp_path
         raise AssertionError("sent from the wrong branch")
     except RuntimeError as exc:
         assert "not" in str(exc) and "other" in str(exc)
+
+
+def test_a_hold_stops_everything_even_with_seen_until_the_file_is_gone(tmp_path, capsys):
+    seat, repo, bare, seen = world(tmp_path)
+    hold = tmp_path / "local_only" / "vault_hold.txt"; hold.parent.mkdir(); hold.write_text("an unfixed gap", encoding="utf-8")
+    assert run(seat, repo, seen, "--seen") == 4 and remote_files(bare) == []
+    assert "an unfixed gap" in capsys.readouterr().out
+    hold.unlink()
+    assert run(seat, repo, seen) == 0 and "aletheia/notes/a.md" in remote_files(bare)

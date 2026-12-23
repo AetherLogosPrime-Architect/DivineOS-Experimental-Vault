@@ -71,6 +71,15 @@ def compose(seat, bell):
     return head + newest(read(seat / "HANDOFF.md"), max(600, WHOLE - len(head) - 40))
 
 
+def memory_line():
+    try:
+        sys.path.insert(0, str(SEAT / "tools"))
+        import linkage_hook
+        return linkage_hook.ensure_helper()
+    except Exception as exc:  # noqa: BLE001 - waking must still arrive, and it says what broke
+        return f"[ FAILED ] memory-helper: could not be checked ({type(exc).__name__}: {exc})"
+
+
 def main():
     # refresh the mechanical facts first, so what I read is true now and not as of the last save
     subprocess.run([sys.executable, str(SEAT / "tools" / "handoff.py")], capture_output=True, timeout=120)
@@ -86,7 +95,7 @@ def main():
         bell = ("[ FAILED ] letter-bell: NOT ARMED. Nothing in this boot starts it; only I can, as a BACKGROUND task: "
                 "bash aletheia_seat/tools/letter_doorbell.sh aletheia   (the Stop hook will hold my first turn until I do)")
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-    print(compose(SEAT, bell))
+    print(compose(SEAT, bell + "\n" + memory_line()))
     return 0
 
 

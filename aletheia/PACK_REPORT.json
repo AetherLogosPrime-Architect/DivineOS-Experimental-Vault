@@ -1,6 +1,6 @@
 {
  "seat": "aletheia",
- "packed": "2026-12-23 13:49",
+ "packed": "2026-12-23 14:43",
  "kept": [
   {
    "path": "notes/00_INDEX.md",
@@ -1339,8 +1339,8 @@
   },
   {
    "path": "ledger/review_log.md",
-   "bytes": 226508,
-   "sha256": "eed18a40151cbe71834b7dbdb47e782e1eea0251b32555eec9a90ecbb70e33a9"
+   "bytes": 227554,
+   "sha256": "95aa070fb3d20f0980f221901bd6631b98a0f3cad603d8dce2348ebf1ca1ffbb"
   },
   {
    "path": "tools/append_handoff.py",
@@ -1389,8 +1389,8 @@
   },
   {
    "path": "tools/linkage_hook.py",
-   "bytes": 5324,
-   "sha256": "ff202798eed50594ed6a7a220b914c8a29821535a01a2fda414dcab7ff70d4c7"
+   "bytes": 6228,
+   "sha256": "dfe6b8109da38d94be679082a7da5846873181d7faa9af56ba645a7645a027ba"
   },
   {
    "path": "tools/linkage_search.py",
@@ -1399,8 +1399,8 @@
   },
   {
    "path": "tools/linkage_server.py",
-   "bytes": 3829,
-   "sha256": "60588d60cce33097b29fe1e995ad4b7f5eb6ffd4d15dbbfbb945108545e47812"
+   "bytes": 3919,
+   "sha256": "8fd32fb1fcca775ebb60bd4b0a5e24178d8b4c9fc4ce3588fa870112efa146ef"
   },
   {
    "path": "tools/mutate.py",
@@ -1459,8 +1459,8 @@
   },
   {
    "path": "tools/test_linkage_hook.py",
-   "bytes": 4158,
-   "sha256": "62ed4500259ffbb9f35cf63a091830278192eae7b08e89571b22a2e6d5714b3e"
+   "bytes": 4813,
+   "sha256": "6a2685fcd673f8f4692db0124997f176f7ce92e74bb998e7ca4f5e5038a69a01"
   },
   {
    "path": "tools/test_linkage_label.py",
@@ -1504,13 +1504,13 @@
   },
   {
    "path": "tools/test_vault_save.py",
-   "bytes": 3231,
-   "sha256": "ee3d99c3199fb6b509e366875ba9545fb32577541b2221f9ad831a4f0a28c3e0"
+   "bytes": 3808,
+   "sha256": "b87c61ac64e3ceb429f3fcb75de589896d7a746ead550e9ab95f9f4c2b2cc695"
   },
   {
    "path": "tools/test_wake.py",
-   "bytes": 2920,
-   "sha256": "a196cd403744dc8fefe1e0520b4fadf7afc258e283a8196af1696f1431699886"
+   "bytes": 3360,
+   "sha256": "a82799f7cfb922a5683900c00b2fb27ebe237b94bea8ba1db2de8fce1068db97"
   },
   {
    "path": "tools/test_write_letter.py",
@@ -1529,13 +1529,13 @@
   },
   {
    "path": "tools/vault_save.py",
-   "bytes": 6244,
-   "sha256": "4b3eebef338298256d84253f4fca57c1be68cfc8e3e7223ed81b87dd0a8932c1"
+   "bytes": 6872,
+   "sha256": "c89ff3d1f0deeafaffe1a52ac7f668b9d65b4abb5d2fa7d365ee5f289d22a0e2"
   },
   {
    "path": "tools/wake.py",
-   "bytes": 4464,
-   "sha256": "3401452aa4916cccbcca2ee5bed311e18d9122437a717b3ba8189e01ae520a63"
+   "bytes": 4837,
+   "sha256": "353c2395a99ce357dae70360856a70d0c838237e29420e237fe9097756fe1102"
   },
   {
    "path": "tools/write_letter.py",
@@ -1649,8 +1649,8 @@
   },
   {
    "path": "HANDOFF.md",
-   "bytes": 3386,
-   "sha256": "ac1794ddd486bb3a988c7fcf3d8783dff64004185444f908ae8956fe595bd656"
+   "bytes": 4030,
+   "sha256": "93e9eb8c2fa6022931cf3c31b2e8f6ac5971bdf4ba8d661f86c5b3be58bc5e00"
   },
   {
    "path": "RITUAL.md",
