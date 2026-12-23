@@ -1,0 +1,75 @@
+{
+ "tree": "C:/Users/aethe/Documents/Aletheia/local_only/pr937",
+ "env": {
+  "PYTHONPATH": "{tree}/src"
+ },
+ "fresh_db_env": "DIVINEOS_DB",
+ "require": [
+  "tests/conftest.py",
+  "tests/test_no_verify_sees_where_a_command_ends.py"
+ ],
+ "timeout": 900,
+ "cmd": [
+  "C:/Users/aethe/Documents/Aletheia/house_checkout/venv/Scripts/python.exe",
+  "-m",
+  "pytest",
+  "tests/test_no_verify_sees_where_a_command_ends.py",
+  "-q",
+  "-p",
+  "no:cacheprovider",
+  "--no-header",
+  "-x"
+ ],
+ "mutants": [
+  {
+   "name": "N1 nothing is lifted out",
+   "edits": [
+    {
+     "file": "src/divineos/core/no_verify_cost.py",
+     "old": "    return \"\".join(outer), bodies\n",
+     "new": "    return cmd, []\n"
+    }
+   ]
+  },
+  {
+   "name": "N2 the lifted body is never read",
+   "edits": [
+    {
+     "file": "src/divineos/core/no_verify_cost.py",
+     "old": "        tokens += [\";\", *_split(body)]\n",
+     "new": "        pass\n"
+    }
+   ]
+  },
+  {
+   "name": "N3 spaced backtick not joined",
+   "edits": [
+    {
+     "file": "src/divineos/core/no_verify_cost.py",
+     "old": "(\"\\\\\\r\\n\", \"\\\\\\n\", \" `\\r\\n\", \" `\\n\")",
+     "new": "(\"\\\\\\r\\n\", \"\\\\\\n\")"
+    }
+   ]
+  },
+  {
+   "name": "N4 single quotes run commands",
+   "edits": [
+    {
+     "file": "src/divineos/core/no_verify_cost.py",
+     "old": "        if quote == \"'\":\n",
+     "new": "        if quote == \"never\":\n"
+    }
+   ]
+  },
+  {
+   "name": "N5 newline does not end a command",
+   "edits": [
+    {
+     "file": "src/divineos/core/no_verify_cost.py",
+     "old": "_SEPARATOR_CHARS = \";&|\\n\"\n",
+     "new": "_SEPARATOR_CHARS = \";&|\"\n"
+    }
+   ]
+  }
+ ]
+}

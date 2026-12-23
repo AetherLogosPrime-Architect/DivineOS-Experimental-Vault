@@ -855,3 +855,22 @@ NO NEW VERDICT (no head moved). Checked the 18 still-open heads I have signed (7
 
 ## 2026-12-23 12:27 PT (main 772b6810): #877 new head
 CONFIRMS: #877 at 1e28e3626a2ef5fa659d9f21a1ed702253dd40e7 (Aria's; replaces df157c685). New: one commit (three log_event calls that typed "aether" by position, plus a test) and two clean merges of main. Merges clean; PR tests 172 pass, 63 fail + 9 error with main's code; full suite 4 failed of ~19,700 (2 PIL pre-existing; push-watcher cap test counted twice, passes alone, file untouched). 4/4 planted faults caught (spec_pr877c). Real calls on pretend seats: main records Aria's finding/lens delivery as aether, head as aria. NOT RUN: mansion command live. receipts/PR-877-1e28e3626.md.
+
+## 2026-12-23 13:05 PT (main 772b6810): #935
+CONFIRMS: #935 at 17d123b6c06c7b1cf88699c06e78c81fbccb0883 (Aether's, test only). Merges clean; full suite 19441 passed, 2 pre-existing PIL failures; planted fault (child's PYTHONPATH line removed) caught by the new test. receipts/PR-935-17d123b6c.md.
+
+## 2026-12-23 13:05 PT: #937, no verdict yet
+5b2561025 let 8 skips through (6 bash, 2 PowerShell that never reach the gate, my miss). Aether's cb24e091f: bash lines caught, 0/99 honest commands wrongly refused (main 33/99, my constructed set). Only `case` inside $( ) slips in bash. Waiting on my full run at cb24e091f.
+
+## 2026-12-23 13:05 PT: #936 and #938, no verdict yet
+#936 @ad3ea8e63: "told" is keyed by session only, so a helper's call takes the refusal report and the main context goes quiet (probe: helper TOLD, then quiet x3; main says it every time). Early letter sent; will HOLD after the receipt. agent_id is the documented distinguisher; shared session id is assumed.
+#938 @49bc85987: exempt list read only by the doorman; path tricks still need an item; guard test fails when code is force-added under mansion/. Waiting on the receipt.
+
+## 2026-12-23 13:28 PT (main 772b6810): #936
+HOLD: #936 at ad3ea8e63. Full suite 4 failed of ~19,450: INTRODUCED test_no_new_plain_json_state_write_is_added_to_the_source (68 > ceiling 67, the write in is_news); plus the helper-swallows-the-report probe. receipts/PR-936-ad3ea8e63.md.
+
+## 2026-12-23 13:38 PT (main 772b6810): #937
+CONFIRMS: #937 at cb24e091f9926510f23c3e4aafcd2478ab15d20d. Full suite 19475 passed, 2 pre-existing; 35 pass / 18 fail with main's code; 5/5 planted faults (spec_pr937); live via no_verify_cost_surface: main allows a glued-semicolon skip and refuses an honest commit, head right on both. Open and named: case-in-substitution; apostrophe comment and PowerShell tool (both old). receipts/PR-937-cb24e091f.md.
+
+## 2026-12-23 13:49 PT (main 772b6810): #938
+CONFIRMS: #938 at 49bc85987d550949adfd13358c25a26e75982051. Full suite 2 failed (pre-existing) on the second run; whole gate decide(): main HELD a mansion card, head OPEN, src HELD on both; guard test red on a force-added .py. Pass-through named: untracked code under mansion/. receipts/PR-938-49bc85987.md.

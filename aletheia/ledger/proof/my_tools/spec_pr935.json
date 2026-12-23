@@ -1,0 +1,35 @@
+{
+ "tree": "C:/Users/aethe/Documents/Aletheia/local_only/pr935",
+ "env": {
+  "PYTHONPATH": "{tree}/src"
+ },
+ "fresh_db_env": "DIVINEOS_DB",
+ "require": [
+  "tests/conftest.py",
+  "tests/test_command_root_starts_in_fresh_home.py"
+ ],
+ "timeout": 900,
+ "cmd": [
+  "C:/Users/aethe/Documents/Aletheia/house_checkout/venv/Scripts/python.exe",
+  "-m",
+  "pytest",
+  "tests/test_command_root_starts_in_fresh_home.py",
+  "-q",
+  "-p",
+  "no:cacheprovider",
+  "--no-header",
+  "-x"
+ ],
+ "mutants": [
+  {
+   "name": "Q1 child not given this checkout",
+   "edits": [
+    {
+     "file": "tests/test_command_root_starts_in_fresh_home.py",
+     "old": "    env[\"PYTHONPATH\"] = os.pathsep.join(p for p in (str(REPO_SRC), env.get(\"PYTHONPATH\")) if p)\n",
+     "new": "    env.pop(\"PYTHONPATH\", None)\n"
+    }
+   ]
+  }
+ ]
+}

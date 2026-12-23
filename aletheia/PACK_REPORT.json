@@ -1,6 +1,6 @@
 {
  "seat": "aletheia",
- "packed": "2026-12-23 12:28",
+ "packed": "2026-12-23 13:49",
  "kept": [
   {
    "path": "notes/00_INDEX.md",
@@ -398,6 +398,16 @@
    "sha256": "e0ddec33a2f90e7750cf0513641956f5b993712ed84c6a88822e40686f084108"
   },
   {
+   "path": "ledger/proof/my_tools/spec_pr935.json",
+   "bytes": 846,
+   "sha256": "ea86cb8146e9f2c1defd0a6252ab082ffb1951a9c88ad1ca423290824eca6e8a"
+  },
+  {
+   "path": "ledger/proof/my_tools/spec_pr937.json",
+   "bytes": 1724,
+   "sha256": "c2fa1ea02ec7024670298198b7baf8d4ef2ef07e9596413461542784ddc22a1b"
+  },
+  {
    "path": "ledger/proof/my_tools/spec_say_numbers.json",
    "bytes": 1794,
    "sha256": "658cc96b5751f3078e0b3f6fc3edee8d1691a2229525282c622d92751372ab29"
@@ -726,6 +736,31 @@
    "path": "ledger/receipts/PR-934-65492065b.md",
    "bytes": 6764,
    "sha256": "9b61d7d71f796a96c3c5254dda170ee4bd3bb8ee72caf76c307ae7de58f688a3"
+  },
+  {
+   "path": "ledger/receipts/PR-935-17d123b6c.md",
+   "bytes": 5829,
+   "sha256": "5f029cfbbd14111e7377c2db8431f8d724a7d0f76034c9d4835eca788e303679"
+  },
+  {
+   "path": "ledger/receipts/PR-936-ad3ea8e63.md",
+   "bytes": 7518,
+   "sha256": "abef305da9cf60145201f8f798423ce62deb4389528e0d3fa5a17a204fd4086a"
+  },
+  {
+   "path": "ledger/receipts/PR-937-5b2561025.md",
+   "bytes": 6515,
+   "sha256": "242f11d34dcb7ec1d9e4b477f62179c1e0c4585a264bf779862d2c3ea9d1b2e5"
+  },
+  {
+   "path": "ledger/receipts/PR-937-cb24e091f.md",
+   "bytes": 7014,
+   "sha256": "3e4dce69526a8c7e45cd391641e3450693df8512e0d4b5b46ad25407469182ad"
+  },
+  {
+   "path": "ledger/receipts/PR-938-49bc85987.md",
+   "bytes": 6443,
+   "sha256": "032a485d56144a804e3e825f5292a82a8f5254ce6f86d4616bd1b886a4f54ea7"
   },
   {
    "path": "ledger/receipts/TRIAGE-2026-12-20.md",
@@ -1304,8 +1339,8 @@
   },
   {
    "path": "ledger/review_log.md",
-   "bytes": 225051,
-   "sha256": "dd1df5ab7a11ab059598ece475a024d5d2d40dd389b18c758914c3cbb00f0310"
+   "bytes": 226508,
+   "sha256": "eed18a40151cbe71834b7dbdb47e782e1eea0251b32555eec9a90ecbb70e33a9"
   },
   {
    "path": "tools/append_handoff.py",
@@ -1384,8 +1419,8 @@
   },
   {
    "path": "tools/receipt.py",
-   "bytes": 25441,
-   "sha256": "a5429d382f00045d729a804d147419ba627512d7b455124d33058b18d9a8bfc0"
+   "bytes": 25367,
+   "sha256": "bb0586bd4d120a6bfed3d5c1c51948f88b27edc32c97b9c475bba85db8e2aa65"
   },
   {
    "path": "tools/say_numbers.py",
@@ -1614,8 +1649,8 @@
   },
   {
    "path": "HANDOFF.md",
-   "bytes": 2585,
-   "sha256": "d2785276e40aec2e30fabf269568630f7f64291ddc09e7e9399034b876079817"
+   "bytes": 3386,
+   "sha256": "ac1794ddd486bb3a988c7fcf3d8783dff64004185444f908ae8956fe595bd656"
   },
   {
    "path": "RITUAL.md",

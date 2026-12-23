@@ -339,6 +339,10 @@ def main(n):
                 # one file per KIND of run, so a re-run of a few tests alone can never overwrite the whole run's record
                 # (2026-12-22: I read 'the last file' as the full run's and it was the last small re-run)
                 _sh.copyfile(x, keep / ("junit_full_run.xml" if extra else "junit_alone_last.xml"))
+                # and one per PR and head, so the NEXT receipt cannot overwrite the evidence for this one
+                # (2026-12-23: 938 had a failure I could not name and 936's run had already replaced its record)
+                if extra:
+                    _sh.copyfile(x, keep / f"junit_full_PR-{int(sys.argv[1])}-{pathlib.Path(w).name[-20:]}-{int(time.time())}.xml")
             except OSError:
                 pass
             return rc_, o_, junit_results(x)
