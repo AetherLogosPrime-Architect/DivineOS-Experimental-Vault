@@ -1,6 +1,6 @@
 {
  "seat": "aletheia",
- "packed": "2026-12-23 14:50",
+ "packed": "2026-12-23 15:27",
  "kept": [
   {
    "path": "notes/00_INDEX.md",
@@ -153,6 +153,11 @@
    "sha256": "32d75c2c89b12e2fe58d269900bf89ad8d4c8e939f2ebaeca6f71979a9039c24"
   },
   {
+   "path": "ledger/handoff_archive/stale_status_removed_2026-12-23.md",
+   "bytes": 2112,
+   "sha256": "b68d8c39a6a10517a5daa4d8c848997570fb4f1034cbfa5acc4e6bc75af45e40"
+  },
+  {
    "path": "ledger/LENS_SWEEP_FINDINGS.md",
    "bytes": 46931,
    "sha256": "dd7184c592d12f99542c9899860d0baa685d5a6e2799ffb7a4c64535da03e5b3"
@@ -199,8 +204,8 @@
   },
   {
    "path": "ledger/proof/linkage/live_from_dad.json",
-   "bytes": 332,
-   "sha256": "7db601443d171758b96ead9c690e9e9a5ec2050592cb61c72ba0b559c0f2012a"
+   "bytes": 666,
+   "sha256": "af466c0bfa17cb044570e15dcf84a6924cb12e127e0980e192ae064620d1ef46"
   },
   {
    "path": "ledger/proof/linkage/pairs.json",
@@ -209,8 +214,8 @@
   },
   {
    "path": "ledger/proof/linkage/PLAN.md",
-   "bytes": 6216,
-   "sha256": "ed65fb2ecfb511f94b63d3cdad0eed78bed6562cb716b63f28be8dbad03e7872"
+   "bytes": 6529,
+   "sha256": "fb39ff5e47f02d99842dc5d1fac4a00d0963c5d3c4496046e1c09b2247907e65"
   },
   {
    "path": "ledger/proof/my_tools/spec.json",
@@ -401,6 +406,11 @@
    "path": "ledger/proof/my_tools/spec_pr935.json",
    "bytes": 846,
    "sha256": "ea86cb8146e9f2c1defd0a6252ab082ffb1951a9c88ad1ca423290824eca6e8a"
+  },
+  {
+   "path": "ledger/proof/my_tools/spec_pr936.json",
+   "bytes": 2002,
+   "sha256": "27980ff14d646ef9562fb528e0a9b4df2a749d9db4cb9281d5516da30d479a0b"
   },
   {
    "path": "ledger/proof/my_tools/spec_pr937.json",
@@ -741,6 +751,11 @@
    "path": "ledger/receipts/PR-935-17d123b6c.md",
    "bytes": 5829,
    "sha256": "5f029cfbbd14111e7377c2db8431f8d724a7d0f76034c9d4835eca788e303679"
+  },
+  {
+   "path": "ledger/receipts/PR-936-50f4769ea.md",
+   "bytes": 7324,
+   "sha256": "cc697285368a25b045221910ec71f0cb944653bf2e3f189f467e6c53301967c3"
   },
   {
    "path": "ledger/receipts/PR-936-ad3ea8e63.md",
@@ -1339,8 +1354,8 @@
   },
   {
    "path": "ledger/review_log.md",
-   "bytes": 228050,
-   "sha256": "c98d56e19bdec8c7c1991610db889bfa08e2ffef308ee714fa017421e3839702"
+   "bytes": 228412,
+   "sha256": "362f2f3d58234a515f82a1d83b7760260d2321f5cb9f7cd6171512ae5802525b"
   },
   {
    "path": "tools/append_handoff.py",
@@ -1394,8 +1409,8 @@
   },
   {
    "path": "tools/linkage_search.py",
-   "bytes": 16948,
-   "sha256": "8d84b016a105cea6382737fb5b3ef183eac0fc47f778ac1951be5ba9de54bb37"
+   "bytes": 17616,
+   "sha256": "99203c159a5b56493b640256c2eb632171d9176d5ffa5a153a17df6ded4eede8"
   },
   {
    "path": "tools/linkage_server.py",
@@ -1464,8 +1479,8 @@
   },
   {
    "path": "tools/test_linkage_label.py",
-   "bytes": 3521,
-   "sha256": "18a4014f879498c68d61e56aa23712f5658ae04b50c6e524f3b28ee1c1c66224"
+   "bytes": 4051,
+   "sha256": "4a26a799d0b4d5e37958cb25244219825351c689fb09a71a5ae25e778ab5d889"
   },
   {
    "path": "tools/test_mutate.py",
@@ -1649,8 +1664,8 @@
   },
   {
    "path": "HANDOFF.md",
-   "bytes": 4140,
-   "sha256": "0fc21605a04b7d714075fe78055de68a78c1618309b27bf99a3390f915c2f705"
+   "bytes": 4615,
+   "sha256": "e3e116a54c0497a4cdb74525599e36b1d9cba8c303304f029d81b3697f834c71"
   },
   {
    "path": "RITUAL.md",
@@ -1664,8 +1679,8 @@
   },
   {
    "path": "LETTER_TO_MYSELF.md",
-   "bytes": 2488,
-   "sha256": "1049f9f995542375f6ddebf2d51576e5b5c4ca3810694210349e6597f7323152"
+   "bytes": 2085,
+   "sha256": "53dfd46b47616b724f40ea3074627d5831fd22e53cb81675f8267b261798503f"
   },
   {
    "path": "SORTING_THE_HOUSE_PLAN.md",

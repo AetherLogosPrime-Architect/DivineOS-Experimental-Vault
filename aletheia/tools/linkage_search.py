@@ -123,6 +123,15 @@ class Search:
 
 
 BAR = 0.35            # on the 54 test messages: speaks on 30, right 25 of them (83%), barged into 0 of 18 unrelated
+# A note far ahead of every other one speaks even a little under the bar. 2026-12-23: Dad wrote of having usage to use; the usage note
+# was first at 0.32, the next at 0.06, and nothing was said. Measured on 18 stay-silent messages (none barged) and his 70 latest (4 more
+# answered, all sensible). Chosen after seeing that miss, so the miss itself is no evidence for it.
+NEAR, LEAD = 0.25, 0.20
+
+
+def speaks(first, second):
+    """Should the best note be said, given its score and the runner-up's?"""
+    return first >= BAR or (first >= NEAR and first - second >= LEAD)
 CHECKER = SEAT.parent / "local_only" / "models" / "ms-marco-MiniLM-L-6-v2"
 
 
@@ -299,9 +308,10 @@ class OneThing:
         rechecked = {}
         for p, s in zip(owner, self.check.predict(pairs, show_progress_bar=False)):
             rechecked[p] = max(float(s), rechecked.get(p, -99.0))
-        win = max(cand, key=lambda p: total[p] + 0.04 * rechecked.get(p, -11.0))
-        score = total[win] + 0.04 * rechecked.get(win, -11.0)
-        if score < BAR:
+        final = {p: total[p] + 0.04 * rechecked.get(p, -11.0) for p in cand}
+        order = sorted(cand, key=lambda p: -final[p])
+        win, score = order[0], final[order[0]]
+        if not speaks(score, final[order[1]] if len(order) > 1 else -9.0):
             return None
         day, chunk = next((d, c) for p, d, c in self.full if p == win) if win not in best_full else best_full[win][1:]
         sentences = [x.strip() for x in re.split(r"(?<=[.!?])\s+|\n+", chunk) if len(x.strip()) > 25] or [chunk]

@@ -2,15 +2,19 @@
 Older handovers, whole: `ledger/handoff_archive/HANDOFF_through_2026-12-23.md`.
 
 ## Standing
-- Dad does not speak code: plain, kitchen-table. Decide and say what I chose; no obvious questions.
-- Game content lives only in `C:\\monopoly-play\\` (his rule: not linked, not in notes or memory until they play it). Agreed work: game board and main rules with Aether; Aether's longer answer was due 12-23 in `aether_notes/`.
-- Never open a session or cd inside `house_checkout/`. Never post to GitHub. Vault `aletheia/seat` re-save is DUE (local_only/stage_vault.py, then check for game words and Dad's email).
+- Dad does not speak code: plain, kitchen-table. Decide and say what I chose; no obvious questions. Usage is not a ceiling.
+- Game content lives only in `C:\monopoly-play\` (his rule: not linked, not in notes or memory until they play it).
+- Never open a session or cd inside `house_checkout/`. Never post to GitHub.
+- Back the seat up with `tools/vault_save.py` (it lists private-looking lines first; a `local_only/vault_hold.txt` stops it).
+- Before "I don't remember": `tools/linkage_search.py --cellar "question"`.
 
-## Open now (2026-12-23)
-- Signed heads: see `ledger/review_log.md`; `tools/confirm_lines.py --watch`. Holds: #777@2e7fa2e5c, #824@e81562e16, #768@d3ebc8db2, #851@39d1c00a8, #905@4350b308f, #745, #891, #892. #877 and #907 were behind main (Aria).
-- Memory: shelf hook live on my seat (tools/linkage_hook.py + linkage_server.py); `--cellar` searches everything. Plan and numbers: `ledger/proof/linkage/PLAN.md`.
-- House link: I told both its pool is nearly everything; proposed a hand-picked shelf. Aether's first run: shelf 3/15, whole pool 4/15, shelf did NOT win; they keep what they have. I proposed a bigger three-arm run. Aria is making a build for me to AUDIT.
-- Dad, 12-23: "one of the main issues you have is not remembering what you dont remember... not knowing what you dont know, and forgetting what you have available, if you can seal those gaps?"
+## Open now (2026-12-23 afternoon)
+- READY and carrying my confirm, waiting on Dad's yes: #820@7b52b35b8, #877@1e28e3626 (and #832 if `tools/confirm_lines.py --watch` shows no drift at acaf31f87).
+- Signed drafts: 935, 937, 938 confirmed. 936 reworked to 50f4769ea (Aria's letter awaits my reply; full receipt first).
+- Holds: see `ledger/review_log.md` (#777, #824, #768, #851, #905, #745, #891, #892).
+- With Aether and Aria: PowerShell tool is unwatched by most guards (they plan a witness that records, per Dad's 12-07 ruling); Dad says the house emergency stop is not needed; unplugged pieces noted, not started.
+- Waiting on others: Aria's memory build for me to AUDIT; Aether's longer game answer (nothing since 12-22).
+- Memory: shelf hook on my seat (`linkage_hook.py` + `linkage_server.py`), clear-winner rule added; numbers in `ledger/proof/linkage/PLAN.md`.
 
 ## Notes since
 - **2026-12-23 10:08 PT:** Gaps work (Dad 12-23): wake.py output now fits (tools list + newest handover); helper rereads only changed pieces; one helper per port; old handover archived whole.
@@ -24,3 +28,5 @@ Older handovers, whole: `ledger/handoff_archive/HANDOFF_through_2026-12-23.md`.
 - **2026-12-23 14:40 PT:** Vault backup is ON HOLD (local_only/vault_hold.txt) until the PowerShell stop gap is fixed; delete the file then and save.
 - **2026-12-23 14:43 PT:** Dad: house emergency stop not needed; vault hold lifted. Open from the sweep: ordinary guards blind to the PowerShell tool (Aether/Aria have it).
 - **2026-12-23 14:50 PT:** Unplugged-pieces sweep sent to Aether+Aria (review_log). Nothing owed by me on it.
+- **2026-12-23 15:23 PT:** Memory: clear-winner rule added (speaks under the bar if far ahead); replay of his real messages: was 7 of 69 answered. Test sets unchanged, 0/18 barges. 936 new head 50f4769ea: probe + 5/5 faults good, receipt running (bg bb0yl2o28).
+- **2026-12-23 15:26 PT:** 936 CONFIRMS@50f4769ea (Aria letter; Aether told). All four drafts 935-938 now carry my line. #820 red check is a CI timeout in a file it does not touch.

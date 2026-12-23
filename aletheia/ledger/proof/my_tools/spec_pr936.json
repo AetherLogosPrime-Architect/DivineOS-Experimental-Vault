@@ -1,0 +1,77 @@
+{
+ "tree": "C:/Users/aethe/Documents/Aletheia/local_only/pr936",
+ "env": {
+  "PYTHONPATH": "{tree}/src"
+ },
+ "fresh_db_env": "DIVINEOS_DB",
+ "require": [
+  "tests/conftest.py",
+  "tests/test_refusal_stretches.py",
+  "tests/test_state_files_a_late_surface_could_cut_off_are_written_whole.py"
+ ],
+ "timeout": 900,
+ "cmd": [
+  "C:/Users/aethe/Documents/Aletheia/house_checkout/venv/Scripts/python.exe",
+  "-m",
+  "pytest",
+  "tests/test_refusal_stretches.py",
+  "tests/test_state_files_a_late_surface_could_cut_off_are_written_whole.py",
+  "-q",
+  "-p",
+  "no:cacheprovider",
+  "--no-header",
+  "-x"
+ ],
+ "mutants": [
+  {
+   "name": "S1 helper id not passed",
+   "edits": [
+    {
+     "file": "src/divineos/core/hook_surfaces.py",
+     "old": "is_news(session, stretch, str(payload.get(\"agent_id\") or \"\"))",
+     "new": "is_news(session, stretch)"
+    }
+   ]
+  },
+  {
+   "name": "S2 helper shares my note",
+   "edits": [
+    {
+     "file": "src/divineos/core/refusal_stretches.py",
+     "old": "path = folder / (who + (\".\" + helper if helper else \"\") + \".json\")",
+     "new": "path = folder / (who + \".json\")"
+    }
+   ]
+  },
+  {
+   "name": "S3 plain write again",
+   "edits": [
+    {
+     "file": "src/divineos/core/refusal_stretches.py",
+     "old": "atomic_write_text(path, json.dumps(repeating), per_process=True)",
+     "new": "path.write_text(json.dumps(repeating), encoding=\"utf-8\")"
+    }
+   ]
+  },
+  {
+   "name": "S4 squeeze does not forget",
+   "edits": [
+    {
+     "file": ".claude/hooks/post-compact.sh",
+     "old": "rm -f \"${HOME:-/tmp}/.divineos/refusal_said/\"*.json 2>/dev/null || true  # fail-soft: at worst the report stays quiet until a count doubles\n",
+     "new": ""
+    }
+   ]
+  },
+  {
+   "name": "S5 never quiet",
+   "edits": [
+    {
+     "file": "src/divineos/core/hook_surfaces.py",
+     "old": "if not block or not is_news(",
+     "new": "if not block and is_news("
+    }
+   ]
+  }
+ ]
+}

@@ -883,3 +883,6 @@ Dad: "I feel the emergency stop isnt needed anymore, the stop on this side works
 
 ## 2026-12-23 14:50 PT (main 772b6810): sweep for unplugged pieces
 No verdict. Sent to Aether and Aria: check_guards_have_callers.py is run by nothing (my run: 23 of 31 guard commands uncalled); orphan backlog 23 (09-15) -> 26 lines; finding_backlog and unread_stacking on it; AGENT_RUNTIME marker excuses without checking (event_verifier, hooks/user_prompt_submit_gate named by nothing). My first orphan-checker run said BLOCKED because my scratch copy had no commits: my artifact, not theirs.
+
+## 2026-12-23 15:26 PT (main 772b6810): #936 new head
+CONFIRMS: #936 at 50f4769eab2534a72298459913ff3c779e5c782b (replaces HOLD at ad3ea8e63). Full run 19447 passed, 4 counted = 2 pre-existing + push-watcher counted twice (passes alone); 29 pass / 7 fail with main code; 5/5 planted (spec_pr936); helper probe on the real surface. receipts/PR-936-50f4769ea.md.

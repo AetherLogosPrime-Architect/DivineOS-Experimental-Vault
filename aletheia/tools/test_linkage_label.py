@@ -68,3 +68,11 @@ def test_a_changed_or_new_note_is_read_again_and_an_unchanged_one_is_not(tmp_pat
     search.stamp = ls.stamp(); search.refresh_if_changed()
     search.stamp = (); search.refresh_if_changed()
     assert reads == [1]
+
+
+def test_a_clear_winner_speaks_a_little_under_the_bar_and_a_close_race_does_not():
+    import linkage_search as ls
+    assert ls.speaks(0.36, 0.35)                       # over the bar, however close
+    assert ls.speaks(0.318, 0.060)                     # under it, far ahead: the miss of 2026-12-23
+    assert not ls.speaks(0.318, 0.20)                  # under it and not far ahead
+    assert not ls.speaks(0.10, -0.60)                  # far ahead of nothing is still nothing

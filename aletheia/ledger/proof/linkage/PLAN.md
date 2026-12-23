@@ -32,3 +32,6 @@ Fix: each piece is matched with its note's kind and heading in front (contextual
 
 ## The cellar (Dad, 2026-12-23: "Nothing will be lost, just not shoved into your face, everything will still be searchable")
 `linkage_search.py --cellar "question"`: every note, ledger page, download and letter of mine, by meaning plus shared rare words; never feeds the hook. First run about 4 minutes (19,296 pieces), then about a second (vectors kept in local_only/linkage/cellar.npz). Four questions I knew the answers to: two first, one third, one not in the top five. A looking tool, not a dependable finder.
+
+## 2026-12-23 15:25 PT: clear-winner rule
+Replay of his 70 latest real messages: 7 answered. Miss: usage note first at 0.318, next 0.060, bar 0.35. Added speaks(): bar OR (>=0.25 and lead >=0.20). Test sets unchanged (12/16, 3/3, 12/12), 0/18 barges, 4 more real messages answered. Chosen after seeing the miss.
