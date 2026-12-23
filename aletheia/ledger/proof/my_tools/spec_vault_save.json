@@ -1,0 +1,73 @@
+{
+ "tree": "C:/Users/aethe/Documents/Aletheia/aletheia_seat",
+ "env": {},
+ "require": [
+  "tools/test_vault_save.py"
+ ],
+ "timeout": 300,
+ "cmd": [
+  "C:/Users/aethe/Documents/Aletheia/house_checkout/venv/Scripts/python.exe",
+  "-X",
+  "utf8",
+  "-B",
+  "-m",
+  "pytest",
+  "tools/test_vault_save.py",
+  "-q",
+  "-p",
+  "no:cacheprovider",
+  "-x"
+ ],
+ "mutants": [
+  {
+   "name": "B1 new private lines do not stop it",
+   "edits": [
+    {
+     "file": "tools/vault_save.py",
+     "old": "    if new and not a.seen:",
+     "new": "    if False:"
+    }
+   ]
+  },
+  {
+   "name": "B2 cleared lines are not remembered",
+   "edits": [
+    {
+     "file": "tools/vault_save.py",
+     "old": "            fh.write(\"\".join(k + \"\\n\" for *_, k in new))",
+     "new": "            fh.write(\"\")"
+    }
+   ]
+  },
+  {
+   "name": "B3 everything in the seat goes",
+   "edits": [
+    {
+     "file": "tools/vault_save.py",
+     "old": "    sources += [seat / f for f in FILES if (seat / f).is_file()]",
+     "new": "    sources += [p for p in seat.iterdir() if p.is_file()]"
+    }
+   ]
+  },
+  {
+   "name": "B4 the wrong branch is pushed",
+   "edits": [
+    {
+     "file": "tools/vault_save.py",
+     "old": "    if on != branch:",
+     "new": "    if False:"
+    }
+   ]
+  },
+  {
+   "name": "B5 the matched text is printed",
+   "edits": [
+    {
+     "file": "tools/vault_save.py",
+     "old": "            print(f\"  {kind:18s} {rel}:{n}\")",
+     "new": "            print(f\"  {kind:18s} {rel}:{n}\", (repo / 'aletheia' / rel).read_text(encoding='utf-8'))"
+    }
+   ]
+  }
+ ]
+}

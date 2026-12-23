@@ -1,0 +1,65 @@
+{
+ "tree": "C:/Users/aethe/Documents/Aletheia/local_only/pr877c",
+ "env": {
+  "PYTHONPATH": "{tree}/src"
+ },
+ "fresh_db_env": "DIVINEOS_DB",
+ "require": [
+  "tests/conftest.py",
+  "tests/test_the_acting_seat_is_one_function_and_no_actor_is_typed_in.py"
+ ],
+ "timeout": 900,
+ "cmd": [
+  "C:/Users/aethe/Documents/Aletheia/house_checkout/venv/Scripts/python.exe",
+  "-m",
+  "pytest",
+  "tests/test_the_acting_seat_is_one_function_and_no_actor_is_typed_in.py",
+  "-q",
+  "-p",
+  "no:cacheprovider",
+  "--no-header",
+  "-x"
+ ],
+ "mutants": [
+  {
+   "name": "P1 mansion types the name",
+   "edits": [
+    {
+     "file": "src/divineos/cli/mansion_commands.py",
+     "old": "                    \"COUNCIL_LENS_LOADED\",\n                    acting_seat(),",
+     "new": "                    \"COUNCIL_LENS_LOADED\",\n                    \"aether\","
+    }
+   ]
+  },
+  {
+   "name": "P2 council walk types the name",
+   "edits": [
+    {
+     "file": "src/divineos/core/council_walk.py",
+     "old": "            \"COUNCIL_LENS_LOADED\",\n            acting_seat(),",
+     "new": "            \"COUNCIL_LENS_LOADED\",\n            \"aether\","
+    }
+   ]
+  },
+  {
+   "name": "P3 unmeasured types the name",
+   "edits": [
+    {
+     "file": "src/divineos/core/unmeasured_quantity.py",
+     "old": "            \"UNMEASURED_QUANTITY_CHECK\",\n            acting_seat(),",
+     "new": "            \"UNMEASURED_QUANTITY_CHECK\",\n            \"aether\","
+    }
+   ]
+  },
+  {
+   "name": "P4 push record types the name",
+   "edits": [
+    {
+     "file": "src/divineos/core/push_orchestrator/__init__.py",
+     "old": "actor=acting_seat()",
+     "new": "actor=\"aether\""
+    }
+   ]
+  }
+ ]
+}
