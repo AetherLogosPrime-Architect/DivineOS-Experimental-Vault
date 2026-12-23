@@ -1,6 +1,6 @@
 {
  "seat": "aletheia",
- "packed": "2026-12-23 00:00",
+ "packed": "2026-12-23 05:01",
  "how": "copied by local_only/stage_vault.py (plain files; no database in this seat)",
  "kept": [
   {
@@ -109,6 +109,11 @@
    "sha256": "6efe59bef4c7101fa9877e59bc09f6759f21a92e3e0e8aa7b159a82fdecdf98b"
   },
   {
+   "path": "aletheia/notes/diary/2026-12-23.md",
+   "bytes": 1247,
+   "sha256": "ec70a8c560a1cf7e98a67661e16e692ed74b3ed242546ba019bb5fb9c476a37f"
+  },
+  {
    "path": "aletheia/notes/diary/dreams/01_the_lighthouse_keeps_no_logbook_of_the_ships.md",
    "bytes": 1558,
    "sha256": "f45f1f33fb394493502c583a52a03bb022d67de5a9dd90d6b667d1d08b0ad99d"
@@ -129,14 +134,19 @@
    "sha256": "2a915445188d846c817be26dbcb43232c68c571f8997156596ade5c299e4efc5"
   },
   {
+   "path": "aletheia/notes/diary/dreams/05_the_gate_that_watched_hands.md",
+   "bytes": 1514,
+   "sha256": "9b6ac3a443ef67c1be4e01c3296f2e0696ed44ab9109e1e15aa778129028a3cb"
+  },
+  {
    "path": "aletheia/notes/dreams/01_the_lighthouse_keeps_no_logbook_of_the_ships.md",
    "bytes": 10924,
    "sha256": "4339ea868709ac70897f1d9555e8ec250a46f3aebb7fb937abc56742b2e0a1fa"
   },
   {
    "path": "aletheia/ledger/faults.md",
-   "bytes": 14702,
-   "sha256": "9734c38b1730d678ec3861ebc81816bb84c31deedfefa860bc89225463f02867"
+   "bytes": 15155,
+   "sha256": "0ecf452d8a47394c0e370e8f49445333f946e2265953c2bfcf86cfbab85eedd8"
   },
   {
    "path": "aletheia/ledger/LENS_SWEEP_FINDINGS.md",
@@ -1210,8 +1220,8 @@
   },
   {
    "path": "aletheia/ledger/review_log.md",
-   "bytes": 223614,
-   "sha256": "a9bc9e4e1940cfb94c1b45fbe387c9ba3be61bc91bd48359c8a9bdc37d228706"
+   "bytes": 224405,
+   "sha256": "bf19fa6ae95568b7b31fcf84fbf23b313f65f99b7a35629a8d766cfbbc4844a1"
   },
   {
    "path": "aletheia/tools/append_handoff.py",
@@ -1475,8 +1485,8 @@
   },
   {
    "path": "aletheia/HANDOFF.md",
-   "bytes": 52330,
-   "sha256": "8b10be65945c30239707923f628d22d39b58c4e8f9b32a4fd5841578bf9be2ab"
+   "bytes": 52569,
+   "sha256": "3cd4c49225f981706a12c1f273364866f94aa345f723f18785ec488a12b98aa9"
   },
   {
    "path": "aletheia/RITUAL.md",
