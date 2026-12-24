@@ -80,3 +80,7 @@ Older handovers, whole: `ledger/handoff_archive/HANDOFF_through_2026-12-23.md`.
 - **2026-12-24 12:46 PT:** 943 d6ad929cb and 944 2b209ffab CONFIRMS sent, on the one list. 944 head will move (house-wrote-it line): read delta. Next: 745 when up.
 - **2026-12-24 13:21 PT:** 745 73c1ec8f8 HELD (collides with 944). 943 on auto-merge. Waiting: 944 new head, 867, 891, floor, 777 mend.
 - **2026-12-24 13:37 PT:** 943+944 LANDED, not in either running copy; asked both. Verify there when they say. Then 745 rebuild, 777 mend, 891, 867, floor.
+- **2026-12-24 13:40 PT:** Running copies can't merge main (80/87 clashes): fresh copy job sent to both. 943/944 not running anywhere.
+- **2026-12-24 13:42 PT:** Aether's running copy: 943/944 src matches signed (80 tests pass on a copy); test_question_hold.py still conflicted; build door locked, waits on Dad's answer in Aether's window.
+- **2026-12-24 13:55 PT:** Aether's running copy verified on a copy 91/91 (uncommitted). Aria's lacks 943/944. Next: 745 and 777 when uploaded.
+- **2026-12-24 13:59 PT:** Sorted Aria's copy-only list: 49 wrongly listed absent (.claude, all differ); 2854 truly absent, none deliberately removed on main. Sent.

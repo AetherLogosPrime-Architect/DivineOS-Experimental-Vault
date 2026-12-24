@@ -40,3 +40,9 @@ HIS KEEP GOING IS EATEN (12-24 12:30): typed mid-work, the two doors turn it int
 DELETE GUARD (12-24 12:37, mine): rm -rf build/../src passes on main; a throwaway name anywhere excuses the path. Sent Aether, own mend after 777.
 
 LANDED 12-24: 943 (13:25), 944 (13:35), his yes 12:56 for both. NOT RUNNING in either copy at 13:36 (behind 104 / 82). Asked both.
+BOTH RUNNING COPIES cannot merge main (trial: Aether 80 clashes, Aria 87); need fresh copy + carry-over before 943/944 count. I read the new one at its doors.
+AETHER'S running copy (13:54): 943/944 in, uncommitted, 91/91 on my copy of it. Aria's: not in; fresh copy job.
+
+TOOL NOTE: Git Bash mangles rev:.claude/... arguments; check presence with ls-tree, never cat-file rev:path in Git Bash.
+
+BUILD DOOR (12-24 14:20): asks walks for a clean merge of main (931; also 844 853 753). Sent Aether a shape: tree equals git auto-merge => owes nothing.
