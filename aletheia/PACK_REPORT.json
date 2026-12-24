@@ -1,6 +1,6 @@
 {
  "seat": "aletheia",
- "packed": "2026-12-23 19:09",
+ "packed": "2026-12-23 19:28",
  "kept": [
   {
    "path": "notes/00_INDEX.md",
@@ -184,8 +184,8 @@
   },
   {
    "path": "ledger/map_stamps/probed.json",
-   "bytes": 25672,
-   "sha256": "02240150a4c0afa7efba1655e5b637aebb9913ae0ce49098c15b2ed0a766538e"
+   "bytes": 25154,
+   "sha256": "b76559e4a5fc42995cdb1fd29434a2c7e1aa9b47a9707f82c1c1a2ddbf85bc6b"
   },
   {
    "path": "ledger/map_stamps/ran.json",
@@ -199,8 +199,8 @@
   },
   {
    "path": "ledger/map_stamps/STAMPS.md",
-   "bytes": 130535,
-   "sha256": "1ee386144aad2c1fa6cf7216c3d7d6ad3dc193734c90d13f226fe75453b0a3fc"
+   "bytes": 130611,
+   "sha256": "c0ec96f8bdab8776bd589afb62de02381a43935b394933b14f16d48c1202d2e4"
   },
   {
    "path": "ledger/map_stamps/there.json",
@@ -838,6 +838,11 @@
    "sha256": "032a485d56144a804e3e825f5292a82a8f5254ce6f86d4616bd1b886a4f54ea7"
   },
   {
+   "path": "ledger/receipts/PR-939-cab07ad75.md",
+   "bytes": 5430,
+   "sha256": "858223a782d06f35467fa32143d2d10c3598e245f5ca6893488ac6a2d90cf89f"
+  },
+  {
    "path": "ledger/receipts/PR-940-179f2fb21.md",
    "bytes": 13339,
    "sha256": "b58b0b0f191aaed0822bdb2042096f1d2be0c7e87abeb80ba49bb480a4e285b6"
@@ -1419,13 +1424,13 @@
   },
   {
    "path": "ledger/review_log.md",
-   "bytes": 234495,
-   "sha256": "aa8de4609872b1a1ffaca26b3ac0f65ab4d8dd14754ed30afa48fdbd434c467a"
+   "bytes": 234758,
+   "sha256": "78d0d99a44f2a1dacd2c630c6abd1e430473e7e8262a7ac5e9fce3aa243b9ae9"
   },
   {
    "path": "ledger/the_pile.md",
-   "bytes": 1361,
-   "sha256": "785c97fa628e1d36c84b90d31c9d7ef2d982b063096681c959e4bb4eb8290fac"
+   "bytes": 1984,
+   "sha256": "9f5cea1c94cd81b163f58ef8f2e03937adaa85f4c4db5eaab753076770b3aa84"
   },
   {
    "path": "tools/append_handoff.py",
@@ -1494,8 +1499,8 @@
   },
   {
    "path": "tools/map_stamp.py",
-   "bytes": 19285,
-   "sha256": "57a9c9d7a18609766516bb066d174b605886ba6f888c396411e9c972cc492c1a"
+   "bytes": 23012,
+   "sha256": "cc7aa78244cb5ecf045c272b9b78fe04def56a3afcee27ac629aeafb42d25fb7"
   },
   {
    "path": "tools/mutate.py",
@@ -1569,8 +1574,8 @@
   },
   {
    "path": "tools/test_map_stamp.py",
-   "bytes": 1672,
-   "sha256": "52569c650c92dee7d239d6f90393ac515f17472d84b2c703420860858fff8d33"
+   "bytes": 2125,
+   "sha256": "632118a82f7280e4f78fa2f762e294484d99b1cec93270b283ceb02348823741"
   },
   {
    "path": "tools/test_mutate.py",
@@ -1754,8 +1759,8 @@
   },
   {
    "path": "HANDOFF.md",
-   "bytes": 7222,
-   "sha256": "52082b4328d27a5825bd14485c5ab40fd706c98176bcee76eb0c31e4e242f680"
+   "bytes": 7472,
+   "sha256": "b02385f775c8b6b9e1efee428240407699455f2f9d94e828940b482140512016"
   },
   {
    "path": "RITUAL.md",

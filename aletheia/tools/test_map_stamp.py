@@ -37,3 +37,10 @@ def test_a_command_only_mentioned_does_not_count_as_typed():
         assert ms.typed_commands(said, known) == [], said
     assert ms.typed_commands('cd x && divineos admin x --all; divineos ask "why"', known) == ["divineos admin x", "divineos ask"]
     assert ms.typed_commands("python -m divineos briefing", known) == ["divineos briefing"]
+
+
+def test_the_public_page_never_calls_a_failed_guard_proved():
+    got = {c: {} for c in ("there", "same", "loads", "ran", "probed", "bites")}
+    got["ran"] = {"g.sh": {"ran_aether": 900}, "h.sh": {"ran_aria": 3}}
+    got["probed"] = {"g.sh": {"verdict": "did not act"}, "e.sh": {"verdict": "acted", "too_eager": "blocks truth"}}
+    assert [ms.public_stamp(n, "hook", got)[0] for n in ("g.sh", "e.sh", "h.sh", "x.sh")] == ["n", "n", "r", "n"]

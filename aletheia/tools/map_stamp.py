@@ -358,6 +358,57 @@ def sheet():
     print("wrote", OUT / "STAMPS.md", len(lines) - 7, "parts")
 
 
+def public_stamp(name, kind, got):
+    """(code, differs) for the page. The page is PUBLIC: it says what was shown, never how a guard failed."""
+    differs = 1 if str(got["same"].get(name, "yes")) != "yes" else 0
+    ran_ = any(k.startswith("ran_") for k in got["ran"].get(name, {}))
+    seen = got["probed"].get(name, {})
+    if kind == "command":
+        code = "m" if got["there"].get(name) != "yes" else "u" if ran_ else "n"
+    elif kind == "module":
+        code = "t" if got["bites"].get(name, {}).get("verdict") == "bites" else "n"
+    elif seen.get("too_eager") or seen.get("verdict") in ("did not act", "acted wrongly"):
+        code = "n"  # watched and it failed: never shown as proved on the strength of having run
+    elif seen.get("verdict") == "acted":
+        code = "w"
+    else:
+        code = "r" if ran_ else "n"
+    return code, differs
+
+
+PAGE_JS = r"""(function(){
+var SAID={t:["\u2705 its tests notice if it breaks","good"],w:["\u2705 watched doing its job","good"],u:["\u2705 used without error","good"],
+ r:["\u25D0 has run, not yet watched","warn"],m:["\u274C not in the official house yet","bad"],n:["\u2754 not shown yet","none"]};
+function chip(text,tone){var e=document.createElement("span");e.textContent=text;
+ e.style.cssText="display:inline-block;margin:4px 6px 0 0;padding:1px 8px;border-radius:6px;font-size:12.5px;background:var(--"+tone+"-bg);color:var(--"+tone+")";return e}
+function stamp(){document.querySelectorAll(".part").forEach(function(part){
+ if(part.getAttribute("data-proof"))return; var n=part.querySelector(".n"); if(!n)return; part.setAttribute("data-proof","1");
+ var got=S[n.textContent.trim()], host=part.firstElementChild||part, said=got?SAID[got[0]]:["\u2754 from an older count, not checked","none"]; got=got||["",0];
+ host.appendChild(chip(said[0],said[1])); if(got[1])host.appendChild(chip("not yet the same in both their copies","warn"))})}
+function banner(){var first=document.querySelector("h1"); if(!first)return;
+ var names=[].map.call(document.querySelectorAll(".part .n"),function(n){return n.textContent.trim()}), proved=names.filter(function(k){return S[k]&&"twu".indexOf(S[k][0])>=0}).length;
+ var on=new Set(names), gone=names.filter(function(k){return !S[k]}).length, newer=Object.keys(S).filter(function(k){return !on.has(k)}).length;
+ var box=document.createElement("div"); box.className="how"; box.id="proofline";
+ box.innerHTML="<b>Proof check, "+DAY+":</b> "+proved+" of "+names.length+" parts have been shown to do something. Open any part to see its stamp; most of the others say not shown yet. A tick means something noticed it or ran it. It does not promise the part works."+(gone?" "+gone+" parts listed here are from an older count and were not checked.":"")+(newer?" "+newer+" newer parts are not listed on this page yet.":"");
+ first.parentNode.insertBefore(box, first.nextSibling);
+ new MutationObserver(stamp).observe(document.body,{childList:true,subtree:true})}
+banner(); stamp();
+})();
+"""
+
+
+def page():
+    """stamps.js, the one file the public map page loads beside itself."""
+    probes()
+    got = {c: load(c) for c in ("there", "same", "loads", "ran", "probed", "bites")}
+    table = {n: public_stamp(n, k, got) for n, k in parts()}
+    day = time.strftime("%B %d").replace(" 0", " ")
+    out = WORK / "page" / "stamps.js"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(f"const S={json.dumps(table, separators=(',', ':'))};\nconst DAY={json.dumps(day)};\n{PAGE_JS}", encoding="utf-8")
+    print("wrote", out, out.stat().st_size, "bytes", dict(collections.Counter(c for c, _ in table.values())), "differ", sum(d for _, d in table.values()))
+
+
 def report():
     listed = parts()
     watched = probes()
@@ -387,4 +438,4 @@ if __name__ == "__main__":
     if what == "bites":
         bites(int(sys.argv[3]) if len(sys.argv) > 3 and sys.argv[2] == "--limit" else None)
     else:
-        {"static": static, "ran": ran, "report": report, "sheet": sheet}[what]()
+        {"static": static, "ran": ran, "report": report, "sheet": sheet, "page": page}[what]()

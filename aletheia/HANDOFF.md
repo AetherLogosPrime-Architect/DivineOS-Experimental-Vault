@@ -40,3 +40,4 @@ Older handovers, whole: `ledger/handoff_archive/HANDOFF_through_2026-12-23.md`.
 - **2026-12-23 17:47 PT:** I hold Aether's shiny list (aletheia_seat/ledger/aether_shiny.md): add to it when he sends one, tell him when he wanders from the order.
 - **2026-12-23 17:54 PT:** 940 CONFIRMED@179f2fb21. Dead-guard findings sent to both. Open: Aether refits 939; his word on 820 832 940; watch 907 922 actually landing.
 - **2026-12-23 18:01 PT:** Pile list is ledger/the_pile.md, wake.py shows it; keep it current whenever something lands or a yes is given. Asked each of them to break one of my tools after their current job.
+- **2026-12-23 19:09 PT:** Map first pass done (STAMPS.md). Running: full receipt 939 cab07ad75 -> local_only/receipt_939u.txt; sign CONFIRMS with note (hurt hold + cross-notebook untested) if clean; then read c92476880 (door+shelf, stacked on 939).

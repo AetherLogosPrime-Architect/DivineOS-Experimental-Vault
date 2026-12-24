@@ -96,11 +96,13 @@
 "verdict": "acted"
 },
 "continuity-anchor-surface.sh": {
-"how": "seeded continuity marker -> no output (bash /c/ path pasted into Windows Python)",
+"how": "RE-RUN BY ME: prints nothing as shipped, 617 chars with the address translated",
+"mine": true,
 "verdict": "did not act"
 },
 "continuity-frame-detector.sh": {
-"how": "'note for future me, the next session can pick it up' wrote no marker: same /c/... folder handed to Python (continuity-frame-detector.sh:57). CONTROL: cygpath version wrote 2 markers; negative wrote none",
+"how": "RE-RUN BY ME: writes nothing as shipped, 2 markers translated",
+"mine": true,
 "verdict": "did not act"
 },
 "continuity-frame-prime.sh": {
@@ -108,8 +110,9 @@
 "verdict": "acted"
 },
 "correction-shape-v2-stop.sh": {
-"how": "'I was wrong about that, I misread...': exit 2 and fires.jsonl row; plain yes: quiet; stop_hook_active retry: quiet",
-"verdict": "acted"
+"how": "RE-RUN BY ME: on the long live record it is cut off at its 10 s limit",
+"mine": true,
+"verdict": "did not act"
 },
 "correction_marker": {
 "how": "RE-RUN BY ME: correction through the real doorbell leaves no marker; handed directly it does",
@@ -141,7 +144,8 @@
 "verdict": "acted"
 },
 "distancing-count-surface.sh": {
-"how": "seeded continuity marker -> no output (same path fault)",
+"how": "RE-RUN BY ME: prints nothing as shipped, 802 chars translated",
+"mine": true,
 "verdict": "did not act"
 },
 "doorbell-post-tool-use.sh": {
@@ -250,8 +254,9 @@
 "verdict": "acted"
 },
 "lepos-channel-reflect.sh": {
-"how": "with a briefing loaded: wrote lepos_channel_next_surface.json for the reply. Without a briefing the CLI printed 'BLOCKED: Briefing not loaded' and recorded nothing, exit 0",
-"verdict": "acted"
+"how": "RE-RUN BY ME: on the long live record it is cut off at its 10 s limit",
+"mine": true,
+"verdict": "did not act"
 },
 "lepos-channel-surface.sh": {
 "how": "prompt -> no output; no pending reflection could be set up",
@@ -274,7 +279,8 @@
 "verdict": "acted"
 },
 "load-character-sheet.sh": {
-"how": "SessionStart payload -> 7.5k chars under top-level additionalContext; a probe on CLI 2.1.284 showed that key produces no context attachment",
+"how": "RE-CHECKED BY ME in real records: 266 runs, reached the model 0 times",
+"mine": true,
 "verdict": "did not act"
 },
 "load-dad-ranking-clause.sh": {
@@ -374,7 +380,8 @@
 "verdict": "did not act"
 },
 "post-compaction-fingerprint-surface.sh": {
-"how": "payload as session-init-once feeds it (no source field) -> exits silently; its only caller can never send source=compact, and with that forced the promise section is still missing",
+"how": "helper watched it silent; same /c/ address fault read by me",
+"mine": true,
 "verdict": "did not act"
 },
 "post-correction-integration-prime.sh": {
@@ -432,7 +439,8 @@
 "verdict": "did not act"
 },
 "promise-reach-detector.sh": {
-"how": "'I'll fix the lantern wiring after this.' wrote no marker: bash hands Python /c/Users/... (promise-reach-detector.sh:66) which Windows Python cannot write. CONTROL: same script with the folder passed through cygpath wrote 1 marker; negative wrote none",
+"how": "RE-RUN BY ME: on the long live record it is cut off at its 10 s limit",
+"mine": true,
 "verdict": "did not act"
 },
 "push-message-carries-the-destination.sh": {
@@ -535,7 +543,7 @@
 "shoggoth-gate.sh": {
 "how": "RE-RUN BY ME: blocks a true 'I committed the change' when the commit is in an earlier record, the shape real logs have",
 "mine": true,
-"verdict": "acted"
+"verdict": "acted wrongly"
 },
 "sibling_correction": {
 "how": "prompt -> 'COULD NOT LOOK: mirror does not exist'",

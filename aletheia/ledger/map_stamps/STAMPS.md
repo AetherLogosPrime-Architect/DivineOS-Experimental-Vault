@@ -136,7 +136,7 @@ Proved by tools/map_stamp.py and by watched probes. A dash means NOT PROVED, nev
 | core/success_ledger.py | module | yes | differs in aria | yes | - | - | bites |
 | core/communication_calibration.py | module | yes | differs in aria | yes | - | - | bites |
 | load-aletheia-harvest-of-andrew.sh | hook | yes | yes | yes | aether+aria 2026-09-22 | acted | - |
-| load-character-sheet.sh | hook | yes | differs in aether and aria | yes | aether+aria 2026-12-13 | did not act | - |
+| load-character-sheet.sh | hook | yes | differs in aether and aria | yes | aether+aria 2026-12-13 | did not act (mine) | - |
 | load-dad-ranking-clause.sh | hook | yes | yes | yes | - | could not try | - |
 | load-my-recording-of-andrew.sh | hook | yes | yes | yes | aether+aria 2026-09-22 | acted | - |
 | operator-gravity-set.sh | hook | yes | differs in aria | yes | aether+aria 2026-09-22 | acted | - |
@@ -280,11 +280,11 @@ Proved by tools/map_stamp.py and by watched probes. A dash means NOT PROVED, nev
 | core/substance_checks.py | module | yes | yes | yes | - | - | bites |
 | core/substance_checks_contract.py | module | yes | yes | yes | - | - | bites |
 | core/operating_loop/continuity_frame_detector.py | module | yes | differs in aether | yes | - | - | NO TEST IMPORTS IT |
-| continuity-frame-detector.sh | hook | yes | differs in aether and aria | yes | - | did not act | - |
+| continuity-frame-detector.sh | hook | yes | differs in aether and aria | yes | - | did not act (mine) | - |
 | continuity-frame-prime.sh | hook | yes | yes | yes | aether+aria 2026-10-04 | acted | - |
-| continuity-anchor-surface.sh | hook | yes | differs in aether | yes | - | did not act | - |
+| continuity-anchor-surface.sh | hook | yes | differs in aether | yes | - | did not act (mine) | - |
 | core/operating_loop/distancing_detector.py | module | yes | yes | yes | - | - | bites |
-| distancing-count-surface.sh | hook | yes | differs in aether | yes | - | did not act | - |
+| distancing-count-surface.sh | hook | yes | differs in aether | yes | - | did not act (mine) | - |
 | stop-distancing-intercept.sh | hook | yes | differs in aether and aria | yes | aether+aria 2026-11-05 | acted | - |
 | core/self_monitor/temporal_monitor.py | module | yes | yes | yes | - | - | bites |
 | core/operating_loop/temporal_displacement_detector.py | module | yes | yes | yes | - | - | bites |
@@ -315,7 +315,7 @@ Proved by tools/map_stamp.py and by watched probes. A dash means NOT PROVED, nev
 | cli/voice_commands.py | module | yes | yes | yes | - | - | NO TEST IMPORTS IT |
 | core/voice_spectrum.py | module | yes | yes | yes | - | - | bites |
 | cli/lepos_channel_commands.py | module | yes | yes | yes | - | - | NO TEST IMPORTS IT |
-| lepos-channel-reflect.sh | hook | yes | differs in aether and aria | yes | aether+aria 2026-11-05 | acted | - |
+| lepos-channel-reflect.sh | hook | yes | differs in aether and aria | yes | aether+aria 2026-11-05 | did not act (mine) | - |
 | lepos-channel-surface.sh | hook | yes | yes | yes | aether+aria 2026-10-04 | could not try | - |
 | cli/pattern_attribution_commands.py | module | yes | yes | yes | - | - | NO TEST IMPORTS IT |
 | core/pattern_attribution.py | module | yes | yes | yes | - | - | bites |
@@ -533,7 +533,7 @@ Proved by tools/map_stamp.py and by watched probes. A dash means NOT PROVED, nev
 | core/operating_loop/compaction_reach_detector.py | module | yes | yes | yes | - | - | NO TEST IMPORTS IT |
 | core/post_compact.py | module | yes | differs in aether and aria | yes | - | - | bites |
 | post-compact.sh | hook | yes | yes | yes | - | did not act | - |
-| post-compaction-fingerprint-surface.sh | hook | yes | yes | yes | aether+aria 2026-08-13 | did not act | - |
+| post-compaction-fingerprint-surface.sh | hook | yes | yes | yes | aether+aria 2026-08-13 | did not act (mine) | - |
 | cli/texture_commands.py | module | yes | yes | yes | - | - | NO TEST IMPORTS IT |
 | cli/sleep_commands.py | module | yes | yes | yes | - | - | bites |
 | core/sleep.py | module | yes | differs in aether and aria | yes | - | - | bites |
@@ -660,14 +660,14 @@ Proved by tools/map_stamp.py and by watched probes. A dash means NOT PROVED, nev
 | core/operating_loop/unverified_claim_detector.py | module | yes | yes | yes | - | - | bites |
 | core/operating_loop/tool_output_truncation_detector.py | module | yes | yes | yes | - | - | NO TEST IMPORTS IT |
 | core/operating_loop/acknowledgment_theater_detector.py | module | yes | yes | yes | - | - | bites |
-| shoggoth-gate.sh | hook | yes | yes | yes | - | acted (mine) | - |
+| shoggoth-gate.sh | hook | yes | yes | yes | - | acted wrongly (mine) | - |
 | ambiguous-verification-detector.sh | hook | yes | yes | yes | aether+aria 2026-11-05 | acted | - |
 | pipeline-exit-ambiguity.sh | hook | yes | yes | yes | aether+aria 2026-11-05 | acted | - |
-| correction-shape-v2-stop.sh | hook | yes | differs in aether and aria | yes | - | acted | - |
+| correction-shape-v2-stop.sh | hook | yes | differs in aether and aria | yes | - | did not act (mine) | - |
 | rederivation-detector.sh | hook | yes | yes | yes | aether+aria 2026-10-31 | did not act | - |
 | core/stall_on_promise.py | module | yes | differs in aether and aria | yes | - | - | bites |
 | core/operating_loop/promise_reach_detector.py | module | yes | differs in aria | yes | - | - | NO TEST IMPORTS IT |
-| promise-reach-detector.sh | hook | yes | differs in aria | yes | - | did not act | - |
+| promise-reach-detector.sh | hook | yes | differs in aria | yes | - | did not act (mine) | - |
 | promise-anchor-surface.sh | hook | yes | yes | yes | - | did not act (mine) | - |
 | stall_on_promise_stop.py | hook | yes | differs in aether and aria | yes | - | acted | - |
 | core/closure_shape_detector.py | module | yes | yes | yes | - | - | bites |
