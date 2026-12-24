@@ -12,16 +12,14 @@ import pathlib
 import re
 import sys
 
-START = re.compile(r"""(?:\bpython[0-9.]*|\$\{?PY(?:THON)?(?:_BIN|_EXE)?\}?["']?)(?:\s+-[A-Za-z])*\s+-c\s+\"""")
-
-
-HEREDOC = re.compile(r"<<-?[ \t]*(['\"]?)([A-Za-z_]\w*)\1[^\n]*\n(.*?)^[ \t]*\2[ \t]*$", re.S | re.M)
+# a python call: python, python3, a path to it, or any shell variable whose name holds PY
+INTERP = r"""(?:(?<![\w.-])python[0-9.]*(?:\.exe)?|\$\{?\w*[Pp][Yy]\w*\}?)["']?"""
+FLAGS = r"(?:(?:\s|\\\n)+(?:-X\s+\S+|-W\s+\S+|--[A-Za-z-]+(?:(?:=|\s+)(?!-)[^\s\"\']+)?|-(?!c\b)[A-Za-z]+))*"
+START = re.compile(INTERP + FLAGS + r"(?:\s|\\\n)+-c(?:\s|\\\n)+(?P<open>[\"'])")
+ANY_CALL = re.compile(INTERP + r"(?=[\s\\])")
+HEREDOC = re.compile(r"<<-?[ \t]*(?P<q>['\"]?)(?P<tag>[A-Za-z_]\w*)(?P=q)[^\n]*\n(?P<body>.*?)^[ \t]*(?P=tag)[ \t]*$", re.S | re.M)
+FED_TO_PYTHON = re.compile(INTERP + FLAGS + r"[ \t]*(?:-[ \t]*)?(?:\S+[ \t]*)*$")
 SHELL_VALUE = re.compile(r"\$(?:\{[^}]*\}|[A-Za-z_]\w*|[0-9#?@*])")
-
-
-def without_heredoc_text(text):
-    """A heredoc is words handed to a program, not commands of this hook: blank it, keeping the line numbers."""
-    return HEREDOC.sub(lambda m: m[0][:m.start(3) - m.start()] + "\n" * m[3].count("\n") + m[0][m.end(3) - m.start():], text)
 
 
 def shell_value_end(text, i):
@@ -39,30 +37,135 @@ def shell_value_end(text, i):
     return found.end() if found else None
 
 
-def programs(text):
-    """(line number, program) for each double-quoted `python -c` program, ending where bash ends it: the next bare double quote."""
-    text = without_heredoc_text(text)
-    for found in START.finditer(text):
-        line_start = text.rfind("\n", 0, found.start()) + 1
-        if text[line_start:found.start()].lstrip().startswith("#"):
+def expanded(text, i, stop):
+    """What bash hands on from text[i:] up to a bare `stop` (None: the whole text), with shell values as 0."""
+    body = []
+    while i < len(text):
+        if text[i] == "\\" and i + 1 < len(text) and text[i + 1] in ('"\\$`\n' if stop else "\\$`\n"):
+            if text[i + 1] != "\n":
+                body.append(text[i + 1])
+            i += 2
             continue
-        body, i = [], found.end()
-        while i < len(text):
-            if text[i] == "\\" and i + 1 < len(text) and text[i + 1] in '"\\$`\n':
-                if text[i + 1] != "\n":
-                    body.append(text[i + 1])
-                i += 2
-                continue
-            if text[i] == '"':
-                break
-            end = shell_value_end(text, i)
-            if end:  # bash puts a value here before python sees it: stand a number in its place
-                body.append("0")
-                i = end
-                continue
-            body.append(text[i])
-            i += 1
-        yield text.count("\n", 0, found.start()) + 1, "".join(body)
+        if stop and text[i] == stop:
+            break
+        end = shell_value_end(text, i)
+        if end:  # bash puts a value here before python sees it: stand a number in its place
+            body.append("0")
+            i = end
+            continue
+        body.append(text[i])
+        i += 1
+    return "".join(body)
+
+
+def split_heredocs(text):
+    """(the shell text with every heredoc body blanked, [(line, program)] for the heredocs python is fed)."""
+    fed = []
+
+    def blank(m):
+        opening = text.rfind("\n", 0, m.start()) + 1
+        if text[opening:m.start()].lstrip().startswith("#"):
+            return m[0]  # a comment naming a heredoc opens nothing
+        if FED_TO_PYTHON.search(text[opening:m.start()].rstrip()):
+            body = m["body"] if m["q"] else expanded(m["body"], 0, None)
+            fed.append((text.count("\n", 0, m.start("body")) + 1, body))
+        whole = m[0]
+        a, b = m.start("body") - m.start(), m.end("body") - m.start()
+        return whole[:a] + "\n" * m["body"].count("\n") + whole[b:]
+
+    at, out = 0, []
+    while True:  # not re.sub: a match that begins in a comment must not swallow the real heredoc after it
+        m = HEREDOC.search(text, at)
+        if not m:
+            return "".join(out) + text[at:], fed
+        opening = text.rfind("\n", 0, m.start()) + 1
+        if text[opening:m.start()].lstrip().startswith("#"):
+            end = text.find("\n", m.start()) + 1
+            out.append(text[at:end])
+            at = end
+            continue
+        out.append(text[at:m.start()] + blank(m))
+        at = m.end()
+
+
+def only_words(text):
+    """The stretches of a shell text that are comments or single-quoted strings: a call named there is not a call."""
+    spans, stack, i, n = [], [], 0, len(text)
+    while i < n:
+        c, inside = text[i], stack[-1] if stack else None
+        if c == "\\":
+            i += 2
+            continue
+        if text.startswith("$(", i):
+            stack.append("(")
+            i += 2
+            continue
+        if inside == '"':
+            if c == '"':
+                stack.pop()
+        elif c == '"':
+            stack.append('"')
+        elif c == "'":
+            end = text.find("'", i + 1)
+            end = n if end < 0 else end
+            spans.append((i + 1, end))
+            i = end
+        elif c == "#" and (i == 0 or text[i - 1] in " \t\n;("):
+            end = text.find("\n", i)
+            end = n if end < 0 else end
+            spans.append((i, end))
+            i = end
+            continue
+        elif c == "(":
+            stack.append("(")
+        elif c == ")" and inside == "(":
+            stack.pop()
+        i += 1
+    return spans
+
+
+def commented(text, at, spans=None):
+    return any(a <= at < b for a, b in (only_words(text) if spans is None else spans))
+
+
+def programs(text):
+    """(line number, program) for every python program this hook hands over that I can read."""
+    shell, fed = split_heredocs(text)
+    yield from fed
+    spans = only_words(shell)
+    for found in START.finditer(shell):
+        if commented(shell, found.start(), spans):
+            continue
+        quote, i = found["open"], found.end()
+        if quote == "'":  # bash takes everything up to the next single quote, unchanged
+            end = shell.find("'", i)
+            end = end if end >= 0 else len(shell)
+            body = shell[i:end]
+        else:
+            body = expanded(shell, i, '"')
+            end = i
+            while end < len(shell) and shell[end] != '"':
+                end += 2 if shell[end] == "\\" else 1
+        # A quote that closes a program and runs straight into a letter cut it in the middle of a word. What is left
+        # may still compile (a cut inside a comment does), so this is asked first.
+        if shell[end + 1:end + 2].isalnum() or shell[end + 1:end + 2] == "_":
+            yield shell.count("\n", 0, found.start()) + 1, None
+            continue
+        if body.strip() not in ("", "0"):  # a program that is only a variable is not readable here
+            yield shell.count("\n", 0, found.start()) + 1, body
+
+
+def unread(text):
+    """Lines that call python in a way I could not read a program from, so silence is not taken as clean."""
+    shell, fed = split_heredocs(text)
+    read = {line for line, _ in programs(text)} | {line - 1 for line, _ in fed}
+    out, spans = [], only_words(shell)
+    for found in ANY_CALL.finditer(shell):
+        line = shell.count("\n", 0, found.start()) + 1
+        rest = shell[found.end():shell.find("\n", found.end()) % (len(shell) + 1)]
+        if not commented(shell, found.start(), spans) and line not in read and re.search(r"(\s-c\b|<<|\\\s*$)", rest):
+            out.append(line)
+    return out
 
 
 def broken(path):
@@ -73,6 +176,9 @@ def broken(path):
 def broken_in(text, name="hook"):
     out = []
     for line, body in programs(text):
+        if body is None:
+            out.append((line, "a quote inside the program ends it in the middle of a word; the rest never reaches python"))
+            continue
         try:
             compile(body.strip() + "\n" if "\n" not in body else body, name, "exec")
         except SyntaxError as exc:

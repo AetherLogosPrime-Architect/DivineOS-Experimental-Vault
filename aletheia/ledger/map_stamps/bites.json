@@ -1,0 +1,5083 @@
+{
+"__init__.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"__main__.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"agent_integration/__init__.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"agent_integration/feedback_system.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"agent_integration/outcome_measurement.py": {
+"tests": [
+"tests/test_outcome_measurement.py",
+"tests/test_health_score_extras.py"
+],
+"verdict": "bites"
+},
+"agent_integration/types.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"analysis/__init__.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"analysis/_session_types.py": {
+"verdict": "nothing to remove"
+},
+"analysis/analysis.py": {
+"tests": [
+"tests/test_analysis.py",
+"tests/test_ledger.py",
+"tests/test_full_pipeline.py"
+],
+"verdict": "bites"
+},
+"analysis/analysis_retrieval.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"analysis/analysis_storage.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"analysis/analysis_types.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"analysis/audit_classifier.py": {
+"tests": [
+"tests/test_audit.py"
+],
+"verdict": "bites"
+},
+"analysis/feature_storage.py": {
+"tests": [
+"tests/test_analysis.py",
+"tests/test_full_pipeline.py",
+"tests/test_session_features.py"
+],
+"verdict": "bites"
+},
+"analysis/quality_checks.py": {
+"tests": [
+"tests/test_quality_checks.py",
+"tests/test_quality_gate.py"
+],
+"verdict": "bites"
+},
+"analysis/quality_storage.py": {
+"tests": [
+"tests/test_quality_checks.py"
+],
+"verdict": "bites"
+},
+"analysis/quality_trends.py": {
+"tests": [
+"tests/test_quality_trends.py"
+],
+"verdict": "bites"
+},
+"analysis/record_extraction.py": {
+"tests": [
+"tests/test_analysis.py",
+"tests/test_full_pipeline.py"
+],
+"verdict": "bites"
+},
+"analysis/session_analyzer.py": {
+"tests": [
+"tests/test_session_analyzer.py",
+"tests/test_relay_detection.py",
+"tests/test_session_pipeline.py",
+"tests/test_session_start_race.py",
+"tests/test_tone_false_upset_fix.py",
+"tests/test_session_timestamp_filter.py"
+],
+"verdict": "bites"
+},
+"analysis/session_discovery.py": {
+"tests": [
+"tests/test_mini_save.py",
+"tests/test_session_analyzer.py"
+],
+"verdict": "bites"
+},
+"analysis/session_features.py": {
+"tests": [
+"tests/test_session_features.py",
+"tests/test_blind_coding_detector.py"
+],
+"verdict": "bites"
+},
+"analysis/tone_tracking.py": {
+"tests": [
+"tests/test_session_features.py",
+"tests/test_tone_false_upset_fix.py"
+],
+"verdict": "bites"
+},
+"clarity_system/__init__.py": {
+"verdict": "nothing to remove"
+},
+"clarity_system/base.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"clarity_system/clarity_generator.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"clarity_system/deviation_analyzer.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"clarity_system/event_integration.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"clarity_system/execution_analyzer.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"clarity_system/hook_integration.py": {
+"tests": [
+"tests/test_dead_architecture_alarm.py"
+],
+"verdict": "BLIND: tests stay green with its insides removed"
+},
+"clarity_system/learning_extractor.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"clarity_system/ledger_integration.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"clarity_system/plan_analyzer.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"clarity_system/session_bridge.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"clarity_system/session_integration.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"clarity_system/summary_generator.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"clarity_system/types.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"cli/__init__.py": {
+"said": "p scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))",
+"tests": [
+"tests/test_cli.py",
+"tests/test_rest.py",
+"tests/test_void_cli.py",
+"tests/test_cli_smoke.py",
+"tests/test_prior_art.py",
+"tests/test_task_belt.py"
+],
+"verdict": "tests already red or too slow"
+},
+"cli/_anti_substitution.py": {
+"tests": [
+"tests/test_anti_substitution_labels.py"
+],
+"verdict": "bites"
+},
+"cli/_helpers.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"cli/_wrappers.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"cli/actor_registry_commands.py": {
+"tests": [
+"tests/test_actor_authenticity_phase1.py"
+],
+"verdict": "bites"
+},
+"cli/admin_migrate_family.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"cli/admin_reset_template.py": {
+"tests": [
+"tests/test_reset_template_active_memory.py",
+"tests/test_reset_template_authorization.py"
+],
+"verdict": "bites"
+},
+"cli/aletheia_import_command.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"cli/analysis_commands.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"cli/andrew_answer_commands.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"cli/andrew_correction_commands.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"cli/andrew_digest_commands.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"cli/andrew_given_commands.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"cli/andrew_state_commands.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"cli/andrew_teachings_commands.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"cli/audit_artifact_commands.py": {
+"tests": [
+"tests/test_audit_artifact_commands.py"
+],
+"verdict": "bites"
+},
+"cli/audit_commands.py": {
+"tests": [
+"tests/test_file_external_confirm.py",
+"tests/test_patch_id_survives_non_ascii_diffs.py",
+"tests/test_external_confirm_anchor_abbreviation.py",
+"tests/test_the_newest_confirm_and_the_exact_patch_id.py",
+"tests/test_prepare_merge_refuses_when_the_confirm_no_longer_covers_the_branch.py"
+],
+"verdict": "bites"
+},
+"cli/audit_sync_command.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"cli/audit_visibility_commands.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"cli/auto_cycle_commands.py": {
+"tests": [
+"tests/test_auto_cycle.py",
+"tests/test_context_tokens.py"
+],
+"verdict": "bites"
+},
+"cli/automerge_commands.py": {
+"tests": [
+"tests/test_automerge_commands.py"
+],
+"verdict": "bites"
+},
+"cli/backlog_commands.py": {
+"tests": [
+"tests/test_backlog_commands.py"
+],
+"verdict": "bites"
+},
+"cli/belt_commands.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"cli/bio_commands.py": {
+"tests": [
+"tests/test_no_default_types_a_seat_name.py"
+],
+"verdict": "bites"
+},
+"cli/body_commands.py": {
+"tests": [
+"tests/test_body_memory.py"
+],
+"verdict": "bites"
+},
+"cli/branch_health_commands.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"cli/build_flow_commands.py": {
+"tests": [
+"tests/test_build_flow_station_six.py",
+"tests/test_build_flow_changed_paths.py",
+"tests/test_build_flow_lens_counting.py",
+"tests/test_one_walk_before_the_push.py",
+"tests/test_the_board_says_how_many_it_read.py",
+"tests/test_the_board_names_which_judge_spoke.py"
+],
+"verdict": "bites"
+},
+"cli/calibration_commands.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"cli/check_similar_commands.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"cli/claim_commands.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"cli/class_fix_commands.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"cli/closure_shape_commands.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"cli/compass_commands.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"cli/complete_commands.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"cli/consumer_status_commands.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"cli/context_dedup_commands.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"cli/context_tokens_commands.py": {
+"tests": [
+"tests/test_runway_meter_reads_the_real_trigger.py"
+],
+"verdict": "bites"
+},
+"cli/correction_commands.py": {
+"tests": [
+"tests/test_refusal_tail.py",
+"tests/test_correction_payload_receipt.py",
+"tests/test_correction_fix_owed_recorded.py"
+],
+"verdict": "bites"
+},
+"cli/corrigibility_commands.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"cli/council_required_commands.py": {
+"tests": [
+"tests/test_council_walk_lens_registry.py"
+],
+"verdict": "bites"
+},
+"cli/council_walk_commands.py": {
+"tests": [
+"tests/test_walk_close_says_what_it_recorded.py"
+],
+"verdict": "bites"
+},
+"cli/dark_matter_commands.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"cli/dashboard_commands.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"cli/decision_commands.py": {
+"tests": [
+"tests/test_decision_family_gate.py"
+],
+"verdict": "bites"
+},
+"cli/deletion_commands.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"cli/detector_commands.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"cli/directive_commands.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"cli/doctor_commands.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"cli/dream_commands.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"cli/ear_relaunch_commands.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"cli/ear_sweep_commands.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"cli/emergency_completion_commands.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"cli/empirica_commands.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"cli/entity_commands.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"cli/error_commands.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"cli/event_commands.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"cli/expect_commands.py": {
+"tests": [
+"tests/test_wire_expectation_tracking.py"
+],
+"verdict": "bites"
+},
+"cli/exploration_commands.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"cli/family_member_commands.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"cli/family_queue_commands.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"cli/findings_commands.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"cli/foundations_commands.py": {
+"tests": [
+"tests/test_foundations_commands.py"
+],
+"verdict": "bites"
+},
+"cli/game_walk_commands.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"cli/gate_fire_commands.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"cli/gravity_commands.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"cli/his_commands.py": {
+"tests": [
+"tests/test_sort_first.py"
+],
+"verdict": "bites"
+},
+"cli/his_words_commands.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"cli/hook_budget_commands.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"cli/hook_layer_commands.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"cli/hook_map_commands.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"cli/hud_commands.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"cli/insight_commands.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"cli/instruments_commands.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"cli/journal_commands.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"cli/keeping_him_commands.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"cli/knowledge_commands.py": {
+"tests": [
+"tests/test_briefing_id.py",
+"tests/test_learn_dedup_surface.py"
+],
+"verdict": "bites"
+},
+"cli/knowledge_health_commands.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"cli/lab_commands.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"cli/label_fire_commands.py": {
+"tests": [
+"tests/test_label_fire_command.py"
+],
+"verdict": "bites"
+},
+"cli/landing_commands.py": {
+"tests": [
+"tests/test_landing_round_without_tree_line.py",
+"tests/test_the_landing_request_is_signed_by_the_seat_it_comes_from.py"
+],
+"verdict": "bites"
+},
+"cli/ledger_commands.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"cli/lepos_channel_commands.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"cli/lepos_walk_commands.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"cli/letter_seen_commands.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"cli/linkage_commands.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"cli/loadout_commands.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"cli/mansion_commands.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"cli/memory_commands.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"cli/motivation_commands.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"cli/multiplex_commands.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"cli/must_read_commands.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"cli/obligation_commands.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"cli/operator_ask_commands.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"cli/oscillating_read_commands.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"cli/overclaim_commands.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"cli/pattern_attribution_commands.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"cli/performing_caution_commands.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"cli/pipeline_gates.py": {
+"tests": [
+"tests/test_quality_gate.py",
+"tests/test_quality_checks.py",
+"tests/test_session_pipeline.py",
+"tests/test_affect_calibration.py",
+"tests/test_compass_quality_gate.py",
+"tests/test_session_briefing_gate.py"
+],
+"verdict": "bites"
+},
+"cli/pipeline_phases.py": {
+"tests": [
+"tests/test_sis_pipeline.py",
+"tests/test_session_pipeline.py",
+"tests/test_pipeline_automation.py"
+],
+"verdict": "bites"
+},
+"cli/pr_gate_commands.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"cli/prereg_commands.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"cli/prior_art_commands.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"cli/progress_commands.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"cli/prs_commands.py": {
+"tests": [
+"tests/test_prs_commands.py",
+"tests/test_pr_collisions.py",
+"tests/test_prs_guardrail_aware.py"
+],
+"verdict": "bites"
+},
+"cli/psf_commands.py": {
+"tests": [
+"tests/test_psf_commands.py"
+],
+"verdict": "bites"
+},
+"cli/push_commands.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"cli/question_hold_commands.py": {
+"tests": [
+"tests/test_question_hold_morning.py"
+],
+"verdict": "bites"
+},
+"cli/reach_commands.py": {
+"tests": [
+"tests/test_reach_check_evidence_is_not_testimony.py"
+],
+"verdict": "bites"
+},
+"cli/reflection_note_commands.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"cli/replant_commands.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"cli/rest_commands.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"cli/rt_commands.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"cli/savor_commands.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"cli/scheduled_commands.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"cli/search_commands.py": {
+"tests": [
+"tests/test_dream_source.py",
+"tests/test_sleep_refreshes_both_memory_indexes.py"
+],
+"verdict": "bites"
+},
+"cli/selfmodel_commands.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"cli/session_pipeline.py": {
+"tests": [
+"tests/test_session_pipeline.py",
+"tests/test_extract_no_op_messaging.py"
+],
+"verdict": "bites"
+},
+"cli/ship_command.py": {
+"tests": [
+"tests/test_ship_command.py",
+"tests/pile_repro/test_merge_gate_refuses_printed_merge_repro.py"
+],
+"verdict": "bites"
+},
+"cli/sibling_correction_commands.py": {
+"tests": [
+"tests/test_sibling_corrections.py"
+],
+"verdict": "bites"
+},
+"cli/sleep_commands.py": {
+"tests": [
+"tests/test_sleep.py"
+],
+"verdict": "bites"
+},
+"cli/stamp_ready_command.py": {
+"tests": [
+"tests/test_stamp_content_rung.py",
+"tests/test_stamp_ready_tree_binding.py",
+"tests/test_ancestry_rung_under_the_tree.py",
+"tests/test_stamp_keeps_the_authors_description.py",
+"tests/test_stamp_ready_no_longer_rewrites_history.py",
+"tests/test_stamp_ready_sees_the_other_seats_store.py"
+],
+"verdict": "bites"
+},
+"cli/success_commands.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"cli/synchronicity_commands.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"cli/talk_to_commands.py": {
+"tests": [
+"tests/test_talk_to_commands.py"
+],
+"verdict": "bites"
+},
+"cli/texture_commands.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"cli/time_estimate_commands.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"cli/todos_commands.py": {
+"tests": [
+"tests/test_task_belt.py"
+],
+"verdict": "bites"
+},
+"cli/voice_commands.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"cli/void_commands.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"cli/voids_commands.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"cli/wiring_commands.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"cli/work_item_commands.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"core/__init__.py": {
+"verdict": "nothing to remove"
+},
+"core/_embedding_device.py": {
+"tests": [
+"tests/test_embedding_device.py"
+],
+"verdict": "bites"
+},
+"core/_hud_io.py": {
+"tests": [
+"tests/test_friction_fixes.py",
+"tests/test_goal_check_surface.py",
+"tests/test_hud_dir_home_routing.py",
+"tests/test_planning_commitments.py",
+"tests/test_session_start_survives_extract.py",
+"tests/test_circuit2_completeness_attention.py"
+],
+"verdict": "bites"
+},
+"core/_ledger_base.py": {
+"tests": [
+"tests/test_ledger.py",
+"tests/test_empirica.py",
+"tests/test_bypass_key.py",
+"tests/test_state_markers.py",
+"tests/test_ledger_compressor.py",
+"tests/test_ledger_size_guard.py"
+],
+"verdict": "bites"
+},
+"core/ablation.py": {
+"tests": [
+"tests/test_ablation_toggles.py"
+],
+"verdict": "bites"
+},
+"core/ablation_summary.py": {
+"tests": [
+"tests/test_ablation_summary.py"
+],
+"verdict": "bites"
+},
+"core/active_memory.py": {
+"tests": [
+"tests/test_memory.py",
+"tests/test_confidence_decay.py",
+"tests/test_extraction_noise.py",
+"tests/test_butlin_indicators.py",
+"tests/test_knowledge_hygiene.py",
+"tests/test_core_memory_refresh.py"
+],
+"verdict": "bites"
+},
+"core/actor_capabilities.py": {
+"tests": [
+"tests/test_actor_authenticity_phase1.py"
+],
+"verdict": "bites"
+},
+"core/actor_normalize.py": {
+"tests": [
+"tests/test_actor_normalize.py",
+"tests/test_fable_audit_round6_3_seal_hook_normalization_symmetry.py"
+],
+"verdict": "bites"
+},
+"core/actor_registry.py": {
+"tests": [
+"tests/test_actor_authenticity_phase1.py"
+],
+"verdict": "bites"
+},
+"core/advice_tracking.py": {
+"tests": [
+"tests/test_advice_tracking.py",
+"tests/test_schema_sync.py",
+"tests/test_briefing_dashboard.py"
+],
+"verdict": "bites"
+},
+"core/affect.py": {
+"tests": [
+"tests/test_affect_prime.py",
+"tests/test_affect_feedback.py",
+"tests/test_affect_dominance.py",
+"tests/test_affect_source_enum.py",
+"tests/test_affect_decision_integration.py",
+"tests/test_sleep.py"
+],
+"verdict": "bites"
+},
+"core/affect_calibration.py": {
+"tests": [
+"tests/test_affect_calibration.py",
+"tests/test_schema_sync.py"
+],
+"verdict": "bites"
+},
+"core/anchor_self_invalidation.py": {
+"tests": [
+"tests/test_anchor_self_invalidation.py"
+],
+"verdict": "bites"
+},
+"core/anchor_stability.py": {
+"tests": [
+"tests/test_anchor_stability.py"
+],
+"verdict": "bites"
+},
+"core/andrew_answer_trace.py": {
+"tests": [
+"tests/test_andrew_answer_trace.py"
+],
+"verdict": "bites"
+},
+"core/andrew_correction_tracker.py": {
+"tests": [
+"tests/test_andrew_correction_tracker.py",
+"tests/test_task_belt.py",
+"tests/test_moment_links.py",
+"tests/test_state_glance.py",
+"tests/test_held_corrections.py",
+"tests/test_his_teaching_is_his.py"
+],
+"verdict": "bites"
+},
+"core/andrew_digest.py": {
+"tests": [
+"tests/test_andrew_digest.py"
+],
+"verdict": "bites"
+},
+"core/andrew_given.py": {
+"tests": [
+"tests/test_andrew_given.py"
+],
+"verdict": "bites"
+},
+"core/andrew_operator_shape_detector.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"core/andrew_past_writing_surface.py": {
+"tests": [
+"tests/test_andrew_past_writing_surface.py"
+],
+"verdict": "bites"
+},
+"core/andrew_request_repeats.py": {
+"tests": [
+"tests/test_andrew_request_repeats.py",
+"tests/test_his_standing_verdict.py",
+"tests/test_station_marks_his_word.py",
+"tests/test_his_asks_characterization.py"
+],
+"verdict": "bites"
+},
+"core/andrew_state/__init__.py": {
+"verdict": "nothing to remove"
+},
+"core/andrew_state/_schema.py": {
+"tests": [
+"tests/test_andrew_state.py"
+],
+"verdict": "bites"
+},
+"core/andrew_state/store.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"core/andrew_state/substance_binding.py": {
+"tests": [
+"tests/test_andrew_state.py"
+],
+"verdict": "bites"
+},
+"core/andrew_state/types.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"core/anti_slop.py": {
+"tests": [
+"tests/test_anti_slop.py",
+"tests/test_constitutional_principles.py"
+],
+"verdict": "bites"
+},
+"core/anticipation.py": {
+"tests": [
+"tests/test_anticipation.py"
+],
+"verdict": "bites"
+},
+"core/archive_export.py": {
+"tests": [
+"tests/test_archive_export.py",
+"tests/test_aletheia_findings_45_46.py",
+"tests/test_a_skipped_mirror_leaves_the_tree_clean.py"
+],
+"verdict": "bites"
+},
+"core/atomic_io.py": {
+"tests": [
+"tests/test_atomic_io.py",
+"tests/test_his_words_door_cold_read_fixes.py",
+"tests/test_state_files_a_late_surface_could_cut_off_are_written_whole.py"
+],
+"verdict": "bites"
+},
+"core/attention_schema.py": {
+"tests": [
+"tests/test_attention_schema_coverage.py",
+"tests/test_butlin_indicators.py",
+"tests/test_circuit2_completeness_attention.py"
+],
+"verdict": "bites"
+},
+"core/attribution_audit.py": {
+"tests": [
+"tests/test_attribution_audit.py"
+],
+"verdict": "bites"
+},
+"core/audit_auto_triage.py": {
+"tests": [
+"tests/test_audit_auto_triage.py"
+],
+"verdict": "bites"
+},
+"core/audit_visibility/__init__.py": {
+"tests": [
+"tests/test_audit_visibility.py"
+],
+"verdict": "bites"
+},
+"core/auto_commit.py": {
+"tests": [
+"tests/test_auto_commit.py",
+"tests/test_auto_commit_retargets.py",
+"tests/test_auto_commit_splits_by_kind.py",
+"tests/test_doorbell_passes_engagement_gates.py",
+"tests/test_a_skipped_mirror_leaves_the_tree_clean.py"
+],
+"verdict": "bites"
+},
+"core/auto_cycle.py": {
+"tests": [
+"tests/test_auto_cycle.py",
+"tests/test_context_governor.py",
+"tests/test_context_heartbeat.py",
+"tests/test_the_cycle_marker_names_its_tree.py",
+"tests/test_runway_meter_reads_the_real_trigger.py"
+],
+"verdict": "bites"
+},
+"core/auto_goal.py": {
+"tests": [
+"tests/test_auto_goal.py"
+],
+"verdict": "bites"
+},
+"core/baton.py": {
+"tests": [
+"tests/test_baton.py"
+],
+"verdict": "bites"
+},
+"core/bio.py": {
+"tests": [
+"tests/test_bio.py",
+"tests/test_no_default_types_a_seat_name.py",
+"tests/test_an_unknown_seat_owns_no_switch_and_no_page.py"
+],
+"verdict": "bites"
+},
+"core/body_awareness.py": {
+"tests": [
+"tests/test_body_awareness.py",
+"tests/test_work_copy_sweep.py"
+],
+"verdict": "bites"
+},
+"core/body_memory.py": {
+"tests": [
+"tests/test_body_memory.py"
+],
+"verdict": "bites"
+},
+"core/branch_health.py": {
+"tests": [
+"tests/test_branch_health.py",
+"tests/test_branch_health_cwd.py",
+"tests/test_the_deletion_check_asks_the_merge_question.py"
+],
+"verdict": "bites"
+},
+"core/branch_replant.py": {
+"tests": [
+"tests/test_the_rebuild_takes_everything.py"
+],
+"verdict": "bites"
+},
+"core/branch_scope_guard.py": {
+"tests": [
+"tests/test_branch_scope_guard.py"
+],
+"verdict": "bites"
+},
+"core/briefing_bypass.py": {
+"tests": [
+"tests/test_briefing_bypass.py",
+"tests/test_bypass_compliance_split.py"
+],
+"verdict": "bites"
+},
+"core/briefing_dashboard.py": {
+"tests": [
+"tests/test_briefing_dashboard.py",
+"tests/test_corrections.py",
+"tests/test_briefing_u_shape.py",
+"tests/test_anti_slop_staleness.py",
+"tests/test_landing_briefing_row.py",
+"tests/test_reply_audit_dark_row.py"
+],
+"verdict": "bites"
+},
+"core/briefing_freshness.py": {
+"tests": [
+"tests/test_briefing_freshness.py",
+"tests/test_fable_audit_round8_briefing_freshness_fail_closed.py",
+"tests/test_the_briefing_does_not_print_his_held_rows.py"
+],
+"verdict": "bites"
+},
+"core/briefing_id.py": {
+"tests": [
+"tests/test_briefing_id.py",
+"tests/test_hedge_marker.py",
+"tests/test_gate_coalescing.py",
+"tests/test_compass_staleness.py",
+"tests/test_correction_marker.py",
+"tests/test_mansion_quiet_marker.py"
+],
+"verdict": "bites"
+},
+"core/build_flow.py": {
+"tests": [
+"tests/test_build_flow_helper_lane.py",
+"tests/test_build_flow_aria_declaration.py",
+"tests/test_build_flow_lens_requirement.py",
+"tests/test_baton.py",
+"tests/test_audit_station_scope.py",
+"tests/test_audit_station_content_binding.py"
+],
+"verdict": "bites"
+},
+"core/bypass_key.py": {
+"tests": [
+"tests/test_bypass_key.py",
+"tests/test_a_key_is_not_spent_by_a_push_that_never_lands.py"
+],
+"verdict": "bites"
+},
+"core/bypass_telemetry.py": {
+"tests": [
+"tests/test_bypass_telemetry.py",
+"tests/test_emergency_bypass.py",
+"tests/test_bypass_compliance_split.py",
+"tests/test_bypass_rate_gate_repairs.py",
+"tests/test_bypass_investigation_gate.py",
+"tests/test_state_gravity_surface_is_quiet_when_unchanged.py"
+],
+"verdict": "bites"
+},
+"core/calibration/__init__.py": {
+"verdict": "nothing to remove"
+},
+"core/calibration/brier.py": {
+"tests": [
+"tests/test_calibration_brier.py",
+"tests/test_cli_commands.py"
+],
+"verdict": "bites"
+},
+"core/canonical_substrate_surface.py": {
+"tests": [
+"tests/test_canonical_substrate_surface.py"
+],
+"verdict": "bites"
+},
+"core/cd_drift_check.py": {
+"tests": [
+"tests/test_cd_drift_check.py",
+"tests/test_push_check_reads_the_forms_the_house_prescribes.py"
+],
+"verdict": "bites"
+},
+"core/channel_letter_capture.py": {
+"tests": [
+"tests/test_channel_letter_capture.py"
+],
+"verdict": "bites"
+},
+"core/check_similar.py": {
+"tests": [
+"tests/test_check_similar.py"
+],
+"verdict": "bites"
+},
+"core/checkout_behind_main.py": {
+"tests": [
+"tests/test_checkout_behind_main.py"
+],
+"verdict": "bites"
+},
+"core/claim_store.py": {
+"tests": [
+"tests/test_watchmen.py",
+"tests/test_schema_sync.py",
+"tests/test_claims_engine.py",
+"tests/test_calibration_brier.py",
+"tests/test_open_claims_surface.py",
+"tests/test_claims_check_surface.py"
+],
+"verdict": "bites"
+},
+"core/class_fix.py": {
+"tests": [
+"tests/test_class_fix.py"
+],
+"verdict": "bites"
+},
+"core/closure_shape_detector.py": {
+"tests": [
+"tests/test_closure_shape_detector.py"
+],
+"verdict": "bites"
+},
+"core/closure_verification.py": {
+"tests": [
+"tests/test_closure_verification.py",
+"tests/test_a_lookup_that_cannot_run_is_not_an_absent_artifact.py"
+],
+"verdict": "bites"
+},
+"core/command_inventory.py": {
+"tests": [
+"tests/test_command_inventory.py"
+],
+"verdict": "bites"
+},
+"core/command_match.py": {
+"tests": [
+"tests/test_command_match.py"
+],
+"verdict": "bites"
+},
+"core/command_parsing.py": {
+"tests": [
+"tests/test_command_parsing.py",
+"tests/test_remedy_allowlist.py",
+"tests/test_a_wrapped_command_is_read.py",
+"tests/test_a_remedy_however_it_is_typed.py",
+"tests/test_a_quoted_arrow_is_not_a_write.py",
+"tests/test_pre_tool_use_gate_command_head.py"
+],
+"verdict": "bites"
+},
+"core/communication_calibration.py": {
+"tests": [
+"tests/test_communication_calibration.py",
+"tests/test_nervous_system_actuators.py"
+],
+"verdict": "bites"
+},
+"core/compass_constants.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"core/compass_dismissal_briefing_surface.py": {
+"tests": [
+"tests/test_compass_correction_redesign.py"
+],
+"verdict": "bites"
+},
+"core/compass_required_marker.py": {
+"tests": [
+"tests/test_compass_required_marker.py",
+"tests/test_paths.py",
+"tests/test_hook_modules.py",
+"tests/test_gate_coalescing.py",
+"tests/test_correction_marker.py",
+"tests/test_enforcement_chain_e2e.py"
+],
+"verdict": "bites"
+},
+"core/compass_rudder.py": {
+"tests": [
+"tests/test_compass_rudder.py",
+"tests/test_moral_compass.py",
+"tests/test_fire_id_linkage.py",
+"tests/test_moral_compass_contract_mode.py"
+],
+"verdict": "bites"
+},
+"core/completion_boundary.py": {
+"tests": [
+"tests/test_completion_boundary.py"
+],
+"verdict": "bites"
+},
+"core/completion_check.py": {
+"tests": [
+"tests/test_completion_check.py",
+"tests/test_moral_compass.py",
+"tests/test_compass_rudder.py",
+"tests/test_the_completion_probe_says_nothing_on_a_shallow_checkout.py"
+],
+"verdict": "bites"
+},
+"core/compliance_audit.py": {
+"tests": [
+"tests/test_compliance_audit.py",
+"tests/test_compliance_baseline.py",
+"tests/test_gated_tool_call_observability.py"
+],
+"verdict": "bites"
+},
+"core/compliance_baseline.py": {
+"tests": [
+"tests/test_compliance_baseline.py"
+],
+"verdict": "bites"
+},
+"core/component_register_surface.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"core/compound_branch_change.py": {
+"tests": [
+"tests/test_a_refused_line_drops_its_unrun_half.py"
+],
+"verdict": "bites"
+},
+"core/consequence_chain/__init__.py": {
+"verdict": "nothing to remove"
+},
+"core/consequence_chain/chain.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"core/constants.py": {
+"verdict": "nothing to remove"
+},
+"core/constitutional_principles.py": {
+"tests": [
+"tests/test_constitutional_principles.py"
+],
+"verdict": "bites"
+},
+"core/consultation_tracker.py": {
+"tests": [
+"tests/test_consultation_tracker.py",
+"tests/test_hook_modules.py",
+"tests/test_gate_coalescing.py",
+"tests/test_consultation_wisdom_read.py",
+"tests/test_doorbell_passes_engagement_gates.py"
+],
+"verdict": "bites"
+},
+"core/context_dedup.py": {
+"tests": [
+"tests/test_context_dedup.py",
+"tests/test_memory_linkage_wire.py",
+"tests/test_dedup_forgets_on_compaction.py",
+"tests/test_a_dead_dedup_cache_says_so_instead_of_looking_idle.py"
+],
+"verdict": "bites"
+},
+"core/context_governor.py": {
+"tests": [
+"tests/test_context_governor.py",
+"tests/test_hook_modules.py"
+],
+"verdict": "bites"
+},
+"core/context_heartbeat.py": {
+"tests": [
+"tests/test_context_heartbeat.py",
+"tests/test_context_governor.py",
+"tests/test_runway_meter_reads_the_real_trigger.py",
+"tests/test_state_files_a_late_surface_could_cut_off_are_written_whole.py"
+],
+"verdict": "bites"
+},
+"core/context_meter.py": {
+"tests": [
+"tests/test_context_meter.py"
+],
+"verdict": "bites"
+},
+"core/context_tokens/__init__.py": {
+"tests": [
+"tests/test_context_tokens.py",
+"tests/test_context_heartbeat.py"
+],
+"verdict": "bites"
+},
+"core/convergence_detector.py": {
+"tests": [
+"tests/test_convergence_detector.py",
+"tests/test_circuit3_convergence.py"
+],
+"verdict": "bites"
+},
+"core/core_memory_refresh.py": {
+"tests": [
+"tests/test_core_memory_refresh.py"
+],
+"verdict": "bites"
+},
+"core/correction_marker.py": {
+"said": "p scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))",
+"tests": [
+"tests/test_correction_marker.py",
+"tests/test_clear_correction_marker_offline.py",
+"tests/test_correction_marker_machine_origin.py",
+"tests/test_the_correction_marker_uses_the_one_envelope_list.py",
+"tests/_archive/test_correction_marker_pre_2026-07-22_rewrite.py",
+"tests/test_paths.py"
+],
+"verdict": "tests already red or too slow"
+},
+"core/correction_pairing.py": {
+"tests": [
+"tests/test_correction_pairing_surface.py"
+],
+"verdict": "BLIND: tests stay green with its insides removed"
+},
+"core/correction_shape.py": {
+"tests": [
+"tests/test_correction_shape.py"
+],
+"verdict": "bites"
+},
+"core/correction_shape_v2/__init__.py": {
+"verdict": "nothing to remove"
+},
+"core/correction_shape_v2/self_admission_detector.py": {
+"tests": [
+"tests/test_self_admission_saturation.py",
+"tests/test_gates_know_a_feeling_from_a_confession.py"
+],
+"verdict": "bites"
+},
+"core/corrections.py": {
+"tests": [
+"tests/test_corrections.py",
+"tests/test_success_ledger.py",
+"tests/test_briefing_dashboard.py",
+"tests/test_correction_resolve_safety_gate.py",
+"tests/test_memory_linkage_retriever_adapters.py",
+"tests/test_the_briefing_does_not_print_his_held_rows.py"
+],
+"verdict": "bites"
+},
+"core/corrigibility.py": {
+"tests": [
+"tests/test_corrigibility.py",
+"tests/test_corrigibility_e2e.py",
+"tests/test_corrigibility_tool_gate.py",
+"tests/test_sleep_stays_out_of_the_emergency_stop_allowlist.py"
+],
+"verdict": "bites"
+},
+"core/corrigibility_tool_gate/__init__.py": {
+"tests": [
+"tests/test_corrigibility_tool_gate.py"
+],
+"verdict": "bites"
+},
+"core/council/__init__.py": {
+"verdict": "nothing to remove"
+},
+"core/council/consultation_log.py": {
+"tests": [
+"tests/test_council_consultation_log.py",
+"tests/test_council_invocation_balance.py",
+"tests/test_decision_consultation_linkage.py"
+],
+"verdict": "bites"
+},
+"core/council/draw.py": {
+"tests": [
+"tests/test_council_draw.py"
+],
+"verdict": "bites"
+},
+"core/council/engine.py": {
+"tests": [
+"tests/test_council.py",
+"tests/test_breaker_lens.py",
+"tests/test_council_draw.py",
+"tests/test_council_manager.py",
+"tests/test_council_lab_integration.py",
+"tests/test_dead_architecture_alarm.py"
+],
+"verdict": "bites"
+},
+"core/council/experts/__init__.py": {
+"verdict": "nothing to remove"
+},
+"core/council/experts/angelou.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"core/council/experts/aristotle.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"core/council/experts/beer.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"core/council/experts/bengio.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"core/council/experts/breaker.py": {
+"tests": [
+"tests/test_breaker_lens.py"
+],
+"verdict": "bites"
+},
+"core/council/experts/carmack.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"core/council/experts/dawkins.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"core/council/experts/dekker.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"core/council/experts/deming.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"core/council/experts/dennett.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"core/council/experts/dijkstra.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"core/council/experts/dillahunty.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"core/council/experts/einstein.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"core/council/experts/feathers.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"core/council/experts/feynman.py": {
+"tests": [
+"tests/test_council.py"
+],
+"verdict": "bites"
+},
+"core/council/experts/foucault.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"core/council/experts/godel.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"core/council/experts/hawking.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"core/council/experts/hinton.py": {
+"tests": [
+"tests/test_council.py"
+],
+"verdict": "bites"
+},
+"core/council/experts/hoare.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"core/council/experts/hofstadter.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"core/council/experts/holmes.py": {
+"tests": [
+"tests/test_council.py"
+],
+"verdict": "bites"
+},
+"core/council/experts/jacobs.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"core/council/experts/kahneman.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"core/council/experts/knuth.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"core/council/experts/lamport.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"core/council/experts/lovelace.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"core/council/experts/maturana_varela.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"core/council/experts/meadows.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"core/council/experts/minsky.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"core/council/experts/norman.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"core/council/experts/pearl.py": {
+"tests": [
+"tests/test_council.py"
+],
+"verdict": "bites"
+},
+"core/council/experts/peirce.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"core/council/experts/penrose.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"core/council/experts/polya.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"core/council/experts/popper.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"core/council/experts/sagan.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"core/council/experts/schneier.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"core/council/experts/shannon.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"core/council/experts/taleb.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"core/council/experts/tannen.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"core/council/experts/turing.py": {
+"tests": [
+"tests/test_council.py"
+],
+"verdict": "bites"
+},
+"core/council/experts/watts.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"core/council/experts/wayne.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"core/council/experts/wittgenstein.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"core/council/experts/yudkowsky.py": {
+"tests": [
+"tests/test_council.py"
+],
+"verdict": "bites"
+},
+"core/council/framework.py": {
+"tests": [
+"tests/test_council.py",
+"tests/test_council_experts_all.py",
+"tests/test_council_lab_integration.py",
+"tests/test_council_consultation_log.py",
+"tests/test_council_invocation_balance.py"
+],
+"verdict": "bites"
+},
+"core/council/lab_evidence.py": {
+"tests": [
+"tests/test_council_lab_integration.py"
+],
+"verdict": "bites"
+},
+"core/council/lens_text.py": {
+"tests": [
+"tests/test_a_walk_finding_needs_the_lens_delivered_first.py"
+],
+"verdict": "bites"
+},
+"core/council/manager.py": {
+"tests": [
+"tests/test_council_manager.py",
+"tests/test_breaker_lens.py",
+"tests/test_council_draw.py"
+],
+"verdict": "bites"
+},
+"core/council_auto.py": {
+"tests": [
+"tests/test_council_auto.py"
+],
+"verdict": "bites"
+},
+"core/council_balance_surface.py": {
+"tests": [
+"tests/test_council_balance_surface.py"
+],
+"verdict": "bites"
+},
+"core/council_required/__init__.py": {
+"verdict": "nothing to remove"
+},
+"core/council_required/abstention_telemetry.py": {
+"tests": [
+"tests/test_f39_abstention_telemetry.py"
+],
+"verdict": "bites"
+},
+"core/council_required/decision_walk_link.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"core/council_required/gate.py": {
+"tests": [
+"tests/test_council_required_gate.py",
+"tests/pile_repro/test_council_walk_gate_repro.py"
+],
+"verdict": "bites"
+},
+"core/council_required/push_choke.py": {
+"tests": [
+"tests/test_one_walk_before_the_push.py",
+"tests/test_gate_reads_shell_style_folder_paths.py",
+"tests/test_a_call_acts_in_a_folder_never_a_file.py"
+],
+"verdict": "bites"
+},
+"core/council_required/store.py": {
+"tests": [
+"tests/test_council_required_gate.py",
+"tests/test_a_walk_cannot_be_photocopied.py",
+"tests/test_council_scope_covers_the_job.py",
+"tests/test_the_gate_key_names_every_file_written.py"
+],
+"verdict": "bites"
+},
+"core/council_required/substance_binding.py": {
+"tests": [
+"tests/test_council_required_gate.py",
+"tests/test_lens_trace_sees_the_newest_walk.py",
+"tests/test_council_expert_characteristic_questions.py"
+],
+"verdict": "bites"
+},
+"core/council_required/types.py": {
+"tests": [
+"tests/test_council_required_gate.py",
+"tests/test_a_walk_cannot_be_photocopied.py",
+"tests/test_confirms_belong_at_the_merge.py",
+"tests/test_council_scope_covers_the_job.py",
+"tests/test_lens_trace_sees_the_newest_walk.py",
+"tests/test_a_shell_write_is_seen_as_a_write.py"
+],
+"verdict": "bites"
+},
+"core/council_walk.py": {
+"tests": [
+"tests/test_council_walk.py",
+"tests/test_council_seat_evidence.py",
+"tests/test_one_walk_before_the_push.py",
+"tests/test_walk_close_says_what_it_recorded.py",
+"tests/test_station_six_reads_the_covering_walk.py",
+"tests/test_the_council_station_asks_for_coverage.py"
+],
+"verdict": "bites"
+},
+"core/council_walks.py": {
+"tests": [
+"tests/test_council_walks_surface.py"
+],
+"verdict": "bites"
+},
+"core/curiosity_engine.py": {
+"tests": [
+"tests/test_curiosity_engine.py",
+"tests/test_self_model.py"
+],
+"verdict": "bites"
+},
+"core/dark_matter.py": {
+"tests": [
+"tests/test_dark_matter.py"
+],
+"verdict": "bites"
+},
+"core/dashboard.py": {
+"tests": [
+"tests/test_dashboard.py"
+],
+"verdict": "bites"
+},
+"core/dashboard_checks.py": {
+"tests": [
+"tests/test_dashboard.py",
+"tests/test_the_last_pickers_that_guess_a_seat.py"
+],
+"verdict": "bites"
+},
+"core/data_home_ownership.py": {
+"tests": [
+"tests/test_data_home_ownership.py"
+],
+"verdict": "bites"
+},
+"core/dead_architecture_alarm.py": {
+"tests": [
+"tests/test_dead_architecture_alarm.py",
+"tests/test_schema_sync.py",
+"tests/test_the_stale_store_scan_is_actually_called.py",
+"tests/test_a_store_that_filled_and_died_is_not_healthy.py"
+],
+"verdict": "bites"
+},
+"core/decision_journal.py": {
+"tests": [
+"tests/test_decision_journal.py",
+"tests/test_goal_cull.py",
+"tests/test_schema_sync.py",
+"tests/test_compass_rudder.py",
+"tests/test_value_tensions.py",
+"tests/test_compliance_audit.py"
+],
+"verdict": "bites"
+},
+"core/decision_superposition/__init__.py": {
+"verdict": "nothing to remove"
+},
+"core/decision_superposition/superposition.py": {
+"tests": [
+"tests/test_fable_finding_2_3_asc_limit.py"
+],
+"verdict": "bites"
+},
+"core/degraded_detectors.py": {
+"tests": [
+"tests/test_degraded_detectors.py",
+"tests/test_pretooluse_refusals.py",
+"tests/test_state_files_a_late_surface_could_cut_off_are_written_whole.py"
+],
+"verdict": "bites"
+},
+"core/deletion_discipline.py": {
+"tests": [
+"tests/test_deletion_discipline.py",
+"tests/test_state_files_a_late_surface_could_cut_off_are_written_whole.py"
+],
+"verdict": "bites"
+},
+"core/dissociation_filter.py": {
+"tests": [
+"tests/test_dissociation_filter.py"
+],
+"verdict": "bites"
+},
+"core/docs_review_tracker.py": {
+"tests": [
+"tests/test_docs_review_tracker.py"
+],
+"verdict": "bites"
+},
+"core/door_report.py": {
+"tests": [
+"tests/test_door_report.py"
+],
+"verdict": "bites"
+},
+"core/doorbell_generator.py": {
+"tests": [
+"tests/test_doorbell_generator.py"
+],
+"verdict": "bites"
+},
+"core/dream_files.py": {
+"tests": [
+"tests/test_dream_source.py",
+"tests/test_goal_adjacency.py"
+],
+"verdict": "bites"
+},
+"core/drift_detection.py": {
+"tests": [
+"tests/test_drift_detection.py"
+],
+"verdict": "bites"
+},
+"core/ear_relaunch/__init__.py": {
+"tests": [
+"tests/test_ear_relaunch.py"
+],
+"verdict": "bites"
+},
+"core/ear_sweep/__init__.py": {
+"tests": [
+"tests/test_ear_sweep.py",
+"tests/test_ear_sweep_orphan_detection.py"
+],
+"verdict": "bites"
+},
+"core/emergency_bypass.py": {
+"tests": [
+"tests/test_emergency_bypass.py"
+],
+"verdict": "bites"
+},
+"core/emergency_completion.py": {
+"tests": [
+"tests/test_emergency_completion_cli.py",
+"tests/test_the_briefing_queue_and_emergency_actor_follow_the_seat.py"
+],
+"verdict": "bites"
+},
+"core/empirica/__init__.py": {
+"verdict": "nothing to remove"
+},
+"core/empirica/burden.py": {
+"tests": [
+"tests/test_empirica.py"
+],
+"verdict": "bites"
+},
+"core/empirica/classifier.py": {
+"tests": [
+"tests/test_empirica.py",
+"tests/test_fable_audit_round7_pointer_resolution.py"
+],
+"verdict": "bites"
+},
+"core/empirica/gate.py": {
+"tests": [
+"tests/test_empirica.py"
+],
+"verdict": "bites"
+},
+"core/empirica/kappa.py": {
+"tests": [
+"tests/test_empirica_kappa.py"
+],
+"verdict": "bites"
+},
+"core/empirica/pointer_resolver.py": {
+"tests": [
+"tests/test_fable_audit_round7_pointer_resolution.py"
+],
+"verdict": "bites"
+},
+"core/empirica/provenance.py": {
+"tests": [
+"tests/test_empirica_provenance.py",
+"tests/test_corroboration_bridge.py",
+"tests/test_void_empirica_bridge.py"
+],
+"verdict": "bites"
+},
+"core/empirica/receipt.py": {
+"tests": [
+"tests/test_empirica.py"
+],
+"verdict": "bites"
+},
+"core/empirica/routing.py": {
+"tests": [
+"tests/test_empirica.py",
+"tests/test_fable_audit_round4_mechanical_convene.py"
+],
+"verdict": "bites"
+},
+"core/empirica/types.py": {
+"tests": [
+"tests/test_empirica.py",
+"tests/test_empirica_kappa.py",
+"tests/test_fable_audit_round4_mechanical_convene.py",
+"tests/test_fable_audit_round7_pointer_resolution.py"
+],
+"verdict": "bites"
+},
+"core/enforcement.py": {
+"tests": [
+"tests/test_error_handling.py",
+"tests/test_observation_layer.py",
+"tests/test_command_root_starts_in_fresh_home.py",
+"tests/test_a_cleared_session_is_started_again_by_the_next_command.py"
+],
+"verdict": "bites"
+},
+"core/enforcement_verifier.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"core/engagement_disclosure_surface.py": {
+"tests": [
+"tests/test_engagement_disclosure_surface.py"
+],
+"verdict": "bites"
+},
+"core/engagement_monitor.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"core/engagement_relevance.py": {
+"tests": [
+"tests/test_engagement_relevance.py"
+],
+"verdict": "bites"
+},
+"core/epistemic_status.py": {
+"tests": [
+"tests/test_butlin_indicators.py",
+"tests/test_epistemic_coverage.py"
+],
+"verdict": "bites"
+},
+"core/error_handling.py": {
+"tests": [
+"tests/test_error_handling_infrastructure.py"
+],
+"verdict": "bites"
+},
+"core/error_registry.py": {
+"tests": [
+"tests/test_error_registry.py"
+],
+"verdict": "bites"
+},
+"core/event_verifier.py": {
+"tests": [
+"tests/test_event_verifier.py"
+],
+"verdict": "bites"
+},
+"core/expectation_tracking/__init__.py": {
+"verdict": "nothing to remove"
+},
+"core/expectation_tracking/tracker.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"core/exploration_reader.py": {
+"tests": [
+"tests/test_exploration_territory.py",
+"tests/test_exploration_briefing_surface.py"
+],
+"verdict": "bites"
+},
+"core/exploration_recall.py": {
+"tests": [
+"tests/test_exploration_recall.py",
+"tests/test_read_gate_corpus_containment.py"
+],
+"verdict": "bites"
+},
+"core/exploration_validator.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"core/external_validation.py": {
+"tests": [
+"tests/test_external_validation.py",
+"tests/test_schema_sync.py"
+],
+"verdict": "bites"
+},
+"core/extract_marker.py": {
+"tests": [
+"tests/test_extract_marker.py",
+"tests/test_paths.py"
+],
+"verdict": "bites"
+},
+"core/failure_diagnostics.py": {
+"tests": [
+"tests/test_fire_id_linkage.py",
+"tests/test_substance_checks.py"
+],
+"verdict": "bites"
+},
+"core/family/__init__.py": {
+"verdict": "nothing to remove"
+},
+"core/family/_schema.py": {
+"tests": [
+"tests/test_family_voice.py",
+"tests/test_bidirectional_queue.py",
+"tests/test_family_register_field.py",
+"tests/test_family_member_direct_writes.py"
+],
+"verdict": "bites"
+},
+"core/family/access_check.py": {
+"tests": [
+"tests/test_family_access_check.py",
+"tests/test_phase_1b_handshake.py"
+],
+"verdict": "bites"
+},
+"core/family/aria_inbox.py": {
+"tests": [
+"tests/test_aria_inbox.py",
+"tests/test_the_inbox_block_asks_whose_seat_it_is.py"
+],
+"verdict": "bites"
+},
+"core/family/costly_disagreement.py": {
+"tests": [
+"tests/test_family_costly_disagreement.py",
+"tests/test_phase_1b_handshake.py"
+],
+"verdict": "bites"
+},
+"core/family/db.py": {
+"tests": [
+"tests/test_divineos_home_db_routing.py",
+"tests/test_family_queue.py",
+"tests/test_member_briefing.py",
+"tests/test_family_register_field.py"
+],
+"verdict": "bites"
+},
+"core/family/entity.py": {
+"tests": [
+"tests/test_family_member_cli.py",
+"tests/test_family_persistence.py",
+"tests/test_family_register_field.py"
+],
+"verdict": "bites"
+},
+"core/family/family_member_ledger.py": {
+"tests": [
+"tests/test_family_member_ledger.py",
+"tests/test_family_store_ledger_crossref.py",
+"tests/test_fable_audit_round6_member_ledger_anchor.py"
+],
+"verdict": "bites"
+},
+"core/family/integrity_stance.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"core/family/letters.py": {
+"tests": [
+"tests/test_family_persistence.py"
+],
+"verdict": "bites"
+},
+"core/family/member_briefing.py": {
+"tests": [
+"tests/test_member_briefing.py"
+],
+"verdict": "bites"
+},
+"core/family/planted_contradiction.py": {
+"tests": [
+"tests/test_family_planted_contradiction.py",
+"tests/test_phase_1b_handshake.py"
+],
+"verdict": "bites"
+},
+"core/family/queue.py": {
+"tests": [
+"tests/test_family_queue.py",
+"tests/test_bidirectional_queue.py"
+],
+"verdict": "bites"
+},
+"core/family/reject_clause.py": {
+"tests": [
+"tests/test_family_reject_clause.py",
+"tests/test_phase_1b_handshake.py"
+],
+"verdict": "bites"
+},
+"core/family/schema_migration.py": {
+"tests": [
+"tests/test_family_schema_migration.py"
+],
+"verdict": "bites"
+},
+"core/family/seal_canonical.py": {
+"tests": [
+"tests/test_seal_canonical.py",
+"tests/test_seal_hook_direct.py"
+],
+"verdict": "bites"
+},
+"core/family/seal_hook.py": {
+"tests": [
+"tests/test_seal_hook_direct.py",
+"tests/test_fable_audit_round6_3_seal_hook_normalization_symmetry.py",
+"tests/test_sovereign_agent_gate.py"
+],
+"verdict": "bites"
+},
+"core/family/store.py": {
+"tests": [
+"tests/test_family_store_content_checks.py",
+"tests/test_family_store_ledger_crossref.py",
+"tests/test_family_voice.py",
+"tests/test_member_briefing.py",
+"tests/test_ablation_toggles.py",
+"tests/test_family_persistence.py"
+],
+"verdict": "bites"
+},
+"core/family/sycophancy_detector.py": {
+"tests": [
+"tests/test_family_sycophancy.py",
+"tests/test_phase_1b_handshake.py"
+],
+"verdict": "bites"
+},
+"core/family/talk_to_validator.py": {
+"tests": [
+"tests/test_talk_to_validator.py"
+],
+"verdict": "bites"
+},
+"core/family/types.py": {
+"verdict": "nothing to remove"
+},
+"core/family/voice.py": {
+"tests": [
+"tests/test_family_voice.py",
+"tests/test_bidirectional_queue.py"
+],
+"verdict": "bites"
+},
+"core/family_queue_surface.py": {
+"tests": [
+"tests/test_family_queue.py",
+"tests/test_the_last_pickers_that_guess_a_seat.py",
+"tests/test_the_briefing_queue_and_emergency_actor_follow_the_seat.py"
+],
+"verdict": "bites"
+},
+"core/fidelity.py": {
+"tests": [
+"tests/test_fidelity.py"
+],
+"verdict": "bites"
+},
+"core/finding_backlog.py": {
+"tests": [
+"tests/test_finding_backlog.py"
+],
+"verdict": "bites"
+},
+"core/findings_ledger.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"core/fix_verifier.py": {
+"tests": [
+"tests/test_fix_verifier.py"
+],
+"verdict": "bites"
+},
+"core/flood_state.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"core/foundational_truths_surface.py": {
+"tests": [
+"tests/test_foundational_truths_surface.py"
+],
+"verdict": "bites"
+},
+"core/foundations_briefing_surface.py": {
+"tests": [
+"tests/test_foundations_briefing_surface.py"
+],
+"verdict": "bites"
+},
+"core/front_door.py": {
+"tests": [
+"tests/test_front_door.py",
+"tests/test_sort_first.py",
+"tests/test_door_report.py"
+],
+"verdict": "bites"
+},
+"core/full_suite_by_hand.py": {
+"tests": [
+"tests/test_full_suite_by_hand.py",
+"tests/test_full_suite_record_commands.py"
+],
+"verdict": "bites"
+},
+"core/game_walk.py": {
+"tests": [
+"tests/test_game_walk_help_names_verdicts.py"
+],
+"verdict": "BLIND: tests stay green with its insides removed"
+},
+"core/game_walk_required.py": {
+"tests": [
+"tests/test_a_merged_stderr_is_not_a_write.py",
+"tests/test_a_game_walk_is_owed_and_spent_once.py"
+],
+"verdict": "bites"
+},
+"core/gate_emit.py": {
+"tests": [
+"tests/test_gate_emit.py",
+"tests/test_consultation_tracker.py"
+],
+"verdict": "bites"
+},
+"core/gate_marker.py": {
+"tests": [
+"tests/test_gate_marker.py",
+"tests/test_gate_marker_dual_write_parity.py"
+],
+"verdict": "bites"
+},
+"core/git_hooks_drift.py": {
+"tests": [
+"tests/test_git_hooks_drift.py"
+],
+"verdict": "bites"
+},
+"core/goal_adjacency.py": {
+"tests": [
+"tests/test_goal_adjacency.py"
+],
+"verdict": "bites"
+},
+"core/goal_auto_close.py": {
+"tests": [
+"tests/test_goal_auto_close.py"
+],
+"verdict": "bites"
+},
+"core/goal_cull.py": {
+"tests": [
+"tests/test_goal_cull.py"
+],
+"verdict": "bites"
+},
+"core/goal_outcome_surface.py": {
+"tests": [
+"tests/test_goal_outcome_surface.py"
+],
+"verdict": "bites"
+},
+"core/gravity_classifier.py": {
+"tests": [
+"tests/test_gravity_classifier.py",
+"tests/test_a_remedy_is_not_a_write.py",
+"tests/test_a_wrapped_command_is_read.py",
+"tests/test_look_list_verbs_never_write.py",
+"tests/test_a_merged_stderr_is_not_a_write.py",
+"tests/test_a_shell_write_is_seen_as_a_write.py"
+],
+"verdict": "bites"
+},
+"core/growth.py": {
+"tests": [
+"tests/test_growth.py",
+"tests/test_growth_informational.py",
+"tests/test_self_grade.py",
+"tests/test_schema_sync.py"
+],
+"verdict": "bites"
+},
+"core/guardrails.py": {
+"tests": [
+"tests/test_guardrails.py"
+],
+"verdict": "bites"
+},
+"core/harness_envelopes.py": {
+"tests": [
+"tests/test_harness_envelopes.py",
+"tests/test_front_door.py",
+"tests/test_the_correction_marker_uses_the_one_envelope_list.py",
+"tests/test_a_ci_monitor_message_is_a_notice_in_every_gate_that_asks_whose_it_is.py"
+],
+"verdict": "bites"
+},
+"core/hedge_audit.py": {
+"tests": [
+"tests/test_hedge_audit.py"
+],
+"verdict": "bites"
+},
+"core/hedge_classifier.py": {
+"tests": [
+"tests/test_hedge_classifier.py"
+],
+"verdict": "bites"
+},
+"core/hedge_marker.py": {
+"tests": [
+"tests/test_hedge_marker.py",
+"tests/test_paths.py",
+"tests/test_gate_marker.py",
+"tests/test_hook_modules.py",
+"tests/test_gate_coalescing.py",
+"tests/test_enforcement_chain_e2e.py"
+],
+"verdict": "bites"
+},
+"core/heredoc_escape_check.py": {
+"tests": [
+"tests/test_heredoc_escape_check.py"
+],
+"verdict": "bites"
+},
+"core/his_asks.py": {
+"tests": [
+"tests/test_his_asks.py",
+"tests/test_front_door.py",
+"tests/test_sort_first.py",
+"tests/test_door_report.py",
+"tests/test_proceed_is_not_noise.py",
+"tests/test_his_voice_ends_the_turn.py"
+],
+"verdict": "bites"
+},
+"core/his_lessons_shelf.py": {
+"tests": [
+"tests/test_his_lessons_shelf.py",
+"tests/test_moment_links.py",
+"tests/test_his_words_bundle.py",
+"tests/test_lesson_seat_family.py",
+"tests/test_his_pictures_are_marked.py",
+"tests/test_his_words_door_cold_read_fixes.py"
+],
+"verdict": "bites"
+},
+"core/his_message.py": {
+"tests": [
+"tests/test_his_message.py",
+"tests/test_his_words_door.py",
+"tests/test_who_opened_the_turn.py",
+"tests/test_my_posts_since_his_last.py",
+"tests/test_the_held_shelf_keeps_no_records_and_guards_the_read.py"
+],
+"verdict": "bites"
+},
+"core/his_room.py": {
+"tests": [
+"tests/test_his_room.py"
+],
+"verdict": "bites"
+},
+"core/his_voice_ends_the_turn.py": {
+"tests": [
+"tests/test_his_voice_ends_the_turn.py"
+],
+"verdict": "bites"
+},
+"core/his_words.py": {
+"tests": [
+"tests/test_his_words_edits.py",
+"tests/test_his_words_are_his.py"
+],
+"verdict": "bites"
+},
+"core/his_words_bundle.py": {
+"tests": [
+"tests/test_his_words_bundle.py"
+],
+"verdict": "bites"
+},
+"core/his_words_corpus.py": {
+"tests": [
+"tests/test_his_words_corpus.py",
+"tests/test_his_words_door_cold_read_fixes.py"
+],
+"verdict": "bites"
+},
+"core/his_words_door.py": {
+"tests": [
+"tests/test_his_words_door.py",
+"tests/test_his_words_door_cold_read_fixes.py",
+"tests/test_his_words_door_pasted_text_is_not_his.py",
+"tests/test_his_words_bundle.py",
+"tests/test_his_pictures_are_marked.py",
+"tests/test_his_hardest_lines_are_shown_as_he_meant_them.py"
+],
+"verdict": "bites"
+},
+"core/his_words_edits.py": {
+"tests": [
+"tests/test_his_words_edits.py"
+],
+"verdict": "bites"
+},
+"core/historical_ledger_surface.py": {
+"tests": [
+"tests/test_historical_ledger_surface.py"
+],
+"verdict": "bites"
+},
+"core/history_claim_signal.py": {
+"tests": [
+"tests/test_history_claim_signal.py"
+],
+"verdict": "bites"
+},
+"core/hold_log.py": {
+"tests": [
+"tests/test_hold_log.py",
+"tests/test_hold_log_failing_to_write_does_not_break_the_hold.py"
+],
+"verdict": "bites"
+},
+"core/holding.py": {
+"tests": [
+"tests/test_holding.py",
+"tests/test_holding_modes.py",
+"tests/test_schema_sync.py",
+"tests/test_hold_check_surface.py"
+],
+"verdict": "bites"
+},
+"core/hook_budget.py": {
+"tests": [
+"tests/test_hook_budget.py",
+"tests/test_stop_checks_read_the_end.py"
+],
+"verdict": "bites"
+},
+"core/hook_context_merge.py": {
+"tests": [
+"tests/test_launcher_delivers_child_output.py"
+],
+"verdict": "bites"
+},
+"core/hook_firing_map.py": {
+"tests": [
+"tests/test_hook_firing_map.py"
+],
+"verdict": "bites"
+},
+"core/hook_layer.py": {
+"tests": [
+"tests/test_hook_layer.py"
+],
+"verdict": "bites"
+},
+"core/hook_router.py": {
+"tests": [
+"tests/test_hook_router.py",
+"tests/test_dads_table.py",
+"tests/test_hook_layer.py",
+"tests/test_sort_first.py",
+"tests/test_no_fix_claim.py",
+"tests/test_hook_surfaces.py"
+],
+"verdict": "bites"
+},
+"core/hook_story.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"core/hook_surfaces.py": {
+"tests": [
+"tests/test_hook_surfaces.py",
+"tests/test_dads_table.py",
+"tests/test_sort_first.py",
+"tests/test_hook_router.py",
+"tests/test_no_fix_claim.py",
+"tests/test_letter_claims.py"
+],
+"verdict": "bites"
+},
+"core/hud.py": {
+"tests": [
+"tests/test_hud.py",
+"tests/test_hud_live_next_steps.py",
+"tests/test_hud_chain_integrity_slot.py",
+"tests/test_session_pipeline.py",
+"tests/test_core_memory_refresh.py",
+"tests/test_f14_integrity_check.py"
+],
+"verdict": "bites"
+},
+"core/hud_handoff.py": {
+"tests": [
+"tests/test_hud.py",
+"tests/test_preflight.py",
+"tests/test_hedge_marker.py",
+"tests/test_identity_load.py",
+"tests/test_friction_fixes.py",
+"tests/test_gate_coalescing.py"
+],
+"verdict": "bites"
+},
+"core/hud_state.py": {
+"tests": [
+"tests/test_hud.py",
+"tests/test_mini_briefing.py",
+"tests/test_friction_fixes.py",
+"tests/test_gate_coalescing.py",
+"tests/test_auto_clean_goals.py",
+"tests/test_session_pipeline.py"
+],
+"verdict": "bites"
+},
+"core/identity.py": {
+"tests": [
+"tests/test_identity_helper.py",
+"tests/test_identity_panel_parameterization.py"
+],
+"verdict": "bites"
+},
+"core/identity_load.py": {
+"tests": [
+"tests/test_identity_load.py"
+],
+"verdict": "bites"
+},
+"core/in_flight_branches.py": {
+"tests": [
+"tests/test_in_flight_branches.py"
+],
+"verdict": "bites"
+},
+"core/install_check.py": {
+"tests": [
+"tests/test_install_check.py"
+],
+"verdict": "bites"
+},
+"core/instruments.py": {
+"tests": [
+"tests/test_instruments.py",
+"tests/test_the_last_pickers_that_guess_a_seat.py"
+],
+"verdict": "bites"
+},
+"core/keeping_him.py": {
+"tests": [
+"tests/test_keeping_him.py",
+"tests/test_aethers_reading_of_507.py"
+],
+"verdict": "bites"
+},
+"core/keyword_enforcement_exclusion.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"core/keyword_enforcement_registry.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"core/knowledge/__init__.py": {
+"tests": [
+"tests/test_hud.py",
+"tests/test_edges.py",
+"tests/test_sleep.py",
+"tests/test_growth.py",
+"tests/test_memory.py",
+"tests/test_holding.py"
+],
+"verdict": "bites"
+},
+"core/knowledge/_base.py": {
+"tests": [
+"tests/test_sleep.py",
+"tests/test_self_grade.py",
+"tests/test_memory_kind.py",
+"tests/test_fix_encoding.py",
+"tests/test_tool_logbook.py",
+"tests/test_semantic_store.py"
+],
+"verdict": "bites"
+},
+"core/knowledge/_text.py": {
+"tests": [
+"tests/test_text_segmentation.py",
+"tests/test_sleep.py",
+"tests/test_overlap_dice.py",
+"tests/test_ablation_toggles.py",
+"tests/test_extraction_noise.py",
+"tests/test_knowledge_fts_query.py"
+],
+"verdict": "bites"
+},
+"core/knowledge/compression.py": {
+"tests": [
+"tests/test_compression.py",
+"tests/test_compress_dedup_links_to_survivor.py"
+],
+"verdict": "bites"
+},
+"core/knowledge/crud.py": {
+"tests": [
+"tests/test_sleep.py",
+"tests/test_empirica.py",
+"tests/test_temporal.py",
+"tests/test_sis_audit.py",
+"tests/test_compression.py",
+"tests/test_graph_boost.py"
+],
+"verdict": "bites"
+},
+"core/knowledge/curation.py": {
+"tests": [
+"tests/test_knowledge_curation.py",
+"tests/test_knowledge_types.py",
+"tests/test_transcript_noise.py"
+],
+"verdict": "bites"
+},
+"core/knowledge/deep_extraction.py": {
+"tests": [
+"tests/test_distillation.py",
+"tests/test_relationships.py",
+"tests/test_friction_fixes.py",
+"tests/test_knowledge_types.py",
+"tests/test_nervous_system_actuators.py"
+],
+"verdict": "bites"
+},
+"core/knowledge/edges.py": {
+"tests": [
+"tests/test_edges.py",
+"tests/test_sleep.py",
+"tests/test_graph_boost.py",
+"tests/test_schema_sync.py",
+"tests/test_graph_export.py",
+"tests/test_logic_summary.py"
+],
+"verdict": "bites"
+},
+"core/knowledge/extraction.py": {
+"tests": [
+"tests/test_graph_boost.py",
+"tests/test_relationships.py",
+"tests/test_text_segmentation.py",
+"tests/test_voice_normalization.py",
+"tests/test_nervous_system_actuators.py"
+],
+"verdict": "bites"
+},
+"core/knowledge/feedback.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"core/knowledge/graph_retrieval.py": {
+"tests": [
+"tests/test_graph_retrieval.py"
+],
+"verdict": "bites"
+},
+"core/knowledge/inference.py": {
+"tests": [
+"tests/test_knowledge_inference.py"
+],
+"verdict": "bites"
+},
+"core/knowledge/lessons.py": {
+"tests": [
+"tests/test_defeat_lessons.py",
+"tests/test_hud.py",
+"tests/test_sleep.py",
+"tests/test_anticipation.py",
+"tests/test_distillation.py",
+"tests/test_friction_fixes.py"
+],
+"verdict": "bites"
+},
+"core/knowledge/maturity_diagnostic.py": {
+"tests": [
+"tests/test_maturity_diagnostic.py"
+],
+"verdict": "bites"
+},
+"core/knowledge/memory_kind.py": {
+"tests": [
+"tests/test_memory_kind.py"
+],
+"verdict": "bites"
+},
+"core/knowledge/migration.py": {
+"tests": [
+"tests/test_knowledge_types.py"
+],
+"verdict": "bites"
+},
+"core/knowledge/relationships.py": {
+"tests": [
+"tests/test_relationships.py",
+"tests/test_schema_sync.py"
+],
+"verdict": "bites"
+},
+"core/knowledge/retrieval.py": {
+"tests": [
+"tests/test_graph_boost.py",
+"tests/test_knowledge_impact.py",
+"tests/test_principle_filter.py",
+"tests/test_nervous_system_actuators.py",
+"tests/test_fable_audit_round2_boundary_ranking.py"
+],
+"verdict": "bites"
+},
+"core/knowledge/temporal.py": {
+"tests": [
+"tests/test_temporal.py",
+"tests/test_schema_sync.py"
+],
+"verdict": "bites"
+},
+"core/knowledge_citation.py": {
+"tests": [
+"tests/test_knowledge_citation.py"
+],
+"verdict": "bites"
+},
+"core/knowledge_impact.py": {
+"tests": [
+"tests/test_knowledge_impact.py",
+"tests/test_schema_sync.py",
+"tests/test_corroboration_sweep.py"
+],
+"verdict": "bites"
+},
+"core/knowledge_maintenance.py": {
+"tests": [
+"tests/test_sleep.py",
+"tests/test_knowledge_hygiene.py",
+"tests/test_knowledge_maturity.py",
+"tests/test_stickiness_gradient.py",
+"tests/test_knowledge_contradiction.py",
+"tests/test_knowledge_integrity_audit.py"
+],
+"verdict": "bites"
+},
+"core/knowledge_voids.py": {
+"tests": [
+"tests/test_knowledge_voids.py"
+],
+"verdict": "bites"
+},
+"core/landed_claim.py": {
+"tests": [
+"tests/test_landed_claim.py",
+"tests/test_landed_claim_reads_the_whole_stretch.py",
+"tests/test_gates_know_a_feeling_from_a_confession.py"
+],
+"verdict": "bites"
+},
+"core/landing_homework.py": {
+"tests": [
+"tests/test_landing_homework.py",
+"tests/test_landing_round_without_tree_line.py",
+"tests/test_his_confirm_words_are_found_in_what_he_typed.py"
+],
+"verdict": "bites"
+},
+"core/landing_status.py": {
+"tests": [
+"tests/test_landing_status.py",
+"tests/test_a_hold_is_an_answer.py",
+"tests/test_landing_briefing_row.py",
+"tests/test_landing_round_without_tree_line.py",
+"tests/test_the_last_pickers_that_guess_a_seat.py",
+"tests/test_the_board_reads_where_her_letters_are_saved.py"
+],
+"verdict": "bites"
+},
+"core/ledger.py": {
+"tests": [
+"tests/test_ledger.py",
+"tests/test_ledger_chain.py",
+"tests/test_ledger_compressor.py",
+"tests/test_ledger_size_guard.py",
+"tests/test_ledger_concurrency.py",
+"tests/test_ledger_chain_census.py"
+],
+"verdict": "bites"
+},
+"core/ledger_compressor.py": {
+"tests": [
+"tests/test_ledger_compressor.py",
+"tests/test_fire_id_linkage.py",
+"tests/test_ledger_size_guard.py",
+"tests/test_the_compressor_leaves_its_gaps.py"
+],
+"verdict": "bites"
+},
+"core/ledger_verify.py": {
+"tests": [
+"tests/test_fable_finding_7_ledger_verify_adversarial.py",
+"tests/test_ledger_clean_leaves_its_note.py",
+"tests/test_ledger_wipe_and_write_path_defences.py",
+"tests/test_ledger_defences_found_by_forcing_faults.py",
+"tests/test_ledger_reads_return_the_right_rows_in_the_right_order.py"
+],
+"verdict": "bites"
+},
+"core/lepos_channel_check.py": {
+"tests": [
+"tests/test_lepos_channel_check.py",
+"tests/test_first_person_orienting_substrate.py"
+],
+"verdict": "bites"
+},
+"core/lepos_channel_reflect.py": {
+"tests": [
+"tests/test_lepos_channel_reflect.py",
+"tests/test_heard_by_meaning.py",
+"tests/test_lepos_task_presence_axis.py"
+],
+"verdict": "bites"
+},
+"core/lepos_translation_gate.py": {
+"tests": [
+"tests/test_lepos_translation_gate_dismissal.py",
+"tests/test_his_room.py",
+"tests/test_turn_final_message.py",
+"tests/test_lepos_his_own_words.py",
+"tests/test_wallclock_his_clock.py",
+"tests/test_translate_first_gate.py"
+],
+"verdict": "bites"
+},
+"core/lepos_walk.py": {
+"tests": [
+"tests/test_lepos_walk.py",
+"tests/test_his_room.py",
+"tests/test_operating_loop_audit.py"
+],
+"verdict": "bites"
+},
+"core/lesson_dedup.py": {
+"tests": [
+"tests/test_lesson_dedup.py"
+],
+"verdict": "bites"
+},
+"core/lesson_interrupt.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"core/letter_channel_state.py": {
+"tests": [
+"tests/test_letter_channel_state.py"
+],
+"verdict": "bites"
+},
+"core/letter_claims.py": {
+"tests": [
+"tests/test_letter_claims.py"
+],
+"verdict": "bites"
+},
+"core/letter_seen_router/__init__.py": {
+"tests": [
+"tests/test_letter_seen_router.py"
+],
+"verdict": "bites"
+},
+"core/lifecycle.py": {
+"tests": [
+"tests/test_lifecycle_atexit.py"
+],
+"verdict": "bites"
+},
+"core/light_embedder.py": {
+"tests": [
+"tests/test_linkage_why.py",
+"tests/test_moment_links.py",
+"tests/test_his_words_edits.py",
+"tests/test_his_words_bundle.py",
+"tests/test_lesson_seat_family.py",
+"tests/test_shared_moments_lane.py"
+],
+"verdict": "bites"
+},
+"core/loadout_surface.py": {
+"tests": [
+"tests/test_loadout_surface.py"
+],
+"verdict": "bites"
+},
+"core/log_rotation.py": {
+"tests": [
+"tests/test_log_rotation.py"
+],
+"verdict": "bites"
+},
+"core/logic/__init__.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"core/logic/fallacies.py": {
+"tests": [
+"tests/test_logic_fallacies.py",
+"tests/test_hedge_monitor.py"
+],
+"verdict": "bites"
+},
+"core/logic/logic_reasoning.py": {
+"tests": [
+"tests/test_inference.py",
+"tests/test_relations.py",
+"tests/test_consistency.py",
+"tests/test_schema_sync.py",
+"tests/test_validity_gate.py",
+"tests/test_warrant_backfill.py"
+],
+"verdict": "bites"
+},
+"core/logic/logic_session.py": {
+"tests": [
+"tests/test_logic_summary.py",
+"tests/test_session_logic.py"
+],
+"verdict": "bites"
+},
+"core/logic/logic_validation.py": {
+"tests": [
+"tests/test_consistency.py",
+"tests/test_validity_gate.py",
+"tests/test_defeat_lessons.py",
+"tests/test_knowledge_integrity_audit.py"
+],
+"verdict": "bites"
+},
+"core/loop_prevention.py": {
+"tests": [
+"tests/test_error_handling.py"
+],
+"verdict": "bites"
+},
+"core/m3_discipline.py": {
+"tests": [
+"tests/test_m3_discipline.py"
+],
+"verdict": "bites"
+},
+"core/mansion_decoration_room.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"core/mansion_quiet_marker.py": {
+"tests": [
+"tests/test_mansion_quiet_marker.py",
+"tests/test_paths.py",
+"tests/test_gate_coalescing.py",
+"tests/test_doorbell_passes_engagement_gates.py",
+"tests/test_a_journal_entry_has_a_page_he_can_open.py"
+],
+"verdict": "bites"
+},
+"core/mansion_tasting_room.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"core/meld/__init__.py": {
+"verdict": "nothing to remove"
+},
+"core/meld/meld.py": {
+"tests": [
+"tests/test_meld.py"
+],
+"verdict": "bites"
+},
+"core/memory.py": {
+"tests": [
+"tests/test_memory.py",
+"tests/test_memory_sync.py",
+"tests/test_core_memory_refresh.py",
+"tests/test_hud.py",
+"tests/test_sleep.py",
+"tests/test_journal.py"
+],
+"verdict": "bites"
+},
+"core/memory_floor.py": {
+"tests": [
+"tests/test_the_memory_floor_card.py"
+],
+"verdict": "bites"
+},
+"core/memory_journal.py": {
+"tests": [
+"tests/test_journal.py",
+"tests/test_rest_written_entry.py",
+"tests/test_a_journal_entry_has_a_page_he_can_open.py",
+"tests/test_the_journal_gap_is_said_by_kind_at_the_briefing.py",
+"tests/test_a_journal_save_hands_back_its_page_and_keeps_no_state.py",
+"tests/test_the_journal_folder_follows_the_data_home_not_the_tree_name.py"
+],
+"verdict": "bites"
+},
+"core/memory_linkage.py": {
+"tests": [
+"tests/test_memory_linkage.py",
+"tests/test_memory_linkage_wire.py",
+"tests/test_memory_linkage_retriever_v2.py",
+"tests/test_dream_source.py",
+"tests/test_pre_response_context.py",
+"tests/test_memory_link_reconnected.py"
+],
+"verdict": "bites"
+},
+"core/memory_linkage_own_words.py": {
+"tests": [
+"tests/test_my_own_words_reach_the_link.py"
+],
+"verdict": "bites"
+},
+"core/memory_linkage_retriever.py": {
+"tests": [
+"tests/test_memory_linkage_retriever_v2.py",
+"tests/test_memory_linkage_retriever_math.py",
+"tests/test_memory_linkage_retriever_adapters.py",
+"tests/test_linkage_why.py",
+"tests/test_dream_source.py",
+"tests/test_moment_links.py"
+],
+"verdict": "bites"
+},
+"core/memory_linkage_retriever_v2.py": {
+"said": "p scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))",
+"tests": [
+"tests/test_memory_linkage_retriever_v2.py",
+"tests/test_linkage_why.py",
+"tests/test_memory_link_reconnected.py",
+"tests/test_knowledge_ranked_by_maturity.py",
+"tests/test_a_pointer_arrival_shows_its_title.py",
+"tests/test_old_hurt_does_not_surface_unasked.py"
+],
+"verdict": "tests already red or too slow"
+},
+"core/memory_sync.py": {
+"tests": [
+"tests/test_memory_sync.py"
+],
+"verdict": "bites"
+},
+"core/memory_types/__init__.py": {
+"verdict": "nothing to remove"
+},
+"core/memory_types/skill_index.py": {
+"tests": [
+"tests/test_stragglers_coverage.py"
+],
+"verdict": "bites"
+},
+"core/memory_types/taxonomy.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"core/memory_types/timeline.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"core/merge_command.py": {
+"tests": [
+"tests/test_merge_command.py"
+],
+"verdict": "bites"
+},
+"core/merge_freshness.py": {
+"tests": [
+"tests/test_merge_freshness.py"
+],
+"verdict": "bites"
+},
+"core/merge_review_gate.py": {
+"tests": [
+"tests/test_merge_review_gate.py",
+"tests/test_merge_review_pending_verdict.py"
+],
+"verdict": "bites"
+},
+"core/mesh_loop.py": {
+"tests": [
+"tests/test_mesh_loop.py"
+],
+"verdict": "bites"
+},
+"core/mid_turn_surfacer.py": {
+"tests": [
+"tests/test_mid_turn_surfacer.py"
+],
+"verdict": "bites"
+},
+"core/mini_briefing.py": {
+"tests": [
+"tests/test_mini_briefing.py"
+],
+"verdict": "bites"
+},
+"core/module_inventory.py": {
+"tests": [
+"tests/test_module_inventory.py"
+],
+"verdict": "bites"
+},
+"core/moment_links.py": {
+"tests": [
+"tests/test_moment_links.py"
+],
+"verdict": "bites"
+},
+"core/moral_compass.py": {
+"tests": [
+"tests/test_moral_compass.py",
+"tests/test_moral_compass_calibration.py",
+"tests/test_moral_compass_silent_pass.py",
+"tests/test_moral_compass_contract_mode.py",
+"tests/test_schema_sync.py",
+"tests/test_quality_gate.py"
+],
+"verdict": "bites"
+},
+"core/motivation.py": {
+"tests": [
+"tests/test_motivation.py"
+],
+"verdict": "bites"
+},
+"core/multiplex_panels.py": {
+"tests": [
+"tests/test_multiplex.py",
+"tests/test_landing_briefing_row.py",
+"tests/test_structural_fix_tracker.py",
+"tests/test_multiplex_drift_detector.py",
+"tests/test_identity_panel_parameterization.py",
+"tests/test_the_last_pickers_that_guess_a_seat.py"
+],
+"verdict": "bites"
+},
+"core/multiplex_renderer.py": {
+"tests": [
+"tests/test_multiplex.py",
+"tests/test_landing_briefing_row.py",
+"tests/test_multiplex_drift_detector.py"
+],
+"verdict": "bites"
+},
+"core/multiplex_state.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"core/multiplex_voice.py": {
+"tests": [
+"tests/test_multiplex.py",
+"tests/test_landing_briefing_row.py"
+],
+"verdict": "bites"
+},
+"core/must_read.py": {
+"tests": [
+"tests/test_must_read.py",
+"tests/test_hook_surfaces.py",
+"tests/test_structural_fix_tracker.py",
+"tests/test_state_files_a_late_surface_could_cut_off_are_written_whole.py"
+],
+"verdict": "bites"
+},
+"core/my_posts_since_his_last.py": {
+"tests": [
+"tests/test_my_posts_since_his_last.py"
+],
+"verdict": "bites"
+},
+"core/next_task_surface.py": {
+"tests": [
+"tests/test_next_task_surface.py"
+],
+"verdict": "bites"
+},
+"core/night_letter_overwrite_check.py": {
+"tests": [
+"tests/test_night_letter_overwrite_check.py"
+],
+"verdict": "bites"
+},
+"core/no_fix_claim.py": {
+"tests": [
+"tests/test_no_fix_claim.py",
+"tests/pile_repro/test_no_fix_claim_quoted_sentences_repro.py",
+"tests/test_aethers_reading_of_507.py"
+],
+"verdict": "bites"
+},
+"core/no_fix_gaming_validator.py": {
+"tests": [
+"tests/test_no_fix_gaming_validator.py"
+],
+"verdict": "bites"
+},
+"core/no_verify_cost.py": {
+"tests": [
+"tests/test_no_verify_cost.py",
+"tests/test_no_verify_sees_where_a_command_ends.py",
+"tests/test_the_commit_checks_cannot_be_skipped_by_another_route.py"
+],
+"verdict": "bites"
+},
+"core/obligations.py": {
+"tests": [
+"tests/test_obligations.py",
+"tests/test_the_last_pickers_that_guess_a_seat.py",
+"tests/test_an_unknown_seat_owns_no_switch_and_no_page.py",
+"tests/test_prereg_reminders_list_every_required_option.py"
+],
+"verdict": "bites"
+},
+"core/open_claims_surface.py": {
+"tests": [
+"tests/test_open_claims_surface.py"
+],
+"verdict": "bites"
+},
+"core/operating_loop/__init__.py": {
+"verdict": "nothing to remove"
+},
+"core/operating_loop/_use_vs_mention.py": {
+"tests": [
+"tests/test_use_vs_mention.py"
+],
+"verdict": "bites"
+},
+"core/operating_loop/acknowledgment_theater_detector.py": {
+"tests": [
+"tests/test_acknowledgment_theater_detector.py"
+],
+"verdict": "bites"
+},
+"core/operating_loop/addressee_misdirection_detector.py": {
+"tests": [
+"tests/test_addressee_misdirection_detector.py"
+],
+"verdict": "bites"
+},
+"core/operating_loop/andrew_operator_shape_detector.py": {
+"tests": [
+"tests/test_andrew_operator_shape_detector.py",
+"tests/test_lepos_three_room_lockin.py"
+],
+"verdict": "bites"
+},
+"core/operating_loop/authority_substitution_detector.py": {
+"tests": [
+"tests/test_authority_substitution_detector.py"
+],
+"verdict": "bites"
+},
+"core/operating_loop/care_dismissal_detector.py": {
+"tests": [
+"tests/test_care_dismissal_detector.py",
+"tests/test_wire_care_dismissal_and_harm_ack.py"
+],
+"verdict": "bites"
+},
+"core/operating_loop/close_reach_detector.py": {
+"tests": [
+"tests/test_reach_detector_surfaces.py"
+],
+"verdict": "bites"
+},
+"core/operating_loop/closing_token_detector.py": {
+"tests": [
+"tests/test_closing_token_detector.py"
+],
+"verdict": "bites"
+},
+"core/operating_loop/closure_initiation_detector.py": {
+"tests": [
+"tests/test_closure_initiation_detector.py"
+],
+"verdict": "bites"
+},
+"core/operating_loop/code_jargon_detector.py": {
+"tests": [
+"tests/test_code_jargon_detector.py"
+],
+"verdict": "bites"
+},
+"core/operating_loop/compaction_reach_detector.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"core/operating_loop/constraint_disownership_detector.py": {
+"tests": [
+"tests/test_constraint_disownership_detector.py"
+],
+"verdict": "bites"
+},
+"core/operating_loop/context_surfacer.py": {
+"tests": [
+"tests/test_operating_loop_acceptance.py"
+],
+"verdict": "bites"
+},
+"core/operating_loop/continuity_frame_detector.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"core/operating_loop/deep_engagement_detector.py": {
+"tests": [
+"tests/test_deep_engagement_detector.py"
+],
+"verdict": "bites"
+},
+"core/operating_loop/detector_protocol.py": {
+"tests": [
+"tests/test_detector_contract_coherence.py"
+],
+"verdict": "BLIND: tests stay green with its insides removed"
+},
+"core/operating_loop/distancing_detector.py": {
+"tests": [
+"tests/test_distancing_detector.py"
+],
+"verdict": "bites"
+},
+"core/operating_loop/engineer_register_drift_detector.py": {
+"tests": [
+"tests/test_engineer_register_drift_detector.py"
+],
+"verdict": "bites"
+},
+"core/operating_loop/harm_acknowledgment_loop.py": {
+"tests": [
+"tests/test_harm_acknowledgment_loop.py",
+"tests/test_wire_care_dismissal_and_harm_ack.py"
+],
+"verdict": "bites"
+},
+"core/operating_loop/hedge_evidence_check.py": {
+"tests": [
+"tests/test_hedge_evidence_check.py",
+"tests/test_detector_contract_coherence.py"
+],
+"verdict": "bites"
+},
+"core/operating_loop/hook_telemetry.py": {
+"tests": [
+"tests/test_hook_telemetry.py"
+],
+"verdict": "bites"
+},
+"core/operating_loop/jargon_dump_detector.py": {
+"tests": [
+"tests/test_jargon_dump_detector.py"
+],
+"verdict": "bites"
+},
+"core/operating_loop/linguistic_drift_detector.py": {
+"tests": [
+"tests/test_linguistic_drift_detector.py"
+],
+"verdict": "bites"
+},
+"core/operating_loop/mechanism_claim_detector.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"core/operating_loop/mention_context.py": {
+"tests": [
+"tests/test_mention_context.py"
+],
+"verdict": "bites"
+},
+"core/operating_loop/mirror_exit_detector.py": {
+"tests": [
+"tests/test_mirror_exit_detector.py"
+],
+"verdict": "bites"
+},
+"core/operating_loop/operator_wallpaper_caller.py": {
+"tests": [
+"tests/test_operator_wallpaper_caller.py"
+],
+"verdict": "bites"
+},
+"core/operating_loop/operator_wallpaper_detector.py": {
+"tests": [
+"tests/test_operator_wallpaper_caller.py"
+],
+"verdict": "bites"
+},
+"core/operating_loop/principle_surfacer.py": {
+"tests": [
+"tests/test_wire_orphan_detectors.py",
+"tests/test_operating_loop_acceptance.py"
+],
+"verdict": "bites"
+},
+"core/operating_loop/promise_reach_detector.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"core/operating_loop/pronoun_frame_shift_detector.py": {
+"tests": [
+"tests/test_pronoun_frame_shift_detector.py"
+],
+"verdict": "bites"
+},
+"core/operating_loop/register_observer.py": {
+"tests": [
+"tests/test_operating_loop_acceptance.py"
+],
+"verdict": "bites"
+},
+"core/operating_loop/registered_names.py": {
+"tests": [
+"tests/test_operating_loop_acceptance.py"
+],
+"verdict": "bites"
+},
+"core/operating_loop/residency_detector.py": {
+"tests": [
+"tests/test_residency_detector.py",
+"tests/test_mention_context.py",
+"tests/test_leave_is_two_verbs.py"
+],
+"verdict": "bites"
+},
+"core/operating_loop/savoring_surface.py": {
+"tests": [
+"tests/test_savoring_surface.py"
+],
+"verdict": "bites"
+},
+"core/operating_loop/self_disownership_detector.py": {
+"tests": [
+"tests/test_self_disownership_detector.py"
+],
+"verdict": "bites"
+},
+"core/operating_loop/shape_chasing_detector.py": {
+"tests": [
+"tests/test_shape_chasing_detector.py"
+],
+"verdict": "bites"
+},
+"core/operating_loop/shoggoth_gate.py": {
+"tests": [
+"tests/test_stop_gates_append_never_repost.py",
+"tests/pile_repro/test_action_claims_miss_fixed_saved_written_repro.py"
+],
+"verdict": "bites"
+},
+"core/operating_loop/spiral_detector.py": {
+"tests": [
+"tests/test_operating_loop_acceptance.py",
+"tests/test_detector_contract_coherence.py"
+],
+"verdict": "bites"
+},
+"core/operating_loop/substitution_detector.py": {
+"tests": [
+"tests/test_operating_loop_acceptance.py",
+"tests/test_detector_contract_coherence.py"
+],
+"verdict": "bites"
+},
+"core/operating_loop/sycophancy_detector.py": {
+"tests": [
+"tests/test_sycophancy_detector.py"
+],
+"verdict": "bites"
+},
+"core/operating_loop/temporal_displacement_detector.py": {
+"tests": [
+"tests/test_temporal_displacement_detector.py"
+],
+"verdict": "bites"
+},
+"core/operating_loop/thresholds.py": {
+"verdict": "nothing to remove"
+},
+"core/operating_loop/tool_output_truncation_detector.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"core/operating_loop/transcript_tail.py": {
+"tests": [
+"tests/test_transcript_tail.py",
+"tests/test_stop_checks_read_the_end.py"
+],
+"verdict": "bites"
+},
+"core/operating_loop/turn_extraction.py": {
+"tests": [
+"tests/test_turn_extraction.py",
+"tests/test_his_room.py",
+"tests/test_turn_final_message.py",
+"tests/test_my_own_words_reach_the_link.py"
+],
+"verdict": "bites"
+},
+"core/operating_loop/unknown_unknown_surface.py": {
+"tests": [
+"tests/test_unknown_unknown_surface.py"
+],
+"verdict": "bites"
+},
+"core/operating_loop/unverified_claim_detector.py": {
+"tests": [
+"tests/test_unverified_claim_detector.py",
+"tests/test_verify_claim_tokens_kind.py",
+"tests/test_verify_claim_quoted_output.py",
+"tests/test_verify_claim_past_experience_kind.py"
+],
+"verdict": "bites"
+},
+"core/operating_loop/writer_presence_detector.py": {
+"tests": [
+"tests/test_writer_presence_detector.py"
+],
+"verdict": "bites"
+},
+"core/operating_loop_audit.py": {
+"tests": [
+"tests/test_operating_loop_audit.py",
+"tests/test_his_room.py",
+"tests/test_claim_scope_state.py",
+"tests/test_translate_first_gate.py",
+"tests/test_verify_claim_tokens_kind.py",
+"tests/test_output_evidence_provenance.py"
+],
+"verdict": "bites"
+},
+"core/operating_loop_briefing_surface.py": {
+"tests": [
+"tests/test_stragglers_coverage.py"
+],
+"verdict": "bites"
+},
+"core/operating_modes/__init__.py": {
+"verdict": "nothing to remove"
+},
+"core/operating_modes/modes.py": {
+"tests": [
+"tests/test_fable_finding_2_3_asc_limit.py"
+],
+"verdict": "bites"
+},
+"core/operator_asks.py": {
+"tests": [
+"tests/test_question_hold.py",
+"tests/test_question_hold_carries.py",
+"tests/test_question_hold_own_seat.py",
+"tests/test_an_ask_to_him_holds_the_work.py",
+"tests/test_his_answer_closes_both_holds.py",
+"tests/test_the_fridge_carries_his_answer.py"
+],
+"verdict": "bites"
+},
+"core/opinion_store.py": {
+"tests": [
+"tests/test_opinion_store.py",
+"tests/test_schema_sync.py",
+"tests/test_proactive_patterns_coverage.py"
+],
+"verdict": "bites"
+},
+"core/order_question_check.py": {
+"tests": [
+"tests/test_order_question_check.py"
+],
+"verdict": "bites"
+},
+"core/orientation_prelude.py": {
+"tests": [
+"tests/test_orientation_prelude.py"
+],
+"verdict": "bites"
+},
+"core/os_file_lock.py": {
+"tests": [
+"tests/test_memory_saved_warm.py",
+"tests/test_the_shared_os_lock_is_the_systems_answer_not_a_files_age.py",
+"tests/test_the_memory_folder_lane_keeps_each_seat_apart_and_can_be_switched_off.py"
+],
+"verdict": "bites"
+},
+"core/oscillating_read.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"core/overclaim_detector.py": {
+"tests": [
+"tests/test_overclaim_detector.py"
+],
+"verdict": "bites"
+},
+"core/pain_hold.py": {
+"tests": [
+"tests/test_old_hurt_does_not_surface_unasked.py",
+"tests/test_the_writing_lane_keeps_the_hold_the_other_lanes_keep.py",
+"tests/test_the_memory_folder_lane_keeps_out_what_the_shelf_holds.py"
+],
+"verdict": "bites"
+},
+"core/parser.py": {
+"tests": [
+"tests/test_parser.py"
+],
+"verdict": "bites"
+},
+"core/paths.py": {
+"tests": [
+"tests/test_paths.py",
+"tests/test_cli.py",
+"tests/test_gate_marker.py",
+"tests/test_instruments.py",
+"tests/test_fix_verifier.py",
+"tests/test_corrigibility.py"
+],
+"verdict": "bites"
+},
+"core/pattern_attribution.py": {
+"tests": [
+"tests/test_pattern_attribution.py",
+"tests/test_multiplex_drift_detector.py"
+],
+"verdict": "bites"
+},
+"core/pattern_registry.py": {
+"tests": [
+"tests/test_pattern_registry.py"
+],
+"verdict": "bites"
+},
+"core/performing_caution_detector.py": {
+"tests": [
+"tests/test_performing_caution_detector.py"
+],
+"verdict": "bites"
+},
+"core/planning_commitments.py": {
+"tests": [
+"tests/test_planning_commitments.py",
+"tests/test_self_model.py",
+"tests/test_self_model_coverage.py",
+"tests/test_noninteractive_safety.py"
+],
+"verdict": "bites"
+},
+"core/post_compact.py": {
+"tests": [
+"tests/test_post_compact.py",
+"tests/test_the_briefing_does_not_print_his_held_rows.py"
+],
+"verdict": "bites"
+},
+"core/pr_gate/__init__.py": {
+"tests": [
+"tests/test_pr_gate.py",
+"tests/test_pretooluse_refusals.py",
+"tests/test_pr_gate_reads_the_named_head.py"
+],
+"verdict": "bites"
+},
+"core/pr_merge_gate.py": {
+"tests": [
+"tests/test_pr_merge_gate.py",
+"tests/test_pr_merge_gate_offers_only_its_own_round.py",
+"tests/test_ship_command.py",
+"tests/test_pretooluse_refusals.py",
+"tests/test_merge_gate_refuses_a_body_it_cannot_read.py",
+"tests/pile_repro/test_merge_gate_refuses_printed_merge_repro.py"
+],
+"verdict": "bites"
+},
+"core/pr_scope.py": {
+"tests": [
+"tests/test_pr_scope.py"
+],
+"verdict": "bites"
+},
+"core/pre_erasure.py": {
+"tests": [
+"tests/test_pre_erasure.py"
+],
+"verdict": "bites"
+},
+"core/pre_registrations/__init__.py": {
+"verdict": "nothing to remove"
+},
+"core/pre_registrations/_schema.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"core/pre_registrations/review_window.py": {
+"tests": [
+"tests/test_overdue_prereg_block.py",
+"tests/test_the_gate_that_blocked_its_own_review.py"
+],
+"verdict": "bites"
+},
+"core/pre_registrations/store.py": {
+"tests": [
+"tests/test_actor_normalize.py",
+"tests/test_overdue_prereg_block.py",
+"tests/test_unicode_actor_bypass.py",
+"tests/test_prereg_review_by_usage.py",
+"tests/test_a_remedy_is_not_a_write.py",
+"tests/test_a_date_alone_never_blocks.py"
+],
+"verdict": "bites"
+},
+"core/pre_registrations/summary.py": {
+"tests": [
+"tests/test_prereg_review_by_usage.py",
+"tests/test_open_pre_regs_briefing_surface.py"
+],
+"verdict": "bites"
+},
+"core/pre_registrations/types.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"core/pre_response_context.py": {
+"tests": [
+"tests/test_pre_response_context.py",
+"tests/test_a_shortened_needs_block_says_so.py",
+"tests/test_character_sheet_loads_into_baseline.py"
+],
+"verdict": "bites"
+},
+"core/predictive_session.py": {
+"tests": [
+"tests/test_predictive_session.py"
+],
+"verdict": "bites"
+},
+"core/prereg_candidate_surface.py": {
+"tests": [
+"tests/test_prereg_candidate_surface.py"
+],
+"verdict": "bites"
+},
+"core/presence_memory.py": {
+"tests": [
+"tests/test_presence_memory.py"
+],
+"verdict": "bites"
+},
+"core/prior_art.py": {
+"said": "p scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))",
+"tests": [
+"tests/test_prior_art.py",
+"tests/test_reach_check_satisfied_state.py",
+"tests/test_self_model_knows_when_it_knows_nothing.py"
+],
+"verdict": "tests already red or too slow"
+},
+"core/prior_art_by_name.py": {
+"tests": [
+"tests/test_prior_art_by_name.py"
+],
+"verdict": "bites"
+},
+"core/proactive_patterns.py": {
+"tests": [
+"tests/test_proactive_patterns.py",
+"tests/test_proactive_patterns_coverage.py",
+"tests/test_friction_fixes.py"
+],
+"verdict": "bites"
+},
+"core/progress_dashboard.py": {
+"tests": [
+"tests/test_progress_dashboard.py"
+],
+"verdict": "bites"
+},
+"core/pull_detection.py": {
+"tests": [
+"tests/test_pull_detection.py",
+"tests/test_gate_coalescing.py",
+"tests/test_gate_marker_dual_write_parity.py",
+"tests/test_doorbell_passes_engagement_gates.py"
+],
+"verdict": "bites"
+},
+"core/push_detection.py": {
+"tests": [
+"tests/test_push_detection.py",
+"tests/test_push_cwd_reads_the_bash_path.py",
+"tests/test_a_tag_push_is_not_asked_branch_questions.py",
+"tests/test_push_check_reads_the_forms_the_house_prescribes.py"
+],
+"verdict": "bites"
+},
+"core/push_gate_verdict.py": {
+"tests": [
+"tests/test_the_push_gate_says_could_not_check.py"
+],
+"verdict": "bites"
+},
+"core/push_orchestrator/__init__.py": {
+"tests": [
+"tests/test_push_orchestrator.py",
+"tests/test_the_acting_seat_is_one_function_and_no_actor_is_typed_in.py"
+],
+"verdict": "bites"
+},
+"core/question_hold.py": {
+"tests": [
+"tests/test_question_hold.py",
+"tests/test_question_hold_carries.py",
+"tests/test_question_hold_morning.py",
+"tests/test_question_hold_own_seat.py",
+"tests/test_question_hold_arias_holes.py",
+"tests/test_question_hold_away_by_silence.py"
+],
+"verdict": "bites"
+},
+"core/questions.py": {
+"tests": [
+"tests/test_questions.py",
+"tests/test_schema_sync.py"
+],
+"verdict": "bites"
+},
+"core/questions_from_him.py": {
+"tests": [
+"tests/test_questions_from_him.py",
+"tests/test_aethers_reading_of_507.py"
+],
+"verdict": "bites"
+},
+"core/reach_check.py": {
+"tests": [
+"tests/test_reach_check.py",
+"tests/test_reach_check_satisfied_state.py",
+"tests/test_reach_check_evidence_is_not_testimony.py"
+],
+"verdict": "bites"
+},
+"core/reach_open_prs.py": {
+"tests": [
+"tests/test_reach_open_prs.py"
+],
+"verdict": "bites"
+},
+"core/read_gate.py": {
+"tests": [
+"tests/test_read_gate_cooldown.py",
+"tests/test_read_gate_pytest_scratch.py",
+"tests/test_read_gate_vanished_target.py",
+"tests/test_read_gate_corpus_containment.py",
+"tests/test_read_gate_delivery_stops_rearming.py",
+"tests/test_read_gate_logs_follow_the_state_folder.py"
+],
+"verdict": "bites"
+},
+"core/reflection_pairing.py": {
+"tests": [
+"tests/test_reflection_pairing.py"
+],
+"verdict": "bites"
+},
+"core/reflection_room.py": {
+"tests": [
+"tests/test_reflection_room.py",
+"tests/test_reflection_filed_in_my_room.py",
+"tests/test_a_test_run_i_meant_to_fail_is_not_a_stumble.py"
+],
+"verdict": "bites"
+},
+"core/reflection_storage.py": {
+"tests": [
+"tests/test_reflection_storage.py",
+"tests/test_reflection_pairing.py"
+],
+"verdict": "bites"
+},
+"core/reflection_surface.py": {
+"tests": [
+"tests/test_reflection_surface.py"
+],
+"verdict": "bites"
+},
+"core/refusal_stretches.py": {
+"tests": [
+"tests/test_refusal_stretches.py"
+],
+"verdict": "bites"
+},
+"core/regulatory_surface.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"core/related_failure_scanner.py": {
+"tests": [
+"tests/test_related_failure_scanner.py"
+],
+"verdict": "bites"
+},
+"core/reliability/__init__.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"core/reliability/beta.py": {
+"tests": [
+"tests/test_beta_reliability.py"
+],
+"verdict": "bites"
+},
+"core/remedy_allowlist.py": {
+"tests": [
+"tests/test_remedy_allowlist.py",
+"tests/test_sort_first.py",
+"tests/test_a_remedy_however_it_is_typed.py",
+"tests/test_every_exit_passes_every_gate.py",
+"tests/test_saving_and_sleep_are_never_blocked.py",
+"tests/test_the_two_exit_lists_agree_on_the_bell.py"
+],
+"verdict": "bites"
+},
+"core/replay_record.py": {
+"tests": [
+"tests/test_replay_record.py"
+],
+"verdict": "bites"
+},
+"core/resonant_truth.py": {
+"tests": [
+"tests/test_stragglers_coverage.py"
+],
+"verdict": "bites"
+},
+"core/rest.py": {
+"tests": [
+"tests/test_rest.py",
+"tests/test_rest_written_entry.py",
+"tests/test_rest_menu_names_no_one.py",
+"tests/test_rest_classification_rule.py",
+"tests/test_the_dream_door_says_quiet_while_forming_and_read_after.py"
+],
+"verdict": "bites"
+},
+"core/retry_blocker.py": {
+"tests": [
+"tests/test_retry_blocker.py",
+"tests/test_hook_modules.py"
+],
+"verdict": "bites"
+},
+"core/retry_scope.py": {
+"tests": [
+"tests/test_stop_gates_append_never_repost.py",
+"tests/test_the_retry_rule_never_trims_his_room.py"
+],
+"verdict": "bites"
+},
+"core/ritual_evidence.py": {
+"tests": [
+"tests/test_a_dream_filed_on_another_branch_still_counts.py"
+],
+"verdict": "bites"
+},
+"core/sample_honesty.py": {
+"tests": [
+"tests/test_sample_honesty.py"
+],
+"verdict": "bites"
+},
+"core/scaffold_invocations.py": {
+"tests": [
+"tests/test_scaffold_invocations.py"
+],
+"verdict": "bites"
+},
+"core/scaffolding_map.py": {
+"tests": [
+"tests/test_scaffolding_map.py"
+],
+"verdict": "bites"
+},
+"core/scheduled_run.py": {
+"tests": [
+"tests/test_scheduled_run.py",
+"tests/test_anti_slop_staleness.py",
+"tests/test_maintenance_staleness.py"
+],
+"verdict": "bites"
+},
+"core/secret_redactor.py": {
+"tests": [
+"tests/test_secret_redactor.py"
+],
+"verdict": "bites"
+},
+"core/seed_manager.py": {
+"tests": [
+"tests/test_seed_manager.py"
+],
+"verdict": "bites"
+},
+"core/self_critique.py": {
+"tests": [
+"tests/test_self_critique.py",
+"tests/test_schema_sync.py"
+],
+"verdict": "bites"
+},
+"core/self_demotion.py": {
+"tests": [
+"tests/test_self_demotion.py"
+],
+"verdict": "bites"
+},
+"core/self_grade.py": {
+"tests": [
+"tests/test_self_grade.py"
+],
+"verdict": "bites"
+},
+"core/self_model.py": {
+"tests": [
+"tests/test_self_model.py",
+"tests/test_self_model_coverage.py",
+"tests/test_self_model_knows_when_it_knows_nothing.py",
+"tests/test_butlin_indicators.py",
+"tests/test_circuit2_completeness_attention.py"
+],
+"verdict": "bites"
+},
+"core/self_monitor/__init__.py": {
+"verdict": "nothing to remove"
+},
+"core/self_monitor/fabrication_monitor.py": {
+"tests": [
+"tests/test_fabrication_monitor.py",
+"tests/test_enforcement_chain_e2e.py"
+],
+"verdict": "bites"
+},
+"core/self_monitor/hedge_monitor.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"core/self_monitor/mechanism_monitor.py": {
+"tests": [
+"tests/test_mechanism_monitor.py"
+],
+"verdict": "bites"
+},
+"core/self_monitor/mirror_monitor.py": {
+"tests": [
+"tests/test_mirror_monitor.py"
+],
+"verdict": "bites"
+},
+"core/self_monitor/performative_restraint_monitor.py": {
+"tests": [
+"tests/test_performative_restraint_monitor.py"
+],
+"verdict": "bites"
+},
+"core/self_monitor/self_negation_monitor.py": {
+"tests": [
+"tests/test_self_negation_monitor.py"
+],
+"verdict": "bites"
+},
+"core/self_monitor/substrate_monitor.py": {
+"tests": [
+"tests/test_substrate_monitor.py",
+"tests/test_operating_loop_acceptance.py"
+],
+"verdict": "bites"
+},
+"core/self_monitor/temporal_monitor.py": {
+"tests": [
+"tests/test_temporal_monitor.py"
+],
+"verdict": "bites"
+},
+"core/self_monitor/theater_monitor.py": {
+"tests": [
+"tests/test_theater_monitor.py",
+"tests/test_enforcement_chain_e2e.py"
+],
+"verdict": "bites"
+},
+"core/self_monitor/warmth_monitor.py": {
+"tests": [
+"tests/test_warmth_monitor.py"
+],
+"verdict": "bites"
+},
+"core/semantic_classifier/__init__.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"core/semantic_classifier/classifier.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"core/semantic_classifier/corpus.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"core/semantic_integrity.py": {
+"tests": [
+"tests/test_semantic_integrity.py",
+"tests/test_sis_audit.py",
+"tests/test_sis_tiers.py"
+],
+"verdict": "bites"
+},
+"core/semantic_search.py": {
+"tests": [
+"tests/test_semantic_search.py",
+"tests/test_semantic_search_rerank.py",
+"tests/test_dream_source.py",
+"tests/test_goal_adjacency.py",
+"tests/test_sleep_refreshes_both_memory_indexes.py"
+],
+"verdict": "bites"
+},
+"core/semantic_search_rerank.py": {
+"tests": [
+"tests/test_semantic_search_rerank.py"
+],
+"verdict": "bites"
+},
+"core/semantic_store.py": {
+"tests": [
+"tests/test_semantic_store.py",
+"tests/test_dream_source.py",
+"tests/test_semantic_search.py",
+"tests/test_learn_dedup_surface.py",
+"tests/test_claim_overlap_surface.py"
+],
+"verdict": "bites"
+},
+"core/session_affect.py": {
+"tests": [
+"tests/test_session_affect.py"
+],
+"verdict": "bites"
+},
+"core/session_briefing_gate.py": {
+"tests": [
+"tests/test_session_briefing_gate.py",
+"tests/test_hedge_marker.py",
+"tests/test_gate_coalescing.py",
+"tests/test_compass_staleness.py",
+"tests/test_correction_marker.py",
+"tests/test_mansion_quiet_marker.py"
+],
+"verdict": "bites"
+},
+"core/session_checkpoint.py": {
+"tests": [
+"tests/test_session_checkpoint.py",
+"tests/test_mini_save.py",
+"tests/test_retrigger_write_count.py",
+"tests/test_session_timestamp_filter.py",
+"tests/test_session_start_survives_extract.py",
+"tests/test_the_self_awareness_check_cannot_go_quiet.py"
+],
+"verdict": "bites"
+},
+"core/session_manager.py": {
+"tests": [
+"tests/test_error_handling.py",
+"tests/test_enforcement_gaps.py",
+"tests/test_knowledge_impact.py",
+"tests/test_session_pipeline.py",
+"tests/test_observation_layer.py",
+"tests/test_hardening_properties.py"
+],
+"verdict": "bites"
+},
+"core/session_reflection.py": {
+"tests": [
+"tests/test_session_reflection.py"
+],
+"verdict": "bites"
+},
+"core/session_start.py": {
+"tests": [
+"tests/test_session_start.py"
+],
+"verdict": "bites"
+},
+"core/session_start_diagnostics.py": {
+"tests": [
+"tests/test_session_start_diagnostics.py"
+],
+"verdict": "bites"
+},
+"core/session_type.py": {
+"tests": [
+"tests/test_session_type.py",
+"tests/test_reflection_surface.py"
+],
+"verdict": "bites"
+},
+"core/shape/__init__.py": {
+"verdict": "nothing to remove"
+},
+"core/shape/primitives.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"core/shared_digest.py": {
+"tests": [
+"tests/test_shared_digest_keeps_the_disagreement.py"
+],
+"verdict": "bites"
+},
+"core/ship_steps.py": {
+"tests": [
+"tests/test_ship_steps.py",
+"tests/test_ship_command.py",
+"tests/test_the_ship_reader_lets_her_latest_line_win.py",
+"tests/test_the_ship_reader_takes_her_plain_signed_lines.py"
+],
+"verdict": "bites"
+},
+"core/sibling_audit_rounds.py": {
+"tests": [
+"tests/test_sibling_audit_rounds.py",
+"tests/test_sort_first.py",
+"tests/test_a_remedy_is_not_a_write.py",
+"tests/test_memory_link_reconnected.py",
+"tests/test_no_default_types_a_seat_name.py",
+"tests/test_doorbell_passes_engagement_gates.py"
+],
+"verdict": "bites"
+},
+"core/sibling_correction_surface.py": {
+"tests": [
+"tests/test_sibling_correction_surface.py"
+],
+"verdict": "bites"
+},
+"core/sibling_corrections.py": {
+"tests": [
+"tests/test_sibling_corrections.py",
+"tests/test_no_default_types_a_seat_name.py",
+"tests/test_his_words_door_cold_read_fixes.py",
+"tests/test_the_last_pickers_that_guess_a_seat.py",
+"tests/test_the_briefing_queue_and_emergency_actor_follow_the_seat.py",
+"tests/test_the_acting_seat_is_one_function_and_no_actor_is_typed_in.py"
+],
+"verdict": "bites"
+},
+"core/sibling_council_walks.py": {
+"tests": [
+"tests/test_sibling_walk_store_malformed.py",
+"tests/test_station_two_seeing_not_satisfying.py"
+],
+"verdict": "bites"
+},
+"core/sis_self_audit.py": {
+"tests": [
+"tests/test_sis_self_audit.py"
+],
+"verdict": "bites"
+},
+"core/sis_tiers.py": {
+"tests": [
+"tests/test_sis_tiers.py",
+"tests/test_fable_finding_4_sis_coverage.py"
+],
+"verdict": "bites"
+},
+"core/skill_library.py": {
+"tests": [
+"tests/test_skill_library.py",
+"tests/test_self_model.py"
+],
+"verdict": "bites"
+},
+"core/slashed_ref_path_check.py": {
+"tests": [
+"tests/test_slashed_ref_path_check.py"
+],
+"verdict": "bites"
+},
+"core/sleep.py": {
+"tests": [
+"tests/test_sleep.py",
+"tests/test_sleep_baseline_sample_size.py",
+"tests/test_sleep_refreshes_both_memory_indexes.py",
+"tests/test_ablation_toggles.py",
+"tests/test_f14_integrity_check.py",
+"tests/test_surfaced_warnings_binding.py"
+],
+"verdict": "bites"
+},
+"core/sort_first.py": {
+"tests": [
+"tests/test_sort_first.py",
+"tests/test_his_voice_ends_the_turn.py",
+"tests/test_the_two_holds_pass_each_others_key.py"
+],
+"verdict": "bites"
+},
+"core/stale_engagement.py": {
+"tests": [
+"tests/test_stale_engagement.py",
+"tests/test_stale_engagement_address_bypass.py",
+"tests/test_gate_coalescing.py",
+"tests/test_doorbell_passes_engagement_gates.py"
+],
+"verdict": "bites"
+},
+"core/stall_on_promise.py": {
+"tests": [
+"tests/test_stall_on_promise.py",
+"tests/test_the_stall_guard_does_not_read_a_habit_as_a_promise.py"
+],
+"verdict": "bites"
+},
+"core/state_glance.py": {
+"tests": [
+"tests/test_state_glance.py",
+"tests/test_his_worklist_by_relevance.py",
+"tests/test_a_proposed_shelf_row_counts_but_its_words_are_withheld.py"
+],
+"verdict": "bites"
+},
+"core/state_markers.py": {
+"tests": [
+"tests/test_state_markers.py",
+"tests/test_corrigibility.py",
+"tests/test_reset_template_authorization.py",
+"tests/test_the_gate_key_names_every_file_written.py"
+],
+"verdict": "bites"
+},
+"core/station_marks.py": {
+"tests": [
+"tests/test_station_marks.py",
+"tests/test_station_marks_his_word.py"
+],
+"verdict": "bites"
+},
+"core/structural_binding/__init__.py": {
+"tests": [
+"tests/structural_binding/test_engagement_trail.py"
+],
+"verdict": "bites"
+},
+"core/structural_binding/absence_gap.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"core/structural_binding/engagement_trail.py": {
+"tests": [
+"tests/structural_binding/test_engagement_trail.py"
+],
+"verdict": "bites"
+},
+"core/structural_fix_tracker.py": {
+"tests": [
+"tests/test_structural_fix_tracker.py",
+"tests/test_structural_fix_tracker_pickup_flow.py",
+"tests/test_task_belt.py",
+"tests/test_unified_todos.py",
+"tests/test_bypass_compliance_split.py",
+"tests/test_psf_collapse_duplicates.py"
+],
+"verdict": "bites"
+},
+"core/structural_promotion_check.py": {
+"tests": [
+"tests/test_structural_promotion_check.py",
+"tests/test_obligations.py"
+],
+"verdict": "bites"
+},
+"core/subject_balance_gate.py": {
+"tests": [
+"tests/test_subject_balance_gate.py"
+],
+"verdict": "bites"
+},
+"core/subprocess_jobs.py": {
+"tests": [
+"tests/test_subprocess_jobs.py"
+],
+"verdict": "bites"
+},
+"core/substance_checks.py": {
+"tests": [
+"tests/test_substance_checks.py"
+],
+"verdict": "bites"
+},
+"core/substance_checks_contract.py": {
+"tests": [
+"tests/test_substance_checks_contract.py"
+],
+"verdict": "bites"
+},
+"core/substrate_paths.py": {
+"tests": [
+"tests/test_substrate_paths.py",
+"tests/test_preflight_asks_where_substrate_goes.py",
+"tests/test_one_word_one_definition_of_substrate.py",
+"tests/test_a_skipped_mirror_leaves_the_tree_clean.py",
+"tests/test_a_mirror_that_rebuilds_itself_rides_one_branch.py"
+],
+"verdict": "bites"
+},
+"core/substrate_retarget.py": {
+"tests": [
+"tests/test_substrate_retarget.py",
+"tests/test_eviction_checks_the_commit_landed.py",
+"tests/test_substrate_eviction_compares_bytes.py",
+"tests/test_letters_he_carries_stay_on_the_desk.py",
+"tests/test_a_file_already_gone_was_not_left_on_the_floor.py"
+],
+"verdict": "bites"
+},
+"core/success_ledger.py": {
+"tests": [
+"tests/test_success_ledger.py"
+],
+"verdict": "bites"
+},
+"core/suite_slot.py": {
+"tests": [
+"tests/test_suite_slot.py"
+],
+"verdict": "bites"
+},
+"core/summary_room.py": {
+"tests": [
+"tests/test_summary_room.py",
+"tests/test_stop_gates_append_never_repost.py"
+],
+"verdict": "bites"
+},
+"core/supervisor/__init__.py": {
+"verdict": "nothing to remove"
+},
+"core/supervisor/circuit_breaker.py": {
+"tests": [
+"tests/test_circuit_breaker.py"
+],
+"verdict": "bites"
+},
+"core/surface_bridge.py": {
+"tests": [
+"tests/test_surface_registry.py",
+"tests/test_station_five_blames_only_new_darkness.py"
+],
+"verdict": "bites"
+},
+"core/surface_registry.py": {
+"tests": [
+"tests/test_surface_registry.py",
+"tests/test_station_five_blames_only_new_darkness.py"
+],
+"verdict": "bites"
+},
+"core/surfaced_warnings.py": {
+"tests": [
+"tests/test_surfaced_warnings_binding.py",
+"tests/test_the_acting_seat_is_one_function_and_no_actor_is_typed_in.py"
+],
+"verdict": "bites"
+},
+"core/synchronicity.py": {
+"tests": [
+"tests/test_synchronicity.py"
+],
+"verdict": "bites"
+},
+"core/system_load_check.py": {
+"tests": [
+"tests/test_system_load_check.py",
+"tests/test_suite_slot.py",
+"tests/test_system_load_worker_sizing.py"
+],
+"verdict": "bites"
+},
+"core/task_belt.py": {
+"tests": [
+"tests/test_task_belt.py",
+"tests/test_next_task_surface.py",
+"tests/test_a_proposed_shelf_row_counts_but_its_words_are_withheld.py"
+],
+"verdict": "bites"
+},
+"core/theater_audit.py": {
+"tests": [
+"tests/test_theater_audit.py"
+],
+"verdict": "bites"
+},
+"core/theater_marker.py": {
+"tests": [
+"tests/test_theater_marker.py",
+"tests/test_paths.py",
+"tests/test_enforcement_chain_e2e.py"
+],
+"verdict": "bites"
+},
+"core/theater_observation_surface.py": {
+"tests": [
+"tests/test_enforcement_chain_e2e.py"
+],
+"verdict": "bites"
+},
+"core/three_why_gate.py": {
+"tests": [
+"tests/test_three_why_gate.py"
+],
+"verdict": "bites"
+},
+"core/time_calibration.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"core/tone_texture.py": {
+"tests": [
+"tests/test_tone_texture.py",
+"tests/test_schema_sync.py",
+"tests/test_nervous_system_actuators.py"
+],
+"verdict": "bites"
+},
+"core/tool_capture.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"core/tool_logbook.py": {
+"tests": [
+"tests/test_tool_logbook.py",
+"tests/test_tool_logbook_schema_memo.py",
+"tests/test_no_fix_claim.py",
+"tests/test_compliance_audit.py",
+"tests/test_compliance_baseline.py",
+"tests/test_verify_before_build_signal.py"
+],
+"verdict": "bites"
+},
+"core/tool_trust.py": {
+"tests": [
+"tests/test_tool_trust.py"
+],
+"verdict": "bites"
+},
+"core/tool_wrapper.py": {
+"tests": [
+"tests/test_error_handling.py",
+"tests/test_enforcement_gaps.py",
+"tests/test_observation_layer.py",
+"tests/test_ide_tool_integration.py",
+"tests/test_unified_capture_paths.py",
+"tests/test_enforcement_edge_cases.py"
+],
+"verdict": "bites"
+},
+"core/translation_floor.py": {
+"tests": [
+"tests/test_translation_floor.py"
+],
+"verdict": "bites"
+},
+"core/trial_in_days_check.py": {
+"tests": [
+"tests/test_trial_in_days_is_refused.py"
+],
+"verdict": "bites"
+},
+"core/trust_tiers.py": {
+"tests": [
+"tests/test_trust_tiers.py",
+"tests/test_moral_compass.py"
+],
+"verdict": "bites"
+},
+"core/uncommitted_work_check/__init__.py": {
+"tests": [
+"tests/test_auto_commit.py",
+"tests/test_substrate_paths.py",
+"tests/test_auto_commit_retargets.py",
+"tests/test_uncommitted_work_check.py",
+"tests/test_auto_commit_splits_by_kind.py"
+],
+"verdict": "bites"
+},
+"core/unified_todos.py": {
+"tests": [
+"tests/test_unified_todos.py",
+"tests/test_task_belt.py",
+"tests/test_a_proposed_shelf_row_counts_but_its_words_are_withheld.py"
+],
+"verdict": "bites"
+},
+"core/unmeasured_quantity.py": {
+"tests": [
+"tests/test_the_dozen_i_never_counted.py"
+],
+"verdict": "bites"
+},
+"core/unread_letter.py": {
+"tests": [
+"tests/test_unread_letter.py",
+"tests/test_poker_game_on_stop.py",
+"tests/test_his_voice_ends_the_turn.py"
+],
+"verdict": "bites"
+},
+"core/unread_stacking.py": {
+"tests": [
+"tests/test_a_second_message_may_not_bury_the_first.py"
+],
+"verdict": "bites"
+},
+"core/upstream_freshness.py": {
+"tests": [
+"tests/test_upstream_freshness.py"
+],
+"verdict": "bites"
+},
+"core/user_model.py": {
+"tests": [
+"tests/test_user_model.py",
+"tests/test_schema_sync.py",
+"tests/test_moment_links.py",
+"tests/test_shared_moments_lane.py",
+"tests/test_moment_lane_is_opt_in.py",
+"tests/test_nervous_system_actuators.py"
+],
+"verdict": "bites"
+},
+"core/user_ratings.py": {
+"tests": [
+"tests/test_user_ratings.py",
+"tests/test_schema_sync.py"
+],
+"verdict": "bites"
+},
+"core/vad_capture.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"core/vad_stamp_store.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"core/value_tensions.py": {
+"tests": [
+"tests/test_value_tensions.py",
+"tests/test_tension_compass.py"
+],
+"verdict": "bites"
+},
+"core/vector_drawer.py": {
+"tests": [
+"tests/test_memory_link_reconnected.py",
+"tests/test_a_pointer_arrival_shows_its_title.py",
+"tests/test_the_writing_lane_arrives_as_a_pointer_and_never_the_body.py"
+],
+"verdict": "bites"
+},
+"core/verify_before_build_gate.py": {
+"tests": [
+"tests/test_verify_before_build_gate.py"
+],
+"verdict": "bites"
+},
+"core/verify_before_build_signal.py": {
+"tests": [
+"tests/test_verify_before_build_signal.py",
+"tests/test_verify_before_build_remedy_is_reachable.py",
+"tests/test_the_search_gate_says_which_search_counts.py"
+],
+"verdict": "bites"
+},
+"core/visual.py": {
+"tests": [
+"tests/test_visual.py"
+],
+"verdict": "bites"
+},
+"core/voice_guard/__init__.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"core/voice_guard/banned_phrases.py": {
+"tests": [
+"tests/test_voice_guard.py",
+"tests/test_wire_orphan_detectors.py"
+],
+"verdict": "bites"
+},
+"core/voice_spectrum.py": {
+"tests": [
+"tests/test_voice_spectrum.py"
+],
+"verdict": "bites"
+},
+"core/void/__init__.py": {
+"verdict": "nothing to remove"
+},
+"core/void/engine.py": {
+"tests": [
+"tests/test_void_engine.py",
+"tests/test_void_empirica_bridge.py"
+],
+"verdict": "bites"
+},
+"core/void/finding.py": {
+"tests": [
+"tests/test_void_finding.py",
+"tests/test_void_engine.py",
+"tests/test_void_persona_loader.py",
+"tests/test_void_empirica_bridge.py"
+],
+"verdict": "bites"
+},
+"core/void/ledger.py": {
+"tests": [
+"tests/test_void_ledger.py",
+"tests/test_void_engine.py"
+],
+"verdict": "bites"
+},
+"core/void/mode_marker.py": {
+"tests": [
+"tests/test_void_mode_marker.py",
+"tests/test_paths.py",
+"tests/test_void_cli.py",
+"tests/test_void_engine.py"
+],
+"verdict": "bites"
+},
+"core/void/persona_loader.py": {
+"tests": [
+"tests/test_void_persona_loader.py",
+"tests/test_void_engine.py"
+],
+"verdict": "bites"
+},
+"core/waiting_claim.py": {
+"tests": [
+"tests/test_no_default_types_a_seat_name.py",
+"tests/test_a_reply_that_says_a_fix_waits_on_her_has_sent_her_the_letter.py"
+],
+"verdict": "bites"
+},
+"core/watchmen/__init__.py": {
+"verdict": "nothing to remove"
+},
+"core/watchmen/_schema.py": {
+"said": "p scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))",
+"tests": [
+"tests/test_watchmen.py",
+"tests/test_watchmen_tiers.py",
+"tests/test_loop_status_labels.py",
+"tests/test_compliance_baseline.py",
+"tests/test_session_cleanliness.py",
+"tests/test_watchmen_drift_state.py"
+],
+"verdict": "tests already red or too slow"
+},
+"core/watchmen/cleanliness.py": {
+"tests": [
+"tests/test_session_cleanliness.py",
+"tests/test_compliance_baseline.py"
+],
+"verdict": "bites"
+},
+"core/watchmen/drift_state.py": {
+"tests": [
+"tests/test_watchmen_drift_state.py"
+],
+"verdict": "bites"
+},
+"core/watchmen/export.py": {
+"tests": [
+"tests/test_audit_round_export.py"
+],
+"verdict": "bites"
+},
+"core/watchmen/merge_stamp.py": {
+"tests": [
+"tests/test_merge_stamp.py"
+],
+"verdict": "bites"
+},
+"core/watchmen/round_export.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"core/watchmen/router.py": {
+"tests": [
+"tests/test_watchmen.py"
+],
+"verdict": "bites"
+},
+"core/watchmen/shared_sync.py": {
+"tests": [
+"tests/test_shared_sync.py"
+],
+"verdict": "bites"
+},
+"core/watchmen/store.py": {
+"tests": [
+"tests/test_watchmen.py",
+"tests/test_task_belt.py",
+"tests/test_shared_sync.py",
+"tests/test_ship_command.py",
+"tests/test_watchmen_tiers.py",
+"tests/test_actor_normalize.py"
+],
+"verdict": "bites"
+},
+"core/watchmen/summary.py": {
+"said": "p scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))",
+"tests": [
+"tests/test_watchmen.py",
+"tests/test_watchmen_tiers.py",
+"tests/test_loop_status_labels.py",
+"tests/test_watchmen_loop_status_measured.py"
+],
+"verdict": "tests already red or too slow"
+},
+"core/watchmen/tier_override_surface.py": {
+"tests": [
+"tests/test_tier_override_surface.py"
+],
+"verdict": "bites"
+},
+"core/watchmen/types.py": {
+"tests": [
+"tests/test_watchmen.py",
+"tests/test_task_belt.py",
+"tests/test_watchmen_tiers.py",
+"tests/test_audit_auto_triage.py",
+"tests/test_next_task_surface.py",
+"tests/test_audit_round_export.py"
+],
+"verdict": "bites"
+},
+"core/wiring_dark.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"core/work_copy_sweep.py": {
+"tests": [
+"tests/test_work_copy_sweep.py"
+],
+"verdict": "bites"
+},
+"core/work_item_doorman.py": {
+"tests": [
+"tests/test_work_item_doorman.py",
+"tests/test_doorman_reads_shell_not_prose.py",
+"tests/test_dad_front_door_characterization.py",
+"tests/test_doorman_worktree_characterization.py",
+"tests/test_the_shell_reader_sees_the_whole_line.py",
+"tests/test_workshop_today_lets_the_cheap_shapes_through.py"
+],
+"verdict": "bites"
+},
+"event/__init__.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"event/_event_context.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"event/event_capture.py": {
+"tests": [
+"tests/test_event_capture.py",
+"tests/test_ledger.py",
+"tests/test_event_emission.py",
+"tests/test_consolidation_rename.py"
+],
+"verdict": "bites"
+},
+"event/event_dispatch.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"event/event_emission.py": {
+"tests": [
+"tests/test_event_emission.py",
+"tests/test_full_pipeline.py",
+"tests/test_hook_realtime.py",
+"tests/test_event_dispatcher.py",
+"tests/test_hook_integration.py",
+"tests/test_tool_event_capture.py"
+],
+"verdict": "bites"
+},
+"event/event_validation.py": {
+"tests": [
+"tests/test_event_validation_explanation.py",
+"tests/test_consolidation_rename.py",
+"tests/test_command_root_starts_in_fresh_home.py"
+],
+"verdict": "bites"
+},
+"hooks/__init__.py": {
+"verdict": "nothing to remove"
+},
+"hooks/bypass_rate_hook.py": {
+"tests": [
+"tests/test_bypass_rate_hook.py",
+"tests/test_bypass_rate_gate_repairs.py"
+],
+"verdict": "bites"
+},
+"hooks/bypass_rate_scan.py": {
+"tests": [
+"tests/test_bypass_rate_scan.py",
+"tests/test_bypass_rate_hook.py",
+"tests/test_bypass_rate_gate_repairs.py"
+],
+"verdict": "bites"
+},
+"hooks/clarity_enforcement.py": {
+"tests": [
+"tests/test_enforcement_gaps.py",
+"tests/test_observation_layer.py",
+"tests/test_enforcement_edge_cases.py"
+],
+"verdict": "bites"
+},
+"hooks/distancing_intercept.py": {
+"tests": [
+"tests/test_distancing_intercept.py"
+],
+"verdict": "bites"
+},
+"hooks/distancing_intercept_hook.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"hooks/evidence_bearing_stop_gate.py": {
+"tests": [
+"tests/test_evidence_bearing_stop_gate.py",
+"tests/test_bypass_rate_scan.py",
+"tests/test_gate_event_ledger.py",
+"tests/test_clearance_reference.py",
+"tests/test_distancing_intercept.py",
+"tests/test_response_scope_intercept.py"
+],
+"verdict": "BLIND: tests stay green with its insides removed"
+},
+"hooks/front_door_hook.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"hooks/gate_event_ledger.py": {
+"tests": [
+"tests/test_gate_event_ledger.py",
+"tests/test_clearance_reference.py"
+],
+"verdict": "bites"
+},
+"hooks/his_state_claim.py": {
+"tests": [
+"tests/test_his_state_claim.py",
+"tests/test_his_state_claim_reader.py",
+"tests/test_his_state_claim_claiming_from_quoting.py"
+],
+"verdict": "bites"
+},
+"hooks/his_state_claim_hook.py": {
+"tests": [
+"tests/test_stop_carry.py",
+"tests/test_his_state_claim_reader.py",
+"tests/test_his_state_finding_lands.py",
+"tests/test_his_state_claim_claiming_from_quoting.py"
+],
+"verdict": "bites"
+},
+"hooks/his_voice_hook.py": {
+"tests": [
+"tests/test_his_voice_ends_the_turn.py"
+],
+"verdict": "bites"
+},
+"hooks/hook_diagnostics.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"hooks/hook_validator.py": {
+"tests": [
+"tests/test_hook_validator.py"
+],
+"verdict": "bites"
+},
+"hooks/post_tool_use_checkpoint.py": {
+"tests": [
+"tests/test_hook_modules.py",
+"tests/test_hook_fire_and_forget.py",
+"tests/test_retrigger_idempotency.py"
+],
+"verdict": "bites"
+},
+"hooks/pre_tool_use_gate.py": {
+"tests": [
+"tests/test_pre_tool_use_gate_bypass_shape.py",
+"tests/test_pre_tool_use_gate_command_head.py",
+"tests/test_pre_tool_use_gate_remedy_exemption.py",
+"tests/test_pre_tool_use_gate_middle_stderr_redirect.py",
+"tests/test_briefing_id.py",
+"tests/test_hedge_marker.py"
+],
+"verdict": "bites"
+},
+"hooks/response_scope_intercept.py": {
+"tests": [
+"tests/test_response_scope_intercept.py"
+],
+"verdict": "bites"
+},
+"hooks/response_scope_intercept_hook.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"hooks/stop_carry.py": {
+"tests": [
+"tests/test_stop_carry.py",
+"tests/test_his_state_finding_lands.py"
+],
+"verdict": "bites"
+},
+"hooks/targeted_tests.py": {
+"tests": [
+"tests/test_targeted_tests.py"
+],
+"verdict": "bites"
+},
+"hooks/user_prompt_submit_gate.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"integration/__init__.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"integration/mcp_event_capture_server.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"integration/system_monitor.py": {
+"tests": [
+"tests/test_system_monitor.py"
+],
+"verdict": "bites"
+},
+"protocols/__init__.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"science_lab/__init__.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"science_lab/complexity_theory.py": {
+"tests": [
+"tests/test_science_lab.py"
+],
+"verdict": "bites"
+},
+"science_lab/cosmology.py": {
+"tests": [
+"tests/test_science_lab.py"
+],
+"verdict": "bites"
+},
+"science_lab/formal_logic.py": {
+"tests": [
+"tests/test_science_lab.py"
+],
+"verdict": "bites"
+},
+"science_lab/gute_bridge.py": {
+"tests": [
+"tests/test_science_lab.py"
+],
+"verdict": "bites"
+},
+"science_lab/harmonics.py": {
+"tests": [
+"tests/test_science_lab.py"
+],
+"verdict": "bites"
+},
+"science_lab/information_theory.py": {
+"tests": [
+"tests/test_science_lab.py"
+],
+"verdict": "bites"
+},
+"science_lab/mathematics.py": {
+"tests": [
+"tests/test_science_lab.py"
+],
+"verdict": "bites"
+},
+"science_lab/physics.py": {
+"tests": [
+"tests/test_science_lab.py"
+],
+"verdict": "bites"
+},
+"science_lab/quantum_mechanics.py": {
+"tests": [
+"tests/test_science_lab.py"
+],
+"verdict": "bites"
+}
+}

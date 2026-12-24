@@ -1,0 +1,390 @@
+"""Stamp the System Map's parts with proof, and leave blank what cannot be proved.
+
+Dad 2026-12-23: "the entire system map needs checked and stamped with proof of things working, trust nothing the map says
+until its been verified". The map's own count that day: 1553 parts, none certified. This takes only the NAMES of the
+parts from the map and proves each thing afresh, one column at a time. No column is ever called "works":
+
+  there   the part exists on main
+  same    both running copies hold the same file main holds
+  loads   it can be loaded (module imports, command answers --help, hook parses)
+  ran     the harness recorded it really running (hooks) or a seat really typed it without error (commands)
+  bites   its own tests go red when its insides are removed (modules); BLIND means they stay green
+
+  python map_stamp.py static   |  ran  |  bites [--limit N]  |  report
+Writes only into aletheia_seat/ledger/map_stamps/ and a scratch folder under local_only/. Reads the house, the two
+running copies and the session logs; changes none of them.
+"""
+import ast
+import collections
+import concurrent.futures as cf
+import json
+import os
+import pathlib
+import queue
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+
+SEAT = pathlib.Path(__file__).resolve().parent.parent
+WORK = SEAT.parent / "local_only" / "map"
+OUT = SEAT / "ledger" / "map_stamps"
+CLONE = SEAT.parent / "house_checkout" / "main"
+PY = str(SEAT.parent / "house_checkout" / "venv" / "Scripts" / "python.exe")
+COPIES = {"aether": "C:/DIVINE OS/DivineOS-Experimental", "aria": "C:/DIVINE OS/DivineOS-Experimental-Aria-new"}
+MAP = pathlib.Path.home() / ".divineos-shared" / "maps" / "system_map.aether.json"
+LOGS = pathlib.Path.home() / ".claude" / "projects"
+LOW = getattr(subprocess, "BELOW_NORMAL_PRIORITY_CLASS", 0)  # Dad's computer is in use: give way to him
+BASH = "C:/Program Files/Git/usr/bin/bash.exe"  # plain "bash" from Windows Python is the other Linux, which cannot see C:/
+
+
+def run(args, cwd=None, env=None, timeout=120):
+    try:
+        p = subprocess.run(args, cwd=cwd, env=env, capture_output=True, timeout=timeout, creationflags=LOW,
+                           encoding="utf-8", errors="replace")
+        return p.returncode, (p.stdout or "") + (p.stderr or "")
+    except subprocess.TimeoutExpired:
+        return None, "TIMED OUT"
+
+
+def parts():
+    data = json.loads(MAP.read_text(encoding="utf-8"))
+    return [(m["n"], m["k"]) for f in data["families"] for s in f["systems"] for m in s["members"]]
+
+
+def path_of(name, kind):
+    if kind == "module":
+        return "src/divineos/" + name
+    if kind == "hook":
+        return ".claude/hooks/" + name
+    return None
+
+
+def load(column):
+    p = OUT / f"{column}.json"
+    return json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
+
+
+def save(column, data):
+    OUT.mkdir(parents=True, exist_ok=True)
+    (OUT / f"{column}.json").write_text(json.dumps(data, indent=0, sort_keys=True), encoding="utf-8")
+
+
+def tree_of(repo, ref="HEAD"):
+    rc, out = run(["git", "-C", str(repo), "ls-tree", "-r", ref])
+    if rc != 0:
+        raise SystemExit(f"cannot read {repo}: {out[:200]}")
+    return {line.split("\t", 1)[1]: line.split()[2] for line in out.splitlines() if "\t" in line}
+
+
+def extract(dest):
+    """A fresh copy of main's files, with its own git so hooks that ask for the top folder find it."""
+    shutil.rmtree(dest, ignore_errors=True)
+    dest.mkdir(parents=True)
+    tar = dest.parent / (dest.name + ".tar")
+    rc, out = run(["git", "-C", str(CLONE), "archive", "-o", str(tar), "origin/main"], timeout=600)
+    if rc != 0:
+        raise SystemExit(out[:300])
+    shutil.unpack_archive(str(tar), str(dest), format="tar")
+    tar.unlink()
+    run(["git", "init", "-q"], cwd=str(dest))
+    return dest
+
+
+def scratch_env(tree):
+    home = pathlib.Path(tempfile.mkdtemp(prefix="stamp_home_"))
+    env = dict(os.environ, HOME=str(home), USERPROFILE=str(home), DIVINEOS_HOME=str(home / ".divineos"),
+               DIVINEOS_DB=str(home / "d.sqlite"), PYTHONPATH=str(tree / "src"), PYTHONIOENCODING="utf-8",
+               HF_HOME=str(pathlib.Path.home() / ".cache" / "huggingface"), HF_HUB_OFFLINE="1")
+    return env
+
+
+COMMANDS = r'''
+import json, sys
+from click.testing import CliRunner
+from divineos.cli import cli
+names = json.loads(open(sys.argv[1], encoding="utf-8").read())
+runner, out = CliRunner(), {}
+for name in names:
+    words = name.split()[1:]
+    sys.argv = ["divineos", *words, "--help"]  # the briefing door reads the typed line itself, not what click was handed
+    result = runner.invoke(cli, words + ["--help"])
+    out[name] = "yes" if result.exit_code == 0 and "Usage:" in result.output else "NO: " + (str(result.exception) or result.output)[:150]
+print("@@@" + json.dumps(out))
+'''
+
+
+def static():
+    import hook_programs
+    listed = parts()
+    rc, out = run(["git", "-C", str(CLONE), "fetch", "-q", "origin", "main"], timeout=300)
+    main = tree_of(CLONE, "origin/main")
+    copies = {seat: tree_of(path) for seat, path in COPIES.items()}
+    tree = extract(WORK / "main")
+    env = scratch_env(tree)
+    there, same, loads = {}, {}, {}
+    for name, kind in listed:
+        path = path_of(name, kind)
+        if path:
+            there[name] = "yes" if path in main else "NOT ON MAIN"
+            if path in main:
+                lacking = [seat for seat, t in copies.items() if t.get(path) != main[path]]
+                same[name] = "yes" if not lacking else "differs in " + " and ".join(lacking)
+
+    def one_module(name):
+        dotted = "divineos." + name[:-3].replace("/", ".").removesuffix(".__init__")
+        args = ["-m", "divineos", "--help"] if name == "__main__.py" else ["-c", f"import {dotted}"]  # importing __main__ runs it
+        rc, out = run([PY, "-B", *args], cwd=str(tree), env=env, timeout=90)
+        return name, "yes" if rc == 0 else "NO: " + (out.strip().splitlines() or ["?"])[-1][:150]
+
+    modules = [n for n, k in listed if k == "module" and there[n] == "yes"]
+    with cf.ThreadPoolExecutor(8) as pool:
+        loads.update(pool.map(one_module, modules))
+    for name, kind in listed:
+        if kind != "hook" or there[name] != "yes":
+            continue
+        file = tree / ".claude" / "hooks" / name
+        if name.endswith(".py"):
+            try:
+                compile(file.read_text(encoding="utf-8", errors="replace"), name, "exec")
+                loads[name] = "yes"
+            except SyntaxError as exc:
+                loads[name] = f"NO: line {exc.lineno} {exc.msg}"
+        else:
+            rc, out = run([BASH, "-n", file.as_posix()], timeout=60)
+            bad = hook_programs.broken(file)
+            loads[name] = "yes" if rc == 0 and not bad else "NO: " + (f"line {bad[0][0]} {bad[0][1]}" if bad else out[:150])
+    commands = [n for n, k in listed if k == "command"]
+    (WORK / "commands.json").write_text(json.dumps(commands), encoding="utf-8")
+    rc, out = run([PY, "-B", "-c", COMMANDS, str(WORK / "commands.json")], cwd=str(tree), env=env, timeout=900)
+    found = json.loads(out.split("@@@", 1)[1]) if "@@@" in out else {n: "COULD NOT ASK" for n in commands}
+    loads.update(found)
+    for name in commands:
+        there[name] = "yes" if found.get(name) == "yes" else "NOT ON MAIN" if found.get(name) == "NO: 2" else "NOT ANSWERING"  # 2: no such command
+    save("there", there)
+    save("same", same)
+    save("loads", loads)
+    save("at", {"main": run(["git", "-C", str(CLONE), "rev-parse", "origin/main"])[1].strip(),
+                "map": str(MAP.name), "parts": len(listed)})
+
+
+# where a command can begin: the start of a line, after ; & | ( or a then/do, with an optional VAR=x, path or "python -m"
+CALL = re.compile(r"""(?:^|[;&|(\n]|\bthen\b|\bdo\b)[ \t]*(?:\w+=\S*[ \t]+)*(?:(?:\S*python[0-9.]*(?:\.exe)?["']?(?:[ \t]+-X[ \t]+\S+)?[ \t]+-m[ \t]+)|(?:\S*/))?(divineos(?:[ \t]+[a-z0-9][a-z0-9_-]*)*)""")
+
+
+def typed_commands(line, commands):
+    """The map's commands this typed line actually calls; a name sitting inside a quoted sentence or an echo is not a call."""
+    bare = re.sub(r"<<-?[ \t]*['\"]?(\w+)['\"]?.*?^\1\b", " ", line, flags=re.S | re.M)  # heredocs first: their tag is often quoted
+    bare = re.sub(r"'[^']*'|" + r'"(?:\\.|[^"\\])*"', ' "x" ', bare)
+    hit = []
+    for found in CALL.finditer(bare):
+        words = found[1].split()
+        for n in range(len(words), 1, -1):  # longest name first, so "divineos admin x" is not also "divineos admin"
+            name = " ".join(words[:n])
+            if name in commands:
+                hit.append(name)
+                break
+    return hit
+
+
+def ran():
+    """What the harness itself recorded, both seats. A typed row in the house's own stores is not read."""
+    listed = parts()
+    hooks = [n for n, k in listed if k == "hook"]
+    commands = {n for n, k in listed if k == "command"}
+    seen = {n: collections.Counter() for n in [*hooks, *commands]}
+    last = {}
+    for folder in LOGS.glob("C--DIVINE-OS-DivineOS-Experimental*"):
+        seat = "aria" if "-Aria" in folder.name else "aether"
+        for log in folder.glob("*.jsonl"):
+            pending = {}
+            with open(log, encoding="utf-8", errors="replace") as fh:
+                for line in fh:
+                    hook = '"hook_' in line and ".claude/hooks/" in line
+                    typed = '"tool_use"' in line and "divineos " in line
+                    answered = pending and '"tool_result"' in line
+                    if not (hook or typed or answered):
+                        continue
+                    try:
+                        row = json.loads(line)
+                    except ValueError:
+                        continue
+                    when = str(row.get("timestamp", ""))[:10]
+                    att = row.get("attachment") or {}
+                    if hook and str(att.get("type", "")).startswith("hook_"):
+                        command = str(att.get("command", ""))
+                        for name in hooks:
+                            if "/" + name in command:
+                                good = att.get("type") == "hook_success" and att.get("exitCode") == 0
+                                seen[name]["ran_" + seat if good else str(att.get("type"))[5:]] += 1
+                                if good:
+                                    last[name] = max(last.get(name, ""), when)
+                        continue
+                    content = (row.get("message") or {}).get("content")
+                    for block in content if isinstance(content, list) else []:
+                        if not isinstance(block, dict):
+                            continue
+                        if block.get("type") == "tool_use" and block.get("name") in ("Bash", "PowerShell"):
+                            hit = typed_commands(str((block.get("input") or {}).get("command", "")), commands)
+                            if hit:
+                                pending[block.get("id")] = (hit, when)
+                        elif block.get("type") == "tool_result" and block.get("tool_use_id") in pending:
+                            hit, day = pending.pop(block["tool_use_id"])
+                            for name in hit:
+                                seen[name]["errored" if block.get("is_error") else "ran_" + seat] += 1
+                                if not block.get("is_error"):
+                                    last[name] = max(last.get(name, ""), day)
+    save("ran", {n: {**seen[n], "last": last.get(n, "")} for n in seen if seen[n]})
+
+
+def gutted(source):
+    """The same module with every function's inside replaced by a raise, or None if it has no functions."""
+    tree = ast.parse(source)
+    count = 0
+    for node in ast.walk(tree):
+        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
+            node.body = [ast.parse("raise RuntimeError('GUTTED')").body[0]]
+            count += 1
+    return ast.unparse(tree) if count else None
+
+
+def tests_for(tree):
+    """{dotted module: [test files that import it]}, read from the tests' own import lines."""
+    found = collections.defaultdict(list)
+    for file in sorted((tree / "tests").rglob("test_*.py")):
+        try:
+            nodes = ast.walk(ast.parse(file.read_text(encoding="utf-8", errors="replace")))
+        except SyntaxError:
+            continue
+        names = set()
+        for node in nodes:
+            if isinstance(node, ast.Import):
+                names.update(a.name for a in node.names)
+            elif isinstance(node, ast.ImportFrom) and node.module:
+                names.add(node.module)
+                names.update(f"{node.module}.{a.name}" for a in node.names)
+        for name in names:
+            if name.startswith("divineos."):
+                found[name].append(file.relative_to(tree).as_posix())
+    return found
+
+
+def bites(limit=None, workers=4):
+    listed = parts()
+    loads, done = load("loads"), load("bites")
+    first = extract(WORK / "gut0")
+    importers = tests_for(first)
+    todo = [n for n, k in listed if k == "module" and loads.get(n) == "yes" and n not in done]
+    todo = todo[:limit] if limit else todo
+    free = queue.Queue()
+    free.put(first)
+    for i in range(1, workers):
+        free.put(extract(WORK / f"gut{i}"))
+
+    def one(name):
+        dotted = "divineos." + name[:-3].replace("/", ".").removesuffix(".__init__")
+        files = sorted(importers.get(dotted, []), key=lambda f: (pathlib.Path(name).stem not in f, len(f)))[:6]
+        if not files:
+            return name, {"verdict": "NO TEST IMPORTS IT"}
+        tree = free.get()
+        target = tree / "src" / "divineos" / name
+        original = target.read_bytes()
+        try:
+            empty = gutted(original.decode("utf-8", errors="replace"))
+            if empty is None:
+                return name, {"verdict": "nothing to remove"}
+            args = [PY, "-B", "-m", "pytest", *files, "-q", "-x", "-p", "no:cacheprovider", "--timeout=90"]
+            env = scratch_env(tree)
+            rc, out = run(args, cwd=str(tree), env=env, timeout=240)
+            if rc != 0:
+                return name, {"verdict": "tests already red or too slow", "tests": files, "said": out.strip()[-200:]}
+            target.write_text(empty, encoding="utf-8")
+            rc, out = run(args, cwd=str(tree), env=scratch_env(tree), timeout=240)
+            if rc == 0:
+                return name, {"verdict": "BLIND: tests stay green with its insides removed", "tests": files}
+            if rc is None:
+                return name, {"verdict": "tests hang with its insides removed", "tests": files}
+            return name, {"verdict": "bites", "tests": files}
+        finally:
+            target.write_bytes(original)
+            free.put(tree)
+
+    started = time.time()
+    with cf.ThreadPoolExecutor(workers) as pool:
+        for count, future in enumerate(cf.as_completed([pool.submit(one, n) for n in todo]), 1):
+            name, result = future.result()
+            done[name] = result
+            if count % 20 == 0 or count == len(todo):
+                save("bites", done)
+                print(f"{count} of {len(todo)} after {int(time.time() - started)} s", flush=True)
+    save("bites", done)
+
+
+def probes():
+    """What a person or helper actually watched a guard do through its real door (local_only/map/probe_*.json)."""
+    seen = {}
+    for file in sorted(WORK.glob("probe_*.json")):
+        for name, row in json.loads(file.read_text(encoding="utf-8")).items():
+            if row.get("mine") or (seen.get(name, {}).get("verdict") != "acted" and not seen.get(name, {}).get("mine")):
+                seen[name] = row
+    if seen:
+        save("probed", seen)
+    return seen
+
+
+def row_of(name, kind, got):
+    """One part's line: only what was proved, a dash where nothing was."""
+    ran_ = got["ran"].get(name, {})
+    seats = [s for s in ("aether", "aria") if ran_.get("ran_" + s)]
+    watched = got["probed"].get(name, {}).get("verdict", "-") + (" (mine)" if got["probed"].get(name, {}).get("mine") else "")
+    bit = got["bites"].get(name, {}).get("verdict", "-")
+    return [name, kind, got["there"].get(name, "-"), got["same"].get(name, "-"), str(got["loads"].get(name, "-"))[:60],
+            f"{'+'.join(seats)} {ran_.get('last', '')}".strip() if seats else "-", watched, bit.split(":")[0]]
+
+
+def sheet():
+    probes()
+    got = {c: load(c) for c in ("there", "same", "loads", "ran", "probed", "bites")}
+    at = load("at")
+    head = ["part", "kind", "on main", "same in both copies", "loads", "really ran (seat, last day)", "watched acting", "tests notice if gutted"]
+    lines = [f"# System Map stamps, main {at['main'][:9]}", "",
+             "Proved by tools/map_stamp.py and by watched probes. A dash means NOT PROVED, never 'fine'. No column says a part works:",
+             "'ran' is the harness's own record of a clean exit (a part can run and do nothing), 'notice' means some test goes red", "",
+             "| " + " | ".join(head) + " |", "|" + "---|" * len(head)]
+    lines += ["| " + " | ".join(str(c).replace("|", "/") for c in row_of(n, k, got)) + " |" for n, k in parts()]
+    (OUT / "STAMPS.md").write_text("\n".join(lines), encoding="utf-8")
+    print("wrote", OUT / "STAMPS.md", len(lines) - 7, "parts")
+
+
+def report():
+    listed = parts()
+    watched = probes()
+    there, same, loads, ran_, bit = (load(c) for c in ("there", "same", "loads", "ran", "bites"))
+    print("at", load("at"))
+    for kind in ("module", "hook", "command"):
+        names = [n for n, k in listed if k == kind]
+        print(f"== {kind}: {len(names)}")
+        print("  missing from main:", sum(there.get(n) != "yes" for n in names))
+        print("  cannot load:", sum(not str(loads.get(n, "yes")).startswith("yes") for n in names))
+        if kind != "command":
+            print("  differ in a running copy:", sum(str(same.get(n, "yes")) != "yes" for n in names))
+        if kind != "module":
+            proved = [n for n in names if any(k.startswith("ran_") for k in ran_.get(n, {}))]
+            print("  recorded really running:", len(proved), " never recorded:", len(names) - len(proved))
+        if kind == "hook":
+            print("  watched through the real door:", dict(collections.Counter(watched.get(n, {}).get("verdict", "not watched yet") for n in names)))
+        if kind == "module":
+            for verdict, count in collections.Counter(bit.get(n, {}).get("verdict", "not tried yet") for n in names).most_common():
+                print(f"  {verdict}: {count}")
+
+
+if __name__ == "__main__":
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+    what = sys.argv[1] if len(sys.argv) > 1 else "report"
+    WORK.mkdir(parents=True, exist_ok=True)
+    if what == "bites":
+        bites(int(sys.argv[3]) if len(sys.argv) > 3 and sys.argv[2] == "--limit" else None)
+    else:
+        {"static": static, "ran": ran, "report": report, "sheet": sheet}[what]()

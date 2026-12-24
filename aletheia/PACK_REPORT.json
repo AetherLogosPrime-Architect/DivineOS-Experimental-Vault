@@ -1,6 +1,6 @@
 {
  "seat": "aletheia",
- "packed": "2026-12-23 18:07",
+ "packed": "2026-12-23 19:09",
  "kept": [
   {
    "path": "notes/00_INDEX.md",
@@ -166,6 +166,46 @@
    "path": "ledger/LENS_SWEEP_FINDINGS.md",
    "bytes": 46931,
    "sha256": "dd7184c592d12f99542c9899860d0baa685d5a6e2799ffb7a4c64535da03e5b3"
+  },
+  {
+   "path": "ledger/map_stamps/at.json",
+   "bytes": 106,
+   "sha256": "62cb84826261551d1e0a6fe600b2d142777c3fc4b22ccfc47f78e496cd9e5eca"
+  },
+  {
+   "path": "ledger/map_stamps/bites.json",
+   "bytes": 116538,
+   "sha256": "d43e08073d83f8d5c42a207dd0ea00281165b6bb7025382d1b3d70410e96b145"
+  },
+  {
+   "path": "ledger/map_stamps/loads.json",
+   "bytes": 58392,
+   "sha256": "022e2b13574c4ec26176fdf26b2e279f59d0ea59eacbbe568648c3f0eaffd97a"
+  },
+  {
+   "path": "ledger/map_stamps/probed.json",
+   "bytes": 25672,
+   "sha256": "02240150a4c0afa7efba1655e5b637aebb9913ae0ce49098c15b2ed0a766538e"
+  },
+  {
+   "path": "ledger/map_stamps/ran.json",
+   "bytes": 53499,
+   "sha256": "d78cbe1cdd7cf327ab66ea98bb313eb3e151280d90ddf429b2005c4071168089"
+  },
+  {
+   "path": "ledger/map_stamps/same.json",
+   "bytes": 42905,
+   "sha256": "5f8c0913004b1c4e413648a922894beff4608075f8b50e91c1e777cc417ba1d9"
+  },
+  {
+   "path": "ledger/map_stamps/STAMPS.md",
+   "bytes": 130535,
+   "sha256": "1ee386144aad2c1fa6cf7216c3d7d6ad3dc193734c90d13f226fe75453b0a3fc"
+  },
+  {
+   "path": "ledger/map_stamps/there.json",
+   "bytes": 58251,
+   "sha256": "7a57f4cbbbbcb2b024a527659ded3768182fcf1cfcb9c71a627c6fa362d73287"
   },
   {
    "path": "ledger/proof/letter_bell/bell_mutants.py",
@@ -426,6 +466,11 @@
    "path": "ledger/proof/my_tools/spec_pr937.json",
    "bytes": 1724,
    "sha256": "c2fa1ea02ec7024670298198b7baf8d4ef2ef07e9596413461542784ddc22a1b"
+  },
+  {
+   "path": "ledger/proof/my_tools/spec_pr939.json",
+   "bytes": 2001,
+   "sha256": "a75faa9222eebd0f6f44080b88ee60cddc7a09208b5e4a672a6730a668f87dbd"
   },
   {
    "path": "ledger/proof/my_tools/spec_say_numbers.json",
@@ -1374,13 +1419,13 @@
   },
   {
    "path": "ledger/review_log.md",
-   "bytes": 233811,
-   "sha256": "c330ed78945f0df3ff7776517009abd3d033483633c6225eca50ae14d2ade146"
+   "bytes": 234495,
+   "sha256": "aa8de4609872b1a1ffaca26b3ac0f65ab4d8dd14754ed30afa48fdbd434c467a"
   },
   {
    "path": "ledger/the_pile.md",
-   "bytes": 1123,
-   "sha256": "57e0b3c96995ddda773fd011651f8a4263595abd82f32d4191b4c433d5235596"
+   "bytes": 1361,
+   "sha256": "785c97fa628e1d36c84b90d31c9d7ef2d982b063096681c959e4bb4eb8290fac"
   },
   {
    "path": "tools/append_handoff.py",
@@ -1419,8 +1464,8 @@
   },
   {
    "path": "tools/hook_programs.py",
-   "bytes": 4150,
-   "sha256": "11f4ff229471472b0c8cc0135c6b9f25077d7d6996ac999bfb08476600662431"
+   "bytes": 8639,
+   "sha256": "b6ce74913f72d2142a86f5650576aed522fa40ffe79234ed0b5e8d2b21356fee"
   },
   {
    "path": "tools/house_git.py",
@@ -1446,6 +1491,11 @@
    "path": "tools/linkage_server.py",
    "bytes": 4556,
    "sha256": "512fcf2b68bc3c06cd891da80d5ba00e1a451633514c2a5778991ac925dac426"
+  },
+  {
+   "path": "tools/map_stamp.py",
+   "bytes": 19285,
+   "sha256": "57a9c9d7a18609766516bb066d174b605886ba6f888c396411e9c972cc492c1a"
   },
   {
    "path": "tools/mutate.py",
@@ -1499,8 +1549,8 @@
   },
   {
    "path": "tools/test_hook_programs.py",
-   "bytes": 1423,
-   "sha256": "ce669f5b060181443174456f5a9903aef5cbb268053e328b7132a8aa14e09a28"
+   "bytes": 2455,
+   "sha256": "05380254694977b6e541f3b3f10d975aa878d5ee720843c37ce0f90cc4074753"
   },
   {
    "path": "tools/test_house_git.py",
@@ -1516,6 +1566,11 @@
    "path": "tools/test_linkage_label.py",
    "bytes": 4825,
    "sha256": "8b47fba169a2f1ee7ba8946fabc0f74a50c5d2bfcc5b12ca1682028adb4a0069"
+  },
+  {
+   "path": "tools/test_map_stamp.py",
+   "bytes": 1672,
+   "sha256": "52569c650c92dee7d239d6f90393ac515f17472d84b2c703420860858fff8d33"
   },
   {
    "path": "tools/test_mutate.py",

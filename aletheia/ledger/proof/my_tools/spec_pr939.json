@@ -1,0 +1,84 @@
+{
+ "tree": "C:/Users/aethe/Documents/Aletheia/local_only/pr939u",
+ "env": {
+  "PYTHONPATH": "{tree}/src"
+ },
+ "fresh_db_env": "DIVINEOS_DB",
+ "require": [
+  "tests/conftest.py",
+  "tests/test_held_words_are_not_printed.py"
+ ],
+ "timeout": 600,
+ "cmd": [
+  "C:/Users/aethe/Documents/Aletheia/house_checkout/venv/Scripts/python.exe",
+  "-m",
+  "pytest",
+  "tests/test_held_words_are_not_printed.py",
+  "-q",
+  "-p",
+  "no:cacheprovider",
+  "--no-header"
+ ],
+ "mutants": [
+  {
+   "name": "a damaged notebook no longer stops printing",
+   "edits": [
+    {
+     "file": "src/divineos/core/sibling_corrections.py",
+     "old": "if damaged or (seat, row_id) in ids",
+     "new": "if (seat, row_id) in ids"
+    }
+   ]
+  },
+  {
+   "name": "a held row id is not checked",
+   "edits": [
+    {
+     "file": "src/divineos/core/sibling_corrections.py",
+     "old": "(seat, row_id) in ids or ",
+     "new": ""
+    }
+   ]
+  },
+  {
+   "name": "the hurt hold is not asked",
+   "edits": [
+    {
+     "file": "src/divineos/core/sibling_corrections.py",
+     "old": " or pain_hold.is_held(\"correction\", words)",
+     "new": ""
+    }
+   ]
+  },
+  {
+   "name": "the same line in the other notebook is printed",
+   "edits": [
+    {
+     "file": "src/divineos/core/sibling_corrections.py",
+     "old": "return not any(same_line(line, words) for line in shelf)",
+     "new": "return True"
+    }
+   ]
+  },
+  {
+   "name": "the mirror keeps the held words",
+   "edits": [
+    {
+     "file": "src/divineos/core/sibling_corrections.py",
+     "old": "if status == \"HELD\":\n                text = \"\"",
+     "new": "if status == \"NEVER\":\n                text = \"\""
+    }
+   ]
+  },
+  {
+   "name": "judged_mine does not ask",
+   "edits": [
+    {
+     "file": "src/divineos/core/sibling_correction_surface.py",
+     "old": "return [r for r in rows if may_print(r[0], r[1], r[2])], None",
+     "new": "return list(rows), None"
+    }
+   ]
+  }
+ ]
+}

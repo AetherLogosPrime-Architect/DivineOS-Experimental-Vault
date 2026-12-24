@@ -935,3 +935,6 @@ Proved by me: correction gate never arms (doorbell drains stdin); promise remind
 
 ## 2026-12-23 18:07 PT: running copies vs main
 Aether copy +848/-98, Aria +914/-77 (no overlap). Recent landed fixes largely absent from both (922 only Aether's; 937 neither). Held by no GitHub branch per local refs: 13 and 12. Told both; pile says a fix counts only when both copies have it.
+
+## 2026-12-23 19:09 PT: System Map, first pass with proof (main 940bf9e9e; map as of 12-22, 1553 parts, certified 0)
+Modules 836: 581 bite, 5 blind, 215 no test imports, 28 nothing to remove, 6 inconclusive; 183 differ in a copy. Hooks 159: watched 90 acted / 18 not / 11 could not / 40 unwatched; 57 differ. Commands 558: 18 not on main; 391 typed ok at least once, 167 never. Re-run by me: correction_marker, promise-anchor, keyword doorman (Edit), post-response-audit, shoggoth (blocks true claim). Sheet: ledger/map_stamps/STAMPS.md; tool tools/map_stamp.py. 939 cab07ad75: probes closed, 3 of 6 faults caught (hurt hold, cross-notebook untested but both work), receipt running.

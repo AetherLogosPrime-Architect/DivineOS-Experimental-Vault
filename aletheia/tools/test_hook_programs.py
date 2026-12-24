@@ -24,3 +24,28 @@ def test_shell_values_and_words_inside_a_heredoc_do_not_count_against_a_hook(tmp
     (tmp_path / "a.sh").write_text('python -c "$SCRIPT"\npython -c "x = $([ -n $A ] && echo True || echo False); y = ${B:-1}"\n'
                                    'cat <<EOF\nrun: python -c "\nbroken (\nEOF\n', encoding="utf-8")
     assert hp.check(tmp_path, ["a.sh"])[1] == []
+
+
+def test_the_ways_aether_got_past_me_are_each_caught(tmp_path):
+    ways = {
+        "single": "python -c '\n# it\'s here\nx = 1\n'\n",
+        "heredoc": "python - <<'EOF'\nbroken (\nEOF\n",
+        "hookpy": '"$HOOKPY" -c "x = ("\n',
+        "python3var": '"$PYTHON3" -c "x = ("\n',
+        "xflag": 'python -X utf8 -c "x = ("\n',
+        "longflag": 'python --check-hash-based-pycs always -c "x = ("\n',
+        "nextline": 'python \\\n  -c "x = ("\n',
+    }
+    missed = [n for n, src in ways.items() if not hp.broken_in(src, n)]
+    assert missed == []
+
+
+def test_a_program_i_cannot_read_is_said_not_passed_over(tmp_path):
+    assert hp.unread('PROG="x = ("\npython -c "$PROG"\n') == [2]
+
+
+def test_a_program_only_mentioned_is_not_read_as_one(tmp_path):
+    said = ("# lives in a `python - <<'PYEOF'` HEREDOC, don't\n"
+            "echo 'investigate: python -c '\"'\"'from x import y ('\"'\"' now'\n"
+            "OUT=\"$(python - <<'PYEOF'\nx = 1\nPYEOF\n)\"\n")
+    assert hp.broken_in(said) == []

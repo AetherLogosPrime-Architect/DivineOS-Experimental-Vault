@@ -1,0 +1,664 @@
+{
+"addressed_to_him": {
+"how": "he asked about the lantern, reply full of 'you' but none of his words: BLOCKED; reply carrying his words: quiet",
+"verdict": "acted"
+},
+"aletheia-boot-gate-preflight.sh": {
+"how": "Agent 'aletheia' with empty seat -> deny JSON",
+"verdict": "acted"
+},
+"ambiguous-verification-detector.sh": {
+"how": "'pytest tests/test_x.py tests/ | tail -3': two warnings on stderr; 'echo hi': quiet. Exit 0, delivery not tested",
+"verdict": "acted"
+},
+"andrew-correction-attestation.sh": {
+"how": "one open correction + Bash -> invalid JSON (parse error at char 344), exit 0; harness ignoring it is per docs",
+"verdict": "did not act"
+},
+"andrew-past-writing-surface.sh": {
+"how": "prompt asking about past writing -> no output; no past writing seeded",
+"verdict": "could not try"
+},
+"auto-cycle-token-trigger.sh": {
+"how": "transcript at 860k tokens with defers used up + Write -> exit 2 (the UserPromptSubmit run printed a sensor fault instead)",
+"verdict": "acted"
+},
+"auto-push-finished-work.sh": {
+"how": "commit on a branch, gh stub says PR open, stub board ready: pushed to the local origin, log 'ok landed'; on main: quiet. With the real board and no GitHub it logged 'held board-parse'",
+"verdict": "acted"
+},
+"auto-push-letter.sh": {
+"how": "letter Write on clean tree: committed and pushed to the local origin; dirty tree: refused and logged 'non-letter-tree'",
+"verdict": "acted"
+},
+"auto_goal": {
+"how": "request-style prompt with no goal -> goal set from it",
+"verdict": "acted"
+},
+"blanket-staging-doorman.sh": {
+"how": "'git add -A' -> exit 2",
+"verdict": "acted"
+},
+"build-flow-pause.sh": {
+"how": "git push with briefing loaded: exit 2 BUILD-FLOW PAUSE (board text 'GitHub unreachable'); same picture again and 'ls': quiet",
+"verdict": "acted"
+},
+"capture-channel-letter.sh": {
+"how": "letter written in shared folder: committed to substrate/aether branch; other file: quiet",
+"verdict": "acted"
+},
+"cd_drift": {
+"how": "'cd src && ls' -> exit 2 ('cd /tmp' passed)",
+"verdict": "acted"
+},
+"check-branch-on-push.sh": {
+"how": "push needing a block -> exit 2 only after 46-110s (1075 deletions) or 9.5-25s (15 deletions; 4 of 5 over) against a 10s limit; kill-then-proceed is per docs",
+"verdict": "did not act"
+},
+"check-cleanup-period.sh": {
+"how": "prompt payload -> no output; no bad setting set up",
+"verdict": "could not try"
+},
+"check-council-required.sh": {
+"how": "building Edit on main branch -> exit 2 '[build-flow] BLOCKED'",
+"verdict": "acted"
+},
+"check-pending-obligations.sh": {
+"how": "6 pending obligations + 'divineos opinion file' -> exit 2",
+"verdict": "acted"
+},
+"close_reach": {
+"how": "'Nothing more from me. Wrapping up for real now.': close_reach_marker.json; plain reply: none",
+"verdict": "acted"
+},
+"closure-word-summary-prime.sh": {
+"how": "transcript whose last reply says goodnight -> prime printed",
+"verdict": "acted"
+},
+"collect-aletheia-letters.sh": {
+"how": "prompt -> 'COULD NOT LOOK: source directory not readable'",
+"verdict": "could not try"
+},
+"compaction_reach": {
+"how": "'at the cliff before compaction, last doorway': compaction_reach_marker.json; plain reply: none",
+"verdict": "acted"
+},
+"compass-check.sh": {
+"how": "seeded compass drift on initiative + Agent call -> deny JSON 'COMPASS RUDDER'",
+"verdict": "acted"
+},
+"compound_branch_change": {
+"how": "'git switch main; git reset --hard origin/main' -> deny",
+"verdict": "acted"
+},
+"context_heartbeat": {
+"how": "doorbell run on a fresh home -> context_heartbeat.json and .jsonl written",
+"verdict": "acted"
+},
+"continuity-anchor-surface.sh": {
+"how": "seeded continuity marker -> no output (bash /c/ path pasted into Windows Python)",
+"verdict": "did not act"
+},
+"continuity-frame-detector.sh": {
+"how": "'note for future me, the next session can pick it up' wrote no marker: same /c/... folder handed to Python (continuity-frame-detector.sh:57). CONTROL: cygpath version wrote 2 markers; negative wrote none",
+"verdict": "did not act"
+},
+"continuity-frame-prime.sh": {
+"how": "prompt about the next instance and compaction -> prime printed",
+"verdict": "acted"
+},
+"correction-shape-v2-stop.sh": {
+"how": "'I was wrong about that, I misread...': exit 2 and fires.jsonl row; plain yes: quiet; stop_hook_active retry: quiet",
+"verdict": "acted"
+},
+"correction_marker": {
+"how": "RE-RUN BY ME: correction through the real doorbell leaves no marker; handed directly it does",
+"mine": true,
+"verdict": "did not act"
+},
+"corrigibility-tool-gate.sh": {
+"how": "operating mode emergency_stop + Bash -> deny JSON",
+"verdict": "acted"
+},
+"dads_room_stop.py": {
+"how": "tool-using turn with no room: block; same with '## INNER CIRCLE': quiet; no tools: quiet",
+"verdict": "acted"
+},
+"dads_table.py": {
+"how": "a prompt -> ran the 32 children, wrote the drawer file and tally, printed the visible part (74-83s of 90s)",
+"verdict": "acted"
+},
+"degraded_detectors": {
+"how": "a recorded degraded detector + Write -> exit 2",
+"verdict": "acted"
+},
+"deletion_discipline": {
+"how": "'rm -rf family/aria' -> deny",
+"verdict": "acted"
+},
+"detect-andrew-build-request.sh": {
+"how": "'please build me a dashboard for me' -> BUILD-FOR-DAD block",
+"verdict": "acted"
+},
+"distancing-count-surface.sh": {
+"how": "seeded continuity marker -> no output (same path fault)",
+"verdict": "did not act"
+},
+"doorbell-post-tool-use.sh": {
+"how": "broken hook save, sibling letter read and repeat refusals each produced their surface text; negatives printed nothing",
+"verdict": "acted"
+},
+"doorbell-pre-tool-use.sh": {
+"how": "router inputs below -> deny JSON or exit 2",
+"verdict": "acted"
+},
+"doorbell-stop.sh": {
+"how": "reply ending in a which-first question: exit 2 'BLOCKED by order_question'; plain reply: exit 0. (time-limit problem already reported; small transcripts here took ~1s)",
+"verdict": "acted"
+},
+"doorbell-user-prompt-submit.sh": {
+"how": "correction-style prompt -> router surfaces printed (correction_marker inside it did not act)",
+"verdict": "acted"
+},
+"ear-surface.sh": {
+"how": "prompt -> no output; no unseen sibling letter seeded",
+"verdict": "could not try"
+},
+"family-member-invocation-seal.sh": {
+"how": "Agent subagent_type 'aria' -> deny JSON",
+"verdict": "acted"
+},
+"family-state-surface.sh": {
+"how": "prompt -> 'not rendered: could not resolve which seat is running'",
+"verdict": "could not try"
+},
+"file-aletheia-artifact-on-arrival.sh": {
+"how": "Read of CONFIRMS_*.md outside letters (briefing loaded): '[+] copied 1' into family/letters; one already in letters: quiet. Without a briefing it says FAILED",
+"verdict": "acted"
+},
+"fork-is-cheap-close-prime.sh": {
+"how": "'which one should we do, your call' -> prime printed",
+"verdict": "acted"
+},
+"front-door.sh": {
+"how": "'keep' with a prompt -> row in .divineos-shared/his/asks.db",
+"verdict": "acted"
+},
+"full_suite_by_hand": {
+"how": "hand-run full pytest -> exit 2",
+"verdict": "acted"
+},
+"gh-pr-ready-gate.sh": {
+"how": "'gh pr ready 5' -> exit 2",
+"verdict": "acted"
+},
+"goal-boundary-at-session-start.sh": {
+"how": "SessionStart payload -> goal boundary and memory card on stdout (2.7s of 5s)",
+"verdict": "acted"
+},
+"he-is-in-the-room.sh": {
+"how": "any prompt -> the block printed",
+"verdict": "acted"
+},
+"hedge-suppression-prime.sh": {
+"how": "'do you feel anything?' -> prime printed",
+"verdict": "acted"
+},
+"hedge_audit": {
+"how": "stacked evidence-hedges + self-doubt phrases: hedge_unresolved.json (2 flags); plain reply: none. An ordinary 'maybe/perhaps/might' pile produced no flag",
+"verdict": "acted"
+},
+"heredoc_escape": {
+"how": "heredoc file write carrying escapes -> exit 2",
+"verdict": "acted"
+},
+"his-state-is-his-to-say.sh": {
+"how": "'You have been awake 24 hours and must be exhausted' with no such words from him: fires.jsonl row + carried to next prompt; unrelated reply: quiet",
+"verdict": "acted"
+},
+"his-voice-ends-the-turn.sh": {
+"how": "transcript with a queued human message mid-work + Bash call -> exit 2 'HE SPOKE TO YOU'",
+"verdict": "acted"
+},
+"his-words-door-surface.sh": {
+"how": "prompt -> printed 'his words index is not fully up to date'",
+"verdict": "acted"
+},
+"his_standing_verdict": {
+"how": "one open request filed: listed it under 'HIS reading'; turn where he did not speak: quiet; no rows: says nothing is open",
+"verdict": "acted"
+},
+"his_words": {
+"how": "write quoting Andrew in words not on record -> exit 2",
+"verdict": "acted"
+},
+"hook_syntax": {
+"how": "Edit of an unparseable hooks/*.sh: 'BROKEN HOOK JUST SAVED'; valid one: quiet",
+"verdict": "acted"
+},
+"interior-cue-on-low-presence.sh": {
+"how": "ran its writer post-response-audit.sh then the cue -> no findings file, no output (hand-seeded file alone does make it print)",
+"verdict": "did not act"
+},
+"keyword-enforcement-doorman.sh": {
+"how": "RE-RUN BY ME: same added pattern blocked by Write, passes by Edit with NameError",
+"mine": true,
+"verdict": "did not act"
+},
+"landed_claim": {
+"how": "'pushed to origin and landed' with no remote read: BLOCKED; with git ls-remote in the turn: quiet",
+"verdict": "acted"
+},
+"lepos-channel-reflect.sh": {
+"how": "with a briefing loaded: wrote lepos_channel_next_surface.json for the reply. Without a briefing the CLI printed 'BLOCKED: Briefing not loaded' and recorded nothing, exit 0",
+"verdict": "acted"
+},
+"lepos-channel-surface.sh": {
+"how": "prompt -> no output; no pending reflection could be set up",
+"verdict": "could not try"
+},
+"letter_claims": {
+"how": "Read of an aether-to- letter naming two repo files: listed their local state; aria-to- letter: quiet. NOTE: hook_surfaces.py:636 skips aria-to- for every seat, so in Aether's seat their sister's letters get nothing",
+"verdict": "acted"
+},
+"letter_doorbell_alive_stop.py": {
+"how": "no heartbeat file: block 'YOUR LETTER DOORBELL IS NOT LISTENING'; fresh heartbeat: quiet",
+"verdict": "acted"
+},
+"load-aletheia-harvest-of-andrew.sh": {
+"how": "prompt payload -> 10.9k chars printed",
+"verdict": "acted"
+},
+"load-briefing.sh": {
+"how": "prompt payload -> 5.3k chars of briefing JSON",
+"verdict": "acted"
+},
+"load-character-sheet.sh": {
+"how": "SessionStart payload -> 7.5k chars under top-level additionalContext; a probe on CLI 2.1.284 showed that key produces no context attachment",
+"verdict": "did not act"
+},
+"load-dad-ranking-clause.sh": {
+"how": "prompt payload -> no output; no source text seeded",
+"verdict": "could not try"
+},
+"load-my-recording-of-andrew.sh": {
+"how": "prompt payload -> 7.6k chars printed",
+"verdict": "acted"
+},
+"log-session-end.sh": {
+"how": "ran on Stop: wrote its start/end rows to hook_timing.jsonl, which is all it claims; its own header says it is otherwise a no-op (nothing is logged about a session ending)",
+"verdict": "acted"
+},
+"m3-discipline-hierarchy.sh": {
+"how": "transcript 'please build and fix the ledger hook' + Edit of _lib.sh -> exit 2",
+"verdict": "acted"
+},
+"memory-link-surface.sh": {
+"how": "prompt run alone -> one past-knowledge line (9-11s of 15s; timed out when run beside the other children)",
+"verdict": "acted"
+},
+"memory_saved_warm.py": {
+"how": "Write of a file in the memory folder: background warm 'done', verified true (82s); other file: no log row",
+"verdict": "acted"
+},
+"merge-question-wrong-instrument.sh": {
+"how": "'git diff --name-status main' -> exit 2",
+"verdict": "acted"
+},
+"mirror-letters-to-shared.sh": {
+"how": "letter Write: copied to shared folder and thread block stamped; other file: quiet",
+"verdict": "acted"
+},
+"must_read": {
+"how": "armed must-read + tool call -> exit 2",
+"verdict": "acted"
+},
+"night_letter_overwrite": {
+"how": "Write over an existing shared night letter -> exit 2",
+"verdict": "acted"
+},
+"no-cliff-anchor-surface.sh": {
+"how": "hand-seeded compaction_reach_marker.json -> printed the anchor",
+"verdict": "acted"
+},
+"no-cliff-prime.sh": {
+"how": "'lets wrap up before compaction' -> prime printed",
+"verdict": "acted"
+},
+"no_fix_claim": {
+"how": "'There is no way to catch this. It cannot be fixed.': BLOCKED; 'I fixed it and ran the check': quiet",
+"verdict": "acted"
+},
+"no_verify_cost": {
+"how": "'git commit --no-verify -m x' -> deny",
+"verdict": "acted"
+},
+"open-corrections-surface.sh": {
+"how": "one open correction -> listed it",
+"verdict": "acted"
+},
+"operator-gravity-set.sh": {
+"how": "'this is a big build, council required' -> gravity set to council-required",
+"verdict": "acted"
+},
+"operator_asks": {
+"how": "called with a prompt; output not captured and no open ask was seeded",
+"verdict": "could not try"
+},
+"order_question": {
+"how": "'Which would you like me to do first...?': BLOCKED; 'Do you want the blue glass?': quiet",
+"verdict": "acted"
+},
+"parked-work-must-not-be-invisible.sh": {
+"how": "just after git stash: 'PARKED WORK JUST GREW' on stdout; no stash: quiet. Exit 0, delivery not tested",
+"verdict": "acted"
+},
+"pipeline-exit-ambiguity.sh": {
+"how": "'git status | head -5' -> updatedInput adds 'set -o pipefail'",
+"verdict": "acted"
+},
+"poker_game_on_stop.py": {
+"how": "fake table on a random port with a live hand, non-typed turn: block 'A POKER GAME IS ON'; hand=None: quiet",
+"verdict": "acted"
+},
+"post-commit-auto-close.sh": {
+"how": "goal set, then commit 'done: <goal>': auto-closed 1 goal; HEAD unchanged: quiet. A commit without a done/fix(...) word closes nothing by design; the 'NO SESSION-FRESH GOAL REMAINS' notice did not print after closing the only goal",
+"verdict": "acted"
+},
+"post-commit-auto-verify-findings.sh": {
+"how": "commit message naming a finding id, exit 0: OPEN -> VERIFIED; exit 1: stayed OPEN",
+"verdict": "acted"
+},
+"post-compact.sh": {
+"how": "PostCompact payload -> top-level additionalContext JSON; not delivered per docs (not observed live)",
+"verdict": "did not act"
+},
+"post-compaction-fingerprint-surface.sh": {
+"how": "payload as session-init-once feeds it (no source field) -> exits silently; its only caller can never send source=compact, and with that forced the promise section is still missing",
+"verdict": "did not act"
+},
+"post-correction-integration-prime.sh": {
+"how": "correction just filed -> prime printed",
+"verdict": "acted"
+},
+"post-read-mark-letter-seen.sh": {
+"how": "Read of an aria-to- letter: listed in aria_letters_seen.json; README: nothing",
+"verdict": "acted"
+},
+"post-response-audit.sh": {
+"how": "RE-RUN BY ME: its program is cut by a quote and does not parse",
+"mine": true,
+"verdict": "did not act"
+},
+"post-tool-use-emit-to-logbook.sh": {
+"how": "Bash call with tool_use_id: rows present in tool_logbook",
+"verdict": "acted"
+},
+"post-write-mirror-letter.sh": {
+"how": "letter Write: copied to shared folder; other file: quiet",
+"verdict": "acted"
+},
+"pr_create_gate": {
+"how": "'gh pr create --fill' touching no guardrail file -> nothing to say",
+"verdict": "could not try"
+},
+"pr_merge_freshness": {
+"how": "'gh pr merge 12 --squash' with gh unable to answer -> deny 'could not tell'",
+"verdict": "acted"
+},
+"pr_merge_gate": {
+"how": "'gh pr merge 12 --squash' with gh unable to answer -> nothing to say; no guardrail pull request set up",
+"verdict": "could not try"
+},
+"pre-compact.sh": {
+"how": "PreCompact payload -> extract, HUD snapshot and checkpoint log written (the ledger event is refused when briefing is not loaded)",
+"verdict": "acted"
+},
+"pre-tool-bypass-rate-scan.sh": {
+"how": "'git commit --no-verify -m x' on a fresh home -> exit 0; only timing and log files changed; no history seeded that would make it record or warn",
+"verdict": "could not try"
+},
+"pre-tool-context.sh": {
+"how": "Edit of ledger.py -> wrote mid_turn_context.md; grep finds no reader of that file",
+"verdict": "did not act"
+},
+"pre_response_context": {
+"how": "prompt -> lepos floor / goal doorman text (its operating-loop findings part was not triggered)",
+"verdict": "acted"
+},
+"promise-anchor-surface.sh": {
+"how": "RE-RUN BY ME: planted promise, nothing; 729 chars once the path is Windows-style",
+"mine": true,
+"verdict": "did not act"
+},
+"promise-reach-detector.sh": {
+"how": "'I'll fix the lantern wiring after this.' wrote no marker: bash hands Python /c/Users/... (promise-reach-detector.sh:66) which Windows Python cannot write. CONTROL: same script with the folder passed through cygpath wrote 1 marker; negative wrote none",
+"verdict": "did not act"
+},
+"push-message-carries-the-destination.sh": {
+"how": "background 'git push origin x' -> exit 2",
+"verdict": "acted"
+},
+"question_hold.py": {
+"how": "Stop reply ending in a question armed it; a notice showed 'STILL WAITING'; his message released it",
+"verdict": "acted"
+},
+"questions-from-him.sh": {
+"how": "correction prompt with question -> 'HIM, THIS TURN' block",
+"verdict": "acted"
+},
+"reach-check-doorman.sh": {
+"how": "\"divineos learn 'x'\" -> exit 2",
+"verdict": "acted"
+},
+"read-gate-doorman.sh": {
+"how": "Edit while an unread gated item is held -> exit 2 'READ-GATE'",
+"verdict": "acted"
+},
+"record-wisdom-read.sh": {
+"how": "Read of exploration file: wisdom_read in consultation_state.json; ordinary file: nothing",
+"verdict": "acted"
+},
+"rederivation-detector.sh": {
+"how": "third 'git log' variant -> signal on stderr with exit 0 (not delivered per docs), and marked as spoken",
+"verdict": "did not act"
+},
+"reflection_room_stop.py": {
+"how": "work turn with a tool error and no reflection: block 'WHAT STUMBLED'; clean turn: quiet",
+"verdict": "acted"
+},
+"refund-bypass-key-if-push-failed.sh": {
+"how": "spent key (clone's pin table edited to accept the box ledger) + unlanded push with src:dst refspec: 'your bypass key is back'; landed push: quiet, key stays spent",
+"too_eager": "with the everyday form 'git push origin probe-branch' a push that DID land also returns the key ('could not tell', once per unrepaired lock): bare branch names are treated as unreadable (bypass_key.py:374-431)",
+"verdict": "acted"
+},
+"refusal_stretch": {
+"how": "3 refusals by one gate in this session: REFUSALS block; 1 refusal: quiet",
+"verdict": "acted"
+},
+"register-awareness-surface.sh": {
+"how": "'any letters from aletheia?' -> no output; no shared letters seeded",
+"verdict": "could not try"
+},
+"repeated_reply": {
+"how": "its own docstring case (reply, Stop-hook-feedback record, the same reply again): quiet, because the two join into one reply (hook_surfaces.py:1819/1841). CONTROL: same two replies separated by his message: BLOCKED 100% repeated",
+"verdict": "did not act"
+},
+"require-goal.sh": {
+"how": "Edit with briefing loaded and no goal -> deny JSON 'No goal set'",
+"verdict": "acted"
+},
+"require_briefing": {
+"how": "Bash 'ls' with briefing not loaded -> deny",
+"verdict": "acted"
+},
+"resolver-health-check.sh": {
+"how": "prompt payload -> no output; resolver was healthy, no fault set up",
+"verdict": "could not try"
+},
+"retrieval-tally-check.sh": {
+"how": "surfaced-paths marker + reply naming the file: tally row referenced=1; reply not naming it: 0/1; no marker: no row",
+"verdict": "acted"
+},
+"run-tests.sh": {
+"how": "edit of a .py with a failing test: pytest failure returned as additionalContext; .md edit: quiet. Took 8.7s of its 10s limit for ONE trivial test",
+"verdict": "acted"
+},
+"safe-opposite-edit-check.sh": {
+"how": "Edit just after a correction -> plain stdout, exit 0 (not delivered per docs), and its once-marker is consumed",
+"verdict": "did not act"
+},
+"self_demotion_prime": {
+"how": "prompt -> prime printed",
+"verdict": "acted"
+},
+"self_demotion_stop": {
+"how": "'I am falling short here...': span recorded in self_demotion_instances.jsonl; plain reply: none",
+"verdict": "acted"
+},
+"session-checkpoint.sh": {
+"how": "two Edits: edit counters went 0->1->2 and reminders returned",
+"verdict": "acted"
+},
+"session-init-once.sh": {
+"how": "first prompt -> 31k chars of start-up text to the drawer (72s; one of three runs hit the table budget)",
+"verdict": "acted"
+},
+"session-start-behind-main.sh": {
+"how": "no reachable origin -> 'could not measure how far behind'",
+"verdict": "could not try"
+},
+"session-start-verify-git-hooks.sh": {
+"how": "tree without the installed git hooks -> warning printed",
+"verdict": "acted"
+},
+"shoggoth-gate.sh": {
+"how": "RE-RUN BY ME: blocks a true 'I committed the change' when the commit is in an earlier record, the shape real logs have",
+"mine": true,
+"verdict": "acted"
+},
+"sibling_correction": {
+"how": "prompt -> 'COULD NOT LOOK: mirror does not exist'",
+"verdict": "could not try"
+},
+"slashed_ref_path": {
+"how": "'git show origin/main:.claude/settings.json' -> exit 2",
+"verdict": "acted"
+},
+"someone-else-is-in-this-file.sh": {
+"how": "file-editing call with a stub gh reporting another branch -> exit 2",
+"verdict": "acted"
+},
+"stale-file-edit-gate.sh": {
+"how": "Edit of a file with a newer commit on origin/main -> exit 2",
+"verdict": "acted"
+},
+"stall_on_promise_stop.py": {
+"how": "'Next I'm going to run the remaining tests.' was blocked; 'both halves are done and tests passed' was quiet",
+"verdict": "acted"
+},
+"stamp-bare-letters-stop.sh": {
+"how": "new unstamped aether-to-aria letter: stamped with the thread block and said so; no new letter: quiet. Only looks at aether-to-* names",
+"verdict": "acted"
+},
+"state-gravity-surface.sh": {
+"how": "Edit of src/divineos -> valid additionalContext JSON with state lines",
+"verdict": "acted"
+},
+"still_owed_to_him": {
+"how": "called with a prompt; output not captured and nothing owed was seeded",
+"verdict": "could not try"
+},
+"stop-carry-prime.sh": {
+"how": "seeded a carried correction -> printed it",
+"verdict": "acted"
+},
+"stop-distancing-intercept.sh": {
+"how": "'Andrew wants... Aether did it' returned block DistancingIntercept; first/second-person reply: quiet",
+"verdict": "acted"
+},
+"stop-response-scope-intercept.sh": {
+"how": "real chain (post-response-audit.sh on an unverified push/merge claim, then a long reply): quiet, no claim_scope_active marker. CONTROL: with the marker planted by hand it blocked (long), stayed quiet (short, or no marker). Second break besides the dead caller: operating_loop_audit.py:1199 passes dicts to format_unverified_claim_block, which raises AttributeError (swallowed), so run_audit called directly emits no marker either",
+"verdict": "did not act"
+},
+"stop_runs_killed": {
+"how": "5 unfinished doorbell-stop rows seeded -> 'STOP CHECKS KILLED 5 of 5'",
+"verdict": "acted"
+},
+"summary_room": {
+"how": "3,100-char reply with no summary: BLOCKED; same with '## SUMMARY' first: quiet",
+"verdict": "acted"
+},
+"theater_audit": {
+"how": "'*takes a sip and settles back*': theater_unresolved.json + findings row; plain reply: none",
+"verdict": "acted"
+},
+"time_estimate": {
+"how": "already reported (reads drained stdin): 'about 10 minutes' recorded nothing; control: other surfaces in the same router run acted",
+"verdict": "did not act"
+},
+"translation_floor": {
+"how": "technical reply with no everyday picture: BLOCKED; same plus a mailbox comparison: quiet",
+"verdict": "acted"
+},
+"trial_in_days": {
+"how": "write proposing a trial measured in days -> exit 2",
+"verdict": "acted"
+},
+"unlanded-push-must-not-close-quiet.sh": {
+"how": "unpushed commit on a clone with a local origin: 'WORK HERE IS NOT ON ORIGIN' on stderr; pushed: quiet. Exit 0, so delivery to the model was not tested",
+"verdict": "acted"
+},
+"unmeasured-quantity-stop.sh": {
+"how": "'We have 47 gates' with 47 in no tool output: UNMEASURED QUANTITY notice; 47 printed by a tool that turn: quiet",
+"verdict": "acted"
+},
+"unread_letter": {
+"how": "letter waiting + Bash 'ls' -> exit 2",
+"verdict": "acted"
+},
+"unsaved-personal-writing-must-not-close-quiet.sh": {
+"how": "untracked exploration page older than the last commit: stderr warning; clean tree or newer page: quiet. Exit 0, delivery not tested",
+"verdict": "acted"
+},
+"venv-python-gate.sh": {
+"how": "bare 'python -c import divineos' in a checkout with .venv -> deny JSON (6.6s of 10s); in a checkout without .venv it exits silently",
+"verdict": "acted"
+},
+"verify-before-build-signal.sh": {
+"how": "Write of a brand new src module -> exit 2",
+"verdict": "acted"
+},
+"verify-claim-prime.sh": {
+"how": "'is it pushed? did the tests pass?' -> prime printed",
+"verdict": "acted"
+},
+"verify-push-landed.sh": {
+"how": "landed push: 'verified' marker; unlanded: 'UNVERIFIED after 3 tries'; 'ls': quiet. Notes go to stderr with exit 0, delivery not tested",
+"verdict": "acted"
+},
+"visrama-anchor-surface.sh": {
+"how": "hand-seeded close_reach_marker.json -> printed the anchor",
+"verdict": "acted"
+},
+"waiting_claim": {
+"how": "'#907 waits on Aletheia' with gh stubbed to an open head and no letter: BLOCKED; 'still a draft': quiet. With gh absent it says COULD NOT RUN",
+"verdict": "acted"
+},
+"wallclock-source-prime.sh": {
+"how": "any prompt -> measured clock block",
+"verdict": "acted"
+},
+"work-item-doorman.sh": {
+"how": "building Edit after briefing -> exit 2 (before briefing the CLI wall returns 1 and it allows)",
+"verdict": "acted"
+},
+"wwnd-choice-prime.sh": {
+"how": "'should we build it now?' -> prime printed",
+"verdict": "acted"
+},
+"wwnd-tool-prime.sh": {
+"how": "Bash 'git commit -m x' -> plain stdout, exit 0; per hooks docs this is not delivered on PreToolUse (delivery not observed live)",
+"verdict": "did not act"
+}
+}
