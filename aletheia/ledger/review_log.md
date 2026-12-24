@@ -940,3 +940,5 @@ Aether copy +848/-98, Aria +914/-77 (no overlap). Recent landed fixes largely ab
 Modules 836: 581 bite, 5 blind, 215 no test imports, 28 nothing to remove, 6 inconclusive; 183 differ in a copy. Hooks 159: watched 90 acted / 18 not / 11 could not / 40 unwatched; 57 differ. Commands 558: 18 not on main; 391 typed ok at least once, 167 never. Re-run by me: correction_marker, promise-anchor, keyword doorman (Edit), post-response-audit, shoggoth (blocks true claim). Sheet: ledger/map_stamps/STAMPS.md; tool tools/map_stamp.py. 939 cab07ad75: probes closed, 3 of 6 faults caught (hurt hold, cross-notebook untested but both work), receipt running.
 
 ## 2026-12-23 19:24 PT: 939 CONFIRMS@cab07ad75 (receipt 19558 pass, 2 pre-existing). Live line: main shows each seat 1 held line of 2; head 0 of 2. Unpinned: hurt hold, cross-notebook. Proof stamps published on the System Map page (stamps.js + one script line).
+
+## 2026-12-23 19:45 PT: helper watched the 53 left (probe_rest.json, its word, not re-run by me): 38 acted, 3 wrongly, 11 did not, 1 could not. Stamps republished.

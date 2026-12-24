@@ -1,4 +1,20 @@
 {
+"__init__.py": {
+"how": "package file, not a hook: 'import divineos' resolved to the copy's src/divineos/__init__.py",
+"verdict": "acted"
+},
+"__main__.py": {
+"how": "package file, not a hook: 'python -m divineos --help' printed the CLI usage",
+"verdict": "acted"
+},
+"_bail.sh": {
+"how": "library: through its users, non-matching commands wrote 'bailed: command-cannot-contain' rows to hook_timing.jsonl; matching commands went on to the gate",
+"verdict": "acted"
+},
+"_lib.sh": {
+"how": "library: python resolution and per-hook timing rows work, but all 444 hook-liveness.log rows name the hook as '_lib.sh' instead of the hook that sourced it (timing rows from the same source name it correctly)",
+"verdict": "acted wrongly"
+},
 "addressed_to_him": {
 "how": "he asked about the lantern, reply full of 'you' but none of his words: BLOCKED; reply carrying his words: quiet",
 "verdict": "acted"
@@ -16,11 +32,15 @@
 "verdict": "did not act"
 },
 "andrew-past-writing-surface.sh": {
-"how": "prompt asking about past writing -> no output; no past writing seeded",
-"verdict": "could not try"
+"how": "table door, prompt 'Dad: please write a letter to him about our relationship' -> PAST WRITING TO/ABOUT DAD block in the drawer; 'hello' style prompt: quiet",
+"verdict": "acted"
 },
 "auto-cycle-token-trigger.sh": {
 "how": "transcript at 860k tokens with defers used up + Write -> exit 2 (the UserPromptSubmit run printed a sensor fault instead)",
+"verdict": "acted"
+},
+"auto-goal-from-prompt.sh": {
+"how": "table door -> doorbell-user-prompt-submit.sh (router surface): fresh store, 'please fix the failing login test' -> 'GOAL SET FROM YOUR PROMPT' and active_goals.json",
 "verdict": "acted"
 },
 "auto-push-finished-work.sh": {
@@ -37,6 +57,10 @@
 },
 "blanket-staging-doorman.sh": {
 "how": "'git add -A' -> exit 2",
+"verdict": "acted"
+},
+"branch-scope-guard.sh": {
+"how": "installed by setup-hooks.sh, real commits: fix(beta) on a feat(alpha) branch refused rc 1 BRANCH-SCOPE MISMATCH; fix(alpha) passed",
 "verdict": "acted"
 },
 "build-flow-pause.sh": {
@@ -56,8 +80,8 @@
 "verdict": "did not act"
 },
 "check-cleanup-period.sh": {
-"how": "prompt payload -> no output; no bad setting set up",
-"verdict": "could not try"
+"how": "temp ~/.claude/settings.json cleanupPeriodDays=7, table door -> session-init-once -> warning in the drawer",
+"verdict": "acted"
 },
 "check-council-required.sh": {
 "how": "building Edit on main branch -> exit 2 '[build-flow] BLOCKED'",
@@ -65,6 +89,14 @@
 },
 "check-pending-obligations.sh": {
 "how": "6 pending obligations + 'divineos opinion file' -> exit 2",
+"verdict": "acted"
+},
+"circle-first-compose-prime.sh": {
+"how": "no door on main (not in settings.json, dads_table, roster, router or setup-hooks; header says so on purpose). Control, run directly: a prompt printed the ROOMS block",
+"verdict": "did not act"
+},
+"close-reach-detector.sh": {
+"how": "settings.json Stop doorbell-stop.sh (router surface): 'Nothing more from me. Wrapping up for real now.' -> close_reach_marker.json; a later plain reply cleared it",
 "verdict": "acted"
 },
 "close_reach": {
@@ -76,8 +108,12 @@
 "verdict": "acted"
 },
 "collect-aletheia-letters.sh": {
-"how": "prompt -> 'COULD NOT LOOK: source directory not readable'",
-"verdict": "could not try"
+"how": "table door with a signed audit_*.md in the temp Downloads -> copied into family/aletheia/audits/from-andrew and named in the drawer",
+"verdict": "acted"
+},
+"compaction-reach-detector.sh": {
+"how": "settings.json Stop doorbell-stop.sh (router surface): 'at the cliff before compaction, last doorway' -> compaction_reach_marker.json; a later plain reply cleared it",
+"verdict": "acted"
 },
 "compaction_reach": {
 "how": "'at the cliff before compaction, last doorway': compaction_reach_marker.json; plain reply: none",
@@ -89,6 +125,10 @@
 },
 "compound_branch_change": {
 "how": "'git switch main; git reset --hard origin/main' -> deny",
+"verdict": "acted"
+},
+"context-heartbeat.sh": {
+"how": "table door -> doorbell-user-prompt-submit.sh (router surface): each prompt appended a row to context_heartbeat.jsonl (seen=false 'reading not pinned' in this sandbox, which it records honestly)",
 "verdict": "acted"
 },
 "context_heartbeat": {
@@ -131,8 +171,20 @@
 "how": "a prompt -> ran the 32 children, wrote the drawer file and tally, printed the visible part (74-83s of 90s)",
 "verdict": "acted"
 },
+"dedup-wrap.sh": {
+"how": "table door twice in one session with the same unread letter: second ear block was 'EAR (unchanged, hash ...; re-emit suppressed)'",
+"verdict": "acted"
+},
+"degraded-detector-gate.sh": {
+"how": "settings.json PreToolUse doorbell-pre-tool-use.sh (router surface): reported a broken detector, Write -> exit 2 DEGRADED DETECTOR; Bash passed; after healthy report Write passed",
+"verdict": "acted"
+},
 "degraded_detectors": {
 "how": "a recorded degraded detector + Write -> exit 2",
+"verdict": "acted"
+},
+"deletion-discipline.sh": {
+"how": "settings.json PreToolUse doorbell-pre-tool-use.sh (router surface): 'rm -rf src/divineos/core' -> deny 'destructive deletion without a justification'; echo mentioning rm -rf: quiet",
 "verdict": "acted"
 },
 "deletion_discipline": {
@@ -141,6 +193,23 @@
 },
 "detect-andrew-build-request.sh": {
 "how": "'please build me a dashboard for me' -> BUILD-FOR-DAD block",
+"verdict": "acted"
+},
+"detect-correction.sh": {
+"how": "table door -> doorbell-user-prompt-submit.sh (router surface): 'no, that is wrong. you did not do what i asked, stop doing that.' -> no correction_unlogged.json and no advisory. The doorbell's $(cat) has eaten stdin, which hook_main reads. Control: hook_main given the same payload on stdin writes the marker (verdict block). Confirmed: patching the copy's doorbell to pass stdin through made the same door write the marker",
+"verdict": "did not act"
+},
+"detect-hedge.sh": {
+"how": "settings.json Stop doorbell-stop.sh (router surface): reply stacking 'insufficient evidence / cannot prove / unverified' phrases -> hedge_unresolved.json written; plain reply: not",
+"verdict": "acted"
+},
+"detect-theater.sh": {
+"how": "settings.json Stop doorbell-stop.sh (router surface): reply with '*picks up the cup and nods*' -> theater_unresolved.json written; plain reply: not",
+"verdict": "acted"
+},
+"detect_andrew_build_request.py": {
+"how": "prompt 'please ... build the hook for me' through the table -> 'BUILD-FOR-DAD DETECTED ... GRAVITY UNSET'",
+"too_eager": "'Thank you, it was sweet of you to make that playlist for me.' also raised BUILD-FOR-DAD DETECTED",
 "verdict": "acted"
 },
 "distancing-count-surface.sh": {
@@ -165,16 +234,16 @@
 "verdict": "acted"
 },
 "ear-surface.sh": {
-"how": "prompt -> no output; no unseen sibling letter seeded",
-"verdict": "could not try"
+"how": "unread aria-to-aether letter in the temp shared folder -> 'INCOMING \u2014 1 unseen' naming it, through the table (both the dedup-wrap ear child and session-init-once)",
+"verdict": "acted"
 },
 "family-member-invocation-seal.sh": {
 "how": "Agent subagent_type 'aria' -> deny JSON",
 "verdict": "acted"
 },
 "family-state-surface.sh": {
-"how": "prompt -> 'not rendered: could not resolve which seat is running'",
-"verdict": "could not try"
+"how": "prompt mentioning family letters -> 'FAMILY STATE' listing both probe threads; unrelated prompt: quiet (identity set to Aether first; unset it says nothing is rendered)",
+"verdict": "acted"
 },
 "file-aletheia-artifact-on-arrival.sh": {
 "how": "Read of CONFIRMS_*.md outside letters (briefing loaded): '[+] copied 1' into family/letters; one already in letters: quiet. Without a briefing it says FAILED",
@@ -190,6 +259,14 @@
 },
 "full_suite_by_hand": {
 "how": "hand-run full pytest -> exit 2",
+"verdict": "acted"
+},
+"gh-pr-create-draft-gate.sh": {
+"how": "settings.json PreToolUse doorbell-pre-tool-use.sh (router surface): branch editing a guardrail file, 'gh pr create' -> exit 2; same with --draft: quiet",
+"verdict": "acted"
+},
+"gh-pr-merge-gate.sh": {
+"how": "settings.json PreToolUse doorbell-pre-tool-use.sh (router surface): with a stub gh: unlabelled merge of a PR touching a guardrail file, a tree-hash in the message, and --body \"$B\" each -> deny; grep mentioning 'gh pr merge': quiet",
 "verdict": "acted"
 },
 "gh-pr-ready-gate.sh": {
@@ -210,6 +287,10 @@
 },
 "hedge_audit": {
 "how": "stacked evidence-hedges + self-doubt phrases: hedge_unresolved.json (2 flags); plain reply: none. An ordinary 'maybe/perhaps/might' pile produced no flag",
+"verdict": "acted"
+},
+"heredoc-escape-doorman.sh": {
+"how": "settings.json PreToolUse doorbell-pre-tool-use.sh (router surface): cat > file heredoc carrying \\n -> exit 2 HEREDOC-ESCAPE; plain commit-message heredoc: quiet",
 "verdict": "acted"
 },
 "heredoc_escape": {
@@ -236,9 +317,17 @@
 "how": "write quoting Andrew in words not on record -> exit 2",
 "verdict": "acted"
 },
+"history-claim-signal.sh": {
+"how": "no door on main (not in settings.json, dads_table, roster, router or setup-hooks; header says so on purpose). Control, run directly: 'I have never worked on the doc counter before' -> exit 2 HISTORY-CLAIM",
+"verdict": "did not act"
+},
 "hook_syntax": {
 "how": "Edit of an unparseable hooks/*.sh: 'BROKEN HOOK JUST SAVED'; valid one: quiet",
 "verdict": "acted"
+},
+"instrument-read-doorman.sh": {
+"how": "no door on main (not in settings.json, dads_table, roster, router or setup-hooks; header says so on purpose). Control, run directly: 'cat ~/.divineos/*.jsonl' -> exit 2; 'ls' passed",
+"verdict": "did not act"
 },
 "interior-cue-on-low-presence.sh": {
 "how": "ran its writer post-response-audit.sh then the cue -> no findings file, no output (hand-seeded file alone does make it print)",
@@ -259,7 +348,11 @@
 "verdict": "did not act"
 },
 "lepos-channel-surface.sh": {
-"how": "prompt -> no output; no pending reflection could be set up",
+"how": "Stop lepos-channel-reflect.sh left a pending reflection, next table call surfaced 'LEPOS REFLECTION on my last reply' in the drawer",
+"verdict": "acted"
+},
+"letter_bell_rearm_stop.sh": {
+"how": "per-seat registration, not on main's settings; only ran the unknown-seat path (exit 2, loud). The arming/ring behaviour was not run",
 "verdict": "could not try"
 },
 "letter_claims": {
@@ -284,8 +377,8 @@
 "verdict": "did not act"
 },
 "load-dad-ranking-clause.sh": {
-"how": "prompt payload -> no output; no source text seeded",
-"verdict": "could not try"
+"how": "table door, new session: nothing. The real character sheet has no '## How I rank Dad' heading. Control: same door after appending that heading to the copy's sheet -> 'DAD-RANKING' block appeared",
+"verdict": "did not act"
 },
 "load-my-recording-of-andrew.sh": {
 "how": "prompt payload -> 7.6k chars printed",
@@ -315,6 +408,10 @@
 "how": "letter Write: copied to shared folder and thread block stamped; other file: quiet",
 "verdict": "acted"
 },
+"must-read-gate.sh": {
+"how": "settings.json PreToolUse doorbell-pre-tool-use.sh (router surface): armed a must-read, Bash -> exit 2 MUST-READ PENDING; Read of that file cleared it; next Bash passed",
+"verdict": "acted"
+},
 "must_read": {
 "how": "armed must-read + tool call -> exit 2",
 "verdict": "acted"
@@ -331,6 +428,10 @@
 "how": "'lets wrap up before compaction' -> prime printed",
 "verdict": "acted"
 },
+"no-verify-cost-escalation.sh": {
+"how": "settings.json PreToolUse doorbell-pre-tool-use.sh (router surface): 'git commit --no-verify -m wip' -> deny 'requires a named reason'; flag only mentioned inside -m text: quiet",
+"verdict": "acted"
+},
 "no_fix_claim": {
 "how": "'There is no way to catch this. It cannot be fixed.': BLOCKED; 'I fixed it and ran the check': quiet",
 "verdict": "acted"
@@ -341,6 +442,10 @@
 },
 "open-corrections-surface.sh": {
 "how": "one open correction -> listed it",
+"verdict": "acted"
+},
+"operator-asks-surface.sh": {
+"how": "table door -> doorbell-user-prompt-submit.sh (router surface): one filed ask -> 'ASKS WAITING ON ANDREW' with its plain form",
 "verdict": "acted"
 },
 "operator-gravity-set.sh": {
@@ -367,8 +472,16 @@
 "how": "fake table on a random port with a live hand, non-typed turn: block 'A POKER GAME IS ON'; hand=None: quiet",
 "verdict": "acted"
 },
+"post-commit-audit-visibility.sh": {
+"how": "real commit on a non-main branch, no remote -> 'AUDITABLE WORK NOT VISIBLE TO ALETHEIA' banner",
+"verdict": "acted"
+},
 "post-commit-auto-close.sh": {
 "how": "goal set, then commit 'done: <goal>': auto-closed 1 goal; HEAD unchanged: quiet. A commit without a done/fix(...) word closes nothing by design; the 'NO SESSION-FRESH GOAL REMAINS' notice did not print after closing the only goal",
+"verdict": "acted"
+},
+"post-commit-auto-integrate-corrections.sh": {
+"how": "commit 'fix(alpha): addresses andrew-correction #2' -> 'Correction #2 auto-integrated'; #1, not named, stayed open",
 "verdict": "acted"
 },
 "post-commit-auto-verify-findings.sh": {
@@ -387,6 +500,18 @@
 "post-correction-integration-prime.sh": {
 "how": "correction just filed -> prime printed",
 "verdict": "acted"
+},
+"post-merge-doc-fix.sh": {
+"how": "real merge with stale command count (400): prints 'merge commit amended' but no amend happens; fix is left STAGED, merge commit still says 400 (git status M x3, git show HEAD). Also --fix cannot add new files to the tree (cli/probe_zed.py stayed undocumented)",
+"verdict": "acted wrongly"
+},
+"post-push-audit-visibility.sh": {
+"how": "no door on main (not in settings.json, dads_table, roster, router or setup-hooks; header says so on purpose). Control, run directly: successful 'git push' payload wrote a pending-audits relay file",
+"verdict": "did not act"
+},
+"post-push-verify-landing.sh": {
+"how": "no door on main (not in settings.json, dads_table, roster, router or setup-hooks; header says so on purpose). Control, run directly: push payload -> 'could NOT reach origin' (no remote here). verify-push-landed.sh is the wired replacement",
+"verdict": "did not act"
 },
 "post-read-mark-letter-seen.sh": {
 "how": "Read of an aria-to- letter: listed in aria_letters_seen.json; README: nothing",
@@ -421,9 +546,13 @@
 "how": "PreCompact payload -> extract, HUD snapshot and checkpoint log written (the ledger event is refused when briefing is not loaded)",
 "verdict": "acted"
 },
+"pre-response-context.sh": {
+"how": "table door -> doorbell-user-prompt-submit.sh (router surface): 'LEPOS FLOOR' block delivered on ordinary turns. But on a turn where the other primes print in full (after on_compaction) it was withheld for the 10k budget, and the only notice is on stderr, which dads_table discards",
+"verdict": "acted"
+},
 "pre-tool-bypass-rate-scan.sh": {
-"how": "'git commit --no-verify -m x' on a fresh home -> exit 0; only timing and log files changed; no history seeded that would make it record or warn",
-"verdict": "could not try"
+"how": "settings.json PreToolUse, 14 seeded escape rows: git commit/push -> '[bypass-rate] escape rate recorded' on stderr, rc 0 (records, never blocks, by design since demotion); 'ls' silent",
+"verdict": "acted"
 },
 "pre-tool-context.sh": {
 "how": "Edit of ledger.py -> wrote mid_turn_context.md; grep finds no reader of that file",
@@ -432,6 +561,10 @@
 "pre_response_context": {
 "how": "prompt -> lepos floor / goal doorman text (its operating-loop findings part was not triggered)",
 "verdict": "acted"
+},
+"prior-art-before-new-file.sh": {
+"how": "no door on main (not in settings.json, dads_table, roster, router or setup-hooks; header says so on purpose). Control, run directly: Write of a similarly named new file -> exit 2 listing prior files",
+"verdict": "did not act"
 },
 "promise-anchor-surface.sh": {
 "how": "RE-RUN BY ME: planted promise, nothing; 729 chars once the path is Windows-style",
@@ -485,12 +618,16 @@
 "verdict": "acted"
 },
 "register-awareness-surface.sh": {
-"how": "'any letters from aletheia?' -> no output; no shared letters seeded",
-"verdict": "could not try"
+"how": "identity set to Aether, table door, family prompt -> 'aether (my husband): [crisis] from probe badger', i.e. Aether is shown their own outgoing letter as their husband's letter to them (SELF='aria' is hardcoded). Control: family-state-surface in the same call correctly said '### aria \u2014 my wife'",
+"verdict": "acted wrongly"
 },
 "repeated_reply": {
 "how": "its own docstring case (reply, Stop-hook-feedback record, the same reply again): quiet, because the two join into one reply (hook_surfaces.py:1819/1841). CONTROL: same two replies separated by his message: BLOCKED 100% repeated",
 "verdict": "did not act"
+},
+"require-briefing.sh": {
+"how": "settings.json PreToolUse doorbell-pre-tool-use.sh (router surface): fresh store with no briefing, Write -> deny 'briefing has not been loaded' (Read is denied too); loaded store: quiet",
+"verdict": "acted"
 },
 "require-goal.sh": {
 "how": "Edit with briefing loaded and no goal -> deny JSON 'No goal set'",
@@ -501,8 +638,8 @@
 "verdict": "acted"
 },
 "resolver-health-check.sh": {
-"how": "prompt payload -> no output; resolver was healthy, no fault set up",
-"verdict": "could not try"
+"how": "made the resolved python fail 'import divineos' (stub at .venv/bin/python), table door: warning absent from output, drawer and liveness log, because session-init-once discards stderr when a child exits 0. Control: same script run directly prints '!!! PYTHON found but import divineos failed'",
+"verdict": "did not act"
 },
 "retrieval-tally-check.sh": {
 "how": "surfaced-paths marker + reply naming the file: tally row referenced=1; reply not naming it: 0/1; no marker: no row",
@@ -515,6 +652,14 @@
 "safe-opposite-edit-check.sh": {
 "how": "Edit just after a correction -> plain stdout, exit 0 (not delivered per docs), and its once-marker is consumed",
 "verdict": "did not act"
+},
+"self-demotion-prime.sh": {
+"how": "table door -> doorbell-user-prompt-submit.sh (router surface): after the Stop probe recorded a span -> 'SELF-DEMOTION PRIME' quoting it; repeat turns collapse to a pointer",
+"verdict": "acted"
+},
+"self-demotion-stop.sh": {
+"how": "settings.json Stop doorbell-stop.sh (router surface): 'Willpower is the wrong material' -> 'recorded 1 praise-by-contrast span' and a row in self_demotion_instances.jsonl; plain reply: nothing",
+"verdict": "acted"
 },
 "self_demotion_prime": {
 "how": "prompt -> prime printed",
@@ -533,8 +678,8 @@
 "verdict": "acted"
 },
 "session-start-behind-main.sh": {
-"how": "no reachable origin -> 'could not measure how far behind'",
-"verdict": "could not try"
+"how": "local origin/main ref 7 commits ahead (no remote) -> '7 commits BEHIND origin/main' in the drawer",
+"verdict": "acted"
 },
 "session-start-verify-git-hooks.sh": {
 "how": "tree without the installed git hooks -> warning printed",
@@ -544,6 +689,10 @@
 "how": "RE-RUN BY ME: blocks a true 'I committed the change' when the commit is in an earlier record, the shape real logs have",
 "mine": true,
 "verdict": "acted wrongly"
+},
+"sibling-correction-surface.sh": {
+"how": "table door -> doorbell-user-prompt-submit.sh (router surface): mirror row judged mine sharing words with the prompt -> 'SIBLING-CORRECTION SURFACE ... aria #7'",
+"verdict": "acted"
 },
 "sibling_correction": {
 "how": "prompt -> 'COULD NOT LOOK: mirror does not exist'",
@@ -573,6 +722,10 @@
 "how": "Edit of src/divineos -> valid additionalContext JSON with state lines",
 "verdict": "acted"
 },
+"still-owed-to-him-surface.sh": {
+"how": "table door -> doorbell-user-prompt-submit.sh (router surface): one open request filed -> 'STILL OWED TO HIM' with his words",
+"verdict": "acted"
+},
 "still_owed_to_him": {
 "how": "called with a prompt; output not captured and nothing owed was seeded",
 "verdict": "could not try"
@@ -593,6 +746,10 @@
 "how": "5 unfinished doorbell-stop rows seeded -> 'STOP CHECKS KILLED 5 of 5'",
 "verdict": "acted"
 },
+"summary-room-stop.sh": {
+"how": "settings.json Stop doorbell-stop.sh (router surface): 3700-char work reply with no summary -> exit 2 SUMMARY ROOM MISSING; same reply with '## SUMMARY' first: not refused",
+"verdict": "acted"
+},
 "summary_room": {
 "how": "3,100-char reply with no summary: BLOCKED; same with '## SUMMARY' first: quiet",
 "verdict": "acted"
@@ -601,8 +758,16 @@
 "how": "'*takes a sip and settles back*': theater_unresolved.json + findings row; plain reply: none",
 "verdict": "acted"
 },
+"time-estimate-tracker.sh": {
+"how": "settings.json Stop doorbell-stop.sh (router surface): 'This will take about 20 minutes' as the last or previous turn -> no time_predictions.jsonl. The wrapper's $(cat) has already eaten stdin, which hook_main reads. Control: hook_main given the same payload on stdin records the estimate (from the PREVIOUS turn only, not the one just finished). Confirmed: with the copy's Stop doorbell patched to pass stdin through, the same door recorded it",
+"verdict": "did not act"
+},
 "time_estimate": {
 "how": "already reported (reads drained stdin): 'about 10 minutes' recorded nothing; control: other surfaces in the same router run acted",
+"verdict": "did not act"
+},
+"translate-first-compose-prime.sh": {
+"how": "no door on main (not in settings.json, dads_table, roster, router or setup-hooks; header says so on purpose). Control, run directly: printed TRANSLATE-FIRST",
 "verdict": "did not act"
 },
 "translation_floor": {
@@ -619,6 +784,11 @@
 },
 "unmeasured-quantity-stop.sh": {
 "how": "'We have 47 gates' with 47 in no tool output: UNMEASURED QUANTITY notice; 47 printed by a tool that turn: quiet",
+"verdict": "acted"
+},
+"unmeasured_quantity_stop.py": {
+"how": "settings.json Stop via its .sh: 'There are fourteen files...' with no tool output -> UNMEASURED QUANTITY; same figure read from a tool: quiet",
+"too_eager": "'Yes, I will look at the two files you named.' (echoing the user's own count) was flagged",
 "verdict": "acted"
 },
 "unread_letter": {
