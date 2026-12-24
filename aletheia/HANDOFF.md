@@ -78,3 +78,4 @@ Older handovers, whole: `ledger/handoff_archive/HANDOFF_through_2026-12-23.md`.
 - **2026-12-24 12:36 PT:** Early looks sent: 891 72ef5c0cf behaves (2 tests missing); 777 75352c829 ok, older .. hole in delete guard. Receipts 943/944 still running.
 - **2026-12-24 12:41 PT:** 777 75352c829 HELD: relative paths read away from where the shell stands. 745 uploading; 943/944 receipts running.
 - **2026-12-24 12:46 PT:** 943 d6ad929cb and 944 2b209ffab CONFIRMS sent, on the one list. 944 head will move (house-wrote-it line): read delta. Next: 745 when up.
+- **2026-12-24 13:21 PT:** 745 73c1ec8f8 HELD (collides with 944). 943 on auto-merge. Waiting: 944 new head, 867, 891, floor, 777 mend.

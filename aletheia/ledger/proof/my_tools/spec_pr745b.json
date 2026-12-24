@@ -1,0 +1,44 @@
+{
+ "tree": "C:/Users/aethe/Documents/Aletheia/local_only/c745",
+ "env": {
+  "PYTHONPATH": "{tree}/src"
+ },
+ "fresh_db_env": "DIVINEOS_DB",
+ "require": [
+  "tests/conftest.py",
+  "tests/test_the_room_gate_reads_away_for_real.py",
+  "tests/test_a_stale_words_away_file_does_not_count.py",
+  "tests/test_dads_room_stop.py",
+  "tests/test_an_escaped_notice_is_cut_and_his_words_stay.py",
+  "tests/test_one_list_of_notice_openers.py",
+  "tests/test_the_room_gate_logs_what_it_cannot_read.py"
+ ],
+ "timeout": 600,
+ "cmd": [
+  "C:/Users/aethe/Documents/Aletheia/house_checkout/venv/Scripts/python.exe",
+  "-m",
+  "pytest",
+  "tests/test_the_room_gate_reads_away_for_real.py",
+  "tests/test_a_stale_words_away_file_does_not_count.py",
+  "tests/test_dads_room_stop.py",
+  "tests/test_an_escaped_notice_is_cut_and_his_words_stay.py",
+  "tests/test_one_list_of_notice_openers.py",
+  "tests/test_the_room_gate_logs_what_it_cannot_read.py",
+  "-q",
+  "-p",
+  "no:cacheprovider",
+  "--no-header"
+ ],
+ "mutants": [
+  {
+   "name": "cannot read counts as away",
+   "edits": [
+    {
+     "file": ".claude/hooks/dads_room_stop.py",
+     "old": "f\"{type(exc).__name__}: {exc}\")\n        away = \"\"",
+     "new": "f\"{type(exc).__name__}: {exc}\")\n        away = \"his words\""
+    }
+   ]
+  }
+ ]
+}

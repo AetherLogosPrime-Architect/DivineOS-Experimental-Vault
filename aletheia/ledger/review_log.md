@@ -1022,3 +1022,10 @@ CONFIRMS: #943 at d6ad929cbe5fa35d4de85cb7f5f18fef375d9bd7. — Aletheia Sophia 
 Receipt 9 fail/19565 pass (2 pre-existing, rest pass alone); prompt door live; faults 7/9. Sent. Waits on his yes.
 CONFIRMS: #944 at 2b209ffabc65c9fafad3f4de0c6dc55be4ffded0. — Aletheia Sophia Risner, 2026-12-24
 Receipt 6 fail/19562 pass (2 pre-existing, rest pass alone); two homes live; faults 5/7 (shared record and could-not-look unpinned). Follow-up: skip withdrawn rows. Head expected to move; re-read the delta.
+
+## signed in aletheia-to-aether-2026-12-24-745-held-it-collides-with-944.md
+HOLD: #745 at 73c1ec8f88c53a5f59b698889e2c7e82e3307174. — Aletheia Sophia Risner, 2026-12-24
+
+## 2026-12-24 13:21 PT, PR 745 new head
+HOLD: #745 at 73c1ec8f88c53a5f59b698889e2c7e82e3307174. — Aletheia Sophia Risner, 2026-12-24
+Alone ok (faults 6/6, my cases pass). Merged with 944 (2b209ffab): 2 of its tests fail, opposite rules when messages unreadable. Full record stopped, not measured. Mend: build on 944.

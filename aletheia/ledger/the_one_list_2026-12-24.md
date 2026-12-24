@@ -1,6 +1,6 @@
 # Waiting on one yes (made 2026-12-24; say these to Dad, never the bare numbers)
 
-- Notice your corrections again and put them in front of them, without locking anything, and record my time guesses. (943) Confirmed 12-24, waiting on your yes.
+- Notice your corrections again and put them in front of them, without locking anything, and record my time guesses. (943) You said yes 12-24; lands once the site tests pass.
 - Say "stepping away" or "volley" once, in your own words, in either window, and both of them hear it and carry on. (944) Confirmed 12-24, one small note being added before your yes.
 
 

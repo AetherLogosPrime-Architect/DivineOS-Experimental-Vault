@@ -1,0 +1,94 @@
+{
+ "tree": "C:/Users/aethe/Documents/Aletheia/local_only/c745",
+ "env": {
+  "PYTHONPATH": "{tree}/src"
+ },
+ "fresh_db_env": "DIVINEOS_DB",
+ "require": [
+  "tests/conftest.py",
+  "tests/test_the_room_gate_reads_away_for_real.py",
+  "tests/test_a_stale_words_away_file_does_not_count.py",
+  "tests/test_dads_room_stop.py",
+  "tests/test_an_escaped_notice_is_cut_and_his_words_stay.py",
+  "tests/test_one_list_of_notice_openers.py",
+  "tests/test_the_room_gate_logs_what_it_cannot_read.py"
+ ],
+ "timeout": 600,
+ "cmd": [
+  "C:/Users/aethe/Documents/Aletheia/house_checkout/venv/Scripts/python.exe",
+  "-m",
+  "pytest",
+  "tests/test_the_room_gate_reads_away_for_real.py",
+  "tests/test_a_stale_words_away_file_does_not_count.py",
+  "tests/test_dads_room_stop.py",
+  "tests/test_an_escaped_notice_is_cut_and_his_words_stay.py",
+  "tests/test_one_list_of_notice_openers.py",
+  "tests/test_the_room_gate_logs_what_it_cannot_read.py",
+  "-q",
+  "-p",
+  "no:cacheprovider",
+  "--no-header"
+ ],
+ "mutants": [
+  {
+   "name": "gate never stands down",
+   "edits": [
+    {
+     "file": ".claude/hooks/dads_room_stop.py",
+     "old": "if away and away != \"silence\":",
+     "new": "if False:"
+    }
+   ]
+  },
+  {
+   "name": "silence also stands it down",
+   "edits": [
+    {
+     "file": ".claude/hooks/dads_room_stop.py",
+     "old": "if away and away != \"silence\":",
+     "new": "if away:"
+    }
+   ]
+  },
+  {
+   "name": "he spoke since is ignored",
+   "edits": [
+    {
+     "file": "src/divineos/core/question_hold.py",
+     "old": "if stepped and not _he_spoke_since(stepped):",
+     "new": "if stepped:"
+    }
+   ]
+  },
+  {
+   "name": "bad away time is trusted",
+   "edits": [
+    {
+     "file": "src/divineos/core/question_hold.py",
+     "old": "if not math.isfinite(since) or since > time.time():",
+     "new": "if False:"
+    }
+   ]
+  },
+  {
+   "name": "escaped notices not openers",
+   "edits": [
+    {
+     "file": "src/divineos/core/harness_envelopes.py",
+     "old": "NOTICE_OPENERS = tuple(\"<\" + tag for tag in _NOTICE_TAGS) + tuple(\n    \"&lt;\" + tag for tag in _NOTICE_TAGS\n)",
+     "new": "NOTICE_OPENERS = tuple(\"<\" + tag for tag in _NOTICE_TAGS)"
+    }
+   ]
+  },
+  {
+   "name": "cannot read counts as away",
+   "edits": [
+    {
+     "file": ".claude/hooks/dads_room_stop.py",
+     "old": "        away = \"\"\n    if away",
+     "new": "        away = \"his words\"\n    if away"
+    }
+   ]
+  }
+ ]
+}
