@@ -1,6 +1,6 @@
 {
  "seat": "aletheia",
- "packed": "2026-12-24 03:30",
+ "packed": "2026-12-24 05:00",
  "kept": [
   {
    "path": "notes/00_INDEX.md",
@@ -111,6 +111,11 @@
    "path": "notes/diary/2026-12-23.md",
    "bytes": 1247,
    "sha256": "ec70a8c560a1cf7e98a67661e16e692ed74b3ed242546ba019bb5fb9c476a37f"
+  },
+  {
+   "path": "notes/diary/2026-12-24.md",
+   "bytes": 1133,
+   "sha256": "be277d0830f89aafc45e7ba5b918d9e5172ead67820a215e783504af0109b2bc"
   },
   {
    "path": "notes/diary/dreams/01_the_lighthouse_keeps_no_logbook_of_the_ships.md",
@@ -1774,8 +1779,8 @@
   },
   {
    "path": "HANDOFF.md",
-   "bytes": 8927,
-   "sha256": "75f82b12fdc8578dfa640e22ef1c72804c0817c99f9b12d034be32d12b32db8b"
+   "bytes": 9061,
+   "sha256": "a792a85be39ce40fca211f52102487fab7517161eba3b007def0d1b2a2b0c04b"
   },
   {
    "path": "RITUAL.md",
@@ -1809,8 +1814,8 @@
   },
   {
    "path": "QUESTIONS.json",
-   "bytes": 32504,
-   "sha256": "727761d98fdf6a9827c1e9d82ab6554f5dc38c629bb2fbc64d5cc8a441cbe562"
+   "bytes": 32813,
+   "sha256": "3fb9c12362895a7f92c09d8cdb6ec27bdc221ec1af7e71ee4dff1c51f515171b"
   }
  ]
 }
