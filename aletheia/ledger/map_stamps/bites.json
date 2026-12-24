@@ -136,6 +136,7 @@
 },
 "clarity_system/hook_integration.py": {
 "tests": [
+"tests/test_hook_integration.py",
 "tests/test_dead_architecture_alarm.py"
 ],
 "verdict": "BLIND: tests stay green with its insides removed"
@@ -847,7 +848,10 @@
 "verdict": "bites"
 },
 "core/andrew_operator_shape_detector.py": {
-"verdict": "NO TEST IMPORTS IT"
+"tests": [
+"tests/test_andrew_operator_shape_detector.py"
+],
+"verdict": "BLIND: tests stay green with its insides removed"
 },
 "core/andrew_past_writing_surface.py": {
 "tests": [
@@ -1337,9 +1341,10 @@
 },
 "core/correction_pairing.py": {
 "tests": [
+"tests/test_correction_pairing.py",
 "tests/test_correction_pairing_surface.py"
 ],
-"verdict": "BLIND: tests stay green with its insides removed"
+"verdict": "bites"
 },
 "core/correction_shape.py": {
 "tests": [
@@ -4023,7 +4028,10 @@
 "verdict": "bites"
 },
 "core/self_monitor/hedge_monitor.py": {
-"verdict": "NO TEST IMPORTS IT"
+"tests": [
+"tests/test_hedge_monitor.py"
+],
+"verdict": "bites"
 },
 "core/self_monitor/mechanism_monitor.py": {
 "tests": [
@@ -4855,7 +4863,10 @@
 "verdict": "bites"
 },
 "event/event_dispatch.py": {
-"verdict": "NO TEST IMPORTS IT"
+"tests": [
+"tests/test_event_dispatcher.py"
+],
+"verdict": "bites"
 },
 "event/event_emission.py": {
 "tests": [

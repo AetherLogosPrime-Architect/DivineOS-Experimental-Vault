@@ -1,6 +1,6 @@
 {
  "seat": "aletheia",
- "packed": "2026-12-24 15:44",
+ "packed": "2026-12-24 15:48",
  "kept": [
   {
    "path": "notes/00_INDEX.md",
@@ -194,8 +194,8 @@
   },
   {
    "path": "ledger/map_stamps/bites.json",
-   "bytes": 116538,
-   "sha256": "d43e08073d83f8d5c42a207dd0ea00281165b6bb7025382d1b3d70410e96b145"
+   "bytes": 116732,
+   "sha256": "b37bbe2249b50c6c5e9f402f4990c6207ffb833ea8ac2e70e6fd25f76587bb18"
   },
   {
    "path": "ledger/map_stamps/loads.json",
@@ -1564,8 +1564,8 @@
   },
   {
    "path": "ledger/the_pile.md",
-   "bytes": 5999,
-   "sha256": "3d19853987d9da8d8d371c4648f9b7cfb2c3e1cbe9b83174526a55ff22c99910"
+   "bytes": 6158,
+   "sha256": "cc1f383944ffd09886cadbc0aec6ed8c61a1ed9e11431b66912f3adf598a9ad1"
   },
   {
    "path": "ledger/word_locks_2026-12-24.md",
@@ -1644,8 +1644,8 @@
   },
   {
    "path": "tools/map_stamp.py",
-   "bytes": 23163,
-   "sha256": "0caa9597745f791fd1ce225583186e2d0dc8570cc6dcaea9422317be6cce8f1e"
+   "bytes": 23743,
+   "sha256": "d04930649c1741b18d852cf2076a20a1403afb55f796f49a696a74eca2409a6b"
   },
   {
    "path": "tools/mutate.py",
@@ -1919,8 +1919,8 @@
   },
   {
    "path": "HANDOFF.md",
-   "bytes": 15881,
-   "sha256": "193fca2c5974dca21bc3df0bfdb35bfd2cf9abe23f61d250695277d4ba573555"
+   "bytes": 16409,
+   "sha256": "3c382903a8d3c2fefc00455dee8e8ca114180aee54727b446e679a8702cb4518"
   },
   {
    "path": "RITUAL.md",

@@ -23,6 +23,7 @@ import pathlib
 import queue
 import re
 import shutil
+import stat
 import subprocess
 import sys
 import tempfile
@@ -79,9 +80,19 @@ def tree_of(repo, ref="HEAD"):
     return {line.split("\t", 1)[1]: line.split()[2] for line in out.splitlines() if "\t" in line}
 
 
+def remove_scratch(folder):
+    """Windows marks git's own files read-only, so a plain delete leaves the folder and the next run dies on it."""
+    def writable_then_again(function, path, _error):
+        os.chmod(path, stat.S_IWRITE)
+        function(path)
+
+    if folder.exists():
+        shutil.rmtree(folder, onexc=writable_then_again)
+
+
 def extract(dest):
     """A fresh copy of main's files, with its own git so hooks that ask for the top folder find it."""
-    shutil.rmtree(dest, ignore_errors=True)
+    remove_scratch(dest)
     dest.mkdir(parents=True)
     tar = dest.parent / (dest.name + ".tar")
     rc, out = run(["git", "-C", str(CLONE), "archive", "-o", str(tar), "origin/main"], timeout=600)
@@ -271,6 +282,17 @@ def tests_for(tree):
     return found
 
 
+def named_tests(tree, stem, parent=""):
+    """Tests named for the part, however they load it (2026-12-24: one reached it through a script and was skipped,
+    so a part was stamped BLIND that its own test does catch)."""
+    if stem.startswith("__"):
+        return set()
+    found = (tree / "tests").rglob(f"test_{stem}*.py")
+    if parent not in ("", "core", "hooks", "cli"):  # a name like "store" is shared: the test must know the folder too
+        found = [f for f in found if parent in f.read_text(encoding="utf-8", errors="replace")]
+    return {f.relative_to(tree).as_posix() for f in found}
+
+
 def bites(limit=None, workers=4):
     listed = parts()
     loads, done = load("loads"), load("bites")
@@ -285,7 +307,8 @@ def bites(limit=None, workers=4):
 
     def one(name):
         dotted = "divineos." + name[:-3].replace("/", ".").removesuffix(".__init__")
-        files = sorted(importers.get(dotted, []), key=lambda f: (pathlib.Path(name).stem not in f, len(f)))[:6]
+        stem = pathlib.Path(name).stem
+        files = sorted(set(importers.get(dotted, [])) | named_tests(first, stem, pathlib.Path(name).parent.name), key=lambda f: (stem not in f, len(f)))[:6]
         if not files:
             return name, {"verdict": "NO TEST IMPORTS IT"}
         tree = free.get()
