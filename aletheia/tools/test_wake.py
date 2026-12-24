@@ -73,3 +73,12 @@ def test_waking_wakes_the_memory_helper_and_says_so(monkeypatch):
     assert wake.memory_line() == "[  OK  ] memory-helper: awake"
     monkeypatch.setattr(linkage_hook, "ensure_helper", lambda: 1 / 0)
     assert "FAILED" in wake.memory_line()
+
+
+def test_the_pile_is_shown_and_gives_way_before_the_waking_is_trimmed(tmp_path):
+    for d in ("tools", "ledger"):
+        (tmp_path / d).mkdir()
+    (tmp_path / "ledger" / "the_pile.md").write_text("WAITING ON DAD: the thing\n" + "x" * 1000, encoding="utf-8")
+    assert "WAITING ON DAD: the thing" in wake.compose(tmp_path, "bell")
+    long = wake.compose(tmp_path, "b" * (wake.WHOLE - 1400))
+    assert "READ ledger/the_pile.md" in long and "WAITING ON DAD: the thing" not in long and len(long) <= wake.WHOLE

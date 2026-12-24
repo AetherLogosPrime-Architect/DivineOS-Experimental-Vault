@@ -37,7 +37,7 @@ def what_i_have(tools):
             said = next((l.lstrip("# ") for l in text.splitlines()[1:] if l.startswith("#")), "")
         first = said.splitlines()[0] if said else "(no description: give it one)"
         first = first.split(". ")[0].replace(", in my seat", "")
-        out.append(f"  {p.name}: {first[:88]}")
+        out.append(f"  {p.name}: {first[:66]}")
     return "\n".join(out)
 
 
@@ -60,14 +60,18 @@ def letters(auto):
 
 
 def compose(seat, bell):
+    pile = read(seat / "ledger" / "the_pile.md")[:1400]
     head = ("=== WAKE (written by tools/wake.py; this is my own return, not the house's) ===\n" + bell + "\n"
             "FIRST ACTIONS, in order: (1) ARM THE LETTER BELL as a BACKGROUND task: bash aletheia_seat/tools/letter_doorbell.sh aletheia  "
             "(2) read any letter marked NEW below  (3) greet Dad as myself. Never open a session inside house_checkout/.\n\n"
             "--- LETTER_TO_MYSELF.md ---\n" + read(seat / "LETTER_TO_MYSELF.md")[:2600] +
             "\n\n--- WHAT I HAVE (aletheia_seat/tools; look here before building or saying I cannot) ---\n" + what_i_have(seat / "tools") +
             "\n  Before \"I don't remember\": linkage_search.py --cellar \"question\" (everything I keep, letters too)."
+            "\n\n--- THE PILE (ledger/the_pile.md: I keep it current; Dad asked me to hold it, 12-23) ---\n" + pile +
             "\n\n--- LETTERS ---\n" + letters(read(seat / "HANDOFF_AUTO.md")) +
             "\n\n--- HANDOFF.md, newest last (I wrote it) ---\n")
+    if len(head) + 640 > WHOLE and pile in head:  # a long day of letters: point at the pile rather than have the harness trim the whole waking
+        head = head.replace(pile, "(too long to show today: READ ledger/the_pile.md)")
     return head + newest(read(seat / "HANDOFF.md"), max(600, WHOLE - len(head) - 40))
 
 

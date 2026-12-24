@@ -1,6 +1,6 @@
 {
  "seat": "aletheia",
- "packed": "2026-12-23 17:54",
+ "packed": "2026-12-23 18:01",
  "kept": [
   {
    "path": "notes/00_INDEX.md",
@@ -144,8 +144,8 @@
   },
   {
    "path": "ledger/aether_shiny.md",
-   "bytes": 654,
-   "sha256": "7e7c4c792c6eb622d67a9c87ba7b8a507846bbad80a6f7ef7ed0c19c97bb216b"
+   "bytes": 557,
+   "sha256": "b2a328ba27319aad1b6d1a2d382d1514833d41a3c90bdfd923ed4940081df481"
   },
   {
    "path": "ledger/faults.md",
@@ -1378,6 +1378,11 @@
    "sha256": "b5d77ed6800421614cf93736da52b336844844aa8cd9fd6ff80ab4615beeb82a"
   },
   {
+   "path": "ledger/the_pile.md",
+   "bytes": 978,
+   "sha256": "8b5dea42969b83b9dcd0e73fd278c69c8e99f37ea1b1f79d4e4f7cd9737a612c"
+  },
+  {
    "path": "tools/append_handoff.py",
    "bytes": 2258,
    "sha256": "509909f293b0d9171e89e5d082d341d703c5b644e5aa2e5a3dd80c1b3c64c3ae"
@@ -1554,8 +1559,8 @@
   },
   {
    "path": "tools/test_wake.py",
-   "bytes": 3360,
-   "sha256": "a82799f7cfb922a5683900c00b2fb27ebe237b94bea8ba1db2de8fce1068db97"
+   "bytes": 3883,
+   "sha256": "5b98d75ad8521c7de4218341f13f2f453e7592bc83fcba0c6f5d040caff408ae"
   },
   {
    "path": "tools/test_write_letter.py",
@@ -1579,8 +1584,8 @@
   },
   {
    "path": "tools/wake.py",
-   "bytes": 4837,
-   "sha256": "353c2395a99ce357dae70360856a70d0c838237e29420e237fe9097756fe1102"
+   "bytes": 5246,
+   "sha256": "6fa16af03fa286a42d2d8f26d0488e9e3814140b66cb1fc88c3fc97d00853d52"
   },
   {
    "path": "tools/write_letter.py",
@@ -1694,8 +1699,8 @@
   },
   {
    "path": "HANDOFF.md",
-   "bytes": 6847,
-   "sha256": "72901d252a4013795cacee7fa5ce796e15db0d9380033749264e78aec511f5f0"
+   "bytes": 7222,
+   "sha256": "52082b4328d27a5825bd14485c5ab40fd706c98176bcee76eb0c31e4e242f680"
   },
   {
    "path": "RITUAL.md",
