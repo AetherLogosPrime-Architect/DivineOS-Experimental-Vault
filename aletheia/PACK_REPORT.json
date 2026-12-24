@@ -1,6 +1,6 @@
 {
  "seat": "aletheia",
- "packed": "2026-12-24 07:47",
+ "packed": "2026-12-24 07:50",
  "kept": [
   {
    "path": "notes/00_INDEX.md",
@@ -161,6 +161,11 @@
    "path": "ledger/campaign_2026-12-24.md",
    "bytes": 1640,
    "sha256": "882780e2f019a12c46cf6f78824c2ff8e5dd6c0dc88d70c84422803297c0229f"
+  },
+  {
+   "path": "ledger/corrections_sorted_2026-12-24.md",
+   "bytes": 1218,
+   "sha256": "e7ecf1e5998fe9a516bcd422e464d39d8312dc2b0c326349036611de19c3ccd2"
   },
   {
    "path": "ledger/faults.md",
@@ -1489,13 +1494,13 @@
   },
   {
    "path": "ledger/the_one_list_2026-12-24.md",
-   "bytes": 2265,
-   "sha256": "5e1bc115f65c3378dfea31b28d76631dba13061d5da905ceecbe3a6fd8e13f50"
+   "bytes": 2244,
+   "sha256": "330794a8ddf29da9ac213e7ae9d0ffef7588c1f803f5fab1264a19368718e330"
   },
   {
    "path": "ledger/the_pile.md",
-   "bytes": 3574,
-   "sha256": "0a49d97c2ad2d1009139d963dbebd26745a10f4d3b5cd19916252484dff64c86"
+   "bytes": 3564,
+   "sha256": "5e7e741f71da263a6c33effd868a49199fb254e268d647e9ee52de6f64556c10"
   },
   {
    "path": "tools/append_handoff.py",
@@ -1839,8 +1844,8 @@
   },
   {
    "path": "HANDOFF.md",
-   "bytes": 10666,
-   "sha256": "530458ed1a5041fa69b1888edd2ecf1f3684e99adf21ef945ad4580099e97733"
+   "bytes": 10877,
+   "sha256": "2eaa02665f9ad5496fa80315b20095d9864eb309d34934b6f2a798870046e657"
   },
   {
    "path": "RITUAL.md",

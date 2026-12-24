@@ -57,3 +57,5 @@ Older handovers, whole: `ledger/handoff_archive/HANDOFF_through_2026-12-23.md`.
 - **2026-12-24 07:40 PT:** Proved: corrections never marked via the doorbell; sent Aether, second in queue. 892 full run still going.
 - **2026-12-24 07:40 PT:** Read myself: register-awareness has SELF='aria' hardcoded (confirmed).
 - **2026-12-24 07:42 PT:** 941 942 have yes+confirm+Aria's read: ready to land. No more SendMessage into sibling windows. Aria: 931, then the tool-shut hold. 892 full run still going.
+- **2026-12-24 07:47 PT:** 892 CONFIRMS; one list now 18 waiting on his yes. 941 942 ready to land.
+- **2026-12-24 07:50 PT:** Sorted the ~3k corrections into families (ledger/corrections_sorted_2026-12-24.md).

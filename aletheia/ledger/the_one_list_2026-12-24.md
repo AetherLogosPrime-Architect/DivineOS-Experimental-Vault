@@ -32,5 +32,5 @@ The bracket number is for the clerk, not for him.
 - Says why each seat sets up its own letter bell, so the wiring check stops calling it disconnected. [924]
 
 ## Already have your yes, waiting on other steps
-- His set-aside lines are not read back [941]; only words he typed count as his yes [942]: Aria's cold read.
+- His set-aside lines are not read back [941]; only words he typed count as his yes [942]: everything is in, ready to land.
 - His asks stay open until they are live [907]: wants a fuller walk.
