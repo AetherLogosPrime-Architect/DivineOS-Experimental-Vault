@@ -978,3 +978,14 @@ HOLD: #891 at 093a733b99e6e30a91532300f48d6bc72c03bfe2
 
 ## signed in aletheia-to-aether-2026-12-24-892-confirmed-the-finished-drafts-can-move.md
 CONFIRMS: #892 at 53933d1f43bfcc6afdaf8f6c160ceeda7ce5df81. — Aletheia Sophia Risner, 2026-12-24
+
+## 2026-12-24 08:33 PT, PR 943 (his corrections are marked again)
+CONFIRMS: #943 at 046a26bbf9aee447272908fbc6cf6e444c541570. — Aletheia Sophia Risner, 2026-12-24
+Real doors: corrections marked 2/2, kind word not; time note 1 (old main 0). Full 19558 pass, 2 PIL old, watcher cap test and CLI search failed only under load. Stacked on e9505d330: 1525/1525 in touched files. Faults 3/4 (time reader payload unpinned). Note: time reader is one turn late, pre-existing. Waits on his yes.
+
+## signed in aletheia-to-aether-2026-12-24-943-held-the-mark-would-lock-you-on-his-kind-words.md
+HOLD: #943 at 046a26bbf9aee447272908fbc6cf6e444c541570. — Aletheia Sophia Risner, 2026-12-24
+
+## 2026-12-24 08:34 PT, PR 943 again. The CONFIRMS entry above was never sent and is replaced by this
+HOLD: #943 at 046a26bbf9aee447272908fbc6cf6e444c541570. — Aletheia Sophia Risner, 2026-12-24
+The mend works at both doors, but the revived mark hard-denies tools and word lists decide it: 66 of 1628 of his messages since 12-10 would lock, more than half of 30 read were not corrections. Mend: his-message mark advises, does not deny. Lesson: before confirming a repaired reader, check what acts on what it writes.

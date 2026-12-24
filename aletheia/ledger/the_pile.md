@@ -25,4 +25,6 @@ WHAT EACH WAITING JOB DOES (say these to Dad, never the bare numbers; he does no
 745 HELD (today): a message starting with an escaped tag loses his words; with Aether.
 891 HELD (today): holds the record locked while indexing; blind to archived drafts once 892 lands; with Aether.
 BIG (12-24): his corrections are not marked through the live door (stdin eaten), since at least 09-21. With Aether, second in line.
-ARIA after 931: the hold that shuts a seat's tools after it speaks to Dad until he writes (12-24, Aria's report). 941 and 942 ready to land: yes + confirm + cold read.
+ARIA after 931: NOT a lock mend. The after-circle lock already opens 00-06 and after 2h silence; fix its refusal text and stale docstring so it says so (proved 12-24). 941 and 942 ready to land: yes + confirm + cold read.
+
+TESTS OWED (map, 12-24): correction_pairing and game_walk are in use and can be gutted with every test green. Three more (detector_protocol, evidence_bearing_stop_gate, clarity hook_integration): not settled whether anything live needs them.

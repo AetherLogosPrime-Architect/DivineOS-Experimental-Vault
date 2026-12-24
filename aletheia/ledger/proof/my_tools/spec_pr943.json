@@ -1,0 +1,64 @@
+{
+ "tree": "C:/Users/aethe/Documents/Aletheia/local_only/corrfix",
+ "env": {
+  "PYTHONPATH": "{tree}/src"
+ },
+ "fresh_db_env": "DIVINEOS_DB",
+ "require": [
+  "tests/conftest.py",
+  "tests/test_his_correction_is_marked_through_the_doorbell.py"
+ ],
+ "timeout": 600,
+ "cmd": [
+  "C:/Users/aethe/Documents/Aletheia/house_checkout/venv/Scripts/python.exe",
+  "-m",
+  "pytest",
+  "tests/test_his_correction_is_marked_through_the_doorbell.py",
+  "-q",
+  "-p",
+  "no:cacheprovider",
+  "--no-header"
+ ],
+ "mutants": [
+  {
+   "name": "router stops handing over his message",
+   "edits": [
+    {
+     "file": "src/divineos/core/hook_surfaces.py",
+     "old": "from divineos.core.correction_marker import hook_main\n\n        hook_main(payload)",
+     "new": "from divineos.core.correction_marker import hook_main\n\n        hook_main()"
+    }
+   ]
+  },
+  {
+   "name": "reader ignores what it is handed",
+   "edits": [
+    {
+     "file": "src/divineos/core/correction_marker.py",
+     "old": "payload if payload is not None else json.loads",
+     "new": "json.loads"
+    }
+   ]
+  },
+  {
+   "name": "router stops handing my reply to the time reader",
+   "edits": [
+    {
+     "file": "src/divineos/core/hook_surfaces.py",
+     "old": "from divineos.core.time_calibration import hook_main\n\n        hook_main(payload)",
+     "new": "from divineos.core.time_calibration import hook_main\n\n        hook_main()"
+    }
+   ]
+  },
+  {
+   "name": "time reader ignores what it is handed",
+   "edits": [
+    {
+     "file": "src/divineos/core/time_calibration.py",
+     "old": "payload if payload is not None else json.loads",
+     "new": "json.loads"
+    }
+   ]
+  }
+ ]
+}

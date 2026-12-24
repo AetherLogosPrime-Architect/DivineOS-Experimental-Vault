@@ -59,3 +59,8 @@ Older handovers, whole: `ledger/handoff_archive/HANDOFF_through_2026-12-23.md`.
 - **2026-12-24 07:42 PT:** 941 942 have yes+confirm+Aria's read: ready to land. No more SendMessage into sibling windows. Aria: 931, then the tool-shut hold. 892 full run still going.
 - **2026-12-24 07:47 PT:** 892 CONFIRMS; one list now 18 waiting on his yes. 941 942 ready to land.
 - **2026-12-24 07:50 PT:** Sorted the ~3k corrections into families (ledger/corrections_sorted_2026-12-24.md).
+- **2026-12-24 08:12 PT:** Proved the after-circle lock was open at night; its sign says otherwise. Told both. 943 (corrections mend) full run going.
+- **2026-12-24 08:32 PT:** 943 CONFIRMS at 046a26bbf sent; on the one list. Waiting for floor fix head and 931 mend.
+- **2026-12-24 08:34 PT:** 943 HELD (supersedes the confirm never sent): revived mark would deny tools on 66 of 1628 of his messages. Sent Aether the mend.
+- **2026-12-24 08:57 PT:** Early reads of saved, unsent mends: 745 0bd18bead and 777 0399af531 pass my cases. Floor fix 129e25171 still needs a number on short yeses; told Aether.
+- **2026-12-24 08:58 PT:** Map short list: sent register-awareness to Aria; post-merge amend and _lib.sh log name to Aether. Correction: of the five parts tests cannot see gutted, correction_pairing and game_walk ARE in use; the other three I have not settled.
