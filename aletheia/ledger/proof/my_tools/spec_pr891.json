@@ -1,0 +1,88 @@
+{
+ "tree": "C:/Users/aethe/Documents/Aletheia/local_only/c891",
+ "env": {
+  "PYTHONPATH": "{tree}/src",
+  "HF_HOME": "C:/Users/aethe/.cache/huggingface",
+  "HF_HUB_OFFLINE": "1"
+ },
+ "fresh_db_env": "DIVINEOS_DB",
+ "require": [
+  "tests/conftest.py",
+  "tests/test_reach_reads_the_draft_pile.py",
+  "tests/test_reach_check.py"
+ ],
+ "timeout": 600,
+ "cmd": [
+  "C:/Users/aethe/Documents/Aletheia/house_checkout/venv/Scripts/python.exe",
+  "-m",
+  "pytest",
+  "tests/test_reach_reads_the_draft_pile.py",
+  "tests/test_reach_check.py",
+  "-q",
+  "-p",
+  "no:cacheprovider",
+  "--no-header"
+ ],
+ "mutants": [
+  {
+   "name": "finished drafts are not looked at",
+   "edits": [
+    {
+     "file": "src/divineos/core/reach_check.py",
+     "old": "(*pile.glob(\"*.md\"), *pile.glob(\"archive/*.md\"))",
+     "new": "(*pile.glob(\"*.md\"),)"
+    }
+   ]
+  },
+  {
+   "name": "could-not-look is never said",
+   "edits": [
+    {
+     "file": "src/divineos/core/reach_check.py",
+     "old": "if failed or (not hits and semantic_search.embed(symptom) is None):",
+     "new": "if False:"
+    }
+   ]
+  },
+  {
+   "name": "half-encoded corpus passes as searched",
+   "edits": [
+    {
+     "file": "src/divineos/core/reach_check.py",
+     "old": "if failed or (not hits",
+     "new": "if (not hits"
+    }
+   ]
+  },
+  {
+   "name": "warning dropped when nothing ranked",
+   "edits": [
+    {
+     "file": "src/divineos/core/reach_check.py",
+     "old": "return unread\n",
+     "new": "return []\n"
+    }
+   ]
+  },
+  {
+   "name": "main's archive not read",
+   "edits": [
+    {
+     "file": "src/divineos/core/reach_check.py",
+     "old": "[\"ls-tree\", \"-r\", \"--name-only\"",
+     "new": "[\"ls-tree\", \"--name-only\""
+    }
+   ]
+  },
+  {
+   "name": "finished not labelled",
+   "edits": [
+    {
+     "file": "src/divineos/core/reach_check.py",
+     "old": "+ (\" [finished]\" if finished else \"\"),",
+     "new": ","
+    }
+   ]
+  }
+ ]
+}

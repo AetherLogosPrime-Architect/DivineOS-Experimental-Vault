@@ -134,9 +134,18 @@ def extract_whole(repo, commit: str, dest: pathlib.Path) -> None:
             raise RuntimeError(f"git {args[0]} failed in the extracted tree: {made.stderr[:200]}")
 
 
+def file_args(files: list[str], where: pathlib.Path) -> list[str]:
+    """The test files as pytest arguments, through an @file when they would not fit on a Windows command line."""
+    if sum(len(f) + 1 for f in files) < 20000:
+        return list(files)
+    listing = where / f"pytest_files_{os.getpid()}.txt"
+    listing.write_text("\n".join(files), encoding="utf-8", newline="\n")
+    return [f"@{listing}"]
+
+
 def run_tests(tree: pathlib.Path, files: list[str], python: str, jobs: int, timeout: int = 1800) -> tuple[Counts, set[str], str]:
     env = dict(os.environ, PYTHONPATH=os.pathsep.join([str(tree / "src"), str(tree / "scripts")]), PYTHONDONTWRITEBYTECODE="1")
-    cmd = [python, "-m", "pytest", *files, "-q", "-p", "no:cacheprovider", "--no-header", "-rfE"]
+    cmd = [python, "-m", "pytest", *file_args(files, tree.parent), "-q", "-p", "no:cacheprovider", "--no-header", "-rfE"]
     if jobs > 1:
         cmd += ["-n", str(jobs)]
     done = subprocess.run(cmd, cwd=str(tree), env=env, capture_output=True, text=True, timeout=timeout)

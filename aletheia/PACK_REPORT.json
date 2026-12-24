@@ -1,6 +1,6 @@
 {
  "seat": "aletheia",
- "packed": "2026-12-24 10:33",
+ "packed": "2026-12-24 12:46",
  "kept": [
   {
    "path": "notes/00_INDEX.md",
@@ -428,6 +428,11 @@
    "sha256": "a53ae05859aca4f433bac73203d92fb6d1da679cf34114ed4e3e20d9ca48daa5"
   },
   {
+   "path": "ledger/proof/my_tools/spec_pr891.json",
+   "bytes": 2003,
+   "sha256": "622adc0cf766b4c60c01842bba7e03fc03651198390a2a41198cabe781cb1887"
+  },
+  {
    "path": "ledger/proof/my_tools/spec_pr899.json",
    "bytes": 2777,
    "sha256": "38ba1eef287ae415f2f3c6af9d73a26376d7391a7aee62123036e883d548a16a"
@@ -511,6 +516,21 @@
    "path": "ledger/proof/my_tools/spec_pr943.json",
    "bytes": 1712,
    "sha256": "1abbb8e168e289087927efac6f561b9de8474e5f94148d2aa49120fb2c26f803"
+  },
+  {
+   "path": "ledger/proof/my_tools/spec_pr943c.json",
+   "bytes": 3175,
+   "sha256": "ef51f720006409256a3edfb391582f2aa9c94eb9ae1843feb8750424dcf80db8"
+  },
+  {
+   "path": "ledger/proof/my_tools/spec_pr943d.json",
+   "bytes": 1009,
+   "sha256": "6508d85ef423a81d05d7b6044eb053751b57a25064d4edbdc5dd6361d6c7b32f"
+  },
+  {
+   "path": "ledger/proof/my_tools/spec_pr944.json",
+   "bytes": 2310,
+   "sha256": "9917776baa460a4f42d51bbd105f956c28e47daf3f506b187452bbf68b2f5c01"
   },
   {
    "path": "ledger/proof/my_tools/spec_say_numbers.json",
@@ -926,6 +946,16 @@
    "path": "ledger/receipts/PR-943-33912558b.md",
    "bytes": 13294,
    "sha256": "a6365e014997b9c7b069ef3c019c9547dc483cc20b9b7820f40cf1b2b3f66e95"
+  },
+  {
+   "path": "ledger/receipts/PR-943-d6ad929cb.md",
+   "bytes": 9231,
+   "sha256": "7d033feb49a60ed91d0f2c67a5c89405f7abf394af7e186008b440f51d772cd5"
+  },
+  {
+   "path": "ledger/receipts/PR-944-2b209ffab.md",
+   "bytes": 8242,
+   "sha256": "b50efbe084aec29b282347e13928e399642abe0a79d96856fbc66da771e84b43"
   },
   {
    "path": "ledger/receipts/TRIAGE-2026-12-20.md",
@@ -1504,23 +1534,23 @@
   },
   {
    "path": "ledger/review_log.md",
-   "bytes": 240112,
-   "sha256": "fd77943fa380e7c131330b02030c8f314d6aad4f78b3397a0856b5e2955e03b9"
+   "bytes": 242883,
+   "sha256": "b2e4906e424438d8fae1a0e6c6b6cffa47ae1cb41f5214d28b3e6c07fc2d2934"
   },
   {
    "path": "ledger/the_one_list_2026-12-24.md",
-   "bytes": 2245,
-   "sha256": "8b103fbc9dfade1315cf8459df46deb71f9fd5cddba4aed893dd2e840b9b97a2"
+   "bytes": 2591,
+   "sha256": "20bc6302c86a6d4d9635bc6ef9b628b60459419c4ec4d0fa4207eb42c4153415"
   },
   {
    "path": "ledger/the_pile.md",
-   "bytes": 4602,
-   "sha256": "3e9f29de2f906b2005a82f28ca201ab6954f19d846677b3465a6b969dc9b9d53"
+   "bytes": 4916,
+   "sha256": "1fcaabffd3f0ea47e6a89ab6c75deb02cee230fda776f5a19ef6a3ca6dab6e2c"
   },
   {
    "path": "ledger/word_locks_2026-12-24.md",
-   "bytes": 1066,
-   "sha256": "b82e71c00bb6f3390bad5a9739dfd7975a7900e41a686025536b94e604169634"
+   "bytes": 1650,
+   "sha256": "a06600c2dcc54c819c2b821bf39c90ebe72ca56293f3557ef312ae4cc0a4bd01"
   },
   {
    "path": "tools/append_handoff.py",
@@ -1624,8 +1654,8 @@
   },
   {
    "path": "tools/stack_test.py",
-   "bytes": 9785,
-   "sha256": "ecd594414f7193e50d9237e00e18da501079b89ea2f92748e806accde1ebbb52"
+   "bytes": 10222,
+   "sha256": "926ccaccfe8f28a610c6ee9afb5114c272e3bf9ce72d89d56678bfc27bf46cf0"
   },
   {
    "path": "tools/test_append_handoff.py",
@@ -1709,8 +1739,8 @@
   },
   {
    "path": "tools/test_stack_test_tree.py",
-   "bytes": 752,
-   "sha256": "1d13307adf5ad9397f74e4c6ec16f97ce024e6873bf67ee28d84532f74182a41"
+   "bytes": 1259,
+   "sha256": "df56a0938bd37a931b3f2034aa694b0ff697d6ca339eed80500acfa0f547064f"
   },
   {
    "path": "tools/test_vault_save.py",
@@ -1864,8 +1894,8 @@
   },
   {
    "path": "HANDOFF.md",
-   "bytes": 12659,
-   "sha256": "d3bc5492016e71ff08e0d575307b8b79a2720d0338756a1c03a396774efaee99"
+   "bytes": 13996,
+   "sha256": "7a477c92a8a9f6d0cf3827efca84e0c419a4894c9b219bbe0d150ecaefc2e818"
   },
   {
    "path": "RITUAL.md",

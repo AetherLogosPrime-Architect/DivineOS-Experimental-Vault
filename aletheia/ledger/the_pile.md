@@ -34,3 +34,7 @@ STOPPED, HIS TO ORDER (12-24 09:20): a safety check stopped Aria on the six path
 HIS REST (12-24 10:30): "stepping away" is heard only by the window he says it in (per-seat away file). Aether was locked while he was away. Asked Aether: make either window count, right after 943.
 
 WORDS DECIDING (12-24): about twenty places on main refuse on a word list alone (ledger/word_locks_2026-12-24.md). Third in Aether's line, after 943 and his stepping away.
+
+HIS KEEP GOING IS EATEN (12-24 12:30): typed mid-work, the two doors turn it into a stop (Aria, 11:31/11:35). Sent Aether: after the away mend, ahead of word lists.
+
+DELETE GUARD (12-24 12:37, mine): rm -rf build/../src passes on main; a throwaway name anywhere excuses the path. Sent Aether, own mend after 777.

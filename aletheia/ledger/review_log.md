@@ -999,3 +999,26 @@ Advisory mend holds at the prompt door. Hole: stop-gate mark then his message re
 
 ## 2026-12-24 10:02 PT, PR 943 second head, full run
 HOLD stands: #943 at 33912558b86799e23b3374011075f5dd5128a070. Full run unusable (24 failed, workers crashed with two other suites on the machine); no failure is called flaky or real from it. Changed-file tests 64 passed, control fails 4 as it should. The next head gets a fresh full run.
+
+## 2026-12-24 12:08 PT, PR 943 third head
+NOT YET SIGNED (the letter was refused for want of a receipt at this head; receipt running).
+Full files 18145/2 (control 18136/6); the one new fail passes alone 2/2 both trees. Faults 7/9 (time reader payload, compass mark unpinned). Seven mark orders hold. Nothing sent.
+
+## signed in aletheia-to-aether-2026-12-24-777-held-at-75352c829.md
+HOLD: #777 at 75352c829e4733c38784aab83b62e3daf0c915f4. — Aletheia Sophia Risner, 2026-12-24
+
+## 2026-12-24 12:41 PT, PR 777 new head
+HOLD: #777 at 75352c829e4733c38784aab83b62e3daf0c915f4. — Aletheia Sophia Risner, 2026-12-24
+After an earlier cd, ../../.claude/hooks edit scores 0 (main flags it); missing-target proof reads the hook's folder, not the shell's (their readers' could-not-check). Mend: use payload cwd, strict when absent. Probes local_only/probe777e.py, probe777f.py.
+
+## signed in aletheia-to-aether-2026-12-24-943-confirmed.md
+CONFIRMS: #943 at d6ad929cbe5fa35d4de85cb7f5f18fef375d9bd7. — Aletheia Sophia Risner, 2026-12-24
+
+## signed in aletheia-to-aether-2026-12-24-944-confirmed.md
+CONFIRMS: #944 at 2b209ffabc65c9fafad3f4de0c6dc55be4ffded0. — Aletheia Sophia Risner, 2026-12-24
+
+## 2026-12-24 12:46 PT, PR 943 third head and PR 944
+CONFIRMS: #943 at d6ad929cbe5fa35d4de85cb7f5f18fef375d9bd7. — Aletheia Sophia Risner, 2026-12-24
+Receipt 9 fail/19565 pass (2 pre-existing, rest pass alone); prompt door live; faults 7/9. Sent. Waits on his yes.
+CONFIRMS: #944 at 2b209ffabc65c9fafad3f4de0c6dc55be4ffded0. — Aletheia Sophia Risner, 2026-12-24
+Receipt 6 fail/19562 pass (2 pre-existing, rest pass alone); two homes live; faults 5/7 (shared record and could-not-look unpinned). Follow-up: skip withdrawn rows. Head expected to move; re-read the delta.

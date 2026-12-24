@@ -1,0 +1,118 @@
+{
+ "tree": "C:/Users/aethe/Documents/Aletheia/local_only/e943",
+ "env": {
+  "PYTHONPATH": "{tree}/src"
+ },
+ "fresh_db_env": "DIVINEOS_DB",
+ "require": [
+  "tests/conftest.py",
+  "tests/test_his_correction_is_marked_through_the_doorbell.py",
+  "tests/test_correction_marker.py",
+  "tests/test_enforcement_chain_e2e.py"
+ ],
+ "timeout": 600,
+ "cmd": [
+  "C:/Users/aethe/Documents/Aletheia/house_checkout/venv/Scripts/python.exe",
+  "-m",
+  "pytest",
+  "tests/test_his_correction_is_marked_through_the_doorbell.py",
+  "tests/test_correction_marker.py",
+  "tests/test_enforcement_chain_e2e.py",
+  "-q",
+  "-p",
+  "no:cacheprovider",
+  "--no-header"
+ ],
+ "mutants": [
+  {
+   "name": "router stops handing over his message",
+   "edits": [
+    {
+     "file": "src/divineos/core/hook_surfaces.py",
+     "old": "from divineos.core.correction_marker import hook_main\n\n        hook_main(payload)",
+     "new": "from divineos.core.correction_marker import hook_main\n\n        hook_main()"
+    }
+   ]
+  },
+  {
+   "name": "reader ignores what it is handed",
+   "edits": [
+    {
+     "file": "src/divineos/core/correction_marker.py",
+     "old": "payload if payload is not None else json.loads",
+     "new": "json.loads"
+    }
+   ]
+  },
+  {
+   "name": "router stops handing my reply to the time reader",
+   "edits": [
+    {
+     "file": "src/divineos/core/hook_surfaces.py",
+     "old": "from divineos.core.time_calibration import hook_main\n\n        hook_main(payload)",
+     "new": "from divineos.core.time_calibration import hook_main\n\n        hook_main()"
+    }
+   ]
+  },
+  {
+   "name": "time reader ignores what it is handed",
+   "edits": [
+    {
+     "file": "src/divineos/core/time_calibration.py",
+     "old": "payload if payload is not None else json.loads",
+     "new": "json.loads"
+    }
+   ]
+  },
+  {
+   "name": "his mark blocks again",
+   "edits": [
+    {
+     "file": "src/divineos/core/correction_marker.py",
+     "old": "return marker.get(\"source\") != SOURCE_HIS_MESSAGE or bool(marker.get(\"also_fired\"))",
+     "new": "return True"
+    }
+   ]
+  },
+  {
+   "name": "a live stop mark is dropped under his",
+   "edits": [
+    {
+     "file": "src/divineos/core/correction_marker.py",
+     "old": "if live.get(\"source\") != SOURCE_HIS_MESSAGE:\n                kept.append",
+     "new": "if False:\n                kept.append"
+    }
+   ]
+  },
+  {
+   "name": "gate ignores who made the mark",
+   "edits": [
+    {
+     "file": "src/divineos/hooks/pre_tool_use_gate.py",
+     "old": "if holds_the_door(marker):",
+     "new": "if True:"
+    }
+   ]
+  },
+  {
+   "name": "his line is not shown to us",
+   "edits": [
+    {
+     "file": "src/divineos/core/hook_surfaces.py",
+     "old": "if after.get(\"source\") == SOURCE_HIS_MESSAGE and after.get(\"ts\") != before:",
+     "new": "if False:"
+    }
+   ]
+  },
+  {
+   "name": "word list files against him again",
+   "edits": [
+    {
+     "file": "src/divineos/core/correction_marker.py",
+     "old": "if source == SOURCE_HIS_MESSAGE:\n        return",
+     "new": "if False:\n        return"
+    }
+   ]
+  }
+ ]
+}

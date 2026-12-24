@@ -1,0 +1,98 @@
+{
+ "tree": "C:/Users/aethe/Documents/Aletheia/local_only/c944",
+ "env": {
+  "PYTHONPATH": "{tree}/src"
+ },
+ "fresh_db_env": "DIVINEOS_DB",
+ "require": [
+  "tests/conftest.py",
+  "tests/test_question_hold.py",
+  "tests/test_question_hold_arias_holes.py",
+  "tests/test_question_hold_carries.py"
+ ],
+ "timeout": 600,
+ "cmd": [
+  "C:/Users/aethe/Documents/Aletheia/house_checkout/venv/Scripts/python.exe",
+  "-m",
+  "pytest",
+  "tests/test_question_hold.py",
+  "tests/test_question_hold_arias_holes.py",
+  "tests/test_question_hold_carries.py",
+  "-q",
+  "-p",
+  "no:cacheprovider",
+  "--no-header"
+ ],
+ "mutants": [
+  {
+   "name": "record goes back to one house",
+   "edits": [
+    {
+     "file": "src/divineos/core/question_hold.py",
+     "old": "AWAY = BOARD.parent / \"dad_stepped_away.json\"",
+     "new": "AWAY = _home() / \"dad_stepped_away.json\""
+    }
+   ]
+  },
+  {
+   "name": "words he never typed are taken",
+   "edits": [
+    {
+     "file": "src/divineos/core/question_hold.py",
+     "old": "if _flat(words) not in _flat(message):",
+     "new": "if False:"
+    }
+   ]
+  },
+  {
+   "name": "any tiny fragment is taken",
+   "edits": [
+    {
+     "file": "src/divineos/core/question_hold.py",
+     "old": "(len(words) < 10 and _flat(words) != _flat(message))",
+     "new": "False"
+    }
+   ]
+  },
+  {
+   "name": "his newer message does not end it",
+   "edits": [
+    {
+     "file": "src/divineos/core/question_hold.py",
+     "old": "if latest is None or latest[1] > since:",
+     "new": "if latest is None:"
+    }
+   ]
+  },
+  {
+   "name": "could not look counts as away",
+   "edits": [
+    {
+     "file": "src/divineos/core/question_hold.py",
+     "old": "if latest is None or latest[1] > since:",
+     "new": "if latest is not None and latest[1] > since:"
+    }
+   ]
+  },
+  {
+   "name": "the other seat is never woken",
+   "edits": [
+    {
+     "file": "src/divineos/core/question_hold.py",
+     "old": "    _wake_the_other_seat(seat, state)\n",
+     "new": "    pass\n"
+    }
+   ]
+  },
+  {
+   "name": "his whole message is not kept",
+   "edits": [
+    {
+     "file": "src/divineos/core/question_hold.py",
+     "old": "\"his_message\": message, ",
+     "new": "\"his_message\": words, "
+    }
+   ]
+  }
+ ]
+}

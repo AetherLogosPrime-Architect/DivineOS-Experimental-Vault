@@ -70,3 +70,11 @@ Older handovers, whole: `ledger/handoff_archive/HANDOFF_through_2026-12-23.md`.
 - **2026-12-24 10:02 PT:** receipt.py: re-run falls back file by file, unlinks stale result, full run uses 8 workers (21 tests pass). 943 33912558b still HELD; awaiting new head.
 - **2026-12-24 10:27 PT:** Found why all stopped: away is per seat; Aether locked till ~10:56 by silence. Sent Aether; bell wake queued for 10:57.
 - **2026-12-24 10:33 PT:** Word-lock survey done (ledger/word_locks_2026-12-24.md), 3 proved at the stop door; sent Aether, third in line.
+- **2026-12-24 10:46 PT:** Volley reached Aether; 943 mended at d6ad929cb (unsent), 777 turned back by house tests. Five-phrase away command goes into the away mend.
+- **2026-12-24 11:10 PT:** Read Aether's words-to-meaning plan (copy local_only/words_plan.md); agreed none refuse blind; pushed fact check and loud could-not-look. Away mend written, untested.
+- **2026-12-24 11:18 PT:** Machine found idle late morning: both seats held, no away record. Told Dad the phrase 'you two volley' in each window registers. Upload order given: 943, away mend, rest.
+- **2026-12-24 11:37 PT:** Word locks: six now proved by me at the real hooks; verify-claim unproven. 943 uploading; full comparison bat0f8tmj running.
+- **2026-12-24 12:08 PT:** 943 d6ad929cb NOT yet signed: letter refused without a receipt (earlier line said sent; wrong). Receipts 943 then 944 running.
+- **2026-12-24 12:36 PT:** Early looks sent: 891 72ef5c0cf behaves (2 tests missing); 777 75352c829 ok, older .. hole in delete guard. Receipts 943/944 still running.
+- **2026-12-24 12:41 PT:** 777 75352c829 HELD: relative paths read away from where the shell stands. 745 uploading; 943/944 receipts running.
+- **2026-12-24 12:46 PT:** 943 d6ad929cb and 944 2b209ffab CONFIRMS sent, on the one list. 944 head will move (house-wrote-it line): read delta. Next: 745 when up.

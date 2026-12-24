@@ -1,0 +1,38 @@
+{
+ "tree": "C:/Users/aethe/Documents/Aletheia/local_only/e943",
+ "env": {
+  "PYTHONPATH": "{tree}/src"
+ },
+ "fresh_db_env": "DIVINEOS_DB",
+ "require": [
+  "tests/conftest.py",
+  "tests/test_his_correction_is_marked_through_the_doorbell.py",
+  "tests/test_correction_marker.py",
+  "tests/test_enforcement_chain_e2e.py"
+ ],
+ "timeout": 600,
+ "cmd": [
+  "C:/Users/aethe/Documents/Aletheia/house_checkout/venv/Scripts/python.exe",
+  "-m",
+  "pytest",
+  "tests/test_his_correction_is_marked_through_the_doorbell.py",
+  "tests/test_correction_marker.py",
+  "tests/test_enforcement_chain_e2e.py",
+  "-q",
+  "-p",
+  "no:cacheprovider",
+  "--no-header"
+ ],
+ "mutants": [
+  {
+   "name": "router stops handing over his message",
+   "edits": [
+    {
+     "file": "src/divineos/core/hook_surfaces.py",
+     "old": "before = (read_marker() or {}).get(\"ts\")\n        hook_main(payload)",
+     "new": "before = (read_marker() or {}).get(\"ts\")\n        hook_main()"
+    }
+   ]
+  }
+ ]
+}

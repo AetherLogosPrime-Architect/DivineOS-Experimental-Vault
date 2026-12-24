@@ -1,5 +1,9 @@
 # Waiting on one yes (made 2026-12-24; say these to Dad, never the bare numbers)
 
+- Notice your corrections again and put them in front of them, without locking anything, and record my time guesses. (943) Confirmed 12-24, waiting on your yes.
+- Say "stepping away" or "volley" once, in your own words, in either window, and both of them hear it and carry on. (944) Confirmed 12-24, one small note being added before your yes.
+
+
 
 Signed by me at the current head, merge onto main, tested stacked together (see local_only/stack_1224b.txt).
 The bracket number is for the clerk, not for him.
