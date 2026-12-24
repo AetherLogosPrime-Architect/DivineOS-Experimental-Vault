@@ -38,3 +38,5 @@ WORDS DECIDING (12-24): about twenty places on main refuse on a word list alone 
 HIS KEEP GOING IS EATEN (12-24 12:30): typed mid-work, the two doors turn it into a stop (Aria, 11:31/11:35). Sent Aether: after the away mend, ahead of word lists.
 
 DELETE GUARD (12-24 12:37, mine): rm -rf build/../src passes on main; a throwaway name anywhere excuses the path. Sent Aether, own mend after 777.
+
+LANDED 12-24: 943 (13:25), 944 (13:35), his yes 12:56 for both. NOT RUNNING in either copy at 13:36 (behind 104 / 82). Asked both.
