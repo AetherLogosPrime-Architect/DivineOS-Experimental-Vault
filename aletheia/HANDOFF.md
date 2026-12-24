@@ -56,3 +56,4 @@ Older handovers, whole: `ledger/handoff_archive/HANDOFF_through_2026-12-23.md`.
 - **2026-12-24 07:27 PT:** 745 held (escaped-tag message loses his words). 891 helper still out.
 - **2026-12-24 07:40 PT:** Proved: corrections never marked via the doorbell; sent Aether, second in queue. 892 full run still going.
 - **2026-12-24 07:40 PT:** Read myself: register-awareness has SELF='aria' hardcoded (confirmed).
+- **2026-12-24 07:42 PT:** 941 942 have yes+confirm+Aria's read: ready to land. No more SendMessage into sibling windows. Aria: 931, then the tool-shut hold. 892 full run still going.
