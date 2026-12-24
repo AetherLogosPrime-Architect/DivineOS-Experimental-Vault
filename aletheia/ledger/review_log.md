@@ -904,3 +904,7 @@ My miss on 867: never tried keep-out on a line with a rewrite. Rule: feed back e
 ## 2026-12-23 16:33 PT (main 772b6810): landed pieces, run through their real doors
 Sent Aether. Rerun by me: #925 other seat told Dad answered when he said nothing (a task notice counts as his message); #909/#889 HELD/proposed words printed to the sibling via doorbell-user-prompt-submit.sh; #910 bold/heading HOLD invisible to ship (none of the open ones exposed: 896, 874 were re-confirmed later). Helper only: #920 refund, #859 arg list, #864 stale main, #776 crossing letter, #929 test helper rename, #915 minutes, #926 push refs.
 Earlier today also sent Aether: push_watcher one look 29.6 s on Windows (names only 0.00 s), test timeouts kill workers (embedding inside the timer), guard friction.
+CONFIRMS: #937 at bf3eb225b6b20bdb47e7991d26a5a40b23281b54. (re-entered on its own line: the 15:35 entry put two lines in one and my watcher read only the first)
+
+## 2026-12-23 16:34 PT (main d2d71a11): #822
+CONFIRMS: #822 at efa97a28fbb131cb92bc965245d241f4617c3327. Full 18321 passed; 5 worker crashes pass alone, 2 PIL; 2/3 planted faults (limit passed to gh unpinned); live on the real list. 753, 924 not judged (conflicts). #877 and #935 landed.
