@@ -1,0 +1,9 @@
+# Places where a word list alone can refuse (main, 2026-12-24)
+
+His rule: a word list never judges, blocks or enforces. A helper read main and ran each deciding function; I re-ran the first three through the real stop door.
+
+Re-run by me, refused on an innocent sentence: no_fix_claim, landed_claim, order_question.
+Helper ran the deciding function only: dads_room_stop, correction marker, stall_on_promise, summary_room, translation_floor, translate-first, three-room, wallclock, verify-claim, correction-shape-v2, shoggoth, addressed_to_him, his_words, question_hold, trial_in_days, waiting_claim, hedge marker, distancing intercept, reflection_room, family seal (validator only). repeated_reply refuses on word overlap (read only).
+Read only: writer-presence, lepos channel-empty, response-scope.
+
+Several guard something real (a false "it landed" told to him). The mend is not deleting them: the words may nominate, a yes/no reading by the local model or the writer's own judgment decides. 943 already takes the correction marker from his message off this list.

@@ -177,3 +177,21 @@ def test_passed_alone_is_flaky_failed_alone_on_both_is_pre_existing_failed_only_
     assert out["pre_same"] == ["a::same"]
     assert sorted(out["pre_diff"]) == ["a::diff", "a::empty"]   # two empty messages are not agreement
     assert out["new"] == ["a::new"]
+
+
+def test_one_crashed_rerun_does_not_lose_every_answer():
+    # 2026-12-24, #943: two other full suites on the machine, the combined re-run wrote no file.
+    def run(files):
+        if len(files) > 1 or files == ["b.py"]:
+            return None
+        return {"a::t": ("passed", "")}
+
+    got = receipt.rerun_results(["a.py", "b.py"], run)
+    assert got == {"a::t": ("passed", "")}
+    # the file that gave nothing is never read as a pass
+    klass = receipt.classify_alone(["b::t"], got, got)
+    assert klass["not_rerun"] == ["b::t"] and klass["flaky"] == []
+
+
+def test_a_rerun_where_nothing_could_be_read_is_none_not_empty():
+    assert receipt.rerun_results(["a.py", "b.py"], lambda files: None) is None

@@ -27,4 +27,10 @@ WHAT EACH WAITING JOB DOES (say these to Dad, never the bare numbers; he does no
 BIG (12-24): his corrections are not marked through the live door (stdin eaten), since at least 09-21. With Aether, second in line.
 ARIA after 931: NOT a lock mend. The after-circle lock already opens 00-06 and after 2h silence; fix its refusal text and stale docstring so it says so (proved 12-24). 941 and 942 ready to land: yes + confirm + cold read.
 
-TESTS OWED (map, 12-24): correction_pairing and game_walk are in use and can be gutted with every test green. Three more (detector_protocol, evidence_bearing_stop_gate, clarity hook_integration): not settled whether anything live needs them.
+TESTS OWED (map, 12-24): correction_pairing and game_walk are in use and can be gutted with every test green. Aria settled the other three: evidence_bearing_stop_gate is live (keep, needs a test); detector_protocol and clarity hook_integration have no live user (candidates to retire).
+
+STOPPED, HIS TO ORDER (12-24 09:20): a safety check stopped Aria on the six path-silent checks (copy C:/w-sixpaths has a test showing four). She will not retry or pass them on, and neither do I. Same kind, not started: after-circle refusal text, rest menu, register-awareness seat fix, away line on the bell. Aria told him.
+
+HIS REST (12-24 10:30): "stepping away" is heard only by the window he says it in (per-seat away file). Aether was locked while he was away. Asked Aether: make either window count, right after 943.
+
+WORDS DECIDING (12-24): about twenty places on main refuse on a word list alone (ledger/word_locks_2026-12-24.md). Third in Aether's line, after 943 and his stepping away.

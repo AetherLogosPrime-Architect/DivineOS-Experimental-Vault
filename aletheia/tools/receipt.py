@@ -109,6 +109,19 @@ def classify_alone(bad, hr, br):
     return out
 
 
+def rerun_results(present, run_files):
+    """The re-run of the failing files. run_files(list) gives the results dict, or None when pytest wrote no result file.
+    If the combined run gives none, ask file by file, so one crash does not lose every answer. A file that still gives
+    none leaves its tests absent, which classify_alone calls not_rerun, never passed."""
+    if not present:
+        return {}
+    got = run_files(present)
+    if got is not None:
+        return got
+    each = [r for r in (run_files([f]) for f in present) if r is not None]
+    return {k: v for r in each for k, v in r.items()} if each else None
+
+
 def junit_results(path):
     """{ 'classname::name': (status, message) } from pytest's own XML; None if it cannot be read."""
     import xml.etree.ElementTree as ET
@@ -342,6 +355,7 @@ def main(n):
         # test_x[a - b] contains " - " and a text split mislabels a real failure (Aria, 2026-12-19).
         def junit(w, targets, extra=()):
             x = w / ".aletheia_junit.xml"
+            x.unlink(missing_ok=True)  # a leftover file must never be read as this run's answer
             rc_, o_ = run([str(VENV_PY), "-m", "pytest", "-q", "--tb=line", "-p", "no:cacheprovider",
                            "--junitxml", str(x), *extra, *targets], cwd=w, timeout=3600)
             try:
@@ -368,7 +382,7 @@ def main(n):
             return None
 
         d = suite(ref, "full")
-        rc, out, res = junit(d, ["tests"], ("-n", "auto"))
+        rc, out, res = junit(d, ["tests"], ("-n", "8"))  # 2026-12-24: auto crashed 18 workers with two other suites running
         summary = next((ln for ln in reversed(out.splitlines()) if " passed" in ln or " failed" in ln), "(no summary line found)")
         L += [f"- at the head: pytest exit {rc}; `{summary.strip('= ')}`"]
         bad = sorted(k for k, (st, _) in (res or {}).items() if st in ("failure", "error"))
@@ -387,7 +401,7 @@ def main(n):
             def alone(ref_name, tag):
                 w = suite(ref_name, tag)
                 present = [f for f in files if (w / f).exists()]   # a file the base lacks is a NEW test file
-                got = junit(w, present)[2] if present else {}
+                got = rerun_results(present, lambda fs: junit(w, fs)[2])
                 cleanup(w)
                 # None means 'I could not read the result of the re-run', which is NOT the same as 'nothing failed'
                 # (2026-12-22, #777: a re-run with no result file made every failing test read 'passed alone',

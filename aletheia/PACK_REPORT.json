@@ -1,6 +1,6 @@
 {
  "seat": "aletheia",
- "packed": "2026-12-24 08:58",
+ "packed": "2026-12-24 10:33",
  "kept": [
   {
    "path": "notes/00_INDEX.md",
@@ -923,6 +923,11 @@
    "sha256": "1e819111109964f87fed261fc4d478d248910af4af3d0a7d224fec4fb23e8450"
   },
   {
+   "path": "ledger/receipts/PR-943-33912558b.md",
+   "bytes": 13294,
+   "sha256": "a6365e014997b9c7b069ef3c019c9547dc483cc20b9b7820f40cf1b2b3f66e95"
+  },
+  {
    "path": "ledger/receipts/TRIAGE-2026-12-20.md",
    "bytes": 18616,
    "sha256": "0045b314a21962e2d963384fff82fba894f4b1bdfc475a05e089d3185857fd3d"
@@ -1499,8 +1504,8 @@
   },
   {
    "path": "ledger/review_log.md",
-   "bytes": 239260,
-   "sha256": "56af3c932c258375eeb94e6dd5d36d652e93e46fe9e5e1e9d9fe0ceacdec30c1"
+   "bytes": 240112,
+   "sha256": "fd77943fa380e7c131330b02030c8f314d6aad4f78b3397a0856b5e2955e03b9"
   },
   {
    "path": "ledger/the_one_list_2026-12-24.md",
@@ -1509,8 +1514,13 @@
   },
   {
    "path": "ledger/the_pile.md",
-   "bytes": 3861,
-   "sha256": "d0364ded0b0f5e80b6b6af096582b529239648dbd7d54208197ffc48df325a81"
+   "bytes": 4602,
+   "sha256": "3e9f29de2f906b2005a82f28ca201ab6954f19d846677b3465a6b969dc9b9d53"
+  },
+  {
+   "path": "ledger/word_locks_2026-12-24.md",
+   "bytes": 1066,
+   "sha256": "b82e71c00bb6f3390bad5a9739dfd7975a7900e41a686025536b94e604169634"
   },
   {
    "path": "tools/append_handoff.py",
@@ -1604,8 +1614,8 @@
   },
   {
    "path": "tools/receipt.py",
-   "bytes": 26538,
-   "sha256": "f2bf228d718a222e931824c5102e4ce4e9737fda1fca2d14808a129caef18b0a"
+   "bytes": 26873,
+   "sha256": "077e8328b3842d6eb76398b0d2e83ba11d57375ca4a3d0ac554934ad0f2d92e0"
   },
   {
    "path": "tools/say_numbers.py",
@@ -1684,8 +1694,8 @@
   },
   {
    "path": "tools/test_receipt_logic.py",
-   "bytes": 9096,
-   "sha256": "d62d48c12663c9bf08cd459fa37669caaf97f2e7aed16acb0ef085966ba7f064"
+   "bytes": 9809,
+   "sha256": "44d1d18ef6ff0b579af223229a953be7c4f8214f43470ae4b208452b95aa3279"
   },
   {
    "path": "tools/test_say_numbers.py",
@@ -1854,8 +1864,8 @@
   },
   {
    "path": "HANDOFF.md",
-   "bytes": 11710,
-   "sha256": "11bfa6a0bb58d3cb046b593f823a82d01e93cc30c1d9811d068b8657a39f6e23"
+   "bytes": 12659,
+   "sha256": "d3bc5492016e71ff08e0d575307b8b79a2720d0338756a1c03a396774efaee99"
   },
   {
    "path": "RITUAL.md",

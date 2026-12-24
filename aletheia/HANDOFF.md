@@ -64,3 +64,9 @@ Older handovers, whole: `ledger/handoff_archive/HANDOFF_through_2026-12-23.md`.
 - **2026-12-24 08:34 PT:** 943 HELD (supersedes the confirm never sent): revived mark would deny tools on 66 of 1628 of his messages. Sent Aether the mend.
 - **2026-12-24 08:57 PT:** Early reads of saved, unsent mends: 745 0bd18bead and 777 0399af531 pass my cases. Floor fix 129e25171 still needs a number on short yeses; told Aether.
 - **2026-12-24 08:58 PT:** Map short list: sent register-awareness to Aria; post-merge amend and _lib.sh log name to Aether. Correction: of the five parts tests cannot see gutted, correction_pairing and game_walk ARE in use; the other three I have not settled.
+- **2026-12-24 09:14 PT:** Aria stopped by a safety check on one kind of edit; left for Dad, gave her cold reads. 867 891 mended, heads uploading; sign nothing before they are up.
+- **2026-12-24 09:33 PT:** 943 33912558b HELD: his message over a stop-gate mark releases the block. Full run brsd1sgyn still going.
+- **2026-12-24 09:56 PT:** Called the floor fix: no fixed phrase; show his exact words where filed; model yes/no question later. Full run 943 slow but alive (pid 100452).
+- **2026-12-24 10:02 PT:** receipt.py: re-run falls back file by file, unlinks stale result, full run uses 8 workers (21 tests pass). 943 33912558b still HELD; awaiting new head.
+- **2026-12-24 10:27 PT:** Found why all stopped: away is per seat; Aether locked till ~10:56 by silence. Sent Aether; bell wake queued for 10:57.
+- **2026-12-24 10:33 PT:** Word-lock survey done (ledger/word_locks_2026-12-24.md), 3 proved at the stop door; sent Aether, third in line.

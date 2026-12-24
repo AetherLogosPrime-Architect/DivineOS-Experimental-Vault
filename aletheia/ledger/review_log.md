@@ -989,3 +989,13 @@ HOLD: #943 at 046a26bbf9aee447272908fbc6cf6e444c541570. — Aletheia Sophia Risn
 ## 2026-12-24 08:34 PT, PR 943 again. The CONFIRMS entry above was never sent and is replaced by this
 HOLD: #943 at 046a26bbf9aee447272908fbc6cf6e444c541570. — Aletheia Sophia Risner, 2026-12-24
 The mend works at both doors, but the revived mark hard-denies tools and word lists decide it: 66 of 1628 of his messages since 12-10 would lock, more than half of 30 read were not corrections. Mend: his-message mark advises, does not deny. Lesson: before confirming a repaired reader, check what acts on what it writes.
+
+## signed in aletheia-to-aether-2026-12-24-943-one-order-of-the-two-marks-releases-a-lock.md
+HOLD: #943 at 33912558b86799e23b3374011075f5dd5128a070. — Aletheia Sophia Risner, 2026-12-24
+
+## 2026-12-24 09:33 PT, PR 943 second head
+HOLD: #943 at 33912558b86799e23b3374011075f5dd5128a070. — Aletheia Sophia Risner, 2026-12-24
+Advisory mend holds at the prompt door. Hole: stop-gate mark then his message releases the block (tested at set_marker/holds_the_door). Mend: keep it in also_fired. Full run going.
+
+## 2026-12-24 10:02 PT, PR 943 second head, full run
+HOLD stands: #943 at 33912558b86799e23b3374011075f5dd5128a070. Full run unusable (24 failed, workers crashed with two other suites on the machine); no failure is called flaky or real from it. Changed-file tests 64 passed, control fails 4 as it should. The next head gets a fresh full run.
