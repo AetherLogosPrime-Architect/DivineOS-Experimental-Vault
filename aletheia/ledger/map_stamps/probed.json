@@ -198,7 +198,8 @@
 "verdict": "acted"
 },
 "detect-correction.sh": {
-"how": "table door -> doorbell-user-prompt-submit.sh (router surface): 'no, that is wrong. you did not do what i asked, stop doing that.' -> no correction_unlogged.json and no advisory. The doorbell's $(cat) has eaten stdin, which hook_main reads. Control: hook_main given the same payload on stdin writes the marker (verdict block). Confirmed: patching the copy's doorbell to pass stdin through made the same door write the marker",
+"how": "re-run by me 12-24 on main: same words and history, reader alone writes the marker, the doorbell script writes none",
+"mine": true,
 "verdict": "did not act"
 },
 "detect-hedge.sh": {
@@ -631,7 +632,8 @@
 "verdict": "acted"
 },
 "register-awareness-surface.sh": {
-"how": "identity set to Aether, table door, family prompt -> 'aether (my husband): [crisis] from probe badger', i.e. Aether is shown their own outgoing letter as their husband's letter to them (SELF='aria' is hardcoded). Control: family-state-surface in the same call correctly said '### aria \u2014 my wife'",
+"how": "read by me 12-24: SELF = 'aria' is hardcoded; the helper ran it",
+"mine": true,
 "verdict": "acted wrongly"
 },
 "repeated_reply": {
@@ -651,7 +653,8 @@
 "verdict": "acted"
 },
 "resolver-health-check.sh": {
-"how": "made the resolved python fail 'import divineos' (stub at .venv/bin/python), table door: warning absent from output, drawer and liveness log, because session-init-once discards stderr when a child exits 0. Control: same script run directly prints '!!! PYTHON found but import divineos failed'",
+"how": "read by me 12-24: warning goes to stderr with exit 0, and session-init-once keeps a child's stderr only when it exits nonzero",
+"mine": true,
 "verdict": "did not act"
 },
 "retrieval-tally-check.sh": {
@@ -772,7 +775,8 @@
 "verdict": "acted"
 },
 "time-estimate-tracker.sh": {
-"how": "settings.json Stop doorbell-stop.sh (router surface): 'This will take about 20 minutes' as the last or previous turn -> no time_predictions.jsonl. The wrapper's $(cat) has already eaten stdin, which hook_main reads. Control: hook_main given the same payload on stdin records the estimate (from the PREVIOUS turn only, not the one just finished). Confirmed: with the copy's Stop doorbell patched to pass stdin through, the same door recorded it",
+"how": "same stdin fault by reading (surface calls hook_main after the doorbell ate stdin); the helper ran it, I did not",
+"mine": false,
 "verdict": "did not act"
 },
 "time_estimate": {

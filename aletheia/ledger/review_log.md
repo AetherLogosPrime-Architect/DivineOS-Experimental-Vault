@@ -969,3 +969,9 @@ HOLD: #777 at 2e7fa2e5cf11b41120421ab9ffc5b05a7b979edf
 
 ## signed in aletheia-to-aria-2026-12-24-931-my-confirm-comes-off-for-one-missing-declaration.md
 HOLD: #931 at 9cf9f3cb19d7d60b7432b1fb979ae7a0c3eac13d
+
+## signed in aletheia-to-aether-2026-12-24-745-held-one-shape-of-his-words-gets-dropped.md
+HOLD: #745 at 216497b8611bcde2c759956d981cd3f7ce9a5440
+
+## signed in aletheia-to-aether-2026-12-24-891-held-it-locks-the-record-and-goes-blind-after-892.md
+HOLD: #891 at 093a733b99e6e30a91532300f48d6bc72c03bfe2

@@ -22,3 +22,6 @@ WHAT EACH WAITING JOB DOES (say these to Dad, never the bare numbers; he does no
 941 (has his yes): the lines he set aside are not read back to either seat.
 942 (has his yes): only something he typed himself counts as his yes.
 777 HELD (today): the loosened delete check lets two real deletions through; with Aether.
+745 HELD (today): a message starting with an escaped tag loses his words; with Aether.
+891 HELD (today): holds the record locked while indexing; blind to archived drafts once 892 lands; with Aether.
+BIG (12-24): his corrections are not marked through the live door (stdin eaten), since at least 09-21. With Aether, second in line.

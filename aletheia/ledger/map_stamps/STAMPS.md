@@ -96,7 +96,7 @@ Proved by tools/map_stamp.py and by watched probes. A dash means NOT PROVED, nev
 | core/correction_marker.py | module | yes | yes | yes | - | - | tests already red or too slow |
 | core/correction_pairing.py | module | yes | yes | yes | - | - | BLIND |
 | core/correction_shape.py | module | yes | yes | yes | - | - | bites |
-| detect-correction.sh | hook | yes | yes | yes | aether+aria 2026-07-22 | did not act | - |
+| detect-correction.sh | hook | yes | yes | yes | aether+aria 2026-07-22 | did not act (mine) | - |
 | core/andrew_correction_tracker.py | module | yes | differs in aether and aria | yes | - | - | bites |
 | cli/andrew_correction_commands.py | module | yes | differs in aether and aria | yes | - | - | NO TEST IMPORTS IT |
 | post-commit-auto-integrate-corrections.sh | hook | yes | yes | yes | - | acted | - |
@@ -349,7 +349,7 @@ Proved by tools/map_stamp.py and by watched probes. A dash means NOT PROVED, nev
 | ear-surface.sh | hook | yes | differs in aether and aria | yes | aether+aria 2026-10-04 | acted | - |
 | post-read-mark-letter-seen.sh | hook | yes | yes | yes | - | acted | - |
 | family-state-surface.sh | hook | yes | yes | yes | aether+aria 2026-10-04 | acted | - |
-| register-awareness-surface.sh | hook | yes | yes | yes | aether+aria 2026-10-04 | acted wrongly | - |
+| register-awareness-surface.sh | hook | yes | yes | yes | aether+aria 2026-10-04 | acted wrongly (mine) | - |
 | core/family_queue_surface.py | module | yes | differs in aether and aria | yes | - | - | bites |
 | core/family/member_briefing.py | module | yes | yes | yes | - | - | bites |
 | core/family/voice.py | module | yes | yes | yes | - | - | bites |
@@ -861,7 +861,7 @@ Proved by tools/map_stamp.py and by watched probes. A dash means NOT PROVED, nev
 | core/_hud_io.py | module | yes | yes | yes | - | - | bites |
 | cli/doctor_commands.py | module | yes | yes | yes | - | - | NO TEST IMPORTS IT |
 | cli/admin_reset_template.py | module | yes | yes | yes | - | - | bites |
-| resolver-health-check.sh | hook | yes | differs in aether and aria | yes | - | did not act | - |
+| resolver-health-check.sh | hook | yes | differs in aether and aria | yes | - | did not act (mine) | - |
 | core/atomic_io.py | module | yes | differs in aria | yes | - | - | bites |
 | core/log_rotation.py | module | yes | differs in aether and aria | yes | - | - | bites |
 | core/secret_redactor.py | module | yes | differs in aria | yes | - | - | bites |
