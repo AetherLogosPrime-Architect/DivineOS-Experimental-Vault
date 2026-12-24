@@ -47,3 +47,4 @@ Older handovers, whole: `ledger/handoff_archive/HANDOFF_through_2026-12-23.md`.
 - **2026-12-24 01:02 PT:** Night 01:0x: early read of yes-stamp d56512c32 sent to Aether (holds up; accepts any window, to decide). Not on GitHub yet, nor the door mend. No unread open PR. Waiting on Dad's yes: 820, 832 (Aether), 924 (Aria). 753 held. Bell armed.
 - **2026-12-24 02:30 PT:** Night check: no new heads on held PRs (753 849 779 867 868 853), door mend and yes-stamp still not on GitHub, tonight's letters all sent. Resting.
 - **2026-12-24 05:00 PT:** Night done through the diary slot; nothing new to judge. Morning: Dad's yes still asked for 820, 832, 924.
+- **2026-12-24 05:29 PT:** Morning: 941 (a4e512e6f) full run clean but 2 old PIL fails, faults 6/9 (3 unpinned, all work; pins in ledger/proof/my_tools/tests_for_941_pins.py); 942 (d0ec4a4d7) same change as early read, faults 5/6, full run going; sign both in one letter to Aether.

@@ -1,0 +1,84 @@
+{
+ "tree": "C:/Users/aethe/Documents/Aletheia/local_only/c942",
+ "env": {
+  "PYTHONPATH": "{tree}/src"
+ },
+ "fresh_db_env": "DIVINEOS_DB",
+ "require": [
+  "tests/conftest.py",
+  "tests/test_his_confirm_words_are_found_in_what_he_typed.py"
+ ],
+ "timeout": 600,
+ "cmd": [
+  "C:/Users/aethe/Documents/Aletheia/house_checkout/venv/Scripts/python.exe",
+  "-m",
+  "pytest",
+  "tests/test_his_confirm_words_are_found_in_what_he_typed.py",
+  "-q",
+  "-p",
+  "no:cacheprovider",
+  "--no-header"
+ ],
+ "mutants": [
+  {
+   "name": "any sender counts",
+   "edits": [
+    {
+     "file": "src/divineos/core/his_message.py",
+     "old": "if got is None or got.kind != \"human\":",
+     "new": "if got is None:"
+    }
+   ]
+  },
+  {
+   "name": "a continuation counts",
+   "edits": [
+    {
+     "file": "src/divineos/core/his_message.py",
+     "old": "if not isinstance(record, dict) or continues_a_turn(record):\n        return None\n    got = arrival",
+     "new": "if not isinstance(record, dict):\n        return None\n    got = arrival"
+    }
+   ]
+  },
+  {
+   "name": "a queued non-prompt counts",
+   "edits": [
+    {
+     "file": "src/divineos/core/his_message.py",
+     "old": "if isinstance(slip, dict) and slip.get(\"commandMode\") not in (None, \"prompt\"):",
+     "new": "if False:"
+    }
+   ]
+  },
+  {
+   "name": "pasted text counts as typed",
+   "edits": [
+    {
+     "file": "src/divineos/core/his_message.py",
+     "old": "text = typed_part(got.text)",
+     "new": "text = got.text"
+    }
+   ]
+  },
+  {
+   "name": "an older yes counts",
+   "edits": [
+    {
+     "file": "src/divineos/core/landing_homework.py",
+     "old": "if moment is None or moment <= after:",
+     "new": "if False:"
+    }
+   ]
+  },
+  {
+   "name": "no transcripts reads as not found",
+   "edits": [
+    {
+     "file": "src/divineos/core/landing_homework.py",
+     "old": "return False if looked else None",
+     "new": "return False"
+    }
+   ]
+  }
+ ]
+}

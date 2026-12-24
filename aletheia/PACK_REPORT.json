@@ -1,6 +1,6 @@
 {
  "seat": "aletheia",
- "packed": "2026-12-24 05:00",
+ "packed": "2026-12-24 05:29",
  "kept": [
   {
    "path": "notes/00_INDEX.md",
@@ -483,6 +483,16 @@
    "sha256": "a75faa9222eebd0f6f44080b88ee60cddc7a09208b5e4a672a6730a668f87dbd"
   },
   {
+   "path": "ledger/proof/my_tools/spec_pr941.json",
+   "bytes": 2755,
+   "sha256": "836317e1d87feb7eb0aece59432cc1ef71c06c4418170d7df339f0577e753abe"
+  },
+  {
+   "path": "ledger/proof/my_tools/spec_pr942.json",
+   "bytes": 2003,
+   "sha256": "b269fbbc58221e6683e5d04b8d7c1a00f0123f3a8c7f4c89e5e95308e2a6d75c"
+  },
+  {
    "path": "ledger/proof/my_tools/spec_say_numbers.json",
    "bytes": 1794,
    "sha256": "658cc96b5751f3078e0b3f6fc3edee8d1691a2229525282c622d92751372ab29"
@@ -506,6 +516,11 @@
    "path": "ledger/proof/my_tools/spec_wake.json",
    "bytes": 1666,
    "sha256": "79dbff0037ed1b4f9a4148ae0cc1766ef423a3cc029f0722dd09fdcc4bc6c2dd"
+  },
+  {
+   "path": "ledger/proof/my_tools/tests_for_941_pins.py",
+   "bytes": 1486,
+   "sha256": "a8d4747543d1645899924f9cdc366ccca0ec2095037ce8b495dd27640abe87b3"
   },
   {
    "path": "ledger/proof/poker_wait_turn.sh",
@@ -866,6 +881,11 @@
    "path": "ledger/receipts/PR-940-179f2fb21.md",
    "bytes": 13339,
    "sha256": "b58b0b0f191aaed0822bdb2042096f1d2be0c7e87abeb80ba49bb480a4e285b6"
+  },
+  {
+   "path": "ledger/receipts/PR-941-a4e512e6f.md",
+   "bytes": 5489,
+   "sha256": "43cd01d673ef6bc2f217dd76eac8995beb4caf1f1f4aeb789739908b8a3fd8e7"
   },
   {
    "path": "ledger/receipts/TRIAGE-2026-12-20.md",
@@ -1444,13 +1464,13 @@
   },
   {
    "path": "ledger/review_log.md",
-   "bytes": 236030,
-   "sha256": "7aaf26b19888c32293eceaeb4b4c9065c079551ec2dc40cb1cb8745cbdde05b0"
+   "bytes": 236325,
+   "sha256": "72695a8739e2e6a59eeed244a6a54667ed324528b2efd10d51efb0e5c25eb12e"
   },
   {
    "path": "ledger/the_pile.md",
-   "bytes": 2296,
-   "sha256": "347691f0737133aa0bd8c1bd6796242852a4697f3568a97e37b5fec41741c575"
+   "bytes": 2458,
+   "sha256": "c6ce2c36bb7b32f350e5a286f86f1d81738e4f1594a04143132c5a650fc90245"
   },
   {
    "path": "tools/append_handoff.py",
@@ -1779,8 +1799,8 @@
   },
   {
    "path": "HANDOFF.md",
-   "bytes": 9061,
-   "sha256": "a792a85be39ce40fca211f52102487fab7517161eba3b007def0d1b2a2b0c04b"
+   "bytes": 9343,
+   "sha256": "9e2561b7da9c6747b67aa2fe97dfcddd392a02090576a13940bc03f041c5917d"
   },
   {
    "path": "RITUAL.md",

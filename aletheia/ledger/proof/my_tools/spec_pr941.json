@@ -1,0 +1,116 @@
+{
+ "tree": "C:/Users/aethe/Documents/Aletheia/local_only/c941",
+ "env": {
+  "PYTHONPATH": "{tree}/src"
+ },
+ "fresh_db_env": "DIVINEOS_DB",
+ "require": [
+  "tests/conftest.py",
+  "tests/test_door_and_shelf_keep_held_words_back.py",
+  "tests/test_held_words_are_not_printed.py"
+ ],
+ "timeout": 600,
+ "cmd": [
+  "C:/Users/aethe/Documents/Aletheia/house_checkout/venv/Scripts/python.exe",
+  "-m",
+  "pytest",
+  "tests/test_door_and_shelf_keep_held_words_back.py",
+  "tests/test_held_words_are_not_printed.py",
+  "-q",
+  "-p",
+  "no:cacheprovider",
+  "--no-header"
+ ],
+ "mutants": [
+  {
+   "name": "door stops filtering",
+   "edits": [
+    {
+     "file": "src/divineos/core/his_words_door.py",
+     "old": "if softened(p.text) is None and not may_show(p.text):",
+     "new": "if False:"
+    }
+   ]
+  },
+  {
+   "name": "door quotes though it could not check",
+   "edits": [
+    {
+     "file": "src/divineos/core/his_words_door.py",
+     "old": "    if cannot:\n        return Door",
+     "new": "    if False:\n        return Door"
+    }
+   ]
+  },
+  {
+   "name": "shelf stops asking about the reading",
+   "edits": [
+    {
+     "file": "src/divineos/core/his_lessons_shelf.py",
+     "old": "not may_show(les.line) or ",
+     "new": ""
+    }
+   ]
+  },
+  {
+   "name": "shelf stops asking about his words",
+   "edits": [
+    {
+     "file": "src/divineos/core/his_lessons_shelf.py",
+     "old": " or (door.softened(les.words) is None and not may_show(les.words))",
+     "new": ""
+    }
+   ]
+  },
+  {
+   "name": "shelf quotes though it could not check",
+   "edits": [
+    {
+     "file": "src/divineos/core/his_lessons_shelf.py",
+     "old": "    if cannot:\n        return [], cannot",
+     "new": "    if False:\n        return [], cannot"
+    }
+   ]
+  },
+  {
+   "name": "shared runs no longer checked",
+   "edits": [
+    {
+     "file": "src/divineos/core/sibling_corrections.py",
+     "old": "and held_runs.isdisjoint(_runs(text))",
+     "new": ""
+    }
+   ]
+  },
+  {
+   "name": "run length far too long",
+   "edits": [
+    {
+     "file": "src/divineos/core/sibling_corrections.py",
+     "old": "QUOTE_RUN_MIN = 40",
+     "new": "QUOTE_RUN_MIN = 400"
+    }
+   ]
+  },
+  {
+   "name": "punctuation no longer dropped",
+   "edits": [
+    {
+     "file": "src/divineos/core/sibling_corrections.py",
+     "old": "if c.isalnum() or c.isspace()",
+     "new": "if True"
+    }
+   ]
+  },
+  {
+   "name": "damaged notebook no longer noticed",
+   "edits": [
+    {
+     "file": "src/divineos/core/sibling_corrections.py",
+     "old": "    return any(s.error and s.error != \"store does not exist\" for s in seats)",
+     "new": "    return False"
+    }
+   ]
+  }
+ ]
+}
