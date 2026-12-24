@@ -1,6 +1,6 @@
 {
  "seat": "aletheia",
- "packed": "2026-12-23 18:01",
+ "packed": "2026-12-23 18:07",
  "kept": [
   {
    "path": "notes/00_INDEX.md",
@@ -1374,13 +1374,13 @@
   },
   {
    "path": "ledger/review_log.md",
-   "bytes": 233517,
-   "sha256": "b5d77ed6800421614cf93736da52b336844844aa8cd9fd6ff80ab4615beeb82a"
+   "bytes": 233811,
+   "sha256": "c330ed78945f0df3ff7776517009abd3d033483633c6225eca50ae14d2ade146"
   },
   {
    "path": "ledger/the_pile.md",
-   "bytes": 978,
-   "sha256": "8b5dea42969b83b9dcd0e73fd278c69c8e99f37ea1b1f79d4e4f7cd9737a612c"
+   "bytes": 1123,
+   "sha256": "57e0b3c96995ddda773fd011651f8a4263595abd82f32d4191b4c433d5235596"
   },
   {
    "path": "tools/append_handoff.py",

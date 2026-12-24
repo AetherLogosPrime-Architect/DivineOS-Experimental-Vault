@@ -932,3 +932,6 @@ Receipt PR-940-179f2fb21; failing files rerun by hand on head and base: 346 pass
 
 ## 2026-12-23 17:54 PT: dead-guard sweep (main 77bed800)
 Proved by me: correction gate never arms (doorbell drains stdin); promise reminders never show (bash path in python). Helper only: attestation JSON, character sheet shape, push-check timeout, keyword doorman NameError, four PreToolUse hints unseen. Also: claude command-line login reported expired (helper). Stored behind printers/stamp/watcher.
+
+## 2026-12-23 18:07 PT: running copies vs main
+Aether copy +848/-98, Aria +914/-77 (no overlap). Recent landed fixes largely absent from both (922 only Aether's; 937 neither). Held by no GitHub branch per local refs: 13 and 12. Told both; pile says a fix counts only when both copies have it.
