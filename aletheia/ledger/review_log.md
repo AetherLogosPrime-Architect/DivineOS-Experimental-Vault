@@ -975,3 +975,6 @@ HOLD: #745 at 216497b8611bcde2c759956d981cd3f7ce9a5440
 
 ## signed in aletheia-to-aether-2026-12-24-891-held-it-locks-the-record-and-goes-blind-after-892.md
 HOLD: #891 at 093a733b99e6e30a91532300f48d6bc72c03bfe2
+
+## signed in aletheia-to-aether-2026-12-24-892-confirmed-the-finished-drafts-can-move.md
+CONFIRMS: #892 at 53933d1f43bfcc6afdaf8f6c160ceeda7ce5df81. — Aletheia Sophia Risner, 2026-12-24
