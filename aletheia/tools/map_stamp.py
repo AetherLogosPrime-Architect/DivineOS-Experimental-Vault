@@ -367,6 +367,8 @@ def public_stamp(name, kind, got):
         code = "m" if got["there"].get(name) != "yes" else "u" if ran_ else "n"
     elif kind == "module":
         code = "t" if got["bites"].get(name, {}).get("verdict") == "bites" else "n"
+    elif seen.get("unplugged"):
+        code = "o"  # switched off on purpose: neither proved nor failed
     elif seen.get("too_eager") or seen.get("verdict") in ("did not act", "acted wrongly"):
         code = "n"  # watched and it failed: never shown as proved on the strength of having run
     elif seen.get("verdict") == "acted":
@@ -378,7 +380,7 @@ def public_stamp(name, kind, got):
 
 PAGE_JS = r"""(function(){
 var SAID={t:["\u2705 its tests notice if it breaks","good"],w:["\u2705 watched doing its job","good"],u:["\u2705 used without error","good"],
- r:["\u25D0 has run, not yet watched","warn"],m:["\u274C not in the official house yet","bad"],n:["\u2754 not shown yet","none"]};
+ r:["\u25D0 has run, not yet watched","warn"],o:["\u25CB switched off on purpose","none"],m:["\u274C not in the official house yet","bad"],n:["\u2754 not shown yet","none"]};
 function chip(text,tone){var e=document.createElement("span");e.textContent=text;
  e.style.cssText="display:inline-block;margin:4px 6px 0 0;padding:1px 8px;border-radius:6px;font-size:12.5px;background:var(--"+tone+"-bg);color:var(--"+tone+")";return e}
 function stamp(){document.querySelectorAll(".part").forEach(function(part){

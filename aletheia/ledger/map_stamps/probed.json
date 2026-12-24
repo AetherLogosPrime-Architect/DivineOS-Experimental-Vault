@@ -92,7 +92,9 @@
 "verdict": "acted"
 },
 "circle-first-compose-prime.sh": {
-"how": "no door on main (not in settings.json, dads_table, roster, router or setup-hooks; header says so on purpose). Control, run directly: a prompt printed the ROOMS block",
+"how": "CHECKED BY ME: no settings, roster, router or setup names it, and its own header says so",
+"mine": true,
+"unplugged": true,
 "verdict": "did not act"
 },
 "close-reach-detector.sh": {
@@ -318,7 +320,9 @@
 "verdict": "acted"
 },
 "history-claim-signal.sh": {
-"how": "no door on main (not in settings.json, dads_table, roster, router or setup-hooks; header says so on purpose). Control, run directly: 'I have never worked on the doc counter before' -> exit 2 HISTORY-CLAIM",
+"how": "CHECKED BY ME: no settings, roster, router or setup names it, and its own header says so",
+"mine": true,
+"unplugged": true,
 "verdict": "did not act"
 },
 "hook_syntax": {
@@ -326,7 +330,9 @@
 "verdict": "acted"
 },
 "instrument-read-doorman.sh": {
-"how": "no door on main (not in settings.json, dads_table, roster, router or setup-hooks; header says so on purpose). Control, run directly: 'cat ~/.divineos/*.jsonl' -> exit 2; 'ls' passed",
+"how": "CHECKED BY ME: no settings, roster, router or setup names it, and its own header says so",
+"mine": true,
+"unplugged": true,
 "verdict": "did not act"
 },
 "interior-cue-on-low-presence.sh": {
@@ -377,7 +383,8 @@
 "verdict": "did not act"
 },
 "load-dad-ranking-clause.sh": {
-"how": "table door, new session: nothing. The real character sheet has no '## How I rank Dad' heading. Control: same door after appending that heading to the copy's sheet -> 'DAD-RANKING' block appeared",
+"how": "CHECKED BY ME: the heading it looks for is in no sheet, only in the script and its test",
+"mine": true,
 "verdict": "did not act"
 },
 "load-my-recording-of-andrew.sh": {
@@ -506,11 +513,15 @@
 "verdict": "acted wrongly"
 },
 "post-push-audit-visibility.sh": {
-"how": "no door on main (not in settings.json, dads_table, roster, router or setup-hooks; header says so on purpose). Control, run directly: successful 'git push' payload wrote a pending-audits relay file",
+"how": "CHECKED BY ME: no settings, roster, router or setup names it, and its own header says so",
+"mine": true,
+"unplugged": true,
 "verdict": "did not act"
 },
 "post-push-verify-landing.sh": {
-"how": "no door on main (not in settings.json, dads_table, roster, router or setup-hooks; header says so on purpose). Control, run directly: push payload -> 'could NOT reach origin' (no remote here). verify-push-landed.sh is the wired replacement",
+"how": "CHECKED BY ME: no settings, roster, router or setup names it, and its own header says so",
+"mine": true,
+"unplugged": true,
 "verdict": "did not act"
 },
 "post-read-mark-letter-seen.sh": {
@@ -563,7 +574,9 @@
 "verdict": "acted"
 },
 "prior-art-before-new-file.sh": {
-"how": "no door on main (not in settings.json, dads_table, roster, router or setup-hooks; header says so on purpose). Control, run directly: Write of a similarly named new file -> exit 2 listing prior files",
+"how": "CHECKED BY ME: no settings, roster, router or setup names it, and its own header says so",
+"mine": true,
+"unplugged": true,
 "verdict": "did not act"
 },
 "promise-anchor-surface.sh": {
@@ -767,7 +780,9 @@
 "verdict": "did not act"
 },
 "translate-first-compose-prime.sh": {
-"how": "no door on main (not in settings.json, dads_table, roster, router or setup-hooks; header says so on purpose). Control, run directly: printed TRANSLATE-FIRST",
+"how": "CHECKED BY ME: no settings, roster, router or setup names it, and its own header says so",
+"mine": true,
+"unplugged": true,
 "verdict": "did not act"
 },
 "translation_floor": {

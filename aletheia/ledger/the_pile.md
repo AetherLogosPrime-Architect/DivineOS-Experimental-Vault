@@ -1,6 +1,6 @@
 As of 2026-12-23 evening, after the map's first pass. Keep this short and current. Dad gets three lines from it, never the whole thing.
 
-WAITING ON DAD'S TYPED YES: 939 (held words; it leaks today), 820 (repair record), 832 (landing warning), 940 (chime).
+WAITING ON DAD'S TYPED YES: 820 (repair record), 832 (landing warning). 940 LANDED; 939 LANDED. NEXT FOR ME: read c92476880. OPEN: a peer message can still release a hold until the positive stamp is built.
 HAS HIS YES, NOT LANDED: 907 (keeps his asks open; Aether's, its stamp wants a fuller walk).
 LANDED 12-23: 922 (test runs share memory). NOT RUNNING YET: landed is not the same as in their copies (12-23: 922 only in Aether's; 937 in neither). A fix counts when both copies have it.
 AETHER, IN THIS ORDER: (1) one kept-out question every printer asks, keep-out folded in (939 held lives here) (2) positive stamp for his yes (3) push watcher.
