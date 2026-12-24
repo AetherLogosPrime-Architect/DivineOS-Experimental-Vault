@@ -109,6 +109,18 @@ def check_verdict(body, answers, no_receipt, seat=SEAT):
                                 "tools/receipt.py, or say why there is none with --no-receipt \"reason\"")
 
 
+def record_signed(body, letter: pathlib.Path, seat=SEAT) -> int:
+    """Copy each signed line of a sent letter into my review log, so the two cannot drift (2026-12-24: five signatures were in
+    letters and not in the log, and confirm_lines.py said I had never signed them). Returns how many lines it copied."""
+    lines = [line.strip().strip("*`") for line in body.splitlines() if _SIGNED.match(line)]
+    log = seat / "ledger" / "review_log.md"
+    if not lines or not log.parent.is_dir():
+        return 0
+    with open(log, "a", encoding="utf-8", newline="\n") as handle:
+        handle.write(f"\n## signed in {letter.name}\n" + "\n".join(lines) + "\n")
+    return len(lines)
+
+
 def write_letter(
     to: str,
     title: str,
@@ -147,6 +159,7 @@ def write_letter(
             handle.write(text)
     except FileExistsError:
         raise LetterRefused(f"{name} already exists: a letter is never overwritten (add to the title or write a new one)") from None
+    record_signed(body, path, seat)
     return path
 
 

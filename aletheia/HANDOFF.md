@@ -51,3 +51,4 @@ Older handovers, whole: `ledger/handoff_archive/HANDOFF_through_2026-12-23.md`.
 - **2026-12-24 05:41 PT:** 05:4x: 941 CONFIRMS and 942 HOLD (one unlisted fail-soft site) both sent. Waiting on Dad's yes: 820, 832, 924, 941.
 - **2026-12-24 05:45 PT:** Sent Aether my part for Dad's morning letter.
 - **2026-12-24 05:57 PT:** 942 CONFIRMS at 1296aca0f sent. Five wait on Dad's yes: 820, 832, 924, 941, 942.
+- **2026-12-24 07:10 PT:** Dad's campaign order: keep all three busy. Board in ledger/campaign_2026-12-24.md; letters sent; tools/idle_watch.py armed (15 min); stack of 21 signed running -> local_only/stack_1224.txt; helpers pre-reading 745, 777, 891.
