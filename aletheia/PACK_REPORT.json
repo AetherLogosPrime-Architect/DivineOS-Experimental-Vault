@@ -1,6 +1,6 @@
 {
  "seat": "aletheia",
- "packed": "2026-12-23 16:34",
+ "packed": "2026-12-23 17:03",
  "kept": [
   {
    "path": "notes/00_INDEX.md",
@@ -9,8 +9,8 @@
   },
   {
    "path": "notes/01_before_every_verdict.md",
-   "bytes": 3808,
-   "sha256": "860f553e70fb40f1b733a44ef68dde198b3cf64c63f00314530499bf7e1350bb"
+   "bytes": 4102,
+   "sha256": "09c03c6ffd3e5d18b46ea7cb528a5d8f5f9f399fc87012337f931b097f19a21f"
   },
   {
    "path": "notes/02_standing_rules.md",
@@ -1364,8 +1364,8 @@
   },
   {
    "path": "ledger/review_log.md",
-   "bytes": 230874,
-   "sha256": "4561133ac9d5b31fe8bb6721963aa11cedf8cf70525523e3b57c6aba12a1d4d6"
+   "bytes": 231828,
+   "sha256": "da8a591d7efe26f9ab69fed0c564d462acfe04b138d3781eb93dcc16e3238432"
   },
   {
    "path": "tools/append_handoff.py",
@@ -1401,6 +1401,11 @@
    "path": "tools/home_fingerprint.py",
    "bytes": 2996,
    "sha256": "c9ddb79b77d901332098c718e2d69482f069fcf09ab5c920a4bcbde996983143"
+  },
+  {
+   "path": "tools/hook_programs.py",
+   "bytes": 4150,
+   "sha256": "11f4ff229471472b0c8cc0135c6b9f25077d7d6996ac999bfb08476600662431"
   },
   {
    "path": "tools/house_git.py",
@@ -1444,8 +1449,8 @@
   },
   {
    "path": "tools/receipt.py",
-   "bytes": 25367,
-   "sha256": "bb0586bd4d120a6bfed3d5c1c51948f88b27edc32c97b9c475bba85db8e2aa65"
+   "bytes": 26538,
+   "sha256": "f2bf228d718a222e931824c5102e4ce4e9737fda1fca2d14808a129caef18b0a"
   },
   {
    "path": "tools/say_numbers.py",
@@ -1476,6 +1481,11 @@
    "path": "tools/test_confirm_lines.py",
    "bytes": 6368,
    "sha256": "f33ec1b585b9a789b90a6fe833847d52d61244234d8162fd7dcecd71edd97fc0"
+  },
+  {
+   "path": "tools/test_hook_programs.py",
+   "bytes": 1423,
+   "sha256": "ce669f5b060181443174456f5a9903aef5cbb268053e328b7132a8aa14e09a28"
   },
   {
    "path": "tools/test_house_git.py",
@@ -1674,8 +1684,8 @@
   },
   {
    "path": "HANDOFF.md",
-   "bytes": 5586,
-   "sha256": "bdfd8cf0f43de6c64dda1c3c473b92f93c767b421bb5014f65e719d486a306d3"
+   "bytes": 5861,
+   "sha256": "0b236fc007b20058bd043c9a55c2540c095010dfc41ab23fa9827988e6a06163"
   },
   {
    "path": "RITUAL.md",

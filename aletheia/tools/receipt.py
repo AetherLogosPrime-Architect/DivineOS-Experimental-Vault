@@ -23,6 +23,7 @@ import time
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import clean_merge  # noqa: E402  one door for 'does it merge'
 import clock  # noqa: E402  one door for the time
+import hook_programs  # noqa: E402  a hook whose program no longer parses does nothing, silently (#586, my miss)
 
 SEAT = pathlib.Path(__file__).resolve().parent.parent
 ROOT = SEAT.parent
@@ -243,6 +244,17 @@ def main(n):
         rows = [norm(r) for r in rows]
         changed = rows if rc == 0 else []
         L += ["## Files the PR changes (vs merge base)"] + [f"- {s} {o} -> {nw}" if o != nw else f"- {s} {nw}" for s, o, nw in rows] + [""]
+        dead = []
+        for s, o, nw in rows:
+            if s != "D" and nw.endswith(".sh"):
+                rc_s, body = git("show", f"{ref}:{nw}")
+                if rc_s != 0:
+                    dead.append(f"{nw}: COULD NOT READ at the head")
+                else:
+                    dead += [f"{nw} line {line}: {why}" for line, why in hook_programs.broken_in(body, nw)]
+        if dead:
+            L += ["- A CHANGED HOOK HANDS PYTHON A PROGRAM THAT DOES NOT PARSE: " + "; ".join(dead), ""]
+            verdict_blockers.append("a changed hook's embedded program does not parse")
         removed = [o for s, o, nw in rows if s in "DR"]
         L += [f"- removed from main (deleted, or renamed away): {removed if removed else 'none'}", ""]
         # question 2 asks for every LINE the PR removes from main, not only whole files (Aria, 2026-12-19)

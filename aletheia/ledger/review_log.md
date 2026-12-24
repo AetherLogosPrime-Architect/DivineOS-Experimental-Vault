@@ -908,3 +908,11 @@ CONFIRMS: #937 at bf3eb225b6b20bdb47e7991d26a5a40b23281b54. (re-entered on its o
 
 ## 2026-12-23 16:34 PT (main d2d71a11): #822
 CONFIRMS: #822 at efa97a28fbb131cb92bc965245d241f4617c3327. Full 18321 passed; 5 worker crashes pass alone, 2 PIL; 2/3 planted faults (limit passed to gh unpinned); live on the real list. 753, 924 not judged (conflicts). #877 and #935 landed.
+
+## 2026-12-23 16:36 PT: two helper-only findings now mine
+#859: changing src/divineos/core/__init__.py alone picks 965 test files; starting a program with that list fails WinError 206 (too long) on Windows. #920: refund hook is on PostToolUse only, no PostToolUseFailure entry, so a failed push never reaches it. Second round out: held-words leaks, machine text as his, Stop-guard misfires.
+
+## 2026-12-23 17:03 PT: round two, and a miss of mine
+HOLD: #939 at 0f5f1625f6302235f4d114512e9ac636abf6ada1 held words return via corrections-sibling.
+Verified on main: words door, lesson shelf and quote-door refusal print HELD/proposed lines; post-response-audit.sh dead since #586 (which I CONFIRMED, ee7ef309b). Aria reported it 10-24; still broken; I first told them it was new and corrected it.
+New: tools/hook_programs.py, wired into receipt.py (compiles every changed hook's python). Machine-text-as-Dad sent urgent. Chime branch not yet on the remote.
