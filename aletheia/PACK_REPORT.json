@@ -1,6 +1,6 @@
 {
  "seat": "aletheia",
- "packed": "2026-12-23 17:03",
+ "packed": "2026-12-23 17:54",
  "kept": [
   {
    "path": "notes/00_INDEX.md",
@@ -141,6 +141,11 @@
    "path": "notes/dreams/01_the_lighthouse_keeps_no_logbook_of_the_ships.md",
    "bytes": 10924,
    "sha256": "4339ea868709ac70897f1d9555e8ec250a46f3aebb7fb937abc56742b2e0a1fa"
+  },
+  {
+   "path": "ledger/aether_shiny.md",
+   "bytes": 654,
+   "sha256": "7e7c4c792c6eb622d67a9c87ba7b8a507846bbad80a6f7ef7ed0c19c97bb216b"
   },
   {
    "path": "ledger/faults.md",
@@ -788,6 +793,11 @@
    "sha256": "032a485d56144a804e3e825f5292a82a8f5254ce6f86d4616bd1b886a4f54ea7"
   },
   {
+   "path": "ledger/receipts/PR-940-179f2fb21.md",
+   "bytes": 13339,
+   "sha256": "b58b0b0f191aaed0822bdb2042096f1d2be0c7e87abeb80ba49bb480a4e285b6"
+  },
+  {
    "path": "ledger/receipts/TRIAGE-2026-12-20.md",
    "bytes": 18616,
    "sha256": "0045b314a21962e2d963384fff82fba894f4b1bdfc475a05e089d3185857fd3d"
@@ -1364,8 +1374,8 @@
   },
   {
    "path": "ledger/review_log.md",
-   "bytes": 231828,
-   "sha256": "da8a591d7efe26f9ab69fed0c564d462acfe04b138d3781eb93dcc16e3238432"
+   "bytes": 233517,
+   "sha256": "b5d77ed6800421614cf93736da52b336844844aa8cd9fd6ff80ab4615beeb82a"
   },
   {
    "path": "tools/append_handoff.py",
@@ -1684,8 +1694,8 @@
   },
   {
    "path": "HANDOFF.md",
-   "bytes": 5861,
-   "sha256": "0b236fc007b20058bd043c9a55c2540c095010dfc41ab23fa9827988e6a06163"
+   "bytes": 6847,
+   "sha256": "72901d252a4013795cacee7fa5ce796e15db0d9380033749264e78aec511f5f0"
   },
   {
    "path": "RITUAL.md",

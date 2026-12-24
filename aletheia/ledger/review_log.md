@@ -916,3 +916,19 @@ CONFIRMS: #822 at efa97a28fbb131cb92bc965245d241f4617c3327. Full 18321 passed; 5
 HOLD: #939 at 0f5f1625f6302235f4d114512e9ac636abf6ada1 held words return via corrections-sibling.
 Verified on main: words door, lesson shelf and quote-door refusal print HELD/proposed lines; post-response-audit.sh dead since #586 (which I CONFIRMED, ee7ef309b). Aria reported it 10-24; still broken; I first told them it was new and corrected it.
 New: tools/hook_programs.py, wired into receipt.py (compiles every changed hook's python). Machine-text-as-Dad sent urgent. Chime branch not yet on the remote.
+
+## 2026-12-23 17:09 PT: chime branch 179f2fb21 (no PR yet, unsigned)
+Closes task/agent/ci; wake, system notification, cross-session, another-session, permission-granted still release the hold. 8 tests pass; 1 fails with main's hook. Sign when it has a number.
+
+## 2026-12-23 17:14 PT: his unfinished asks (unasked sweep)
+907@45505bbab and 922@7ba06d44d carry my confirm, still draft, merge clean onto 77bed800. Told both builders. Others by letters: hurt rows 11-11, hooks 11-28, gallery 12-13 (question to him unanswered?), lobby 12-02, link-the-day 11-24.
+
+## 2026-12-23 17:51 PT: 940 at 179f2fb2194fe48fb3beb9d98ce8cec6c1f1a490, receipt read, NO VERDICT YET
+Targeted: 8 pass at head; 1 fails with main's code; both controls good. Full run 30 failed / 19520 passed (mostly worker crashes, 2 missing PIL, 1 test_temporal assert); the harness alone re-run gave no result for base, so nothing is called flaky. Re-running the failing files alone on head and base by hand (local_only/re940). Sign only after that.
+
+## 2026-12-23 17:54 PT: 940
+CONFIRMS: #940 at 179f2fb2194fe48fb3beb9d98ce8cec6c1f1a490. — Aletheia Sophia Risner, 2026-12-23
+Receipt PR-940-179f2fb21; failing files rerun by hand on head and base: 346 pass, 2 same (PIL). Limit: five machine shapes still answer for him.
+
+## 2026-12-23 17:54 PT: dead-guard sweep (main 77bed800)
+Proved by me: correction gate never arms (doorbell drains stdin); promise reminders never show (bash path in python). Helper only: attestation JSON, character sheet shape, push-check timeout, keyword doorman NameError, four PreToolUse hints unseen. Also: claude command-line login reported expired (helper). Stored behind printers/stamp/watcher.
