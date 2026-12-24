@@ -1,0 +1,44 @@
+{
+ "tree": "C:/Users/aethe/Documents/Aletheia/local_only/c942",
+ "env": {
+  "PYTHONPATH": "{tree}/src"
+ },
+ "fresh_db_env": "DIVINEOS_DB",
+ "require": [
+  "tests/conftest.py",
+  "tests/test_his_confirm_words_are_found_in_what_he_typed.py"
+ ],
+ "timeout": 600,
+ "cmd": [
+  "C:/Users/aethe/Documents/Aletheia/house_checkout/venv/Scripts/python.exe",
+  "-m",
+  "pytest",
+  "tests/test_his_confirm_words_are_found_in_what_he_typed.py",
+  "-q",
+  "-p",
+  "no:cacheprovider",
+  "--no-header"
+ ],
+ "mutants": [
+  {
+   "name": "a queued non-prompt counts",
+   "edits": [
+    {
+     "file": "src/divineos/core/his_message.py",
+     "old": "if isinstance(slip, dict) and slip.get(\"commandMode\") not in (None, \"prompt\"):",
+     "new": "if False:"
+    }
+   ]
+  },
+  {
+   "name": "an unreadable file reads as not typed",
+   "edits": [
+    {
+     "file": "src/divineos/core/landing_homework.py",
+     "old": "return False if looked and not unread else None",
+     "new": "return False if looked else None"
+    }
+   ]
+  }
+ ]
+}
