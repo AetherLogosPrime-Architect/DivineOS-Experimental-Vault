@@ -952,3 +952,5 @@ Modules 836: 581 bite, 5 blind, 215 no test imports, 28 nothing to remove, 6 inc
 ## 2026-12-24 01:01 PT: (night) pre-read d56512c32, NOT a verdict (not pushed): 684 accepted since 12-20, 0 machine-shaped; 17 pass; 20-char floor; accepts any window. Not done: full run, faults, end to end. No unreviewed open PR (844/861 confirmed, 853 held at current heads).
 
 ## 2026-12-24 05:29 PT: 941 CONFIRMS@a4e512e6f (19564 pass, 2 pre-existing PIL; real index 40 kept back, 0 slips; faults 6/9, three unpinned but working, pins in ledger/proof/my_tools/tests_for_941_pins.py). 942@d0ec4a4d7: same change as early read, faults 5/6, full run going, no verdict yet.
+
+## 2026-12-24 05:41 PT: 942 HOLD@d0ec4a4d7: one introduced failure, test_failure_path_refuses names his_words_were_typed (except OSError: continue); passes on main. Otherwise holds (19557 pass, faults 5/6).

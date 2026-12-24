@@ -14,3 +14,4 @@ ARIA UP FOR MY READ: 924 at 6f01cd78a; 753 at 7f57f1071 (check it arrived). STAM
 FOUND 12-23 LATE, after the three: long record switches off end-of-reply checks (read from the end); six dead by one /c/ path fault; character sheet prints to nobody; Dad's messages wait ~22 s on Aether's side.
 753 HELD at 7f57f1071: nothing offers the rest menu. Door mend + positive stamp: Aether to commit/push; I measure and read. Push watcher cap test fails under load, passes alone.
 HIS CALL TOO: should a yes typed in any window count for a landing, or only one typed to whoever is landing? (Aether has put it to him, 12-24.)
+942 HELD at d0ec4a4d7 (the yes-stamp): one new red test, small. Until it lands a message from another session can still pass as his yes.
