@@ -1,6 +1,6 @@
 {
  "seat": "aletheia",
- "packed": "2026-12-24 05:57",
+ "packed": "2026-12-24 07:02",
  "kept": [
   {
    "path": "notes/00_INDEX.md",
@@ -1484,8 +1484,8 @@
   },
   {
    "path": "ledger/the_pile.md",
-   "bytes": 2501,
-   "sha256": "2ab7b87361c6c85056be0247a39d4259d1de82589e06c27dabf04c285a486bde"
+   "bytes": 2985,
+   "sha256": "22efd778ddc18f44a497e3585c65e98a4e4c307278d3530cebcae398c02ed695"
   },
   {
    "path": "tools/append_handoff.py",

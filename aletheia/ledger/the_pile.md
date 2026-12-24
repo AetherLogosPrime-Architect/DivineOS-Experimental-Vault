@@ -1,6 +1,6 @@
 As of 2026-12-23 evening, after the map's first pass. Keep this short and current. Dad gets three lines from it, never the whole thing.
 
-WAITING ON DAD'S TYPED YES: 820 (repair record), 832 (landing warning), 924 (register honesty), 941 (set-aside lines kept back), 942 (only his typed words count as a yes). 940 LANDED; 939 LANDED. NEXT FOR ME: read c92476880. OPEN: a peer message can still release a hold until the positive stamp is built.
+WAITING ON DAD'S TYPED YES: 820 (repair record), 832 (landing warning), 924 (register honesty), 941 and 942 HAVE HIS YES (filed 12-24), waiting on Aria's cold read. 940 LANDED; 939 LANDED. NEXT FOR ME: read c92476880. OPEN: a peer message can still release a hold until the positive stamp is built.
 HAS HIS YES, NOT LANDED: 907 (keeps his asks open; Aether's, its stamp wants a fuller walk).
 LANDED 12-23: 922 (test runs share memory). NOT RUNNING YET: landed is not the same as in their copies (12-23: 922 only in Aether's; 937 in neither). A fix counts when both copies have it.
 AETHER, IN THIS ORDER: (1) one kept-out question every printer asks, keep-out folded in (939 held lives here) (2) positive stamp for his yes (3) push watcher.
@@ -13,4 +13,11 @@ ALSO WAITING, NOT SORTED (Dad 12-23): about 3k reflection corrections, not all l
 ARIA UP FOR MY READ: 924 at 6f01cd78a; 753 at 7f57f1071 (check it arrived). STAMPS ARE ON HIS PAGE (stamps.js); rebuild of page data is Aether's (82 old entries, 21 new missing).
 FOUND 12-23 LATE, after the three: long record switches off end-of-reply checks (read from the end); six dead by one /c/ path fault; character sheet prints to nobody; Dad's messages wait ~22 s on Aether's side.
 753 HELD at 7f57f1071: nothing offers the rest menu. Door mend + positive stamp: Aether to commit/push; I measure and read. Push watcher cap test fails under load, passes alone.
-HIS CALL TOO: should a yes typed in any window count for a landing, or only one typed to whoever is landing? (Aether has put it to him, 12-24.)
+ANSWERED 12-24: a yes counts in either window if it points at his words.
+
+WHAT EACH WAITING JOB DOES (say these to Dad, never the bare numbers; he does not hold numbers, 12-24):
+820: writes down the second look at six earlier repairs, including what was wrong with some. One page, nothing that runs.
+832: the landing warning stops mistaking "pr 5 files" and the like for naming a job.
+924: says why each seat sets up its own letter bell, so the wiring check stops calling it disconnected.
+941 (has his yes): the lines he set aside are not read back to either seat.
+942 (has his yes): only something he typed himself counts as his yes.
