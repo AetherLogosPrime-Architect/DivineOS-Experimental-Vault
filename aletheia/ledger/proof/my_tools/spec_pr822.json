@@ -1,0 +1,58 @@
+{
+ "tree": "C:/Users/aethe/Documents/Aletheia/local_only/pr822t",
+ "env": {
+  "PYTHONPATH": "{tree}/src"
+ },
+ "fresh_db_env": "DIVINEOS_DB",
+ "require": [
+  "tests/conftest.py",
+  "tests/test_open_prs_is_never_silently_cut_short.py",
+  "tests/test_landing_status.py",
+  "tests/test_landing_briefing_row.py"
+ ],
+ "timeout": 600,
+ "cmd": [
+  "C:/Users/aethe/Documents/Aletheia/house_checkout/venv/Scripts/python.exe",
+  "-m",
+  "pytest",
+  "tests/test_open_prs_is_never_silently_cut_short.py",
+  "tests/test_landing_status.py",
+  "tests/test_landing_briefing_row.py",
+  "-q",
+  "-p",
+  "no:cacheprovider",
+  "--no-header"
+ ],
+ "mutants": [
+  {
+   "name": "a full list trusted as whole",
+   "edits": [
+    {
+     "file": "src/divineos/core/landing_status.py",
+     "old": "or len(parsed) >= OPEN_PRS_CEILING",
+     "new": ""
+    }
+   ]
+  },
+  {
+   "name": "ceiling ignored, asks for 100 again",
+   "edits": [
+    {
+     "file": "src/divineos/core/landing_status.py",
+     "old": "str(OPEN_PRS_CEILING),",
+     "new": "\"100\","
+    }
+   ]
+  },
+  {
+   "name": "off by one at the ceiling",
+   "edits": [
+    {
+     "file": "src/divineos/core/landing_status.py",
+     "old": "len(parsed) >= OPEN_PRS_CEILING",
+     "new": "len(parsed) > OPEN_PRS_CEILING"
+    }
+   ]
+  }
+ ]
+}

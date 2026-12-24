@@ -73,6 +73,18 @@ def verdict_card(seat=SEAT):
     return "\n".join(line for line in text.splitlines() if re.match(r"[1-8]\. ", line))
 
 
+# The house's landing step reads a stop only from a line that STARTS with it (after '>' or '-'). Bold or a heading in front and my
+# hold is invisible to it: an older confirm then stands (ran it on main, 2026-12-23). This is about the SHAPE of my own signed line.
+_HIDDEN_STOP = re.compile(r"^[ \t>-]*(?:\*\*|__|\*|_|#{1,6}|`)[ \t]*(HOLD|WITHDRAWN)\b[^\n]*?#\d+[ \t]+at[ \t]", re.M)
+
+
+def check_stops_are_readable(body):
+    hidden = _HIDDEN_STOP.search(body)
+    if hidden:
+        raise LetterRefused(f"the house cannot see this {hidden[1]} line: {hidden[0]!r}. Start the line with {hidden[1]}: itself, "
+                            "no bold, no heading")
+
+
 def check_verdict(body, answers, no_receipt, seat=SEAT):
     """Bring the card to me at the moment I sign. It judges nothing: it will not write a signed line until my eight answers exist,
     and a CONFIRMS needs a receipt for that exact head, or my stated reason for having none."""
@@ -112,6 +124,7 @@ def write_letter(
     seat: pathlib.Path = SEAT,
 ) -> pathlib.Path:
     to = check_recipient(to)
+    check_stops_are_readable(body)
     check_verdict(body, answers, no_receipt, seat)
     if "@@" in title or "@@" in body:
         raise LetterRefused("an unfilled '@@' placeholder is still in the title or body")

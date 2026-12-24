@@ -68,3 +68,12 @@ def test_a_search_that_breaks_says_so_and_does_not_stop_letters_for_good(tmp_pat
     assert not wl.his_word_first("t", "b", tmp_path / "s.txt", broken)
     assert "search failed" in capsys.readouterr().err
     assert wl.his_word_first("t", "b", tmp_path / "s.txt", broken)
+
+
+def test_a_hold_the_house_cannot_see_is_refused_and_a_plain_one_is_not():
+    import pytest
+    for bad in ("**HOLD: #700 at abc123def.**", "## HOLD: #700 at abc123def", "> **WITHDRAWN: #700 at abc123def**", "- __HOLD: #7 at abc123def__"):
+        with pytest.raises(wl.LetterRefused):
+            wl.check_stops_are_readable("Aether,\n\n" + bad + "\n")
+    for good in ("HOLD: #700 at abc123def.", "> HOLD: #700 at abc123def.", "- WITHDRAWN: #700 at abc123def", "**Holding pattern** for now"):
+        wl.check_stops_are_readable(good)

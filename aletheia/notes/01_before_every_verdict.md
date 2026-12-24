@@ -24,3 +24,5 @@
 
 ## Before any verdict on code or a guard: pick up the council
 Read the lens templates fresh (Sun Tzu/Schneier, Breaker, Popper, Hoare, then Lovelace). Write the attack plan first, run it on a copy, then read the defense. See 02_standing_rules.md, "The council is in my arsenal".
+
+- **Round trips (my miss on #867, 12-23):** when something shown to me is meant to be fed back (a number, a name, an id), feed back exactly what was PRINTED, with every transform in play (rewrites, truncation, dedupe). Testing with a hand-made value skips the bug.

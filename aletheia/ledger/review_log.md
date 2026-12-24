@@ -890,3 +890,17 @@ CONFIRMS: #936 at 50f4769eab2534a72298459913ff3c779e5c782b (replaces HOLD at ad3
 ## 2026-12-23 15:35 PT (main 772b6810): #935 and #937 re-signed; one recommendation WITHDRAWN
 CONFIRMS: #935 at c28aa48865a43e4bd463056ffabe793f2db01b0a. CONFIRMS: #937 at bf3eb225b6b20bdb47e7991d26a5a40b23281b54. Delta: one docs/drafts file each; suite not re-run.
 WITHDRAWN: my advice (earlier today) to set CLAUDE_CODE_USE_POWERSHELL_TOOL=0 and force guards onto PowerShell. Dad ruled 2026-12-07: PowerShell is his emergency key, not to be blocked. I advised without looking for his word.
+
+## 2026-12-23 16:17 PT (main 772b6810): 867 and 868 WITHDRAWN (Aria's find, reproduced); 849 and 779 held
+WITHDRAWN: #867 at 2f19af552d0d1b840d8d8701df6a5b5f0e860456
+HOLD: #867 at 2f19af552d0d1b840d8d8701df6a5b5f0e860456 keep-out by the printed number does nothing for a softened line.
+WITHDRAWN: #868 at 67070c9535f8aa694c253fb71cd1f7a454081986
+HOLD: #868 at 67070c9535f8aa694c253fb71cd1f7a454081986 same code.
+HOLD: #849 at a22039c821b7bedd568c084cf210aa4e65f0fed9 supersedes real lessons; complaint still filed.
+HOLD: #779 at 33feaeed1cea6d00de466832e4d1047780066abd seat can end his away; night letter date splits; command unpinned.
+No verdict: 852, 753, 924 no longer merge.
+My miss on 867: never tried keep-out on a line with a rewrite. Rule: feed back exactly what the house PRINTED, under every transform.
+
+## 2026-12-23 16:33 PT (main 772b6810): landed pieces, run through their real doors
+Sent Aether. Rerun by me: #925 other seat told Dad answered when he said nothing (a task notice counts as his message); #909/#889 HELD/proposed words printed to the sibling via doorbell-user-prompt-submit.sh; #910 bold/heading HOLD invisible to ship (none of the open ones exposed: 896, 874 were re-confirmed later). Helper only: #920 refund, #859 arg list, #864 stale main, #776 crossing letter, #929 test helper rename, #915 minutes, #926 push refs.
+Earlier today also sent Aether: push_watcher one look 29.6 s on Windows (names only 0.00 s), test timeouts kill workers (embedding inside the timer), guard friction.
