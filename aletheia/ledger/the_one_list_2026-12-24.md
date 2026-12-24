@@ -27,7 +27,6 @@ The bracket number is for the clerk, not for him.
 - The arrival exam tells apart "did not reach the turn" from "was never indexed". [874]
 
 ## Written records only, nothing that runs
-- 150 finished drafts move into an archive folder, so what is still open can be seen. Nothing is deleted. [892]
 - The second read of three older jobs. [782]
 - The second read of six earlier repairs. [820]
 
@@ -35,5 +34,4 @@ The bracket number is for the clerk, not for him.
 - Says why each seat sets up its own letter bell, so the wiring check stops calling it disconnected. [924]
 
 ## Already have your yes, waiting on other steps
-- His set-aside lines are not read back [941]; only words he typed count as his yes [942]: everything is in, ready to land.
 - His asks stay open until they are live [907]: wants a fuller walk.

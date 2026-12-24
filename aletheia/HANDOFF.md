@@ -84,3 +84,8 @@ Older handovers, whole: `ledger/handoff_archive/HANDOFF_through_2026-12-23.md`.
 - **2026-12-24 13:42 PT:** Aether's running copy: 943/944 src matches signed (80 tests pass on a copy); test_question_hold.py still conflicted; build door locked, waits on Dad's answer in Aether's window.
 - **2026-12-24 13:55 PT:** Aether's running copy verified on a copy 91/91 (uncommitted). Aria's lacks 943/944. Next: 745 and 777 when uploaded.
 - **2026-12-24 13:59 PT:** Sorted Aria's copy-only list: 49 wrongly listed absent (.claude, all differ); 2854 truly absent, none deliberately removed on main. Sent.
+- **2026-12-24 14:59 PT:** Early look 777 1a37fc2de: behaves; both real doors untested (sent). Aether's running copy committed with 943/944. Watching: 931, 745, 777, 891.
+- **2026-12-24 15:08 PT:** Early read e5fc1ea77: work-item close releases the lock (do not send); # comment hides later lines, live on main in 3 doors. Sent Aether.
+- **2026-12-24 15:12 PT:** Withdrew #892 confirm (signed over own 12-20 hold). 17 on his list. OWED: write_letter must refuse a confirm when the log holds a HOLD at that head.
+- **2026-12-24 15:32 PT:** His word: no waiting; after-circle lock mend first, sent both. MINE: keep working, do not end a turn while there is work; stack17 running.
+- **2026-12-24 15:44 PT:** DONE: write_letter refuses a CONFIRMS over my own HOLD/WITHDRAWN at that head (--was-held); stack_test takes full paths. After-circle lock: AETHER holds it (needs Dad's own yes). 777 a0414c647 early read good, asked upload. 931 uploading.

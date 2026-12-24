@@ -1,0 +1,70 @@
+{
+ "tree": "C:/Users/aethe/Documents/Aletheia/local_only/o777",
+ "env": {
+  "PYTHONPATH": "{tree}/src"
+ },
+ "fresh_db_env": "DIVINEOS_DB",
+ "require": [
+  "tests/conftest.py",
+  "tests/test_deletion_of_nothing_is_not_a_deletion.py",
+  "tests/test_scratch_paths_are_not_the_house.py",
+  "tests/test_deletion_discipline.py",
+  "tests/test_a_relative_path_is_judged_where_the_shell_stands.py"
+ ],
+ "timeout": 600,
+ "cmd": [
+  "C:/Users/aethe/Documents/Aletheia/house_checkout/venv/Scripts/python.exe",
+  "-m",
+  "pytest",
+  "tests/test_deletion_of_nothing_is_not_a_deletion.py",
+  "tests/test_scratch_paths_are_not_the_house.py",
+  "tests/test_deletion_discipline.py",
+  "tests/test_a_relative_path_is_judged_where_the_shell_stands.py",
+  "-q",
+  "-p",
+  "no:cacheprovider",
+  "--no-header"
+ ],
+ "mutants": [
+  {
+   "name": "delete door forgets the folder",
+   "edits": [
+    {
+     "file": "src/divineos/core/hook_surfaces.py",
+     "old": "block_reason(command, cwd=payload.get(\"cwd\") or None)",
+     "new": "block_reason(command)"
+    }
+   ]
+  },
+  {
+   "name": "hook-edit door forgets the folder",
+   "edits": [
+    {
+     "file": ".claude/hooks/check-council-required.sh",
+     "old": "tool_name, file_paths, bash_command, cwd=data.get('cwd') or None",
+     "new": "tool_name, file_paths, bash_command"
+    }
+   ]
+  },
+  {
+   "name": "unknown folder trusted for edits",
+   "edits": [
+    {
+     "file": "src/divineos/core/gravity_classifier.py",
+     "old": "            if not cwd:\n                return False",
+     "new": "            if not cwd:\n                cwd = str(root)\n            if False:\n                return False"
+    }
+   ]
+  },
+  {
+   "name": "unknown folder trusted for deletes",
+   "edits": [
+    {
+     "file": "src/divineos/core/deletion_discipline.py",
+     "old": "            if not cwd:\n                return False",
+     "new": "            if not cwd:\n                cwd = '.'\n            if False:\n                return False"
+    }
+   ]
+  }
+ ]
+}

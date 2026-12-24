@@ -22,3 +22,10 @@ def test_a_very_long_file_list_is_handed_over_in_a_file(tmp_path):
     assert len(args) == 1 and args[0].startswith("@")
     assert __import__('pathlib').Path(args[0][1:]).read_text(encoding="utf-8").split("\n") == files
     assert s.file_args(files[:3], tmp_path) == files[:3]
+
+
+def test_a_short_engine_address_is_made_whole(tmp_path, monkeypatch):
+    (tmp_path / "py.exe").write_text("")
+    monkeypatch.chdir(tmp_path)
+    assert s.full_python("py.exe") == str((tmp_path / "py.exe").resolve())
+    assert s.full_python("python") == "python"

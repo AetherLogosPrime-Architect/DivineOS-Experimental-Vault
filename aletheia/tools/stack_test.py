@@ -188,6 +188,13 @@ def render(r: Report) -> str:
     return "\n".join(lines)
 
 
+def full_python(python: str) -> str:
+    """The tests run from inside the merged copy, so a short address to the engine is not found there (2026-12-24, twice in
+    one afternoon: the engine, then the work folder). A bare command name is left for the system to look up."""
+    path = pathlib.Path(python)
+    return str(path.resolve()) if path.exists() else python
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--repo", required=True)
@@ -198,7 +205,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--workdir", default=str(pathlib.Path.cwd() / "stack_work"))
     ap.add_argument("--jobs", type=int, default=4)
     args = ap.parse_args(argv)
-    report = stack_test(args.repo, args.base, args.heads, args.python, args.needles, pathlib.Path(args.workdir), args.jobs)
+    report = stack_test(args.repo, args.base, args.heads, full_python(args.python), args.needles, pathlib.Path(args.workdir).resolve(), args.jobs)
     print(render(report))
     return report.exit_code
 

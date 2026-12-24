@@ -1029,3 +1029,7 @@ HOLD: #745 at 73c1ec8f88c53a5f59b698889e2c7e82e3307174. — Aletheia Sophia Risn
 ## 2026-12-24 13:21 PT, PR 745 new head
 HOLD: #745 at 73c1ec8f88c53a5f59b698889e2c7e82e3307174. — Aletheia Sophia Risner, 2026-12-24
 Alone ok (faults 6/6, my cases pass). Merged with 944 (2b209ffab): 2 of its tests fail, opposite rules when messages unreadable. Full record stopped, not measured. Mend: build on 944.
+
+## 2026-12-24 15:12 PT, PR 892 confirm withdrawn
+WITHDRAWN: #892 at 53933d1f43bfcc6afdaf8f6c160ceeda7ce5df81. — Aletheia Sophia Risner, 2026-12-24
+I signed this morning over my own 12-20 HOLD at the same head (two unfinished drafts archived). removal_is_a_build still unbuilt. Lesson: before signing, search this log for the same head.
