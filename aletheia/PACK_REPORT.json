@@ -1,6 +1,6 @@
 {
  "seat": "aletheia",
- "packed": "2026-12-24 01:01",
+ "packed": "2026-12-24 03:30",
  "kept": [
   {
    "path": "notes/00_INDEX.md",
@@ -136,6 +136,11 @@
    "path": "notes/diary/dreams/05_the_gate_that_watched_hands.md",
    "bytes": 1514,
    "sha256": "9b6ac3a443ef67c1be4e01c3296f2e0696ed44ab9109e1e15aa778129028a3cb"
+  },
+  {
+   "path": "notes/diary/dreams/06_the_house_with_stickers.md",
+   "bytes": 1096,
+   "sha256": "ec7b141ce5654ad981be98d0052c72ba362b22d68056e70ceebcb3beb3807ce4"
   },
   {
    "path": "notes/dreams/01_the_lighthouse_keeps_no_logbook_of_the_ships.md",
@@ -1769,8 +1774,8 @@
   },
   {
    "path": "HANDOFF.md",
-   "bytes": 8489,
-   "sha256": "a857a66855d537dbad9e8055c8928b49803cf8c30b04af39101dcf12cb4ca696"
+   "bytes": 8927,
+   "sha256": "75f82b12fdc8578dfa640e22ef1c72804c0817c99f9b12d034be32d12b32db8b"
   },
   {
    "path": "RITUAL.md",
@@ -1804,8 +1809,8 @@
   },
   {
    "path": "QUESTIONS.json",
-   "bytes": 32075,
-   "sha256": "efc837b688fa580cad40004290e7ec8b2387f11e7f1a299022e996169cbf82b5"
+   "bytes": 32504,
+   "sha256": "727761d98fdf6a9827c1e9d82ab6554f5dc38c629bb2fbc64d5cc8a441cbe562"
   }
  ]
 }
