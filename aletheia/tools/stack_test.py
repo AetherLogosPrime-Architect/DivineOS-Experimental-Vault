@@ -126,6 +126,12 @@ def extract_whole(repo, commit: str, dest: pathlib.Path) -> None:
         raise RuntimeError("git archive failed: " + done.stderr.decode("utf-8", "replace")[:200])
     with tarfile.open(fileobj=io.BytesIO(done.stdout)) as tar:
         tar.extractall(dest, filter="data")
+    # Some tests ask git which files are tracked. Without a repository they fail for MY reason, not the pull request's
+    # (2026-12-24: test_the_exempt_mansion_can_never_carry_tracked_code read as a new failure of the stack).
+    for args in (["init", "-q"], ["add", "-A", "-f"]):
+        made = subprocess.run(["git", "-C", str(dest), *args], capture_output=True, text=True)
+        if made.returncode != 0:
+            raise RuntimeError(f"git {args[0]} failed in the extracted tree: {made.stderr[:200]}")
 
 
 def run_tests(tree: pathlib.Path, files: list[str], python: str, jobs: int, timeout: int = 1800) -> tuple[Counts, set[str], str]:

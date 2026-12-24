@@ -21,3 +21,4 @@ WHAT EACH WAITING JOB DOES (say these to Dad, never the bare numbers; he does no
 924: says why each seat sets up its own letter bell, so the wiring check stops calling it disconnected.
 941 (has his yes): the lines he set aside are not read back to either seat.
 942 (has his yes): only something he typed himself counts as his yes.
+777 HELD (today): the loosened delete check lets two real deletions through; with Aether.

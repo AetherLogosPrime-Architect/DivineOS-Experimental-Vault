@@ -963,3 +963,9 @@ CONFIRMS: #924 at 6f01cd78aaf76f51109f63a878206c25ce79d562. — Aletheia Sophia 
 CONFIRMS: #931 at 9cf9f3cb19d7d60b7432b1fb979ae7a0c3eac13d. — Aletheia Sophia Risner, 2026-12-21
 CONFIRMS: #941 at a4e512e6ffa5fbc238a1b77aa87aa2c75fea28a5. — Aletheia Sophia Risner, 2026-12-24
 CONFIRMS: #942 at 1296aca0fb49c01fa1d8eb2bcad9955b35bdc5cb. — Aletheia Sophia Risner, 2026-12-24
+
+## signed in aletheia-to-aether-2026-12-24-777-held-it-frees-two-real-deletions.md
+HOLD: #777 at 2e7fa2e5cf11b41120421ab9ffc5b05a7b979edf
+
+## signed in aletheia-to-aria-2026-12-24-931-my-confirm-comes-off-for-one-missing-declaration.md
+HOLD: #931 at 9cf9f3cb19d7d60b7432b1fb979ae7a0c3eac13d

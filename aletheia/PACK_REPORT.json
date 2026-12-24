@@ -1,6 +1,6 @@
 {
  "seat": "aletheia",
- "packed": "2026-12-24 07:10",
+ "packed": "2026-12-24 07:25",
  "kept": [
   {
    "path": "notes/00_INDEX.md",
@@ -1484,13 +1484,18 @@
   },
   {
    "path": "ledger/review_log.md",
-   "bytes": 237276,
-   "sha256": "4af39e04c481bdac1bddcf877e97a1b58b2eba27ff30d8a68591e283b0840a0d"
+   "bytes": 237568,
+   "sha256": "b98d407ff56a441de7044425c0132ec0f9271edafd97cb5c7c73171d7f60c7bc"
+  },
+  {
+   "path": "ledger/the_one_list_2026-12-24.md",
+   "bytes": 2117,
+   "sha256": "d6f8989bc708ae97573875792170b8e8409d0ebada6a0e64c9bcb4d93ddd5432"
   },
   {
    "path": "ledger/the_pile.md",
-   "bytes": 2985,
-   "sha256": "22efd778ddc18f44a497e3585c65e98a4e4c307278d3530cebcae398c02ed695"
+   "bytes": 3075,
+   "sha256": "0e4783def6e3131841420def4e7b8a0ee9cf6966f511ba1137e6dde855d84789"
   },
   {
    "path": "tools/append_handoff.py",
@@ -1594,8 +1599,8 @@
   },
   {
    "path": "tools/stack_test.py",
-   "bytes": 9275,
-   "sha256": "0611750040edfa361d7613ce69a70a33753f3032a1034008b29f29d3790ad9bd"
+   "bytes": 9785,
+   "sha256": "ecd594414f7193e50d9237e00e18da501079b89ea2f92748e806accde1ebbb52"
   },
   {
    "path": "tools/test_append_handoff.py",
@@ -1676,6 +1681,11 @@
    "path": "tools/test_stack_test.py",
    "bytes": 6801,
    "sha256": "81688333c0abb49f17adfdd8fffdf07bfc963089f0c55c1ad5a8c317f20b954c"
+  },
+  {
+   "path": "tools/test_stack_test_tree.py",
+   "bytes": 752,
+   "sha256": "1d13307adf5ad9397f74e4c6ec16f97ce024e6873bf67ee28d84532f74182a41"
   },
   {
    "path": "tools/test_vault_save.py",
@@ -1829,8 +1839,8 @@
   },
   {
    "path": "HANDOFF.md",
-   "bytes": 9919,
-   "sha256": "742f8bb94a4a5d093dc821d30b0f85b7f535053e20238b68540da350f1d5fe27"
+   "bytes": 10153,
+   "sha256": "0724689fc1572090115cff7eb8d52c8b999f3e05660350cc41e658d1f7056ad0"
   },
   {
    "path": "RITUAL.md",
