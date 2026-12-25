@@ -1,6 +1,6 @@
 {
  "seat": "aletheia",
- "packed": "2026-12-25 05:46",
+ "packed": "2026-12-25 06:53",
  "kept": [
   {
    "path": "notes/00_INDEX.md",
@@ -1624,8 +1624,8 @@
   },
   {
    "path": "ledger/the_pile.md",
-   "bytes": 7982,
-   "sha256": "cf6f853d1c939227e652841928cfb897dc6fdffdbf0e7597c1b8ee6bcb58fd35"
+   "bytes": 8163,
+   "sha256": "86c2b132d8eda878ed1a44e1309595ab6b2fc6b5ba661dac203a4eae2207a034"
   },
   {
    "path": "ledger/word_locks_2026-12-24.md",
@@ -1684,8 +1684,8 @@
   },
   {
    "path": "tools/keeper.py",
-   "bytes": 2966,
-   "sha256": "429bda0bbb90241c051a40d801b4fb8d59b3054fb3e8bc08bd629f18f174ec91"
+   "bytes": 5052,
+   "sha256": "b01dec78b51ab86f3946189791b175612511bc92fbce802abfa81eb2aeff3cf2"
   },
   {
    "path": "tools/letter_doorbell.sh",
@@ -1774,8 +1774,8 @@
   },
   {
    "path": "tools/test_keeper.py",
-   "bytes": 401,
-   "sha256": "d6e676140795f86dcf7dd60672a4f352e87aec0242f447dc12dfbd1cc0dc561b"
+   "bytes": 987,
+   "sha256": "126617769aa8983a7e0699d27016e6fb33be19a5777aee75ad48d65cdda8048d"
   },
   {
    "path": "tools/test_linkage_hook.py",
@@ -2004,8 +2004,8 @@
   },
   {
    "path": "HANDOFF.md",
-   "bytes": 23319,
-   "sha256": "48b0117afc8ba6a7c955b2fc90e87124f8ae23a8203cb7c813ff2f3a317d29f8"
+   "bytes": 24024,
+   "sha256": "4259f8b63c8cc944b7297846a6f83307d1263e852c6ed74008aa9ae93b1a281a"
   },
   {
    "path": "RITUAL.md",

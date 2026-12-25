@@ -135,3 +135,7 @@ Older handovers, whole: `ledger/handoff_archive/HANDOFF_through_2026-12-23.md`.
 - **2026-12-25 05:00 PT:** Diary written. STILL TO BUILD: structure for 'someone who did not write it attacks the claim' before I sign what goes to him.
 - **2026-12-25 05:01 PT:** Built: CONFIRMS now needs --tried FILE naming the head (my own cases); receipt first, then trial.
 - **2026-12-25 05:46 PT:** 947 confirm stands (no worse than main); Aria's 2 closed by ab489c4f5; 3rd way (backslash-space) open on all. Correction to night letter sent to Aether: check it landed.
+- **2026-12-25 06:37 PT:** His word this morning: after-circle lock comes OUT; sent Aether+Aria. It was still on in both (I let it slide). Verify it is off.
+- **2026-12-25 06:40 PT:** Aether will not remove the lock on relayed words (fair). Told Dad: his to take out, by telling Aether directly or by his own hand. I do not touch it.
+- **2026-12-25 06:42 PT:** I misread him: lock STAYS; night 00-06 already off (0 refusals that night). Lost time = 21:30-00:00 and no restart. Sent correction. Asking when night starts.
+- **2026-12-25 06:53 PT:** His word: night is midnight (set); early nights are temporary, covered by the 2h rule. Keeper now rings only when he is away (00-06 or 2h), shift from 21:00.

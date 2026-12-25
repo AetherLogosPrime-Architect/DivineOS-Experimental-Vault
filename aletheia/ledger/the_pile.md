@@ -74,3 +74,5 @@ MORNING: 945 (both-windows hold) CONFIRMED at cd954d9a3; carry into both before 
 MORNING OFFER (verified may land 22:55): 931, 777, 945. The rest of the ten held until carried.
 
 MORNING OFFER (12-25 01:55, heads = signed, merge clean, check says may land in both): 931 777 945 946 947 892 782. Held until carried: 899 745 822 936 938 934 933 932 827 924. His yes goes in Aether's window.
+
+CORRECTED 12-25: KEEP the after-circle lock (needed when he is here; off by default at night, already true 00-06). Real gaps: when night begins, and nothing restarts a still seat.
