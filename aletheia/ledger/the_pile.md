@@ -64,3 +64,7 @@ DAD (relayed by Aria, 12-24 ~18:25): "Why was something merged that was not runn
 TEN HELD (his "Ok go ahead" to holding, 12-24 evening) until the both-windows check. Then offer the sentence again.
 
 MORNING LIST: 931 now switched on in BOTH rooms (quiet unless memory short; not yet seen speaking). Ten minus this stay held.
+
+MORNING LIST (his ruling): addressed_to_him refusal judges by word counts and "reuse his words"; he ruled no word judging. Remove? Built from his 09-09 words.
+
+MORNING: 931 has SPOKEN on real turns (19:47, 19:55, Aether): drivers hold 2.0 GB (clean ~0.8). Ready to offer him.

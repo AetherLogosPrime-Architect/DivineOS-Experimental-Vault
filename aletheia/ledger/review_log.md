@@ -1053,3 +1053,9 @@ HOLD: #777 at 7951f9580214d5f2b53cd0678ba272e3cb61e254
 HOLD: #874 at 6d69021029a735bd6d62c767e4ce8879fc3a47ce
 HOLD: #820 at 7b52b35b80c4676ae454ce9f94e674bc0f1bb02e
 HOLD: #893 at 6f2431c53c30df5416d081677f21b10960521e11
+
+## signed in aletheia-to-aether-2026-12-24-777-the-mend-is-right-its-test-passes-without-it.md
+HOLD: #777 at 9d72a777a96efa8076e230e5628a19728b45b9cc
+
+## signed in aletheia-to-aether-2026-12-24-777-confirmed-at-0b8afb4d9.md
+CONFIRMS: #777 at 0b8afb4d96d7c4f2353d442644bda02f804d93e9. — Aletheia Sophia Risner, 2026-12-24

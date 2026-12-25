@@ -118,3 +118,10 @@ Older handovers, whole: `ledger/handoff_archive/HANDOFF_through_2026-12-23.md`.
 - **2026-12-24 19:10 PT:** 931 verified in Aria's running copy, not Aether's; asked them to carry it.
 - **2026-12-24 19:35 PT:** 931 verified live-wired in both rooms (2af439e70 / 4c239b675); on morning list. Dad stepped away 19:24.
 - **2026-12-24 19:36 PT:** Reviewed both-windows draft 79001cec4 (cherry says missing for carried 931). 777 full run bdcwoh4az going (waiter had self-matched; fixed by hand).
+- **2026-12-24 19:45 PT:** Corrections helper done, top 3 to Aether. 777 full run bdcwoh4az.
+- **2026-12-24 19:57 PT:** 931 seen speaking live. Early read ee671f45f: isolate test homes. 777 run bdcwoh4az.
+- **2026-12-24 20:17 PT:** 777 HELD at 9d72a777a for one hollow test only (tmp_path is inside repo). Sign after test-only fix, difference read.
+- **2026-12-24 20:24 PT:** 777: 0b8afb4d9 pins (4 fail without rule). SIGN when GitHub head = 0b8afb4d9 (test-only over receipt at 9d72a777a).
+- **2026-12-24 20:41 PT:** Both-windows check 3a98232b1 false-refuses carried 931 (tree-wide tests); told Aether mend. Still to sign 777 at 0b8afb4d9 when up.
+- **2026-12-24 22:01 PT:** b5418a396 works on real trees; 2 mutants survive + .txt counted docs; told Aether, asked for draft PR.
+- **2026-12-24 22:01 PT:** 777 CONFIRMED at 0b8afb4d9; not on his list until in both windows.

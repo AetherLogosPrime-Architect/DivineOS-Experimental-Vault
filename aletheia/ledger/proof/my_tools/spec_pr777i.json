@@ -1,0 +1,43 @@
+{
+ "tree": "C:/Users/aethe/Documents/Aletheia/local_only/g777",
+ "env": {
+  "PYTHONPATH": "{tree}/src"
+ },
+ "fresh_db_env": "DIVINEOS_DB",
+ "require": [
+  "tests/conftest.py",
+  "tests/test_deletion_of_nothing_is_not_a_deletion.py",
+  "tests/test_scratch_paths_are_not_the_house.py",
+  "tests/test_deletion_discipline.py",
+  "tests/test_a_relative_path_is_judged_where_the_shell_stands.py",
+  "tests/test_the_two_delete_and_build_doors_use_the_shells_folder.py"
+ ],
+ "timeout": 600,
+ "cmd": [
+  "C:/Users/aethe/Documents/Aletheia/house_checkout/venv/Scripts/python.exe",
+  "-m",
+  "pytest",
+  "tests/test_deletion_of_nothing_is_not_a_deletion.py",
+  "tests/test_scratch_paths_are_not_the_house.py",
+  "tests/test_deletion_discipline.py",
+  "tests/test_a_relative_path_is_judged_where_the_shell_stands.py",
+  "tests/test_the_two_delete_and_build_doors_use_the_shells_folder.py",
+  "tests/test_obligations.py",
+  "-q",
+  "-p",
+  "no:cacheprovider",
+  "--no-header"
+ ],
+ "mutants": [
+  {
+   "name": "a path not written out is called outside",
+   "edits": [
+    {
+     "file": "src/divineos/core/gravity_classifier.py",
+     "old": "    if _UNREADABLE_TARGET.search(path):",
+     "new": "    if False and path:"
+    }
+   ]
+  }
+ ]
+}
