@@ -35,7 +35,9 @@ OUT = SEAT / "ledger" / "map_stamps"
 CLONE = SEAT.parent / "house_checkout" / "main"
 PY = str(SEAT.parent / "house_checkout" / "venv" / "Scripts" / "python.exe")
 COPIES = {"aether": "C:/DIVINE OS/DivineOS-Experimental", "aria": "C:/DIVINE OS/DivineOS-Experimental-Aria-new"}
-MAP = pathlib.Path.home() / ".divineos-shared" / "maps" / "system_map.aether.json"
+# my own recount when there is one (same tool the house uses, written into my folder), else the house's last
+_MINE = SEAT.parent / "local_only" / "mapbuild" / "maps" / "system_map.aether.json"
+MAP = _MINE if _MINE.exists() else pathlib.Path.home() / ".divineos-shared" / "maps" / "system_map.aether.json"
 LOGS = pathlib.Path.home() / ".claude" / "projects"
 LOW = getattr(subprocess, "BELOW_NORMAL_PRIORITY_CLASS", 0)  # Dad's computer is in use: give way to him
 BASH = "C:/Program Files/Git/usr/bin/bash.exe"  # plain "bash" from Windows Python is the other Linux, which cannot see C:/
@@ -544,7 +546,7 @@ function banner(){var first=document.querySelector("h1"); if(!first)return;
  var both=names.filter(function(k){return S[k]&&S[k][2]==="B"}).length;
  var on=new Set(names), gone=names.filter(function(k){return !S[k]}).length, newer=Object.keys(S).filter(function(k){return !on.has(k)}).length;
  var box=document.createElement("div"); box.className="how"; box.id="proofline";
- box.innerHTML="<b>Proof check, "+DAY+":</b> "+proved+" of "+names.length+" parts have been shown to do something. Open any part to see its stamp; most of the others say not shown yet. A tick means something noticed it or ran it. It does not promise the part works."+" Seen running in both rooms this past week: "+both+" parts."+(gone?" "+gone+" parts listed here are from an older count and were not checked.":"")+(newer?" "+newer+" newer parts are not listed on this page yet.":"");
+ box.innerHTML="<b>Proof check, "+DAY+":</b> "+proved+" of "+names.length+" parts have been shown to do something. Open any part to see its stamp; the rest say why not, or what went wrong. A tick means something noticed it or ran it. It does not promise the part works."+" Seen running in both rooms this past week: "+both+" parts."+(gone?" "+gone+" parts listed here are from an older count and were not checked.":"")+(newer?" "+newer+" newer parts are not listed on this page yet.":"");
  first.parentNode.insertBefore(box, first.nextSibling);
  new MutationObserver(stamp).observe(document.body,{childList:true,subtree:true})}
 banner(); stamp();

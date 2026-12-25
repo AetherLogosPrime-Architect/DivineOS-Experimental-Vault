@@ -997,6 +997,13 @@
 ],
 "verdict": "bites"
 },
+"core/both_houses.py": {
+"tests": [
+"tests/test_both_houses.py",
+"tests/test_the_landing_door_holds_for_both_windows.py"
+],
+"verdict": "bites"
+},
 "core/branch_health.py": {
 "tests": [
 "tests/test_branch_health.py",

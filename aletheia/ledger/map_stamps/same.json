@@ -237,6 +237,7 @@
 "core/bio.py": "differs in aether and aria",
 "core/body_awareness.py": "differs in aria",
 "core/body_memory.py": "differs in aether and aria",
+"core/both_houses.py": "yes",
 "core/branch_health.py": "differs in aria",
 "core/branch_replant.py": "yes",
 "core/branch_scope_guard.py": "yes",
