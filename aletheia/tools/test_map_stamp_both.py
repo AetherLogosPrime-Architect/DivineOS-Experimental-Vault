@@ -35,3 +35,14 @@ def test_timing_rows_are_given_to_the_right_seat(tmp_path):
 def test_a_quiet_door_says_why():
     sq = {"moved": ["a.sh"], "no_note": ["b.sh"]}
     assert [m.quiet_code(n, c, sq) for n, c in (("a.sh", "H"), ("b.sh", "H"), ("c.sh", "H"), ("a.sh", "B"))] == ["G", "Q", "H", "B"]
+
+
+def test_a_module_that_was_only_not_shown_says_why():
+    bites = {"a.py": {"verdict": "NO TEST IMPORTS IT"}, "b.py": {"verdict": "BLIND: x"}}
+    assert [m.plain_code(n, "module", c, {"u.py"}, bites) for n, c in (("a.py", "n"), ("b.py", "n"), ("u.py", "t"), ("a.py", "t"))] == ["x", "y", "d", "t"]
+
+
+def test_a_tried_command_is_not_called_working():
+    t = {"a": "answered", "b": "crashed", "c": "timed out"}
+    assert [m.tried_code(n, "command", "n", t) for n in "abcd"] == ["k", "f", "n", "n"]
+    assert m.tried_code("a", "command", "u", t) == "u"

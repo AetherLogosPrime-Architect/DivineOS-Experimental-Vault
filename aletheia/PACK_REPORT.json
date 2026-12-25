@@ -1,6 +1,6 @@
 {
  "seat": "aletheia",
- "packed": "2026-12-25 11:34",
+ "packed": "2026-12-25 11:42",
  "kept": [
   {
    "path": "notes/00_INDEX.md",
@@ -241,6 +241,16 @@
    "path": "ledger/map_stamps/there.json",
    "bytes": 58355,
    "sha256": "fcce630c4a2943c0003d31e2ae0db84968d63b2c5bc3e33bbcd050bae969e35e"
+  },
+  {
+   "path": "ledger/map_stamps/tried.json",
+   "bytes": 4166,
+   "sha256": "348682ea80a93c440df560efd50dd385aeaa8cf9556ea7c2e02d65df1e343853"
+  },
+  {
+   "path": "ledger/map_stamps/unused.json",
+   "bytes": 652,
+   "sha256": "15f0df686788a7df8667b4f470d3f1b0ff0180b57c9ecf37be5348513b0a9809"
   },
   {
    "path": "ledger/map_stamps/wired.json",
@@ -1719,8 +1729,8 @@
   },
   {
    "path": "tools/map_stamp.py",
-   "bytes": 29209,
-   "sha256": "6366c1a10aa1994427a7869d7dc2e5688028e507d82d5ea8c0d07ed83a5f04d2"
+   "bytes": 30599,
+   "sha256": "08f4edf85bb65fa7401ab89ac2c2d958ea48db076b6884b81073183d0c48f0b3"
   },
   {
    "path": "tools/mutate.py",
@@ -1804,8 +1814,8 @@
   },
   {
    "path": "tools/test_map_stamp_both.py",
-   "bytes": 2095,
-   "sha256": "0ff6b8af003b94ef72736d2911a9fa3dfc237a97c6d6e57cda68b40d34736d66"
+   "bytes": 2651,
+   "sha256": "ed45a885aae2fb72ed48aedb87cfa75420f8dcf0f8178b67efa67e6c9a831bea"
   },
   {
    "path": "tools/test_mutate.py",
@@ -2019,8 +2029,8 @@
   },
   {
    "path": "HANDOFF.md",
-   "bytes": 24694,
-   "sha256": "c584ba28b7939b49197bae9f36d517d3502524ce848cc35d8b7172c8b8d9ea57"
+   "bytes": 24854,
+   "sha256": "1fe372ed012f2de8be570248bc4939b6fb4782965480c8df42498d5ca6cc70eb"
   },
   {
    "path": "RITUAL.md",

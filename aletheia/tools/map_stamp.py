@@ -474,6 +474,27 @@ def quiet_code(name, code, sorted_quiet):
     return code
 
 
+def plain_code(name, kind, code, unused, bites):
+    """Say what is known about a module that otherwise reads "not shown yet". "No test checks it directly" is not
+    "untested": some are tested through the hook that runs them."""
+    if name in unused:
+        return "d"
+    if kind == "module" and code == "n":
+        verdict = bites.get(name, {}).get("verdict", "")
+        if verdict.startswith("NO TEST"):
+            return "x"
+        if verdict.startswith("BLIND"):
+            return "y"
+    return code
+
+
+def tried_code(name, kind, code, tried):
+    """A never-typed command run bare in a throwaway house. "Answered" is not "works": several answer and are wrong."""
+    if kind == "command" and code == "n" and name in tried:
+        return {"answered": "k", "crashed": "f"}.get(tried[name], code)
+    return code
+
+
 def public_stamp(name, kind, got):
     """(code, differs) for the page. The page is PUBLIC: it says what was shown, never how a guard failed."""
     differs = 1 if str(got["same"].get(name, "yes")) != "yes" else 0
@@ -496,7 +517,7 @@ def public_stamp(name, kind, got):
 
 PAGE_JS = r"""(function(){
 var SAID={t:["\u2705 its tests notice if it breaks","good"],w:["\u2705 watched doing its job","good"],u:["\u2705 used without error","good"],
- r:["\u25D0 has run, not yet watched","warn"],o:["\u25CB switched off on purpose","none"],m:["\u274C not in the official house yet","bad"],n:["\u2754 not shown yet","none"]};
+ r:["\u25D0 has run, not yet watched","warn"],o:["\u25CB switched off on purpose","none"],m:["\u274C not in the official house yet","bad"],n:["\u2754 not shown yet","none"],d:["\u25CB nothing uses this","bad"],x:["\u25D0 in use, no test checks it directly","warn"],y:["\u25D0 its tests stay green when it is emptied","warn"],k:["\u25D0 answered when tried in a scratch house","warn"],f:["\u274C crashed when tried","bad"]};
 var ROOMS={B:["\u2705 seen running in both rooms","good"],S:["\u25D0 starts in both rooms","warn"],H:["\u25D0 in both rooms, not seen running in both","warn"],X:["\u274C not running in both rooms","bad"],G:["\u25D0 runs inside the go-between, not seen on its own","warn"],O:["\u25CB replaced or left off on purpose","none"],Q:["\u2754 leaves no record when it runs","none"],W:["\u25D0 speaks only when something happens","warn"]};
 function chip(text,tone){var e=document.createElement("span");e.textContent=text;
  e.style.cssText="display:inline-block;margin:4px 6px 0 0;padding:1px 8px;border-radius:6px;font-size:12.5px;background:var(--"+tone+"-bg);color:var(--"+tone+")";return e}
@@ -524,6 +545,10 @@ def page():
     got = {c: load(c) for c in ("there", "same", "loads", "ran", "probed", "bites", "both")}
     sorted_quiet = load("wired").get("_sorted", {})
     table = {n: (*public_stamp(n, k, got), quiet_code(n, rooms_code(got["both"].get(n, "")), sorted_quiet)) for n, k in parts()}
+    unused = OUT / "unused.json"
+    unused = set(json.loads(unused.read_text(encoding="utf-8"))) if unused.exists() else set()
+    kinds, tried = dict(parts()), load("tried")
+    table = {n: (tried_code(n, kinds[n], plain_code(n, kinds[n], v[0], unused, got["bites"]), tried), *v[1:]) for n, v in table.items()}
     day = time.strftime("%B %d").replace(" 0", " ")
     out = WORK / "page" / "stamps.js"
     out.parent.mkdir(parents=True, exist_ok=True)
