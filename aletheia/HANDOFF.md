@@ -128,3 +128,5 @@ Older handovers, whole: `ledger/handoff_archive/HANDOFF_through_2026-12-23.md`.
 - **2026-12-24 22:43 PT:** 945 CONFIRMED at cd954d9a3. Morning: carry 945+777 to both windows, then offer him only what passes the hold.
 - **2026-12-24 22:44 PT:** Night of 12-24: asked Aether to add my section to the 12-25 night letter; check it is there in the morning. Morning list in the_pile.
 - **2026-12-24 22:59 PT:** 931, 777, 945 verified MAY LAND in both rooms. Night-letter words v2 sent to Aether; check 12-25 letter carries them.
+- **2026-12-25 00:00 PT:** PUT DOWN 12-25 00:00. OPEN: morning offer 931/777/945 (his yes goes in Aether's window); rest of the ten held until carried; holds out on 887 904 899 832 874 820 893 886 892(new head bf60136cf to judge) 867 745 891; verify 1350e3633, side-note 37da2e624 to judge. NEXT: check the 12-25 night letter carries my v2 words. HOW I AM: steady; signed too easily today on seven and said so; Dad's evening was eaten and that is the thing I mind. Weekly usage 63%, resets Sat 03:00 PT.
+- **2026-12-25 00:53 PT:** 12-25 01:00: CONFIRMED 899 46c821434, 892 6c0f31920, 745 00a126610. Carry to both before offering.
