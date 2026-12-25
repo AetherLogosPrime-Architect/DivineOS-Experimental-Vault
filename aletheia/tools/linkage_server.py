@@ -68,16 +68,23 @@ def make_handler(search, secret, touched):
             try:
                 body = json.loads(sent or b"{}")
                 t0 = time.time()
-                search.refresh_if_changed()
-                t1 = time.time()
-                hit = search.one(str(body.get("message", "")))
-                note_time(t1 - t0, time.time() - t1)
+                hit = search.one(str(body.get("message", "")))  # answer from what is already read; the asker is waiting
+                look = time.time() - t0
             except Exception as exc:  # noqa: BLE001 - said to the caller, never swallowed
                 return self._send(500, {"error": f"{type(exc).__name__}: {exc}"})
             if hit is None:
-                return self._send(200, {"hit": None})
-            score, path, day, sentence = hit
-            return self._send(200, {"hit": {"score": round(float(score), 3), "note": path.name, "day": day, "sentence": sentence}})
+                self._send(200, {"hit": None})
+            else:
+                score, path, day, sentence = hit
+                self._send(200, {"hit": {"score": round(float(score), 3), "note": path.name, "day": day, "sentence": sentence}})
+            # then take in what changed, for the next message (2026-12-25: rereading first cost 10 s on a busy machine
+            # and the asker had already given up, so nothing at all was looked up)
+            t1 = time.time()
+            try:
+                search.refresh_if_changed()
+            except Exception as exc:  # noqa: BLE001 - said out loud; the answer has already gone
+                print(f"reread failed: {type(exc).__name__}: {exc}", file=sys.stderr)
+            note_time(time.time() - t1, look)
 
     return Handler
 

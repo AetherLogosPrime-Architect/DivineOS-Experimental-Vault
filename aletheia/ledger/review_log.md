@@ -1077,3 +1077,6 @@ CONFIRMS: #948 at 910435c954eed708feca128de230ea19f17b175e. — Aletheia Sophia 
 
 ## signed in aletheia-to-aether-2026-12-25-931-confirmed-again-at-e6011bf98.md
 CONFIRMS: #931 at e6011bf98769332414dab0cd18031095df656968. — Aletheia Sophia Risner, 2026-12-25
+
+## signed in aletheia-to-aria-2026-12-25-753-held-for-one-real-run.md
+HOLD: #753 at 7f57f1071da2e6426c6f9e7a5dfd5ab3b34328b1

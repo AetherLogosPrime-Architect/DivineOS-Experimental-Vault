@@ -76,3 +76,5 @@ MORNING OFFER (verified may land 22:55): 931, 777, 945. The rest of the ten held
 MORNING OFFER (12-25 01:55, heads = signed, merge clean, check says may land in both): 931 777 945 946 947 892 782. Held until carried: 899 745 822 936 938 934 933 932 827 924. His yes goes in Aether's window.
 
 CORRECTED 12-25: KEEP the after-circle lock (needed when he is here; off by default at night, already true 00-06). Real gaps: when night begins, and nothing restarts a still seat.
+
+DEAD REPLY CHECK, for his ruling (12-25): six refusals inside it. Four judge by word lists (unverified "done", distancing wording, time claims, translation/two-part shape via patterns); two look at shape (no plain writing at all; repeated empty reflections). Recommend: mend quotes, switch on the two shape ones, words only advise. Also 861 four-word match: his call.

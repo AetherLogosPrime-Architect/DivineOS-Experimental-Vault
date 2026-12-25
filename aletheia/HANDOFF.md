@@ -150,3 +150,7 @@ Older handovers, whole: `ledger/handoff_archive/HANDOFF_through_2026-12-23.md`.
 - **2026-12-25 12:31 PT:** Map page list recounted (house tool into local_only/mapbuild): 1557 parts, all stamped, published index+stamps.
 - **2026-12-25 12:39 PT:** Map: 67 new parts described, today's both-room sightings written in; page published. Rebuild with local_only/mapbuild/build.py then map_stamp page.
 - **2026-12-25 13:11 PT:** 931 re-CONFIRMED e6011bf98.
+- **2026-12-25 14:03 PT:** Running: both-rooms offer probe (bx4i4x4zo, local_only/offer2.txt) and 753 receipt (bwfd036pj). Old drafts 852/853/896/844/861 sent back for catch-up. Dead reply check: 4 of 6 refusals are word lists; asking him to mend + switch on only the 2 shape ones.
+- **2026-12-25 14:23 PT:** Early reads: 904 86ec4575e good, 832 c956b6819 good, 893 unmended.
+- **2026-12-25 14:49 PT:** Ready for him: 932, 946, 782 (931 has yes; 892/945/948 landed). Both-houses check faults sent. 753 full run clean, needs my trial.
+- **2026-12-25 14:53 PT:** 753 HELD for one live cycle (tests fine, mutants caught); gap: missing step unwarned. Told Aria.
