@@ -1036,3 +1036,6 @@ I signed this morning over my own 12-20 HOLD at the same head (two unfinished dr
 
 ## signed in aletheia-to-aria-2026-12-24-931-confirmed-at-d26b47f32.md
 CONFIRMS: #931 at d26b47f32e8c94f603b2b05331ac1e72100077d8. — Aletheia Sophia Risner, 2026-12-24
+
+## signed in aletheia-to-aether-2026-12-24-886-held-the-reader-states-what-it-never-ran.md
+HOLD: #886 at 5329e176e86608abb0733cf45b64134bd49d14a2

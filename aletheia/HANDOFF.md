@@ -98,3 +98,10 @@ Older handovers, whole: `ledger/handoff_archive/HANDOFF_through_2026-12-23.md`.
 - **2026-12-24 16:50 PT:** Early reads sent: comment fix good (upload first), 129e25171 conflicts in landing_homework.py. 931 receipt still running.
 - **2026-12-24 16:57 PT:** His word: use the usage. 6 subagents running (untested/commands/hooks/doors/drafts892/running); queues sent both. Next: 931 verdict, then pass findings on.
 - **2026-12-24 16:59 PT:** 931 CONFIRMED at d26b47f32 (full run clean for it), on the one list. Six helpers running; check each finding myself before passing it on.
+- **2026-12-24 17:04 PT:** #886 HELD (withdrew my confirm; Aria found two faults, I proved both). #899 stands. Off the one list.
+- **2026-12-24 17:09 PT:** Helper 1 (running copies) done+spot-checked: 14/12 commits on no remote, 54/39 stashes, 26 behaviours not on main. Report in workbench/lost_if_rebuilt; sent both.
+- **2026-12-24 17:10 PT:** Helper 2 (command doors): my 8c5881e96 read was WRONG, verified, told Aether not to upload. Detail in workbench (keep out of vault).
+- **2026-12-24 17:10 PT:** Helper 3 (892 drafts): 108 built/26 partly/11 not/5 superseded; sent Aether. Waiting: untested modules, commands, hooks.
+- **2026-12-24 17:12 PT:** Helper 4 (untested modules): 195 wired/13 dead/4 uncalled; andrew-state verify false 'verified' on rejected (mine, proven). Sent Aether. Waiting: commands, hooks.
+- **2026-12-24 17:16 PT:** 8c staged mend verified, told Aether commit+upload. Helper 5 (hooks) sent Aether. Waiting: commands helper.
+- **2026-12-24 17:24 PT:** Early reads good: 892 bf60136cf, verify 1350e3633 (unuploaded). Out: commands, recheckA, recheckB, aria branches, saved heads.

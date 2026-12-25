@@ -22,7 +22,6 @@ The bracket number is for the clerk, not for him.
 - The list of running programs no longer counts strangers that merely end in our name. [827]
 
 ## Makes review and trust better
-- A cold read starts with what is right, then what is wrong, the way you asked. [886]
 - One list on the main house decides which cloud work is allowed, and you and I can both read it. [893]
 - The arrival exam tells apart "did not reach the turn" from "was never indexed". [874]
 
