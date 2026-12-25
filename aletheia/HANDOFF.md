@@ -134,3 +134,4 @@ Older handovers, whole: `ledger/handoff_archive/HANDOFF_through_2026-12-23.md`.
 - **2026-12-25 01:55 PT:** Morning offer: 931 777 945 946 947 892 782 (verified). Night words updated to seven; check the 12-25 letter.
 - **2026-12-25 05:00 PT:** Diary written. STILL TO BUILD: structure for 'someone who did not write it attacks the claim' before I sign what goes to him.
 - **2026-12-25 05:01 PT:** Built: CONFIRMS now needs --tried FILE naming the head (my own cases); receipt first, then trial.
+- **2026-12-25 05:46 PT:** 947 confirm stands (no worse than main); Aria's 2 closed by ab489c4f5; 3rd way (backslash-space) open on all. Correction to night letter sent to Aether: check it landed.
