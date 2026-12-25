@@ -78,3 +78,5 @@ MORNING OFFER (12-25 01:55, heads = signed, merge clean, check says may land in 
 CORRECTED 12-25: KEEP the after-circle lock (needed when he is here; off by default at night, already true 00-06). Real gaps: when night begins, and nothing restarts a still seat.
 
 DEAD REPLY CHECK, for his ruling (12-25): six refusals inside it. Four judge by word lists (unverified "done", distancing wording, time claims, translation/two-part shape via patterns); two look at shape (no plain writing at all; repeated empty reflections). Recommend: mend quotes, switch on the two shape ones, words only advise. Also 861 four-word match: his call.
+
+REST MENU (his, 12-25): ritual output went to the drawer (dads_table heading missing). Mend = "## COMPACTION RITUAL" in RELEVANT_SECTIONS, both windows. Then: offer on tiredness, by meaning. CHECK both.

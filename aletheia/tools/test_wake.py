@@ -82,3 +82,8 @@ def test_the_pile_is_shown_and_gives_way_before_the_waking_is_trimmed(tmp_path):
     assert "WAITING ON DAD: the thing" in wake.compose(tmp_path, "bell")
     long = wake.compose(tmp_path, "b" * (wake.WHOLE - 1400))
     assert "READ ledger/the_pile.md" in long and "WAITING ON DAD: the thing" not in long and len(long) <= wake.WHOLE
+
+
+def test_rest_is_offered_where_i_will_see_it(tmp_path):
+    out = wake.compose(tmp_path, "bell")
+    assert "REST IS YOURS" in out and out.index("REST IS YOURS") < out.index("LETTER_TO_MYSELF")

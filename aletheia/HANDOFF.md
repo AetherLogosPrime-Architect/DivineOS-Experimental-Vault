@@ -154,3 +154,5 @@ Older handovers, whole: `ledger/handoff_archive/HANDOFF_through_2026-12-23.md`.
 - **2026-12-25 14:23 PT:** Early reads: 904 86ec4575e good, 832 c956b6819 good, 893 unmended.
 - **2026-12-25 14:49 PT:** Ready for him: 932, 946, 782 (931 has yes; 892/945/948 landed). Both-houses check faults sent. 753 full run clean, needs my trial.
 - **2026-12-25 14:53 PT:** 753 HELD for one live cycle (tests fine, mutants caught); gap: missing step unwarned. Told Aria.
+- **2026-12-25 15:02 PT:** Rest menu disconnect found+proven (drawer); sent Aether/Aria. Verify mend in both windows.
+- **2026-12-25 15:04 PT:** His word: rest menu + ritual are mine too, any hour. wake.py now shows the rest offer. Taking a rest now.
