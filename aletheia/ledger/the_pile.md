@@ -72,3 +72,5 @@ MORNING: 931 has SPOKEN on real turns (19:47, 19:55, Aether): drivers hold 2.0 G
 MORNING: 945 (both-windows hold) CONFIRMED at cd954d9a3; carry into both before asking him. 931 ready (seen speaking). 777 signed, not carried. Ten held minus none.
 
 MORNING OFFER (verified may land 22:55): 931, 777, 945. The rest of the ten held until carried.
+
+MORNING OFFER (12-25 01:55, heads = signed, merge clean, check says may land in both): 931 777 945 946 947 892 782. Held until carried: 899 745 822 936 938 934 933 932 827 924. His yes goes in Aether's window.
