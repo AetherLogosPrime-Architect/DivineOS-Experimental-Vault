@@ -110,3 +110,7 @@ Older handovers, whole: `ledger/handoff_archive/HANDOFF_through_2026-12-23.md`.
 - **2026-12-24 17:48 PT:** #777 HELD at 7951f9580 (Aria's find, proven: variable path from outside cwd unscored). Queued receipt stopped.
 - **2026-12-24 17:57 PT:** 777 mend 9d72a777a early read good; receipt queued behind upload.
 - **2026-12-24 18:08 PT:** HELD 874, 820, 893 too. Second pass on the whole list done: ten left (822 936 938 934 933 932 827 782 924 931). Tell him.
+- **2026-12-24 18:10 PT:** Saved-heads pre-check sent. Out: aria branches helper; 777 receipt queued (buecvx3wf).
+- **2026-12-24 18:16 PT:** HIS YES on the ten (my window, ~18:15). Heads verified, sent Aether; needs typing in Aether's window.
+- **2026-12-24 18:22 PT:** His line via Aria: nothing to him unless it runs in BOTH windows. Told him about the ten before he pastes; told Aether to hold.
+- **2026-12-24 19:04 PT:** Aria branches pre-check sent (10 ready/7 fix/2 hold). All helpers back. Open: Dad's answer on holding the ten; 777 receipt queued (buecvx3wf).

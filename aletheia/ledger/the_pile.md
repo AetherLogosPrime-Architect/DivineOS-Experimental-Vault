@@ -56,3 +56,7 @@ HIS WORD 12-24 ~15:35: "I should not have to wait for 2 hours for you three to k
 HIS WORD 12-24 ~16:57: usage 58% Thursday, use it; "you have all done the opposite". Six helpers out (local_only/agents1224/*). Full queues sent. Do not end a turn while there is work.
 
 FRESH COPY: do not replace until workbench/lost_if_rebuilt_2026-12-24.md is walked (14/12 unpushed commits, 54/39 stashes).
+
+HIS YES 12-24 ~18:15 (my window): "Yes land all ten jobs on Aletheia's list". All ten heads = signed, merge clean. Clerk cannot see my window; asked him to paste in Aether's.
+
+DAD (relayed by Aria, 12-24 ~18:25): "Why was something merged that was not running live in BOTH of your windows?" LINE NOW: nothing goes on his list unless it runs in both; a both-windows check is being built first. The ten: told him before he pastes.

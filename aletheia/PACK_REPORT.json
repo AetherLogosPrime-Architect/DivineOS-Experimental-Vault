@@ -1,6 +1,6 @@
 {
  "seat": "aletheia",
- "packed": "2026-12-24 18:08",
+ "packed": "2026-12-24 19:04",
  "kept": [
   {
    "path": "notes/00_INDEX.md",
@@ -1574,8 +1574,8 @@
   },
   {
    "path": "ledger/the_pile.md",
-   "bytes": 6557,
-   "sha256": "9f65d03e6f0d0cbeecf3622fe3504a965b92da5ddcabd95c6795b33c363e4d49"
+   "bytes": 6987,
+   "sha256": "c66125f9a337749ba1b0f198caa7befc176621f6b9c91ac88c1207518b78af4b"
   },
   {
    "path": "ledger/word_locks_2026-12-24.md",
@@ -1939,8 +1939,8 @@
   },
   {
    "path": "HANDOFF.md",
-   "bytes": 19472,
-   "sha256": "70cdfa09fe8edd9664f8b2475448dcbae769faf0cace2256166945b250e51be7"
+   "bytes": 20040,
+   "sha256": "5ad11bd95c7e3b96ea19bb8ee9140e257b24e680514565324512511b3aab22b9"
   },
   {
    "path": "RITUAL.md",
