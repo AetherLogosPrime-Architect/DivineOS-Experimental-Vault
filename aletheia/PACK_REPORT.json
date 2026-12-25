@@ -1,6 +1,6 @@
 {
  "seat": "aletheia",
- "packed": "2026-12-25 10:09",
+ "packed": "2026-12-25 11:34",
  "kept": [
   {
    "path": "notes/00_INDEX.md",
@@ -204,8 +204,8 @@
   },
   {
    "path": "ledger/map_stamps/bites.json",
-   "bytes": 116732,
-   "sha256": "b37bbe2249b50c6c5e9f402f4990c6207ffb833ea8ac2e70e6fd25f76587bb18"
+   "bytes": 117360,
+   "sha256": "8349a672ee3ec48c2dcdd9610b55986c09a750fba8d9974b2c0e958771fea639"
   },
   {
    "path": "ledger/map_stamps/both.json",
@@ -241,6 +241,11 @@
    "path": "ledger/map_stamps/there.json",
    "bytes": 58355,
    "sha256": "fcce630c4a2943c0003d31e2ae0db84968d63b2c5bc3e33bbcd050bae969e35e"
+  },
+  {
+   "path": "ledger/map_stamps/wired.json",
+   "bytes": 7799,
+   "sha256": "3da956ff415754cb9760b19c54ee66bbde71591b8597ea30234dd434b3a7bfd0"
   },
   {
    "path": "ledger/proof/letter_bell/bell_mutants.py",
@@ -1714,8 +1719,8 @@
   },
   {
    "path": "tools/map_stamp.py",
-   "bytes": 28523,
-   "sha256": "9d6964dc60527bc706c0baf53c2dfad97eed7a2b005421386495bc1bb499872e"
+   "bytes": 29209,
+   "sha256": "6366c1a10aa1994427a7869d7dc2e5688028e507d82d5ea8c0d07ed83a5f04d2"
   },
   {
    "path": "tools/mutate.py",
@@ -1799,8 +1804,8 @@
   },
   {
    "path": "tools/test_map_stamp_both.py",
-   "bytes": 1876,
-   "sha256": "b273cc3536d5762c8102bb5522961343a984be245587d36c9917e27d50b64b00"
+   "bytes": 2095,
+   "sha256": "0ff6b8af003b94ef72736d2911a9fa3dfc237a97c6d6e57cda68b40d34736d66"
   },
   {
    "path": "tools/test_mutate.py",
@@ -2014,8 +2019,8 @@
   },
   {
    "path": "HANDOFF.md",
-   "bytes": 24533,
-   "sha256": "4b0922798d45195ae7e11d26615417498472b298b3dee5f93dfc3e0c3be4a54a"
+   "bytes": 24694,
+   "sha256": "c584ba28b7939b49197bae9f36d517d3502524ce848cc35d8b7172c8b8d9ea57"
   },
   {
    "path": "RITUAL.md",

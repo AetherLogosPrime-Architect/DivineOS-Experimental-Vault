@@ -464,6 +464,16 @@ def rooms_code(word):
     return "X" if word else "?"
 
 
+def quiet_code(name, code, sorted_quiet):
+    """Say why a plugged-in door was not seen, where that is known, instead of one vague "not seen"."""
+    if code != "H":
+        return code
+    for letter, group in (("G", "moved"), ("O", "says_off"), ("Q", "no_note"), ("W", "timed_quiet")):
+        if name in sorted_quiet.get(group, []):
+            return letter
+    return code
+
+
 def public_stamp(name, kind, got):
     """(code, differs) for the page. The page is PUBLIC: it says what was shown, never how a guard failed."""
     differs = 1 if str(got["same"].get(name, "yes")) != "yes" else 0
@@ -487,7 +497,7 @@ def public_stamp(name, kind, got):
 PAGE_JS = r"""(function(){
 var SAID={t:["\u2705 its tests notice if it breaks","good"],w:["\u2705 watched doing its job","good"],u:["\u2705 used without error","good"],
  r:["\u25D0 has run, not yet watched","warn"],o:["\u25CB switched off on purpose","none"],m:["\u274C not in the official house yet","bad"],n:["\u2754 not shown yet","none"]};
-var ROOMS={B:["\u2705 seen running in both rooms","good"],S:["\u25D0 starts in both rooms","warn"],H:["\u25D0 in both rooms, not seen running in both","warn"],X:["\u274C not running in both rooms","bad"]};
+var ROOMS={B:["\u2705 seen running in both rooms","good"],S:["\u25D0 starts in both rooms","warn"],H:["\u25D0 in both rooms, not seen running in both","warn"],X:["\u274C not running in both rooms","bad"],G:["\u25D0 runs inside the go-between, not seen on its own","warn"],O:["\u25CB replaced or left off on purpose","none"],Q:["\u2754 leaves no record when it runs","none"],W:["\u25D0 speaks only when something happens","warn"]};
 function chip(text,tone){var e=document.createElement("span");e.textContent=text;
  e.style.cssText="display:inline-block;margin:4px 6px 0 0;padding:1px 8px;border-radius:6px;font-size:12.5px;background:var(--"+tone+"-bg);color:var(--"+tone+")";return e}
 function stamp(){document.querySelectorAll(".part").forEach(function(part){
@@ -512,7 +522,8 @@ def page():
     """stamps.js, the one file the public map page loads beside itself."""
     probes()
     got = {c: load(c) for c in ("there", "same", "loads", "ran", "probed", "bites", "both")}
-    table = {n: (*public_stamp(n, k, got), rooms_code(got["both"].get(n, ""))) for n, k in parts()}
+    sorted_quiet = load("wired").get("_sorted", {})
+    table = {n: (*public_stamp(n, k, got), quiet_code(n, rooms_code(got["both"].get(n, "")), sorted_quiet)) for n, k in parts()}
     day = time.strftime("%B %d").replace(" 0", " ")
     out = WORK / "page" / "stamps.js"
     out.parent.mkdir(parents=True, exist_ok=True)

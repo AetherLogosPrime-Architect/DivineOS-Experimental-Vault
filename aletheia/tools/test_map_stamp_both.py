@@ -30,3 +30,8 @@ def test_timing_rows_are_given_to_the_right_seat(tmp_path):
                       '{"hook":"a.sh","phase":"start","session":"s2","ts_ms":1798159108852}\n'
                       '{"hook":"a.sh","phase":"start","session":"who","ts_ms":1798159108852}\nnot json\n')
     assert sorted(seat for _, seat, _ in m.timed_hooks(timing, tmp_path)) == ["aether", "aria"]
+
+
+def test_a_quiet_door_says_why():
+    sq = {"moved": ["a.sh"], "no_note": ["b.sh"]}
+    assert [m.quiet_code(n, c, sq) for n, c in (("a.sh", "H"), ("b.sh", "H"), ("c.sh", "H"), ("a.sh", "B"))] == ["G", "Q", "H", "B"]

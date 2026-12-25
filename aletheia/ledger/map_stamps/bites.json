@@ -663,8 +663,8 @@
 "tests/test_stamp_ready_tree_binding.py",
 "tests/test_ancestry_rung_under_the_tree.py",
 "tests/test_stamp_keeps_the_authors_description.py",
-"tests/test_stamp_ready_no_longer_rewrites_history.py",
-"tests/test_stamp_ready_sees_the_other_seats_store.py"
+"tests/test_stamp_ready_sees_the_other_seats_store.py",
+"tests/test_stamp_ready_no_longer_rewrites_history.py"
 ],
 "verdict": "bites"
 },
@@ -1897,10 +1897,12 @@
 },
 "core/enforcement.py": {
 "tests": [
+"tests/test_enforcement_gaps.py",
+"tests/test_enforcement_chain_e2e.py",
+"tests/test_enforcement_edge_cases.py",
 "tests/test_error_handling.py",
 "tests/test_observation_layer.py",
-"tests/test_command_root_starts_in_fresh_home.py",
-"tests/test_a_cleared_session_is_started_again_by_the_next_command.py"
+"tests/test_command_root_starts_in_fresh_home.py"
 ],
 "verdict": "bites"
 },
@@ -2172,6 +2174,15 @@
 "core/flood_state.py": {
 "verdict": "NO TEST IMPORTS IT"
 },
+"core/folder_registry.py": {
+"tests": [
+"tests/test_the_registry_of_our_folders.py",
+"tests/test_the_writing_lane_four_rules_before_it_is_wired.py",
+"tests/test_the_registry_never_follows_a_link_out_of_a_read_folder.py",
+"tests/test_the_writing_lane_arrives_as_a_pointer_and_never_the_body.py"
+],
+"verdict": "bites"
+},
 "core/foundational_truths_surface.py": {
 "tests": [
 "tests/test_foundational_truths_surface.py"
@@ -2345,6 +2356,7 @@
 "core/his_message.py": {
 "tests": [
 "tests/test_his_message.py",
+"tests/test_his_message_never_vanishes.py",
 "tests/test_his_words_door.py",
 "tests/test_who_opened_the_turn.py",
 "tests/test_my_posts_since_his_last.py",
@@ -2389,9 +2401,9 @@
 "tests/test_his_words_door.py",
 "tests/test_his_words_door_cold_read_fixes.py",
 "tests/test_his_words_door_pasted_text_is_not_his.py",
+"tests/test_his_words_door_hook_speaks_when_it_cannot_run.py",
 "tests/test_his_words_bundle.py",
-"tests/test_his_pictures_are_marked.py",
-"tests/test_his_hardest_lines_are_shown_as_he_meant_them.py"
+"tests/test_his_pictures_are_marked.py"
 ],
 "verdict": "bites"
 },
@@ -3034,6 +3046,13 @@
 "tests/test_old_hurt_does_not_surface_unasked.py"
 ],
 "verdict": "tests already red or too slow"
+},
+"core/memory_saved_warm.py": {
+"tests": [
+"tests/test_memory_saved_warm.py",
+"tests/test_the_memory_folder_lane_keeps_each_seat_apart_and_can_be_switched_off.py"
+],
+"verdict": "bites"
 },
 "core/memory_sync.py": {
 "tests": [
@@ -3799,8 +3818,8 @@
 "core/question_hold.py": {
 "tests": [
 "tests/test_question_hold.py",
-"tests/test_question_hold_carries.py",
 "tests/test_question_hold_morning.py",
+"tests/test_question_hold_carries.py",
 "tests/test_question_hold_own_seat.py",
 "tests/test_question_hold_arias_holes.py",
 "tests/test_question_hold_away_by_silence.py"
@@ -4224,18 +4243,19 @@
 },
 "core/sibling_correction_surface.py": {
 "tests": [
-"tests/test_sibling_correction_surface.py"
+"tests/test_sibling_correction_surface.py",
+"tests/test_held_words_are_not_printed.py"
 ],
 "verdict": "bites"
 },
 "core/sibling_corrections.py": {
 "tests": [
 "tests/test_sibling_corrections.py",
+"tests/test_held_words_are_not_printed.py",
 "tests/test_no_default_types_a_seat_name.py",
 "tests/test_his_words_door_cold_read_fixes.py",
 "tests/test_the_last_pickers_that_guess_a_seat.py",
-"tests/test_the_briefing_queue_and_emergency_actor_follow_the_seat.py",
-"tests/test_the_acting_seat_is_one_function_and_no_actor_is_typed_in.py"
+"tests/test_door_and_shelf_keep_held_words_back.py"
 ],
 "verdict": "bites"
 },
@@ -4985,12 +5005,12 @@
 },
 "hooks/pre_tool_use_gate.py": {
 "tests": [
-"tests/test_pre_tool_use_gate_bypass_shape.py",
 "tests/test_pre_tool_use_gate_command_head.py",
+"tests/test_pre_tool_use_gate_bypass_shape.py",
+"tests/test_pre_tool_use_gate_enforcement_pin.py",
 "tests/test_pre_tool_use_gate_remedy_exemption.py",
 "tests/test_pre_tool_use_gate_middle_stderr_redirect.py",
-"tests/test_briefing_id.py",
-"tests/test_hedge_marker.py"
+"tests/test_briefing_id.py"
 ],
 "verdict": "bites"
 },

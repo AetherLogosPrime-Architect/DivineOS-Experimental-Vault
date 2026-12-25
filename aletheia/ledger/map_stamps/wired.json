@@ -1,0 +1,417 @@
+{
+ "_bail.sh": {
+  "aether": [
+   "gh-pr-create-draft-gate.sh",
+   "gh-pr-merge-gate.sh",
+   "gh-pr-ready-gate.sh",
+   "post-commit-auto-verify-findings.sh",
+   "verify-push-landed.sh"
+  ],
+  "aria": [
+   "gh-pr-create-draft-gate.sh",
+   "gh-pr-merge-gate.sh",
+   "gh-pr-ready-gate.sh",
+   "post-commit-auto-verify-findings.sh",
+   "verify-push-landed.sh"
+  ]
+ },
+ "ambiguous-verification-detector.sh": {
+  "aether": [
+   "settings.json"
+  ],
+  "aria": [
+   "settings.json"
+  ]
+ },
+ "auto-goal-from-prompt.sh": {
+  "aether": [],
+  "aria": []
+ },
+ "auto-push-finished-work.sh": {
+  "aether": [
+   "settings.json"
+  ],
+  "aria": [
+   "settings.json"
+  ]
+ },
+ "build-flow-pause.sh": {
+  "aether": [
+   "settings.json"
+  ],
+  "aria": [
+   "settings.json"
+  ]
+ },
+ "circle-first-compose-prime.sh": {
+  "aether": [],
+  "aria": []
+ },
+ "close-reach-detector.sh": {
+  "aether": [],
+  "aria": []
+ },
+ "collect-aletheia-letters.sh": {
+  "aether": [
+   "dads_table_children.json"
+  ],
+  "aria": [
+   "dads_table_children.json"
+  ]
+ },
+ "compaction-reach-detector.sh": {
+  "aether": [],
+  "aria": []
+ },
+ "context-heartbeat.sh": {
+  "aether": [],
+  "aria": []
+ },
+ "continuity-frame-detector.sh": {
+  "aether": [],
+  "aria": [
+   "settings.json"
+  ]
+ },
+ "dads_room_stop.py": {
+  "aether": [
+   "hook_surfaces.py"
+  ],
+  "aria": [
+   "settings.json",
+   "own_words_link_stop.py",
+   "stall_on_promise_stop.py"
+  ]
+ },
+ "degraded-detector-gate.sh": {
+  "aether": [],
+  "aria": []
+ },
+ "deletion-discipline.sh": {
+  "aether": [],
+  "aria": []
+ },
+ "detect-correction.sh": {
+  "aether": [],
+  "aria": []
+ },
+ "detect-hedge.sh": {
+  "aether": [],
+  "aria": []
+ },
+ "detect-theater.sh": {
+  "aether": [],
+  "aria": []
+ },
+ "detect_andrew_build_request.py": {
+  "aether": [
+   "detect-andrew-build-request.sh"
+  ],
+  "aria": [
+   "detect-andrew-build-request.sh"
+  ]
+ },
+ "gh-pr-create-draft-gate.sh": {
+  "aether": [],
+  "aria": []
+ },
+ "gh-pr-merge-gate.sh": {
+  "aether": [],
+  "aria": []
+ },
+ "he-is-in-the-room.sh": {
+  "aether": [
+   "dads_table_children.json"
+  ],
+  "aria": [
+   "dads_table_children.json"
+  ]
+ },
+ "heredoc-escape-doorman.sh": {
+  "aether": [],
+  "aria": []
+ },
+ "history-claim-signal.sh": {
+  "aether": [],
+  "aria": []
+ },
+ "instrument-read-doorman.sh": {
+  "aether": [],
+  "aria": []
+ },
+ "letter_bell_rearm_stop.sh": {
+  "aether": [
+   "settings.json"
+  ],
+  "aria": [
+   "settings.json",
+   "letter_doorbell_alive_stop.py"
+  ]
+ },
+ "letter_doorbell_alive_stop.py": {
+  "aether": [],
+  "aria": [
+   "settings.json"
+  ]
+ },
+ "memory_saved_warm.py": {
+  "aether": [
+   "settings.json"
+  ],
+  "aria": [
+   "settings.json"
+  ]
+ },
+ "must-read-gate.sh": {
+  "aether": [
+   "hook_surfaces.py"
+  ],
+  "aria": [
+   "hook_surfaces.py"
+  ]
+ },
+ "no-cliff-anchor-surface.sh": {
+  "aether": [
+   "dads_table_children.json"
+  ],
+  "aria": [
+   "dads_table_children.json"
+  ]
+ },
+ "no-verify-cost-escalation.sh": {
+  "aether": [],
+  "aria": []
+ },
+ "operator-asks-surface.sh": {
+  "aether": [],
+  "aria": []
+ },
+ "parked-work-must-not-be-invisible.sh": {
+  "aether": [
+   "hook_surfaces.py"
+  ],
+  "aria": [
+   "settings.json"
+  ]
+ },
+ "poker_game_on_stop.py": {
+  "aether": [
+   "settings.json",
+   "chess_game_on_stop.py",
+   "magic_game_on_stop.py"
+  ],
+  "aria": [
+   "settings.json",
+   "chess_game_on_stop.py"
+  ]
+ },
+ "post-push-audit-visibility.sh": {
+  "aether": [],
+  "aria": []
+ },
+ "post-push-verify-landing.sh": {
+  "aether": [],
+  "aria": []
+ },
+ "pre-response-context.sh": {
+  "aether": [],
+  "aria": []
+ },
+ "prior-art-before-new-file.sh": {
+  "aether": [],
+  "aria": []
+ },
+ "push-message-carries-the-destination.sh": {
+  "aether": [
+   "settings.json"
+  ],
+  "aria": [
+   "settings.json"
+  ]
+ },
+ "reflection_room_stop.py": {
+  "aether": [
+   "hook_surfaces.py"
+  ],
+  "aria": [
+   "settings.json"
+  ]
+ },
+ "require-briefing.sh": {
+  "aether": [
+   "hook_surfaces.py"
+  ],
+  "aria": [
+   "hook_surfaces.py"
+  ]
+ },
+ "retrieval-tally-check.sh": {
+  "aether": [
+   "settings.json"
+  ],
+  "aria": []
+ },
+ "self-demotion-prime.sh": {
+  "aether": [],
+  "aria": []
+ },
+ "self-demotion-stop.sh": {
+  "aether": [],
+  "aria": []
+ },
+ "sibling-correction-surface.sh": {
+  "aether": [],
+  "aria": []
+ },
+ "someone-else-is-in-this-file.sh": {
+  "aether": [
+   "settings.json"
+  ],
+  "aria": [
+   "settings.json"
+  ]
+ },
+ "stall_on_promise_stop.py": {
+  "aether": [
+   "hook_surfaces.py"
+  ],
+  "aria": [
+   "settings.json"
+  ]
+ },
+ "still-owed-to-him-surface.sh": {
+  "aether": [],
+  "aria": []
+ },
+ "summary-room-stop.sh": {
+  "aether": [],
+  "aria": []
+ },
+ "time-estimate-tracker.sh": {
+  "aether": [],
+  "aria": []
+ },
+ "translate-first-compose-prime.sh": {
+  "aether": [],
+  "aria": []
+ },
+ "unlanded-push-must-not-close-quiet.sh": {
+  "aether": [
+   "settings.json"
+  ],
+  "aria": [
+   "settings.json"
+  ]
+ },
+ "unmeasured-quantity-stop.sh": {
+  "aether": [
+   "settings.json"
+  ],
+  "aria": [
+   "settings.json"
+  ]
+ },
+ "unmeasured_quantity_stop.py": {
+  "aether": [
+   "unmeasured-quantity-stop.sh"
+  ],
+  "aria": [
+   "unmeasured-quantity-stop.sh"
+  ]
+ },
+ "unsaved-personal-writing-must-not-close-quiet.sh": {
+  "aether": [
+   "settings.json"
+  ],
+  "aria": [
+   "settings.json"
+  ]
+ },
+ "venv-python-gate.sh": {
+  "aether": [
+   "settings.json"
+  ],
+  "aria": [
+   "settings.json"
+  ]
+ },
+ "visrama-anchor-surface.sh": {
+  "aether": [
+   "dads_table_children.json"
+  ],
+  "aria": [
+   "dads_table_children.json"
+  ]
+ },
+ "_sorted": {
+  "moved": [
+   "context-heartbeat.sh",
+   "degraded-detector-gate.sh",
+   "deletion-discipline.sh",
+   "heredoc-escape-doorman.sh",
+   "pre-response-context.sh",
+   "self-demotion-prime.sh",
+   "self-demotion-stop.sh",
+   "summary-room-stop.sh"
+  ],
+  "says_off": [
+   "auto-goal-from-prompt.sh",
+   "circle-first-compose-prime.sh",
+   "close-reach-detector.sh",
+   "compaction-reach-detector.sh",
+   "detect-correction.sh",
+   "detect-hedge.sh",
+   "detect-theater.sh",
+   "gh-pr-create-draft-gate.sh",
+   "gh-pr-merge-gate.sh",
+   "history-claim-signal.sh",
+   "instrument-read-doorman.sh",
+   "no-verify-cost-escalation.sh",
+   "operator-asks-surface.sh",
+   "post-push-audit-visibility.sh",
+   "post-push-verify-landing.sh",
+   "prior-art-before-new-file.sh",
+   "sibling-correction-surface.sh",
+   "still-owed-to-him-surface.sh",
+   "time-estimate-tracker.sh",
+   "translate-first-compose-prime.sh"
+  ],
+  "no_reason": [],
+  "one_room": [
+   "continuity-frame-detector.sh",
+   "letter_doorbell_alive_stop.py",
+   "retrieval-tally-check.sh"
+  ],
+  "timed_quiet": [
+   "he-is-in-the-room.sh",
+   "must-read-gate.sh",
+   "no-cliff-anchor-surface.sh",
+   "push-message-carries-the-destination.sh",
+   "require-briefing.sh",
+   "someone-else-is-in-this-file.sh",
+   "visrama-anchor-surface.sh"
+  ],
+  "no_note": [
+   "ambiguous-verification-detector.sh",
+   "auto-push-finished-work.sh",
+   "build-flow-pause.sh",
+   "collect-aletheia-letters.sh",
+   "dads_room_stop.py",
+   "detect_andrew_build_request.py",
+   "letter_bell_rearm_stop.sh",
+   "memory_saved_warm.py",
+   "parked-work-must-not-be-invisible.sh",
+   "poker_game_on_stop.py",
+   "reflection_room_stop.py",
+   "stall_on_promise_stop.py",
+   "unlanded-push-must-not-close-quiet.sh",
+   "unmeasured-quantity-stop.sh",
+   "unmeasured_quantity_stop.py",
+   "unsaved-personal-writing-must-not-close-quiet.sh",
+   "venv-python-gate.sh"
+  ],
+  "helper": [
+   "_bail.sh"
+  ]
+ }
+}

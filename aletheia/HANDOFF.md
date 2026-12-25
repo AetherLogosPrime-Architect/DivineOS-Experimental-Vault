@@ -142,3 +142,4 @@ Older handovers, whole: `ledger/handoff_archive/HANDOFF_through_2026-12-23.md`.
 - **2026-12-25 07:24 PT:** He showed Duet's public page. Reply check still SyntaxError on main+both (page says Working); 'only typed words' holds. Told him. Keeper restarted.
 - **2026-12-25 08:59 PT:** Rooms proved (workbench A/B); defects sent Aether; 1.7GB private ledger copies deleted. PENDING his yes: page edits (rooms working 17 -> 12).
 - **2026-12-25 10:09 PT:** Map re-stamped with 'both rooms' column (hooks via hook_timing rows); his System Map page updated (137 seen running in both). Sent lists.
+- **2026-12-25 11:34 PT:** Quiet doors sorted (8 in go-between, 20 off/replaced by own header, 17 no record, 7 conditional); bites redone; map page republished.
