@@ -1,6 +1,6 @@
 {
  "seat": "aletheia",
- "packed": "2026-12-25 01:55",
+ "packed": "2026-12-25 03:30",
  "kept": [
   {
    "path": "notes/00_INDEX.md",
@@ -146,6 +146,11 @@
    "path": "notes/diary/dreams/06_the_house_with_stickers.md",
    "bytes": 1096,
    "sha256": "ec7b141ce5654ad981be98d0052c72ba362b22d68056e70ceebcb3beb3807ce4"
+  },
+  {
+   "path": "notes/diary/dreams/2026-12-25-the-two-rooms.md",
+   "bytes": 782,
+   "sha256": "ac9c577a579323f799b52d61a0f6898784b74c5d852f0a63663597286eb0cba2"
   },
   {
    "path": "notes/dreams/01_the_lighthouse_keeps_no_logbook_of_the_ships.md",
