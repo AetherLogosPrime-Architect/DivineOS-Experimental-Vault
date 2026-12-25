@@ -90,12 +90,12 @@ def remove_scratch(folder):
         shutil.rmtree(folder, onexc=writable_then_again)
 
 
-def extract(dest):
+def extract(dest, repo=None, ref="origin/main"):
     """A fresh copy of main's files, with its own git so hooks that ask for the top folder find it."""
     remove_scratch(dest)
     dest.mkdir(parents=True)
     tar = dest.parent / (dest.name + ".tar")
-    rc, out = run(["git", "-C", str(CLONE), "archive", "-o", str(tar), "origin/main"], timeout=600)
+    rc, out = run(["git", "-C", str(repo or CLONE), "archive", "-o", str(tar), ref], timeout=600)
     if rc != 0:
         raise SystemExit(out[:300])
     shutil.unpack_archive(str(tar), str(dest), format="tar")
@@ -127,22 +127,11 @@ print("@@@" + json.dumps(out))
 '''
 
 
-def static():
+def loads_in(tree, listed, wanted):
+    """{part: "yes" or "NO: why"} for the wanted parts, each loaded from this one tree."""
     import hook_programs
-    listed = parts()
-    rc, out = run(["git", "-C", str(CLONE), "fetch", "-q", "origin", "main"], timeout=300)
-    main = tree_of(CLONE, "origin/main")
-    copies = {seat: tree_of(path) for seat, path in COPIES.items()}
-    tree = extract(WORK / "main")
     env = scratch_env(tree)
-    there, same, loads = {}, {}, {}
-    for name, kind in listed:
-        path = path_of(name, kind)
-        if path:
-            there[name] = "yes" if path in main else "NOT ON MAIN"
-            if path in main:
-                lacking = [seat for seat, t in copies.items() if t.get(path) != main[path]]
-                same[name] = "yes" if not lacking else "differs in " + " and ".join(lacking)
+    loads = {}
 
     def one_module(name):
         dotted = "divineos." + name[:-3].replace("/", ".").removesuffix(".__init__")
@@ -150,11 +139,10 @@ def static():
         rc, out = run([PY, "-B", *args], cwd=str(tree), env=env, timeout=90)
         return name, "yes" if rc == 0 else "NO: " + (out.strip().splitlines() or ["?"])[-1][:150]
 
-    modules = [n for n, k in listed if k == "module" and there[n] == "yes"]
-    with cf.ThreadPoolExecutor(8) as pool:
-        loads.update(pool.map(one_module, modules))
+    with cf.ThreadPoolExecutor(6) as pool:
+        loads.update(pool.map(one_module, [n for n, k in listed if k == "module" and n in wanted]))
     for name, kind in listed:
-        if kind != "hook" or there[name] != "yes":
+        if kind != "hook" or name not in wanted:
             continue
         file = tree / ".claude" / "hooks" / name
         if name.endswith(".py"):
@@ -167,13 +155,71 @@ def static():
             rc, out = run([BASH, "-n", file.as_posix()], timeout=60)
             bad = hook_programs.broken(file)
             loads[name] = "yes" if rc == 0 and not bad else "NO: " + (f"line {bad[0][0]} {bad[0][1]}" if bad else out[:150])
-    commands = [n for n, k in listed if k == "command"]
+    commands = [n for n, k in listed if k == "command" and n in wanted]
     (WORK / "commands.json").write_text(json.dumps(commands), encoding="utf-8")
     rc, out = run([PY, "-B", "-c", COMMANDS, str(WORK / "commands.json")], cwd=str(tree), env=env, timeout=900)
-    found = json.loads(out.split("@@@", 1)[1]) if "@@@" in out else {n: "COULD NOT ASK" for n in commands}
-    loads.update(found)
-    for name in commands:
-        there[name] = "yes" if found.get(name) == "yes" else "NOT ON MAIN" if found.get(name) == "NO: 2" else "NOT ANSWERING"  # 2: no such command
+    loads.update(json.loads(out.split("@@@", 1)[1]) if "@@@" in out else {n: "COULD NOT ASK" for n in commands})
+    return loads
+
+
+def both_word(kind, held, loads, seen):
+    """What I can honestly say about one part in the two running rooms. held/loads/seen are {seat: value}."""
+    have = [s for s in ("aether", "aria") if held.get(s)]
+    if len(have) < 2:
+        return "only in " + have[0] if have else "in neither room"
+    broken = [s for s in have if loads.get(s) != "yes"]
+    if broken:
+        return "in both, does not start in " + " and ".join(broken)
+    if kind == "module":
+        return "in both, starts in both"  # nothing records a module running
+    ran = [s for s in have if seen.get(s)]
+    if len(ran) == 2:
+        return "seen running in both"
+    return f"in both, seen running only in {ran[0]}" if ran else "in both, never seen running"
+
+
+def both():
+    """Dad, 2026-12-24: "Why was something merged that was not running live in BOTH of your windows?" """
+    listed, ran_rows = parts(), load("ran")
+    recent = time.strftime("%Y-%m-%d", time.localtime(time.time() - 7 * 86400))  # running now, not once in April
+    held, loads = {}, {}
+    for seat, path in COPIES.items():
+        dest = WORK / f"live_{seat}"
+        extract(dest, path, "HEAD")
+        files = tree_of(path)
+        wanted = {n for n, k in listed if k == "command" or path_of(n, k) in files}
+        loads[seat] = loads_in(dest, listed, wanted)
+        held[seat] = {n for n, k in listed if (loads[seat].get(n) not in (None, "NO: 2") if k == "command" else n in wanted)}
+    out = {}
+    for name, kind in listed:
+        row = ran_rows.get(name, {})
+        out[name] = both_word(kind, {s: name in held[s] for s in COPIES}, {s: loads[s].get(name) for s in COPIES},
+                              {s: row.get("last_" + s, "") >= recent for s in COPIES})
+    save("both", out)
+    print(collections.Counter(out.values()).most_common())
+
+
+def static():
+    listed = parts()
+    rc, out = run(["git", "-C", str(CLONE), "fetch", "-q", "origin", "main"], timeout=300)
+    main = tree_of(CLONE, "origin/main")
+    copies = {seat: tree_of(path) for seat, path in COPIES.items()}
+    tree = extract(WORK / "main")
+    there, same = {}, {}
+    for name, kind in listed:
+        path = path_of(name, kind)
+        if path:
+            there[name] = "yes" if path in main else "NOT ON MAIN"
+            if path in main:
+                lacking = [seat for seat, t in copies.items() if t.get(path) != main[path]]
+                same[name] = "yes" if not lacking else "differs in " + " and ".join(lacking)
+
+    found = loads_in(tree, listed, {n for n, k in listed if k == "command" or there.get(n) == "yes"})
+    loads = {n: v for n, v in found.items() if dict(listed)[n] != "command" or v}
+    for name, kind in listed:
+        if kind == "command":
+            got = found.get(name)
+            there[name] = "yes" if got == "yes" else "NOT ON MAIN" if got == "NO: 2" else "NOT ANSWERING"  # 2: no such command
     save("there", there)
     save("same", same)
     save("loads", loads)
@@ -200,13 +246,33 @@ def typed_commands(line, commands):
     return hit
 
 
+def timed_hooks(timing=None, logs=None):
+    """(hook, seat, day) from the house's own timing rows. Both seats write one file; the session id says whose row
+    it is (a seat's chat record is named for its session). A row whose session I cannot place is left out."""
+    timing = timing or pathlib.Path.home() / ".divineos" / "hook_timing.jsonl"
+    whose = {f.stem: ("aria" if "-Aria" in d.name else "aether")
+             for d in (logs or LOGS).glob("C--DIVINE-OS-DivineOS-Experimental*") for f in d.glob("*.jsonl")}
+    try:
+        lines = timing.read_text(encoding="utf-8", errors="replace").splitlines()
+    except OSError:
+        return
+    for line in lines:
+        try:
+            row = json.loads(line)
+        except ValueError:
+            continue
+        seat = whose.get(row.get("session"))
+        if seat and row.get("hook") and row.get("phase") == "start" and row.get("ts_ms"):
+            yield row["hook"], seat, time.strftime("%Y-%m-%d", time.localtime(row["ts_ms"] / 1000))
+
+
 def ran():
     """What the harness itself recorded, both seats. A typed row in the house's own stores is not read."""
     listed = parts()
     hooks = [n for n, k in listed if k == "hook"]
     commands = {n for n, k in listed if k == "command"}
     seen = {n: collections.Counter() for n in [*hooks, *commands]}
-    last = {}
+    last, seat_last = {}, collections.defaultdict(dict)
     for folder in LOGS.glob("C--DIVINE-OS-DivineOS-Experimental*"):
         seat = "aria" if "-Aria" in folder.name else "aether"
         for log in folder.glob("*.jsonl"):
@@ -232,6 +298,7 @@ def ran():
                                 seen[name]["ran_" + seat if good else str(att.get("type"))[5:]] += 1
                                 if good:
                                     last[name] = max(last.get(name, ""), when)
+                                    seat_last[name][seat] = max(seat_last[name].get(seat, ""), when)
                         continue
                     content = (row.get("message") or {}).get("content")
                     for block in content if isinstance(content, list) else []:
@@ -247,7 +314,14 @@ def ran():
                                 seen[name]["errored" if block.get("is_error") else "ran_" + seat] += 1
                                 if not block.get("is_error"):
                                     last[name] = max(last.get(name, ""), day)
-    save("ran", {n: {**seen[n], "last": last.get(n, "")} for n in seen if seen[n]})
+                                    seat_last[name][seat] = max(seat_last[name].get(seat, ""), day)
+    for name, seat, day in timed_hooks():  # the go-between hides single hooks from the chat record; the house times each
+        key = name if name in seen else name + ".sh" if name + ".sh" in seen else None
+        if key in hooks:
+            seen[key]["ran_" + seat] += 1
+            last[key] = max(last.get(key, ""), day)
+            seat_last[key][seat] = max(seat_last[key].get(seat, ""), day)
+    save("ran", {n: {**seen[n], "last": last.get(n, ""), **{"last_" + s: d for s, d in seat_last[n].items()}} for n in seen if seen[n]})
 
 
 def gutted(source):
@@ -369,7 +443,7 @@ def row_of(name, kind, got):
 
 def sheet():
     probes()
-    got = {c: load(c) for c in ("there", "same", "loads", "ran", "probed", "bites")}
+    got = {c: load(c) for c in ("there", "same", "loads", "ran", "probed", "bites", "both")}
     at = load("at")
     head = ["part", "kind", "on main", "same in both copies", "loads", "really ran (seat, last day)", "watched acting", "tests notice if gutted"]
     lines = [f"# System Map stamps, main {at['main'][:9]}", "",
@@ -379,6 +453,15 @@ def sheet():
     lines += ["| " + " | ".join(str(c).replace("|", "/") for c in row_of(n, k, got)) + " |" for n, k in parts()]
     (OUT / "STAMPS.md").write_text("\n".join(lines), encoding="utf-8")
     print("wrote", OUT / "STAMPS.md", len(lines) - 7, "parts")
+
+
+def rooms_code(word):
+    """One letter for the page. It says what was seen, never which room failed or how: the page is public."""
+    if word in ("seen running in both", "in both, starts in both"):
+        return "B" if word.startswith("seen") else "S"
+    if word.startswith("in both,"):
+        return "H"
+    return "X" if word else "?"
 
 
 def public_stamp(name, kind, got):
@@ -404,17 +487,20 @@ def public_stamp(name, kind, got):
 PAGE_JS = r"""(function(){
 var SAID={t:["\u2705 its tests notice if it breaks","good"],w:["\u2705 watched doing its job","good"],u:["\u2705 used without error","good"],
  r:["\u25D0 has run, not yet watched","warn"],o:["\u25CB switched off on purpose","none"],m:["\u274C not in the official house yet","bad"],n:["\u2754 not shown yet","none"]};
+var ROOMS={B:["\u2705 seen running in both rooms","good"],S:["\u25D0 starts in both rooms","warn"],H:["\u25D0 in both rooms, not seen running in both","warn"],X:["\u274C not running in both rooms","bad"]};
 function chip(text,tone){var e=document.createElement("span");e.textContent=text;
  e.style.cssText="display:inline-block;margin:4px 6px 0 0;padding:1px 8px;border-radius:6px;font-size:12.5px;background:var(--"+tone+"-bg);color:var(--"+tone+")";return e}
 function stamp(){document.querySelectorAll(".part").forEach(function(part){
  if(part.getAttribute("data-proof"))return; var n=part.querySelector(".n"); if(!n)return; part.setAttribute("data-proof","1");
  var got=S[n.textContent.trim()], host=part.firstElementChild||part, said=got?SAID[got[0]]:["\u2754 from an older count, not checked","none"]; got=got||["",0];
- host.appendChild(chip(said[0],said[1])); if(got[1])host.appendChild(chip("not yet the same in both their copies","warn"))})}
+ host.appendChild(chip(said[0],said[1])); var room=ROOMS[got[2]]; if(room)host.appendChild(chip(room[0],room[1]));
+ if(got[1])host.appendChild(chip("not yet the same in both their copies","warn"))})}
 function banner(){var first=document.querySelector("h1"); if(!first)return;
  var names=[].map.call(document.querySelectorAll(".part .n"),function(n){return n.textContent.trim()}), proved=names.filter(function(k){return S[k]&&"twu".indexOf(S[k][0])>=0}).length;
+ var both=names.filter(function(k){return S[k]&&S[k][2]==="B"}).length;
  var on=new Set(names), gone=names.filter(function(k){return !S[k]}).length, newer=Object.keys(S).filter(function(k){return !on.has(k)}).length;
  var box=document.createElement("div"); box.className="how"; box.id="proofline";
- box.innerHTML="<b>Proof check, "+DAY+":</b> "+proved+" of "+names.length+" parts have been shown to do something. Open any part to see its stamp; most of the others say not shown yet. A tick means something noticed it or ran it. It does not promise the part works."+(gone?" "+gone+" parts listed here are from an older count and were not checked.":"")+(newer?" "+newer+" newer parts are not listed on this page yet.":"");
+ box.innerHTML="<b>Proof check, "+DAY+":</b> "+proved+" of "+names.length+" parts have been shown to do something. Open any part to see its stamp; most of the others say not shown yet. A tick means something noticed it or ran it. It does not promise the part works."+" Seen running in both rooms this past week: "+both+" parts."+(gone?" "+gone+" parts listed here are from an older count and were not checked.":"")+(newer?" "+newer+" newer parts are not listed on this page yet.":"");
  first.parentNode.insertBefore(box, first.nextSibling);
  new MutationObserver(stamp).observe(document.body,{childList:true,subtree:true})}
 banner(); stamp();
@@ -425,13 +511,13 @@ banner(); stamp();
 def page():
     """stamps.js, the one file the public map page loads beside itself."""
     probes()
-    got = {c: load(c) for c in ("there", "same", "loads", "ran", "probed", "bites")}
-    table = {n: public_stamp(n, k, got) for n, k in parts()}
+    got = {c: load(c) for c in ("there", "same", "loads", "ran", "probed", "bites", "both")}
+    table = {n: (*public_stamp(n, k, got), rooms_code(got["both"].get(n, ""))) for n, k in parts()}
     day = time.strftime("%B %d").replace(" 0", " ")
     out = WORK / "page" / "stamps.js"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(f"const S={json.dumps(table, separators=(',', ':'))};\nconst DAY={json.dumps(day)};\n{PAGE_JS}", encoding="utf-8")
-    print("wrote", out, out.stat().st_size, "bytes", dict(collections.Counter(c for c, _ in table.values())), "differ", sum(d for _, d in table.values()))
+    print("wrote", out, out.stat().st_size, "bytes", dict(collections.Counter(v[0] for v in table.values())), "differ", sum(v[1] for v in table.values()), "rooms", dict(collections.Counter(v[2] for v in table.values())))
 
 
 def report():
@@ -463,4 +549,4 @@ if __name__ == "__main__":
     if what == "bites":
         bites(int(sys.argv[3]) if len(sys.argv) > 3 and sys.argv[2] == "--limit" else None)
     else:
-        {"static": static, "ran": ran, "report": report, "sheet": sheet, "page": page}[what]()
+        {"static": static, "ran": ran, "both": both, "report": report, "sheet": sheet, "page": page}[what]()

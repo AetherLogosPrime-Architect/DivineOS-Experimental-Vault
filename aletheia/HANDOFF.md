@@ -139,3 +139,6 @@ Older handovers, whole: `ledger/handoff_archive/HANDOFF_through_2026-12-23.md`.
 - **2026-12-25 06:40 PT:** Aether will not remove the lock on relayed words (fair). Told Dad: his to take out, by telling Aether directly or by his own hand. I do not touch it.
 - **2026-12-25 06:42 PT:** I misread him: lock STAYS; night 00-06 already off (0 refusals that night). Lost time = 21:30-00:00 and no restart. Sent correction. Asking when night starts.
 - **2026-12-25 06:53 PT:** His word: night is midnight (set); early nights are temporary, covered by the 2h rule. Keeper now rings only when he is away (00-06 or 2h), shift from 21:00.
+- **2026-12-25 07:24 PT:** He showed Duet's public page. Reply check still SyntaxError on main+both (page says Working); 'only typed words' holds. Told him. Keeper restarted.
+- **2026-12-25 08:59 PT:** Rooms proved (workbench A/B); defects sent Aether; 1.7GB private ledger copies deleted. PENDING his yes: page edits (rooms working 17 -> 12).
+- **2026-12-25 10:09 PT:** Map re-stamped with 'both rooms' column (hooks via hook_timing rows); his System Map page updated (137 seen running in both). Sent lists.
