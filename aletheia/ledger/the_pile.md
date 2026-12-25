@@ -70,3 +70,5 @@ MORNING LIST (his ruling): addressed_to_him refusal judges by word counts and "r
 MORNING: 931 has SPOKEN on real turns (19:47, 19:55, Aether): drivers hold 2.0 GB (clean ~0.8). Ready to offer him.
 
 MORNING: 945 (both-windows hold) CONFIRMED at cd954d9a3; carry into both before asking him. 931 ready (seen speaking). 777 signed, not carried. Ten held minus none.
+
+MORNING OFFER (verified may land 22:55): 931, 777, 945. The rest of the ten held until carried.

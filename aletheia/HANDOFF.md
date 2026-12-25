@@ -126,3 +126,5 @@ Older handovers, whole: `ledger/handoff_archive/HANDOFF_through_2026-12-23.md`.
 - **2026-12-24 22:01 PT:** b5418a396 works on real trees; 2 mutants survive + .txt counted docs; told Aether, asked for draft PR.
 - **2026-12-24 22:01 PT:** 777 CONFIRMED at 0b8afb4d9; not on his list until in both windows.
 - **2026-12-24 22:43 PT:** 945 CONFIRMED at cd954d9a3. Morning: carry 945+777 to both windows, then offer him only what passes the hold.
+- **2026-12-24 22:44 PT:** Night of 12-24: asked Aether to add my section to the 12-25 night letter; check it is there in the morning. Morning list in the_pile.
+- **2026-12-24 22:59 PT:** 931, 777, 945 verified MAY LAND in both rooms. Night-letter words v2 sent to Aether; check 12-25 letter carries them.
