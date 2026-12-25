@@ -1067,3 +1067,7 @@ CONFIRMS: #945 at cd954d9a3bc5d2815975bda2e27e295bd769f27a. — Aletheia Sophia 
 CONFIRMS: #899 at 46c821434295b618268a73983d99555bf1580354. — Aletheia Sophia Risner, 2026-12-25
 CONFIRMS: #892 at 6c0f319204688ddde9fbe7ced913640f83c8e8be. — Aletheia Sophia Risner, 2026-12-25
 CONFIRMS: #745 at 00a126610f67640977bac966591e77cb824e1dde. — Aletheia Sophia Risner, 2026-12-25
+
+## signed in aletheia-to-aether-2026-12-25-947-and-946-confirmed.md
+CONFIRMS: #947 at 37da2e6245d09cd325c96164249b7b911ab512f8. — Aletheia Sophia Risner, 2026-12-25
+CONFIRMS: #946 at 1350e3633bbb854a0509082a692e7390af30ddcf. — Aletheia Sophia Risner, 2026-12-25
