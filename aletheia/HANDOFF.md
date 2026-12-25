@@ -105,3 +105,8 @@ Older handovers, whole: `ledger/handoff_archive/HANDOFF_through_2026-12-23.md`.
 - **2026-12-24 17:12 PT:** Helper 4 (untested modules): 195 wired/13 dead/4 uncalled; andrew-state verify false 'verified' on rejected (mine, proven). Sent Aether. Waiting: commands, hooks.
 - **2026-12-24 17:16 PT:** 8c staged mend verified, told Aether commit+upload. Helper 5 (hooks) sent Aether. Waiting: commands helper.
 - **2026-12-24 17:24 PT:** Early reads good: 892 bf60136cf, verify 1350e3633 (unuploaded). Out: commands, recheckA, recheckB, aria branches, saved heads.
+- **2026-12-24 17:29 PT:** Helper 6 (commands) spot-checked + sent. Running: recheckA, recheckB, aria branches, saved heads; 777 mutations bn26pazuk; full receipt for 777 when Aether's upload ends.
+- **2026-12-24 17:37 PT:** HELD 887, 904, 899, 832 (each proven by me); off the one list; 936 sentence corrected. 822/936/938/934 hold up. Waiting recheckB before I tell him the final list.
+- **2026-12-24 17:48 PT:** #777 HELD at 7951f9580 (Aria's find, proven: variable path from outside cwd unscored). Queued receipt stopped.
+- **2026-12-24 17:57 PT:** 777 mend 9d72a777a early read good; receipt queued behind upload.
+- **2026-12-24 18:08 PT:** HELD 874, 820, 893 too. Second pass on the whole list done: ten left (822 936 938 934 933 932 827 782 924 931). Tell him.

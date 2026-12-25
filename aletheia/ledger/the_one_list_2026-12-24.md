@@ -8,29 +8,22 @@ The bracket number is for the clerk, not for him.
 
 ## Stops the house bothering people for nothing
 - The landing clerk stops saying a job was asked about weeks ago when it was opened today. [822]
-- The landing warning stops mistaking "five files" for a job's number. [832]
-- The same "these gates keep repeating" report is said once, then only when it changes. [936]
+- The same "these gates keep repeating" report is said once, then again only when a new one starts repeating or a count doubles. [936]
 - Writing a keepsake in the mansion is no longer treated as building something. [938]
 - A shortcut folder that leads elsewhere gets one line, not three thousand, and nothing under your shelf is named. [934]
-- The full-test door stops holding work done in a folder that is not the house. [887]
-- The push check understands a folder name the command itself just set. [904]
 
 ## Stops things breaking or getting lost
-- The night letter can only be added to, so one of them cannot wipe the other's page. [899]
 - A long test run no longer has its working folder deleted by the next one. [933]
 - A check no longer crashes when a test file was deleted on purpose. [932]
-- The list of running programs no longer counts strangers that merely end in our name. [827]
+- The list of running programs counts fewer strangers that only end in our name; a few can still slip in. [827]
 
 ## Makes review and trust better
-- One list on the main house decides which cloud work is allowed, and you and I can both read it. [893]
-- The arrival exam tells apart "did not reach the turn" from "was never indexed". [874]
 
 ## Written records only, nothing that runs
 - The second read of three older jobs. [782]
-- The second read of six earlier repairs. [820]
 
 ## Small, the bell
-- Says why each seat sets up its own letter bell, so the wiring check stops calling it disconnected. [924]
+- Writes down, in the letter bell's own file, why each seat sets it up itself. The house's list of automations will show it as off there, though it runs for both. [924]
 
 ## Added this evening
 - The machine tells them on its own when memory is running out, or says plainly that it could not look. [931]
