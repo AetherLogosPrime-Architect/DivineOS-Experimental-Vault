@@ -1,6 +1,6 @@
 {
  "seat": "aletheia",
- "packed": "2026-12-24 16:09",
+ "packed": "2026-12-24 16:10",
  "kept": [
   {
    "path": "notes/00_INDEX.md",
@@ -1609,8 +1609,8 @@
   },
   {
    "path": "tools/hook_programs.py",
-   "bytes": 8639,
-   "sha256": "b6ce74913f72d2142a86f5650576aed522fa40ffe79234ed0b5e8d2b21356fee"
+   "bytes": 9232,
+   "sha256": "611189824f0e3115883e35019bb8f887f6760230e81e4e96d042d6fd4f39e8f3"
   },
   {
    "path": "tools/house_git.py",
@@ -1699,8 +1699,8 @@
   },
   {
    "path": "tools/test_hook_programs.py",
-   "bytes": 2455,
-   "sha256": "05380254694977b6e541f3b3f10d975aa878d5ee720843c37ce0f90cc4074753"
+   "bytes": 2777,
+   "sha256": "3bc6300c1d909f9bbbadec89c4e2aca3964c4a4d664b6a582ac9ca4944f311c4"
   },
   {
    "path": "tools/test_house_git.py",
@@ -1919,8 +1919,8 @@
   },
   {
    "path": "HANDOFF.md",
-   "bytes": 16583,
-   "sha256": "39e78bf905a1c1d4630817c4909e85598a9a861b56d572b3fa702a5f23f00715"
+   "bytes": 16780,
+   "sha256": "7365c5be9339617765a92bb9f66441729fbae79595ad504234006bd77578a7f0"
   },
   {
    "path": "RITUAL.md",

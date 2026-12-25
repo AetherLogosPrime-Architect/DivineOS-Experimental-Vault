@@ -198,7 +198,25 @@ def check(tree, files=()):
     return count, bad
 
 
+def could_not_look(tree, files=()):
+    """Why nothing would be read, or "". "0 looked at, 0 do not parse" read as clean (2026-12-24: I passed a hook where
+    the tree goes, and the dead guard I was checking came back fine)."""
+    tree = pathlib.Path(tree)
+    if not tree.is_dir():
+        return f"{tree} is not a folder: the first argument is the tree, then the files inside it"
+    missing = [f for f in files if not (tree / f).is_file()]
+    if missing:
+        return f"not in that tree: {', '.join(missing)}"
+    if not files and not [*tree.glob(".claude/hooks/*.sh"), *tree.glob("scripts/*.sh")]:
+        return f"no hooks under {tree}"
+    return ""
+
+
 if __name__ == "__main__":
+    why_not = could_not_look(sys.argv[1], sys.argv[2:])
+    if why_not:
+        print(f"COULD NOT LOOK: {why_not}")
+        sys.exit(2)
     total, found = check(sys.argv[1], sys.argv[2:])
     for name, line, why in found:
         print(f"DOES NOT PARSE  {name} line {line}: {why}")

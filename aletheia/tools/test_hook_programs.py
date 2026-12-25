@@ -49,3 +49,12 @@ def test_a_program_only_mentioned_is_not_read_as_one(tmp_path):
             "echo 'investigate: python -c '\"'\"'from x import y ('\"'\"' now'\n"
             "OUT=\"$(python - <<'PYEOF'\nx = 1\nPYEOF\n)\"\n")
     assert hp.broken_in(said) == []
+
+
+def test_looking_at_nothing_is_said_out_loud(tmp_path):
+    hook = tmp_path / "a.sh"
+    hook.write_text("echo hi\n", encoding="utf-8")
+    assert "not a folder" in hp.could_not_look(hook)
+    assert "not in that tree" in hp.could_not_look(tmp_path, ["gone.sh"])
+    assert "no hooks" in hp.could_not_look(tmp_path)
+    assert hp.could_not_look(tmp_path, ["a.sh"]) == ""
