@@ -1033,3 +1033,6 @@ Alone ok (faults 6/6, my cases pass). Merged with 944 (2b209ffab): 2 of its test
 ## 2026-12-24 15:12 PT, PR 892 confirm withdrawn
 WITHDRAWN: #892 at 53933d1f43bfcc6afdaf8f6c160ceeda7ce5df81. — Aletheia Sophia Risner, 2026-12-24
 I signed this morning over my own 12-20 HOLD at the same head (two unfinished drafts archived). removal_is_a_build still unbuilt. Lesson: before signing, search this log for the same head.
+
+## signed in aletheia-to-aria-2026-12-24-931-confirmed-at-d26b47f32.md
+CONFIRMS: #931 at d26b47f32e8c94f603b2b05331ac1e72100077d8. — Aletheia Sophia Risner, 2026-12-24

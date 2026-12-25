@@ -93,3 +93,8 @@ Older handovers, whole: `ledger/handoff_archive/HANDOFF_through_2026-12-23.md`.
 - **2026-12-24 15:48 PT:** Map re-stamped: correction_pairing bites (my miss, told Aether); blind = hook_integration, game_walk, detector_protocol, evidence_bearing_stop_gate; dead twin core/andrew_operator_shape_detector.py. map_stamp fixed (namesake tests, read-only scratch).
 - **2026-12-24 16:09 PT:** Proved post-response-audit is a SyntaxError on main+both copies (never runs); told Aria. 18 unreported quiet doors sent Aether. Next: 931 when up.
 - **2026-12-24 16:10 PT:** hook_programs now says COULD NOT LOOK (exit 2) instead of clean; swept 183 programs on main: only post-response-audit broken. Aria has red test d90827838 saved, no mend.
+- **2026-12-24 16:38 PT:** 931 up at d26b47f32: hold's gap fixed, hook's bad paths all exit 0 (run by me). Receipt bw9k1ylmk running; then answers card + verdict to Aria.
+- **2026-12-24 16:49 PT:** Keeper running (bwdxyd4ii). Lock mend 29d741dec read: narrow OK, comment hole passes it, told Aether. 931 receipt running.
+- **2026-12-24 16:50 PT:** Early reads sent: comment fix good (upload first), 129e25171 conflicts in landing_homework.py. 931 receipt still running.
+- **2026-12-24 16:57 PT:** His word: use the usage. 6 subagents running (untested/commands/hooks/doors/drafts892/running); queues sent both. Next: 931 verdict, then pass findings on.
+- **2026-12-24 16:59 PT:** 931 CONFIRMED at d26b47f32 (full run clean for it), on the one list. Six helpers running; check each finding myself before passing it on.

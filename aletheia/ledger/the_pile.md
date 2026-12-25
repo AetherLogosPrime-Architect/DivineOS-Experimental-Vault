@@ -52,3 +52,5 @@ COMMENT HOLE (12-24 15:12, live on main): _chain_links reads # as comment over a
 HIS WORD 12-24 ~15:35: "I should not have to wait for 2 hours for you three to keep working.." AFTER-CIRCLE LOCK mend first in line (work never stops; only the next circle waits). Sent both.
 
 17 ON HIS LIST tried stacked 12-24 15:44: OK, 0 new failures (main 18130/1 failed; stack 18427/1), 297 new tests. Offer him the one sentence after Christmas.
+
+HIS WORD 12-24 ~16:57: usage 58% Thursday, use it; "you have all done the opposite". Six helpers out (local_only/agents1224/*). Full queues sent. Do not end a turn while there is work.

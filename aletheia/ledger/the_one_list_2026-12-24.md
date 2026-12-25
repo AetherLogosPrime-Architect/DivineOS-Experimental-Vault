@@ -33,5 +33,8 @@ The bracket number is for the clerk, not for him.
 ## Small, the bell
 - Says why each seat sets up its own letter bell, so the wiring check stops calling it disconnected. [924]
 
+## Added this evening
+- The machine tells them on its own when memory is running out, or says plainly that it could not look. [931]
+
 ## Already have your yes, waiting on other steps
 - His asks stay open until they are live [907]: wants a fuller walk.

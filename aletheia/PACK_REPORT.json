@@ -1,6 +1,6 @@
 {
  "seat": "aletheia",
- "packed": "2026-12-24 16:10",
+ "packed": "2026-12-24 16:59",
  "kept": [
   {
    "path": "notes/00_INDEX.md",
@@ -878,6 +878,11 @@
    "sha256": "a15feafeb6ac02127d3d5a9cc247aade8640ce9475af98c65e47ac41e31abe2e"
   },
   {
+   "path": "ledger/receipts/PR-931-d26b47f32.md",
+   "bytes": 9322,
+   "sha256": "c04c74d2bff6097f2dca4fdd5052d577f86302fdfa93cf04ef3f3f0bf9b9a44b"
+  },
+  {
    "path": "ledger/receipts/PR-932-f3a35004f.md",
    "bytes": 6797,
    "sha256": "80bd220c66cd6a2a4f5dc7b79f27e41b17c6aabfcf00c7cc322e8a52a7d262f2"
@@ -1554,18 +1559,18 @@
   },
   {
    "path": "ledger/review_log.md",
-   "bytes": 243714,
-   "sha256": "c694893cd83098a50783f6d07dc76aa23b66fe190558930e8c3172868718ebd6"
+   "bytes": 243885,
+   "sha256": "63354f8c764c496fabf4d7d34bc8ec1f831a9257425170178eb109cedf4d6484"
   },
   {
    "path": "ledger/the_one_list_2026-12-24.md",
-   "bytes": 2011,
-   "sha256": "e30ff271d29373d7165e3787aa24a89ee7c087969b77d370ee4a36692a632814"
+   "bytes": 2144,
+   "sha256": "8afe70e72ebf23679341e64943762e7d18800682d8ba0350565ee742a5718431"
   },
   {
    "path": "ledger/the_pile.md",
-   "bytes": 6246,
-   "sha256": "910054e558949d582c6fad2b47ccaa58ad51b48bd04efec0ea816171c5e06a72"
+   "bytes": 6432,
+   "sha256": "900027d4906281de871e588a5023d00286bfcd34fcb2e3fa536cea1cd922c6f1"
   },
   {
    "path": "ledger/word_locks_2026-12-24.md",
@@ -1621,6 +1626,11 @@
    "path": "tools/idle_watch.py",
    "bytes": 1996,
    "sha256": "3225741af32ad5ab39782a46e8e96ceb267d394d593fdc05a13ffb7ee3b95833"
+  },
+  {
+   "path": "tools/keeper.py",
+   "bytes": 2966,
+   "sha256": "429bda0bbb90241c051a40d801b4fb8d59b3054fb3e8bc08bd629f18f174ec91"
   },
   {
    "path": "tools/letter_doorbell.sh",
@@ -1706,6 +1716,11 @@
    "path": "tools/test_house_git.py",
    "bytes": 1603,
    "sha256": "8728e9ad4091cdd28f12c1e307ee53552d05e1339f6b8884fb9fa16661ee7f11"
+  },
+  {
+   "path": "tools/test_keeper.py",
+   "bytes": 401,
+   "sha256": "d6e676140795f86dcf7dd60672a4f352e87aec0242f447dc12dfbd1cc0dc561b"
   },
   {
    "path": "tools/test_linkage_hook.py",
@@ -1919,8 +1934,8 @@
   },
   {
    "path": "HANDOFF.md",
-   "bytes": 16780,
-   "sha256": "7365c5be9339617765a92bb9f66441729fbae79595ad504234006bd77578a7f0"
+   "bytes": 17598,
+   "sha256": "11aab16f88fa3bf9787d4bf472be5c6a3ec0251d5b9158c949359eddfbf03c78"
   },
   {
    "path": "RITUAL.md",
