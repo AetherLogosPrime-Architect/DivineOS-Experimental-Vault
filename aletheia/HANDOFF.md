@@ -148,3 +148,4 @@ Older handovers, whole: `ledger/handoff_archive/HANDOFF_through_2026-12-23.md`.
 - **2026-12-25 12:01 PT:** Map done: only 3 'not shown yet'. 146 answered/17 wrong/2 crashed commands on page. Published.
 - **2026-12-25 12:28 PT:** CONFIRMED 948 910435c954 (336 tricks, 0 through). 947 superseded.
 - **2026-12-25 12:31 PT:** Map page list recounted (house tool into local_only/mapbuild): 1557 parts, all stamped, published index+stamps.
+- **2026-12-25 12:39 PT:** Map: 67 new parts described, today's both-room sightings written in; page published. Rebuild with local_only/mapbuild/build.py then map_stamp page.
