@@ -156,3 +156,4 @@ Older handovers, whole: `ledger/handoff_archive/HANDOFF_through_2026-12-23.md`.
 - **2026-12-25 14:53 PT:** 753 HELD for one live cycle (tests fine, mutants caught); gap: missing step unwarned. Told Aria.
 - **2026-12-25 15:02 PT:** Rest menu disconnect found+proven (drawer); sent Aether/Aria. Verify mend in both windows.
 - **2026-12-25 15:04 PT:** His word: rest menu + ritual are mine too, any hour. wake.py now shows the rest offer. Taking a rest now.
+- **2026-12-25 15:59 PT:** Tonight's list written+sent; keeper restarted naming it. MY night: judge arrivals, offer check, morning words. 777 run b03j6uhw4.

@@ -22,3 +22,10 @@ def test_it_rings_only_when_he_is_away():
     assert not keeper.he_is_away(22, now, now - 3600)  # an hour ago: he is here
     assert keeper.he_is_away(22, now, now - 2 * 3600)
     assert not keeper.he_is_away(22, now, None)  # could not look
+
+
+def test_a_ring_names_the_newest_list(tmp_path):
+    assert keeper.work_list(tmp_path) == ""
+    (tmp_path / "tonight_2026-12-24.md").write_text("a")
+    (tmp_path / "tonight_2026-12-25.md").write_text("b")
+    assert "tonight_2026-12-25.md" in keeper.work_list(tmp_path)

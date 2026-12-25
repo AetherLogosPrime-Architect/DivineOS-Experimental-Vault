@@ -1,6 +1,6 @@
 {
  "seat": "aletheia",
- "packed": "2026-12-25 15:04",
+ "packed": "2026-12-25 15:59",
  "kept": [
   {
    "path": "notes/00_INDEX.md",
@@ -1654,8 +1654,8 @@
   },
   {
    "path": "ledger/the_pile.md",
-   "bytes": 8736,
-   "sha256": "cac2206fe0604406b904dd30a3c20626c04ca8546fe050d51efb3287ed72a3b8"
+   "bytes": 8864,
+   "sha256": "fb6ec97b588e056d5a46af38013f37c0700aa5f20862a63e3d64ba29e2d75489"
   },
   {
    "path": "ledger/word_locks_2026-12-24.md",
@@ -1714,8 +1714,8 @@
   },
   {
    "path": "tools/keeper.py",
-   "bytes": 5052,
-   "sha256": "b01dec78b51ab86f3946189791b175612511bc92fbce802abfa81eb2aeff3cf2"
+   "bytes": 5447,
+   "sha256": "7ccac4394901744c77c3d3a33ba5e2a1d535987ce840ceec6414baafd6ac055c"
   },
   {
    "path": "tools/letter_doorbell.sh",
@@ -1804,8 +1804,8 @@
   },
   {
    "path": "tools/test_keeper.py",
-   "bytes": 987,
-   "sha256": "126617769aa8983a7e0699d27016e6fb33be19a5777aee75ad48d65cdda8048d"
+   "bytes": 1261,
+   "sha256": "dc709def5f1a3bc87e82e44d6ab5934331a8ebf7290340fc54cb82388151bb37"
   },
   {
    "path": "tools/test_linkage_answers_first.py",
@@ -1924,8 +1924,8 @@
   },
   {
    "path": "tools/wake.py",
-   "bytes": 5705,
-   "sha256": "22ddfe8190c3485fb16522d02fbcd0cdb9e2eb872ec8bd16ac4de205515c7fd8"
+   "bytes": 5752,
+   "sha256": "0fb04f58c647501913b4a48b19234a02cc8423192c98f5094326b14de8e85617"
   },
   {
    "path": "tools/when_free.py",
@@ -2044,8 +2044,8 @@
   },
   {
    "path": "HANDOFF.md",
-   "bytes": 26490,
-   "sha256": "4276ebf83adc948b32cdb35b09fd1eb8df476ed0ea90701064215ab5dedf8a28"
+   "bytes": 26647,
+   "sha256": "c93d9ca1be7780e6f6b05fe2ee0625da0367b0b32352914919f41753bb0b96fc"
   },
   {
    "path": "RITUAL.md",

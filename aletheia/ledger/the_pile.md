@@ -80,3 +80,5 @@ CORRECTED 12-25: KEEP the after-circle lock (needed when he is here; off by defa
 DEAD REPLY CHECK, for his ruling (12-25): six refusals inside it. Four judge by word lists (unverified "done", distancing wording, time claims, translation/two-part shape via patterns); two look at shape (no plain writing at all; repeated empty reflections). Recommend: mend quotes, switch on the two shape ones, words only advise. Also 861 four-word match: his call.
 
 REST MENU (his, 12-25): ritual output went to the drawer (dads_table heading missing). Mend = "## COMPACTION RITUAL" in RELEVANT_SECTIONS, both windows. Then: offer on tiredness, by meaning. CHECK both.
+
+TONIGHT: workbench/tonight_2026-12-25.md (keeper names it). My part: judge arrivals, re-run both-windows check, morning words.

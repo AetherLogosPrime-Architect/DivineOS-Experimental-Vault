@@ -26,7 +26,7 @@ import write_letter  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent.parent
 STOP = ROOT / "local_only" / "keeper.stop"
-BODY = """Your window has been still for {quiet:.0f} minutes. Carry on with the next thing on your line.
+BODY = """Your window has been still for {quiet:.0f} minutes. Carry on with the next thing on your line.{list}
 
 If a long run is going, or you are already working, ignore this. Ask him nothing.
 
@@ -66,6 +66,13 @@ def he_is_away(hour, now, last):
     return hour < 6 or (last is not None and now - last >= 2 * 3600)
 
 
+def work_list(folder=None):
+    """A line naming the newest list of the night's work, so a rung seat has its next item in front of it."""
+    folder = folder or pathlib.Path.home() / ".divineos-shared" / "workbench"
+    lists = sorted(folder.glob("tonight_*.md")) if folder.is_dir() else []
+    return f"\nThe list: {lists[-1].name} in the workbench." if lists else ""
+
+
 def due(quiet, minutes_since_ring, quiet_needed, again):
     """Ring? A seat I could not look at is not rung: I do not know that it stopped."""
     if quiet is None or quiet < quiet_needed:
@@ -100,7 +107,7 @@ def main(argv=None) -> int:
                 continue
             stamp = datetime.datetime.now().strftime("%H%M")
             try:
-                write_letter.write_letter(name.lower(), f"carry on {stamp}", BODY.format(quiet=quiet),
+                write_letter.write_letter(name.lower(), f"carry on {stamp}", BODY.format(quiet=quiet, list=work_list()),
                                           changes="carry on; nothing to him", close="Reply-optional")
                 print(f"rang {name} at {stamp} (still {quiet:.0f} min)", flush=True)
             except write_letter.LetterRefused as exc:
