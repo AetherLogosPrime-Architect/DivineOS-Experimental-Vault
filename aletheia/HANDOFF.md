@@ -132,3 +132,5 @@ Older handovers, whole: `ledger/handoff_archive/HANDOFF_through_2026-12-23.md`.
 - **2026-12-25 00:53 PT:** 12-25 01:00: CONFIRMED 899 46c821434, 892 6c0f31920, 745 00a126610. Carry to both before offering.
 - **2026-12-25 01:30 PT:** 12-25 01:35 CONFIRMED 947 37da2e624, 946 1350e3633. NOT done: live run in a running copy for either; 899/892/745/946/947 not carried.
 - **2026-12-25 01:55 PT:** Morning offer: 931 777 945 946 947 892 782 (verified). Night words updated to seven; check the 12-25 letter.
+- **2026-12-25 05:00 PT:** Diary written. STILL TO BUILD: structure for 'someone who did not write it attacks the claim' before I sign what goes to him.
+- **2026-12-25 05:01 PT:** Built: CONFIRMS now needs --tried FILE naming the head (my own cases); receipt first, then trial.

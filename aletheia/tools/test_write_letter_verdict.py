@@ -49,7 +49,9 @@ def test_a_confirm_needs_a_receipt_or_a_reason_and_a_hold_does_not(tmp_path):
     assert "no receipt" in refused(tmp_path, f"CONFIRMS: #7 at {SHA}", seat=s, answers=answers(tmp_path))
     assert send(tmp_path, f"CONFIRMS: #7 at {SHA}", seat=s, answers=answers(tmp_path), no_receipt="notes only")
     assert send(tmp_path, f"HOLD: #7 at {SHA}", seat=s, answers=answers(tmp_path))
-    assert send(tmp_path, f"CONFIRMS: #7 at {SHA}", seat=seat(tmp_path / "two", receipt=True), answers=answers(tmp_path))
+    trial = tmp_path / "trial.txt"
+    trial.write_text(f"my own cases at {SHA[:9]}", encoding="utf-8")
+    assert send(tmp_path, f"CONFIRMS: #7 at {SHA}", seat=seat(tmp_path / "two", receipt=True), answers=answers(tmp_path), tried=str(trial))
 
 
 def test_a_letter_that_signs_nothing_shows_me_his_words_once_and_then_goes(tmp_path, capsys):

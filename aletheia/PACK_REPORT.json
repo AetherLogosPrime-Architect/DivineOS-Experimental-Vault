@@ -1,6 +1,6 @@
 {
  "seat": "aletheia",
- "packed": "2026-12-25 05:00",
+ "packed": "2026-12-25 05:01",
  "kept": [
   {
    "path": "notes/00_INDEX.md",
@@ -1863,9 +1863,14 @@
    "sha256": "02836e123207db1be8ba1a3b54567e052d6bbe83110091ffee2b14a7babbe8e0"
   },
   {
+   "path": "tools/test_write_letter_tried.py",
+   "bytes": 1049,
+   "sha256": "65f738c243ffc5500fdac9706b4504cd4b4aa3b43b4941d5914761004c00fa64"
+  },
+  {
    "path": "tools/test_write_letter_verdict.py",
-   "bytes": 3870,
-   "sha256": "5ef6401029c4fef475885d18452296216fcc422284ba8cd59d259cc91df1ca42"
+   "bytes": 3913,
+   "sha256": "16cbae5e323f263adfa69ea821e81779d2e01030845385df45a10b8d486365c6"
   },
   {
    "path": "tools/triage.py",
@@ -1889,8 +1894,8 @@
   },
   {
    "path": "tools/write_letter.py",
-   "bytes": 12501,
-   "sha256": "590ee9c3c92846bc92495007bdb7ef9c5afb868f7f8d94018efe609475163f55"
+   "bytes": 13598,
+   "sha256": "5f9613df46ae48ff31bc13e9e6d4029a2271e90038c2ccd6333fd34702bc33b4"
   },
   {
    "path": "void_drafts/BRIEF_FOR_BUILDERS.md",
@@ -1999,8 +2004,8 @@
   },
   {
    "path": "HANDOFF.md",
-   "bytes": 22844,
-   "sha256": "2da1118569bac15da9f05f73d89b549ade9a2784087990bb302acf5f85b95318"
+   "bytes": 23122,
+   "sha256": "8e1b81bce177c10e425631bea85294de739406fe05e194c227a38beae0c909fc"
   },
   {
    "path": "RITUAL.md",

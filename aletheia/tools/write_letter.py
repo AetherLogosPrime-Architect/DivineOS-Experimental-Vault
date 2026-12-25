@@ -13,6 +13,7 @@ What it enforces, each because I got it wrong once:
 - NEVER OVERWRITE: the file is created exclusively; a letter that exists is never replaced.
 - A SIGNED LINE BRINGS THE CARD (2026-12-23, Dad: what is it reminding me to do, can that be automated): a body with a
   CONFIRMS or HOLD line needs my eight answers, and a CONFIRMS needs a receipt for that head or a stated reason.
+- A YES NEEDS MY OWN TRIAL (2026-12-25): a CONFIRMS for code is refused without --tried, a file naming the head.
 - A YES OVER MY OWN STOP MUST ANSWER IT (2026-12-24, #892): a CONFIRMS for a head my log once held is refused until I say what changed.
 - NO PLACEHOLDERS LEFT: a body or title with `@@` in it (a template field I forgot to fill) is refused.
 """
@@ -96,7 +97,17 @@ def held_before(number, sha, seat=SEAT):
     return [line.strip()[:200] for line in lines if stop.search(line)]
 
 
-def check_verdict(body, answers, no_receipt, seat=SEAT, was_held=None):
+def tried_on(path, sha):
+    """Is this a written record of my own trial of that head? It must exist and name the head; what it says is mine to
+    write and nobody's to grade (2026-12-24: seven yeses of mine fell to cases the author had not thought of, when all I
+    had done was watch the author's tests go red)."""
+    try:
+        return sha[:9] in pathlib.Path(path).read_text(encoding="utf-8", errors="replace")
+    except (OSError, TypeError):
+        return False
+
+
+def check_verdict(body, answers, no_receipt, seat=SEAT, was_held=None, tried=None):
     """Bring the card to me at the moment I sign. It judges nothing: it will not write a signed line until my eight answers exist,
     and a CONFIRMS needs a receipt for that exact head, or my stated reason for having none."""
     signed = _SIGNED.findall(body)
@@ -121,6 +132,9 @@ def check_verdict(body, answers, no_receipt, seat=SEAT, was_held=None):
         if kind == "CONFIRMS" and not no_receipt and not (seat / "ledger" / "receipts" / f"PR-{number}-{sha[:9]}.md").exists():
             raise LetterRefused(f"CONFIRMS #{number} at {sha[:9]} has no receipt (ledger/receipts/PR-{number}-{sha[:9]}.md). Run "
                                 "tools/receipt.py, or say why there is none with --no-receipt \"reason\"")
+        if kind == "CONFIRMS" and not no_receipt and not tried_on(tried, sha):
+            raise LetterRefused(f"CONFIRMS #{number} at {sha[:9]}: where did I try it with cases its author did not write? "
+                                "Write them and what they did into a file that names that head, and pass --tried FILE.")
 
 
 def record_signed(body, letter: pathlib.Path, seat=SEAT) -> int:
@@ -148,11 +162,12 @@ def write_letter(
     answers: str | None = None,
     no_receipt: str | None = None,
     was_held: str | None = None,
+    tried: str | None = None,
     seat: pathlib.Path = SEAT,
 ) -> pathlib.Path:
     to = check_recipient(to)
     check_stops_are_readable(body)
-    check_verdict(body, answers, no_receipt, seat, was_held)
+    check_verdict(body, answers, no_receipt, seat, was_held, tried)
     if "@@" in title or "@@" in body:
         raise LetterRefused("an unfilled '@@' placeholder is still in the title or body")
     if _OWN_TIME.search(body):
@@ -221,6 +236,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--answers", help="for a letter that signs a verdict: the file with my eight answers")
     ap.add_argument("--no-receipt", help="why a CONFIRMS has no receipt (for example: notes only)")
     ap.add_argument("--was-held", help="for a CONFIRMS of a head I once stopped: what changed since")
+    ap.add_argument("--tried", help="for a CONFIRMS: the file of cases I wrote myself, naming the head")
     args = ap.parse_args(argv)
     body = sys.stdin.read() if args.body_file == "-" else pathlib.Path(args.body_file).read_text(encoding="utf-8")
     if not _SIGNED.findall(body) and args.close != "Reply-optional":
@@ -232,6 +248,7 @@ def main(argv: list[str] | None = None) -> int:
             changes=args.changes, close=args.close, in_response_to=args.in_response_to,
             answers=args.answers, no_receipt=args.no_receipt,
             was_held=args.was_held,
+            tried=args.tried,
         )
     except LetterRefused as exc:
         print(f"[write_letter] REFUSED: {exc}", file=sys.stderr)
