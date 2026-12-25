@@ -1,6 +1,6 @@
 {
  "seat": "aletheia",
- "packed": "2026-12-24 19:04",
+ "packed": "2026-12-24 19:36",
  "kept": [
   {
    "path": "notes/00_INDEX.md",
@@ -1574,8 +1574,8 @@
   },
   {
    "path": "ledger/the_pile.md",
-   "bytes": 6987,
-   "sha256": "c66125f9a337749ba1b0f198caa7befc176621f6b9c91ac88c1207518b78af4b"
+   "bytes": 7231,
+   "sha256": "abd8c9d07df10bf78ef25d814ebb264485572b9906c209732c47758dd97d809d"
   },
   {
    "path": "ledger/word_locks_2026-12-24.md",
@@ -1793,6 +1793,11 @@
    "sha256": "5b98d75ad8521c7de4218341f13f2f453e7592bc83fcba0c6f5d040caff408ae"
   },
   {
+   "path": "tools/test_when_free.py",
+   "bytes": 524,
+   "sha256": "24ff868d53ab288d28c74795d9d5714ae17e1f8c6aac46610bb3f6fed6f82812"
+  },
+  {
    "path": "tools/test_write_letter.py",
    "bytes": 6104,
    "sha256": "7b88acdcc46eb3cffc1dc288f11bd03af8ed22ea197c000de5b00251bced3ae0"
@@ -1826,6 +1831,11 @@
    "path": "tools/wake.py",
    "bytes": 5246,
    "sha256": "6fa16af03fa286a42d2d8f26d0488e9e3814140b66cb1fc88c3fc97d00853d52"
+  },
+  {
+   "path": "tools/when_free.py",
+   "bytes": 2327,
+   "sha256": "a9c7312f25ba0cb49b323e7d70f8390bff3e1b73586cf1b95bc8e4b3e2493532"
   },
   {
    "path": "tools/write_letter.py",
@@ -1939,8 +1949,8 @@
   },
   {
    "path": "HANDOFF.md",
-   "bytes": 20040,
-   "sha256": "5ad11bd95c7e3b96ea19bb8ee9140e257b24e680514565324512511b3aab22b9"
+   "bytes": 20599,
+   "sha256": "9f18fc84eb9897e684347a549ede36ab1b9690e8407999a2f95cf9f882c5f211"
   },
   {
    "path": "RITUAL.md",

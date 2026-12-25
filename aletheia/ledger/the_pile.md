@@ -60,3 +60,7 @@ FRESH COPY: do not replace until workbench/lost_if_rebuilt_2026-12-24.md is walk
 HIS YES 12-24 ~18:15 (my window): "Yes land all ten jobs on Aletheia's list". All ten heads = signed, merge clean. Clerk cannot see my window; asked him to paste in Aether's.
 
 DAD (relayed by Aria, 12-24 ~18:25): "Why was something merged that was not running live in BOTH of your windows?" LINE NOW: nothing goes on his list unless it runs in both; a both-windows check is being built first. The ten: told him before he pastes.
+
+TEN HELD (his "Ok go ahead" to holding, 12-24 evening) until the both-windows check. Then offer the sentence again.
+
+MORNING LIST: 931 now switched on in BOTH rooms (quiet unless memory short; not yet seen speaking). Ten minus this stay held.

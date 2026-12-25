@@ -114,3 +114,7 @@ Older handovers, whole: `ledger/handoff_archive/HANDOFF_through_2026-12-23.md`.
 - **2026-12-24 18:16 PT:** HIS YES on the ten (my window, ~18:15). Heads verified, sent Aether; needs typing in Aether's window.
 - **2026-12-24 18:22 PT:** His line via Aria: nothing to him unless it runs in BOTH windows. Told him about the ten before he pastes; told Aether to hold.
 - **2026-12-24 19:04 PT:** Aria branches pre-check sent (10 ready/7 fix/2 hold). All helpers back. Open: Dad's answer on holding the ten; 777 receipt queued (buecvx3wf).
+- **2026-12-24 19:06 PT:** TEN HELD until the both-windows check (his go ahead). 777 full run going; then judge verify 1350e3633, side-note 37da2e624.
+- **2026-12-24 19:10 PT:** 931 verified in Aria's running copy, not Aether's; asked them to carry it.
+- **2026-12-24 19:35 PT:** 931 verified live-wired in both rooms (2af439e70 / 4c239b675); on morning list. Dad stepped away 19:24.
+- **2026-12-24 19:36 PT:** Reviewed both-windows draft 79001cec4 (cherry says missing for carried 931). 777 full run bdcwoh4az going (waiter had self-matched; fixed by hand).
