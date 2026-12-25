@@ -68,3 +68,5 @@ MORNING LIST: 931 now switched on in BOTH rooms (quiet unless memory short; not 
 MORNING LIST (his ruling): addressed_to_him refusal judges by word counts and "reuse his words"; he ruled no word judging. Remove? Built from his 09-09 words.
 
 MORNING: 931 has SPOKEN on real turns (19:47, 19:55, Aether): drivers hold 2.0 GB (clean ~0.8). Ready to offer him.
+
+MORNING: 945 (both-windows hold) CONFIRMED at cd954d9a3; carry into both before asking him. 931 ready (seen speaking). 777 signed, not carried. Ten held minus none.
