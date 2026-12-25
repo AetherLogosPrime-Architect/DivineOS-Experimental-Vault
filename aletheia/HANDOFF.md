@@ -144,3 +144,5 @@ Older handovers, whole: `ledger/handoff_archive/HANDOFF_through_2026-12-23.md`.
 - **2026-12-25 10:09 PT:** Map re-stamped with 'both rooms' column (hooks via hook_timing rows); his System Map page updated (137 seen running in both). Sent lists.
 - **2026-12-25 11:34 PT:** Quiet doors sorted (8 in go-between, 20 off/replaced by own header, 17 no record, 7 conditional); bites redone; map page republished.
 - **2026-12-25 11:42 PT:** Map: 98 never-typed commands answered bare (no crash); 'nothing uses'/'no test'/'tried' chips published. 'not shown yet' 450 -> 135.
+- **2026-12-25 11:42 PT:** Map: 'not shown yet' 135 -> 70; helper out on 67 commands needing details (tried_details.json), then tag + publish.
+- **2026-12-25 12:01 PT:** Map done: only 3 'not shown yet'. 146 answered/17 wrong/2 crashed commands on page. Published.

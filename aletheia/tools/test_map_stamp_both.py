@@ -46,3 +46,10 @@ def test_a_tried_command_is_not_called_working():
     t = {"a": "answered", "b": "crashed", "c": "timed out"}
     assert [m.tried_code(n, "command", "n", t) for n in "abcd"] == ["k", "f", "n", "n"]
     assert m.tried_code("a", "command", "u", t) == "u"
+
+
+def test_the_last_vague_ones():
+    bites, probed = {"a.py": {"verdict": "nothing to remove"}}, {"h.sh": {"verdict": "did not act"}, "e.sh": {"too_eager": True}}
+    assert m.rest_code("a.py", "module", "n", bites, probed) == "z"
+    assert [m.rest_code(n, "hook", "n", bites, probed) for n in ("h.sh", "e.sh", "x.sh")] == ["q", "e", "n"]
+    assert m.rest_code("h.sh", "hook", "w", bites, probed) == "w"
