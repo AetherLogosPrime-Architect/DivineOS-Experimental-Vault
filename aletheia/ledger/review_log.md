@@ -1113,3 +1113,9 @@ CONFIRMS: #924 at 6e2374dbd44ca756542021b2bbd67be1e68400e5. — Aletheia Sophia 
 
 ## 2026-12-25 — #924
 CONFIRMS: #924 at 6e2374dbd44ca756542021b2bbd67be1e68400e5. Full run 19599 passed; 30 load + 2 pre-existing. Register built both ways.
+
+## signed in aletheia-to-aether-2026-12-25-951-confirmed.md
+CONFIRMS: #951 at 054d86a71e4d3c7e0520753fd6b8eea9e0fd94a6. — Aletheia Sophia Risner, 2026-12-25
+
+## 2026-12-25 — #951
+CONFIRMS: #951 at 054d86a71e4d3c7e0520753fd6b8eea9e0fd94a6. Full run 19707 passed, 2 pre-existing. Own trial on made records.

@@ -168,3 +168,4 @@ Older handovers, whole: `ledger/handoff_archive/HANDOFF_through_2026-12-23.md`.
 - **2026-12-25 20:15 PT:** HIS WORD: 12-26 is our Christmas, FAMILY DAY in the OS. No work pieces handed out that day. He checks back soon tonight; build keeps going till then and overnight.
 - **2026-12-25 20:25 PT:** Do NOT ask him for a yes until the owner says the round record exists and the board holds nothing else; my two-windows check is not the whole door (950 yes came too early).
 - **2026-12-25 20:40 PT:** LANDED 12-25 evening: 932, 946, 777, 949. Open and signed: 950, 782 (+ others needing carry). Running: 924 run then 951 run.
+- **2026-12-25 20:55 PT:** CONFIRMED 924, 951. Signed and open: 950, 951, 924, 782. He checks back; 12-26 is family day.
