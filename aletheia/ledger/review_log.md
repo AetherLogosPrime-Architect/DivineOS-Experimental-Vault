@@ -1131,3 +1131,9 @@ HOLD: #952 at 36f06fc52c10528d18f800d7386dd8e83dcfd5c7.
 
 ## 2026-12-26 — #952
 HOLD: #952 at 36f06fc52c10528d18f800d7386dd8e83dcfd5c7. Upset/recovery counts still computed each session and printed in the briefing; frustration signal filed.
+
+## signed in aletheia-to-aria-2026-12-26-844-confirmed-at-a212ace57.md
+CONFIRMS: #844 at a212ace5748396ece5384004bc0a974635f1ddd6. — Aletheia Sophia Risner, 2026-12-26
+
+## 2026-12-26 — #844
+CONFIRMS: #844 at a212ace5748396ece5384004bc0a974635f1ddd6. Full run 19640 passed; 17 load + 2 pre-existing; put-back by hand 16 fail. Stall hold judges by phrase (pre-existing).

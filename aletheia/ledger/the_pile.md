@@ -101,3 +101,6 @@ After family day: CATCH-UP of running windows is its own piece (Aria trial: ~85 
 
 
 FOR HIM, after family day: scope B, does "entirely" also reach the wider mood reading (tone_texture)?
+
+HIS scope question (with tone_texture): encouragement counts + session character, both word-matched readings of him.
+FOR HIM: the stall hold (end-of-reply) decides by phrasing; moved unchanged into the router with #844.

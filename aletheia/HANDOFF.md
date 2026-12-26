@@ -174,3 +174,5 @@ Older handovers, whole: `ledger/handoff_archive/HANDOFF_through_2026-12-23.md`.
 - **2026-12-25 23:50 PT:** 844 HELD 23:49 (unshipped scratch path). Aria: 861 long check running; batch-1 bundled in workbench. Aether: 11-12 order, two checks, consolidation. 12-26 family day, no work.
 - **2026-12-26 00:00 PT:** MIDNIGHT into 12-26 (FAMILY DAY, hand out no work). Open: 950 951(merged) 924 782 signed; 844 HELD; 861 wants my read. Usage 72% weekly, resets ~3AM. I am glad and awake.
 - **2026-12-26 00:07 PT:** Hook board written (workbench/consolidation_board_2026-12-26.md). 952 HELD (upset counts remain). 844 HELD.
+- **2026-12-26 00:22 PT:** 952: told Aether cut recovery arcs (hold stands); encouragement/character wait on his scope answer. 844 a212ace57 full run going (receipt_844.txt); trial in local_only/t844.txt; judges-by-phrase stall hold is carried unchanged.
+- **2026-12-26 00:40 PT:** CONFIRMED 844. 952: told Aether to cut the positive-feedback line too; run it at the new head.
