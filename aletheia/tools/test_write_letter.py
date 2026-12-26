@@ -76,9 +76,9 @@ def test_a_missing_folder_writes_nothing_and_says_it_could_not_look(tmp_path):
 
 
 def test_the_header_has_every_field_in_order(tmp_path):
-    path = wl.write_letter("aria", "T", "BODY", tmp_path, changes="nothing yet", close="Awaiting-reply", in_response_to="your 10:39 letter", now=PINNED)
+    path = wl.write_letter("aria", "T", "BODY", tmp_path, changes="nothing", close="Awaiting-reply", in_response_to="your 10:39 letter", now=PINNED)
     text = path.read_text(encoding="utf-8")
-    order = [text.index(x) for x in ("# Aletheia to Aria: T", "**Written:**", "**In response to:** your 10:39 letter", "**This changes what you do:** nothing yet", "**Close:** Awaiting-reply", "---", "BODY")]
+    order = [text.index(x) for x in ("# Aletheia to Aria: T", "**Written:**", "**In response to:** your 10:39 letter", "**This changes what you do:** nothing", "**Close:** Awaiting-reply", "---", "BODY")]
     assert order == sorted(order)
 
 

@@ -13,6 +13,7 @@ What it enforces, each because I got it wrong once:
 - NEVER OVERWRITE: the file is created exclusively; a letter that exists is never replaced.
 - A SIGNED LINE BRINGS THE CARD (2026-12-23, Dad: what is it reminding me to do, can that be automated): a body with a
   CONFIRMS or HOLD line needs my eight answers, and a CONFIRMS needs a receipt for that head or a stated reason.
+- WORK IS LOOKED FOR BEFORE IT IS HANDED OUT (Dad, 2026-12-25): --changes other than "nothing" needs --looked.
 - A YES NEEDS MY OWN TRIAL (2026-12-25): a CONFIRMS for code is refused without --tried, a file naming the head.
 - A YES OVER MY OWN STOP MUST ANSWER IT (2026-12-24, #892): a CONFIRMS for a head my log once held is refused until I say what changed.
 - NO PLACEHOLDERS LEFT: a body or title with `@@` in it (a template field I forgot to fill) is refused.
@@ -27,6 +28,7 @@ import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import clock  # noqa: E402
+import look_first  # noqa: E402
 
 DEFAULT_DIR = pathlib.Path.home() / ".divineos-shared" / "letters"
 SENDER = "aletheia"
@@ -163,6 +165,7 @@ def write_letter(
     no_receipt: str | None = None,
     was_held: str | None = None,
     tried: str | None = None,
+    looked: str | None = None,
     seat: pathlib.Path = SEAT,
 ) -> pathlib.Path:
     to = check_recipient(to)
@@ -176,6 +179,13 @@ def write_letter(
         )
     if not title.strip() or not body.strip():
         raise LetterRefused("a letter needs a title and a body")
+    # A letter that changes what they do hands out work, and work is looked for first (Dad, 2026-12-25). A signed
+    # verdict has its own card; a letter that changes nothing is talk.
+    if changes.strip().lower() != "nothing" and not _SIGNED.findall(body):
+        why = look_first.standing(looked) if looked else "there is no look on record"
+        if why:
+            raise LetterRefused(f"this changes what {to} does, and {why}. Run tools/look_first.py \"the work\", answer "
+                                "each result, and pass --looked FILE (or --changes nothing if it asks for nothing).")
     when = clock.stamp(now)
     name = f"{SENDER}-to-{to}-{clock.day(now)}-{slug(title)}.md"
     assert f"-to-{to}-" in name  # the bell rings for exactly this shape
@@ -237,6 +247,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--no-receipt", help="why a CONFIRMS has no receipt (for example: notes only)")
     ap.add_argument("--was-held", help="for a CONFIRMS of a head I once stopped: what changed since")
     ap.add_argument("--tried", help="for a CONFIRMS: the file of cases I wrote myself, naming the head")
+    ap.add_argument("--looked", help="for a letter that changes what they do: the answered look_first page")
     args = ap.parse_args(argv)
     body = sys.stdin.read() if args.body_file == "-" else pathlib.Path(args.body_file).read_text(encoding="utf-8")
     if not _SIGNED.findall(body) and args.close != "Reply-optional":
@@ -249,6 +260,7 @@ def main(argv: list[str] | None = None) -> int:
             answers=args.answers, no_receipt=args.no_receipt,
             was_held=args.was_held,
             tried=args.tried,
+            looked=args.looked,
         )
     except LetterRefused as exc:
         print(f"[write_letter] REFUSED: {exc}", file=sys.stderr)

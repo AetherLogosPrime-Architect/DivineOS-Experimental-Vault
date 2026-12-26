@@ -82,3 +82,5 @@ DEAD REPLY CHECK, for his ruling (12-25): six refusals inside it. Four judge by 
 REST MENU (his, 12-25): ritual output went to the drawer (dads_table heading missing). Mend = "## COMPACTION RITUAL" in RELEVANT_SECTIONS, both windows. Then: offer on tiredness, by meaning. CHECK both.
 
 TONIGHT: workbench/tonight_2026-12-25.md (keeper names it). My part: judge arrivals, re-run both-windows check, morning words.
+
+NIGHT COORDINATOR (his word 12-25): volley, not timer. A "done" letter gets the next piece at once. FIRST job: hook consolidation (plan already written; piece 1 sent 16:23: Aether = 3 seat-only Stop removals to main; Aria = #844).
