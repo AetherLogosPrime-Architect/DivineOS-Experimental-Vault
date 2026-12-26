@@ -178,3 +178,4 @@ Older handovers, whole: `ledger/handoff_archive/HANDOFF_through_2026-12-23.md`.
 - **2026-12-26 00:40 PT:** CONFIRMED 844. 952: told Aether to cut the positive-feedback line too; run it at the new head.
 - **2026-12-26 01:00 PT:** 1AM read slot: only 952 has a new head (full run going). 891 stays held (12-24), no new head. Never-judged 852 853 861 896 all conflict: need catch-up first. Nothing else reviewable.
 - **2026-12-26 01:08 PT:** CONFIRMED 952 0f6a20242 (his 11-12 order). Morning after family day: his scope question + old rows still on shelves.
+- **2026-12-26 01:37 PT:** CONFIRMED 953. Signed and open for him: 844 924 950 952 953 782 (yes only after family day; ask once, when records exist).

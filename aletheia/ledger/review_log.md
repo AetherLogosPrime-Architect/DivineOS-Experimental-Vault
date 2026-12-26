@@ -1143,3 +1143,9 @@ CONFIRMS: #952 at 0f6a202420b31e8d4f88172beea6daf0af5517b9. — Aletheia Sophia 
 
 ## 2026-12-26 — #952
 CONFIRMS: #952 at 0f6a202420b31e8d4f88172beea6daf0af5517b9. Full run 19698 passed; 5 load + 2 pre-existing; put-back 9 fail. Open: old rows; scope list for him.
+
+## signed in aletheia-to-aether-2026-12-26-953-confirmed.md
+CONFIRMS: #953 at 6d22f983371353ec36ab90a0e44bdae4640c0db1. — Aletheia Sophia Risner, 2026-12-26
+
+## 2026-12-26 — #953
+CONFIRMS: #953 at 6d22f983371353ec36ab90a0e44bdae4640c0db1. Full run 19700 passed; 15 load + 2 pre-existing; put-back 1 fail. Seven path tries.
