@@ -159,3 +159,5 @@ Older handovers, whole: `ledger/handoff_archive/HANDOFF_through_2026-12-23.md`.
 - **2026-12-25 15:59 PT:** Tonight's list written+sent; keeper restarted naming it. MY night: judge arrivals, offer check, morning words. 777 run b03j6uhw4.
 - **2026-12-25 16:24 PT:** Look-first is structural (look_first.py, look_doorman.py, --looked). Night coordinator by volley; consolidation piece 1 sent to both; answer each done-letter with the next piece.
 - **2026-12-25 16:41 PT:** CONFIRMED 777 4598275ea (draft; needs carrying into both running copies before offering him). Volley piece 1 out to both.
+- **2026-12-25 17:00 PT:** DRAFT SORT (his ask ~16:45): local_only/drafts/ has inventory.json (1150 drafts), 4 readers on main-live (verdicts_1-4.tsv), 7 on window-only (verdicts_seat_*.tsv). When all land: spot-check done rows, hand archive move to a sibling (git mv to docs/drafts/archive), then finishing list by volley. No open PR was empty vs main.
+- **2026-12-25 17:11 PT:** Draft sort finished; see pile. Volley: Aether tail+archive+rebuild; Aria safety carry then 844. 946 full run going (receipt_946b.txt).

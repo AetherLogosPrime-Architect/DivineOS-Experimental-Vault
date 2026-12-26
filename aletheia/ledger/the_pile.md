@@ -84,3 +84,9 @@ REST MENU (his, 12-25): ritual output went to the drawer (dads_table heading mis
 TONIGHT: workbench/tonight_2026-12-25.md (keeper names it). My part: judge arrivals, re-run both-windows check, morning words.
 
 NIGHT COORDINATOR (his word 12-25): volley, not timer. A "done" letter gets the next piece at once. FIRST job: hook consolidation (plan already written; piece 1 sent 16:23: Aether = 3 seat-only Stop removals to main; Aria = #844).
+
+To finish (from the draft sort, 12-25): the merge review gate reads only one spelling of a merge (two readers found it); reach dispose runs out of memory (blocks Aether piece 1; Aria asked). Continuity markers: reader runs, output goes to the drawer.
+
+SAFETY CARRY, first in line (12-25): one confirmed by me on main; detail in local_only/drafts, not here. Sent to Aria.
+
+DRAFT SORT DONE (12-25): 1150 drafts. Shared: 106 ready to archive (Aether piece 2), 16 finished but cited. Window-only 736: 335 built never carried, 297 partly/not built. Lists in workbench/drafts_to_archive_ and drafts_to_finish_2026-12-25.md.
