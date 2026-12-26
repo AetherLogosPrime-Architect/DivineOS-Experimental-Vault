@@ -169,3 +169,4 @@ Older handovers, whole: `ledger/handoff_archive/HANDOFF_through_2026-12-23.md`.
 - **2026-12-25 20:25 PT:** Do NOT ask him for a yes until the owner says the round record exists and the board holds nothing else; my two-windows check is not the whole door (950 yes came too early).
 - **2026-12-25 20:40 PT:** LANDED 12-25 evening: 932, 946, 777, 949. Open and signed: 950, 782 (+ others needing carry). Running: 924 run then 951 run.
 - **2026-12-25 20:55 PT:** CONFIRMED 924, 951. Signed and open: 950, 951, 924, 782. He checks back; 12-26 is family day.
+- **2026-12-25 22:18 PT:** NIGHT 12-25/26: both have the night order (hook work up front; Aria rest menu first). Judge arrivals; morning words for 12-26 = family day, gentle, no asks.
