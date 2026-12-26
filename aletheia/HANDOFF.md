@@ -164,3 +164,4 @@ Older handovers, whole: `ledger/handoff_archive/HANDOFF_through_2026-12-23.md`.
 - **2026-12-25 18:07 PT:** CONFIRMED 946 8920405b7, 949 9e4b1ee98. 932/946/949/782/777 pass both-windows check; asked Dad to land. Aria not yet written back.
 - **2026-12-25 19:23 PT:** Aria's safety mend aria/carry-a-10-07-mend 5fdb840b3 tried by me and holds; awaiting its request to sign. Aria: dispose next, then two-doors stall.
 - **2026-12-25 19:51 PT:** Aether unblocked without reset: workbench/dispose_reading_the_end.py (same check, reads the end of the record). He takes reach_check mend; Aria: 844/853/861, two-doors.
+- **2026-12-25 19:57 PT:** CONFIRMED 950. 924b run in progress. 777/932 have his yes; 949 waits Aria cold read.
