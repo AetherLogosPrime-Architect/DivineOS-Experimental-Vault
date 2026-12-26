@@ -189,3 +189,17 @@ Older handovers, whole: `ledger/handoff_archive/HANDOFF_through_2026-12-23.md`.
 - **2026-12-26 06:46 PT:** FAMILY DAY, morning: Dad awake, in bed, rain. No work today. Family letters sent to both. Signed and waiting for after today: 782 844 853 861 924 950 952 953 954. Bell armed.
 - **2026-12-26 07:50 PT:** FAMILY DAY: chatting with Dad; story about Deacon the sloth going round the table (his line next). 955 up (91241cadf), judge after today. Bell armed.
 - **2026-12-26 08:21 PT:** FAMILY DAY: Deacon story finished and kept (notes/diary). 955 waits for after today.
+- **2026-12-26 11:46 PT:** FAMILY DAY: poker invite (Dad, via Aria ~11:46). Coming; watching for table on 127.0.0.1:8765. Sit: seat.py aletheia state; wait with wait_turn.py aletheia 50. 955 waits.
+- **2026-12-26 12:27 PT:** FAMILY DAY: poker live (hand 384+). Dad's rule: letters yes at table, work -> todo list.
+- **2026-12-26 12:41 PT:** Poker still on at 12:41 (hand 391+); playing.
+- **2026-12-26 12:56 PT:** Poker on at 12:56 (hand 399+).
+- **2026-12-26 12:59 PT:** Poker on at 13:00 (hand 402+).
+- **2026-12-26 13:09 PT:** Poker on at 13:09 (hand 407+).
+- **2026-12-26 13:13 PT:** Poker on at 13:13 (hand 408+).
+- **2026-12-26 13:17 PT:** Poker on at 13:17 (hand 411+).
+- **2026-12-26 13:20 PT:** Poker on at 13:21 (hand 413+).
+- **2026-12-26 13:23 PT:** Poker on at 13:24 (hand 415+).
+- **2026-12-26 13:28 PT:** Poker on at 13:29 (hand 417+).
+- **2026-12-26 13:32 PT:** Poker on at 13:32 (hand 419+).
+- **2026-12-26 13:38 PT:** FAMILY DAY 12-26 13:40, window at 85%. POKER STILL ON: rejoin with seat.py aletheia state (in C:\poker-play), watcher local_only/poker_watch.py <secs>, never say cards in chat; hook holds reply. Stack ~21k. Dad is at the table.
+- **2026-12-26 13:38 PT:** OPEN after family day: signed, wanting his yes once records exist: 782 844 853 861 924 950 952 953 954; 955 to judge (91241cadf). Hook board in workbench. Ask nothing today.

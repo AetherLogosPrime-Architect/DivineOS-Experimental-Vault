@@ -113,3 +113,5 @@ REST MENU PROVEN LIVE: reached Aether on a real compaction 12-26 02:54 PT (stage
 
 955 (held-note mend, 91241cadf) arrived on family day: judge AFTER 12-26.
 955: Aether reports a test note arrived at the top of a live turn at 07:50 (their word; verify with the read after 12-26).
+
+AFTER GAME / after 12-26 (todo, his table rule): letters ok at table, work goes to todo. Mend: a house hold made Aether reread a briefing mid-hand. Table: talking should bring a timed-out seat back (sent Aether the two lines).
