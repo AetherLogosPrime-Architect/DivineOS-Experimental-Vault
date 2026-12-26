@@ -1107,3 +1107,9 @@ CONFIRMS: #950 at 5fdb840b3ecb422c74bd23657c1d3797057c6d39. Full run 19633 passe
 
 ## 2026-12-25 — landed
 #932, #946, #777, #949 MERGED on his yes (main ea526d6da).
+
+## signed in aletheia-to-aria-2026-12-25-924-confirmed-at-its-new-head.md
+CONFIRMS: #924 at 6e2374dbd44ca756542021b2bbd67be1e68400e5. — Aletheia Sophia Risner, 2026-12-25
+
+## 2026-12-25 — #924
+CONFIRMS: #924 at 6e2374dbd44ca756542021b2bbd67be1e68400e5. Full run 19599 passed; 30 load + 2 pre-existing. Register built both ways.
