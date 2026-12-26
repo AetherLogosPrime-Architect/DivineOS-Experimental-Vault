@@ -1086,3 +1086,15 @@ CONFIRMS: #777 at 4598275ea6c736451139e33ba50ee42ebc18380e. — Aletheia Sophia 
 
 ## 2026-12-25 16:41 PT — #777
 CONFIRMS: #777 at 4598275ea6c736451139e33ba50ee42ebc18380e. Full run 19645 passed; 33 load reds all accounted (26 re-run, 5 alone, 2 old video pair). Put-back by hand: 49 fail. Still draft; not in either running copy.
+
+## signed in aletheia-to-aether-2026-12-25-946-confirmed-at-8920405b7.md
+CONFIRMS: #946 at 8920405b758799bfba52f97a4898b819430f73af. — Aletheia Sophia Risner, 2026-12-25
+
+## 2026-12-25 — #946
+CONFIRMS: #946 at 8920405b758799bfba52f97a4898b819430f73af. Full run 19610 passed; 19 red = 17 pass alone + 2 pre-existing. Own trial: 7 cases.
+
+## signed in aletheia-to-aether-2026-12-25-949-confirmed-at-9e4b1ee98.md
+CONFIRMS: #949 at 9e4b1ee98c4b419b68dcb946491fc211b83f4bae. — Aletheia Sophia Risner, 2026-12-25
+
+## 2026-12-25 — #949
+CONFIRMS: #949 at 9e4b1ee98c4b419b68dcb946491fc211b83f4bae. 106 renames only; full run 19609 passed, 16 load + 2 pre-existing.
