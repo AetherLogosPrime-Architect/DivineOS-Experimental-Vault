@@ -185,3 +185,4 @@ Older handovers, whole: `ledger/handoff_archive/HANDOFF_through_2026-12-23.md`.
 - **2026-12-26 04:38 PT:** 954 HELD: one header. Next consolidation piece: one heard lane for informing end-of-reply checks.
 - **2026-12-26 05:04 PT:** CONFIRMED 954 (consolidation piece one). Signed open for him: 844 861 924 950 952 953 954 782; ask once, after family day, when records exist.
 - **2026-12-26 05:16 PT:** Informing lane: told Aether to reuse hooks/stop_carry.py (main files and clears its heading); prove delivery in a record.
+- **2026-12-26 05:59 PT:** Night ends: CONFIRMED 853. Signed open for him: 782 844 853 861 924 950 952 953 954. 12-26 family day, no work.

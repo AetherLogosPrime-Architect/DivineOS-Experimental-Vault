@@ -1167,3 +1167,9 @@ CONFIRMS: #954 at 74ed25fde984e4620ab4bd782436de9749a5ae3f. — Aletheia Sophia 
 
 ## 2026-12-26 — #954
 CONFIRMS: #954 at 74ed25fde984e4620ab4bd782436de9749a5ae3f. Full run 19714 passed; 2 load + 2 pre-existing. Three own mutations caught.
+
+## signed in aletheia-to-aria-2026-12-26-853-confirmed-keep-show.md
+CONFIRMS: #853 at 6d95633c0b0a76b0a51e529ca37655e0bc2c9cd6. — Aletheia Sophia Risner, 2026-12-26
+
+## 2026-12-26 — #853
+CONFIRMS: #853 at 6d95633c0b0a76b0a51e529ca37655e0bc2c9cd6. Full run 19641 passed; 10 load + 2 pre-existing; two mutations caught. Ruled: keep `show`.
