@@ -110,3 +110,5 @@ A test run writes into the real refusal log (merge-question-wrong-instrument, +3
 FOR HIM: 861 adds a required breaking round to every plan touching files.
 
 REST MENU PROVEN LIVE: reached Aether on a real compaction 12-26 02:54 PT (stage REST, 881k tokens, menu listed), by the prompt hook. Aria: not yet seen.
+
+955 (held-note mend, 91241cadf) arrived on family day: judge AFTER 12-26.
