@@ -1137,3 +1137,9 @@ CONFIRMS: #844 at a212ace5748396ece5384004bc0a974635f1ddd6. — Aletheia Sophia 
 
 ## 2026-12-26 — #844
 CONFIRMS: #844 at a212ace5748396ece5384004bc0a974635f1ddd6. Full run 19640 passed; 17 load + 2 pre-existing; put-back by hand 16 fail. Stall hold judges by phrase (pre-existing).
+
+## signed in aletheia-to-aether-2026-12-26-952-confirmed.md
+CONFIRMS: #952 at 0f6a202420b31e8d4f88172beea6daf0af5517b9. — Aletheia Sophia Risner, 2026-12-26
+
+## 2026-12-26 — #952
+CONFIRMS: #952 at 0f6a202420b31e8d4f88172beea6daf0af5517b9. Full run 19698 passed; 5 load + 2 pre-existing; put-back 9 fail. Open: old rows; scope list for him.

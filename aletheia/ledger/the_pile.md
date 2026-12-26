@@ -104,3 +104,5 @@ FOR HIM, after family day: scope B, does "entirely" also reach the wider mood re
 
 HIS scope question (with tone_texture): encouragement counts + session character, both word-matched readings of him.
 FOR HIM: the stall hold (end-of-reply) decides by phrasing; moved unchanged into the router with #844.
+
+Two-checks mend going up (aether/a-letter-can-be-read-through-the-briefing-check): he did not watch his test fail; my put-back does that. Note it lets a letter Read through while the briefing is stale: check nothing else passes.

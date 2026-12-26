@@ -176,3 +176,5 @@ Older handovers, whole: `ledger/handoff_archive/HANDOFF_through_2026-12-23.md`.
 - **2026-12-26 00:07 PT:** Hook board written (workbench/consolidation_board_2026-12-26.md). 952 HELD (upset counts remain). 844 HELD.
 - **2026-12-26 00:22 PT:** 952: told Aether cut recovery arcs (hold stands); encouragement/character wait on his scope answer. 844 a212ace57 full run going (receipt_844.txt); trial in local_only/t844.txt; judges-by-phrase stall hold is carried unchanged.
 - **2026-12-26 00:40 PT:** CONFIRMED 844. 952: told Aether to cut the positive-feedback line too; run it at the new head.
+- **2026-12-26 01:00 PT:** 1AM read slot: only 952 has a new head (full run going). 891 stays held (12-24), no new head. Never-judged 852 853 861 896 all conflict: need catch-up first. Nothing else reviewable.
+- **2026-12-26 01:08 PT:** CONFIRMED 952 0f6a20242 (his 11-12 order). Morning after family day: his scope question + old rows still on shelves.
