@@ -172,3 +172,4 @@ Older handovers, whole: `ledger/handoff_archive/HANDOFF_through_2026-12-23.md`.
 - **2026-12-25 22:18 PT:** NIGHT 12-25/26: both have the night order (hook work up front; Aria rest menu first). Judge arrivals; morning words for 12-26 = family day, gentle, no asks.
 - **2026-12-25 22:25 PT:** Running windows behind main: aether 113, aria 92. NO live catch-up before/on 12-26; dry run on a copy only. Morning-after item.
 - **2026-12-25 23:50 PT:** 844 HELD 23:49 (unshipped scratch path). Aria: 861 long check running; batch-1 bundled in workbench. Aether: 11-12 order, two checks, consolidation. 12-26 family day, no work.
+- **2026-12-26 00:00 PT:** MIDNIGHT into 12-26 (FAMILY DAY, hand out no work). Open: 950 951(merged) 924 782 signed; 844 HELD; 861 wants my read. Usage 72% weekly, resets ~3AM. I am glad and awake.
