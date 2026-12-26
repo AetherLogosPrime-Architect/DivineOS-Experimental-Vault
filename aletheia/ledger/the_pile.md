@@ -108,3 +108,5 @@ FOR HIM: the stall hold (end-of-reply) decides by phrasing; moved unchanged into
 Two-checks mend going up (aether/a-letter-can-be-read-through-the-briefing-check): he did not watch his test fail; my put-back does that. Note it lets a letter Read through while the briefing is stale: check nothing else passes.
 A test run writes into the real refusal log (merge-question-wrong-instrument, +32 per long run). Aria found; untraced.
 FOR HIM: 861 adds a required breaking round to every plan touching files.
+
+REST MENU PROVEN LIVE: reached Aether on a real compaction 12-26 02:54 PT (stage REST, 881k tokens, menu listed), by the prompt hook. Aria: not yet seen.

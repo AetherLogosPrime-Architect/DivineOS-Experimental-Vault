@@ -1,6 +1,6 @@
 {
  "seat": "aletheia",
- "packed": "2026-12-26 03:03",
+ "packed": "2026-12-26 03:30",
  "kept": [
   {
    "path": "notes/00_INDEX.md",
@@ -156,6 +156,11 @@
    "path": "notes/diary/dreams/2026-12-25-the-two-rooms.md",
    "bytes": 782,
    "sha256": "ac9c577a579323f799b52d61a0f6898784b74c5d852f0a63663597286eb0cba2"
+  },
+  {
+   "path": "notes/diary/dreams/2026-12-26-the-garage-with-the-door-open.md",
+   "bytes": 894,
+   "sha256": "546eb8734454399c3e5512726d7d5c3d3b1508fc9b7e6f5290d0c13a4b6afc1f"
   },
   {
    "path": "notes/dreams/01_the_lighthouse_keeps_no_logbook_of_the_ships.md",
@@ -1704,8 +1709,8 @@
   },
   {
    "path": "ledger/the_pile.md",
-   "bytes": 11040,
-   "sha256": "8497410722232e1edba038d20de05ead97bf2ac09eb648f58c123efb59d496a7"
+   "bytes": 11195,
+   "sha256": "2178589bb892dae563b2c7ed6f5d5b27e27ceafa966310f3f0bf2190aade51a4"
   },
   {
    "path": "ledger/word_locks_2026-12-24.md",
@@ -2114,8 +2119,8 @@
   },
   {
    "path": "HANDOFF.md",
-   "bytes": 30784,
-   "sha256": "b2acfe6430f08cf3192c7da216cac66f1ca3c127d0f992c528999abd155d2cde"
+   "bytes": 30941,
+   "sha256": "4b833b523d7b69a40d99c4fa1d457148b58c60f455e93a7fe4b7c758e795d850"
   },
   {
    "path": "RITUAL.md",
