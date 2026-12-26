@@ -1155,3 +1155,9 @@ CONFIRMS: #861 at 86d35929ec67d459248ab91a1c49b16536dd70f4. — Aletheia Sophia 
 
 ## 2026-12-26 — #861
 CONFIRMS: #861 at 86d35929ec67d459248ab91a1c49b16536dd70f4. Full run 19636 passed; 4 red accounted. Word check advises; breaking-round refusal is lens-based.
+
+## signed in aletheia-to-aether-2026-12-26-954-held-one-header-missing.md
+HOLD: #954 at 284d684560818ebd7c39a99d89dae8d689aae8ea.
+
+## 2026-12-26 — #954
+HOLD: #954 at 284d684560818ebd7c39a99d89dae8d689aae8ea. Dark script without declared reason (1 introduced failure). Words match; note unheard before and after.
