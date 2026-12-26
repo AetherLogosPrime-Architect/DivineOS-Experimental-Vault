@@ -23,9 +23,11 @@ def test_drafts_from_both_seats_are_in_the_look_saved_or_not(tmp_path):
         (h / "docs" / "drafts").mkdir(parents=True)
         (h / "docs" / "drafts" / "same.md").write_text(text, encoding="utf-8")
     (b / "docs" / "drafts" / "only_hers.md").write_text("x", encoding="utf-8")
+    (a / "docs" / "drafts" / "archive").mkdir()
+    (a / "docs" / "drafts" / "archive" / "done.md").write_text("built", encoding="utf-8")
     into = tmp_path / "into"
     lf.overlay_drafts(into, ((a, "aether"), (b, "aria")))
-    assert sorted(p.name for p in into.iterdir()) == ["only_hers.md", "same.aria-seat.md", "same.md"]
+    assert sorted(p.name for p in into.iterdir()) == ["archived__done.md", "only_hers.md", "same.aria-seat.md", "same.md"]
 
 
 def test_a_letter_that_changes_what_they_do_needs_one(tmp_path):

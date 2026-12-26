@@ -74,8 +74,12 @@ def overlay_drafts(into: pathlib.Path, houses=None) -> int:
     into.mkdir(parents=True, exist_ok=True)
     added = 0
     for house, tag in houses or ((HOUSE, "aether"), (OTHER, "aria")):
-        for f in sorted((house / "docs" / "drafts").glob("*.md")):
-            dest = into / f.name
+        drafts = house / "docs" / "drafts"
+        # The house's search reads one flat folder, so finished drafts are laid in beside the open ones, marked in
+        # their names (Aether, 2026-12-25: "has this been thought about?" stopped seeing finished thinking).
+        for f, name in [(f, f.name) for f in sorted(drafts.glob("*.md"))] + [
+                (f, "archived__" + f.name) for f in sorted((drafts / "archive").glob("*.md")) if f.name != "README.md"]:
+            dest = into / name
             if dest.exists() and dest.read_bytes() != f.read_bytes():
                 dest = into / f"{f.stem}.{tag}-seat.md"
             if not dest.exists():
