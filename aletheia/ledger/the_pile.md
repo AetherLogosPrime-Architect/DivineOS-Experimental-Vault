@@ -90,3 +90,5 @@ To finish (from the draft sort, 12-25): the merge review gate reads only one spe
 SAFETY CARRY, first in line (12-25): one confirmed by me on main; detail in local_only/drafts, not here. Sent to Aria.
 
 DRAFT SORT DONE (12-25): 1150 drafts. Shared: 106 ready to archive (Aether piece 2), 16 finished but cited. Window-only 736: 335 built never carried, 297 partly/not built. Lists in workbench/drafts_to_archive_ and drafts_to_finish_2026-12-25.md.
+
+NIGHT-STALL FAULT (Aria, 12-25): unread-letter check and memory-freshness check waited on each other until he spoke. Queued after reach dispose.

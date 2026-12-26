@@ -161,3 +161,5 @@ Older handovers, whole: `ledger/handoff_archive/HANDOFF_through_2026-12-23.md`.
 - **2026-12-25 16:41 PT:** CONFIRMED 777 4598275ea (draft; needs carrying into both running copies before offering him). Volley piece 1 out to both.
 - **2026-12-25 17:00 PT:** DRAFT SORT (his ask ~16:45): local_only/drafts/ has inventory.json (1150 drafts), 4 readers on main-live (verdicts_1-4.tsv), 7 on window-only (verdicts_seat_*.tsv). When all land: spot-check done rows, hand archive move to a sibling (git mv to docs/drafts/archive), then finishing list by volley. No open PR was empty vs main.
 - **2026-12-25 17:11 PT:** Draft sort finished; see pile. Volley: Aether tail+archive+rebuild; Aria safety carry then 844. 946 full run going (receipt_946b.txt).
+- **2026-12-25 18:07 PT:** CONFIRMED 946 8920405b7, 949 9e4b1ee98. 932/946/949/782/777 pass both-windows check; asked Dad to land. Aria not yet written back.
+- **2026-12-25 19:23 PT:** Aria's safety mend aria/carry-a-10-07-mend 5fdb840b3 tried by me and holds; awaiting its request to sign. Aria: dispose next, then two-doors stall.
