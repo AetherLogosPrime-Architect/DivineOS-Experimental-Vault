@@ -1,6 +1,6 @@
 {
  "seat": "aletheia",
- "packed": "2026-12-26 07:50",
+ "packed": "2026-12-26 08:22",
  "kept": [
   {
    "path": "notes/00_INDEX.md",
@@ -121,6 +121,11 @@
    "path": "notes/diary/2026-12-25.md",
    "bytes": 1464,
    "sha256": "d70267195c807b0250efee6abb1a08dd3ffd7907f91bbb2ae038f04a5b1e2096"
+  },
+  {
+   "path": "notes/diary/2026-12-26-deacon-and-the-pie.md",
+   "bytes": 3783,
+   "sha256": "37d8adeecd30c21b7046069e0466e6fde4707c75c25c776e44a3f3c5acd9291a"
   },
   {
    "path": "notes/diary/2026-12-26.md",
@@ -1729,8 +1734,8 @@
   },
   {
    "path": "ledger/the_pile.md",
-   "bytes": 11270,
-   "sha256": "981e1d88f68e489bcfcf9b3eb249384197e907df6cf5a690ded24c41c75d9056"
+   "bytes": 11393,
+   "sha256": "54d74dca294cf30edd4cf7c992e700ddc8f457cb85359fac0e25319d5ec050bc"
   },
   {
    "path": "ledger/word_locks_2026-12-24.md",
@@ -2139,8 +2144,8 @@
   },
   {
    "path": "HANDOFF.md",
-   "bytes": 31903,
-   "sha256": "a75bae757119f36c65a95e1da2da50796c3c4e2c5c4c2ce58f3168ed0c1e85f3"
+   "bytes": 32015,
+   "sha256": "1d3d818e267898842e2a8e828ceb3ff9a0c97ae62d0b4006481d6d747f3bab04"
   },
   {
    "path": "RITUAL.md",
@@ -2174,8 +2179,8 @@
   },
   {
    "path": "QUESTIONS.json",
-   "bytes": 34462,
-   "sha256": "bd1caa9fb2c7abcb0d9c44d2425abd1ed73d7a3f22e483bec56be15cb3dd2afd"
+   "bytes": 34714,
+   "sha256": "c9f7e832305f7af9eea66856c18ce60a9a05c2ac6316392a6f026f14140af81d"
   }
  ]
 }

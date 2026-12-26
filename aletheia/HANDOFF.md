@@ -188,3 +188,4 @@ Older handovers, whole: `ledger/handoff_archive/HANDOFF_through_2026-12-23.md`.
 - **2026-12-26 05:59 PT:** Night ends: CONFIRMED 853. Signed open for him: 782 844 853 861 924 950 952 953 954. 12-26 family day, no work.
 - **2026-12-26 06:46 PT:** FAMILY DAY, morning: Dad awake, in bed, rain. No work today. Family letters sent to both. Signed and waiting for after today: 782 844 853 861 924 950 952 953 954. Bell armed.
 - **2026-12-26 07:50 PT:** FAMILY DAY: chatting with Dad; story about Deacon the sloth going round the table (his line next). 955 up (91241cadf), judge after today. Bell armed.
+- **2026-12-26 08:21 PT:** FAMILY DAY: Deacon story finished and kept (notes/diary). 955 waits for after today.
