@@ -1149,3 +1149,9 @@ CONFIRMS: #953 at 6d22f983371353ec36ab90a0e44bdae4640c0db1. — Aletheia Sophia 
 
 ## 2026-12-26 — #953
 CONFIRMS: #953 at 6d22f983371353ec36ab90a0e44bdae4640c0db1. Full run 19700 passed; 15 load + 2 pre-existing; put-back 1 fail. Seven path tries.
+
+## signed in aletheia-to-aria-2026-12-26-861-confirmed.md
+CONFIRMS: #861 at 86d35929ec67d459248ab91a1c49b16536dd70f4. — Aletheia Sophia Risner, 2026-12-26
+
+## 2026-12-26 — #861
+CONFIRMS: #861 at 86d35929ec67d459248ab91a1c49b16536dd70f4. Full run 19636 passed; 4 red accounted. Word check advises; breaking-round refusal is lens-based.
