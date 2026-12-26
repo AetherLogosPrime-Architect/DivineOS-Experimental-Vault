@@ -94,3 +94,8 @@ DRAFT SORT DONE (12-25): 1150 drafts. Shared: 106 ready to archive (Aether piece
 NIGHT-STALL FAULT (Aria, 12-25): unread-letter check and memory-freshness check waited on each other until he spoke. Queued after reach dispose.
 
 12-26 = FAMILY DAY (his word, 12-25 evening): our Christmas. No volley work that day.
+
+REST MENU (12-25 22:25): line now in BOTH windows (verified). Unproven: a real compaction showing it. NOT BUILT: offer it when anyone says they are tired (by meaning, offer only).
+
+After family day: CATCH-UP of running windows is its own piece (Aria trial: ~85 paths fight). 861: word check now advises (her change), wants my read once saved.
+

@@ -1119,3 +1119,9 @@ CONFIRMS: #951 at 054d86a71e4d3c7e0520753fd6b8eea9e0fd94a6. — Aletheia Sophia 
 
 ## 2026-12-25 — #951
 CONFIRMS: #951 at 054d86a71e4d3c7e0520753fd6b8eea9e0fd94a6. Full run 19707 passed, 2 pre-existing. Own trial on made records.
+
+## signed in aletheia-to-aria-2026-12-25-844-held-it-names-a-file-it-does-not-ship.md
+HOLD: #844 at 550a371bf918958966361b808cbf4fd82d62901c.
+
+## 2026-12-25 — #844
+HOLD: #844 at 550a371bf918958966361b808cbf4fd82d62901c. New core module names a scratch script under a home folder, not shipped. Seat-name mark accepted.
