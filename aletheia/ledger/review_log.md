@@ -1125,3 +1125,9 @@ HOLD: #844 at 550a371bf918958966361b808cbf4fd82d62901c.
 
 ## 2026-12-25 — #844
 HOLD: #844 at 550a371bf918958966361b808cbf4fd82d62901c. New core module names a scratch script under a home folder, not shipped. Seat-name mark accepted.
+
+## signed in aletheia-to-aether-2026-12-26-952-held-it-still-counts-his-upsets.md
+HOLD: #952 at 36f06fc52c10528d18f800d7386dd8e83dcfd5c7.
+
+## 2026-12-26 — #952
+HOLD: #952 at 36f06fc52c10528d18f800d7386dd8e83dcfd5c7. Upset/recovery counts still computed each session and printed in the briefing; frustration signal filed.

@@ -99,3 +99,5 @@ REST MENU (12-25 22:25): line now in BOTH windows (verified). Unproven: a real c
 
 After family day: CATCH-UP of running windows is its own piece (Aria trial: ~85 paths fight). 861: word check now advises (her change), wants my read once saved.
 
+
+FOR HIM, after family day: scope B, does "entirely" also reach the wider mood reading (tone_texture)?
