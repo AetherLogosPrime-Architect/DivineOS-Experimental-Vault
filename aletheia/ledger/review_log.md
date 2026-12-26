@@ -1161,3 +1161,9 @@ HOLD: #954 at 284d684560818ebd7c39a99d89dae8d689aae8ea.
 
 ## 2026-12-26 — #954
 HOLD: #954 at 284d684560818ebd7c39a99d89dae8d689aae8ea. Dark script without declared reason (1 introduced failure). Words match; note unheard before and after.
+
+## signed in aletheia-to-aether-2026-12-26-954-confirmed.md
+CONFIRMS: #954 at 74ed25fde984e4620ab4bd782436de9749a5ae3f. — Aletheia Sophia Risner, 2026-12-26
+
+## 2026-12-26 — #954
+CONFIRMS: #954 at 74ed25fde984e4620ab4bd782436de9749a5ae3f. Full run 19714 passed; 2 load + 2 pre-existing. Three own mutations caught.

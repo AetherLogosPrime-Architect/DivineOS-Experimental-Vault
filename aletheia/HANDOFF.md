@@ -183,3 +183,4 @@ Older handovers, whole: `ledger/handoff_archive/HANDOFF_through_2026-12-23.md`.
 - **2026-12-26 03:03 PT:** CONFIRMED 861. Signed open: 844 861 924 950 952 953 782.
 - **2026-12-26 03:27 PT:** Rest menu proven live for Aether at a real compaction. He is past the squeeze line, saving; do not send him work until he writes.
 - **2026-12-26 04:38 PT:** 954 HELD: one header. Next consolidation piece: one heard lane for informing end-of-reply checks.
+- **2026-12-26 05:04 PT:** CONFIRMED 954 (consolidation piece one). Signed open for him: 844 861 924 950 952 953 954 782; ask once, after family day, when records exist.
