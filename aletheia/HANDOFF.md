@@ -158,3 +158,4 @@ Older handovers, whole: `ledger/handoff_archive/HANDOFF_through_2026-12-23.md`.
 - **2026-12-25 15:04 PT:** His word: rest menu + ritual are mine too, any hour. wake.py now shows the rest offer. Taking a rest now.
 - **2026-12-25 15:59 PT:** Tonight's list written+sent; keeper restarted naming it. MY night: judge arrivals, offer check, morning words. 777 run b03j6uhw4.
 - **2026-12-25 16:24 PT:** Look-first is structural (look_first.py, look_doorman.py, --looked). Night coordinator by volley; consolidation piece 1 sent to both; answer each done-letter with the next piece.
+- **2026-12-25 16:41 PT:** CONFIRMED 777 4598275ea (draft; needs carrying into both running copies before offering him). Volley piece 1 out to both.
