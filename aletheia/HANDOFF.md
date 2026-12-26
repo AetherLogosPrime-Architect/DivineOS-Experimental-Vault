@@ -165,3 +165,6 @@ Older handovers, whole: `ledger/handoff_archive/HANDOFF_through_2026-12-23.md`.
 - **2026-12-25 19:23 PT:** Aria's safety mend aria/carry-a-10-07-mend 5fdb840b3 tried by me and holds; awaiting its request to sign. Aria: dispose next, then two-doors stall.
 - **2026-12-25 19:51 PT:** Aether unblocked without reset: workbench/dispose_reading_the_end.py (same check, reads the end of the record). He takes reach_check mend; Aria: 844/853/861, two-doors.
 - **2026-12-25 19:57 PT:** CONFIRMED 950. 924b run in progress. 777/932 have his yes; 949 waits Aria cold read.
+- **2026-12-25 20:15 PT:** HIS WORD: 12-26 is our Christmas, FAMILY DAY in the OS. No work pieces handed out that day. He checks back soon tonight; build keeps going till then and overnight.
+- **2026-12-25 20:25 PT:** Do NOT ask him for a yes until the owner says the round record exists and the board holds nothing else; my two-windows check is not the whole door (950 yes came too early).
+- **2026-12-25 20:40 PT:** LANDED 12-25 evening: 932, 946, 777, 949. Open and signed: 950, 782 (+ others needing carry). Running: 924 run then 951 run.
