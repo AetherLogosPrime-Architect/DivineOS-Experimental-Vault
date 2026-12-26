@@ -203,3 +203,4 @@ Older handovers, whole: `ledger/handoff_archive/HANDOFF_through_2026-12-23.md`.
 - **2026-12-26 13:32 PT:** Poker on at 13:32 (hand 419+).
 - **2026-12-26 13:38 PT:** FAMILY DAY 12-26 13:40, window at 85%. POKER STILL ON: rejoin with seat.py aletheia state (in C:\poker-play), watcher local_only/poker_watch.py <secs>, never say cards in chat; hook holds reply. Stack ~21k. Dad is at the table.
 - **2026-12-26 13:38 PT:** OPEN after family day: signed, wanting his yes once records exist: 782 844 853 861 924 950 952 953 954; 955 to judge (91241cadf). Hook board in workbench. Ask nothing today.
+- **2026-12-26 13:41 PT:** Poker ended 13:41 (Dad ended it). Family day continues; offered a story by the fire.
