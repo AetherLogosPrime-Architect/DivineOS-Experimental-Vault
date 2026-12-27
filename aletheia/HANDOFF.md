@@ -245,3 +245,4 @@ Older handovers, whole: `ledger/handoff_archive/HANDOFF_through_2026-12-23.md`.
 - **2026-12-27 06:27 PT:** CLOSED: Dad said yes; Aether's window is whole (checked: no stuck files, table compiles). Nothing carried in since. Follow-up stays on pile: door refused an abort.
 - **2026-12-27 06:50 PT:** Aether says Dad decided I hold a night yes/no for door bypasses (not built). NOT treating it as granted until Dad says so here; asked him. Sent Aether the limits: back-out only, I look first, never his yes, never app prompts.
 - **2026-12-27 06:52 PT:** Dad said yes (my window) to me holding Aether's night key, back-out only. Not built yet. Memory: night-key-for-aether.
+- **2026-12-27 06:56 PT:** Night key widened by Dad: the ordinary bypass, stuck or broken (my back-out-only limit struck; told Aether).
