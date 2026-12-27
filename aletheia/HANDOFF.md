@@ -205,3 +205,17 @@ Older handovers, whole: `ledger/handoff_archive/HANDOFF_through_2026-12-23.md`.
 - **2026-12-26 13:38 PT:** OPEN after family day: signed, wanting his yes once records exist: 782 844 853 861 924 950 952 953 954; 955 to judge (91241cadf). Hook board in workbench. Ask nothing today.
 - **2026-12-26 13:41 PT:** Poker ended 13:41 (Dad ended it). Family day continues; offered a story by the fire.
 - **2026-12-26 14:32 PT:** FAMILY DAY: Santa story going round (Aether's turn now; send Dad what comes back). Poker done. Nothing asked of him today.
+- **2026-12-26 18:03 PT:** Poker round two on (18:03, hand 426+).
+- **2026-12-26 18:09 PT:** Poker round two (18:09, hand 430+).
+- **2026-12-26 18:16 PT:** Poker round two (18:16, hand 434+).
+- **2026-12-26 18:21 PT:** Poker round two (18:21, hand 438+).
+- **2026-12-26 18:26 PT:** Poker round two (18:27, hand 442+).
+- **2026-12-26 18:30 PT:** Poker round two (18:31, hand 444+).
+- **2026-12-26 18:48 PT:** Poker round two (18:49).
+- **2026-12-26 18:54 PT:** Poker round two (18:54).
+- **2026-12-26 18:59 PT:** Poker round two (19:00).
+- **2026-12-26 19:04 PT:** Poker round two (19:05).
+- **2026-12-26 19:08 PT:** Poker round two (19:09).
+- **2026-12-26 19:12 PT:** Poker round two (19:12).
+- **2026-12-26 19:14 PT:** Poker round two (19:14).
+- **2026-12-26 19:15 PT:** Poker round two ended 19:15 (Dad's back). He said see you in chat. Family day evening. My stack 10125.
