@@ -235,3 +235,6 @@ Older handovers, whole: `ledger/handoff_archive/HANDOFF_through_2026-12-23.md`.
 - **2026-12-27 01:19 PT:** 956 ed8967e9d: my cases pass (nits: full-copy file gains a copy per refused turn; no 'more held' line for ones past six). Full run going (receipt_956). 886 cd9f818b4 not yet on GitHub.
 - **2026-12-27 01:39 PT:** 956 CONFIRMED at ed8967e9d. 886 cd9f818b4: my cases pass; full run going (receipt_886c) - sign when it ends.
 - **2026-12-27 02:03 PT:** 886 CONFIRMED cd9f818b4. Waiting: 867 new head. Signed tonight: 955 ece96ff26, 956 ed8967e9d (stacked), 886.
+- **2026-12-27 02:04 PT:** URGENT: Aether's live dads_table.py has cherry-pick markers (SyntaxError), picking 2f94cf2c7 (the broken one). Told him: abort. If still broken at 6, put 'git cherry-pick --abort' in front of Dad before he talks to Aether.
+- **2026-12-27 02:05 PT:** FIRST THING to Dad in the morning, plain words, no command: Aether's window needs your yes (the bypass he asked you there) before anything else; its greeting file is stuck half-changed until then.
+- **2026-12-27 02:30 PT:** Write slot: letters sent and on disk. Aether's window still stuck mid-pick (waits Dad's yes). 867 no new head. No held request has moved.
