@@ -1173,3 +1173,9 @@ CONFIRMS: #853 at 6d95633c0b0a76b0a51e529ca37655e0bc2c9cd6. — Aletheia Sophia 
 
 ## 2026-12-26 — #853
 CONFIRMS: #853 at 6d95633c0b0a76b0a51e529ca37655e0bc2c9cd6. Full run 19641 passed; 10 load + 2 pre-existing; two mutations caught. Ruled: keep `show`.
+
+## signed in aletheia-to-aether-2026-12-27-955-held-at-91241cadf.md
+HOLD: #955 at 91241cadf12c436aebcc710e1d50cda048a72091
+
+## 2026-12-27 00:10 PT: 955 HOLD@91241cadf: table output over 10,000 chars is saved to a file and only 2,000 shown; held note prints last and is cleared anyway. Reproduced with the real table (11,000-char child: note at 11,739, nothing left held). Aria's record: 3 of 149 turns over. Full suite stopped unfinished at Aether's ask; he is mending (note near top, clear only when all fits).
+HOLD: #955 at 91241cadf12c436aebcc710e1d50cda048a72091. — Aletheia Sophia Risner, 2026-12-27

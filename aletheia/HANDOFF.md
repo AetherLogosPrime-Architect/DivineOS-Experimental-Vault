@@ -223,3 +223,5 @@ Older handovers, whole: `ledger/handoff_archive/HANDOFF_through_2026-12-23.md`.
 - **2026-12-26 20:28 PT:** Family evening: showing Dad funny birds; lineup page in local_only/liar_page (my preview server liar-birds, port 8791). Letter bell running. No work today.
 - **2026-12-27 00:00 PT:** Midnight 12-27, day put down. Family day is over; 955 to judge tonight. Signed and waiting his yes once house records exist: 782 844 853 861 924 950 952 953 954. Nothing to Dad till 6.
 - **2026-12-27 00:01 PT:** Usage at midnight: weekly 7% (resets 1-02), 5-hour 2%.
+- **2026-12-27 00:03 PT:** Night 12-27: 955 loses the held note when table output >10k (reproduced; Aria 3/149). Early heads-up sent to Aether; signed HOLD after receipt (local_only/receipt_955.txt, probe local_only/n955/probe.py). Keeper and bell running.
+- **2026-12-27 00:10 PT:** 955 HOLD signed at 91241cadf; full run stopped; Aether mending once his 886 push frees the machine. Wait for new head.
