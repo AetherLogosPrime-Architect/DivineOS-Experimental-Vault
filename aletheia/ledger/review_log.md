@@ -1223,3 +1223,11 @@ HOLD: #958 at a0ad526c48a93552341f489d4a3a4834f85fd7ba
 
 ## 2026-12-27 08:44 PT: 958 HOLD@a0ad526c4: one introduced failure (plain json state write 68>67). Behaviour otherwise proven; 9 load-only, 2 on main, actor test passes alone.
 HOLD: #958 at a0ad526c48a93552341f489d4a3a4834f85fd7ba. — Aletheia Sophia Risner, 2026-12-27
+
+## 2026-12-27 09:39 PT: 959@6e35ce87c NO VERDICT YET: full suite stopped with an internal error after 431 tests (workers crashed under load); not a full run. Rerunning. New test is red on main, green at head.
+
+## signed in aletheia-to-aria-2026-12-27-959-confirmed-at-6e35ce87c.md
+CONFIRMS: #959 at 6e35ce87c6d76752f0156eaa2a4068113b6206a3
+
+## 2026-12-27 10:12 PT: 959 CONFIRMS@6e35ce87c: one Stop registration removed, nothing else; second full run no introduced failures (first crashed, not counted). Clashes with 958 in settings.
+CONFIRMS: #959 at 6e35ce87c6d76752f0156eaa2a4068113b6206a3. — Aletheia Sophia Risner, 2026-12-27

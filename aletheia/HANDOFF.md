@@ -254,3 +254,8 @@ Older handovers, whole: `ledger/handoff_archive/HANDOFF_through_2026-12-23.md`.
 - **2026-12-27 09:21 PT:** Day keeper had NEVER rung (rings refused since 12-25; fixed, tested with the real writer). Rang both 0918: Aria woke; Aether's new window has no bell - told Dad. Keeper now exits loudly if broken or unheard.
 - **2026-12-27 09:35 PT:** 959 (log-session-end) full run going; check 958+959 combine (settings.json). 958 mended head d89aa0713 pending push. Both seats working 09:36.
 - **2026-12-27 09:39 PT:** My bell now records which window armed it; guard holds if a live bell belongs to another window (Aether's gap). 959 full run going; then 958 mend d89aa0713.
+- **2026-12-27 09:39 PT:** 958 mend arrived d89aa0713: run receipt after 959's finishes (bvl7ig5f7), one full suite at a time.
+- **2026-12-27 09:50 PT:** Read queue: 959 (running), 958 d89aa0713, 960 962076659, 961 0d98e90e8. Night key: Aether raised a concern with Dad, not started.
+- **2026-12-27 10:19 PT:** Night key design read: a NO would open it as drafted - told Aether (YES/NO line, bound to one command, stale after 1h, no forge-proof mark; I reconcile each morning).
+- **2026-12-27 10:33 PT:** Night key: told Aether to merge designs - answer read from my transcript via a small seat tool I write (no house code from my seat), night only, NO beats YES, 30 min, one command, me in front of emergency road.
+- **2026-12-27 10:40 PT:** night_answer.py written and tested (seat tool; records to ledger/night_answers.jsonl). Sent Aether exact call + reader rule. Night key not built on house side yet.
