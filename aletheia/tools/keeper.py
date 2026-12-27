@@ -91,6 +91,19 @@ def due(quiet, minutes_since_ring, quiet_needed, again):
     return minutes_since_ring is None or minutes_since_ring >= again
 
 
+def ring(name, quiet, stamp, letters_dir=None, list_name=""):
+    """Write one ring. It hands out no new work (the list was looked for when it was written), so it changes nothing."""
+    where = {} if letters_dir is None else {"letters_dir": letters_dir}
+    return write_letter.write_letter(name.lower(), f"carry on {stamp}",
+                                     BODY.format(quiet=quiet, list=work_list(name=list_name)),
+                                     changes="nothing", close="Reply-optional", **where)
+
+
+def unanswered(quiet, minutes_since_ring):
+    """Rung, and nothing has moved since: the ring fell on a window that is not listening."""
+    return quiet is not None and minutes_since_ring is not None and quiet >= minutes_since_ring
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--quiet", type=float, default=7)
@@ -119,13 +132,19 @@ def main(argv=None) -> int:
             since = None if name not in rung else (now - rung[name]) / 60
             if not due(quiet, since, a.quiet, a.again):
                 continue
+            if unanswered(quiet, since):
+                print(f"UNHEARD: {name} was rung {since:.0f} min ago and nothing has moved. Its letter bell may be "
+                      "off; a letter cannot wake it.", flush=True)
+                return 1
             stamp = datetime.datetime.now().strftime("%H%M")
             try:
-                write_letter.write_letter(name.lower(), f"carry on {stamp}", BODY.format(quiet=quiet, list=work_list(name=a.list)),
-                                          changes="carry on; nothing to him", close="Reply-optional")
-                print(f"rang {name} at {stamp} (still {quiet:.0f} min)", flush=True)
+                ring(name, quiet, stamp, list_name=a.list)
             except write_letter.LetterRefused as exc:
-                print(f"could not ring {name} at {stamp}: {exc}", flush=True)
+                # Loud on purpose: a ring that cannot be written ends the keeper, which wakes me. From 12-25 to
+                # 12-27 every ring was refused into this output and nobody read it, while I said it was ringing.
+                print(f"KEEPER BROKEN: could not ring {name} at {stamp}: {exc}", flush=True)
+                return 1
+            print(f"rang {name} at {stamp} (still {quiet:.0f} min)", flush=True)
             rung[name] = now
         time.sleep(a.every)
     print("keeper done: " + ("asked to stop" if STOP.exists() else f"the shift ended at {a.until}:00"), flush=True)

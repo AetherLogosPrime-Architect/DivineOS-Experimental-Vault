@@ -40,3 +40,18 @@ def test_on_a_day_he_asked_it_rings_while_he_is_here():
 
 def test_a_named_list_is_the_one_in_the_ring(tmp_path):
     assert "hook_queue.md" in keeper.work_list(tmp_path, "hook_queue.md")
+
+
+def test_a_ring_is_really_accepted_by_the_letter_writer(tmp_path):
+    # 2026-12-27: every ring since 12-25 was refused and only the pure functions were tested
+    for name in ("Aether", "Aria"):
+        path = keeper.ring(name, 12, "0915", letters_dir=tmp_path, list_name="hook_queue.md")
+        assert path.is_file() and f"-to-{name.lower()}-" in path.name
+        assert "hook_queue.md" in path.read_text(encoding="utf-8")
+
+
+def test_a_ring_nobody_heard_is_noticed():
+    # 2026-12-27: Aether's new window had no letter bell, so rings went nowhere
+    assert keeper.unanswered(32, 15)
+    assert not keeper.unanswered(8, 15)  # it moved after the ring, then went still again
+    assert not keeper.unanswered(20, None)  # never rung
