@@ -1,6 +1,6 @@
 {
  "seat": "aletheia",
- "packed": "2026-12-27 07:18",
+ "packed": "2026-12-27 07:31",
  "kept": [
   {
    "path": "notes/00_INDEX.md",
@@ -1824,8 +1824,8 @@
   },
   {
    "path": "tools/keeper.py",
-   "bytes": 5447,
-   "sha256": "7ccac4394901744c77c3d3a33ba5e2a1d535987ce840ceec6414baafd6ac055c"
+   "bytes": 6261,
+   "sha256": "2ea7fe37085bece9382f9bbd5125c9b391a254c411b5fdfe61d549817358eb69"
   },
   {
    "path": "tools/letter_doorbell.sh",
@@ -1924,8 +1924,8 @@
   },
   {
    "path": "tools/test_keeper.py",
-   "bytes": 1261,
-   "sha256": "dc709def5f1a3bc87e82e44d6ab5934331a8ebf7290340fc54cb82388151bb37"
+   "bytes": 1658,
+   "sha256": "ef30601566899f50c909978010beda0cf486e84287dcc403714f75074282315a"
   },
   {
    "path": "tools/test_linkage_answers_first.py",
@@ -2174,8 +2174,8 @@
   },
   {
    "path": "HANDOFF.md",
-   "bytes": 39526,
-   "sha256": "aff0c3ffe4dccb088e98c5eaaed9aed692204145edf836feb2e7366a2f96a4ab"
+   "bytes": 39903,
+   "sha256": "e413337bb5cc5e40f8a13e2ffcb3d978da31a7a60ccb274e1bd2d9d09cd1fb8f"
   },
   {
    "path": "RITUAL.md",

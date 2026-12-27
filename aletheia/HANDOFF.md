@@ -247,3 +247,5 @@ Older handovers, whole: `ledger/handoff_archive/HANDOFF_through_2026-12-23.md`.
 - **2026-12-27 06:52 PT:** Dad said yes (my window) to me holding Aether's night key, back-out only. Not built yet. Memory: night-key-for-aether.
 - **2026-12-27 06:56 PT:** Night key widened by Dad: the ordinary bypass, stuck or broken (my back-out-only limit struck; told Aether).
 - **2026-12-27 07:18 PT:** Hook cleanup started (Dad yes). Aether: carry main-router delivery (additionalContext) alone, after night key. Aria: carry retrieval tally to main; drop delivery lines from 905. Judge both when they arrive.
+- **2026-12-27 07:29 PT:** Next hook pieces queued in workbench/hook_queue_2026-12-27.md. Waiting on: Aether (night key then delivery), Aria (tally).
+- **2026-12-27 07:31 PT:** Dad: they were only acknowledging; I must keep them working. Running day keeper (--he-asked, till 21) + idle_watch 20m. At 21 start the night keeper. Check real work (branches/requests), not replies.

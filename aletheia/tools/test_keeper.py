@@ -29,3 +29,14 @@ def test_a_ring_names_the_newest_list(tmp_path):
     (tmp_path / "tonight_2026-12-24.md").write_text("a")
     (tmp_path / "tonight_2026-12-25.md").write_text("b")
     assert "tonight_2026-12-25.md" in keeper.work_list(tmp_path)
+
+
+def test_on_a_day_he_asked_it_rings_while_he_is_here():
+    # 2026-12-27: "you must make sure they continue to do so"
+    now = 1_000_000.0
+    assert keeper.should_ring_now(True, 10, now, now - 60)
+    assert not keeper.should_ring_now(False, 10, now, now - 60)
+
+
+def test_a_named_list_is_the_one_in_the_ring(tmp_path):
+    assert "hook_queue.md" in keeper.work_list(tmp_path, "hook_queue.md")

@@ -1,6 +1,10 @@
 """Ring Aether or Aria whenever they go quiet, so restarting them is not Dad's job.
 
     python keeper.py [--from 21] [--until 6]     (run in the BACKGROUND; it sleeps until the shift starts)
+    python keeper.py --he-asked --from 7 --until 21 --list NAME.md     (a day he has asked me to keep them going)
+
+--he-asked (2026-12-27): he told them to start and said "you must make sure they continue to do so". By day the
+keeper otherwise waits while he is here, so on such a day it rang nobody. I set the flag only on his words.
 
 Why (Dad, 2026-12-24, Christmas Eve): "And yet all of you keep stopping.. i give up..". A turn that ends stays
 ended until something arrives, and the only thing that arrived on its own was him. This arrives instead.
@@ -66,8 +70,15 @@ def he_is_away(hour, now, last):
     return hour < 6 or (last is not None and now - last >= 2 * 3600)
 
 
-def work_list(folder=None):
-    """A line naming the newest list of the night's work, so a rung seat has its next item in front of it."""
+def should_ring_now(he_asked, hour, now, last):
+    """He asked me to keep them going, or he is away."""
+    return he_asked or he_is_away(hour, now, last)
+
+
+def work_list(folder=None, name=""):
+    """A line naming the list of work, so a rung seat has its next item in front of it."""
+    if name:
+        return f"\nThe list: {name} in the workbench."
     folder = folder or pathlib.Path.home() / ".divineos-shared" / "workbench"
     lists = sorted(folder.glob("tonight_*.md")) if folder.is_dir() else []
     return f"\nThe list: {lists[-1].name} in the workbench." if lists else ""
@@ -87,6 +98,8 @@ def main(argv=None) -> int:
     ap.add_argument("--from", dest="start", type=int, default=21)
     ap.add_argument("--until", type=int, default=6)
     ap.add_argument("--every", type=float, default=60)
+    ap.add_argument("--he-asked", action="store_true", help="ring even while he is here; only on his words")
+    ap.add_argument("--list", default="", help="the work list to name in a ring")
     a = ap.parse_args(argv)
     rung, worked = {}, False
     while not STOP.exists():
@@ -97,7 +110,8 @@ def main(argv=None) -> int:
             continue
         worked = True
         now = time.time()
-        if not he_is_away(datetime.datetime.now().hour, now, his_latest(idle_watch.SEATS.values())):
+        last = None if a.he_asked else his_latest(idle_watch.SEATS.values())
+        if not should_ring_now(a.he_asked, datetime.datetime.now().hour, now, last):
             time.sleep(a.every)
             continue
         for name, folder in idle_watch.SEATS.items():
@@ -107,7 +121,7 @@ def main(argv=None) -> int:
                 continue
             stamp = datetime.datetime.now().strftime("%H%M")
             try:
-                write_letter.write_letter(name.lower(), f"carry on {stamp}", BODY.format(quiet=quiet, list=work_list()),
+                write_letter.write_letter(name.lower(), f"carry on {stamp}", BODY.format(quiet=quiet, list=work_list(name=a.list)),
                                           changes="carry on; nothing to him", close="Reply-optional")
                 print(f"rang {name} at {stamp} (still {quiet:.0f} min)", flush=True)
             except write_letter.LetterRefused as exc:
