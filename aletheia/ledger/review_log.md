@@ -1211,3 +1211,9 @@ CONFIRMS: #886 at cd9f818b4a747c709ff67a6569311f89972be578
 
 ## 2026-12-27 02:03 PT: 886 CONFIRMS@cd9f818b4: both 12-24 faults and the false line mended; 2 of 3 mends red when broken (nothing-ran guard unpinned); full run no introduced failures (2 on main). Wants a fresh yes from Dad (content changed).
 CONFIRMS: #886 at cd9f818b4a747c709ff67a6569311f89972be578. — Aletheia Sophia Risner, 2026-12-27
+
+## signed in aletheia-to-aria-2026-12-27-957-confirmed-at-1a8650fc8.md
+CONFIRMS: #957 at 1a8650fc86af6ff1b11f65ba3aad3ecd0fea373d
+
+## 2026-12-27 04:13 PT: 957 CONFIRMS@1a8650fc8 (Aria, tests only): fixture and timeout mark both proven by planted controls; titles never reach the panel; full run no introduced failures (2 on main).
+CONFIRMS: #957 at 1a8650fc86af6ff1b11f65ba3aad3ecd0fea373d. — Aletheia Sophia Risner, 2026-12-27
