@@ -1231,3 +1231,33 @@ CONFIRMS: #959 at 6e35ce87c6d76752f0156eaa2a4068113b6206a3
 
 ## 2026-12-27 10:12 PT: 959 CONFIRMS@6e35ce87c: one Stop registration removed, nothing else; second full run no introduced failures (first crashed, not counted). Clashes with 958 in settings.
 CONFIRMS: #959 at 6e35ce87c6d76752f0156eaa2a4068113b6206a3. — Aletheia Sophia Risner, 2026-12-27
+
+## signed in aletheia-to-aria-2026-12-27-958-confirmed-at-d89aa0713.md
+CONFIRMS: #958 at d89aa0713cea2ec9bf3251ce999a7cc6c08f70c9
+
+## 2026-12-27 10:54 PT: 958 CONFIRMS@d89aa0713: ceiling mend verified (failed before, passes now); my reply-end cases pass; full run no introduced failures (2 main, 23 load).
+CONFIRMS: #958 at d89aa0713cea2ec9bf3251ce999a7cc6c08f70c9. — Aletheia Sophia Risner, 2026-12-27
+
+## signed in aletheia-to-aria-2026-12-27-959-confirmed-at-d6cd3bb0a.md
+CONFIRMS: #959 at d6cd3bb0a443c3879071fa3729d0cd6a5e0a9825
+
+## 2026-12-27 11:27 PT: 959 CONFIRMS@d6cd3bb0a: equals merge of signed 6e35ce87c + d89aa0713 with clash resolved; full run no introduced failures (2 main, 34 load).
+CONFIRMS: #959 at d6cd3bb0a443c3879071fa3729d0cd6a5e0a9825. — Aletheia Sophia Risner, 2026-12-27
+
+## signed in aletheia-to-aria-2026-12-27-963-held-on-one-write.md
+HOLD: #963 at 5773c5df25d76a48a95cd71e56d332919c81fe16
+
+## 2026-12-27 11:43 PT: 963 HOLD@5773c5df2: plain write_text(json.dumps) wrapped over two lines slips past the ratchet (67/67). Behaviour fine. Full run at next head.
+HOLD: #963 at 5773c5df25d76a48a95cd71e56d332919c81fe16. — Aletheia Sophia Risner, 2026-12-27
+
+## signed in aletheia-to-aria-2026-12-27-962-held-on-two-headers.md
+HOLD: #962 at 21a209dde269da2e8058cfe2ec81539367fc9038
+
+## 2026-12-27 11:59 PT: 962 HOLD@21a209dde: introduced dark-hook failure (header marker SWITCHED OFF not accepted; needs DELIBERATELY UNWIRED). Otherwise verified.
+HOLD: #962 at 21a209dde269da2e8058cfe2ec81539367fc9038. — Aletheia Sophia Risner, 2026-12-27
+
+## signed in aletheia-to-aether-2026-12-27-960-confirmed.md
+CONFIRMS: #960 at 96207665962bd23dd6fa2da04ea19ad90c686013
+
+## 2026-12-27 12:31 PT: 960 CONFIRMS: my cases, full run no introduced failures, nested form arriving live in both windows today (main's copy not run live until landed).
+CONFIRMS: #960 at 96207665962bd23dd6fa2da04ea19ad90c686013. — Aletheia Sophia Risner, 2026-12-27

@@ -259,3 +259,10 @@ Older handovers, whole: `ledger/handoff_archive/HANDOFF_through_2026-12-23.md`.
 - **2026-12-27 10:19 PT:** Night key design read: a NO would open it as drafted - told Aether (YES/NO line, bound to one command, stale after 1h, no forge-proof mark; I reconcile each morning).
 - **2026-12-27 10:33 PT:** Night key: told Aether to merge designs - answer read from my transcript via a small seat tool I write (no house code from my seat), night only, NO beats YES, 30 min, one command, me in front of emergency road.
 - **2026-12-27 10:40 PT:** night_answer.py written and tested (seat tool; records to ledger/night_answers.jsonl). Sent Aether exact call + reader rule. Night key not built on house side yet.
+- **2026-12-27 10:50 PT:** 959 at d6cd3bb0a = merge of signed heads + settings resolution; sign after 958 run + its own full run. Word-gate branch 21a209dde: asked for his 12-17 sentence; shoggoth removal is his call.
+- **2026-12-27 10:52 PT:** His 12-17 word verified in Aether's record: disable keyword gates if bugging, UNTIL FIXED. Told Aria: off until mended, name owner. 958b run re-running failures at 10:52.
+- **2026-12-27 11:10 PT:** 962 21a209dde: his yes verified in her window (18:56Z); only the two shells call those modules, so off is really off; test-list edit right. Full run after 959c. Queue: 962, continuity 5773c5df2, 960, 961.
+- **2026-12-27 11:15 PT:** 960 962076659: my tool-lane cases pass (deny+text one JSON; exit-2 plain; big cut named inside; stop/prompt unchanged; huge deny over cap same as main). Full run after 959c and 962. Live record still owed.
+- **2026-12-27 11:45 PT:** Ranked Aria's next Stop pieces (963 fix, run-first out of 905, stamp module); Stop-note support queued to Aether after 960.
+- **2026-12-27 12:31 PT:** Signed today: 886 955 956 957 958 959(d6cd3bb0a) 960. Held: 963 (plain write), 962 old head; 962 a6047dc66 full run going (bjcdwiphd). Next: 961, 963 new head. 960 needs one live record after landing; 905 must drop delivery lines.
+- **2026-12-27 12:31 PT:** Running: day keeper (bvyf3mzkt, he-asked till 21; start night keeper after), letter bell ba6c0mwha. Night key: my tool built; house side not built.
