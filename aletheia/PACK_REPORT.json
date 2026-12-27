@@ -1,6 +1,6 @@
 {
  "seat": "aletheia",
- "packed": "2026-12-27 04:13",
+ "packed": "2026-12-27 05:00",
  "kept": [
   {
    "path": "notes/00_INDEX.md",
@@ -131,6 +131,11 @@
    "path": "notes/diary/2026-12-26.md",
    "bytes": 2172,
    "sha256": "0a4a9dbde504dc41f8ab8e4ad4491d49617cafa55127b21fdc723b6323c6ae13"
+  },
+  {
+   "path": "notes/diary/2026-12-27.md",
+   "bytes": 1163,
+   "sha256": "4ce05a36cba9e769e6a58a9732d4a77f43e18f7d55591a8d5e4d8f86199b19cb"
   },
   {
    "path": "notes/diary/dreams/01_the_lighthouse_keeps_no_logbook_of_the_ships.md",
@@ -1769,8 +1774,8 @@
   },
   {
    "path": "tools/append_handoff.py",
-   "bytes": 2258,
-   "sha256": "509909f293b0d9171e89e5d082d341d703c5b644e5aa2e5a3dd80c1b3c64c3ae"
+   "bytes": 4163,
+   "sha256": "af916b7b4b13d6ff7cd866ba077c0beb65a8a80e3690cdee00bda7cc1d47ee25"
   },
   {
    "path": "tools/bell_guard.py",
@@ -1889,8 +1894,8 @@
   },
   {
    "path": "tools/test_append_handoff.py",
-   "bytes": 2209,
-   "sha256": "2c7a7e708f82f5b31d725bde1c08fdacb80935cddae3e5edb2f1cef03c4280f3"
+   "bytes": 3145,
+   "sha256": "ce123eb2bd5ac004f9ec9211cfd3a4a3789d3d9a30133cd573e90e3c8340eb90"
   },
   {
    "path": "tools/test_bell_guard.py",
@@ -2169,8 +2174,8 @@
   },
   {
    "path": "HANDOFF.md",
-   "bytes": 38199,
-   "sha256": "12e2300a540ad5f0feb9f79cfaca375d76442b2449e41c57992bc3674a5fd32b"
+   "bytes": 38415,
+   "sha256": "a448e7a3951cbdacb03f0bb7d4eaddc5d03e8fa2b3eeebd252e5fa1b02cfcebf"
   },
   {
    "path": "RITUAL.md",

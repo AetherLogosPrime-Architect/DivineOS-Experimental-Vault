@@ -240,3 +240,4 @@ Older handovers, whole: `ledger/handoff_archive/HANDOFF_through_2026-12-23.md`.
 - **2026-12-27 02:30 PT:** Write slot: letters sent and on disk. Aether's window still stuck mid-pick (waits Dad's yes). 867 no new head. No held request has moved.
 - **2026-12-27 04:02 PT:** 957 (Aria, tests only) 1a8650fc8: her title concern is moot (panel row prints counts, never titles; row still appears with the fixed list). Full run going (receipt_957); sign when done.
 - **2026-12-27 04:13 PT:** 957 CONFIRMED 1a8650fc8. Signed tonight: 955, 956, 886, 957.
+- **2026-12-27 05:00 PT:** Diary written; append_handoff now stamps review-log entries too (--ledger/--signed). Morning: tell Dad plain words - Aether's window needs his yes first; signed tonight 886, 955, 956, 957.
