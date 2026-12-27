@@ -225,3 +225,7 @@ Older handovers, whole: `ledger/handoff_archive/HANDOFF_through_2026-12-23.md`.
 - **2026-12-27 00:01 PT:** Usage at midnight: weekly 7% (resets 1-02), 5-hour 2%.
 - **2026-12-27 00:03 PT:** Night 12-27: 955 loses the held note when table output >10k (reproduced; Aria 3/149). Early heads-up sent to Aether; signed HOLD after receipt (local_only/receipt_955.txt, probe local_only/n955/probe.py). Keeper and bell running.
 - **2026-12-27 00:10 PT:** 955 HOLD signed at 91241cadf; full run stopped; Aether mending once his 886 push frees the machine. Wait for new head.
+- **2026-12-27 00:31 PT:** 886 HOLD at af74f6352 (12-24 faults unmended). Waiting on 955 new head and any 867 head.
+- **2026-12-27 00:37 PT:** Waiting on 955 head ece96ff26 to reach GitHub (don't run 2f94cf2c7). Told Aether: dads_table bottom catch on main is silent (exit 0, wrong comment).
+- **2026-12-27 00:40 PT:** 955 ece96ff26: my cases pass (over cap held, under cap cleared, refused held; long note stays stuck - edge, MAX_CARRIED=6, real blocks ~1.4k). Full run going (local_only/receipt_955b.txt); sign when it ends.
+- **2026-12-27 00:58 PT:** 955 CONFIRMED at ece96ff26 (needs walk + Aria's read before Dad). 886 held, Aether mending. Waiting on 886 new head / 867.

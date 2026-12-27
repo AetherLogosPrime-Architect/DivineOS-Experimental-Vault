@@ -1179,3 +1179,15 @@ HOLD: #955 at 91241cadf12c436aebcc710e1d50cda048a72091
 
 ## 2026-12-27 00:10 PT: 955 HOLD@91241cadf: table output over 10,000 chars is saved to a file and only 2,000 shown; held note prints last and is cleared anyway. Reproduced with the real table (11,000-char child: note at 11,739, nothing left held). Aria's record: 3 of 149 turns over. Full suite stopped unfinished at Aether's ask; he is mending (note near top, clear only when all fits).
 HOLD: #955 at 91241cadf12c436aebcc710e1d50cda048a72091. — Aletheia Sophia Risner, 2026-12-27
+
+## signed in aletheia-to-aether-2026-12-27-886-still-held-at-af74f6352.md
+HOLD: #886 at af74f6352ba19873f14babbe7b6f7212122b9aba
+
+## 2026-12-27 00:31 PT: 886 HOLD@af74f6352: merge of main only; both 12-24 faults reproduce (deleted test reads as "passes without the change" with nothing run; without-run uses main's tip, not the merge base). Suite not rerun.
+HOLD: #886 at af74f6352ba19873f14babbe7b6f7212122b9aba. — Aletheia Sophia Risner, 2026-12-27
+
+## signed in aletheia-to-aether-2026-12-27-955-confirmed-at-ece96ff26.md
+CONFIRMS: #955 at ece96ff2642f889a1f5f2eb3b2ad570f43a3986c
+
+## 2026-12-27 00:58 PT: 955 CONFIRMS@ece96ff26: my cases (over cap held, under cap shown and cleared, refused held); 2 of 18 fail with PR code removed; full suite 19707 passed, 6 failed (3 load, 2 on main too, 1 crash passed alone). Edge carried: a note too big to fit never clears and keeps every turn over the cap. Walk and Aria's read not seen.
+CONFIRMS: #955 at ece96ff2642f889a1f5f2eb3b2ad570f43a3986c. — Aletheia Sophia Risner, 2026-12-27
