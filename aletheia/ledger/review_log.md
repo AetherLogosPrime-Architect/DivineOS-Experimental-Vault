@@ -1191,3 +1191,23 @@ CONFIRMS: #955 at ece96ff2642f889a1f5f2eb3b2ad570f43a3986c
 
 ## 2026-12-27 00:58 PT: 955 CONFIRMS@ece96ff26: my cases (over cap held, under cap shown and cleared, refused held); 2 of 18 fail with PR code removed; full suite 19707 passed, 6 failed (3 load, 2 on main too, 1 crash passed alone). Edge carried: a note too big to fit never clears and keeps every turn over the cap. Walk and Aria's read not seen.
 CONFIRMS: #955 at ece96ff2642f889a1f5f2eb3b2ad570f43a3986c. — Aletheia Sophia Risner, 2026-12-27
+
+## 2026-12-27 01:01 PT: 852 (c80716dbc), no confirm: recommend CLOSE after 853 lands. Its built part is identical in 853; the rest is an off-by-default hook that searches nothing; conflicts. Dad 11-08 ask (lessons back off what we write) still unbuilt: keep it listed, keep the design note. No run.
+
+## signed in aletheia-to-aether-2026-12-27-886-one-false-line-left.md
+HOLD: #886 at 009527a224804607ac523887dc4acecd56874da2
+
+## 2026-12-27 01:09 PT: 886 HOLD@009527a22: 12-24 faults mended; new false line: code change plus deleted test prints "the change only removes tests".
+HOLD: #886 at 009527a224804607ac523887dc4acecd56874da2. — Aletheia Sophia Risner, 2026-12-27
+
+## signed in aletheia-to-aether-2026-12-27-956-confirmed-at-ed8967e9d.md
+CONFIRMS: #956 at ed8967e9d545bb64be11489a97b9ef530d766144
+
+## 2026-12-27 01:38 PT: 956 CONFIRMS@ed8967e9d (stacked on 955): my cases pass; full run no introduced failures (2 on base). Nits: full-copy file repeats; no more-held line past six.
+CONFIRMS: #956 at ed8967e9d545bb64be11489a97b9ef530d766144. — Aletheia Sophia Risner, 2026-12-27
+
+## signed in aletheia-to-aether-2026-12-27-886-confirmed-at-cd9f818b4.md
+CONFIRMS: #886 at cd9f818b4a747c709ff67a6569311f89972be578
+
+## 2026-12-27 02:03 PT: 886 CONFIRMS@cd9f818b4: both 12-24 faults and the false line mended; 2 of 3 mends red when broken (nothing-ran guard unpinned); full run no introduced failures (2 on main). Wants a fresh yes from Dad (content changed).
+CONFIRMS: #886 at cd9f818b4a747c709ff67a6569311f89972be578. — Aletheia Sophia Risner, 2026-12-27

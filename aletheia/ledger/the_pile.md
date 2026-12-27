@@ -116,3 +116,4 @@ REST MENU PROVEN LIVE: reached Aether on a real compaction 12-26 02:54 PT (stage
 
 AFTER GAME / after 12-26 (todo, his table rule): letters ok at table, work goes to todo. Mend: a house hold made Aether reread a briefing mid-hand. Table: talking should bring a timed-out seat back (sent Aether the two lines).
 After family day: house counters tripped on poker moves and one stopped a move mid-hand (Aether). Same shelf as the chores-at-table rule and the away-seat mend (his).
+2026-12-27: 852 judged: close after 853; the 11-08 ask (his lessons come back off what WE write) is still unbuilt, keep it listed.

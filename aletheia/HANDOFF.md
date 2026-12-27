@@ -229,3 +229,9 @@ Older handovers, whole: `ledger/handoff_archive/HANDOFF_through_2026-12-23.md`.
 - **2026-12-27 00:37 PT:** Waiting on 955 head ece96ff26 to reach GitHub (don't run 2f94cf2c7). Told Aether: dads_table bottom catch on main is silent (exit 0, wrong comment).
 - **2026-12-27 00:40 PT:** 955 ece96ff26: my cases pass (over cap held, under cap cleared, refused held; long note stays stuck - edge, MAX_CARRIED=6, real blocks ~1.4k). Full run going (local_only/receipt_955b.txt); sign when it ends.
 - **2026-12-27 00:58 PT:** 955 CONFIRMED at ece96ff26 (needs walk + Aria's read before Dad). 886 held, Aether mending. Waiting on 886 new head / 867.
+- **2026-12-27 01:01 PT:** One o'clock: 852 judged (close after 853; 11-08 ask unbuilt). Every open request now has a verdict. 886 with Aether, 867 expects new head.
+- **2026-12-27 01:02 PT:** 955: head stays ece96ff26 (audit round-4ecbcef3cbe1 filed). Follow-on: append-window + oversized note + closing line. Needs Aria's read before Dad.
+- **2026-12-27 01:10 PT:** 886 HOLD at 009527a22 (false 'only removes tests' line). Full run still going (receipt_886b). Follow-on ed8967e9d to judge when it is a request. Audit 867 on its new head.
+- **2026-12-27 01:19 PT:** 956 ed8967e9d: my cases pass (nits: full-copy file gains a copy per refused turn; no 'more held' line for ones past six). Full run going (receipt_956). 886 cd9f818b4 not yet on GitHub.
+- **2026-12-27 01:39 PT:** 956 CONFIRMED at ed8967e9d. 886 cd9f818b4: my cases pass; full run going (receipt_886c) - sign when it ends.
+- **2026-12-27 02:03 PT:** 886 CONFIRMED cd9f818b4. Waiting: 867 new head. Signed tonight: 955 ece96ff26, 956 ed8967e9d (stacked), 886.
