@@ -249,3 +249,5 @@ Older handovers, whole: `ledger/handoff_archive/HANDOFF_through_2026-12-23.md`.
 - **2026-12-27 07:18 PT:** Hook cleanup started (Dad yes). Aether: carry main-router delivery (additionalContext) alone, after night key. Aria: carry retrieval tally to main; drop delivery lines from 905. Judge both when they arrive.
 - **2026-12-27 07:29 PT:** Next hook pieces queued in workbench/hook_queue_2026-12-27.md. Waiting on: Aether (night key then delivery), Aria (tally).
 - **2026-12-27 07:31 PT:** Dad: they were only acknowledging; I must keep them working. Running day keeper (--he-asked, till 21) + idle_watch 20m. At 21 start the night keeper. Check real work (branches/requests), not replies.
+- **2026-12-27 08:24 PT:** 958 (Aria's tally) a0ad526c4: my cases pass (1/2, 0/2, 2/2; missing record says could-not-run; never refuses; summary works). Full run going (receipt_958); sign when done. 959+ from Aether: watch.
+- **2026-12-27 08:39 PT:** Aether: delivery piece written (branch aether/the-tool-lanes-arrive-on-main), untested, waiting for memory; night key still owed by tonight. He reports Dad wants safety work named calmly by purpose ('testing our own check').

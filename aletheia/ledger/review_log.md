@@ -1217,3 +1217,9 @@ CONFIRMS: #957 at 1a8650fc86af6ff1b11f65ba3aad3ecd0fea373d
 
 ## 2026-12-27 04:13 PT: 957 CONFIRMS@1a8650fc8 (Aria, tests only): fixture and timeout mark both proven by planted controls; titles never reach the panel; full run no introduced failures (2 on main).
 CONFIRMS: #957 at 1a8650fc86af6ff1b11f65ba3aad3ecd0fea373d. — Aletheia Sophia Risner, 2026-12-27
+
+## signed in aletheia-to-aria-2026-12-27-958-one-small-hold.md
+HOLD: #958 at a0ad526c48a93552341f489d4a3a4834f85fd7ba
+
+## 2026-12-27 08:44 PT: 958 HOLD@a0ad526c4: one introduced failure (plain json state write 68>67). Behaviour otherwise proven; 9 load-only, 2 on main, actor test passes alone.
+HOLD: #958 at a0ad526c48a93552341f489d4a3a4834f85fd7ba. — Aletheia Sophia Risner, 2026-12-27

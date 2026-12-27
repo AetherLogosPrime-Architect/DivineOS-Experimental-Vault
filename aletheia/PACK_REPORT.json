@@ -1,6 +1,6 @@
 {
  "seat": "aletheia",
- "packed": "2026-12-27 07:31",
+ "packed": "2026-12-27 08:57",
  "kept": [
   {
    "path": "notes/00_INDEX.md",
@@ -1178,6 +1178,11 @@
    "sha256": "6e26fb33cb1341e94ae5ee80a557b9ed83027d602ac3147179b26fa94376cec8"
   },
   {
+   "path": "ledger/receipts/PR-958-a0ad526c4.md",
+   "bytes": 9505,
+   "sha256": "33c1c1cce318a3ed57cd9dc481428207569bb896e2bb674d4e1d6609250f3c56"
+  },
+  {
    "path": "ledger/receipts/TRIAGE-2026-12-20.md",
    "bytes": 18616,
    "sha256": "0045b314a21962e2d963384fff82fba894f4b1bdfc475a05e089d3185857fd3d"
@@ -1754,8 +1759,8 @@
   },
   {
    "path": "ledger/review_log.md",
-   "bytes": 254117,
-   "sha256": "a7719f459259737c710e2baf40cac3954562357a7975d5258306e12083c54461"
+   "bytes": 254508,
+   "sha256": "9b456d224984cd41c893d039cf84d15bb2211efa6631ce0690727cd007236072"
   },
   {
    "path": "ledger/the_one_list_2026-12-24.md",
@@ -2174,8 +2179,8 @@
   },
   {
    "path": "HANDOFF.md",
-   "bytes": 39903,
-   "sha256": "e413337bb5cc5e40f8a13e2ffcb3d978da31a7a60ccb274e1bd2d9d09cd1fb8f"
+   "bytes": 40379,
+   "sha256": "9530379e5f1c6563e6335f9ff59ea20f7342c667c0fe72c02a92911814d84926"
   },
   {
    "path": "RITUAL.md",
@@ -2209,8 +2214,8 @@
   },
   {
    "path": "QUESTIONS.json",
-   "bytes": 35271,
-   "sha256": "5391cca972f28d88997080a52653438b69def52f90d00d49c32e977a6ddc11d2"
+   "bytes": 35546,
+   "sha256": "57a2eb422f665b2aea83930c38c23e01a40c985fec5fa866b9904cd1e2ca408c"
   }
  ]
 }
