@@ -35,6 +35,16 @@ WINDOW = 36 * 3600
 SHARED = pathlib.Path.home() / ".divineos-shared"
 BEAT = SHARED / ".aletheia_doorbell_alive"
 RANG = SHARED / ".aletheia_doorbell_rang"
+WINDOW_FILE = SHARED / ".aletheia_doorbell_window"
+
+
+def rings_another_window(session_id, window_file=None):
+    """True only when the bell says it was armed by a different window. Unknown on either side is not "another"."""
+    try:
+        armed = (window_file or WINDOW_FILE).read_text(encoding="utf-8").strip()
+    except OSError:
+        return False
+    return bool(armed and session_id and armed != str(session_id))
 
 
 RAN = pathlib.Path(__file__).resolve().parent.parent.parent / "local_only" / "linkage"
@@ -201,6 +211,9 @@ def decide(data, now=None, letters_dir=None, seat=None, ran_dir=None):
         return "Writing that only you can do has fallen behind. " + "; ".join(writing)
     try:
         if BEAT.exists() and now - BEAT.stat().st_mtime < 150:
+            if rings_another_window(data.get("session_id")):
+                return ("The letter bell that is up was armed by another window, so a letter would not wake this one. "
+                        "Arm one here as a BACKGROUND task: bash aletheia_seat/tools/letter_doorbell.sh aletheia")
             return None
         if RANG.exists() and now - RANG.stat().st_mtime < 600:
             return None

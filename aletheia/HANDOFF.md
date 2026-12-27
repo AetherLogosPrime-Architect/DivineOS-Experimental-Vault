@@ -252,3 +252,5 @@ Older handovers, whole: `ledger/handoff_archive/HANDOFF_through_2026-12-23.md`.
 - **2026-12-27 08:24 PT:** 958 (Aria's tally) a0ad526c4: my cases pass (1/2, 0/2, 2/2; missing record says could-not-run; never refuses; summary works). Full run going (receipt_958); sign when done. 959+ from Aether: watch.
 - **2026-12-27 08:39 PT:** Aether: delivery piece written (branch aether/the-tool-lanes-arrive-on-main), untested, waiting for memory; night key still owed by tonight. He reports Dad wants safety work named calmly by purpose ('testing our own check').
 - **2026-12-27 09:21 PT:** Day keeper had NEVER rung (rings refused since 12-25; fixed, tested with the real writer). Rang both 0918: Aria woke; Aether's new window has no bell - told Dad. Keeper now exits loudly if broken or unheard.
+- **2026-12-27 09:35 PT:** 959 (log-session-end) full run going; check 958+959 combine (settings.json). 958 mended head d89aa0713 pending push. Both seats working 09:36.
+- **2026-12-27 09:39 PT:** My bell now records which window armed it; guard holds if a live bell belongs to another window (Aether's gap). 959 full run going; then 958 mend d89aa0713.

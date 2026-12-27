@@ -223,3 +223,13 @@ def test_a_shell_left_inside_the_house_holds_the_turn(tmp_path):
         assert not bg.standing_in_the_house(outside)
     reason = bg.decide({"cwd": str(bg.HOUSE / "main")}, letters_dir=tmp_path / "none", seat=tmp_path / "empty", ran_dir=tmp_path)
     assert reason and "house_checkout" in reason
+
+
+def test_a_bell_armed_by_another_window_is_noticed(tmp_path):
+    # 2026-12-27: a fresh heartbeat hid that the bell rang a window nobody was in
+    w = tmp_path / "window"
+    w.write_text("aaaa\n", encoding="utf-8")
+    assert bg.rings_another_window("bbbb", w)
+    assert not bg.rings_another_window("aaaa", w)
+    assert not bg.rings_another_window(None, w)
+    assert not bg.rings_another_window("bbbb", tmp_path / "absent")

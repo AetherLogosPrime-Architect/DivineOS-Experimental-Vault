@@ -56,6 +56,10 @@ case "$OUT_TARGET" in
     OVERRIDE_NOTE=" (override: my output is not a task file, so a ring may wake no one)"
     ;;
 esac
+# Whom this bell wakes: the session id in the task file's own path (2026-12-27: Aether's bell stayed alive for
+# his old window while the new one went deaf; a fresh heartbeat says a bell runs, not whom it rings).
+WINDOW_ID="$(printf '%s' "$OUT_TARGET" | grep -oE '[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}' | tail -1)"
+printf '%s\n' "$WINDOW_ID" > "$HOME/.divineos-shared/.${MEMBER}_doorbell_window"
 touch "$SEEN"
 rm -f "$RANG"  # armed again: whatever rang before is over
 if [ ! -s "$SEEN" ]; then list_mine > "$SEEN"; fi

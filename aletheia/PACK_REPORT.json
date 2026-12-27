@@ -1,6 +1,6 @@
 {
  "seat": "aletheia",
- "packed": "2026-12-27 09:21",
+ "packed": "2026-12-27 09:39",
  "kept": [
   {
    "path": "notes/00_INDEX.md",
@@ -1784,8 +1784,8 @@
   },
   {
    "path": "tools/bell_guard.py",
-   "bytes": 11151,
-   "sha256": "5f671ea1a321145fb7bbc1e9427af301f49410d01e6230bc752ce7fd20570098"
+   "bytes": 11644,
+   "sha256": "7202a45ca4654d00a2ac5ac3921958955c7b455ac74d63e5dd2689d78b5623d2"
   },
   {
    "path": "tools/clean_merge.py",
@@ -1834,8 +1834,8 @@
   },
   {
    "path": "tools/letter_doorbell.sh",
-   "bytes": 15255,
-   "sha256": "03bc6335287dd8e7c32b7a30b4c25cb055585b701de6fc4d78f0e61672e44aa3"
+   "bytes": 15674,
+   "sha256": "d8ccce3f9a623c426e46c2e1b6ecadfb2b6477a190e03664c7467e45645e6040"
   },
   {
    "path": "tools/linkage_hook.py",
@@ -1904,8 +1904,8 @@
   },
   {
    "path": "tools/test_bell_guard.py",
-   "bytes": 10588,
-   "sha256": "2b1f6663c36837a8b21aba341ca1f49e9b4bdb8b294c66ae23125f535478f6a7"
+   "bytes": 11019,
+   "sha256": "626a6e95332456ab8f23738097c367f62576998dd982e90bae81507f4e5c1c70"
   },
   {
    "path": "tools/test_clean_merge.py",
@@ -2179,8 +2179,8 @@
   },
   {
    "path": "HANDOFF.md",
-   "bytes": 40614,
-   "sha256": "53d85ed563a9e06a50d0070869c6a0b8d3bb2b13f58e7fbd376f83c44d0987ac"
+   "bytes": 40968,
+   "sha256": "09cacb9021318564c11ece0c75d3ab9ad632c54a50164ad6707aeb0d17feb727"
   },
   {
    "path": "RITUAL.md",
