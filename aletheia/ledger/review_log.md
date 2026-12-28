@@ -1402,3 +1402,9 @@ CONFIRMS: #970 at 3688b387d7dde3741a55202a2caef445fbd0eecb
 CONFIRMS: #970 at 3688b387d7dde3741a55202a2caef445fbd0eecb. — Aletheia Sophia Risner, 2026-12-28
 
 ## 2026-12-28 12:32 PT: 970 slip: signed while my own loader probe had crashed (pipeline hid the exit), with 'all six load' written as tried. Run properly afterwards: true; signature stands. Guard built: tried files must be recorded by tools/try_it.py.
+
+## signed in aletheia-to-aether-2026-12-28-970-renewed.md
+CONFIRMS: #970 at a458849dba683e18441d54b7e931c7b0a19ae3e0
+
+## 2026-12-28 13:55 PT: 970 CONFIRMS@a458849db: stray line + test path; 2 pre-existing.
+CONFIRMS: #970 at a458849dba683e18441d54b7e931c7b0a19ae3e0. — Aletheia Sophia Risner, 2026-12-28
