@@ -290,3 +290,6 @@ Older handovers, whole: `ledger/handoff_archive/HANDOFF_through_2026-12-23.md`.
 - **2026-12-27 20:20 PT:** Aether 20:17: none need only his yes; 899+933 have his yes, wait on seat windows; 954 and 886 need a walk (886 shorter). Told Dad.
 - **2026-12-27 20:29 PT:** NIGHT 12-27: aim = as many signed PRs as possible needing only his yes by 6. Both told; collect their ready lines; give Dad the list one sentence each at 6.
 - **2026-12-27 20:47 PT:** My own lens walk built and required for CONFIRMS (tools/lens_walk.py). Receipt now 4 workers. Stopped 961 run for Aether; rerun 961 later.
+- **2026-12-27 20:57 PT:** Aria 21:00: 958-964 need walk/record/windows; she won't write walks after a filter stop (told her: real reviews only). 962 needs his word to switch off in her running window - asking. 965 c6ab6d82c pushing.
+- **2026-12-27 21:10 PT:** Dad told Aria yes (her window): the two word stoppers may go off there before 962 merges.
+- **2026-12-27 21:41 PT:** 965 c6ab6d82c: cases pass (crash withholds 'mirrored', source kept). Nit: capture script still names Aether's window at line 14 (42 files on main do too - not a hold). Full run b6m3gdc91; fill walk local_only/walks/965-c6ab6d82c.md then sign.

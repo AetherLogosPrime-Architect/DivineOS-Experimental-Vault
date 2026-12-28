@@ -1291,3 +1291,9 @@ HOLD: #965 at cff5a0b706c9dd595e0e99551bab43c8a1cd2369
 
 ## 2026-12-27 19:37 PT: 965 HOLD@cff5a0b70: unlisted refusal-on-crash sites (letter_stamping:136) and links out of sandbox (incl. a capture script linking into Aether's live window). Data-file mend good. 967 waits.
 HOLD: #965 at cff5a0b706c9dd595e0e99551bab43c8a1cd2369. — Aletheia Sophia Risner, 2026-12-27
+
+## signed in aletheia-to-aria-2026-12-27-965-confirmed-at-c6ab6d82c.md
+CONFIRMS: #965 at c6ab6d82cc797f7c6b645c5c8e5e3d892de83a20
+
+## 2026-12-27 22:00 PT: 965 CONFIRMS@c6ab6d82c: holds answered; hand control 160 pass head / 26 fail+6 error reverted; full suite only 2 main failures; walked. My harness fed golden json to pytest (mended).
+CONFIRMS: #965 at c6ab6d82cc797f7c6b645c5c8e5e3d892de83a20. — Aletheia Sophia Risner, 2026-12-27

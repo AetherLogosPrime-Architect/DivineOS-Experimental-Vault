@@ -202,6 +202,17 @@ def cleanup(d):
         print(f"WARNING: could not remove {d}")
 
 
+def changed_tests(changed):
+    """The changed files pytest can be handed. A data file or a helper under tests/ answers "not found" and stops
+    the whole control (2026-12-27: golden .json files in #965; the same fault I had just held a checker for)."""
+    out = []
+    for status, _old, new in changed:
+        name = pathlib.PurePosixPath(new).name
+        if status != "D" and new.startswith("tests/") and name.endswith(".py") and (name.startswith("test_") or name.endswith("_test.py")):
+            out.append(new)
+    return out
+
+
 STALE_HOURS = 6
 # Test processes at once, about 1 GB each. 8 starved the other seats' own checks (2026-12-27: Aether counted eight).
 WORKERS = "4"
@@ -308,7 +319,7 @@ def main(n):
             L += [f"- TEST FILES OUTSIDE tests/: {outside}. These run in neither check.", ""]
             verdict_blockers.append(f"test files outside tests/ not run: {outside}")
 
-    tests = [nw for s, o, nw in changed if nw.startswith("tests/") and s != "D"]
+    tests = changed_tests(changed)
     code = [(s, o, nw) for s, o, nw in changed if not nw.startswith("tests/") and not o.startswith("tests/")]
     L += ["## Tests"]
     env_ok = VENV_PY.exists() and run([str(VENV_PY), "-c", "import pytest, divineos"])[0] == 0

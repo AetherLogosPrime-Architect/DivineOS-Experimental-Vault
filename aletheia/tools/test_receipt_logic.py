@@ -207,3 +207,10 @@ def test_only_old_leftover_copies_are_swept(tmp_path):
     os.utime(old, (time.time() - 8 * 3600,) * 2)
     assert receipt.stale_copies(tmp_path, time.time()) == [old]
     assert receipt.stale_copies(tmp_path / "absent", time.time()) == []
+
+
+def test_only_real_test_files_go_to_pytest():
+    import receipt
+    rows = [("A", "x", "tests/golden/a.json"), ("M", "x", "tests/_helpers.py"), ("A", "x", "tests/test_a.py"),
+            ("D", "x", "tests/test_gone.py"), ("M", "x", "src/test_not_a_test.py")]
+    assert receipt.changed_tests(rows) == ["tests/test_a.py"]
