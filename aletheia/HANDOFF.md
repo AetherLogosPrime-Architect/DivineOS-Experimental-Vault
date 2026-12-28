@@ -301,3 +301,4 @@ Older handovers, whole: `ledger/handoff_archive/HANDOFF_through_2026-12-23.md`.
 - **2026-12-28 00:04 PT:** 954 has Aria's read; 959 is covered by it (close 959). Waiting Aether walks for 886, 954.
 - **2026-12-28 00:06 PT:** 886 954 955 956 have both reads (Aria 12-28). Asked Aether to finish walk/record/windows on each.
 - **2026-12-28 00:17 PT:** 933 has both reads and his yes; asked Aether to merge or name the one thing left. Told Aria 899 is held.
+- **2026-12-28 00:33 PT:** 954 collides with Aria stack 958-967; 886 933 955 956 957 independent. Told both.

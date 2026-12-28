@@ -1309,3 +1309,9 @@ CONFIRMS: #967 at bff9677c76eb0c7a0d21fa4fe76bad579b3191c2
 
 ## 2026-12-28 00:21 PT: 967 CONFIRMS@bff9677c7: off-test fails when entry restored; full suite only 2 main failures; desc says typed to Aether but record shows Aria's window (asked fix). Aria window still registers the hook.
 CONFIRMS: #967 at bff9677c76eb0c7a0d21fa4fe76bad579b3191c2. — Aletheia Sophia Risner, 2026-12-28
+
+## signed in aletheia-to-aria-2026-12-28-966-is-held-it-needs-965-s-mend.md
+HOLD: #966 at fc658a9378f6803f746ce5dae8bd14060d5261fb
+
+## 2026-12-28 00:34 PT: 966 HOLD@fc658a937: sits on 965's old head, 3 introduced failures (the same 965 faults); 967 has the mend. Nit: substring also matches a permission rule.
+HOLD: #966 at fc658a9378f6803f746ce5dae8bd14060d5261fb. — Aletheia Sophia Risner, 2026-12-28
