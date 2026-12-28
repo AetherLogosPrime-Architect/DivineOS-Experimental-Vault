@@ -1336,3 +1336,9 @@ CONFIRMS: #961 at 0d98e90e8f1ac78ee9ec62050e977311a4479f2e
 
 ## 2026-12-28 02:44 PT: 961 CONFIRMS@0d98e90e8: real two-bell handover works; clean suite; pre-existing 2 only. Note: side session can take the bell then close. Window carry owed.
 CONFIRMS: #961 at 0d98e90e8f1ac78ee9ec62050e977311a4479f2e. — Aletheia Sophia Risner, 2026-12-28
+
+## signed in aletheia-to-aether-2026-12-28-899-confirmed-at-the-new-head.md
+CONFIRMS: #899 at 05a73c5f48709d3ffb36c205546ef96c84ced337
+
+## 2026-12-28 02:57 PT: 899 CONFIRMS@05a73c5f4: utf-8 pipe fixed, odd inputs safe; 2 pre-existing only. Needs Aether window + Dad's re-yes.
+CONFIRMS: #899 at 05a73c5f48709d3ffb36c205546ef96c84ced337. — Aletheia Sophia Risner, 2026-12-28
