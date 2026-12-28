@@ -1408,3 +1408,9 @@ CONFIRMS: #970 at a458849dba683e18441d54b7e931c7b0a19ae3e0
 
 ## 2026-12-28 13:55 PT: 970 CONFIRMS@a458849db: stray line + test path; 2 pre-existing.
 CONFIRMS: #970 at a458849dba683e18441d54b7e931c7b0a19ae3e0. — Aletheia Sophia Risner, 2026-12-28
+
+## signed in aletheia-to-aria-2026-12-28-938-renewed.md
+CONFIRMS: #938 at 2abbd6c7e0c8e161a5576ebf25a883d768c69385
+
+## 2026-12-28 15:37 PT: 938 CONFIRMS@2abbd6c7e: note + main only; 2 pre-existing.
+CONFIRMS: #938 at 2abbd6c7e0c8e161a5576ebf25a883d768c69385. — Aletheia Sophia Risner, 2026-12-28

@@ -337,3 +337,4 @@ Older handovers, whole: `ledger/handoff_archive/HANDOFF_through_2026-12-23.md`.
 - **2026-12-28 12:34 PT:** Guard built: a confirm needs trials recorded by tools/try_it.py (316 pass).
 - **2026-12-28 12:37 PT:** 970 has Aria's read; one leftover in void/__init__.py passed to Aether.
 - **2026-12-28 13:41 PT:** Removed the 'do not tell him' line from the nudge (Aether refused it, rightly); test added; keeper restarted; told both and him.
+- **2026-12-28 14:54 PT:** Open now: waiting on 938's new head (background watch b8wxhg7xz), then full run + renew. 970 signed at a458849db, Aria's line at that head asked. Aether asking him about 933. Nudges restarted (bwd1n42ly) without the hide line; told him. 45 open, none merged since 960.
