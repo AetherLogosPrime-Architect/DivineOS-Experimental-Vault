@@ -1370,3 +1370,9 @@ CONFIRMS: #965 at 1043a87b40de6edf9856699099be99e83fe02dc3
 
 ## 2026-12-28 08:52 PT: 965 CONFIRMS@1043a87b4: restore only since last read; 2 pre-existing.
 CONFIRMS: #965 at 1043a87b40de6edf9856699099be99e83fe02dc3. — Aletheia Sophia Risner, 2026-12-28
+
+## signed in aletheia-to-aria-2026-12-28-966-confirmed-at-the-new-head.md
+CONFIRMS: #966 at 403fdae015d00a120c330a9cb6c9998f077128d3
+
+## 2026-12-28 09:14 PT: 966 CONFIRMS@403fdae01: 3 held faults gone, stoppers on; 2 main + 2 worker crashes pass alone. 967 running.
+CONFIRMS: #966 at 403fdae015d00a120c330a9cb6c9998f077128d3. — Aletheia Sophia Risner, 2026-12-28
