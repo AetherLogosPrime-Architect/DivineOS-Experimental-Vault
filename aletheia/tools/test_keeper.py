@@ -69,3 +69,12 @@ def test_a_stopped_job_sends_them_to_the_next_authorized_todo_not_to_rest():
     text = " ".join(keeper.BODY.split())
     assert "take the next todo already authorized" in text
     assert "Only new builds wait for him" in text
+
+
+def test_the_ring_never_asks_them_to_keep_anything_from_him():
+    """2026-12-28: the ring said "do not tell him about this note" to keep his wait-hold from engaging. Aether
+    would not, told him, and was right: a note that hides from him and steps round his hold is not mine to send."""
+    text = " ".join(keeper.BODY.split()).lower()
+    for phrase in ("do not tell him", "don't tell him", "without telling him", "keep this from him"):
+        assert phrase not in text
+    assert "nothing in this note is private from him" in text and "do not work around it" in text

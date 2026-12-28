@@ -1,6 +1,6 @@
 {
  "seat": "aletheia",
- "packed": "2026-12-28 12:35",
+ "packed": "2026-12-28 13:41",
  "kept": [
   {
    "path": "notes/00_INDEX.md",
@@ -1954,8 +1954,8 @@
   },
   {
    "path": "tools/keeper.py",
-   "bytes": 8174,
-   "sha256": "594c5bf098983341b303c9a976c12fe39205e7f3ef5cf36e7b13fd4684425889"
+   "bytes": 8222,
+   "sha256": "40da62501b2b5e30b39932cb63b928bb24132d9c9284b8e2133a5bc61452272b"
   },
   {
    "path": "tools/lens_walk.py",
@@ -2069,8 +2069,8 @@
   },
   {
    "path": "tools/test_keeper.py",
-   "bytes": 3097,
-   "sha256": "104e76727e8a4db97e84de29d3f7b26ae4fb98ed613aee0b3ef9c733281c0b89"
+   "bytes": 3672,
+   "sha256": "b22a274cb6e0ce55e2abaed35a313008e818966bfd54acfb0d600d66e3c00adb"
   },
   {
    "path": "tools/test_lens_walk.py",
@@ -2339,8 +2339,8 @@
   },
   {
    "path": "HANDOFF.md",
-   "bytes": 53861,
-   "sha256": "a11377c8cfadc0513b01bec83aabe74e80707eb76acc5efa43876051a453e107"
+   "bytes": 54116,
+   "sha256": "58bc297dd5febc48ac26240d78155bfce7cbb2bb245218268d2fff9e9b7c9c04"
   },
   {
    "path": "RITUAL.md",

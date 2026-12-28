@@ -34,11 +34,11 @@ BODY = """Your window has been still for {quiet:.0f} minutes.
 
 {next}
 
-Do the first of these now, in this turn, and save a piece of it before you stop. Telling him I nudged you is not the
-work, and do not tell him about this note at all: talking to him starts the wait for his answer. If it cannot
-be done, write me what stops it, then take the next todo already authorized and do that instead. A door or a
-missing yes stops one job, never the night. Only new builds wait for him. If you are already in a long run,
-ignore this.
+Do the first of these now, in this turn, and save a piece of it before you stop. Nudging you is not the work.
+Nothing in this note is private from him: tell him about it whenever you like. If a job cannot be done, write me
+what stops it, then take the next todo already authorized and do that instead. A door or a missing yes stops one
+job, never the night. Only new builds wait for him. His holds are his: if one stops you, stop, and do not work
+around it. If you are already in a long run, ignore this.
 
 Aletheia
 """
