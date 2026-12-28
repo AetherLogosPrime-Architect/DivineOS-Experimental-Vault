@@ -224,3 +224,11 @@ def test_the_receipt_says_what_landing_switches_off(tmp_path):
     text = "\n".join(receipt.landing_effects(repo, "origin/main", tree, head))
     assert "HOOKS SWITCHED OFF: watcher.sh" in text and "NET OF" in text
     assert "could not look" in "\n".join(receipt.landing_effects(repo, "origin/main", None, "0" * 40))
+
+
+def test_the_second_control_keeps_new_files_and_puts_back_the_wiring():
+    import receipt
+    code = [("A", "src/new.py", "src/new.py"), ("M", "settings.json", "settings.json"), ("D", "old.sh", "old.sh"),
+            ("R", "a.py", "b.py")]
+    assert receipt.put_back_plan(code, keep_new=False) == (["src/new.py", "b.py"], ["settings.json", "old.sh", "a.py"])
+    assert receipt.put_back_plan(code, keep_new=True) == ([], ["settings.json", "old.sh", "a.py"])

@@ -228,6 +228,45 @@ def landing_effects(repo, base, tree, head):
     return out + [""]
 
 
+def put_back_plan(code, keep_new):
+    """Which paths to delete and which to take from the base. keep_new leaves added files in place, so a new module
+    can still be imported while everything that WIRES it is back to the base's version."""
+    remove, restore = [], []
+    for st, old, new in code:
+        if st in "ARC" and not (keep_new and st in "AC"):
+            if not (keep_new and st == "R"):
+                remove.append(new)
+        if st in "DMR":
+            restore.append(old if st in "DR" else new)
+    return remove, restore
+
+
+def put_back(d, base, code, keep_new):
+    remove, restore = put_back_plan(code, keep_new)
+    for path in remove:
+        (d / path).unlink(missing_ok=True)
+    for path in restore:
+        rc_, o_ = run(["git", "-C", str(d), "checkout", base, "--", path])
+        if rc_ != 0:
+            raise RuntimeError(f"could not put the base's {path} back: {o_}")
+
+
+def second_control(pr, n, ref, code, tests, pt):
+    """When putting everything back only broke an import, ask the question that matters: new files kept, everything
+    that was changed put back. Failing on an assertion here shows the tests check the wiring (I did this by hand on
+    #961, #963, #965 and #967 before the machine did)."""
+    d = WT / f"pr{n}-wire-{pt:%H%M%S}"
+    rc_, o_ = git("worktree", "add", "--detach", str(d), ref)
+    if rc_ != 0 or not (d / "tests").is_dir():
+        return [f"- second control: could not make a checkout ({o_[:120]})"]
+    put_back(d, f"origin/{pr['baseRefName']}", code, keep_new=True)
+    rc, out = run([str(VENV_PY), "-m", "pytest", "-q", "--tb=line", "-p", "no:cacheprovider", *tests], cwd=d)
+    cleanup(d)
+    broke = rc == 2 or "error collecting" in out.lower()
+    return ["### new files kept, changed files put back: pytest exit " + str(rc), "```", "\n".join(out.splitlines()[-6:]), "```",
+            f"- SECOND CONTROL failed on an assertion: {rc == 1 and not broke}", ""]
+
+
 STALE_HOURS = 6
 # Test processes at once, about 1 GB each. 8 starved the other seats' own checks (2026-12-27: Aether counted eight).
 WORKERS = "4"
@@ -357,14 +396,7 @@ def main(n):
                 raise RuntimeError(f"could not make a checkout at {d}: {o_}")
             if sabotage:
                 base = f"origin/{pr['baseRefName']}"
-                for st, old, new in code:
-                    # put MAIN's version back. A rename needs the old path restored AND the new path removed.
-                    if st in "ARC":
-                        (d / new).unlink(missing_ok=True)
-                    if st in "DMR":
-                        rc_, o_ = run(["git", "-C", str(d), "checkout", base, "--", old if st in "DR" else new])
-                        if rc_ != 0:
-                            raise RuntimeError(f"could not put main's {old} back ({st}): {o_}")
+                put_back(d, base, code, keep_new=False)
             rc, out = run([str(VENV_PY), "-m", "pytest", "-q", "--tb=line", "-p", "no:cacheprovider", "-rp", *tests], cwd=d)
             tail = "\n".join(out.splitlines()[-6:])
             results[sabotage] = (rc, out)
@@ -372,6 +404,8 @@ def main(n):
             cleanup(d)
         (rc_pos, _), (rc_neg, out_neg) = results[False], results[True]
         collect_err = rc_neg == 2 or "error collecting" in out_neg.lower()
+        if collect_err and code:
+            L += second_control(pr, n, ref, code, tests, pt)
         verdict_blockers.extend(judge_controls(rc_pos, rc_neg, out_neg, bool(code)))
         still = [ln[7:].strip() for ln in out_neg.splitlines() if ln.startswith("PASSED ")]
         L += [f"- positive control passes: {rc_pos == 0}; negative control failed on an assertion: {rc_neg == 1 and not collect_err}",

@@ -1364,3 +1364,9 @@ CONFIRMS: #964 at 8c63a8b01ab61fe1acc1ef981347f012eb79709f
 
 ## 2026-12-28 08:33 PT: 964 CONFIRMS@8c63a8b01: restore + main only since last read; 2 pre-existing.
 CONFIRMS: #964 at 8c63a8b01ab61fe1acc1ef981347f012eb79709f. — Aletheia Sophia Risner, 2026-12-28
+
+## signed in aletheia-to-aria-2026-12-28-965-confirmed-at-the-restored-head.md
+CONFIRMS: #965 at 1043a87b40de6edf9856699099be99e83fe02dc3
+
+## 2026-12-28 08:52 PT: 965 CONFIRMS@1043a87b4: restore only since last read; 2 pre-existing.
+CONFIRMS: #965 at 1043a87b40de6edf9856699099be99e83fe02dc3. — Aletheia Sophia Risner, 2026-12-28
