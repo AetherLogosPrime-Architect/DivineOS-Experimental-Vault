@@ -214,3 +214,13 @@ def test_only_real_test_files_go_to_pytest():
     rows = [("A", "x", "tests/golden/a.json"), ("M", "x", "tests/_helpers.py"), ("A", "x", "tests/test_a.py"),
             ("D", "x", "tests/test_gone.py"), ("M", "x", "src/test_not_a_test.py")]
     assert receipt.changed_tests(rows) == ["tests/test_a.py"]
+
+
+def test_the_receipt_says_what_landing_switches_off(tmp_path):
+    import receipt
+    from test_hooks_off import _repo
+    repo, head = _repo(tmp_path)
+    tree = receipt.clean_merge.merge_check(repo, "origin/main", head).tree
+    text = "\n".join(receipt.landing_effects(repo, "origin/main", tree, head))
+    assert "HOOKS SWITCHED OFF: watcher.sh" in text and "NET OF" in text
+    assert "could not look" in "\n".join(receipt.landing_effects(repo, "origin/main", None, "0" * 40))

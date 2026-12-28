@@ -22,6 +22,7 @@ import time
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import clean_merge  # noqa: E402  one door for 'does it merge'
+import hooks_off  # noqa: E402  which hooks a head switches off
 import clock  # noqa: E402  one door for the time
 import hook_programs  # noqa: E402  a hook whose program no longer parses does nothing, silently (#586, my miss)
 
@@ -213,6 +214,20 @@ def changed_tests(changed):
     return out
 
 
+def landing_effects(repo, base, tree, head):
+    """What landing this head would really do: the change net of main, and every hook it switches off. Both were
+    mine to remember (question 10 as an OWED line; the settings file not looked at until 2026-12-28, when four yeses of
+    mine switched off two checks). The machine prints them now; could not look is said, never left out."""
+    out = ["## What landing it does"]
+    out.append(clean_merge.net_of_base(repo, base, tree) if tree else "net of main: not read (no clean merge tree)")
+    try:
+        gone = hooks_off.removed(repo, head, base)
+        out.append("HOOKS SWITCHED OFF: " + (", ".join(gone) if gone else "none"))
+    except (OSError, ValueError) as exc:
+        out.append(f"HOOKS SWITCHED OFF: could not look ({str(exc)[:120]})")
+    return out + [""]
+
+
 STALE_HOURS = 6
 # Test processes at once, about 1 GB each. 8 starved the other seats' own checks (2026-12-27: Aether counted eight).
 WORKERS = "4"
@@ -273,6 +288,7 @@ def main(n):
             L.append(f"  - {merge.detail}")
         if not merge.clean:
             verdict_blockers.append(f"merge: {state}")
+        L += landing_effects(CLONE, f"origin/{pr['baseRefName']}", merge.tree if merge.clean else None, head)
         rc, out = git("diff", "--name-status", f"origin/{pr['baseRefName']}...{ref}")
         rows = [r.split("\t") for r in out.splitlines() if r]
         changed = rows if rc == 0 else []

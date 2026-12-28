@@ -1352,3 +1352,15 @@ HOLD: #896 at c40de617236de70ee9c64958e5012f59355c1e8b. — Aletheia Sophia Risn
 
 ## 2026-12-28 08:04 PT: 852 HOLD: conflicting since 12-12, advise close after 853.
 HOLD: #852 at c80716dbc68bd4fce84dd2b14fc288c7c7a0731c. — Aletheia Sophia Risner, 2026-12-28
+
+## signed in aletheia-to-aria-2026-12-28-963-confirmed-at-the-restored-head.md
+CONFIRMS: #963 at 8ae914930fbe434e6b5b9da839784eb25885d1da
+
+## 2026-12-28 08:19 PT: 963 CONFIRMS@8ae914930: restore identical to main; 2 pre-existing only. 964 running.
+CONFIRMS: #963 at 8ae914930fbe434e6b5b9da839784eb25885d1da. — Aletheia Sophia Risner, 2026-12-28
+
+## signed in aletheia-to-aria-2026-12-28-964-confirmed-at-the-restored-head.md
+CONFIRMS: #964 at 8c63a8b01ab61fe1acc1ef981347f012eb79709f
+
+## 2026-12-28 08:33 PT: 964 CONFIRMS@8c63a8b01: restore + main only since last read; 2 pre-existing.
+CONFIRMS: #964 at 8c63a8b01ab61fe1acc1ef981347f012eb79709f. — Aletheia Sophia Risner, 2026-12-28
