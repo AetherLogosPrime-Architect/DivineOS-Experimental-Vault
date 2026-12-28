@@ -321,3 +321,4 @@ Older handovers, whole: `ledger/handoff_archive/HANDOFF_through_2026-12-23.md`.
 - **2026-12-28 08:07 PT:** Volley day: 963 run going; receipts now print net + hooks switched off (312 pass). Keeper rings all day.
 - **2026-12-28 09:48 PT:** Volley: all 47 open have a verdict at their current head (19 held/withdrawn). 899 has both reads and windows, board check asked. Keeper ringing.
 - **2026-12-28 09:52 PT:** Map re-run on afda51aff: dead reply check (known 12-24, unbuilt) sent to Aria; warrants.py circular import when imported first.
+- **2026-12-28 09:57 PT:** Sent 17 still-true hook breaks (split). Safety-stopped path-silent group left alone: his call since 12-24.
