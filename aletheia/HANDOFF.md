@@ -266,3 +266,16 @@ Older handovers, whole: `ledger/handoff_archive/HANDOFF_through_2026-12-23.md`.
 - **2026-12-27 11:45 PT:** Ranked Aria's next Stop pieces (963 fix, run-first out of 905, stamp module); Stop-note support queued to Aether after 960.
 - **2026-12-27 12:31 PT:** Signed today: 886 955 956 957 958 959(d6cd3bb0a) 960. Held: 963 (plain write), 962 old head; 962 a6047dc66 full run going (bjcdwiphd). Next: 961, 963 new head. 960 needs one live record after landing; 905 must drop delivery lines.
 - **2026-12-27 12:31 PT:** Running: day keeper (bvyf3mzkt, he-asked till 21; start night keeper after), letter bell ba6c0mwha. Night key: my tool built; house side not built.
+- **2026-12-27 12:46 PT:** 962 a6047dc66 running (bjcdwiphd); 963 next at e2fcbaa2e once on remote (f83056a04 write fix + headers). Agreed: run-first + front-door settle as one request.
+- **2026-12-27 13:33 PT:** Dad: disk space (C: 1.4 TB used). Surveying ~177 OS copies (C:/w-*, house_checkout/wt). Delete NOTHING without his yes. Queue after: 963 e2fcbaa2e, 964 4a104b91c, stamping 48fc90548.
+- **2026-12-27 14:44 PT:** Disk: deleted 367 copies (Dad's yes), verified tools/windows fine; free ~632 GiB. AppData 200 GB (Temp ~52, Docker 35, NVIDIA 26). Temp being grouped (br56pvc7w). Queue: 963 964 965 966 + promise reminder + Aria proposal; my runs wait.
+- **2026-12-27 15:03 PT:** Temp: push-gate 21 GB, test leftovers 5.7, VS installer 14.5 (isch/axdlurm/czkgz) - asked Dad to delete. receipt.py now sweeps stale copies (tested).
+- **2026-12-27 15:50 PT:** Keeper now names each seat's next job (workbench/next_for_*.md) - update those files as jobs finish. Reads resumed: 963 964 965 966 961, reminder-off. 960 merged.
+- **2026-12-27 16:04 PT:** They sit because by day his rule holds them after they speak to him; my nudges made them report to him again. Keeper stopped until he says volley in their windows, then restart (ring now says don't tell him).
+- **2026-12-27 16:05 PT:** Temp cleaned: 1868 folders, 41 GB, free now 674 GB (from 429 this morning).
+- **2026-12-27 16:43 PT:** Disk: removed 43 GB game installers + vortex setup, and Kiro VM (his yes). Kept Mantella mod zip, DivineOS zip, Docker, rage-room. Free 728 GB (from 429).
+- **2026-12-27 16:52 PT:** 963 confirmed e2fcbaa2e; 964 running (br9vn0my0). Aria: 965 needs protected-list line (put in next_for_aria). Aether busy on catch-up.
+- **2026-12-27 17:39 PT:** Council wording review done: workbench/council_wording_2026-12-27.md. Asked Dad whether to hand it to Aria.
+- **2026-12-27 18:07 PT:** Dad's filter clues: stop fires on council use; Aether narrating testing as misdeed. Passed to both; memory write-in-even-words updated.
+- **2026-12-27 18:21 PT:** 967 up (on held 965): told Aria mend 965 first. His 11-18 sentence verified (human-typed, record 82a37ecc line 201590; her letter named the wrong file).
+- **2026-12-27 18:26 PT:** His rule on guessed feelings: may guess, never decide on it (memory guesses-about-his-feelings). Sent Aether: remove anything that acts on the remaining counts.

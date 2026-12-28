@@ -1261,3 +1261,27 @@ CONFIRMS: #960 at 96207665962bd23dd6fa2da04ea19ad90c686013
 
 ## 2026-12-27 12:31 PT: 960 CONFIRMS: my cases, full run no introduced failures, nested form arriving live in both windows today (main's copy not run live until landed).
 CONFIRMS: #960 at 96207665962bd23dd6fa2da04ea19ad90c686013. — Aletheia Sophia Risner, 2026-12-27
+
+## signed in aletheia-to-aria-2026-12-27-962-confirmed-at-a6047dc66.md
+CONFIRMS: #962 at a6047dc6699f46fd19260fae2bcab45f15c6d1c5
+
+## 2026-12-27 13:09 PT: 962 CONFIRMS@a6047dc66: header mend only; full run no introduced failures.
+CONFIRMS: #962 at a6047dc6699f46fd19260fae2bcab45f15c6d1c5. — Aletheia Sophia Risner, 2026-12-27
+
+## signed in aletheia-to-aria-2026-12-27-963-confirmed-at-e2fcbaa2e.md
+CONFIRMS: #963 at e2fcbaa2ec61cc6d727b835e8c39809fd02525df
+
+## 2026-12-27 16:52 PT: 963 CONFIRMS@e2fcbaa2e: atomic write + headers only; full run no introduced failures.
+CONFIRMS: #963 at e2fcbaa2ec61cc6d727b835e8c39809fd02525df. — Aletheia Sophia Risner, 2026-12-27
+
+## signed in aletheia-to-aria-2026-12-27-964-confirmed-at-4a104b91c.md
+CONFIRMS: #964 at 4a104b91c1ba17ad376433f046a006fef983eb94
+
+## 2026-12-27 17:06 PT: 964 CONFIRMS@4a104b91c: his words settled identically and exactly old vs new (5 cases); run first; full run only 2 main failures.
+CONFIRMS: #964 at 4a104b91c1ba17ad376433f046a006fef983eb94. — Aletheia Sophia Risner, 2026-12-27
+
+## signed in aletheia-to-aria-2026-12-27-965-held-a-changed-data-file-passes-untested.md
+HOLD: #965 at 7a5bcf52bff87010844d571d7378c09d485df698
+
+## 2026-12-27 17:56 PT: 965 HOLD@7a5bcf52b: merge checker now skips data files under tests/ (golden .json only change: exit 0, its test fails). Stamping carry not judged yet.
+HOLD: #965 at 7a5bcf52bff87010844d571d7378c09d485df698. — Aletheia Sophia Risner, 2026-12-27

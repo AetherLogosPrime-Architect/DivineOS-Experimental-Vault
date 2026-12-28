@@ -55,3 +55,10 @@ def test_a_ring_nobody_heard_is_noticed():
     assert keeper.unanswered(32, 15)
     assert not keeper.unanswered(8, 15)  # it moved after the ring, then went still again
     assert not keeper.unanswered(20, None)  # never rung
+
+
+def test_a_ring_names_their_own_next_thing(tmp_path):
+    # 2026-12-27: "carry on" was read, reported to Dad and dropped, every quarter hour
+    (tmp_path / "next_for_aria.md").write_text("1. open the request\n", encoding="utf-8")
+    assert "open the request" in keeper.next_item("Aria", tmp_path)
+    assert "next thing" in keeper.next_item("Aether", tmp_path)

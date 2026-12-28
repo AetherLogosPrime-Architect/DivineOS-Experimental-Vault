@@ -195,3 +195,15 @@ def test_one_crashed_rerun_does_not_lose_every_answer():
 
 def test_a_rerun_where_nothing_could_be_read_is_none_not_empty():
     assert receipt.rerun_results(["a.py", "b.py"], lambda files: None) is None
+
+
+def test_only_old_leftover_copies_are_swept(tmp_path):
+    # 2026-12-27: runs I stopped left their copies, thirty of them
+    import os
+    import time
+    import receipt
+    old, new = tmp_path / "pr1-full", tmp_path / "pr2-full"
+    old.mkdir(), new.mkdir()
+    os.utime(old, (time.time() - 8 * 3600,) * 2)
+    assert receipt.stale_copies(tmp_path, time.time()) == [old]
+    assert receipt.stale_copies(tmp_path / "absent", time.time()) == []

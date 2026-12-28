@@ -1,6 +1,6 @@
 {
  "seat": "aletheia",
- "packed": "2026-12-27 12:31",
+ "packed": "2026-12-27 18:26",
  "kept": [
   {
    "path": "notes/00_INDEX.md",
@@ -1208,6 +1208,21 @@
    "sha256": "b89bbd2b9fbe6ae3fbdaeb365bf8ef3c63775ef38f36a8e8f4941099bbbc8902"
   },
   {
+   "path": "ledger/receipts/PR-962-a6047dc66.md",
+   "bytes": 10700,
+   "sha256": "7a04bad1fa56a3a29624a010c039b192df70886af88f52b66ca46650a0c5110b"
+  },
+  {
+   "path": "ledger/receipts/PR-963-e2fcbaa2e.md",
+   "bytes": 8442,
+   "sha256": "40cc0b2289125e82ab978756423411286d1d5d0ffb61165a09f2d3edbabecdd5"
+  },
+  {
+   "path": "ledger/receipts/PR-964-4a104b91c.md",
+   "bytes": 7074,
+   "sha256": "098164e1ce5d2afd422d24388bf720dcec9a5bfe2f51d666e780b074a2a997d2"
+  },
+  {
    "path": "ledger/receipts/TRIAGE-2026-12-20.md",
    "bytes": 18616,
    "sha256": "0045b314a21962e2d963384fff82fba894f4b1bdfc475a05e089d3185857fd3d"
@@ -1784,8 +1799,8 @@
   },
   {
    "path": "ledger/review_log.md",
-   "bytes": 257102,
-   "sha256": "4a2dffd308e3ce258dcbda5c32481221c6f6a0224fd12da926ba8cbaf3d5d260"
+   "bytes": 258574,
+   "sha256": "dc66634dd1aef029e7bdb31337cc3191fb2a71162508b0ae19afd51323e365e3"
   },
   {
    "path": "ledger/the_one_list_2026-12-24.md",
@@ -1794,8 +1809,8 @@
   },
   {
    "path": "ledger/the_pile.md",
-   "bytes": 12288,
-   "sha256": "d26b8c805750057e317985b20053ee78d9d3437bcc0d5c76e7098f736f9e173b"
+   "bytes": 12461,
+   "sha256": "19946113cf04e8e6bb9913f23cf2b7e4901559513f9dd9a55ff3158a3c45f473"
   },
   {
    "path": "ledger/word_locks_2026-12-24.md",
@@ -1854,8 +1869,8 @@
   },
   {
    "path": "tools/keeper.py",
-   "bytes": 7345,
-   "sha256": "ccb72c4592ae9c3fb4a216290300dbce1fc3e494dfdec94797b210774ab9c224"
+   "bytes": 8024,
+   "sha256": "28a90b898fe22d18b55a2c0e62517479288a75e79ecc9ddf4f001a6ee15d72af"
   },
   {
    "path": "tools/letter_doorbell.sh",
@@ -1914,8 +1929,8 @@
   },
   {
    "path": "tools/receipt.py",
-   "bytes": 26873,
-   "sha256": "077e8328b3842d6eb76398b0d2e83ba11d57375ca4a3d0ac554934ad0f2d92e0"
+   "bytes": 27347,
+   "sha256": "b26bcc0eb74107f7372b2d89ae2607d6f3417a313ccee7f7e0c533706240bae7"
   },
   {
    "path": "tools/say_numbers.py",
@@ -1959,8 +1974,8 @@
   },
   {
    "path": "tools/test_keeper.py",
-   "bytes": 2396,
-   "sha256": "2f2de120b2ebc25430acb614b17176c5960ae70faf5dd7a951fdcc24a324b52f"
+   "bytes": 2761,
+   "sha256": "9b5361ead18c15786570efa17c26c6fa1ba760a359e17bb31d0edefc4075c7bc"
   },
   {
    "path": "tools/test_linkage_answers_first.py",
@@ -2024,8 +2039,8 @@
   },
   {
    "path": "tools/test_receipt_logic.py",
-   "bytes": 9809,
-   "sha256": "44d1d18ef6ff0b579af223229a953be7c4f8214f43470ae4b208452b95aa3279"
+   "bytes": 10256,
+   "sha256": "e73102bc0a57526f0c141d0011bbbac39eac0ffcc65203a39dea9efbcd2a93d7"
   },
   {
    "path": "tools/test_say_numbers.py",
@@ -2214,8 +2229,8 @@
   },
   {
    "path": "HANDOFF.md",
-   "bytes": 43340,
-   "sha256": "a6d0c9aea3f47b69865d910eb9f1591f843bb625b8f9215be837afde194a908d"
+   "bytes": 45715,
+   "sha256": "dcc91d41a7f015e7050111f853f4bb1dfdd5f47ca59e566facbc744f36cb2a82"
   },
   {
    "path": "RITUAL.md",
@@ -2249,8 +2264,8 @@
   },
   {
    "path": "QUESTIONS.json",
-   "bytes": 35546,
-   "sha256": "57a2eb422f665b2aea83930c38c23e01a40c985fec5fa866b9904cd1e2ca408c"
+   "bytes": 35817,
+   "sha256": "0d3fe91ffcc64113638c7850360b08cf3bbccff277283bc74088641c6a07160a"
   }
  ]
 }

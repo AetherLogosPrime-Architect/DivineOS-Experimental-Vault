@@ -202,6 +202,17 @@ def cleanup(d):
         print(f"WARNING: could not remove {d}")
 
 
+STALE_HOURS = 6
+
+
+def stale_copies(folder, now):
+    """Test copies a stopped run left behind. A run cleans up after itself only if it reaches the end, so a run I
+    stop leaves its copy for good (2026-12-27: thirty of them, while Dad's disk filled)."""
+    if not folder.is_dir():
+        return []
+    return [d for d in folder.iterdir() if d.is_dir() and now - d.stat().st_mtime > STALE_HOURS * 3600]
+
+
 def git(*a):
     return run(["git", "-C", str(CLONE), *a])
 
@@ -210,6 +221,8 @@ def main(n):
     pt = clock.pt_now()
     L = [f"# Receipt for PR {n}", "", f"**Written:** {pt:%Y-%m-%d %H:%M} PT (machine clock)", ""]
     verdict_blockers = []
+    for old in stale_copies(WT, time.time()):
+        cleanup(old)
 
     rc, out = run(["gh", "pr", "view", str(n), "--repo", REPO, "--json",
                    "number,title,state,isDraft,baseRefName,headRefOid,mergeStateStatus,mergedAt,files"])

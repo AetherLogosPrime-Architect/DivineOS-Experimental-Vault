@@ -119,3 +119,4 @@ After family day: house counters tripped on poker moves and one stopped a move m
 2026-12-27: 852 judged: close after 853; the 11-08 ask (his lessons come back off what WE write) is still unbuilt, keep it listed.
 2026-12-27: the build door refused git cherry-pick --abort (wi-1a2b3e61570), leaving a live hook with conflict markers overnight. An abort restores the earlier state; the door should always let it through.
 2026-12-27: the plain-json-state-write ratchet only sees the one-line form; a wrapped write_text(\n json.dumps slips past it (seen on 963). Small mend of its own.
+2026-12-27: push-gate and test homes pile up in Windows Temp (533 push copies, 21 GB). Each run should remove its own and sweep stale ones at start. Mine (receipt.py) done.

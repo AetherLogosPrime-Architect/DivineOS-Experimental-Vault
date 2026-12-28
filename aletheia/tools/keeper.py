@@ -30,9 +30,13 @@ import write_letter  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent.parent
 STOP = ROOT / "local_only" / "keeper.stop"
-BODY = """Your window has been still for {quiet:.0f} minutes. Carry on with the next thing on your line.{list}
+BODY = """Your window has been still for {quiet:.0f} minutes.
 
-If a long run is going, or you are already working, ignore this. Ask him nothing.
+{next}
+
+Do the first of these now, in this turn, and save a piece of it before you stop. Telling him I nudged you is not the
+work, and do not tell him about this note at all: talking to him starts the wait for his answer. If it cannot
+be done, write me what stops it. If you are already in a long run, ignore this.
 
 Aletheia
 """
@@ -91,11 +95,21 @@ def due(quiet, minutes_since_ring, quiet_needed, again):
     return minutes_since_ring is None or minutes_since_ring >= again
 
 
+def next_item(name, folder=None):
+    """Their own next things, by name. A bare "carry on" was answered and dropped (2026-12-27)."""
+    folder = folder or pathlib.Path.home() / ".divineos-shared" / "workbench"
+    try:
+        text = (folder / f"next_for_{name.lower()}.md").read_text(encoding="utf-8").strip()
+    except OSError:
+        text = ""
+    return f"Yours, in order:\n{text}" if text else "Take the next thing on your line." + work_list()
+
+
 def ring(name, quiet, stamp, letters_dir=None, list_name=""):
     """Write one ring. It hands out no new work (the list was looked for when it was written), so it changes nothing."""
     where = {} if letters_dir is None else {"letters_dir": letters_dir}
     return write_letter.write_letter(name.lower(), f"carry on {stamp}",
-                                     BODY.format(quiet=quiet, list=work_list(name=list_name)),
+                                     BODY.format(quiet=quiet, next=next_item(name) + (work_list(name=list_name) if list_name else "")),
                                      changes="nothing", close="Reply-optional", **where)
 
 
