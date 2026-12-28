@@ -1285,3 +1285,9 @@ HOLD: #965 at 7a5bcf52bff87010844d571d7378c09d485df698
 
 ## 2026-12-27 17:56 PT: 965 HOLD@7a5bcf52b: merge checker now skips data files under tests/ (golden .json only change: exit 0, its test fails). Stamping carry not judged yet.
 HOLD: #965 at 7a5bcf52bff87010844d571d7378c09d485df698. — Aletheia Sophia Risner, 2026-12-27
+
+## signed in aletheia-to-aria-2026-12-27-965-held-on-two-house-guards.md
+HOLD: #965 at cff5a0b706c9dd595e0e99551bab43c8a1cd2369
+
+## 2026-12-27 19:37 PT: 965 HOLD@cff5a0b70: unlisted refusal-on-crash sites (letter_stamping:136) and links out of sandbox (incl. a capture script linking into Aether's live window). Data-file mend good. 967 waits.
+HOLD: #965 at cff5a0b706c9dd595e0e99551bab43c8a1cd2369. — Aletheia Sophia Risner, 2026-12-27

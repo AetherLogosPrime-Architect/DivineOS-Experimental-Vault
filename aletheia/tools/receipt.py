@@ -203,6 +203,8 @@ def cleanup(d):
 
 
 STALE_HOURS = 6
+# Test processes at once, about 1 GB each. 8 starved the other seats' own checks (2026-12-27: Aether counted eight).
+WORKERS = "4"
 
 
 def stale_copies(folder, now):
@@ -395,7 +397,7 @@ def main(n):
             return None
 
         d = suite(ref, "full")
-        rc, out, res = junit(d, ["tests"], ("-n", "8"))  # 2026-12-24: auto crashed 18 workers with two other suites running
+        rc, out, res = junit(d, ["tests"], ("-n", WORKERS))  # 2026-12-24: auto crashed 18 workers with two other suites running
         summary = next((ln for ln in reversed(out.splitlines()) if " passed" in ln or " failed" in ln), "(no summary line found)")
         L += [f"- at the head: pytest exit {rc}; `{summary.strip('= ')}`"]
         bad = sorted(k for k, (st, _) in (res or {}).items() if st in ("failure", "error"))

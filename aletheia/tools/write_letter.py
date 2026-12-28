@@ -28,6 +28,7 @@ import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import clock  # noqa: E402
+import lens_walk  # noqa: E402
 import look_first  # noqa: E402
 
 DEFAULT_DIR = pathlib.Path.home() / ".divineos-shared" / "letters"
@@ -109,7 +110,21 @@ def tried_on(path, sha):
         return False
 
 
-def check_verdict(body, answers, no_receipt, seat=SEAT, was_held=None, tried=None):
+def walk_missing(walked, sha) -> str:
+    """Why my walk for this head does not stand, or "" when it does (Dad, 2026-12-27: use the council, stricter)."""
+    if not walked:
+        return "I have not walked it"
+    try:
+        text = pathlib.Path(walked).read_text(encoding="utf-8")
+    except OSError:
+        return "I could not read the walk page"
+    if sha[:9] not in text:
+        return "that walk page is for another head"
+    open_ones = lens_walk.unanswered(text)
+    return "" if not open_ones else "lenses not answered: " + "; ".join(open_ones)
+
+
+def check_verdict(body, answers, no_receipt, seat=SEAT, was_held=None, tried=None, walked=None):
     """Bring the card to me at the moment I sign. It judges nothing: it will not write a signed line until my eight answers exist,
     and a CONFIRMS needs a receipt for that exact head, or my stated reason for having none."""
     signed = _SIGNED.findall(body)
@@ -137,6 +152,9 @@ def check_verdict(body, answers, no_receipt, seat=SEAT, was_held=None, tried=Non
         if kind == "CONFIRMS" and not no_receipt and not tried_on(tried, sha):
             raise LetterRefused(f"CONFIRMS #{number} at {sha[:9]}: where did I try it with cases its author did not write? "
                                 "Write them and what they did into a file that names that head, and pass --tried FILE.")
+        if kind == "CONFIRMS" and not no_receipt and (why := walk_missing(walked, sha)):
+            raise LetterRefused(f"CONFIRMS #{number} at {sha[:9]}: {why}. Draw one (tools/lens_walk.py draw {number}-{sha[:9]}), "
+                                "answer each lens with what I tried or why there is nothing to try, and pass --walked FILE.")
 
 
 def record_signed(body, letter: pathlib.Path, seat=SEAT) -> int:
@@ -165,12 +183,13 @@ def write_letter(
     no_receipt: str | None = None,
     was_held: str | None = None,
     tried: str | None = None,
+    walked: str | None = None,
     looked: str | None = None,
     seat: pathlib.Path = SEAT,
 ) -> pathlib.Path:
     to = check_recipient(to)
     check_stops_are_readable(body)
-    check_verdict(body, answers, no_receipt, seat, was_held, tried)
+    check_verdict(body, answers, no_receipt, seat, was_held, tried, walked)
     if "@@" in title or "@@" in body:
         raise LetterRefused("an unfilled '@@' placeholder is still in the title or body")
     if _OWN_TIME.search(body):
@@ -246,6 +265,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--answers", help="for a letter that signs a verdict: the file with my eight answers")
     ap.add_argument("--no-receipt", help="why a CONFIRMS has no receipt (for example: notes only)")
     ap.add_argument("--was-held", help="for a CONFIRMS of a head I once stopped: what changed since")
+    ap.add_argument("--walked", help="for a CONFIRMS: my answered walk page for that head (tools/lens_walk.py)")
     ap.add_argument("--tried", help="for a CONFIRMS: the file of cases I wrote myself, naming the head")
     ap.add_argument("--looked", help="for a letter that changes what they do: the answered look_first page")
     args = ap.parse_args(argv)
@@ -259,7 +279,7 @@ def main(argv: list[str] | None = None) -> int:
             changes=args.changes, close=args.close, in_response_to=args.in_response_to,
             answers=args.answers, no_receipt=args.no_receipt,
             was_held=args.was_held,
-            tried=args.tried,
+            tried=args.tried, walked=args.walked,
             looked=args.looked,
         )
     except LetterRefused as exc:

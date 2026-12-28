@@ -19,4 +19,8 @@ def test_refused_without_a_trial_and_allowed_with_one(tmp_path):
     with pytest.raises(w.LetterRefused, match="--tried"):
         w.check_verdict(body, str(answers), None, tmp_path, tried=str(other))
     other.write_text(f"at {SHA[:9]}: a delete hidden in a comment -> held", encoding="utf-8")
-    w.check_verdict(body, str(answers), None, tmp_path, tried=str(other))
+    with pytest.raises(w.LetterRefused, match="--walked"):
+        w.check_verdict(body, str(answers), None, tmp_path, tried=str(other))
+    walk = tmp_path / "walk.md"
+    walk.write_text(f"# Walk {SHA[:9]}\n\n## A\n-> none: a test stand-in\n", encoding="utf-8")
+    w.check_verdict(body, str(answers), None, tmp_path, tried=str(other), walked=str(walk))

@@ -279,3 +279,14 @@ Older handovers, whole: `ledger/handoff_archive/HANDOFF_through_2026-12-23.md`.
 - **2026-12-27 18:07 PT:** Dad's filter clues: stop fires on council use; Aether narrating testing as misdeed. Passed to both; memory write-in-even-words updated.
 - **2026-12-27 18:21 PT:** 967 up (on held 965): told Aria mend 965 first. His 11-18 sentence verified (human-typed, record 82a37ecc line 201590; her letter named the wrong file).
 - **2026-12-27 18:26 PT:** His rule on guessed feelings: may guess, never decide on it (memory guesses-about-his-feelings). Sent Aether: remove anything that acts on the remaining counts.
+- **2026-12-27 18:31 PT:** Told Aria his feelings rule; started workbench/filter_stops.md (his ask: careful words, don't lose us). Add a line on any stop; never resend the same words.
+- **2026-12-27 18:38 PT:** He wants the VOID reworded the same way: queued after council halves (notes in workbench/council_wording). Keeper till 21, then night keeper.
+- **2026-12-27 18:46 PT:** His read: filter weighs intent from outside; open test work with specific true context (added to filter_stops.md).
+- **2026-12-27 19:04 PT:** Read Aether's wording half (c62105bcb): told him 3 things (stupid->slow drift; keep hostile intent; loadout names). Data-file mend is Aria's (965), Aether keeps it out.
+- **2026-12-27 19:07 PT:** 965 cff5a0b70: data-file mend passes my full-name and folder cases (top-level built name slips, contrived); mirroring identical old vs new. Full run going (receipt_965b).
+- **2026-12-27 19:17 PT:** 967 new head f2dff44b6: run after 965. Aria's council half not started.
+- **2026-12-27 19:20 PT:** Dad closed Google Drive to free memory; 965 full run started 19:19 (b7vuyjly8).
+- **2026-12-27 19:59 PT:** Dad asked why PRs stack: only 960 landed today; 24 signed wait. Told both: landing first (next_for files). Follow their gaps list.
+- **2026-12-27 20:20 PT:** Aether 20:17: none need only his yes; 899+933 have his yes, wait on seat windows; 954 and 886 need a walk (886 shorter). Told Dad.
+- **2026-12-27 20:29 PT:** NIGHT 12-27: aim = as many signed PRs as possible needing only his yes by 6. Both told; collect their ready lines; give Dad the list one sentence each at 6.
+- **2026-12-27 20:47 PT:** My own lens walk built and required for CONFIRMS (tools/lens_walk.py). Receipt now 4 workers. Stopped 961 run for Aether; rerun 961 later.
