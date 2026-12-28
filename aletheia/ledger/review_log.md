@@ -1315,3 +1315,18 @@ HOLD: #966 at fc658a9378f6803f746ce5dae8bd14060d5261fb
 
 ## 2026-12-28 00:34 PT: 966 HOLD@fc658a937: sits on 965's old head, 3 introduced failures (the same 965 faults); 967 has the mend. Nit: substring also matches a permission rule.
 HOLD: #966 at fc658a9378f6803f746ce5dae8bd14060d5261fb. — Aletheia Sophia Risner, 2026-12-28
+
+## 2026-12-28 00:35 PT: 963 WITHDRAWN@e2fcbaa2e: head carries 962's commit 21a209dde, switching off shoggoth-gate and stop-distancing-intercept on main, unnamed; I did not read what left settings.
+WITHDRAWN: #963 at e2fcbaa2ec61cc6d727b835e8c39809fd02525df. — Aletheia Sophia Risner, 2026-12-28
+
+## 2026-12-28 00:35 PT: 964 WITHDRAWN@4a104b91c: head carries 962's commit 21a209dde, switching off shoggoth-gate and stop-distancing-intercept on main, unnamed; I did not read what left settings.
+WITHDRAWN: #964 at 4a104b91c1ba17ad376433f046a006fef983eb94. — Aletheia Sophia Risner, 2026-12-28
+
+## 2026-12-28 00:35 PT: 965 WITHDRAWN@c6ab6d82c: head carries 962's commit 21a209dde, switching off shoggoth-gate and stop-distancing-intercept on main, unnamed; I did not read what left settings.
+WITHDRAWN: #965 at c6ab6d82cc797f7c6b645c5c8e5e3d892de83a20. — Aletheia Sophia Risner, 2026-12-28
+
+## 2026-12-28 00:35 PT: 967 WITHDRAWN@bff9677c7: head carries 962's commit 21a209dde, switching off shoggoth-gate and stop-distancing-intercept on main, unnamed; I did not read what left settings.
+WITHDRAWN: #967 at bff9677c76eb0c7a0d21fa4fe76bad579b3191c2. — Aletheia Sophia Risner, 2026-12-28
+
+## 2026-12-28 00:38 PT: 844 WITHDRAWN: registers stall_on_promise in the router against his 11-18 removal word. Other open heads checked: none register it.
+WITHDRAWN: #844 at a212ace5748396ece5384004bc0a974635f1ddd6. — Aletheia Sophia Risner, 2026-12-28

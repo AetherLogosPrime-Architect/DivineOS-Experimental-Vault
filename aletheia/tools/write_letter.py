@@ -28,6 +28,7 @@ import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import clock  # noqa: E402
+import hooks_off
 import lens_walk  # noqa: E402
 import look_first  # noqa: E402
 
@@ -143,6 +144,16 @@ def check_verdict(body, answers, no_receipt, seat=SEAT, was_held=None, tried=Non
         raise LetterRefused("this letter signs a verdict, and the card comes first. Answer all eight in a file (lines '1. ...' to "
                             "'8. ...') and pass --answers FILE.\n" + verdict_card(seat))
     for kind, number, sha in signed:
+        repo = seat.parent / "house_checkout" / "main"
+        if kind == "CONFIRMS" and (seat == SEAT or repo.exists()):
+            try:
+                gone = hooks_off.removed(repo, sha)
+            except (OSError, ValueError) as exc:
+                raise LetterRefused(f"CONFIRMS #{number}: I could not look at which hooks it switches off ({exc}). Fetch the head first.") from None
+            unnamed = [n for n in gone if n not in " ".join(given.values())]
+            if unnamed:
+                raise LetterRefused(f"CONFIRMS #{number} at {sha[:9]} takes these hooks OFF and my answers do not name them: "
+                                    f"{', '.join(unnamed)}. Name each in the answers file with what covers it now, or HOLD.")
         if kind == "CONFIRMS" and not was_held and (old := held_before(number, sha, seat)):
             raise LetterRefused(f"I stopped #{number} at this same head before:\n" + "\n".join(old) +
                                 "\nAnswer it: pass --was-held \"what changed since\", or do not sign.")

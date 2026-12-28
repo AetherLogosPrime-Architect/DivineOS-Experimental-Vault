@@ -1,6 +1,6 @@
 {
  "seat": "aletheia",
- "packed": "2026-12-28 00:34",
+ "packed": "2026-12-28 00:38",
  "kept": [
   {
    "path": "notes/00_INDEX.md",
@@ -1819,8 +1819,8 @@
   },
   {
    "path": "ledger/review_log.md",
-   "bytes": 260680,
-   "sha256": "17607ae9fcedf51a01043e479438bab8ee4a68bb567a02c2d120fba054b2dc67"
+   "bytes": 262129,
+   "sha256": "bd26e676ff10c82d35c31de5cee3898d0bd27b0b921cdea3796ecdbb9daf3785"
   },
   {
    "path": "ledger/the_one_list_2026-12-24.md",
@@ -1876,6 +1876,11 @@
    "path": "tools/hook_programs.py",
    "bytes": 9232,
    "sha256": "611189824f0e3115883e35019bb8f887f6760230e81e4e96d042d6fd4f39e8f3"
+  },
+  {
+   "path": "tools/hooks_off.py",
+   "bytes": 1657,
+   "sha256": "5e6442956148020ef9fe754ec234fd917733ca146e8c704a7f08ea4fae04ff4e"
   },
   {
    "path": "tools/house_git.py",
@@ -1991,6 +1996,11 @@
    "path": "tools/test_hook_programs.py",
    "bytes": 2777,
    "sha256": "3bc6300c1d909f9bbbadec89c4e2aca3964c4a4d664b6a582ac9ca4944f311c4"
+  },
+  {
+   "path": "tools/test_hooks_off.py",
+   "bytes": 1967,
+   "sha256": "3c23e32f04788ca8c01774849cb78bfbb4faceeedc4acbd9fd9a6f320e55b32d"
   },
   {
    "path": "tools/test_house_git.py",
@@ -2149,8 +2159,8 @@
   },
   {
    "path": "tools/write_letter.py",
-   "bytes": 15637,
-   "sha256": "98222573923c7577ac13bb2d736e95e7f0c1558242fe5dd3e15a0504c438c71d"
+   "bytes": 16397,
+   "sha256": "a2aafe699ec50a96b8297175c1ffcaeb212511400935a00c10396b7819a3bb9e"
   },
   {
    "path": "void_drafts/BRIEF_FOR_BUILDERS.md",
