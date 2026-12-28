@@ -322,3 +322,5 @@ Older handovers, whole: `ledger/handoff_archive/HANDOFF_through_2026-12-23.md`.
 - **2026-12-28 09:48 PT:** Volley: all 47 open have a verdict at their current head (19 held/withdrawn). 899 has both reads and windows, board check asked. Keeper ringing.
 - **2026-12-28 09:52 PT:** Map re-run on afda51aff: dead reply check (known 12-24, unbuilt) sent to Aria; warrants.py circular import when imported first.
 - **2026-12-28 09:57 PT:** Sent 17 still-true hook breaks (split). Safety-stopped path-silent group left alone: his call since 12-24.
+- **2026-12-28 10:08 PT:** Asked him: may they mend the safety-stopped ones (incl. dead reply check) without the written walk. Retracted my letter to Aria.
+- **2026-12-28 10:11 PT:** His fix: walk stays, add context (lesson-keeping, findings not raw reasoning). Sent to Aether to build, Aria to wait for it.
