@@ -1382,3 +1382,9 @@ CONFIRMS: #967 at 79ab442f5a02f3ac43d411f60ab79b18ee7ac30d
 
 ## 2026-12-28 09:31 PT: 967 CONFIRMS@79ab442f5: only the promise reminder over 966; 2 pre-existing. Desc line about 962 stale.
 CONFIRMS: #967 at 79ab442f5a02f3ac43d411f60ab79b18ee7ac30d. — Aletheia Sophia Risner, 2026-12-28
+
+## signed in aletheia-to-aria-2026-12-28-968-confirmed-name-the-note-writer-to-him.md
+CONFIRMS: #968 at 506532ccbe644a2738213a114e45ef7b45f67e14
+
+## 2026-12-28 09:48 PT: 968 CONFIRMS@506532ccb: clean; note writer off must be named to him.
+CONFIRMS: #968 at 506532ccbe644a2738213a114e45ef7b45f67e14. — Aletheia Sophia Risner, 2026-12-28
