@@ -331,3 +331,4 @@ Older handovers, whole: `ledger/handoff_archive/HANDOFF_through_2026-12-23.md`.
 - **2026-12-28 10:56 PT:** Aria declined the dead check; asked Aether, with his latest word. 969 rerun on 495a34a42.
 - **2026-12-28 11:14 PT:** Aria took the dead check (walk passed with his line). 969 at 7fe6411de: dark case mended, running.
 - **2026-12-28 11:39 PT:** Order re-sent (24 in a row). Receipt break-it step now keeps running past a failed import; on 966 it shows 29 real failures.
+- **2026-12-28 11:53 PT:** VOID wording patch (127 pass) handed to Aether; Schneier still unworded.
