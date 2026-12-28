@@ -307,3 +307,6 @@ Older handovers, whole: `ledger/handoff_archive/HANDOFF_through_2026-12-23.md`.
 - **2026-12-28 02:22 PT:** 886/954 into Aria window stopped by build door; needs his yes to skip. Morning question.
 - **2026-12-28 02:23 PT:** 963-967 restored heads local only (push crashed); covered by the same morning question.
 - **2026-12-28 02:57 PT:** 968 also carries the two-stopper removal; not running it until restored.
+- **2026-12-28 04:23 PT:** Catch-up turned back; 933 and 899 window off the six list. Asked Aether for ready lines or none.
+- **2026-12-28 04:24 PT:** Six o'clock answer: NONE need only his yes; one question (Aria's door). Timer set for six.
+- **2026-12-28 05:00 PT:** Night diary written; morning answer unchanged: none need only his yes.
