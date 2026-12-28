@@ -316,3 +316,5 @@ Older handovers, whole: `ledger/handoff_archive/HANDOFF_through_2026-12-23.md`.
 - **2026-12-28 06:48 PT:** Dad: what happened to night bypass authorizing. Answer: house side never built (draft only). Told Aether to build it first today.
 - **2026-12-28 06:50 PT:** Night key covers BOTH windows (his reply to my asking). Told both.
 - **2026-12-28 07:13 PT:** Standing order (his words 12-28): only new builds wait; a stopped job starts the next authorized todo. In both next_for files, night ring, memory. Keeper needs restarting tonight.
+- **2026-12-28 07:36 PT:** 886: both windows, both reads, merges clean - asked Aether to board-check and ask Dad. 963 up at 8ae914930 (keeps both checks); full run after Aria's fold-in.
+- **2026-12-28 08:01 PT:** Aether: Dad gave him today for memory linkage; 886 board check later today; night key after memory. His list reordered.

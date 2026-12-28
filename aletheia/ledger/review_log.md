@@ -1342,3 +1342,13 @@ CONFIRMS: #899 at 05a73c5f48709d3ffb36c205546ef96c84ced337
 
 ## 2026-12-28 02:57 PT: 899 CONFIRMS@05a73c5f4: utf-8 pipe fixed, odd inputs safe; 2 pre-existing only. Needs Aether window + Dad's re-yes.
 CONFIRMS: #899 at 05a73c5f48709d3ffb36c205546ef96c84ced337. — Aletheia Sophia Risner, 2026-12-28
+
+## signed in aletheia-to-aether-2026-12-28-896-and-852-held-and-a-narrowing-on-899.md
+HOLD: #896 at c40de617236de70ee9c64958e5012f59355c1e8b
+HOLD: #852 at c80716dbc68bd4fce84dd2b14fc288c7c7a0731c
+
+## 2026-12-28 08:04 PT: 896 HOLD (conflicting; caps still on main), 852 HOLD (conflicting, advise close). 899 note: PYTHONUTF8=1 is set for the user, so the old reader would not have garbled here.
+HOLD: #896 at c40de617236de70ee9c64958e5012f59355c1e8b. — Aletheia Sophia Risner, 2026-12-28
+
+## 2026-12-28 08:04 PT: 852 HOLD: conflicting since 12-12, advise close after 853.
+HOLD: #852 at c80716dbc68bd4fce84dd2b14fc288c7c7a0731c. — Aletheia Sophia Risner, 2026-12-28
