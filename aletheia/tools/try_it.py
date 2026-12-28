@@ -14,11 +14,18 @@ MARK = "recorded by try_it | exit "
 
 
 def record(path, sha, command, timeout=900):
-    run = subprocess.run(command, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=timeout)
-    tail = "\n".join((run.stdout + run.stderr).strip().splitlines()[-12:])
+    command = list(command)
+    if pathlib.Path(command[0]).is_file():  # Windows will not start "dir/python.exe" from a relative forward-slash path
+        command[0] = str(pathlib.Path(command[0]).resolve())
+    try:
+        run = subprocess.run(command, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=timeout)
+        code, out = run.returncode, run.stdout + run.stderr
+    except (OSError, subprocess.TimeoutExpired) as exc:  # a trial that could not start is written down too
+        code, out = 127, f"could not run: {exc}"
+    tail = "\n".join(out.strip().splitlines()[-12:])
     with open(pathlib.Path(path), "a", encoding="utf-8", newline="\n") as f:
-        f.write(f"\n## trial on {sha[:9]}\n$ {subprocess.list2cmdline(command)}\n{MARK}{run.returncode}\n{tail}\n")
-    return run.returncode, tail
+        f.write(f"\n## trial on {sha[:9]}\n$ {subprocess.list2cmdline(command)}\n{MARK}{code}\n{tail}\n")
+    return code, tail
 
 
 if __name__ == "__main__":

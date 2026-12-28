@@ -17,3 +17,9 @@ def test_trials_add_up_in_one_file(tmp_path):
     for n in (1, 2):
         try_it.record(f, SHA, [sys.executable, "-c", f"print('case {n}')"])
     assert f.read_text(encoding="utf-8").count("recorded by try_it | exit 0") == 2
+
+
+def test_a_command_that_cannot_start_is_written_down(tmp_path):
+    f = tmp_path / "t.txt"
+    code, _ = try_it.record(f, SHA, ["no-such-program-here"])
+    assert code == 127 and "could not run" in f.read_text(encoding="utf-8")

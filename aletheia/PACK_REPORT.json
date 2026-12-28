@@ -1,6 +1,6 @@
 {
  "seat": "aletheia",
- "packed": "2026-12-28 12:34",
+ "packed": "2026-12-28 12:35",
  "kept": [
   {
    "path": "notes/00_INDEX.md",
@@ -2159,8 +2159,8 @@
   },
   {
    "path": "tools/test_try_it.py",
-   "bytes": 620,
-   "sha256": "e89b2d5fcfd2499f6683e6915fb30a6f0d6fb0bc4dae019c6e396180e6550a8e"
+   "bytes": 851,
+   "sha256": "ccd7e383d72645e524c048f4885d3f39a5740ab819459ad4b7a72b5a01503f41"
   },
   {
    "path": "tools/test_vault_save.py",
@@ -2209,8 +2209,8 @@
   },
   {
    "path": "tools/try_it.py",
-   "bytes": 1288,
-   "sha256": "2d4e0ef4508aa51900f9e1a79e6a788a17eea68208178b9f9dcf971c28738628"
+   "bytes": 1686,
+   "sha256": "6de44fc4fd3866058f9b8022b773b979a915d6900426d09897fc6a9412e800ee"
   },
   {
    "path": "tools/vault_save.py",
