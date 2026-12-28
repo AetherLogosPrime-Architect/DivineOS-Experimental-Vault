@@ -155,6 +155,15 @@ def unnamed_failures(summary: str, named: int) -> int:
     return max(0, total - named)
 
 
+def collection_only(rc, out):
+    """Did the run prove nothing but that an import is missing? With --continue-on-collection-errors a file that cannot
+    import no longer stops the rest; if any test then FAILED, something was asserted and that is evidence."""
+    if rc == 2:
+        return True
+    asserted = any(line.startswith("FAILED ") for line in out.splitlines()) or " failed" in (out.strip().splitlines() or [""])[-1]
+    return "error collecting" in out.lower() and not asserted
+
+
 def judge_controls(rc_pos, rc_neg, out_neg, code_changed):
     """Blockers from the two control runs. Pure, so it can be tested (it had no tests until 2026-12-19).
 
@@ -169,7 +178,7 @@ def judge_controls(rc_pos, rc_neg, out_neg, code_changed):
         b.append("test-only PR: no code was changed, so there was nothing to put back; the negative control does not "
                  "apply and these tests are judged by reading what they assert against existing code")
         return b
-    collect_err = rc_neg == 2 or "error collecting" in out_neg.lower()
+    collect_err = collection_only(rc_neg, out_neg)
     if rc_neg == 0:
         b.append("HOLLOW: tests still pass with the PR's code removed")
     elif rc_neg == 5:
@@ -260,9 +269,10 @@ def second_control(pr, n, ref, code, tests, pt):
     if rc_ != 0 or not (d / "tests").is_dir():
         return [f"- second control: could not make a checkout ({o_[:120]})"]
     put_back(d, f"origin/{pr['baseRefName']}", code, keep_new=True)
-    rc, out = run([str(VENV_PY), "-m", "pytest", "-q", "--tb=line", "-p", "no:cacheprovider", *tests], cwd=d)
+    rc, out = run([str(VENV_PY), "-m", "pytest", "-q", "--tb=line", "-p", "no:cacheprovider",
+                   "--continue-on-collection-errors", *tests], cwd=d)
     cleanup(d)
-    broke = rc == 2 or "error collecting" in out.lower()
+    broke = collection_only(rc, out)
     return ["### new files kept, changed files put back: pytest exit " + str(rc), "```", "\n".join(out.splitlines()[-6:]), "```",
             f"- SECOND CONTROL failed on an assertion: {rc == 1 and not broke}", ""]
 
@@ -397,13 +407,15 @@ def main(n):
             if sabotage:
                 base = f"origin/{pr['baseRefName']}"
                 put_back(d, base, code, keep_new=False)
-            rc, out = run([str(VENV_PY), "-m", "pytest", "-q", "--tb=line", "-p", "no:cacheprovider", "-rp", *tests], cwd=d)
+            # one file that cannot import must not silence the others: they still run and fail where they should
+            rc, out = run([str(VENV_PY), "-m", "pytest", "-q", "--tb=line", "-p", "no:cacheprovider", "-rp",
+                           "--continue-on-collection-errors", *tests], cwd=d)
             tail = "\n".join(out.splitlines()[-6:])
             results[sabotage] = (rc, out)
             L += [f"### {label}: pytest exit {rc}", "```", tail, "```", ""]
             cleanup(d)
         (rc_pos, _), (rc_neg, out_neg) = results[False], results[True]
-        collect_err = rc_neg == 2 or "error collecting" in out_neg.lower()
+        collect_err = collection_only(rc_neg, out_neg)
         if collect_err and code:
             L += second_control(pr, n, ref, code, tests, pt)
         verdict_blockers.extend(judge_controls(rc_pos, rc_neg, out_neg, bool(code)))

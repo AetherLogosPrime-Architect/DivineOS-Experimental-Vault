@@ -232,3 +232,10 @@ def test_the_second_control_keeps_new_files_and_puts_back_the_wiring():
             ("R", "a.py", "b.py")]
     assert receipt.put_back_plan(code, keep_new=False) == (["src/new.py", "b.py"], ["settings.json", "old.sh", "a.py"])
     assert receipt.put_back_plan(code, keep_new=True) == ([], ["settings.json", "old.sh", "a.py"])
+
+
+def test_one_unimportable_file_does_not_hide_the_failures_of_the_rest():
+    import receipt
+    assert receipt.collection_only(2, "ERROR collecting tests/test_x.py")
+    assert receipt.collection_only(1, "ERROR collecting tests/test_x.py\n1 error in 1s")
+    assert not receipt.collection_only(1, "ERROR collecting tests/test_x.py\nFAILED tests/test_y.py::t\n2 failed, 1 error in 1s")
