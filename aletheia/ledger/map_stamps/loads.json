@@ -517,7 +517,7 @@
 "core/landing_homework.py": "yes",
 "core/landing_status.py": "yes",
 "core/ledger.py": "yes",
-"core/ledger_compressor.py": "NO: TIMED OUT",
+"core/ledger_compressor.py": "yes",
 "core/ledger_verify.py": "yes",
 "core/lepos_channel_check.py": "yes",
 "core/lepos_channel_reflect.py": "yes",

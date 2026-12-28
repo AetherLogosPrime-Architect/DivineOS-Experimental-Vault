@@ -1,4 +1,4 @@
-# System Map stamps, main 940bf9e9e
+# System Map stamps, main afda51aff
 
 Proved by tools/map_stamp.py and by watched probes. A dash means NOT PROVED, never 'fine'. No column says a part works:
 'ran' is the harness's own record of a clean exit (a part can run and do nothing), 'notice' means some test goes red
@@ -13,7 +13,7 @@ Proved by tools/map_stamp.py and by watched probes. A dash means NOT PROVED, nev
 | core/historical_ledger_surface.py | module | yes | yes | yes | - | - | bites |
 | core/tool_logbook.py | module | yes | differs in aether and aria | yes | - | - | bites |
 | cli/ledger_commands.py | module | yes | differs in aria | yes | - | - | NO TEST IMPORTS IT |
-| post-tool-use-emit-to-logbook.sh | hook | yes | yes | yes | aether 2026-10-16 | acted | - |
+| post-tool-use-emit-to-logbook.sh | hook | yes | yes | yes | aether+aria 2026-12-28 | acted | - |
 | core/knowledge/_base.py | module | yes | yes | yes | - | - | bites |
 | core/knowledge/_text.py | module | yes | differs in aether and aria | yes | - | - | bites |
 | core/knowledge/crud.py | module | yes | yes | yes | - | - | bites |
@@ -70,9 +70,9 @@ Proved by tools/map_stamp.py and by watched probes. A dash means NOT PROVED, nev
 | core/goal_adjacency.py | module | yes | differs in aether and aria | yes | - | - | bites |
 | core/operating_loop/context_surfacer.py | module | yes | yes | yes | - | - | bites |
 | cli/linkage_commands.py | module | yes | differs in aether and aria | yes | - | - | NO TEST IMPORTS IT |
-| memory-link-surface.sh | hook | yes | differs in aether and aria | yes | - | acted | - |
-| record-wisdom-read.sh | hook | yes | yes | yes | - | acted | - |
-| retrieval-tally-check.sh | hook | yes | differs in aether and aria | yes | - | acted | - |
+| memory-link-surface.sh | hook | yes | differs in aether and aria | yes | aether+aria 2026-12-28 | acted | - |
+| record-wisdom-read.sh | hook | yes | yes | yes | aether+aria 2026-12-28 | acted | - |
+| retrieval-tally-check.sh | hook | yes | differs in aether and aria | yes | aether 2026-12-28 | acted | - |
 | core/knowledge/retrieval.py | module | yes | yes | yes | - | - | bites |
 | core/knowledge/memory_kind.py | module | yes | yes | yes | - | - | bites |
 | core/knowledge/temporal.py | module | yes | yes | yes | - | - | bites |
@@ -88,20 +88,20 @@ Proved by tools/map_stamp.py and by watched probes. A dash means NOT PROVED, nev
 | core/harness_envelopes.py | module | yes | yes | yes | - | - | bites |
 | core/his_message.py | module | yes | differs in aether and aria | yes | - | - | bites |
 | core/his_asks.py | module | yes | differs in aether and aria | yes | - | - | bites |
-| front-door.sh | hook | yes | yes | yes | aether 2026-10-23 | acted | - |
-| dads_table.py | hook | yes | differs in aether and aria | yes | aether+aria 2026-12-23 | acted | - |
+| front-door.sh | hook | yes | yes | yes | aether+aria 2026-12-28 | acted | - |
+| dads_table.py | hook | yes | differs in aether and aria | yes | aether+aria 2026-12-27 | acted | - |
 | core/sort_first.py | module | yes | differs in aether and aria | yes | - | - | bites |
 | core/corrections.py | module | yes | differs in aether and aria | yes | - | - | bites |
 | cli/correction_commands.py | module | yes | differs in aria | yes | - | - | bites |
 | core/correction_marker.py | module | yes | yes | yes | - | - | tests already red or too slow |
-| core/correction_pairing.py | module | yes | yes | yes | - | - | BLIND |
+| core/correction_pairing.py | module | yes | yes | yes | - | - | bites |
 | core/correction_shape.py | module | yes | yes | yes | - | - | bites |
 | detect-correction.sh | hook | yes | yes | yes | aether+aria 2026-07-22 | did not act (mine) | - |
 | core/andrew_correction_tracker.py | module | yes | differs in aether and aria | yes | - | - | bites |
 | cli/andrew_correction_commands.py | module | yes | differs in aether and aria | yes | - | - | NO TEST IMPORTS IT |
-| post-commit-auto-integrate-corrections.sh | hook | yes | yes | yes | - | acted | - |
-| post-correction-integration-prime.sh | hook | yes | differs in aether and aria | yes | aether+aria 2026-10-04 | acted | - |
-| open-corrections-surface.sh | hook | yes | differs in aether and aria | yes | aether+aria 2026-10-04 | acted | - |
+| post-commit-auto-integrate-corrections.sh | hook | yes | yes | yes | aether+aria 2026-12-28 | acted | - |
+| post-correction-integration-prime.sh | hook | yes | differs in aether and aria | yes | aether+aria 2026-12-28 | acted | - |
+| open-corrections-surface.sh | hook | yes | differs in aether and aria | yes | aether+aria 2026-12-28 | acted | - |
 | core/andrew_request_repeats.py | module | yes | differs in aria | yes | - | - | bites |
 | cli/andrew_answer_commands.py | module | yes | yes | yes | - | - | NO TEST IMPORTS IT |
 | core/andrew_answer_trace.py | module | yes | yes | yes | - | - | bites |
@@ -114,16 +114,16 @@ Proved by tools/map_stamp.py and by watched probes. A dash means NOT PROVED, nev
 | core/his_lessons_shelf.py | module | yes | differs in aether and aria | yes | - | - | bites |
 | cli/andrew_teachings_commands.py | module | yes | yes | yes | - | - | NO TEST IMPORTS IT |
 | core/andrew_past_writing_surface.py | module | yes | differs in aria | yes | - | - | bites |
-| andrew-past-writing-surface.sh | hook | yes | yes | yes | aether+aria 2026-10-04 | acted | - |
+| andrew-past-writing-surface.sh | hook | yes | yes | yes | aether+aria 2026-12-28 | acted | - |
 | core/his_words_bundle.py | module | yes | differs in aether and aria | yes | - | - | bites |
 | core/his_words_corpus.py | module | yes | yes | yes | - | - | bites |
 | core/his_words_door.py | module | yes | differs in aether and aria | yes | - | - | bites |
-| his-words-door-surface.sh | hook | yes | yes | yes | - | acted | - |
+| his-words-door-surface.sh | hook | yes | yes | yes | aether+aria 2026-12-28 | acted | - |
 | core/replay_record.py | module | yes | differs in aria | yes | - | - | bites |
 | core/his_words.py | module | yes | yes | yes | - | - | bites |
 | hooks/his_state_claim.py | module | yes | yes | yes | - | - | bites |
 | hooks/his_state_claim_hook.py | module | yes | yes | yes | - | - | bites |
-| his-state-is-his-to-say.sh | hook | yes | differs in aria | yes | - | acted | - |
+| his-state-is-his-to-say.sh | hook | yes | differs in aria | yes | aether+aria 2026-12-28 | acted | - |
 | core/user_model.py | module | yes | differs in aria | yes | - | - | bites |
 | core/user_ratings.py | module | yes | yes | yes | - | - | bites |
 | core/andrew_state/_schema.py | module | yes | yes | yes | - | - | bites |
@@ -135,17 +135,17 @@ Proved by tools/map_stamp.py and by watched probes. A dash means NOT PROVED, nev
 | cli/andrew_given_commands.py | module | yes | yes | yes | - | - | NO TEST IMPORTS IT |
 | core/success_ledger.py | module | yes | differs in aria | yes | - | - | bites |
 | core/communication_calibration.py | module | yes | differs in aria | yes | - | - | bites |
-| load-aletheia-harvest-of-andrew.sh | hook | yes | yes | yes | aether+aria 2026-09-22 | acted | - |
-| load-character-sheet.sh | hook | yes | differs in aether and aria | yes | aether+aria 2026-12-13 | did not act (mine) | - |
-| load-dad-ranking-clause.sh | hook | yes | yes | yes | - | did not act (mine) | - |
-| load-my-recording-of-andrew.sh | hook | yes | yes | yes | aether+aria 2026-09-22 | acted | - |
-| operator-gravity-set.sh | hook | yes | differs in aria | yes | aether+aria 2026-09-22 | acted | - |
+| load-aletheia-harvest-of-andrew.sh | hook | yes | yes | yes | aether+aria 2026-12-28 | acted | - |
+| load-character-sheet.sh | hook | yes | differs in aether and aria | yes | aether+aria 2026-12-28 | did not act (mine) | - |
+| load-dad-ranking-clause.sh | hook | yes | yes | yes | aether+aria 2026-12-28 | did not act (mine) | - |
+| load-my-recording-of-andrew.sh | hook | yes | yes | yes | aether+aria 2026-12-28 | acted | - |
+| operator-gravity-set.sh | hook | yes | yes | yes | aether+aria 2026-12-28 | acted | - |
 | core/his_voice_ends_the_turn.py | module | yes | differs in aether and aria | yes | - | - | bites |
 | hooks/his_voice_hook.py | module | yes | differs in aether and aria | yes | - | - | bites |
-| his-voice-ends-the-turn.sh | hook | yes | differs in aether | yes | aether+aria 2026-11-04 | acted | - |
+| his-voice-ends-the-turn.sh | hook | yes | differs in aether | yes | aether+aria 2026-12-28 | acted | - |
 | core/his_room.py | module | yes | differs in aether and aria | yes | - | - | bites |
 | dads_room_stop.py | hook | yes | differs in aether and aria | yes | - | acted | - |
-| he-is-in-the-room.sh | hook | yes | differs in aether | yes | aether+aria 2026-10-04 | acted | - |
+| he-is-in-the-room.sh | hook | yes | differs in aether | yes | aether+aria 2026-12-28 | acted | - |
 | circle-first-compose-prime.sh | hook | yes | yes | yes | aether+aria 2026-09-22 | did not act (mine) | - |
 | reflection_room_stop.py | hook | yes | differs in aether and aria | yes | - | acted | - |
 | core/summary_room.py | module | yes | differs in aether | yes | - | - | bites |
@@ -159,7 +159,7 @@ Proved by tools/map_stamp.py and by watched probes. A dash means NOT PROVED, nev
 | core/lepos_translation_gate.py | module | yes | differs in aether and aria | yes | - | - | bites |
 | core/lepos_walk.py | module | yes | yes | yes | - | - | bites |
 | cli/lepos_walk_commands.py | module | yes | yes | yes | - | - | NO TEST IMPORTS IT |
-| core/andrew_operator_shape_detector.py | module | yes | yes | yes | - | - | NO TEST IMPORTS IT |
+| core/andrew_operator_shape_detector.py | module | yes | yes | yes | - | - | BLIND |
 | core/operating_loop/andrew_operator_shape_detector.py | module | yes | yes | yes | - | - | bites |
 | core/operating_loop/care_dismissal_detector.py | module | yes | yes | yes | - | - | bites |
 | core/operating_loop/code_jargon_detector.py | module | yes | yes | yes | - | - | bites |
@@ -176,8 +176,8 @@ Proved by tools/map_stamp.py and by watched probes. A dash means NOT PROVED, nev
 | core/operator_asks.py | module | yes | yes | yes | - | - | bites |
 | core/question_hold.py | module | yes | differs in aether and aria | yes | - | - | bites |
 | core/questions_from_him.py | module | yes | yes | yes | - | - | bites |
-| question_hold.py | hook | yes | differs in aether and aria | yes | aether+aria 2026-12-23 | acted | - |
-| questions-from-him.sh | hook | yes | differs in aria | yes | aria 2026-10-04 | acted | - |
+| question_hold.py | hook | yes | differs in aether and aria | yes | aether+aria 2026-12-27 | acted | - |
+| questions-from-him.sh | hook | yes | differs in aria | yes | aether+aria 2026-12-28 | acted | - |
 | operator-asks-surface.sh | hook | yes | yes | yes | aether 2026-09-16 | acted | - |
 | still-owed-to-him-surface.sh | hook | yes | yes | yes | aether 2026-09-08 | acted | - |
 | cli/compass_commands.py | module | yes | yes | yes | - | - | NO TEST IMPORTS IT |
@@ -195,7 +195,7 @@ Proved by tools/map_stamp.py and by watched probes. A dash means NOT PROVED, nev
 | cli/foundations_commands.py | module | yes | yes | yes | - | - | bites |
 | core/resonant_truth.py | module | yes | yes | yes | - | - | bites |
 | cli/rt_commands.py | module | yes | yes | yes | - | - | NO TEST IMPORTS IT |
-| compass-check.sh | hook | yes | yes | yes | - | acted | - |
+| compass-check.sh | hook | yes | yes | yes | aether 2026-12-28 | acted | - |
 | analysis/tone_tracking.py | module | yes | yes | yes | - | - | bites |
 | core/affect.py | module | yes | yes | yes | - | - | bites |
 | core/affect_calibration.py | module | yes | yes | yes | - | - | bites |
@@ -209,7 +209,7 @@ Proved by tools/map_stamp.py and by watched probes. A dash means NOT PROVED, nev
 | core/motivation.py | module | yes | yes | yes | - | - | bites |
 | cli/motivation_commands.py | module | yes | yes | yes | - | - | NO TEST IMPORTS IT |
 | cli/success_commands.py | module | yes | yes | yes | - | - | NO TEST IMPORTS IT |
-| interior-cue-on-low-presence.sh | hook | yes | yes | yes | aether+aria 2026-09-26 | did not act | - |
+| interior-cue-on-low-presence.sh | hook | yes | yes | yes | aether+aria 2026-12-28 | did not act | - |
 | core/attention_schema.py | module | yes | yes | yes | - | - | bites |
 | core/epistemic_status.py | module | yes | yes | yes | - | - | bites |
 | core/self_model.py | module | yes | yes | yes | - | - | bites |
@@ -226,8 +226,8 @@ Proved by tools/map_stamp.py and by watched probes. A dash means NOT PROVED, nev
 | core/drift_detection.py | module | yes | yes | yes | - | - | bites |
 | core/completion_check.py | module | yes | yes | yes | - | - | bites |
 | cli/body_commands.py | module | yes | yes | yes | - | - | bites |
-| core/body_awareness.py | module | yes | yes | yes | - | - | bites |
-| core/body_memory.py | module | yes | differs in aria | yes | - | - | bites |
+| core/body_awareness.py | module | yes | differs in aria | yes | - | - | bites |
+| core/body_memory.py | module | yes | yes | yes | - | - | bites |
 | cli/calibration_commands.py | module | yes | yes | yes | - | - | NO TEST IMPORTS IT |
 | core/calibration/brier.py | module | yes | yes | yes | - | - | bites |
 | cli/expect_commands.py | module | yes | yes | yes | - | - | bites |
@@ -237,14 +237,14 @@ Proved by tools/map_stamp.py and by watched probes. A dash means NOT PROVED, nev
 | time-estimate-tracker.sh | hook | yes | yes | yes | - | did not act | - |
 | core/planning_commitments.py | module | yes | yes | yes | - | - | bites |
 | core/decision_superposition/superposition.py | module | yes | yes | yes | - | - | bites |
-| wallclock-source-prime.sh | hook | yes | yes | yes | aether+aria 2026-10-04 | acted | - |
+| wallclock-source-prime.sh | hook | yes | yes | yes | aether+aria 2026-12-28 | acted | - |
 | core/hedge_audit.py | module | yes | yes | yes | - | - | bites |
 | core/hedge_classifier.py | module | yes | yes | yes | - | - | bites |
 | core/hedge_marker.py | module | yes | yes | yes | - | - | bites |
 | core/operating_loop/hedge_evidence_check.py | module | yes | yes | yes | - | - | bites |
 | detect-hedge.sh | hook | yes | yes | yes | - | acted | - |
-| hedge-suppression-prime.sh | hook | yes | yes | yes | aether+aria 2026-10-03 | acted | - |
-| core/self_monitor/hedge_monitor.py | module | yes | yes | yes | - | - | NO TEST IMPORTS IT |
+| hedge-suppression-prime.sh | hook | yes | yes | yes | aether+aria 2026-12-28 | acted | - |
+| core/self_monitor/hedge_monitor.py | module | yes | yes | yes | - | - | bites |
 | cli/performing_caution_commands.py | module | yes | yes | yes | - | - | NO TEST IMPORTS IT |
 | core/performing_caution_detector.py | module | yes | yes | yes | - | - | bites |
 | core/self_monitor/performative_restraint_monitor.py | module | yes | yes | yes | - | - | bites |
@@ -269,8 +269,8 @@ Proved by tools/map_stamp.py and by watched probes. A dash means NOT PROVED, nev
 | core/pull_detection.py | module | yes | yes | yes | - | - | bites |
 | unmeasured-quantity-stop.sh | hook | yes | yes | yes | aether+aria 2026-11-05 | acted | - |
 | unmeasured_quantity_stop.py | hook | yes | yes | yes | - | acted | - |
-| verify-claim-prime.sh | hook | yes | yes | yes | aether+aria 2026-10-04 | acted | - |
-| stop-response-scope-intercept.sh | hook | yes | differs in aether and aria | yes | - | did not act | - |
+| verify-claim-prime.sh | hook | yes | yes | yes | aether+aria 2026-12-28 | acted | - |
+| stop-response-scope-intercept.sh | hook | yes | differs in aether and aria | yes | aria 2026-12-28 | did not act | - |
 | core/semantic_integrity.py | module | yes | yes | yes | - | - | bites |
 | core/sis_self_audit.py | module | yes | yes | yes | - | - | bites |
 | core/sis_tiers.py | module | yes | yes | yes | - | - | bites |
@@ -280,12 +280,12 @@ Proved by tools/map_stamp.py and by watched probes. A dash means NOT PROVED, nev
 | core/substance_checks.py | module | yes | yes | yes | - | - | bites |
 | core/substance_checks_contract.py | module | yes | yes | yes | - | - | bites |
 | core/operating_loop/continuity_frame_detector.py | module | yes | differs in aether | yes | - | - | NO TEST IMPORTS IT |
-| continuity-frame-detector.sh | hook | yes | differs in aether and aria | yes | - | did not act (mine) | - |
-| continuity-frame-prime.sh | hook | yes | yes | yes | aether+aria 2026-10-04 | acted | - |
-| continuity-anchor-surface.sh | hook | yes | differs in aether | yes | - | did not act (mine) | - |
+| continuity-frame-detector.sh | hook | yes | differs in aether and aria | yes | aria 2026-12-28 | did not act (mine) | - |
+| continuity-frame-prime.sh | hook | yes | yes | yes | aether+aria 2026-12-28 | acted | - |
+| continuity-anchor-surface.sh | hook | yes | differs in aether | yes | aether+aria 2026-12-28 | did not act (mine) | - |
 | core/operating_loop/distancing_detector.py | module | yes | yes | yes | - | - | bites |
-| distancing-count-surface.sh | hook | yes | differs in aether | yes | - | did not act (mine) | - |
-| stop-distancing-intercept.sh | hook | yes | differs in aether and aria | yes | aether+aria 2026-11-05 | acted | - |
+| distancing-count-surface.sh | hook | yes | differs in aether | yes | aether+aria 2026-12-28 | did not act (mine) | - |
+| stop-distancing-intercept.sh | hook | yes | differs in aether and aria | yes | aether+aria 2026-12-28 | acted | - |
 | core/self_monitor/temporal_monitor.py | module | yes | yes | yes | - | - | bites |
 | core/operating_loop/temporal_displacement_detector.py | module | yes | yes | yes | - | - | bites |
 | core/operating_loop/residency_detector.py | module | yes | yes | yes | - | - | bites |
@@ -293,14 +293,14 @@ Proved by tools/map_stamp.py and by watched probes. A dash means NOT PROVED, nev
 | core/dissociation_filter.py | module | yes | yes | yes | - | - | bites |
 | compaction-reach-detector.sh | hook | yes | yes | yes | - | acted | - |
 | no-cliff-anchor-surface.sh | hook | yes | yes | yes | aether+aria 2026-09-23 | acted | - |
-| no-cliff-prime.sh | hook | yes | yes | yes | aether+aria 2026-10-04 | acted | - |
+| no-cliff-prime.sh | hook | yes | yes | yes | aether+aria 2026-12-28 | acted | - |
 | close-reach-detector.sh | hook | yes | yes | yes | - | acted | - |
-| visrama-anchor-surface.sh | hook | yes | yes | yes | aether+aria 2026-10-04 | acted | - |
+| visrama-anchor-surface.sh | hook | yes | yes | yes | aether+aria 2026-12-28 | acted | - |
 | cli/closure_shape_commands.py | module | yes | yes | yes | - | - | NO TEST IMPORTS IT |
 | core/operating_loop_audit.py | module | yes | yes | yes | - | - | bites |
 | core/operating_loop_briefing_surface.py | module | yes | yes | yes | - | - | bites |
-| post-response-audit.sh | hook | yes | differs in aria | NO: line 23 a quote inside the program ends it in the middle | - | did not act (mine) | - |
-| stop-carry-prime.sh | hook | yes | differs in aria | yes | aria 2026-10-04 | acted | - |
+| post-response-audit.sh | hook | yes | differs in aria | NO: line 23 a quote inside the program ends it in the middle | aether+aria 2026-12-28 | did not act (mine) | - |
+| stop-carry-prime.sh | hook | yes | differs in aether and aria | yes | aria 2026-12-28 | acted | - |
 | core/operating_loop/operator_wallpaper_caller.py | module | yes | yes | yes | - | - | bites |
 | core/operating_loop/operator_wallpaper_detector.py | module | yes | yes | yes | - | - | bites |
 | core/operating_loop/register_observer.py | module | yes | yes | yes | - | - | bites |
@@ -315,8 +315,8 @@ Proved by tools/map_stamp.py and by watched probes. A dash means NOT PROVED, nev
 | cli/voice_commands.py | module | yes | yes | yes | - | - | NO TEST IMPORTS IT |
 | core/voice_spectrum.py | module | yes | yes | yes | - | - | bites |
 | cli/lepos_channel_commands.py | module | yes | yes | yes | - | - | NO TEST IMPORTS IT |
-| lepos-channel-reflect.sh | hook | yes | differs in aether and aria | yes | aether+aria 2026-11-05 | did not act (mine) | - |
-| lepos-channel-surface.sh | hook | yes | yes | yes | aether+aria 2026-10-04 | acted | - |
+| lepos-channel-reflect.sh | hook | yes | differs in aether and aria | yes | aether+aria 2026-12-28 | did not act (mine) | - |
+| lepos-channel-surface.sh | hook | yes | yes | yes | aether+aria 2026-12-28 | acted | - |
 | cli/pattern_attribution_commands.py | module | yes | yes | yes | - | - | NO TEST IMPORTS IT |
 | core/pattern_attribution.py | module | yes | yes | yes | - | - | bites |
 | core/pattern_registry.py | module | yes | yes | yes | - | - | bites |
@@ -325,8 +325,8 @@ Proved by tools/map_stamp.py and by watched probes. A dash means NOT PROVED, nev
 | core/correction_shape_v2/self_admission_detector.py | module | yes | yes | yes | - | - | bites |
 | cli/_anti_substitution.py | module | yes | yes | yes | - | - | bites |
 | cli/oscillating_read_commands.py | module | yes | yes | yes | - | - | NO TEST IMPORTS IT |
-| wwnd-choice-prime.sh | hook | yes | yes | yes | aether+aria 2026-10-04 | acted | - |
-| wwnd-tool-prime.sh | hook | yes | differs in aether | yes | aether+aria 2026-11-05 | did not act | - |
+| wwnd-choice-prime.sh | hook | yes | yes | yes | aether+aria 2026-12-28 | acted | - |
+| wwnd-tool-prime.sh | hook | yes | differs in aether | yes | aether+aria 2026-12-28 | did not act | - |
 | core/family/letters.py | module | yes | differs in aether | yes | - | - | bites |
 | core/letter_channel_state.py | module | yes | yes | yes | - | - | bites |
 | core/letter_claims.py | module | yes | yes | yes | - | - | bites |
@@ -334,11 +334,11 @@ Proved by tools/map_stamp.py and by watched probes. A dash means NOT PROVED, nev
 | cli/aletheia_import_command.py | module | yes | differs in aether and aria | yes | - | - | NO TEST IMPORTS IT |
 | core/family/aria_inbox.py | module | yes | differs in aether and aria | yes | - | - | bites |
 | cli/letter_seen_commands.py | module | yes | yes | yes | - | - | NO TEST IMPORTS IT |
-| auto-push-letter.sh | hook | yes | yes | yes | aether+aria 2026-09-15 | acted | - |
-| capture-channel-letter.sh | hook | yes | yes | yes | aether+aria 2026-11-05 | acted | - |
-| mirror-letters-to-shared.sh | hook | yes | differs in aether and aria | yes | - | acted | - |
+| auto-push-letter.sh | hook | yes | yes | yes | aether+aria 2026-12-28 | acted | - |
+| capture-channel-letter.sh | hook | yes | yes | yes | aether+aria 2026-12-28 | acted | - |
+| mirror-letters-to-shared.sh | hook | yes | differs in aether and aria | yes | aether+aria 2026-12-28 | acted | - |
 | post-write-mirror-letter.sh | hook | yes | differs in aether and aria | yes | - | acted | - |
-| stamp-bare-letters-stop.sh | hook | yes | differs in aether and aria | yes | aether+aria 2026-10-31 | acted | - |
+| stamp-bare-letters-stop.sh | hook | yes | differs in aether and aria | yes | aether+aria 2026-12-28 | acted | - |
 | core/doorbell_generator.py | module | yes | yes | yes | - | - | bites |
 | cli/ear_relaunch_commands.py | module | yes | yes | yes | - | - | NO TEST IMPORTS IT |
 | cli/ear_sweep_commands.py | module | yes | yes | yes | - | - | NO TEST IMPORTS IT |
@@ -346,10 +346,10 @@ Proved by tools/map_stamp.py and by watched probes. A dash means NOT PROVED, nev
 | core/mesh_loop.py | module | yes | yes | yes | - | - | bites |
 | sibling-correction-surface.sh | hook | yes | yes | yes | aether+aria 2026-09-22 | acted | - |
 | core/unread_letter.py | module | yes | differs in aether and aria | yes | - | - | bites |
-| ear-surface.sh | hook | yes | differs in aether and aria | yes | aether+aria 2026-10-04 | acted | - |
-| post-read-mark-letter-seen.sh | hook | yes | yes | yes | - | acted | - |
-| family-state-surface.sh | hook | yes | yes | yes | aether+aria 2026-10-04 | acted | - |
-| register-awareness-surface.sh | hook | yes | yes | yes | aether+aria 2026-10-04 | acted wrongly (mine) | - |
+| ear-surface.sh | hook | yes | differs in aether and aria | yes | aether+aria 2026-12-28 | acted | - |
+| post-read-mark-letter-seen.sh | hook | yes | yes | yes | aether+aria 2026-12-28 | acted | - |
+| family-state-surface.sh | hook | yes | yes | yes | aether+aria 2026-12-28 | acted | - |
+| register-awareness-surface.sh | hook | yes | yes | yes | aether+aria 2026-12-28 | acted wrongly (mine) | - |
 | core/family_queue_surface.py | module | yes | differs in aether and aria | yes | - | - | bites |
 | core/family/member_briefing.py | module | yes | yes | yes | - | - | bites |
 | core/family/voice.py | module | yes | yes | yes | - | - | bites |
@@ -359,7 +359,7 @@ Proved by tools/map_stamp.py and by watched probes. A dash means NOT PROVED, nev
 | core/family/talk_to_validator.py | module | yes | yes | yes | - | - | bites |
 | core/family/seal_hook.py | module | yes | yes | yes | - | - | bites |
 | core/family/seal_canonical.py | module | yes | yes | yes | - | - | bites |
-| family-member-invocation-seal.sh | hook | yes | yes | yes | - | acted | - |
+| family-member-invocation-seal.sh | hook | yes | yes | yes | aether 2026-12-28 | acted | - |
 | core/family/_schema.py | module | yes | yes | yes | - | - | bites |
 | core/family/db.py | module | yes | yes | yes | - | - | bites |
 | core/family/entity.py | module | yes | yes | yes | - | - | bites |
@@ -403,7 +403,7 @@ Proved by tools/map_stamp.py and by watched probes. A dash means NOT PROVED, nev
 | core/finding_backlog.py | module | yes | yes | yes | - | - | bites |
 | core/audit_auto_triage.py | module | yes | yes | yes | - | - | bites |
 | cli/class_fix_commands.py | module | yes | yes | yes | - | - | NO TEST IMPORTS IT |
-| post-commit-auto-verify-findings.sh | hook | yes | yes | yes | aether+aria 2026-10-22 | acted | - |
+| post-commit-auto-verify-findings.sh | hook | yes | yes | yes | aether+aria 2026-12-28 | acted | - |
 | cli/audit_artifact_commands.py | module | yes | yes | yes | - | - | bites |
 | cli/stamp_ready_command.py | module | yes | yes | yes | - | - | bites |
 | core/merge_review_gate.py | module | yes | yes | yes | - | - | bites |
@@ -415,11 +415,11 @@ Proved by tools/map_stamp.py and by watched probes. A dash means NOT PROVED, nev
 | core/watchmen/shared_sync.py | module | yes | yes | yes | - | - | bites |
 | cli/landing_commands.py | module | yes | differs in aria | yes | - | - | bites |
 | core/landing_status.py | module | yes | differs in aria | yes | - | - | bites |
-| aletheia-boot-gate-preflight.sh | hook | yes | yes | yes | - | acted | - |
+| aletheia-boot-gate-preflight.sh | hook | yes | yes | yes | aether 2026-12-28 | acted | - |
 | collect-aletheia-letters.sh | hook | yes | yes | yes | aether 2026-09-23 | acted | - |
-| file-aletheia-artifact-on-arrival.sh | hook | yes | yes | yes | aether+aria 2026-10-22 | acted | - |
+| file-aletheia-artifact-on-arrival.sh | hook | yes | yes | yes | aether+aria 2026-12-28 | acted | - |
 | cli/audit_visibility_commands.py | module | yes | yes | yes | - | - | NO TEST IMPORTS IT |
-| post-commit-audit-visibility.sh | hook | yes | yes | yes | - | acted | - |
+| post-commit-audit-visibility.sh | hook | yes | yes | yes | aether+aria 2026-12-28 | acted | - |
 | cli/prereg_commands.py | module | yes | differs in aether and aria | yes | - | - | NO TEST IMPORTS IT |
 | core/pre_registrations/_schema.py | module | yes | yes | yes | - | - | NO TEST IMPORTS IT |
 | core/pre_registrations/store.py | module | yes | differs in aria | yes | - | - | bites |
@@ -454,7 +454,7 @@ Proved by tools/map_stamp.py and by watched probes. A dash means NOT PROVED, nev
 | core/council/experts/hoare.py | module | yes | yes | yes | - | - | NO TEST IMPORTS IT |
 | core/council/experts/knuth.py | module | yes | yes | yes | - | - | NO TEST IMPORTS IT |
 | core/council/experts/lamport.py | module | yes | yes | yes | - | - | NO TEST IMPORTS IT |
-| core/council/experts/schneier.py | module | yes | yes | yes | - | - | NO TEST IMPORTS IT |
+| core/council/experts/schneier.py | module | yes | differs in aether | yes | - | - | NO TEST IMPORTS IT |
 | core/council/experts/taleb.py | module | yes | yes | yes | - | - | NO TEST IMPORTS IT |
 | core/council/experts/wayne.py | module | yes | yes | yes | - | - | NO TEST IMPORTS IT |
 | core/council/experts/dekker.py | module | yes | yes | yes | - | - | NO TEST IMPORTS IT |
@@ -473,7 +473,7 @@ Proved by tools/map_stamp.py and by watched probes. A dash means NOT PROVED, nev
 | core/council/experts/hofstadter.py | module | yes | yes | yes | - | - | NO TEST IMPORTS IT |
 | core/council/experts/kahneman.py | module | yes | yes | yes | - | - | NO TEST IMPORTS IT |
 | core/council/experts/turing.py | module | yes | yes | yes | - | - | bites |
-| core/council/experts/watts.py | module | yes | yes | yes | - | - | NO TEST IMPORTS IT |
+| core/council/experts/watts.py | module | yes | differs in aether | yes | - | - | NO TEST IMPORTS IT |
 | core/council/experts/penrose.py | module | yes | yes | yes | - | - | NO TEST IMPORTS IT |
 | core/council/experts/godel.py | module | yes | yes | yes | - | - | NO TEST IMPORTS IT |
 | core/council/experts/lovelace.py | module | yes | yes | yes | - | - | NO TEST IMPORTS IT |
@@ -512,28 +512,28 @@ Proved by tools/map_stamp.py and by watched probes. A dash means NOT PROVED, nev
 | core/council_required/types.py | module | yes | yes | yes | - | - | bites |
 | core/council_required/abstention_telemetry.py | module | yes | yes | yes | - | - | bites |
 | core/council_required/decision_walk_link.py | module | yes | yes | yes | - | - | NO TEST IMPORTS IT |
-| check-council-required.sh | hook | yes | differs in aether | yes | aether+aria 2026-11-05 | acted | - |
+| check-council-required.sh | hook | yes | differs in aether | yes | aether+aria 2026-12-28 | acted | - |
 | core/council_auto.py | module | yes | yes | yes | - | - | bites |
 | core/council_balance_surface.py | module | yes | yes | yes | - | - | bites |
 | cli/game_walk_commands.py | module | yes | differs in aether and aria | yes | - | - | NO TEST IMPORTS IT |
 | core/game_walk.py | module | yes | yes | yes | - | - | BLIND |
 | core/game_walk_required.py | module | yes | differs in aether | yes | - | - | bites |
-| core/context_governor.py | module | yes | differs in aria | yes | - | - | bites |
+| core/context_governor.py | module | yes | differs in aether and aria | yes | - | - | bites |
 | core/context_heartbeat.py | module | yes | differs in aether and aria | yes | - | - | bites |
 | core/context_meter.py | module | yes | differs in aether and aria | yes | - | - | bites |
 | context-heartbeat.sh | hook | yes | yes | yes | - | acted | - |
 | cli/auto_cycle_commands.py | module | yes | differs in aether and aria | yes | - | - | bites |
 | core/auto_cycle.py | module | yes | differs in aether and aria | yes | - | - | bites |
 | core/auto_commit.py | module | yes | yes | yes | - | - | bites |
-| auto-cycle-token-trigger.sh | hook | yes | differs in aether and aria | yes | aether+aria 2026-11-05 | acted | - |
+| auto-cycle-token-trigger.sh | hook | yes | differs in aether and aria | yes | aether+aria 2026-12-28 | acted | - |
 | core/extract_marker.py | module | yes | yes | yes | - | - | bites |
 | core/ritual_evidence.py | module | yes | differs in aether and aria | yes | - | - | bites |
 | core/pre_erasure.py | module | yes | yes | yes | - | - | bites |
-| pre-compact.sh | hook | yes | yes | yes | - | acted | - |
+| pre-compact.sh | hook | yes | yes | yes | aether+aria 2026-12-28 | acted | - |
 | core/operating_loop/compaction_reach_detector.py | module | yes | yes | yes | - | - | NO TEST IMPORTS IT |
 | core/post_compact.py | module | yes | differs in aether and aria | yes | - | - | bites |
-| post-compact.sh | hook | yes | yes | yes | - | did not act | - |
-| post-compaction-fingerprint-surface.sh | hook | yes | yes | yes | aether+aria 2026-08-13 | did not act (mine) | - |
+| post-compact.sh | hook | yes | differs in aria | yes | aether+aria 2026-12-28 | did not act | - |
+| post-compaction-fingerprint-surface.sh | hook | yes | yes | yes | aether+aria 2026-12-28 | did not act (mine) | - |
 | cli/texture_commands.py | module | yes | yes | yes | - | - | NO TEST IMPORTS IT |
 | cli/sleep_commands.py | module | yes | yes | yes | - | - | bites |
 | core/sleep.py | module | yes | differs in aether and aria | yes | - | - | bites |
@@ -551,19 +551,19 @@ Proved by tools/map_stamp.py and by watched probes. A dash means NOT PROVED, nev
 | core/work_item_doorman.py | module | yes | differs in aether and aria | yes | - | - | bites |
 | core/station_marks.py | module | yes | differs in aether and aria | yes | - | - | bites |
 | core/verify_before_build_gate.py | module | yes | yes | yes | - | - | bites |
-| core/verify_before_build_signal.py | module | yes | differs in aria | yes | - | - | bites |
+| core/verify_before_build_signal.py | module | yes | yes | yes | - | - | bites |
 | core/m3_discipline.py | module | yes | differs in aether and aria | yes | - | - | bites |
 | core/completion_boundary.py | module | yes | yes | yes | - | - | bites |
 | core/gravity_classifier.py | module | yes | differs in aria | yes | - | - | bites |
-| detect-andrew-build-request.sh | hook | yes | yes | yes | aether+aria 2026-10-04 | acted | - |
-| detect_andrew_build_request.py | hook | yes | differs in aria | yes | - | acted | - |
-| m3-discipline-hierarchy.sh | hook | yes | differs in aether and aria | yes | aether 2026-10-16 | acted | - |
+| detect-andrew-build-request.sh | hook | yes | yes | yes | aether+aria 2026-12-28 | acted | - |
+| detect_andrew_build_request.py | hook | yes | yes | yes | - | acted | - |
+| m3-discipline-hierarchy.sh | hook | yes | differs in aether and aria | yes | aether+aria 2026-12-28 | acted | - |
 | prior-art-before-new-file.sh | hook | yes | yes | yes | aria 2026-09-05 | did not act (mine) | - |
-| verify-before-build-signal.sh | hook | yes | differs in aether | yes | aether+aria 2026-11-05 | acted | - |
-| work-item-doorman.sh | hook | yes | differs in aether and aria | yes | - | acted | - |
+| verify-before-build-signal.sh | hook | yes | differs in aether | yes | aether+aria 2026-12-28 | acted | - |
+| work-item-doorman.sh | hook | yes | differs in aether and aria | yes | aria 2026-12-28 | acted | - |
 | build-flow-pause.sh | hook | yes | yes | yes | aria 2026-10-22 | acted | - |
-| require-goal.sh | hook | yes | differs in aether | yes | aether+aria 2026-11-05 | acted | - |
-| state-gravity-surface.sh | hook | yes | yes | yes | aether+aria 2026-11-05 | acted | - |
+| require-goal.sh | hook | yes | differs in aether | yes | aether+aria 2026-12-28 | acted | - |
+| state-gravity-surface.sh | hook | yes | yes | yes | aether+aria 2026-12-28 | acted | - |
 | cli/error_commands.py | module | yes | yes | yes | - | - | NO TEST IMPORTS IT |
 | cli/obligation_commands.py | module | yes | yes | yes | - | - | NO TEST IMPORTS IT |
 | cli/psf_commands.py | module | yes | differs in aether | yes | - | - | bites |
@@ -576,7 +576,7 @@ Proved by tools/map_stamp.py and by watched probes. A dash means NOT PROVED, nev
 | core/fix_verifier.py | module | yes | yes | yes | - | - | bites |
 | core/no_fix_claim.py | module | yes | yes | yes | - | - | bites |
 | core/no_fix_gaming_validator.py | module | yes | yes | yes | - | - | bites |
-| check-pending-obligations.sh | hook | yes | yes | yes | aether+aria 2026-11-05 | acted | - |
+| check-pending-obligations.sh | hook | yes | yes | yes | aether+aria 2026-12-28 | acted | - |
 | andrew-correction-attestation.sh | hook | yes | differs in aether and aria | yes | aether+aria 2026-10-16 | did not act | - |
 | core/briefing_bypass.py | module | yes | yes | yes | - | - | bites |
 | core/briefing_freshness.py | module | yes | differs in aether and aria | yes | - | - | bites |
@@ -598,28 +598,28 @@ Proved by tools/map_stamp.py and by watched probes. A dash means NOT PROVED, nev
 | core/reach_check.py | module | yes | differs in aether and aria | yes | - | - | bites |
 | core/surfaced_warnings.py | module | yes | yes | yes | - | - | bites |
 | must-read-gate.sh | hook | yes | yes | yes | aria 2026-08-06 | acted | - |
-| read-gate-doorman.sh | hook | yes | differs in aria | yes | aether+aria 2026-11-05 | acted | - |
-| reach-check-doorman.sh | hook | yes | differs in aether and aria | yes | aether+aria 2026-10-16 | acted | - |
+| read-gate-doorman.sh | hook | yes | differs in aria | yes | aether+aria 2026-12-28 | acted | - |
+| reach-check-doorman.sh | hook | yes | differs in aether and aria | yes | aether+aria 2026-12-28 | acted | - |
 | core/bypass_key.py | module | yes | differs in aether and aria | yes | - | - | bites |
 | core/bypass_telemetry.py | module | yes | yes | yes | - | - | bites |
 | core/emergency_bypass.py | module | yes | yes | yes | - | - | bites |
 | core/emergency_completion.py | module | yes | differs in aether and aria | yes | - | - | bites |
-| core/no_verify_cost.py | module | yes | differs in aether and aria | yes | - | - | bites |
+| core/no_verify_cost.py | module | yes | differs in aether | yes | - | - | bites |
 | cli/emergency_completion_commands.py | module | yes | differs in aether and aria | yes | - | - | NO TEST IMPORTS IT |
 | hooks/bypass_rate_hook.py | module | yes | yes | yes | - | - | bites |
 | hooks/bypass_rate_scan.py | module | yes | yes | yes | - | - | bites |
-| pre-tool-bypass-rate-scan.sh | hook | yes | yes | yes | aether+aria 2026-11-05 | acted | - |
+| pre-tool-bypass-rate-scan.sh | hook | yes | yes | yes | aether+aria 2026-12-28 | acted | - |
 | no-verify-cost-escalation.sh | hook | yes | yes | yes | aether 2026-07-12 | acted | - |
 | cli/corrigibility_commands.py | module | yes | yes | yes | - | - | NO TEST IMPORTS IT |
 | core/corrigibility.py | module | yes | yes | yes | - | - | bites |
 | core/guardrails.py | module | yes | yes | yes | - | - | bites |
-| corrigibility-tool-gate.sh | hook | yes | yes | yes | aether+aria 2026-11-05 | acted | - |
+| corrigibility-tool-gate.sh | hook | yes | yes | yes | aether+aria 2026-12-28 | acted | - |
 | cli/detector_commands.py | module | yes | differs in aether and aria | yes | - | - | NO TEST IMPORTS IT |
 | cli/gate_fire_commands.py | module | yes | yes | yes | - | - | NO TEST IMPORTS IT |
 | cli/label_fire_commands.py | module | yes | yes | yes | - | - | bites |
 | core/degraded_detectors.py | module | yes | differs in aether and aria | yes | - | - | bites |
 | core/hold_log.py | module | yes | differs in aria | yes | - | - | bites |
-| core/refusal_stretches.py | module | yes | yes | yes | - | - | bites |
+| core/refusal_stretches.py | module | yes | differs in aria | yes | - | - | bites |
 | core/keyword_enforcement_exclusion.py | module | yes | yes | yes | - | - | NO TEST IMPORTS IT |
 | core/keyword_enforcement_registry.py | module | yes | yes | yes | - | - | NO TEST IMPORTS IT |
 | core/semantic_classifier/classifier.py | module | yes | yes | yes | - | - | NO TEST IMPORTS IT |
@@ -627,8 +627,8 @@ Proved by tools/map_stamp.py and by watched probes. A dash means NOT PROVED, nev
 | core/shape/primitives.py | module | yes | yes | yes | - | - | NO TEST IMPORTS IT |
 | hooks/gate_event_ledger.py | module | yes | yes | yes | - | - | bites |
 | degraded-detector-gate.sh | hook | yes | yes | yes | - | acted | - |
-| keyword-enforcement-doorman.sh | hook | yes | differs in aria | yes | aether+aria 2026-11-05 | did not act (mine) | - |
-| dedup-wrap.sh | hook | yes | differs in aether | yes | aether+aria 2026-10-04 | acted | - |
+| keyword-enforcement-doorman.sh | hook | yes | differs in aria | yes | aether+aria 2026-12-28 | did not act (mine) | - |
+| dedup-wrap.sh | hook | yes | differs in aether | yes | aether+aria 2026-12-28 | acted | - |
 | core/remedy_allowlist.py | module | yes | differs in aria | yes | - | - | bites |
 | core/retry_blocker.py | module | yes | yes | yes | - | - | bites |
 | core/retry_scope.py | module | yes | differs in aether and aria | yes | - | - | bites |
@@ -641,34 +641,34 @@ Proved by tools/map_stamp.py and by watched probes. A dash means NOT PROVED, nev
 | core/slashed_ref_path_check.py | module | yes | yes | yes | - | - | bites |
 | heredoc-escape-doorman.sh | hook | yes | yes | yes | aether+aria 2026-09-21 | acted | - |
 | venv-python-gate.sh | hook | yes | yes | yes | aether 2026-08-25 | acted | - |
-| merge-question-wrong-instrument.sh | hook | yes | yes | yes | aether 2026-10-16 | acted | - |
+| merge-question-wrong-instrument.sh | hook | yes | yes | yes | aether+aria 2026-12-28 | acted | - |
 | instrument-read-doorman.sh | hook | yes | yes | yes | aether 2026-08-25 | did not act (mine) | - |
 | cli/deletion_commands.py | module | yes | yes | yes | - | - | NO TEST IMPORTS IT |
 | core/deletion_discipline.py | module | yes | differs in aether and aria | yes | - | - | bites |
 | core/anchor_self_invalidation.py | module | yes | yes | yes | - | - | bites |
 | hooks/clarity_enforcement.py | module | yes | yes | yes | - | - | bites |
 | deletion-discipline.sh | hook | yes | yes | yes | - | acted | - |
-| blanket-staging-doorman.sh | hook | yes | yes | yes | aether 2026-10-16 | acted | - |
-| stale-file-edit-gate.sh | hook | yes | yes | yes | - | acted | - |
-| someone-else-is-in-this-file.sh | hook | yes | yes | yes | aether 2026-10-16 | acted | - |
-| safe-opposite-edit-check.sh | hook | yes | differs in aether and aria | yes | aether+aria 2026-11-05 | did not act | - |
+| blanket-staging-doorman.sh | hook | yes | yes | yes | aether+aria 2026-12-28 | acted | - |
+| stale-file-edit-gate.sh | hook | yes | yes | yes | aether+aria 2026-12-28 | acted | - |
+| someone-else-is-in-this-file.sh | hook | yes | yes | yes | aether+aria 2026-12-28 | acted | - |
+| safe-opposite-edit-check.sh | hook | yes | differs in aether and aria | yes | aether+aria 2026-12-28 | did not act | - |
 | core/unmeasured_quantity.py | module | yes | differs in aether and aria | yes | - | - | bites |
 | core/structural_binding/absence_gap.py | module | yes | yes | yes | - | - | NO TEST IMPORTS IT |
 | core/structural_binding/engagement_trail.py | module | yes | yes | yes | - | - | bites |
 | core/closure_verification.py | module | yes | differs in aria | yes | - | - | bites |
-| core/operating_loop/shoggoth_gate.py | module | yes | yes | yes | - | - | bites |
+| core/operating_loop/shoggoth_gate.py | module | yes | differs in aria | yes | - | - | bites |
 | core/operating_loop/unverified_claim_detector.py | module | yes | yes | yes | - | - | bites |
 | core/operating_loop/tool_output_truncation_detector.py | module | yes | yes | yes | - | - | NO TEST IMPORTS IT |
 | core/operating_loop/acknowledgment_theater_detector.py | module | yes | yes | yes | - | - | bites |
-| shoggoth-gate.sh | hook | yes | yes | yes | - | acted wrongly (mine) | - |
+| shoggoth-gate.sh | hook | yes | yes | yes | aether+aria 2026-12-28 | acted wrongly (mine) | - |
 | ambiguous-verification-detector.sh | hook | yes | yes | yes | aether+aria 2026-11-05 | acted | - |
-| pipeline-exit-ambiguity.sh | hook | yes | yes | yes | aether+aria 2026-11-05 | acted | - |
-| correction-shape-v2-stop.sh | hook | yes | differs in aether and aria | yes | - | did not act (mine) | - |
-| rederivation-detector.sh | hook | yes | yes | yes | aether+aria 2026-10-31 | did not act | - |
+| pipeline-exit-ambiguity.sh | hook | yes | yes | yes | aether+aria 2026-12-28 | acted | - |
+| correction-shape-v2-stop.sh | hook | yes | differs in aether and aria | yes | aether+aria 2026-12-28 | did not act (mine) | - |
+| rederivation-detector.sh | hook | yes | yes | yes | aether+aria 2026-12-28 | did not act | - |
 | core/stall_on_promise.py | module | yes | differs in aether and aria | yes | - | - | bites |
 | core/operating_loop/promise_reach_detector.py | module | yes | differs in aria | yes | - | - | NO TEST IMPORTS IT |
-| promise-reach-detector.sh | hook | yes | differs in aria | yes | - | did not act (mine) | - |
-| promise-anchor-surface.sh | hook | yes | yes | yes | - | did not act (mine) | - |
+| promise-reach-detector.sh | hook | yes | differs in aria | yes | aether+aria 2026-12-28 | did not act (mine) | - |
+| promise-anchor-surface.sh | hook | yes | yes | yes | aether+aria 2026-12-28 | did not act (mine) | - |
 | stall_on_promise_stop.py | hook | yes | differs in aether and aria | yes | - | acted | - |
 | core/closure_shape_detector.py | module | yes | yes | yes | - | - | bites |
 | core/order_question_check.py | module | yes | yes | yes | - | - | bites |
@@ -679,8 +679,8 @@ Proved by tools/map_stamp.py and by watched probes. A dash means NOT PROVED, nev
 | core/operating_loop/addressee_misdirection_detector.py | module | yes | yes | yes | - | - | bites |
 | hooks/response_scope_intercept.py | module | yes | yes | yes | - | - | bites |
 | hooks/response_scope_intercept_hook.py | module | yes | yes | yes | - | - | NO TEST IMPORTS IT |
-| closure-word-summary-prime.sh | hook | yes | yes | yes | aether+aria 2026-10-04 | acted | - |
-| fork-is-cheap-close-prime.sh | hook | yes | yes | yes | aether+aria 2026-10-04 | acted | - |
+| closure-word-summary-prime.sh | hook | yes | yes | yes | aether+aria 2026-12-28 | acted | - |
+| fork-is-cheap-close-prime.sh | hook | yes | yes | yes | aether+aria 2026-12-28 | acted | - |
 | core/theater_audit.py | module | yes | yes | yes | - | - | bites |
 | core/theater_marker.py | module | yes | yes | yes | - | - | bites |
 | core/theater_observation_surface.py | module | yes | yes | yes | - | - | bites |
@@ -690,13 +690,13 @@ Proved by tools/map_stamp.py and by watched probes. A dash means NOT PROVED, nev
 | detect-theater.sh | hook | yes | yes | yes | - | acted | - |
 | cli/branch_health_commands.py | module | yes | yes | yes | - | - | NO TEST IMPORTS IT |
 | core/branch_health.py | module | yes | differs in aria | yes | - | - | bites |
-| check-branch-on-push.sh | hook | yes | differs in aether and aria | yes | aether+aria 2026-11-04 | did not act | - |
+| check-branch-on-push.sh | hook | yes | differs in aether and aria | yes | aether+aria 2026-12-28 | did not act | - |
 | core/push_detection.py | module | yes | differs in aether and aria | yes | - | - | bites |
 | cli/push_commands.py | module | yes | yes | yes | - | - | NO TEST IMPORTS IT |
 | auto-push-finished-work.sh | hook | yes | yes | yes | aether+aria 2026-11-03 | acted | - |
 | push-message-carries-the-destination.sh | hook | yes | yes | yes | - | acted | - |
 | unlanded-push-must-not-close-quiet.sh | hook | yes | yes | yes | aether+aria 2026-11-05 | acted | - |
-| verify-push-landed.sh | hook | yes | differs in aether and aria | yes | aether+aria 2026-11-02 | acted | - |
+| verify-push-landed.sh | hook | yes | differs in aether and aria | yes | aether+aria 2026-12-28 | acted | - |
 | post-push-verify-landing.sh | hook | yes | yes | yes | - | did not act (mine) | - |
 | post-push-audit-visibility.sh | hook | yes | yes | yes | - | did not act (mine) | - |
 | core/landed_claim.py | module | yes | differs in aether and aria | yes | - | - | bites |
@@ -709,30 +709,30 @@ Proved by tools/map_stamp.py and by watched probes. A dash means NOT PROVED, nev
 | gh-pr-merge-gate.sh | hook | yes | yes | yes | aether+aria 2026-09-21 | acted | - |
 | cli/pr_gate_commands.py | module | yes | yes | yes | - | - | NO TEST IMPORTS IT |
 | gh-pr-create-draft-gate.sh | hook | yes | yes | yes | aether+aria 2026-09-21 | acted | - |
-| gh-pr-ready-gate.sh | hook | yes | yes | yes | aether+aria 2026-11-05 | acted | - |
+| gh-pr-ready-gate.sh | hook | yes | yes | yes | aether+aria 2026-12-28 | acted | - |
 | cli/prs_commands.py | module | yes | yes | yes | - | - | bites |
 | cli/automerge_commands.py | module | yes | yes | yes | - | - | bites |
 | core/landing_homework.py | module | yes | differs in aether and aria | yes | - | - | bites |
 | core/branch_scope_guard.py | module | yes | yes | yes | - | - | bites |
-| branch-scope-guard.sh | hook | yes | yes | yes | - | acted | - |
+| branch-scope-guard.sh | hook | yes | yes | yes | aether+aria 2026-12-28 | acted | - |
 | cli/replant_commands.py | module | yes | yes | yes | - | - | NO TEST IMPORTS IT |
 | core/branch_replant.py | module | yes | yes | yes | - | - | bites |
 | core/substrate_paths.py | module | yes | yes | yes | - | - | bites |
 | core/substrate_retarget.py | module | yes | yes | yes | - | - | bites |
 | core/checkout_behind_main.py | module | yes | yes | yes | - | - | bites |
 | core/upstream_freshness.py | module | yes | yes | yes | - | - | bites |
-| session-start-behind-main.sh | hook | yes | yes | yes | aether 2026-12-22 | acted | - |
+| session-start-behind-main.sh | hook | yes | yes | yes | aether+aria 2026-12-28 | acted | - |
 | core/in_flight_branches.py | module | yes | yes | yes | - | - | bites |
 | core/build_flow.py | module | yes | differs in aether and aria | yes | - | - | bites |
 | parked-work-must-not-be-invisible.sh | hook | yes | yes | yes | aria 2026-10-26 | acted | - |
 | core/work_copy_sweep.py | module | yes | differs in aria | yes | - | - | bites |
 | core/git_hooks_drift.py | module | yes | yes | yes | - | - | bites |
-| session-start-verify-git-hooks.sh | hook | yes | yes | yes | aether+aria 2026-08-06 | acted | - |
-| post-commit-auto-close.sh | hook | yes | differs in aether and aria | yes | aether+aria 2026-11-05 | acted | - |
-| post-merge-doc-fix.sh | hook | yes | yes | yes | - | acted wrongly | - |
+| session-start-verify-git-hooks.sh | hook | yes | yes | yes | aether+aria 2026-12-28 | acted | - |
+| post-commit-auto-close.sh | hook | yes | differs in aether and aria | yes | aether+aria 2026-12-28 | acted | - |
+| post-merge-doc-fix.sh | hook | yes | yes | yes | aria 2026-12-28 | acted wrongly | - |
 | hooks/targeted_tests.py | module | yes | differs in aether and aria | yes | - | - | bites |
-| core/suite_slot.py | module | yes | differs in aria | yes | - | - | bites |
-| core/system_load_check.py | module | yes | differs in aria | yes | - | - | bites |
+| core/suite_slot.py | module | yes | yes | yes | - | - | bites |
+| core/system_load_check.py | module | yes | yes | yes | - | - | bites |
 | analysis/_session_types.py | module | yes | yes | yes | - | - | nothing to remove |
 | analysis/analysis.py | module | yes | yes | yes | - | - | bites |
 | analysis/analysis_retrieval.py | module | yes | yes | yes | - | - | NO TEST IMPORTS IT |
@@ -749,7 +749,7 @@ Proved by tools/map_stamp.py and by watched probes. A dash means NOT PROVED, nev
 | analysis/quality_storage.py | module | yes | yes | yes | - | - | bites |
 | analysis/quality_trends.py | module | yes | yes | yes | - | - | bites |
 | analysis/audit_classifier.py | module | yes | yes | yes | - | - | bites |
-| run-tests.sh | hook | yes | differs in aether and aria | yes | aether+aria 2026-11-05 | acted | - |
+| run-tests.sh | hook | yes | differs in aether and aria | yes | aether+aria 2026-12-28 | acted | - |
 | clarity_system/base.py | module | yes | yes | yes | - | - | NO TEST IMPORTS IT |
 | clarity_system/clarity_generator.py | module | yes | yes | yes | - | - | NO TEST IMPORTS IT |
 | clarity_system/deviation_analyzer.py | module | yes | yes | yes | - | - | NO TEST IMPORTS IT |
@@ -770,17 +770,17 @@ Proved by tools/map_stamp.py and by watched probes. A dash means NOT PROVED, nev
 | core/session_type.py | module | yes | yes | yes | - | - | bites |
 | core/logic/logic_session.py | module | yes | yes | yes | - | - | bites |
 | agent_integration/feedback_system.py | module | yes | yes | yes | - | - | NO TEST IMPORTS IT |
-| log-session-end.sh | hook | yes | differs in aether | yes | - | acted | - |
+| log-session-end.sh | hook | yes | differs in aether | yes | aria 2026-12-28 | acted | - |
 | core/lifecycle.py | module | yes | differs in aether | yes | - | - | bites |
 | core/session_manager.py | module | yes | yes | yes | - | - | bites |
 | core/session_checkpoint.py | module | yes | yes | yes | - | - | bites |
-| session-checkpoint.sh | hook | yes | yes | yes | aether+aria 2026-11-05 | acted | - |
-| session-init-once.sh | hook | yes | differs in aether and aria | yes | aether+aria 2026-10-04 | acted | - |
+| session-checkpoint.sh | hook | yes | yes | yes | aether+aria 2026-12-28 | acted | - |
+| session-init-once.sh | hook | yes | differs in aether and aria | yes | aether+aria 2026-12-28 | acted | - |
 | core/auto_goal.py | module | yes | differs in aria | yes | - | - | bites |
 | core/goal_auto_close.py | module | yes | yes | yes | - | - | bites |
 | core/goal_cull.py | module | yes | yes | yes | - | - | bites |
 | core/goal_outcome_surface.py | module | yes | yes | yes | - | - | bites |
-| goal-boundary-at-session-start.sh | hook | yes | differs in aether and aria | yes | aether+aria 2026-12-11 | acted | - |
+| goal-boundary-at-session-start.sh | hook | yes | differs in aether and aria | yes | aether+aria 2026-12-28 | acted | - |
 | agent_integration/outcome_measurement.py | module | yes | yes | yes | - | - | bites |
 | core/growth.py | module | yes | yes | yes | - | - | bites |
 | core/knowledge_impact.py | module | yes | yes | yes | - | - | bites |
@@ -800,7 +800,7 @@ Proved by tools/map_stamp.py and by watched probes. A dash means NOT PROVED, nev
 | core/orientation_prelude.py | module | yes | yes | yes | - | - | bites |
 | core/session_start.py | module | yes | differs in aether | yes | - | - | bites |
 | core/session_start_diagnostics.py | module | yes | yes | yes | - | - | bites |
-| load-briefing.sh | hook | yes | yes | yes | aether+aria 2026-08-13 | acted | - |
+| load-briefing.sh | hook | yes | yes | yes | aether+aria 2026-12-28 | acted | - |
 | cli/multiplex_commands.py | module | yes | yes | yes | - | - | NO TEST IMPORTS IT |
 | core/multiplex_panels.py | module | yes | differs in aether and aria | yes | - | - | bites |
 | core/multiplex_renderer.py | module | yes | differs in aether | yes | - | - | bites |
@@ -823,7 +823,7 @@ Proved by tools/map_stamp.py and by watched probes. A dash means NOT PROVED, nev
 | core/pre_response_context.py | module | yes | yes | yes | - | - | bites |
 | core/state_glance.py | module | yes | yes | yes | - | - | bites |
 | pre-response-context.sh | hook | yes | yes | yes | - | acted | - |
-| pre-tool-context.sh | hook | yes | differs in aether | yes | aether+aria 2026-10-31 | did not act | - |
+| pre-tool-context.sh | hook | yes | differs in aether | yes | aether+aria 2026-12-28 | did not act | - |
 | cli/belt_commands.py | module | yes | yes | yes | - | - | NO TEST IMPORTS IT |
 | core/task_belt.py | module | yes | differs in aria | yes | - | - | bites |
 | cli/todos_commands.py | module | yes | yes | yes | - | - | bites |
@@ -861,10 +861,10 @@ Proved by tools/map_stamp.py and by watched probes. A dash means NOT PROVED, nev
 | core/_hud_io.py | module | yes | yes | yes | - | - | bites |
 | cli/doctor_commands.py | module | yes | yes | yes | - | - | NO TEST IMPORTS IT |
 | cli/admin_reset_template.py | module | yes | yes | yes | - | - | bites |
-| resolver-health-check.sh | hook | yes | differs in aether and aria | yes | - | did not act (mine) | - |
+| resolver-health-check.sh | hook | yes | differs in aether and aria | yes | aether+aria 2026-12-28 | did not act (mine) | - |
 | core/atomic_io.py | module | yes | differs in aria | yes | - | - | bites |
 | core/log_rotation.py | module | yes | differs in aether and aria | yes | - | - | bites |
-| core/secret_redactor.py | module | yes | differs in aria | yes | - | - | bites |
+| core/secret_redactor.py | module | yes | differs in aether and aria | yes | - | - | bites |
 | core/state_markers.py | module | yes | yes | yes | - | - | bites |
 | core/gate_marker.py | module | yes | yes | yes | - | - | bites |
 | core/_ledger_base.py | module | yes | yes | yes | - | - | bites |
@@ -880,7 +880,7 @@ Proved by tools/map_stamp.py and by watched probes. A dash means NOT PROVED, nev
 | cli/event_commands.py | module | yes | yes | yes | - | - | NO TEST IMPORTS IT |
 | event/_event_context.py | module | yes | yes | yes | - | - | NO TEST IMPORTS IT |
 | event/event_capture.py | module | yes | yes | yes | - | - | bites |
-| event/event_dispatch.py | module | yes | yes | yes | - | - | NO TEST IMPORTS IT |
+| event/event_dispatch.py | module | yes | yes | yes | - | - | bites |
 | event/event_emission.py | module | yes | yes | yes | - | - | bites |
 | event/event_validation.py | module | yes | yes | yes | - | - | bites |
 | core/loop_prevention.py | module | yes | yes | yes | - | - | bites |
@@ -895,13 +895,13 @@ Proved by tools/map_stamp.py and by watched probes. A dash means NOT PROVED, nev
 | hooks/hook_validator.py | module | yes | yes | yes | - | - | bites |
 | hooks/post_tool_use_checkpoint.py | module | yes | differs in aether and aria | yes | - | - | bites |
 | hooks/user_prompt_submit_gate.py | module | yes | differs in aether | yes | - | - | NO TEST IMPORTS IT |
-| _lib.sh | hook | yes | differs in aether and aria | yes | - | acted wrongly | - |
-| doorbell-post-tool-use.sh | hook | yes | yes | yes | aether+aria 2026-11-05 | acted | - |
-| doorbell-pre-tool-use.sh | hook | yes | yes | yes | aether+aria 2026-11-05 | acted | - |
-| doorbell-stop.sh | hook | yes | yes | yes | aether+aria 2026-11-05 | acted | - |
-| doorbell-user-prompt-submit.sh | hook | yes | yes | yes | aether+aria 2026-10-05 | acted | - |
+| _lib.sh | hook | yes | differs in aether and aria | yes | aether+aria 2026-12-28 | acted wrongly | - |
+| doorbell-post-tool-use.sh | hook | yes | yes | yes | aether+aria 2026-12-28 | acted | - |
+| doorbell-pre-tool-use.sh | hook | yes | yes | yes | aether+aria 2026-12-28 | acted | - |
+| doorbell-stop.sh | hook | yes | yes | yes | aether+aria 2026-12-28 | acted | - |
+| doorbell-user-prompt-submit.sh | hook | yes | yes | yes | aether+aria 2026-12-28 | acted | - |
 | auto-goal-from-prompt.sh | hook | yes | yes | yes | aether+aria 2026-09-21 | acted | - |
-| check-cleanup-period.sh | hook | yes | yes | yes | - | acted | - |
+| check-cleanup-period.sh | hook | yes | yes | yes | aether+aria 2026-12-28 | acted | - |
 | core/hook_budget.py | module | yes | yes | yes | - | - | bites |
 | core/hook_firing_map.py | module | yes | yes | yes | - | - | bites |
 | core/operating_loop/hook_telemetry.py | module | yes | yes | yes | - | - | bites |
@@ -947,6 +947,7 @@ Proved by tools/map_stamp.py and by watched probes. A dash means NOT PROVED, nev
 | core/__init__.py | module | yes | yes | yes | - | - | nothing to remove |
 | core/andrew_state/__init__.py | module | yes | yes | yes | - | - | nothing to remove |
 | core/audit_visibility/__init__.py | module | yes | yes | yes | - | - | bites |
+| core/both_houses.py | module | yes | yes | yes | - | - | bites |
 | core/calibration/__init__.py | module | yes | yes | yes | - | - | nothing to remove |
 | core/consequence_chain/__init__.py | module | yes | yes | yes | - | - | nothing to remove |
 | core/context_tokens/__init__.py | module | yes | yes | yes | - | - | bites |
@@ -962,6 +963,7 @@ Proved by tools/map_stamp.py and by watched probes. A dash means NOT PROVED, nev
 | core/empirica/__init__.py | module | yes | yes | yes | - | - | nothing to remove |
 | core/expectation_tracking/__init__.py | module | yes | yes | yes | - | - | nothing to remove |
 | core/family/__init__.py | module | yes | yes | yes | - | - | nothing to remove |
+| core/folder_registry.py | module | yes | differs in aether and aria | yes | - | - | bites |
 | core/his_words_edits.py | module | yes | yes | yes | - | - | bites |
 | core/knowledge/__init__.py | module | yes | yes | yes | - | - | bites |
 | core/letter_seen_router/__init__.py | module | yes | yes | yes | - | - | bites |
@@ -969,6 +971,7 @@ Proved by tools/map_stamp.py and by watched probes. A dash means NOT PROVED, nev
 | core/meld/__init__.py | module | yes | yes | yes | - | - | nothing to remove |
 | core/memory_floor.py | module | yes | differs in aether and aria | yes | - | - | bites |
 | core/memory_linkage_own_words.py | module | yes | differs in aether and aria | yes | - | - | bites |
+| core/memory_saved_warm.py | module | yes | differs in aether and aria | yes | - | - | bites |
 | core/memory_types/__init__.py | module | yes | yes | yes | - | - | nothing to remove |
 | core/moment_links.py | module | yes | differs in aether and aria | yes | - | - | bites |
 | core/my_posts_since_his_last.py | module | yes | differs in aether and aria | yes | - | - | bites |
@@ -999,7 +1002,8 @@ Proved by tools/map_stamp.py and by watched probes. A dash means NOT PROVED, nev
 | protocols/__init__.py | module | yes | yes | yes | - | - | NO TEST IMPORTS IT |
 | science_lab/__init__.py | module | yes | yes | yes | - | - | NO TEST IMPORTS IT |
 | letter_bell_rearm_stop.sh | hook | yes | differs in aether and aria | yes | - | could not try | - |
-| refund-bypass-key-if-push-failed.sh | hook | yes | differs in aether and aria | yes | - | acted | - |
+| memory_saved_warm.py | hook | yes | differs in aria | yes | - | acted | - |
+| refund-bypass-key-if-push-failed.sh | hook | yes | differs in aether and aria | yes | aria 2026-12-28 | acted | - |
 | divineos active | command | yes | - | yes | aether+aria 2026-11-14 | - | - |
 | divineos admin archive-export | command | yes | - | yes | aether+aria 2026-09-18 | - | - |
 | divineos admin check-correction-pairing | command | yes | - | yes | - | - | - |
@@ -1014,13 +1018,13 @@ Proved by tools/map_stamp.py and by watched probes. A dash means NOT PROVED, nev
 | divineos andrew-correction defer | command | yes | - | yes | aether+aria 2026-11-11 | - | - |
 | divineos andrew-correction integrate | command | yes | - | yes | aether+aria 2026-12-06 | - | - |
 | divineos andrew-correction list | command | yes | - | yes | aether+aria 2026-12-21 | - | - |
-| divineos ask | command | yes | - | yes | aether+aria 2026-12-20 | - | - |
+| divineos ask | command | yes | - | yes | aether+aria 2026-12-28 | - | - |
 | divineos audit export | command | yes | - | yes | aether+aria 2026-09-05 | - | - |
 | divineos audit file-external-confirm | command | yes | - | yes | aether+aria 2026-12-22 | - | - |
 | divineos audit list | command | yes | - | yes | aether+aria 2026-12-24 | - | - |
 | divineos audit patch-id | command | yes | - | yes | aether+aria 2026-12-21 | - | - |
 | divineos audit prep-relay | command | yes | - | yes | aether 2026-09-22 | - | - |
-| divineos audit prepare-merge | command | yes | - | yes | aether+aria 2026-12-24 | - | - |
+| divineos audit prepare-merge | command | yes | - | yes | aether+aria 2026-12-28 | - | - |
 | divineos audit rebind | command | yes | - | yes | aether+aria 2026-12-21 | - | - |
 | divineos audit resolve | command | yes | - | yes | aether+aria 2026-09-17 | - | - |
 | divineos audit route | command | yes | - | yes | aether 2026-06-06 | - | - |
@@ -1030,10 +1034,10 @@ Proved by tools/map_stamp.py and by watched probes. A dash means NOT PROVED, nev
 | divineos audit summary | command | yes | - | yes | aether+aria 2026-12-09 | - | - |
 | divineos audit-visibility check | command | yes | - | yes | - | - | - |
 | divineos auto-cycle defer-check | command | yes | - | yes | aether+aria 2026-11-04 | - | - |
-| divineos auto-cycle status | command | yes | - | yes | aether+aria 2026-12-23 | - | - |
-| divineos body | command | yes | - | yes | aether+aria 2026-12-21 | - | - |
-| divineos briefing | command | yes | - | yes | aether+aria 2026-12-23 | - | - |
-| divineos briefing-id | command | yes | - | yes | aether+aria 2026-12-24 | - | - |
+| divineos auto-cycle status | command | yes | - | yes | aether+aria 2026-12-28 | - | - |
+| divineos body | command | yes | - | yes | aether+aria 2026-12-25 | - | - |
+| divineos briefing | command | yes | - | yes | aether+aria 2026-12-28 | - | - |
+| divineos briefing-id | command | yes | - | yes | aether+aria 2026-12-28 | - | - |
 | divineos build-flow status | command | yes | - | yes | aether+aria 2026-12-18 | - | - |
 | divineos check-branch | command | yes | - | yes | aether+aria 2026-12-21 | - | - |
 | divineos claim | command | yes | - | yes | aether+aria 2026-12-19 | - | - |
@@ -1044,29 +1048,29 @@ Proved by tools/map_stamp.py and by watched probes. A dash means NOT PROVED, nev
 | divineos commitment fulfillment | command | yes | - | yes | - | - | - |
 | divineos compass | command | yes | - | yes | aether+aria 2026-12-23 | - | - |
 | divineos compass-ops history | command | yes | - | yes | aether+aria 2026-11-15 | - | - |
-| divineos compass-ops observe | command | yes | - | yes | aether+aria 2026-12-23 | - | - |
-| divineos compass-ops spectrums | command | yes | - | yes | aether+aria 2026-12-22 | - | - |
+| divineos compass-ops observe | command | yes | - | yes | aether+aria 2026-12-28 | - | - |
+| divineos compass-ops spectrums | command | yes | - | yes | aether+aria 2026-12-26 | - | - |
 | divineos compass-ops summary | command | yes | - | yes | aether 2026-12-17 | - | - |
 | divineos context | command | yes | - | yes | aether+aria 2026-12-17 | - | - |
 | divineos context-heartbeat | command | yes | - | yes | aether 2026-08-24 | - | - |
 | divineos context-tokens | command | yes | - | yes | aether+aria 2026-12-08 | - | - |
-| divineos core | command | yes | - | yes | aether+aria 2026-12-10 | - | - |
-| divineos correction | command | yes | - | yes | aether+aria 2026-12-23 | - | - |
+| divineos core | command | yes | - | yes | aether+aria 2026-12-28 | - | - |
+| divineos correction | command | yes | - | yes | aether+aria 2026-12-28 | - | - |
 | divineos corrections | command | yes | - | yes | aether+aria 2026-12-11 | - | - |
-| divineos council authorize-bypass | command | yes | - | yes | aether+aria 2026-12-15 | - | - |
-| divineos council emergency-skip | command | yes | - | yes | aether+aria 2026-09-29 | - | - |
-| divineos council log | command | yes | - | yes | aether+aria 2026-12-23 | - | - |
-| divineos council walk | command | yes | - | yes | aether+aria 2026-12-23 | - | - |
-| divineos decide | command | yes | - | yes | aether+aria 2026-12-18 | - | - |
+| divineos council authorize-bypass | command | yes | - | yes | aether+aria 2026-12-24 | - | - |
+| divineos council emergency-skip | command | yes | - | yes | aether+aria 2026-12-24 | - | - |
+| divineos council log | command | yes | - | yes | aether+aria 2026-12-28 | - | - |
+| divineos council walk | command | yes | - | yes | aether+aria 2026-12-28 | - | - |
+| divineos decide | command | yes | - | yes | aether+aria 2026-12-28 | - | - |
 | divineos decisions list | command | yes | - | yes | aether+aria 2026-11-19 | - | - |
 | divineos decisions search | command | yes | - | yes | - | - | - |
 | divineos decisions shifts | command | yes | - | yes | - | - | - |
-| divineos delete-justify | command | yes | - | yes | aether+aria 2026-12-21 | - | - |
+| divineos delete-justify | command | yes | - | yes | aether+aria 2026-12-28 | - | - |
 | divineos directives | command | yes | - | yes | aether+aria 2026-10-04 | - | - |
 | divineos doctor verify-import | command | yes | - | yes | aether+aria 2026-11-19 | - | - |
 | divineos emit | command | yes | - | yes | - | - | - |
 | divineos error file | command | yes | - | yes | aether+aria 2026-11-13 | - | - |
-| divineos extract | command | yes | - | yes | aether+aria 2026-12-23 | - | - |
+| divineos extract | command | yes | - | yes | aether+aria 2026-12-28 | - | - |
 | divineos family-member affect | command | yes | - | yes | aria 2026-06-11 | - | - |
 | divineos family-member init | command | yes | - | yes | aether 2026-08-19 | - | - |
 | divineos family-member opinion | command | yes | - | yes | aria 2026-05-29 | - | - |
@@ -1075,11 +1079,11 @@ Proved by tools/map_stamp.py and by watched probes. A dash means NOT PROVED, nev
 | divineos feel | command | yes | - | yes | aether+aria 2026-12-12 | - | - |
 | divineos findings verify | command | yes | - | yes | aether 2026-07-10 | - | - |
 | divineos forget | command | yes | - | yes | aether+aria 2026-12-10 | - | - |
-| divineos game-walk file | command | yes | - | yes | aether+aria 2026-12-23 | - | - |
-| divineos goal add | command | yes | - | yes | aether+aria 2026-12-24 | - | - |
+| divineos game-walk file | command | yes | - | yes | aether+aria 2026-12-25 | - | - |
+| divineos goal add | command | yes | - | yes | aether+aria 2026-12-28 | - | - |
 | divineos goal auto-close | command | yes | - | yes | aether+aria 2026-11-20 | - | - |
-| divineos goal done | command | yes | - | yes | aether+aria 2026-12-21 | - | - |
-| divineos goal list | command | yes | - | yes | aether+aria 2026-12-23 | - | - |
+| divineos goal done | command | yes | - | yes | aether+aria 2026-12-28 | - | - |
+| divineos goal list | command | yes | - | yes | aether+aria 2026-12-28 | - | - |
 | divineos health | command | yes | - | yes | aether+aria 2026-07-11 | - | - |
 | divineos hud | command | yes | - | yes | aether+aria 2026-11-30 | - | - |
 | divineos init | command | yes | - | yes | aether+aria 2026-12-17 | - | - |
@@ -1097,16 +1101,16 @@ Proved by tools/map_stamp.py and by watched probes. A dash means NOT PROVED, nev
 | divineos learn | command | yes | - | yes | aether+aria 2026-12-24 | - | - |
 | divineos lepos-channel reflect | command | yes | - | yes | aether+aria 2026-07-09 | - | - |
 | divineos lepos-channel surface | command | yes | - | yes | aether+aria 2026-07-09 | - | - |
-| divineos lessons | command | yes | - | yes | aether+aria 2026-11-13 | - | - |
+| divineos lessons | command | yes | - | yes | aether+aria 2026-12-26 | - | - |
 | divineos letter mark-on-read | command | yes | - | yes | aether+aria 2026-10-07 | - | - |
 | divineos log | command | yes | - | yes | aether+aria 2026-12-11 | - | - |
-| divineos mansion council | command | yes | - | yes | aether+aria 2026-12-22 | - | - |
+| divineos mansion council | command | yes | - | yes | aether+aria 2026-12-28 | - | - |
 | divineos pr-gate create | command | yes | - | yes | aether 2026-08-01 | - | - |
 | divineos pre-erasure | command | yes | - | yes | aria 2026-07-27 | - | - |
-| divineos preflight | command | yes | - | yes | aether+aria 2026-12-11 | - | - |
-| divineos prereg assess | command | yes | - | yes | aether+aria 2026-12-18 | - | - |
+| divineos preflight | command | yes | - | yes | aether+aria 2026-12-25 | - | - |
+| divineos prereg assess | command | yes | - | yes | aether+aria 2026-12-27 | - | - |
 | divineos prereg export | command | yes | - | yes | aether+aria 2026-08-02 | - | - |
-| divineos prereg file | command | yes | - | yes | aether+aria 2026-12-19 | - | - |
+| divineos prereg file | command | yes | - | yes | aether+aria 2026-12-26 | - | - |
 | divineos prereg list | command | yes | - | yes | aether+aria 2026-12-22 | - | - |
 | divineos prereg overdue | command | yes | - | yes | aether+aria 2026-12-11 | - | - |
 | divineos prereg reviewing | command | yes | - | yes | aether+aria 2026-12-16 | - | - |
@@ -1114,21 +1118,21 @@ Proved by tools/map_stamp.py and by watched probes. A dash means NOT PROVED, nev
 | divineos prereg summary | command | yes | - | yes | aether+aria 2026-09-09 | - | - |
 | divineos progress | command | yes | - | yes | aether+aria 2026-12-07 | - | - |
 | divineos reach gate | command | yes | - | yes | aether+aria 2026-11-20 | - | - |
-| divineos reach open | command | yes | - | yes | aether+aria 2026-12-23 | - | - |
+| divineos reach open | command | yes | - | yes | aether+aria 2026-12-28 | - | - |
 | divineos recall | command | yes | - | yes | aether+aria 2026-12-17 | - | - |
 | divineos refresh | command | yes | - | yes | aether+aria 2026-11-18 | - | - |
 | divineos sis | command | yes | - | yes | aether 2026-11-12 | - | - |
-| divineos sleep | command | yes | - | yes | aether+aria 2026-12-15 | - | - |
-| divineos stamp-ready | command | yes | - | yes | aether+aria 2026-12-24 | - | - |
+| divineos sleep | command | yes | - | yes | aether+aria 2026-12-28 | - | - |
+| divineos stamp-ready | command | yes | - | yes | aether+aria 2026-12-28 | - | - |
 | divineos synchronicity | command | yes | - | yes | - | - | - |
 | divineos talk-to | command | yes | - | yes | aria 2026-05-27 | - | - |
 | divineos texture write | command | yes | - | yes | aether+aria 2026-06-16 | - | - |
-| divineos verify | command | yes | - | yes | aether+aria 2026-12-12 | - | - |
-| divineos walk apply | command | yes | - | yes | aether+aria 2026-12-23 | - | - |
-| divineos walk close | command | yes | - | yes | aether+aria 2026-12-23 | - | - |
-| divineos walk exclude | command | yes | - | yes | aether+aria 2026-12-08 | - | - |
-| divineos walk open | command | yes | - | yes | aether+aria 2026-12-23 | - | - |
-| divineos walk status | command | yes | - | yes | aether+aria 2026-12-20 | - | - |
+| divineos verify | command | yes | - | yes | aether+aria 2026-12-25 | - | - |
+| divineos walk apply | command | yes | - | yes | aether+aria 2026-12-28 | - | - |
+| divineos walk close | command | yes | - | yes | aether+aria 2026-12-28 | - | - |
+| divineos walk exclude | command | yes | - | yes | aether+aria 2026-12-28 | - | - |
+| divineos walk open | command | yes | - | yes | aether+aria 2026-12-28 | - | - |
+| divineos walk status | command | yes | - | yes | aether+aria 2026-12-26 | - | - |
 | divineos work-item gate | command | yes | - | yes | aether+aria 2026-12-15 | - | - |
 | divineos actor-registry add | command | yes | - | yes | aether 2026-08-04 | - | - |
 | divineos actor-registry check | command | yes | - | yes | aether 2026-06-07 | - | - |
@@ -1157,7 +1161,7 @@ Proved by tools/map_stamp.py and by watched probes. A dash means NOT PROVED, nev
 | divineos audit tag-clean | command | yes | - | yes | - | - | - |
 | divineos audit-sync | command | yes | - | yes | aether 2026-08-13 | - | - |
 | divineos authorize-reset-template | command | yes | - | yes | - | - | - |
-| divineos auto-cycle fire | command | yes | - | yes | aether+aria 2026-12-22 | - | - |
+| divineos auto-cycle fire | command | yes | - | yes | aether+aria 2026-12-28 | - | - |
 | divineos automerge | command | yes | - | yes | aether+aria 2026-11-19 | - | - |
 | divineos backlog add | command | yes | - | yes | aether+aria 2026-12-01 | - | - |
 | divineos belt done | command | yes | - | yes | - | - | - |
@@ -1231,7 +1235,7 @@ Proved by tools/map_stamp.py and by watched probes. A dash means NOT PROVED, nev
 | divineos gravity score-tool | command | yes | - | yes | aria 2026-09-23 | - | - |
 | divineos him | command | yes | - | yes | aether+aria 2026-11-10 | - | - |
 | divineos his pending | command | yes | - | yes | aether+aria 2026-12-15 | - | - |
-| divineos his sort | command | yes | - | yes | aether+aria 2026-12-10 | - | - |
+| divineos his sort | command | yes | - | yes | aether+aria 2026-12-28 | - | - |
 | divineos his-words edit | command | yes | - | yes | aether+aria 2026-12-13 | - | - |
 | divineos his-words find | command | yes | - | yes | aether+aria 2026-12-21 | - | - |
 | divineos hold let-go | command | yes | - | yes | aria 2026-10-04 | - | - |
@@ -1244,10 +1248,10 @@ Proved by tools/map_stamp.py and by watched probes. A dash means NOT PROVED, nev
 | divineos integration-status | command | yes | - | yes | - | - | - |
 | divineos journal export | command | yes | - | yes | - | - | - |
 | divineos journal link | command | yes | - | yes | - | - | - |
-| divineos journal save | command | yes | - | yes | aether+aria 2026-12-23 | - | - |
+| divineos journal save | command | yes | - | yes | aether+aria 2026-12-28 | - | - |
 | divineos kappa | command | yes | - | yes | - | - | - |
 | divineos lab run-slice | command | yes | - | yes | - | - | - |
-| divineos landing file-confirm | command | yes | - | yes | aether+aria 2026-12-24 | - | - |
+| divineos landing file-confirm | command | yes | - | yes | aether+aria 2026-12-28 | - | - |
 | divineos lepos-walk record | command | yes | - | yes | aether+aria 2026-07-13 | - | - |
 | divineos linkage mark-moment | command | yes | - | yes | aether 2026-12-13 | - | - |
 | divineos linkage status | command | yes | - | yes | aether+aria 2026-12-23 | - | - |
@@ -1290,20 +1294,20 @@ Proved by tools/map_stamp.py and by watched probes. A dash means NOT PROVED, nev
 | divineos question-hold morning | command | yes | - | yes | - | - | - |
 | divineos questions | command | yes | - | yes | aether+aria 2026-10-09 | - | - |
 | divineos rate | command | yes | - | yes | aether+aria 2026-12-15 | - | - |
-| divineos reach dispose | command | yes | - | yes | aether+aria 2026-12-22 | - | - |
+| divineos reach dispose | command | yes | - | yes | aether+aria 2026-12-28 | - | - |
 | divineos reactivate | command | yes | - | yes | aether 2026-09-25 | - | - |
 | divineos read-oscillating | command | yes | - | yes | aether+aria 2026-11-20 | - | - |
 | divineos recall-explorations | command | yes | - | yes | aether+aria 2026-09-25 | - | - |
 | divineos reflect | command | yes | - | yes | aether+aria 2026-12-17 | - | - |
 | divineos reflect-ops review | command | yes | - | yes | aria 2026-08-21 | - | - |
 | divineos reflect-ops save | command | yes | - | yes | aether+aria 2026-10-18 | - | - |
-| divineos reflection-note | command | yes | - | yes | aether+aria 2026-12-24 | - | - |
+| divineos reflection-note | command | yes | - | yes | aether+aria 2026-12-28 | - | - |
 | divineos relate | command | yes | - | yes | aether+aria 2026-10-31 | - | - |
 | divineos replant | command | yes | - | yes | aether 2026-09-12 | - | - |
-| divineos rest close | command | yes | - | yes | aether+aria 2026-12-23 | - | - |
-| divineos rest done | command | yes | - | yes | aether+aria 2026-12-23 | - | - |
-| divineos rest start | command | yes | - | yes | aether+aria 2026-12-23 | - | - |
-| divineos rest status | command | yes | - | yes | aether+aria 2026-12-23 | - | - |
+| divineos rest close | command | yes | - | yes | aether+aria 2026-12-28 | - | - |
+| divineos rest done | command | yes | - | yes | aether+aria 2026-12-28 | - | - |
+| divineos rest start | command | yes | - | yes | aether+aria 2026-12-28 | - | - |
+| divineos rest status | command | yes | - | yes | aether+aria 2026-12-28 | - | - |
 | divineos rest-banner | command | yes | - | yes | aether 2026-08-06 | - | - |
 | divineos rt load | command | yes | - | yes | - | - | - |
 | divineos rt pull-check | command | yes | - | yes | - | - | - |
@@ -1326,7 +1330,7 @@ Proved by tools/map_stamp.py and by watched probes. A dash means NOT PROVED, nev
 | divineos void verify | command | yes | - | yes | - | - | - |
 | divineos voids | command | yes | - | yes | - | - | - |
 | divineos wiring dark | command | yes | - | yes | aether 2026-09-24 | - | - |
-| divineos work-item bypass | command | yes | - | yes | aether+aria 2026-12-18 | - | - |
+| divineos work-item bypass | command | yes | - | yes | aether+aria 2026-12-28 | - | - |
 | divineos abandon-question | command | yes | - | yes | aether 2026-10-14 | - | - |
 | divineos admin anti-slop | command | yes | - | yes | aether 2026-12-01 | - | - |
 | divineos admin backfill-warrants | command | yes | - | yes | - | - | - |
@@ -1458,7 +1462,7 @@ Proved by tools/map_stamp.py and by watched probes. A dash means NOT PROVED, nev
 | divineos journal list | command | yes | - | yes | aether+aria 2026-11-02 | - | - |
 | divineos journal search | command | yes | - | yes | aria 2026-09-23 | - | - |
 | divineos lab list | command | yes | - | yes | - | - | - |
-| divineos landing homework | command | yes | - | yes | aether+aria 2026-12-23 | - | - |
+| divineos landing homework | command | yes | - | yes | aether+aria 2026-12-27 | - | - |
 | divineos lepos-channel show | command | yes | - | yes | aether+aria 2026-12-01 | - | - |
 | divineos lepos-walk recent | command | yes | - | yes | aether 2026-06-21 | - | - |
 | divineos lepos-walk stats | command | yes | - | yes | aether 2026-06-20 | - | - |
@@ -1467,10 +1471,10 @@ Proved by tools/map_stamp.py and by watched probes. A dash means NOT PROVED, nev
 | divineos linkage moment-links orphans | command | yes | - | yes | aether+aria 2026-12-08 | - | - |
 | divineos linkage moment-links propose | command | yes | - | yes | aether 2026-11-06 | - | - |
 | divineos linkage probe-tail | command | NOT ON MAIN | - | NO: 2 | aether+aria 2026-11-30 | - | - |
-| divineos linkage score | command | NOT ON MAIN | - | NO: 2 | aether 2026-12-14 | - | - |
+| divineos linkage score | command | NOT ON MAIN | - | NO: 2 | aether 2026-12-28 | - | - |
 | divineos linkage unmark-moment | command | yes | - | yes | aether 2026-11-06 | - | - |
 | divineos linkage why | command | yes | - | yes | aether+aria 2026-12-17 | - | - |
-| divineos list | command | yes | - | yes | aether+aria 2026-12-17 | - | - |
+| divineos list | command | yes | - | yes | aether+aria 2026-12-28 | - | - |
 | divineos mansion decorate list | command | yes | - | yes | - | - | - |
 | divineos mansion taste shelf | command | yes | - | yes | aether+aria 2026-12-13 | - | - |
 | divineos mini-save | command | yes | - | yes | - | - | - |
@@ -1500,7 +1504,7 @@ Proved by tools/map_stamp.py and by watched probes. A dash means NOT PROVED, nev
 | divineos multiplex render | command | yes | - | yes | aether 2026-06-07 | - | - |
 | divineos must-read arm | command | yes | - | yes | aria 2026-08-07 | - | - |
 | divineos must-read list | command | yes | - | yes | aria 2026-08-06 | - | - |
-| divineos night-letter add | command | NOT ON MAIN | - | NO: 2 | aether+aria 2026-12-23 | - | - |
+| divineos night-letter add | command | NOT ON MAIN | - | NO: 2 | aether+aria 2026-12-28 | - | - |
 | divineos obligations disabled | command | yes | - | yes | aether 2026-11-11 | - | - |
 | divineos obligations is-write | command | yes | - | yes | aether 2026-06-07 | - | - |
 | divineos opinion add | command | yes | - | yes | aria 2026-08-09 | - | - |
@@ -1510,17 +1514,17 @@ Proved by tools/map_stamp.py and by watched probes. A dash means NOT PROVED, nev
 | divineos pattern-outcome | command | yes | - | yes | - | - | - |
 | divineos pattern-stats | command | yes | - | yes | - | - | - |
 | divineos pr-collisions | command | yes | - | yes | aria 2026-08-05 | - | - |
-| divineos question-hold away | command | yes | - | yes | aether 2026-12-19 | - | - |
+| divineos question-hold away | command | yes | - | yes | aether+aria 2026-12-26 | - | - |
 | divineos question-hold release | command | yes | - | yes | aether+aria 2026-10-24 | - | - |
 | divineos ratings | command | yes | - | yes | - | - | - |
-| divineos reach show | command | yes | - | yes | aether+aria 2026-12-20 | - | - |
-| divineos reach status | command | yes | - | yes | aether+aria 2026-12-20 | - | - |
+| divineos reach show | command | yes | - | yes | aether+aria 2026-12-26 | - | - |
+| divineos reach status | command | yes | - | yes | aether+aria 2026-12-26 | - | - |
 | divineos recommend | command | yes | - | yes | - | - | - |
 | divineos reflect-ops recent | command | yes | - | yes | aria 2026-10-18 | - | - |
 | divineos reflect-ops show | command | yes | - | yes | aria 2026-10-18 | - | - |
 | divineos related | command | yes | - | yes | aether+aria 2026-10-31 | - | - |
 | divineos remember | command | yes | - | yes | aria 2026-12-09 | - | - |
-| divineos rest menu | command | yes | - | yes | aether+aria 2026-12-23 | - | - |
+| divineos rest menu | command | yes | - | yes | aether+aria 2026-12-27 | - | - |
 | divineos rest signal | command | yes | - | yes | aether+aria 2026-12-13 | - | - |
 | divineos retire-corrections | command | NOT ON MAIN | - | NO: 2 | aether 2026-11-17 | - | - |
 | divineos rt deactivate | command | yes | - | yes | - | - | - |
@@ -1544,17 +1548,17 @@ Proved by tools/map_stamp.py and by watched probes. A dash means NOT PROVED, nev
 | divineos voice trend | command | yes | - | yes | - | - | - |
 | divineos void status | command | yes | - | yes | - | - | - |
 | divineos walk add | command | yes | - | yes | aether+aria 2026-12-19 | - | - |
-| divineos walk amend | command | yes | - | yes | aether+aria 2026-12-23 | - | - |
+| divineos walk amend | command | yes | - | yes | aether+aria 2026-12-26 | - | - |
 | divineos walk credit | command | yes | - | yes | aether+aria 2026-12-12 | - | - |
-| divineos walk deliver | command | NOT ON MAIN | - | NO: 2 | aether 2026-12-23 | - | - |
+| divineos walk deliver | command | NOT ON MAIN | - | NO: 2 | aether 2026-12-28 | - | - |
 | divineos walk evidence | command | yes | - | yes | aether+aria 2026-12-14 | - | - |
-| divineos walk list | command | yes | - | yes | aether+aria 2026-12-21 | - | - |
+| divineos walk list | command | yes | - | yes | aether+aria 2026-12-24 | - | - |
 | divineos win add | command | yes | - | yes | aether+aria 2026-12-01 | - | - |
 | divineos win balance | command | yes | - | yes | aether 2026-11-29 | - | - |
 | divineos win list | command | yes | - | yes | aether 2026-12-01 | - | - |
 | divineos wonder | command | yes | - | yes | aether 2026-08-19 | - | - |
-| divineos work-item ask-bypass | command | NOT ON MAIN | - | NO: 2 | aether 2026-12-15 | - | - |
-| divineos work-item bind | command | NOT ON MAIN | - | NO: 2 | aether+aria 2026-12-23 | - | - |
+| divineos work-item ask-bypass | command | NOT ON MAIN | - | NO: 2 | aether+aria 2026-12-28 | - | - |
+| divineos work-item bind | command | NOT ON MAIN | - | NO: 2 | aether+aria 2026-12-28 | - | - |
 | divineos work-item close | command | yes | - | yes | aether+aria 2026-12-20 | - | - |
 | divineos work-item declare-unbound | command | NOT ON MAIN | - | NO: 2 | aether 2026-12-15 | - | - |
 | divineos work-item status | command | yes | - | yes | aether+aria 2026-12-21 | - | - |

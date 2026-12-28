@@ -319,3 +319,5 @@ Older handovers, whole: `ledger/handoff_archive/HANDOFF_through_2026-12-23.md`.
 - **2026-12-28 07:36 PT:** 886: both windows, both reads, merges clean - asked Aether to board-check and ask Dad. 963 up at 8ae914930 (keeps both checks); full run after Aria's fold-in.
 - **2026-12-28 08:01 PT:** Aether: Dad gave him today for memory linkage; 886 board check later today; night key after memory. His list reordered.
 - **2026-12-28 08:07 PT:** Volley day: 963 run going; receipts now print net + hooks switched off (312 pass). Keeper rings all day.
+- **2026-12-28 09:48 PT:** Volley: all 47 open have a verdict at their current head (19 held/withdrawn). 899 has both reads and windows, board check asked. Keeper ringing.
+- **2026-12-28 09:52 PT:** Map re-run on afda51aff: dead reply check (known 12-24, unbuilt) sent to Aria; warrants.py circular import when imported first.
