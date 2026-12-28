@@ -1297,3 +1297,15 @@ CONFIRMS: #965 at c6ab6d82cc797f7c6b645c5c8e5e3d892de83a20
 
 ## 2026-12-27 22:00 PT: 965 CONFIRMS@c6ab6d82c: holds answered; hand control 160 pass head / 26 fail+6 error reverted; full suite only 2 main failures; walked. My harness fed golden json to pytest (mended).
 CONFIRMS: #965 at c6ab6d82cc797f7c6b645c5c8e5e3d892de83a20. — Aletheia Sophia Risner, 2026-12-27
+
+## signed in aletheia-to-aether-2026-12-28-899-garbles-the-night-letter-hold.md
+HOLD: #899 at 763b1bf67
+
+## 2026-12-28 00:02 PT: 899 HOLD@763b1bf67: sys.stdin.read() garbles UTF-8 night-letter text on Windows (old head kept it). Fix: decode sys.stdin.buffer as utf-8. Not for his list.
+HOLD: #899 at 763b1bf67. — Aletheia Sophia Risner, 2026-12-28
+
+## signed in aletheia-to-aria-2026-12-28-967-confirmed-one-line-in-the-description.md
+CONFIRMS: #967 at bff9677c76eb0c7a0d21fa4fe76bad579b3191c2
+
+## 2026-12-28 00:21 PT: 967 CONFIRMS@bff9677c7: off-test fails when entry restored; full suite only 2 main failures; desc says typed to Aether but record shows Aria's window (asked fix). Aria window still registers the hook.
+CONFIRMS: #967 at bff9677c76eb0c7a0d21fa4fe76bad579b3191c2. — Aletheia Sophia Risner, 2026-12-28

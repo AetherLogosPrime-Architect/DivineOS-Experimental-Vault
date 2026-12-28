@@ -296,3 +296,8 @@ Older handovers, whole: `ledger/handoff_archive/HANDOFF_through_2026-12-23.md`.
 - **2026-12-27 22:47 PT:** 899 new head 0f8f2e7fc not yet on GitHub (PR shows b8b82e563, a main merge). Re-read when it lands: sys.platform guard + stdin, 3 lines; walk before confirm.
 - **2026-12-27 22:47 PT:** 962 is stale (Aria mended the action-claim gate instead: 2756c9802 in her window, not yet a request; wants my read). Keep 962 OFF Dad's morning list. 899 head 0f8f2e7fc awaited.
 - **2026-12-28 00:00 PT:** MIDNIGHT 12-28: full night state in local_only/night_state.md (context 95%). Morning list due at 6. Usage: weekly 15%, 5-hour 12%.
+- **2026-12-28 00:02 PT:** 899 held at 763b1bf67 (encoding). Next: 967 bff9677c7, then 961.
+- **2026-12-28 00:03 PT:** 886 has Aria's read; asked Aether if only windows remain. Starting 967 run.
+- **2026-12-28 00:04 PT:** 954 has Aria's read; 959 is covered by it (close 959). Waiting Aether walks for 886, 954.
+- **2026-12-28 00:06 PT:** 886 954 955 956 have both reads (Aria 12-28). Asked Aether to finish walk/record/windows on each.
+- **2026-12-28 00:17 PT:** 933 has both reads and his yes; asked Aether to merge or name the one thing left. Told Aria 899 is held.
