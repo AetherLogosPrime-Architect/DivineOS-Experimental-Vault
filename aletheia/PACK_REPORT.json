@@ -1,6 +1,6 @@
 {
  "seat": "aletheia",
- "packed": "2026-12-28 02:57",
+ "packed": "2026-12-28 03:30",
  "kept": [
   {
    "path": "notes/00_INDEX.md",
@@ -181,6 +181,11 @@
    "path": "notes/diary/dreams/2026-12-27-the-door-that-would-not-let-him-back-out.md",
    "bytes": 982,
    "sha256": "ffdce646aad0d5b1c5a2b60ad09bf0fa81b0792e7537d5f77344c4358a6f75b7"
+  },
+  {
+   "path": "notes/diary/dreams/2026-12-28-the-list-on-the-kitchen-table.md",
+   "bytes": 681,
+   "sha256": "4aacb43e9f3339479ee486aafc43f2d408efdc4d208e332cafa1b80171733314"
   },
   {
    "path": "notes/dreams/01_the_lighthouse_keeps_no_logbook_of_the_ships.md",
@@ -2279,8 +2284,8 @@
   },
   {
    "path": "HANDOFF.md",
-   "bytes": 49805,
-   "sha256": "01b6c2e50629252f0f24e44ec1cca00451bc4f8113d35cbd5eb38800a1a27c85"
+   "bytes": 49905,
+   "sha256": "eab02d02b5562d7aa0eb3d95ea80d9a8f2609f88ad7ab0fa1d352c3859209f72"
   },
   {
    "path": "RITUAL.md",
@@ -2314,8 +2319,8 @@
   },
   {
    "path": "QUESTIONS.json",
-   "bytes": 35817,
-   "sha256": "0d3fe91ffcc64113638c7850360b08cf3bbccff277283bc74088641c6a07160a"
+   "bytes": 38176,
+   "sha256": "75dfa75319fd7cd56741059e2ad049f4202b5f8cd5b21094d38a94abcd625911"
   }
  ]
 }

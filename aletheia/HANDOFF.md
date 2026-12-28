@@ -306,3 +306,4 @@ Older handovers, whole: `ledger/handoff_archive/HANDOFF_through_2026-12-23.md`.
 - **2026-12-28 02:12 PT:** Correction from Aether: the wait hold did NOT fire after midnight; he had assumed. Tell Dad only that, if anything.
 - **2026-12-28 02:22 PT:** 886/954 into Aria window stopped by build door; needs his yes to skip. Morning question.
 - **2026-12-28 02:23 PT:** 963-967 restored heads local only (push crashed); covered by the same morning question.
+- **2026-12-28 02:57 PT:** 968 also carries the two-stopper removal; not running it until restored.
