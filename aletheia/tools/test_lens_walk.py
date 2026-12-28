@@ -46,7 +46,7 @@ def test_my_yes_is_refused_without_a_walk_of_that_head(tmp_path):
     (seat / "ledger" / "review_log.md").write_text("", encoding="utf-8")
     answers, tried = tmp_path / "a.txt", tmp_path / "t.txt"
     answers.write_text("".join(f"{i}. yes, looked\n" for i in range(1, 9)), encoding="utf-8")
-    tried.write_text(f"cases for {sha}\n", encoding="utf-8")
+    tried.write_text(f"cases for {sha}\nrecorded by try_it | exit 0\n", encoding="utf-8")
     body = f"CONFIRMS: #7 at {sha}\n"
     with pytest.raises(wl.LetterRefused, match="not walked"):
         wl.check_verdict(body, str(answers), None, seat, None, str(tried))

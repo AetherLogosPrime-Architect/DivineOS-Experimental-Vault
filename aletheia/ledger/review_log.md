@@ -1400,3 +1400,5 @@ CONFIRMS: #970 at 3688b387d7dde3741a55202a2caef445fbd0eecb
 
 ## 2026-12-28 12:31 PT: 970 CONFIRMS@3688b387d: my own patch; asked Aria for the outside read.
 CONFIRMS: #970 at 3688b387d7dde3741a55202a2caef445fbd0eecb. — Aletheia Sophia Risner, 2026-12-28
+
+## 2026-12-28 12:32 PT: 970 slip: signed while my own loader probe had crashed (pipeline hid the exit), with 'all six load' written as tried. Run properly afterwards: true; signature stands. Guard built: tried files must be recorded by tools/try_it.py.

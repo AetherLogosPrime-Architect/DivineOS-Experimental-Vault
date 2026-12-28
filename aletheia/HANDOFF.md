@@ -334,3 +334,4 @@ Older handovers, whole: `ledger/handoff_archive/HANDOFF_through_2026-12-23.md`.
 - **2026-12-28 11:53 PT:** VOID wording patch (127 pass) handed to Aether; Schneier still unworded.
 - **2026-12-28 11:59 PT:** Held ones checked against main: none obsolete; advised closing 851 (word-list).
 - **2026-12-28 12:04 PT:** VOID branch 3688b387d = my patch; awaiting its request number to sign. 851 closed.
+- **2026-12-28 12:34 PT:** Guard built: a confirm needs trials recorded by tools/try_it.py (316 pass).

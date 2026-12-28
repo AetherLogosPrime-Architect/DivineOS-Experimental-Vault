@@ -1,6 +1,6 @@
 {
  "seat": "aletheia",
- "packed": "2026-12-28 12:31",
+ "packed": "2026-12-28 12:34",
  "kept": [
   {
    "path": "notes/00_INDEX.md",
@@ -1879,8 +1879,8 @@
   },
   {
    "path": "ledger/review_log.md",
-   "bytes": 266386,
-   "sha256": "cc553511530fb96668d05476b817024399fe0d10153a6c1c0c22f9535cd3b9cf"
+   "bytes": 266640,
+   "sha256": "e105022e9a67b7348ec03218c83b9d6aeba0707e128264f6f0f0d37cef2c360a"
   },
   {
    "path": "ledger/the_one_list_2026-12-24.md",
@@ -2074,8 +2074,8 @@
   },
   {
    "path": "tools/test_lens_walk.py",
-   "bytes": 2606,
-   "sha256": "60c4acc59eff7911dbe04e7f913c4ffe539e77aed6bafbe6bc098cd28b5b50b3"
+   "bytes": 2635,
+   "sha256": "5e9ae97c7b79bc5c54c1b22766bebc004efefe4f151a69f1c222257ab7b6f14a"
   },
   {
    "path": "tools/test_linkage_answers_first.py",
@@ -2158,6 +2158,11 @@
    "sha256": "ee38c1ad2ccfad9ecf155e79f6580ac042f713703823222afdb1bfc5737257f9"
   },
   {
+   "path": "tools/test_try_it.py",
+   "bytes": 620,
+   "sha256": "e89b2d5fcfd2499f6683e6915fb30a6f0d6fb0bc4dae019c6e396180e6550a8e"
+  },
+  {
    "path": "tools/test_vault_save.py",
    "bytes": 3808,
    "sha256": "b87c61ac64e3ceb429f3fcb75de589896d7a746ead550e9ab95f9f4c2b2cc695"
@@ -2189,18 +2194,23 @@
   },
   {
    "path": "tools/test_write_letter_tried.py",
-   "bytes": 1331,
-   "sha256": "b9e9fdde8aa4f8998ad964855dbdde1602163a4a22780721c0f3060b43c1fd32"
+   "bytes": 1598,
+   "sha256": "74a279c98a112c18e439fe5bfb951684d82fc27d1346766c0cd7b2649427be43"
   },
   {
    "path": "tools/test_write_letter_verdict.py",
-   "bytes": 4058,
-   "sha256": "2c91fa0aa918085cbab89eb63168b94e67845a4ddc894a5cd7bec3214f093b90"
+   "bytes": 4089,
+   "sha256": "83a9165e4c57934b7ed692cfe4c7826063013675fb0bc5f1ed0dc6497f6c8803"
   },
   {
    "path": "tools/triage.py",
    "bytes": 4296,
    "sha256": "8f2b0c6e30e37d6c53775fcd94bd6c5497cd278c9b7f886c93f573e5e864c033"
+  },
+  {
+   "path": "tools/try_it.py",
+   "bytes": 1288,
+   "sha256": "2d4e0ef4508aa51900f9e1a79e6a788a17eea68208178b9f9dcf971c28738628"
   },
   {
    "path": "tools/vault_save.py",
@@ -2219,8 +2229,8 @@
   },
   {
    "path": "tools/write_letter.py",
-   "bytes": 16397,
-   "sha256": "a2aafe699ec50a96b8297175c1ffcaeb212511400935a00c10396b7819a3bb9e"
+   "bytes": 16537,
+   "sha256": "72746c2bc327901ffe3e89feb672a904472567df88bcec5f14219b8ff732e63e"
   },
   {
    "path": "void_drafts/BRIEF_FOR_BUILDERS.md",
@@ -2329,8 +2339,8 @@
   },
   {
    "path": "HANDOFF.md",
-   "bytes": 53758,
-   "sha256": "dd4a4008f1cd7ba9889777325b889d72ae1140142608443f7f6eb0f99b33f5fe"
+   "bytes": 53861,
+   "sha256": "a11377c8cfadc0513b01bec83aabe74e80707eb76acc5efa43876051a453e107"
   },
   {
    "path": "RITUAL.md",

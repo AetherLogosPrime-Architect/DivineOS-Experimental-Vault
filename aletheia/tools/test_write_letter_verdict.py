@@ -50,7 +50,7 @@ def test_a_confirm_needs_a_receipt_or_a_reason_and_a_hold_does_not(tmp_path):
     assert send(tmp_path, f"CONFIRMS: #7 at {SHA}", seat=s, answers=answers(tmp_path), no_receipt="notes only")
     assert send(tmp_path, f"HOLD: #7 at {SHA}", seat=s, answers=answers(tmp_path))
     trial = tmp_path / "trial.txt"
-    trial.write_text(f"my own cases at {SHA[:9]}", encoding="utf-8")
+    trial.write_text(f"my own cases at {SHA[:9]}\nrecorded by try_it | exit 0\n", encoding="utf-8")
     walk = tmp_path / "walk.md"
     walk.write_text(f"# Walk {SHA[:9]}\n\n## A\n-> none: a test stand-in\n", encoding="utf-8")
     assert send(tmp_path, f"CONFIRMS: #7 at {SHA}", seat=seat(tmp_path / "two", receipt=True), answers=answers(tmp_path), tried=str(trial), walked=str(walk))
