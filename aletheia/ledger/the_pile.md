@@ -124,3 +124,4 @@ After family day: house counters tripped on poker moves and one stopped a move m
 2026-12-27: follow-ups: 964 (settle coupled to the surfaces file; silent on a missing record); 886 (renamed source not restored in without-run; both-fail tests not called blind).
 2026-12-28: sys.stdin.read() used elsewhere in the house may garble UTF-8 on Windows the same way as 899 did; sweep once 899 is mended.
 2026-12-28: build door should tell a carry of an already confirmed head from a new build (Aria, 886 into her window).
+MAP RE-CHECK 2026-12-28 (main afda51aff): re-run by me today and still true: wwnd-tool-prime prints plain stdout (not delivered per docs); _lib.sh names itself in 394 of the last 400 liveness rows (log is 276k rows); the dead reply check; warrants.py circular import when imported first. Still a helper's word (my probe could not set up the case): safe-opposite-edit-check, rederivation-detector.

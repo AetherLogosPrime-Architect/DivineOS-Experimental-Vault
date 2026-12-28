@@ -65,7 +65,7 @@ Proved by tools/map_stamp.py and by watched probes. A dash means NOT PROVED, nev
 | cli/search_commands.py | module | yes | differs in aether and aria | yes | - | - | bites |
 | core/memory_linkage.py | module | yes | differs in aether and aria | yes | - | - | bites |
 | core/memory_linkage_retriever.py | module | yes | differs in aether and aria | yes | - | - | bites |
-| core/memory_linkage_retriever_v2.py | module | yes | differs in aether and aria | yes | - | - | tests already red or too slow |
+| core/memory_linkage_retriever_v2.py | module | yes | differs in aether and aria | yes | - | - | bites |
 | core/mid_turn_surfacer.py | module | yes | yes | yes | - | - | bites |
 | core/goal_adjacency.py | module | yes | differs in aether and aria | yes | - | - | bites |
 | core/operating_loop/context_surfacer.py | module | yes | yes | yes | - | - | bites |

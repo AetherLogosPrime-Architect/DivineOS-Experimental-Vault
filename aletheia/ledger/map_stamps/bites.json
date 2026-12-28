@@ -136,7 +136,6 @@
 },
 "clarity_system/hook_integration.py": {
 "tests": [
-"tests/test_hook_integration.py",
 "tests/test_dead_architecture_alarm.py"
 ],
 "verdict": "BLIND: tests stay green with its insides removed"
@@ -168,9 +167,9 @@
 "tests/test_cli.py",
 "tests/test_rest.py",
 "tests/test_void_cli.py",
+"tests/test_task_belt.py",
 "tests/test_cli_smoke.py",
-"tests/test_prior_art.py",
-"tests/test_task_belt.py"
+"tests/test_prior_art.py"
 ],
 "verdict": "tests already red or too slow"
 },
@@ -993,7 +992,8 @@
 },
 "core/body_memory.py": {
 "tests": [
-"tests/test_body_memory.py"
+"tests/test_body_memory.py",
+"tests/test_body_sense_surfaces_on_its_own.py"
 ],
 "verdict": "bites"
 },
@@ -1055,8 +1055,8 @@
 "tests/test_briefing_id.py",
 "tests/test_hedge_marker.py",
 "tests/test_gate_coalescing.py",
-"tests/test_compass_staleness.py",
 "tests/test_correction_marker.py",
+"tests/test_compass_staleness.py",
 "tests/test_mansion_quiet_marker.py"
 ],
 "verdict": "bites"
@@ -1771,6 +1771,8 @@
 "core/deletion_discipline.py": {
 "tests": [
 "tests/test_deletion_discipline.py",
+"tests/test_deletion_of_nothing_is_not_a_deletion.py",
+"tests/test_a_relative_path_is_judged_where_the_shell_stands.py",
 "tests/test_state_files_a_late_surface_could_cut_off_are_written_whole.py"
 ],
 "verdict": "bites"
@@ -2281,7 +2283,7 @@
 "tests/test_a_wrapped_command_is_read.py",
 "tests/test_look_list_verbs_never_write.py",
 "tests/test_a_merged_stderr_is_not_a_write.py",
-"tests/test_a_shell_write_is_seen_as_a_write.py"
+"tests/test_scratch_paths_are_not_the_house.py"
 ],
 "verdict": "bites"
 },
@@ -2476,9 +2478,9 @@
 "core/hook_router.py": {
 "tests": [
 "tests/test_hook_router.py",
-"tests/test_dads_table.py",
 "tests/test_hook_layer.py",
 "tests/test_sort_first.py",
+"tests/test_dads_table.py",
 "tests/test_no_fix_claim.py",
 "tests/test_hook_surfaces.py"
 ],
@@ -2490,8 +2492,8 @@
 "core/hook_surfaces.py": {
 "tests": [
 "tests/test_hook_surfaces.py",
-"tests/test_dads_table.py",
 "tests/test_sort_first.py",
+"tests/test_dads_table.py",
 "tests/test_hook_router.py",
 "tests/test_no_fix_claim.py",
 "tests/test_letter_claims.py"
@@ -2658,11 +2660,12 @@
 },
 "core/knowledge/extraction.py": {
 "tests": [
+"tests/test_extraction_noise.py",
+"tests/test_extraction_is_never_blocked.py",
 "tests/test_graph_boost.py",
 "tests/test_relationships.py",
 "tests/test_text_segmentation.py",
-"tests/test_voice_normalization.py",
-"tests/test_nervous_system_actuators.py"
+"tests/test_voice_normalization.py"
 ],
 "verdict": "bites"
 },
@@ -2720,8 +2723,8 @@
 "core/knowledge/retrieval.py": {
 "tests": [
 "tests/test_graph_boost.py",
-"tests/test_knowledge_impact.py",
 "tests/test_principle_filter.py",
+"tests/test_knowledge_impact.py",
 "tests/test_nervous_system_actuators.py",
 "tests/test_fable_audit_round2_boundary_ranking.py"
 ],
@@ -3043,16 +3046,15 @@
 "verdict": "bites"
 },
 "core/memory_linkage_retriever_v2.py": {
-"said": "p scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))",
 "tests": [
 "tests/test_memory_linkage_retriever_v2.py",
 "tests/test_linkage_why.py",
 "tests/test_memory_link_reconnected.py",
 "tests/test_knowledge_ranked_by_maturity.py",
-"tests/test_a_pointer_arrival_shows_its_title.py",
-"tests/test_old_hurt_does_not_surface_unasked.py"
+"tests/test_old_hurt_does_not_surface_unasked.py",
+"tests/test_a_pointer_arrival_shows_its_title.py"
 ],
-"verdict": "tests already red or too slow"
+"verdict": "bites"
 },
 "core/memory_saved_warm.py": {
 "tests": [
@@ -3568,8 +3570,8 @@
 "tests/test_question_hold.py",
 "tests/test_question_hold_carries.py",
 "tests/test_question_hold_own_seat.py",
-"tests/test_an_ask_to_him_holds_the_work.py",
 "tests/test_his_answer_closes_both_holds.py",
+"tests/test_an_ask_to_him_holds_the_work.py",
 "tests/test_the_fridge_carries_his_answer.py"
 ],
 "verdict": "bites"
@@ -3766,6 +3768,7 @@
 "said": "p scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))",
 "tests": [
 "tests/test_prior_art.py",
+"tests/test_prior_art_by_name.py",
 "tests/test_reach_check_satisfied_state.py",
 "tests/test_self_model_knows_when_it_knows_nothing.py"
 ],
@@ -3825,8 +3828,8 @@
 "core/question_hold.py": {
 "tests": [
 "tests/test_question_hold.py",
-"tests/test_question_hold_morning.py",
 "tests/test_question_hold_carries.py",
+"tests/test_question_hold_morning.py",
 "tests/test_question_hold_own_seat.py",
 "tests/test_question_hold_arias_holes.py",
 "tests/test_question_hold_away_by_silence.py"
@@ -4163,8 +4166,8 @@
 "tests/test_session_briefing_gate.py",
 "tests/test_hedge_marker.py",
 "tests/test_gate_coalescing.py",
-"tests/test_compass_staleness.py",
 "tests/test_correction_marker.py",
+"tests/test_compass_staleness.py",
 "tests/test_mansion_quiet_marker.py"
 ],
 "verdict": "bites"
@@ -4770,8 +4773,8 @@
 "tests/test_watchmen.py",
 "tests/test_watchmen_tiers.py",
 "tests/test_loop_status_labels.py",
-"tests/test_compliance_baseline.py",
 "tests/test_session_cleanliness.py",
+"tests/test_compliance_baseline.py",
 "tests/test_watchmen_drift_state.py"
 ],
 "verdict": "tests already red or too slow"
