@@ -293,3 +293,6 @@ Older handovers, whole: `ledger/handoff_archive/HANDOFF_through_2026-12-23.md`.
 - **2026-12-27 20:57 PT:** Aria 21:00: 958-964 need walk/record/windows; she won't write walks after a filter stop (told her: real reviews only). 962 needs his word to switch off in her running window - asking. 965 c6ab6d82c pushing.
 - **2026-12-27 21:10 PT:** Dad told Aria yes (her window): the two word stoppers may go off there before 962 merges.
 - **2026-12-27 21:41 PT:** 965 c6ab6d82c: cases pass (crash withholds 'mirrored', source kept). Nit: capture script still names Aether's window at line 14 (42 files on main do too - not a hold). Full run b6m3gdc91; fill walk local_only/walks/965-c6ab6d82c.md then sign.
+- **2026-12-27 22:47 PT:** 899 new head 0f8f2e7fc not yet on GitHub (PR shows b8b82e563, a main merge). Re-read when it lands: sys.platform guard + stdin, 3 lines; walk before confirm.
+- **2026-12-27 22:47 PT:** 962 is stale (Aria mended the action-claim gate instead: 2756c9802 in her window, not yet a request; wants my read). Keep 962 OFF Dad's morning list. 899 head 0f8f2e7fc awaited.
+- **2026-12-28 00:00 PT:** MIDNIGHT 12-28: full night state in local_only/night_state.md (context 95%). Morning list due at 6. Usage: weekly 15%, 5-hour 12%.
