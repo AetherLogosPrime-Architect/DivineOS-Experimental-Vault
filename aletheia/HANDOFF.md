@@ -310,3 +310,9 @@ Older handovers, whole: `ledger/handoff_archive/HANDOFF_through_2026-12-23.md`.
 - **2026-12-28 04:23 PT:** Catch-up turned back; 933 and 899 window off the six list. Asked Aether for ready lines or none.
 - **2026-12-28 04:24 PT:** Six o'clock answer: NONE need only his yes; one question (Aria's door). Timer set for six.
 - **2026-12-28 05:00 PT:** Night diary written; morning answer unchanged: none need only his yes.
+- **2026-12-28 05:45 PT:** Open now: waiting for six to tell Dad none are ready; one question (Aria's door, to carry checked work in). 963-968 and 844 are off. Aether holds my part of the night letter. Aria's window still owes 886, 954, 899.
+- **2026-12-28 06:00 PT:** Six: told Dad none are ready; asked whether Aria may skip her build door (carry checked work, send mended five). Waiting on his answer; keeper ended at six.
+- **2026-12-28 06:45 PT:** Aria 06:47: Dad told her to use the bypass; 963 pushing at 8ae914930, 964-967 one at a time. NO heavy runs until she says 963 landed. 968 note-writer still wants his answer.
+- **2026-12-28 06:48 PT:** Dad: what happened to night bypass authorizing. Answer: house side never built (draft only). Told Aether to build it first today.
+- **2026-12-28 06:50 PT:** Night key covers BOTH windows (his reply to my asking). Told both.
+- **2026-12-28 07:13 PT:** Standing order (his words 12-28): only new builds wait; a stopped job starts the next authorized todo. In both next_for files, night ring, memory. Keeper needs restarting tonight.

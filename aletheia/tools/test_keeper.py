@@ -62,3 +62,10 @@ def test_a_ring_names_their_own_next_thing(tmp_path):
     (tmp_path / "next_for_aria.md").write_text("1. open the request\n", encoding="utf-8")
     assert "open the request" in keeper.next_item("Aria", tmp_path)
     assert "next thing" in keeper.next_item("Aether", tmp_path)
+
+
+def test_a_stopped_job_sends_them_to_the_next_authorized_todo_not_to_rest():
+    """Dad, 2026-12-28: thousands of todos already authorized, so he should never wake to nothing done."""
+    text = " ".join(keeper.BODY.split())
+    assert "take the next todo already authorized" in text
+    assert "Only new builds wait for him" in text
