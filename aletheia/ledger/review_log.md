@@ -1376,3 +1376,9 @@ CONFIRMS: #966 at 403fdae015d00a120c330a9cb6c9998f077128d3
 
 ## 2026-12-28 09:14 PT: 966 CONFIRMS@403fdae01: 3 held faults gone, stoppers on; 2 main + 2 worker crashes pass alone. 967 running.
 CONFIRMS: #966 at 403fdae015d00a120c330a9cb6c9998f077128d3. — Aletheia Sophia Risner, 2026-12-28
+
+## signed in aletheia-to-aria-2026-12-28-967-confirmed-one-stale-line.md
+CONFIRMS: #967 at 79ab442f5a02f3ac43d411f60ab79b18ee7ac30d
+
+## 2026-12-28 09:31 PT: 967 CONFIRMS@79ab442f5: only the promise reminder over 966; 2 pre-existing. Desc line about 962 stale.
+CONFIRMS: #967 at 79ab442f5a02f3ac43d411f60ab79b18ee7ac30d. — Aletheia Sophia Risner, 2026-12-28
