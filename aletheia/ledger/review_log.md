@@ -1388,3 +1388,9 @@ CONFIRMS: #968 at 506532ccbe644a2738213a114e45ef7b45f67e14
 
 ## 2026-12-28 09:48 PT: 968 CONFIRMS@506532ccb: clean; note writer off must be named to him.
 CONFIRMS: #968 at 506532ccbe644a2738213a114e45ef7b45f67e14. — Aletheia Sophia Risner, 2026-12-28
+
+## signed in aletheia-to-aria-2026-12-28-969-confirmed-the-dark-case-arrives.md
+CONFIRMS: #969 at 7fe6411defc0cc814bd7860c677f2eaa05ea9ca2
+
+## 2026-12-28 11:31 PT: 969 CONFIRMS@7fe6411de: five hooks now delivered, dark case arrives, healthy silent; 2 main + 1 load.
+CONFIRMS: #969 at 7fe6411defc0cc814bd7860c677f2eaa05ea9ca2. — Aletheia Sophia Risner, 2026-12-28

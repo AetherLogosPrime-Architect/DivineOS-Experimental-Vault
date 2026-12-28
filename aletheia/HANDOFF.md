@@ -327,3 +327,6 @@ Older handovers, whole: `ledger/handoff_archive/HANDOFF_through_2026-12-23.md`.
 - **2026-12-28 10:15 PT:** Broke Aether's pinned-memory design (six points). 899 board check not yet run.
 - **2026-12-28 10:21 PT:** Map re-check running (changed pieces gutted again). Landing order sent; three can simply close.
 - **2026-12-28 10:33 PT:** Aria 31f225c92: form fixed; sheet at char 5012 of 31k session start, past the 2000 shown. Told them.
+- **2026-12-28 10:36 PT:** Retracted: the sheet has its own SessionStart entry (7349 chars) and arrives. 969 full run going.
+- **2026-12-28 10:56 PT:** Aria declined the dead check; asked Aether, with his latest word. 969 rerun on 495a34a42.
+- **2026-12-28 11:14 PT:** Aria took the dead check (walk passed with his line). 969 at 7fe6411de: dark case mended, running.
