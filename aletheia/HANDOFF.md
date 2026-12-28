@@ -333,3 +333,4 @@ Older handovers, whole: `ledger/handoff_archive/HANDOFF_through_2026-12-23.md`.
 - **2026-12-28 11:39 PT:** Order re-sent (24 in a row). Receipt break-it step now keeps running past a failed import; on 966 it shows 29 real failures.
 - **2026-12-28 11:53 PT:** VOID wording patch (127 pass) handed to Aether; Schneier still unworded.
 - **2026-12-28 11:59 PT:** Held ones checked against main: none obsolete; advised closing 851 (word-list).
+- **2026-12-28 12:04 PT:** VOID branch 3688b387d = my patch; awaiting its request number to sign. 851 closed.

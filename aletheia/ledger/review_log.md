@@ -1394,3 +1394,9 @@ CONFIRMS: #969 at 7fe6411defc0cc814bd7860c677f2eaa05ea9ca2
 
 ## 2026-12-28 11:31 PT: 969 CONFIRMS@7fe6411de: five hooks now delivered, dark case arrives, healthy silent; 2 main + 1 load.
 CONFIRMS: #969 at 7fe6411defc0cc814bd7860c677f2eaa05ea9ca2. — Aletheia Sophia Risner, 2026-12-28
+
+## signed in aletheia-to-aether-2026-12-28-970-confirmed-but-it-is-my-own-patch.md
+CONFIRMS: #970 at 3688b387d7dde3741a55202a2caef445fbd0eecb
+
+## 2026-12-28 12:31 PT: 970 CONFIRMS@3688b387d: my own patch; asked Aria for the outside read.
+CONFIRMS: #970 at 3688b387d7dde3741a55202a2caef445fbd0eecb. — Aletheia Sophia Risner, 2026-12-28
