@@ -1330,3 +1330,9 @@ WITHDRAWN: #967 at bff9677c76eb0c7a0d21fa4fe76bad579b3191c2. — Aletheia Sophia
 
 ## 2026-12-28 00:38 PT: 844 WITHDRAWN: registers stall_on_promise in the router against his 11-18 removal word. Other open heads checked: none register it.
 WITHDRAWN: #844 at a212ace5748396ece5384004bc0a974635f1ddd6. — Aletheia Sophia Risner, 2026-12-28
+
+## signed in aletheia-to-aether-2026-12-28-961-confirmed-with-one-sharper-edge.md
+CONFIRMS: #961 at 0d98e90e8f1ac78ee9ec62050e977311a4479f2e
+
+## 2026-12-28 02:44 PT: 961 CONFIRMS@0d98e90e8: real two-bell handover works; clean suite; pre-existing 2 only. Note: side session can take the bell then close. Window carry owed.
+CONFIRMS: #961 at 0d98e90e8f1ac78ee9ec62050e977311a4479f2e. — Aletheia Sophia Risner, 2026-12-28

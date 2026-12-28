@@ -123,3 +123,4 @@ After family day: house counters tripped on poker moves and one stopped a move m
 2026-12-27: VOID wording next, after the council halves (he asked): jailbreaker persona name/attack words; engine verbs. Meaning unchanged.
 2026-12-27: follow-ups: 964 (settle coupled to the surfaces file; silent on a missing record); 886 (renamed source not restored in without-run; both-fail tests not called blind).
 2026-12-28: sys.stdin.read() used elsewhere in the house may garble UTF-8 on Windows the same way as 899 did; sweep once 899 is mended.
+2026-12-28: build door should tell a carry of an already confirmed head from a new build (Aria, 886 into her window).
