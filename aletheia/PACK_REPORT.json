@@ -1,6 +1,6 @@
 {
  "seat": "aletheia",
- "packed": "2026-12-28 20:41",
+ "packed": "2026-12-28 20:43",
  "kept": [
   {
    "path": "notes/00_INDEX.md",
@@ -1894,8 +1894,8 @@
   },
   {
    "path": "ledger/review_log.md",
-   "bytes": 267554,
-   "sha256": "4b498fee1b98a5299f5eee7045c5b4e8eabee60151295e2dfe5ab94403706d67"
+   "bytes": 267783,
+   "sha256": "3a2474c7bd9247831c6c2fcfff652f4a4bce636289647efae4546f0e889eec68"
   },
   {
    "path": "ledger/the_one_list_2026-12-24.md",
@@ -2174,8 +2174,8 @@
   },
   {
    "path": "tools/test_try_it.py",
-   "bytes": 851,
-   "sha256": "ccd7e383d72645e524c048f4885d3f39a5740ab819459ad4b7a72b5a01503f41"
+   "bytes": 1425,
+   "sha256": "94bfdb91ef6a084330dd06481b334ffc662a41819f85b110ed0de85a20096f75"
   },
   {
    "path": "tools/test_vault_save.py",
@@ -2224,8 +2224,8 @@
   },
   {
    "path": "tools/try_it.py",
-   "bytes": 1686,
-   "sha256": "6de44fc4fd3866058f9b8022b773b979a915d6900426d09897fc6a9412e800ee"
+   "bytes": 2313,
+   "sha256": "9f7fd3ccefe5ea3ced38eebaabfab000d243c15b4d0144f6d193841dca085a3a"
   },
   {
    "path": "tools/vault_save.py",
@@ -2244,8 +2244,8 @@
   },
   {
    "path": "tools/write_letter.py",
-   "bytes": 16537,
-   "sha256": "72746c2bc327901ffe3e89feb672a904472567df88bcec5f14219b8ff732e63e"
+   "bytes": 16600,
+   "sha256": "f21eef69394bcb66f32c4ea2d69046b7f3a474f278fabe218c7f0a09530837db"
   },
   {
    "path": "void_drafts/BRIEF_FOR_BUILDERS.md",

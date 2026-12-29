@@ -1420,3 +1420,5 @@ CONFIRMS: #957 at f5271d5c78d37946e77a6129bf1f61307eb53fbd
 
 ## 2026-12-28 20:41 PT: 957 CONFIRMS@f5271d5c7: tests only, identical change; 2 pre-existing.
 CONFIRMS: #957 at f5271d5c78d37946e77a6129bf1f61307eb53fbd. — Aletheia Sophia Risner, 2026-12-28
+
+## 2026-12-28 20:43 PT: 957 slip: signed while my own trial had recorded exit 1 (chained in one command again). Cause: extract without git history; with history 28 pass, signature stands. Guard now refuses any unsaid red trial.

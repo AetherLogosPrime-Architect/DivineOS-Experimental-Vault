@@ -110,7 +110,7 @@ def tried_on(path, sha):
         text = pathlib.Path(path).read_text(encoding="utf-8", errors="replace")
     except (OSError, TypeError):
         return False
-    return sha[:9] in text and try_it.MARK in text  # something ran and was written down by the runner (12-28)
+    return sha[:9] in text and try_it.MARK in text and not try_it.red(text)  # it ran, and nothing failed unsaid
 
 
 def walk_missing(walked, sha) -> str:
@@ -164,7 +164,7 @@ def check_verdict(body, answers, no_receipt, seat=SEAT, was_held=None, tried=Non
                                 "tools/receipt.py, or say why there is none with --no-receipt \"reason\"")
         if kind == "CONFIRMS" and not no_receipt and not tried_on(tried, sha):
             raise LetterRefused(f"CONFIRMS #{number} at {sha[:9]}: where did I try it with cases its author did not write? "
-                                "Run each with tools/try_it.py FILE SHA -- command (it writes down what really happened), and pass --tried FILE.")
+                                "Run each with tools/try_it.py FILE SHA -- command (it writes down what really happened; a failed trial you did not mark --expect-fail stops the yes), and pass --tried FILE.")
         if kind == "CONFIRMS" and not no_receipt and (why := walk_missing(walked, sha)):
             raise LetterRefused(f"CONFIRMS #{number} at {sha[:9]}: {why}. Draw one (tools/lens_walk.py draw {number}-{sha[:9]}), "
                                 "answer each lens with what I tried or why there is nothing to try, and pass --walked FILE.")
