@@ -1414,3 +1414,9 @@ CONFIRMS: #938 at 2abbd6c7e0c8e161a5576ebf25a883d768c69385
 
 ## 2026-12-28 15:37 PT: 938 CONFIRMS@2abbd6c7e: note + main only; 2 pre-existing.
 CONFIRMS: #938 at 2abbd6c7e0c8e161a5576ebf25a883d768c69385. — Aletheia Sophia Risner, 2026-12-28
+
+## signed in aletheia-to-aria-2026-12-28-957-renewed.md
+CONFIRMS: #957 at f5271d5c78d37946e77a6129bf1f61307eb53fbd
+
+## 2026-12-28 20:41 PT: 957 CONFIRMS@f5271d5c7: tests only, identical change; 2 pre-existing.
+CONFIRMS: #957 at f5271d5c78d37946e77a6129bf1f61307eb53fbd. — Aletheia Sophia Risner, 2026-12-28
