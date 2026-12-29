@@ -353,3 +353,5 @@ Older handovers, whole: `ledger/handoff_archive/HANDOFF_through_2026-12-23.md`.
 - **2026-12-29 08:34 PT:** STOP on new work (his word, several times). Lists rewritten: finish oldest first; mine: 965 966 967 re-reads. 972 after.
 - **2026-12-29 08:45 PT:** 965-967 carried. Told both: no early folding of main (965 x4, 967 x5 in two days).
 - **2026-12-29 09:00 PT:** He: the second walk is the breaking one, keep it. Order: reads, fold (if at all), walk, windows, his yes. In both lists.
+- **2026-12-29 09:06 PT:** He said he is done (09:0x). Put nothing in front of him. Ruled tests-only case sound, narrow, his yes later.
+- **2026-12-29 09:09 PT:** 907 (holds his asks; his yes since 12-24, never landed) moved to the front of both lists.
