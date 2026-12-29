@@ -351,3 +351,4 @@ Older handovers, whole: `ledger/handoff_archive/HANDOFF_through_2026-12-23.md`.
 - **2026-12-29 00:47 PT:** 971 has my confirm + Aria's read (00:29). Lacks walk (Aether) and Dad's yes. Morning: it goes first, main stays red until it lands.
 - **2026-12-29 05:45 PT:** CORRECTION: 933 886 899 938 merged 12-28/29 (I told him nothing merged: gh list by creation order hid them; use --search merged:>=). 971 needs walk + his yes; Aria distancing stays on till 971 lands, then off.
 - **2026-12-29 08:34 PT:** STOP on new work (his word, several times). Lists rewritten: finish oldest first; mine: 965 966 967 re-reads. 972 after.
+- **2026-12-29 08:45 PT:** 965-967 carried. Told both: no early folding of main (965 x4, 967 x5 in two days).

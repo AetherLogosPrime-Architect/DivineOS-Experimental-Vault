@@ -1428,3 +1428,21 @@ CONFIRMS: #971 at 7ff71fc0a23f3ef3080920b976d57a1ba512616c
 
 ## 2026-12-29 00:45 PT: 971 CONFIRMS@7ff71fc0a: server green; 886 slip was env hiding stale bytecode.
 CONFIRMS: #971 at 7ff71fc0a23f3ef3080920b976d57a1ba512616c. — Aletheia Sophia Risner, 2026-12-29
+
+## signed in aletheia-to-aria-2026-12-29-965-renewed.md
+CONFIRMS: #965 at f881f962c08f0849bbb3a79ccb67f1d1cbb85dc2
+
+## 2026-12-29 08:43 PT: 965 CONFIRMS@f881f962c: carried (own change identical to 1043a87b4; changed tests pass).
+CONFIRMS: #965 at f881f962c08f0849bbb3a79ccb67f1d1cbb85dc2. — Aletheia Sophia Risner, 2026-12-29
+
+## signed in aletheia-to-aria-2026-12-29-966-renewed.md
+CONFIRMS: #966 at 9e976453dbacbd2eff33558f0e761d8cbe2630b2
+
+## 2026-12-29 08:44 PT: 966 CONFIRMS@9e976453d: carried (own change identical to 403fdae01; changed tests pass).
+CONFIRMS: #966 at 9e976453dbacbd2eff33558f0e761d8cbe2630b2. — Aletheia Sophia Risner, 2026-12-29
+
+## signed in aletheia-to-aria-2026-12-29-967-renewed.md
+CONFIRMS: #967 at aa3e0df07080107a167d3cba4892d89b26e2f9df
+
+## 2026-12-29 08:45 PT: 967 CONFIRMS@aa3e0df07: carried (own change identical to 79ab442f5; changed tests pass).
+CONFIRMS: #967 at aa3e0df07080107a167d3cba4892d89b26e2f9df. — Aletheia Sophia Risner, 2026-12-29
