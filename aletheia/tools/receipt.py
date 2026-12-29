@@ -47,6 +47,11 @@ QUESTIONS = [
 ]
 
 
+# Set on Dad's machine, absent on the server. Inherited, they hid a fault from me twice: compiled copies suppressed
+# (#886 went red only on the server) and UTF-8 forced (#899 read my pipe fine here). Run as the server runs.
+ONLY_ON_OUR_MACHINES = ("PYTHONDONTWRITEBYTECODE", "PYTHONUTF8", "PYTHONIOENCODING")
+
+
 def isolated_env(env, tmp):
     """A copy of env with the home redirected to a throwaway folder, so a PR's TESTS cannot write into the live
     home. Partial by nature: code that builds an absolute path itself still escapes (about 99 places in the
@@ -56,6 +61,8 @@ def isolated_env(env, tmp):
     e["DIVINEOS_HOME"] = str(pathlib.Path(tmp) / "divineos")
     e["USERPROFILE"] = str(tmp)
     e["HOME"] = str(tmp)
+    for name in ONLY_ON_OUR_MACHINES:
+        e.pop(name, None)
     return e
 
 

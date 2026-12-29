@@ -239,3 +239,9 @@ def test_one_unimportable_file_does_not_hide_the_failures_of_the_rest():
     assert receipt.collection_only(2, "ERROR collecting tests/test_x.py")
     assert receipt.collection_only(1, "ERROR collecting tests/test_x.py\n1 error in 1s")
     assert not receipt.collection_only(1, "ERROR collecting tests/test_x.py\nFAILED tests/test_y.py::t\n2 failed, 1 error in 1s")
+
+
+def test_my_runs_do_not_inherit_what_the_server_does_not_have(tmp_path):
+    import receipt
+    e = receipt.isolated_env({"PYTHONDONTWRITEBYTECODE": "1", "PYTHONUTF8": "1", "PATH": "x"}, tmp_path)
+    assert "PYTHONDONTWRITEBYTECODE" not in e and "PYTHONUTF8" not in e and e["PATH"] == "x"
