@@ -341,3 +341,4 @@ Older handovers, whole: `ledger/handoff_archive/HANDOFF_through_2026-12-23.md`.
 - **2026-12-28 16:19 PT:** Open now: gave him the day's summary. Waiting: 957 new head (renew), Aria's line on 970, Aether asking him about 933 and checking 899. Night: restart keeper --from 20 --until 6 before 23:00; night key not built.
 - **2026-12-28 16:44 PT:** He says he asked for the two off while fixed. Gave him a switch (tested on copies); asked Aether for a small main request.
 - **2026-12-28 17:03 PT:** He said stop nudging them (does nothing). Keeper stopped; do NOT restart, tonight included, unless he asks. Replaces the earlier night-restart line.
+- **2026-12-28 17:04 PT:** At his word I ran the switch on both live windows (backups beside settings; undo: turn_off_word_list_checks.py back). Small main request still owed.
