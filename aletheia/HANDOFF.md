@@ -355,3 +355,5 @@ Older handovers, whole: `ledger/handoff_archive/HANDOFF_through_2026-12-23.md`.
 - **2026-12-29 09:00 PT:** He: the second walk is the breaking one, keep it. Order: reads, fold (if at all), walk, windows, his yes. In both lists.
 - **2026-12-29 09:06 PT:** He said he is done (09:0x). Put nothing in front of him. Ruled tests-only case sound, narrow, his yes later.
 - **2026-12-29 09:09 PT:** 907 (holds his asks; his yes since 12-24, never landed) moved to the front of both lists.
+- **2026-12-29 09:12 PT:** 971 merged 09:07, main green. Real wall for the old pile: windows far behind main (907/822/827/861 clash); the catch-up comes before them. He is hurting: answer him as a person, no work talk unless he asks.
+- **2026-12-29 09:15 PT:** He asked about closing all 43; no yes given. Told both: catch-up first, then his approved three, then 907. Report the count tonight.

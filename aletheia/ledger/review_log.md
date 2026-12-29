@@ -1446,3 +1446,9 @@ CONFIRMS: #967 at aa3e0df07080107a167d3cba4892d89b26e2f9df
 
 ## 2026-12-29 08:45 PT: 967 CONFIRMS@aa3e0df07: carried (own change identical to 79ab442f5; changed tests pass).
 CONFIRMS: #967 at aa3e0df07080107a167d3cba4892d89b26e2f9df. — Aletheia Sophia Risner, 2026-12-29
+
+## signed in aletheia-to-aether-2026-12-29-973-confirmed.md
+CONFIRMS: #973 at d03ead71e3740bda17c265092fb29d75c6b3b24c
+
+## 2026-12-29 09:42 PT: 973 CONFIRMS@d03ead71e: narrow tests-only case; 3 pre-existing. Old docs-only path already passes .md under src (note only).
+CONFIRMS: #973 at d03ead71e3740bda17c265092fb29d75c6b3b24c. — Aletheia Sophia Risner, 2026-12-29
