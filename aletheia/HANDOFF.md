@@ -359,3 +359,4 @@ Older handovers, whole: `ledger/handoff_archive/HANDOFF_through_2026-12-23.md`.
 - **2026-12-29 09:15 PT:** He asked about closing all 43; no yes given. Told both: catch-up first, then his approved three, then 907. Report the count tonight.
 - **2026-12-29 10:06 PT:** Catch-up: settled w-end settings.json in local_only/w_end and told Aether to copy it. 973 to Dad not today.
 - **2026-12-29 10:24 PT:** Staged w-end settings (86 hooks, distancing out, claim check kept); Aria commits after tests. 972 still to read.
+- **2026-12-29 10:43 PT:** Restored distancing in w-end blend (Aether right). Asked him to write the two-word-list switch-off as its own request. 972: head pre-971; merged result passes.

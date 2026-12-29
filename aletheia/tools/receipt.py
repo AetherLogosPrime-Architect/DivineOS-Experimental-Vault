@@ -82,7 +82,9 @@ def run(cmd, cwd=None, timeout=900):
         tmp = tempfile.mkdtemp(prefix="aletheia-home-")
         env = isolated_env(env if env is not None else dict(os.environ), tmp)
     try:
-        p = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, timeout=timeout, env=env)
+        # errors="replace": the child no longer has UTF-8 forced on it, so it may write bytes mine cannot decode, and a
+        # decode failure leaves stdout None (2026-12-29: that crashed the second control and lost the whole run)
+        p = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=timeout, env=env)
     finally:
         if tmp:
             shutil.rmtree(tmp, ignore_errors=True)

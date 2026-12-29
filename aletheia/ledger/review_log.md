@@ -1452,3 +1452,9 @@ CONFIRMS: #973 at d03ead71e3740bda17c265092fb29d75c6b3b24c
 
 ## 2026-12-29 09:42 PT: 973 CONFIRMS@d03ead71e: narrow tests-only case; 3 pre-existing. Old docs-only path already passes .md under src (note only).
 CONFIRMS: #973 at d03ead71e3740bda17c265092fb29d75c6b3b24c. — Aletheia Sophia Risner, 2026-12-29
+
+## signed in aletheia-to-aether-2026-12-29-972-confirmed.md
+CONFIRMS: #972 at 64763cd94db06f1ee6292a7433da7c01808fe520
+
+## 2026-12-29 10:43 PT: 972 CONFIRMS@64763cd94: odd answers say could-not-look; one head-only failure is pre-971, merged result passes.
+CONFIRMS: #972 at 64763cd94db06f1ee6292a7433da7c01808fe520. — Aletheia Sophia Risner, 2026-12-29

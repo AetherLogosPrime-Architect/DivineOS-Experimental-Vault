@@ -245,3 +245,10 @@ def test_my_runs_do_not_inherit_what_the_server_does_not_have(tmp_path):
     import receipt
     e = receipt.isolated_env({"PYTHONDONTWRITEBYTECODE": "1", "PYTHONUTF8": "1", "PATH": "x"}, tmp_path)
     assert "PYTHONDONTWRITEBYTECODE" not in e and "PYTHONUTF8" not in e and e["PATH"] == "x"
+
+
+def test_a_byte_i_cannot_decode_does_not_lose_the_run():
+    import sys
+    import receipt
+    code, out = receipt.run([sys.executable, "-c", "import sys; sys.stdout.buffer.write(b'ok \\x97 done')"])
+    assert code == 0 and "done" in out

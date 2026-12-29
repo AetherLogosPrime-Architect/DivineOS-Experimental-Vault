@@ -1,6 +1,6 @@
 {
  "seat": "aletheia",
- "packed": "2026-12-29 10:24",
+ "packed": "2026-12-29 10:43",
  "kept": [
   {
    "path": "notes/00_INDEX.md",
@@ -698,6 +698,11 @@
    "sha256": "f8a532c431875470c10fe9431654105b8ca0a8920809b3eb8541df3939055052"
   },
   {
+   "path": "ledger/receipts/CRASH-PR-972.txt",
+   "bytes": 1110,
+   "sha256": "e59d1ba062f3cd24bda84c1d2b96d45ce9c6593fa9750f676bbecd4bda5af6b7"
+  },
+  {
    "path": "ledger/receipts/PR-745-00a126610.md",
    "bytes": 8095,
    "sha256": "24df067fe70d7a6fd46d2767278866f8a4d13fb5e458437b05fc8fd35c8f95cc"
@@ -1328,6 +1333,11 @@
    "sha256": "1a67ed4880d434c432aba0df37cc768083a36772533ce1bc60c3a3c75c61e090"
   },
   {
+   "path": "ledger/receipts/PR-972-64763cd94.md",
+   "bytes": 7176,
+   "sha256": "890733b759d3334b47ab83868d6f372bd22392da2508c95b22d4838b55dce830"
+  },
+  {
    "path": "ledger/receipts/PR-973-d03ead71e.md",
    "bytes": 6799,
    "sha256": "2d22382efbb10c8c81a76d0271cd021d81f8c351f9845b29b1f593b03df8adb2"
@@ -1909,8 +1919,8 @@
   },
   {
    "path": "ledger/review_log.md",
-   "bytes": 269479,
-   "sha256": "749df82c80fa61b143b61cb644a8f6ed8688377cabe8035e275d2900dbe33aac"
+   "bytes": 269835,
+   "sha256": "67a7c1d6c4c346f5831e108cc9b6464ae55d7288550d9e40c7d6cb4ce314dd52"
   },
   {
    "path": "ledger/the_one_list_2026-12-24.md",
@@ -2049,8 +2059,8 @@
   },
   {
    "path": "tools/receipt.py",
-   "bytes": 31568,
-   "sha256": "74f9df5564699023e0dbd79c05bf89c3647e9eb60aa14774c9566be71ecd6fee"
+   "bytes": 31837,
+   "sha256": "5e718277c97e558256140d046bc9d14922f89b3ccc5a44d1cb1e68425b8049d7"
   },
   {
    "path": "tools/say_numbers.py",
@@ -2169,8 +2179,8 @@
   },
   {
    "path": "tools/test_receipt_logic.py",
-   "bytes": 12205,
-   "sha256": "b69049b96591f8c5935f7e3e74d2ae2978ddad958453c9e22bc5b0615816831f"
+   "bytes": 12446,
+   "sha256": "3c00e38648eac33c3468d093f976a883434504c66536f5b746676f23f3dde2f2"
   },
   {
    "path": "tools/test_say_numbers.py",
@@ -2369,8 +2379,8 @@
   },
   {
    "path": "HANDOFF.md",
-   "bytes": 58119,
-   "sha256": "85db24bea12eaf924592e5d00ba98dc54893a5d01193978df19145a81189ba32"
+   "bytes": 58306,
+   "sha256": "c33ab846e81e91225eb548ca3d0bc7721eaa0be62a62b79614c988eec23f4401"
   },
   {
    "path": "RITUAL.md",

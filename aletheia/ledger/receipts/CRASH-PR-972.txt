@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "C:\Users\aethe\Documents\Aletheia\aletheia_seat\tools\receipt.py", line 567, in <module>
+    sys.exit(main(int(sys.argv[1])))
+             ~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Users\aethe\Documents\Aletheia\aletheia_seat\tools\receipt.py", line 427, in main
+    L += second_control(pr, n, ref, code, tests, pt)
+         ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\aethe\Documents\Aletheia\aletheia_seat\tools\receipt.py", line 279, in second_control
+    rc, out = run([str(VENV_PY), "-m", "pytest", "-q", "--tb=line", "-p", "no:cacheprovider",
+              ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                   "--continue-on-collection-errors", *tests], cwd=d)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\aethe\Documents\Aletheia\aletheia_seat\tools\receipt.py", line 89, in run
+    return p.returncode, (p.stdout + p.stderr).strip()
+                          ~~~~~~~~~^~~~~~~~~~
+TypeError: unsupported operand type(s) for +: 'NoneType' and 'str'
