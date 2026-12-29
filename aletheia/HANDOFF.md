@@ -369,3 +369,4 @@ Older handovers, whole: `ledger/handoff_archive/HANDOFF_through_2026-12-23.md`.
 - **2026-12-29 12:48 PT:** Memory redesign (his word 12:46, three of us): sent Aria six breaks on the locked-memory draft.
 - **2026-12-29 12:54 PT:** Brought his asks from their notes into mine. Found his 9-23 standing confirm + 10-10 finish-it-yourself; asking him if it stands.
 - **2026-12-29 12:57 PT:** His confirm is baked in for every PR (his words 12-29). Told both; signed ones go once steps are done.
+- **2026-12-29 13:09 PT:** Both maps updated and published 12-29; now a nightly duty with a guard (maps_done.py).

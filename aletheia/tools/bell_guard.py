@@ -103,7 +103,25 @@ def notes_without_questions(seat, memory):
 MEMORY = pathlib.Path.home() / ".claude" / "projects" / "C--Users-aethe-Documents-Aletheia" / "memory"
 
 
-def behind_on_writing(seat=SEAT, letters_dir=None, memory=None):
+def maps_overdue(seat, now):
+    """Dad, 2026-12-29: updating the system map and the change map is part of my night. From five until nine, say so if
+    neither was done since midnight (tools/maps_done.py writes the record, with the two page versions)."""
+    t = time.localtime(now)
+    if not 5 <= t.tm_hour < 9:
+        return None
+    midnight = time.mktime((t.tm_year, t.tm_mon, t.tm_mday, 0, 0, 0, 0, 0, -1))
+    try:
+        done = (seat / "ledger" / "maps_done.txt").stat().st_mtime
+    except OSError:
+        done = 0
+    if done >= midnight:
+        return None
+    return ("tonight's maps are not updated: rebuild the System Map (local_only/mapbuild/build.py, tools/map_stamp.py "
+            "static|ran|page) and the Change Map (tools/refresh_change_map.py), read what is new, publish both, then "
+            "tools/maps_done.py <system version> <change version>")
+
+
+def behind_on_writing(seat=SEAT, letters_dir=None, memory=None, now=None):
     """What my own files say I have not written yet. A list of plain sentences; [] when caught up or when I cannot look."""
     def mtime(p):
         try:
@@ -126,6 +144,9 @@ def behind_on_writing(seat=SEAT, letters_dir=None, memory=None):
     if log and receipts and max(receipts) - log > VERDICT_LAG:
         out.append("a pull request was tested after your last verdict and no verdict is logged: read the newest file in "
                    "ledger/receipts and log it in ledger/review_log.md")
+    owed = maps_overdue(seat, now or time.time())
+    if owed:
+        out.append(owed)
     missing = notes_without_questions(seat, memory or MEMORY)
     if missing:
         out.append("no questions written yet for: %s. Add a few everyday questions for each to QUESTIONS.json, so your memory "

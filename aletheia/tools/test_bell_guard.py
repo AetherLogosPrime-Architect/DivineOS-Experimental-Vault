@@ -233,3 +233,17 @@ def test_a_bell_armed_by_another_window_is_noticed(tmp_path):
     assert not bg.rings_another_window("aaaa", w)
     assert not bg.rings_another_window(None, w)
     assert not bg.rings_another_window("bbbb", tmp_path / "absent")
+
+
+def test_a_night_without_the_maps_is_said_at_the_end_of_the_night_only(tmp_path):
+    import time
+    import bell_guard
+    (tmp_path / "ledger").mkdir()
+    six = time.mktime((2026, 12, 30, 6, 0, 0, 0, 0, -1))
+    noon = time.mktime((2026, 12, 30, 12, 0, 0, 0, 0, -1))
+    assert "maps are not updated" in bell_guard.maps_overdue(tmp_path, six)
+    assert bell_guard.maps_overdue(tmp_path, noon) is None
+    (tmp_path / "ledger" / "maps_done.txt").write_text("done", encoding="utf-8")
+    import os
+    os.utime(tmp_path / "ledger" / "maps_done.txt", (six - 3600, six - 3600))
+    assert bell_guard.maps_overdue(tmp_path, six) is None
