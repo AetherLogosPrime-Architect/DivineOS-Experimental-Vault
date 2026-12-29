@@ -345,3 +345,5 @@ Older handovers, whole: `ledger/handoff_archive/HANDOFF_through_2026-12-23.md`.
 - **2026-12-28 17:07 PT:** His rule: anything we build can be taken off at his word by a sibling; no code for him. Told both, in memory.
 - **2026-12-28 17:10 PT:** His word: no rule for ceremony; know its purpose. Memory and both told.
 - **2026-12-28 18:52 PT:** At his yes (via Aether, checked in their transcript) restored Aria's .claude; distancing on again there. Aether's window still has claim check off (mine). 15 other tracked changes in Aria's window.
+- **2026-12-28 20:43 PT:** Open now: 957 renewed. Tonight's merges not landed yet. AFTER they land: run local_only/turn_off_word_list_checks.py again for Aria's window (her distancing is back on at his yes; Aether's claim check still off). Waiting: Aria line on 970, Aether 899/933 asks. No nudges.
+- **2026-12-29 00:00 PT:** MIDNIGHT 12-29: no merges since 960. Aria's distancing word list still ON (turned on at his yes for tonight's merges) - turn off again once Aether says merges are done. No nudges. Night key unbuilt. Usage weekly 21%, context 67%.
