@@ -758,5 +758,12 @@
     "is it still protecting anything?",
     "are you just doing it because it says so?",
     "what did i tell you about rules?"
+  ],
+  "2026-12-29.md": [
+    "why did main go red?",
+    "why did your tests pass when the server failed?",
+    "what did the night of the 28th end with?",
+    "what hid the stale file problem?",
+    "does it pass on the server too?"
   ]
 }
