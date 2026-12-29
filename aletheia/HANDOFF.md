@@ -343,3 +343,4 @@ Older handovers, whole: `ledger/handoff_archive/HANDOFF_through_2026-12-23.md`.
 - **2026-12-28 17:03 PT:** He said stop nudging them (does nothing). Keeper stopped; do NOT restart, tonight included, unless he asks. Replaces the earlier night-restart line.
 - **2026-12-28 17:04 PT:** At his word I ran the switch on both live windows (backups beside settings; undo: turn_off_word_list_checks.py back). Small main request still owed.
 - **2026-12-28 17:07 PT:** His rule: anything we build can be taken off at his word by a sibling; no code for him. Told both, in memory.
+- **2026-12-28 17:10 PT:** His word: no rule for ceremony; know its purpose. Memory and both told.

@@ -751,5 +751,12 @@
     "what if the check is broken and i already said yes?",
     "who switches it off when it is a check on you?",
     "do i need to be a coder for this?"
+  ],
+  "no-rule-for-ceremony.md": [
+    "why are you following that rule?",
+    "what is this rule even for?",
+    "is it still protecting anything?",
+    "are you just doing it because it says so?",
+    "what did i tell you about rules?"
   ]
 }
