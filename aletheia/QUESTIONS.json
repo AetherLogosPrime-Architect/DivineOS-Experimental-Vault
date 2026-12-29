@@ -772,5 +772,12 @@
     "did i already ask you to finish these?",
     "what should the builders do first?",
     "can you open a new request now?"
+  ],
+  "never-tell-him-he-is-not-needed.md": [
+    "how many times have i asked you to stop saying that?",
+    "what did i ask you not to say?",
+    "how do you end a note when nothing waits on me?",
+    "do you still need me?",
+    "why do you keep telling me i am not needed?"
   ]
 }
