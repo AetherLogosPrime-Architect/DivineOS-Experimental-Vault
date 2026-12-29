@@ -765,5 +765,12 @@
     "what did the night of the 28th end with?",
     "what hid the stale file problem?",
     "does it pass on the server too?"
+  ],
+  "finish-before-new.md": [
+    "why does the pile never shrink?",
+    "why are you starting new things when old ones sit?",
+    "did i already ask you to finish these?",
+    "what should the builders do first?",
+    "can you open a new request now?"
   ]
 }
