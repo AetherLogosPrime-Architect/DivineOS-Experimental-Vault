@@ -370,3 +370,5 @@ Older handovers, whole: `ledger/handoff_archive/HANDOFF_through_2026-12-23.md`.
 - **2026-12-29 12:54 PT:** Brought his asks from their notes into mine. Found his 9-23 standing confirm + 10-10 finish-it-yourself; asking him if it stands.
 - **2026-12-29 12:57 PT:** His confirm is baked in for every PR (his words 12-29). Told both; signed ones go once steps are done.
 - **2026-12-29 13:09 PT:** Both maps updated and published 12-29; now a nightly duty with a guard (maps_done.py).
+- **2026-12-29 13:20 PT:** Switch-off in Aria's window holds 955 954 (window check). Asked him: briefly back on to land them, or keep off.
+- **2026-12-29 14:18 PT:** His yes: distancing back in Aria's window just to land 955/954. SWITCH IT OFF again when both merged (turn_off_word_list_checks.py).
