@@ -362,3 +362,6 @@ Older handovers, whole: `ledger/handoff_archive/HANDOFF_through_2026-12-23.md`.
 - **2026-12-29 10:43 PT:** Restored distancing in w-end blend (Aether right). Asked him to write the two-word-list switch-off as its own request. 972: head pre-971; merged result passes.
 - **2026-12-29 11:09 PT:** Switch-off patch ready (local_only/switchoff_patch, branch aletheia/switch-off in my clone). Asked him for permission to post it.
 - **2026-12-29 11:46 PT:** Posted draft PR 974 (his yes) - two word-list checks off. Needs Aether walk, Aria read, his merge yes.
+- **2026-12-29 11:52 PT:** Aria declined reading 974 (judges her). Asked Aether; if he declines too, take it to him with what it has.
+- **2026-12-29 11:58 PT:** 974 cannot merge: settings.json is guarded (needs walk + review round by a builder + his), both decline. Recommending him: close 974, land Aria's claim-check mend instead, leave distancing until fixed. 970 moved, re-read when up.
+- **2026-12-29 12:03 PT:** 974 closed at his yes (branch kept). Aria asked to post claim-check mend. Distancing stays until mended.
