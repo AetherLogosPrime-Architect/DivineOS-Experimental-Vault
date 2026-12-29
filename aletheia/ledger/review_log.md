@@ -1458,3 +1458,9 @@ CONFIRMS: #972 at 64763cd94db06f1ee6292a7433da7c01808fe520
 
 ## 2026-12-29 10:43 PT: 972 CONFIRMS@64763cd94: odd answers say could-not-look; one head-only failure is pre-971, merged result passes.
 CONFIRMS: #972 at 64763cd94db06f1ee6292a7433da7c01808fe520. — Aletheia Sophia Risner, 2026-12-29
+
+## signed in aletheia-to-aether-2026-12-29-970-renewed-at-the-new-head.md
+CONFIRMS: #970 at c7f5b993f3ce4eaa68203edf18fca7a354242a15
+
+## 2026-12-29 14:33 PT: 970 CONFIRMS@c7f5b993f: wording only; 3 pre-existing.
+CONFIRMS: #970 at c7f5b993f3ce4eaa68203edf18fca7a354242a15. — Aletheia Sophia Risner, 2026-12-29
