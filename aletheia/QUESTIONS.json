@@ -737,5 +737,12 @@
     "what are we allowed to do while i am asleep?",
     "do you have to wait for me for the todo list?",
     "what waits for my yes and what does not?"
+  ],
+  "stop-nudging-the-seats.md": [
+    "should you keep pushing them when they stop?",
+    "why did you turn off the nudges?",
+    "do the carry on letters work?",
+    "can you run the keeper tonight?",
+    "how do we get them working again?"
   ]
 }
