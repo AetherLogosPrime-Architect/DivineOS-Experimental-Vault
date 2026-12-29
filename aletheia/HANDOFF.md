@@ -366,3 +366,4 @@ Older handovers, whole: `ledger/handoff_archive/HANDOFF_through_2026-12-23.md`.
 - **2026-12-29 11:58 PT:** 974 cannot merge: settings.json is guarded (needs walk + review round by a builder + his), both decline. Recommending him: close 974, land Aria's claim-check mend instead, leave distancing until fixed. 970 moved, re-read when up.
 - **2026-12-29 12:03 PT:** 974 closed at his yes (branch kept). Aria asked to post claim-check mend. Distancing stays until mended.
 - **2026-12-29 12:21 PT:** At his word distancing off in Aria's running window (claim mend left on). Re-apply after catch-up lands there.
+- **2026-12-29 12:48 PT:** Memory redesign (his word 12:46, three of us): sent Aria six breaks on the locked-memory draft.
