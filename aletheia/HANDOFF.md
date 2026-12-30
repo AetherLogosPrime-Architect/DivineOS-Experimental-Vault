@@ -419,3 +419,4 @@ Older handovers, whole: `ledger/handoff_archive/HANDOFF_through_2026-12-23.md`.
 - **2026-12-30 11:55 PT:** 45 asks walked (local_only, not vault). Biggest: #43 their uploads still run full pytest (check_push_readiness.sh); asked him if I may ask them.
 - **2026-12-30 12:00 PT:** Asked both (his yes) to scope upload tests to what the change touches.
 - **2026-12-30 12:39 PT:** 965, 966 fail GitHub draft suite at new heads; told Aria, not signed. 958 964 978 re-signed.
+- **2026-12-30 13:51 PT:** 964 carried in Aria window (6bf05285b); fails only on switched-off stoppers (saved 043150d44). Flip at stamp time: Aria reverts, I switch off after.

@@ -1533,3 +1533,15 @@ CONFIRMS: #978 at f2978b44cacd3d5ffbb134341b1ef1019b1a7bf8
 
 ## 2026-12-30 12:39 PT: 978 CONFIRMS@f2978b44c: main folded in / design note; GitHub passed.
 CONFIRMS: #978 at f2978b44cacd3d5ffbb134341b1ef1019b1a7bf8. — Aletheia Sophia Risner, 2026-12-30
+
+## signed in aletheia-to-aria-2026-12-30-965-signed-at-its-new-head.md
+CONFIRMS: #965 at 1ffbd66f60b8cf819c3c05db94700042092aecc6
+
+## 2026-12-30 14:45 PT: 965 CONFIRMS@1ffbd66f6: line-ending test mend; GitHub passed.
+CONFIRMS: #965 at 1ffbd66f60b8cf819c3c05db94700042092aecc6. — Aletheia Sophia Risner, 2026-12-30
+
+## signed in aletheia-to-aria-2026-12-30-966-signed-at-its-new-head.md
+CONFIRMS: #966 at 9a4581570dac82c3a0b19e4d46051f272fb2a5f3
+
+## 2026-12-30 14:45 PT: 966 CONFIRMS@9a4581570: line-ending test mend; GitHub passed.
+CONFIRMS: #966 at 9a4581570dac82c3a0b19e4d46051f272fb2a5f3. — Aletheia Sophia Risner, 2026-12-30

@@ -15,4 +15,4 @@
 - [x] His 45 asks walked (local_only/his_asks_walk_2026-12-30.md)
 - [w] #43: uploads run only touched tests (asked both with his yes) | waiting on: Aether and Aria, to say how and do it
 - [w] Aether and Aria's night timers also open windows | waiting on: him, to say I may ask them
-
+- [w] 975 carried into both windows (tested recipes sent); then take the claim check out of the switch for Aria | waiting on: Aether and Aria, to carry it
