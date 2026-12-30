@@ -127,7 +127,25 @@ def walk_missing(walked, sha) -> str:
     return "" if not open_ones else "lenses not answered: " + "; ".join(open_ones)
 
 
-def check_verdict(body, answers, no_receipt, seat=SEAT, was_held=None, tried=None, walked=None):
+def new_work_refusal(number, lands_old, seat=SEAT) -> str:
+    """Dad asked many times that nothing new be started while the pile sits, and on 2026-12-30 said his guiding had
+    stopped working. Notes did not hold it: I signed a new one hours after saying it would wait. A request cannot
+    merge without my CONFIRMS, so the stop lives here. ledger/freeze_new_work.txt holds the highest number that
+    existed when it began; delete the file when the pile is finished."""
+    try:
+        freeze = int((seat / "ledger" / "freeze_new_work.txt").read_text(encoding="utf-8").split()[0])
+    except (OSError, ValueError, IndexError):
+        return ""
+    if int(number) <= freeze:
+        return ""
+    got = re.match(r"\s*#?(\d+)\s*:\s*\S", lands_old or "")
+    if got and int(got.group(1)) <= freeze:
+        return ""
+    return (f"#{number} is new work (opened after #{freeze}) and the old pile is not finished. I do not sign it unless "
+            'it is needed to land an older one: --lands-old "N: why #N cannot go in without it".')
+
+
+def check_verdict(body, answers, no_receipt, seat=SEAT, was_held=None, tried=None, walked=None, lands_old=None):
     """Bring the card to me at the moment I sign. It judges nothing: it will not write a signed line until my eight answers exist,
     and a CONFIRMS needs a receipt for that exact head, or my stated reason for having none."""
     signed = _SIGNED.findall(body)
@@ -146,6 +164,8 @@ def check_verdict(body, answers, no_receipt, seat=SEAT, was_held=None, tried=Non
         raise LetterRefused("this letter signs a verdict, and the card comes first. Answer all eight in a file (lines '1. ...' to "
                             "'8. ...') and pass --answers FILE.\n" + verdict_card(seat))
     for kind, number, sha in signed:
+        if kind == "CONFIRMS" and (why := new_work_refusal(number, lands_old, seat)):
+            raise LetterRefused(why)
         repo = seat.parent / "house_checkout" / "main"
         if kind == "CONFIRMS" and (seat == SEAT or repo.exists()):
             try:
@@ -198,11 +218,12 @@ def write_letter(
     tried: str | None = None,
     walked: str | None = None,
     looked: str | None = None,
+    lands_old: str | None = None,
     seat: pathlib.Path = SEAT,
 ) -> pathlib.Path:
     to = check_recipient(to)
     check_stops_are_readable(body)
-    check_verdict(body, answers, no_receipt, seat, was_held, tried, walked)
+    check_verdict(body, answers, no_receipt, seat, was_held, tried, walked, lands_old)
     if "@@" in title or "@@" in body:
         raise LetterRefused("an unfilled '@@' placeholder is still in the title or body")
     if _OWN_TIME.search(body):
@@ -280,6 +301,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--was-held", help="for a CONFIRMS of a head I once stopped: what changed since")
     ap.add_argument("--walked", help="for a CONFIRMS: my answered walk page for that head (tools/lens_walk.py)")
     ap.add_argument("--tried", help="for a CONFIRMS: the file of cases I wrote myself, naming the head")
+    ap.add_argument("--lands-old", help="for a CONFIRMS of new work during the freeze: 'N: why #N needs it'")
     ap.add_argument("--looked", help="for a letter that changes what they do: the answered look_first page")
     args = ap.parse_args(argv)
     body = sys.stdin.read() if args.body_file == "-" else pathlib.Path(args.body_file).read_text(encoding="utf-8")
@@ -294,6 +316,7 @@ def main(argv: list[str] | None = None) -> int:
             was_held=args.was_held,
             tried=args.tried, walked=args.walked,
             looked=args.looked,
+            lands_old=args.lands_old,
         )
     except LetterRefused as exc:
         print(f"[write_letter] REFUSED: {exc}", file=sys.stderr)

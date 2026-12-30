@@ -397,3 +397,4 @@ Older handovers, whole: `ledger/handoff_archive/HANDOFF_through_2026-12-23.md`.
 - **2026-12-30 01:41 PT:** Both-windows check on 27 signed: PASS 853 950 977 978 (need a flip to stamp). Fit rehearsal running (local_only/fitall).
 - **2026-12-30 01:52 PT:** Pile root cause: windows lack 126 (Aether) / 105 (Aria) main commits. Fit now: Aether 822 827 936 904; Aria 822 827 936 977 978. Stamp with flip: 853 950 977 978. Sorted lists sent (local_only/fitall/result.tsv).
 - **2026-12-30 05:03 PT:** Diary written; receipt.py now names imports of modules not in the landing tree (caught 975's two; 325 tool tests pass; bell_guard tests made hour-independent).
+- **2026-12-30 05:15 PT:** His words 12-30: on us until the pile is finished; his guiding does not work anymore. Signing freeze above 978 (ledger/freeze_new_work.txt, --lands-old). Aether catch-up asked to start; Aria finish theirs.
