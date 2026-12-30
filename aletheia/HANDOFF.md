@@ -385,3 +385,10 @@ Older handovers, whole: `ledger/handoff_archive/HANDOFF_through_2026-12-23.md`.
 - **2026-12-29 20:28 PT:** At his yes fitted 973 into Aria window (39a461087, 18 pass; undo: git revert). 745 NOT fitted: her window lacks import math, differs on room hook; rehearse after catch-up. Her two checks still ON for 956 stamp - turn off.
 - **2026-12-29 20:44 PT:** Checks off again in Aria window (on 20:07-20:45, no 956 stamp). Flip again only when Aether says ready.
 - **2026-12-29 20:48 PT:** Signing condition (from his question 12-29): a blocking check needs a solo way out that leaves a record, else HOLD.
+- **2026-12-29 21:41 PT:** Aria asks him if I may move her window to main (their relay is not his yes to me). Only-there hooks (9): after-a-circle-the-work-waits, letter_bell_rearm_stop, his-said-needs-his-sentence, own_words_link_stop, shared-read-door, session-init-reset-at-compaction, chess_game_on_stop, play_side x2. 1012 commits not on main; her draft is uncommitted.
+- **2026-12-29 21:52 PT:** Aria checks ON for 954/972 stamp. Off again after Aether confirms or 20 min (timer running).
+- **2026-12-29 21:53 PT:** His 'up to you all to decide' verified in Aria's window. Said yes to the move w/ 4 conditions; lock: authorized work goes on, new building waits, question stops only its job.
+- **2026-12-29 22:06 PT:** Aria withdrew the move (322 old-only files, edits inside shared files). Both-windows check judges behaviour not patch; told them. Offered to rehearse stuck signed ones.
+- **2026-12-29 22:12 PT:** Checks off again in Aria window at 22:12 (954/972 not stamped).
+- **2026-12-29 22:27 PT:** 972 stamped (auto-merge); checks off again 22:2x. 954/955 refused: tests fail in Aria window; rehearsing.
+- **2026-12-29 22:31 PT:** 954/955 recipes tested on copy (11/11, 18/18) and sent to Aria.

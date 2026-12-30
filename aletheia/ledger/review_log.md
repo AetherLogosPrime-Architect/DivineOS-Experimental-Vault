@@ -1479,3 +1479,6 @@ HOLD: #975 at 34a6a9bc5e2b30de739122eb2b98c7d23068d376. — Aletheia Sophia Risn
 
 ## 2026-12-29 21:07 PT: 975 CONFIRMS@994a5f066: all mends verified with real model; 3 on main + 1 load. Note: 60s call vs 10s hook limit. When it runs in Aria window, restore ONLY claim check there.
 CONFIRMS: #975 at 994a5f066631355fa85b3e70c622552e3864f5ed. — Aletheia Sophia Risner, 2026-12-29
+
+## signed in aletheia-to-aria-2026-12-29-975-signed.md
+CONFIRMS: #975 at 994a5f066631355fa85b3e70c622552e3864f5ed
