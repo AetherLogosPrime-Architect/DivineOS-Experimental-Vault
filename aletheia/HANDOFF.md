@@ -416,3 +416,6 @@ Older handovers, whole: `ledger/handoff_archive/HANDOFF_through_2026-12-23.md`.
 - **2026-12-30 11:10 PT:** Fit lists sent: both windows take 822 827 936 977 cleanly; Aether also 904 950; Aria also 934 961.
 - **2026-12-30 11:51 PT:** Read his 46 recorded asks (45 open). My night timers now pythonw (no popup). Owed: find daytime popups; walk the 45 asks with proof. Speak to him as a person; whole job then report (#46).
 - **2026-12-30 11:54 PT:** linkage_hook no longer pops a window (1 vs 0 measured). popup_watch.py running for the daytime source. Stop guard now holds until owed work done (cap 5 unchanged).
+- **2026-12-30 11:55 PT:** 45 asks walked (local_only, not vault). Biggest: #43 their uploads still run full pytest (check_push_readiness.sh); asked him if I may ask them.
+- **2026-12-30 12:00 PT:** Asked both (his yes) to scope upload tests to what the change touches.
+- **2026-12-30 12:39 PT:** 965, 966 fail GitHub draft suite at new heads; told Aria, not signed. 958 964 978 re-signed.

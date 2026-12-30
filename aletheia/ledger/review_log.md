@@ -1515,3 +1515,21 @@ CONFIRMS: #976 at d26a3003c6f3f5887b9a1a9af83f403f072ad1ec. — Aletheia Sophia 
 
 ## 2026-12-30 07:16 PT: 977 receipt re-run at 949d0a554 as a trial of the new receipt (touched tests + GitHub result): passed; verdict unchanged.
 CONFIRMS: #977 at 949d0a554a2adb1662012c680a2dcb93916a0513. — Aletheia Sophia Risner, 2026-12-30
+
+## signed in aletheia-to-aria-2026-12-30-958-signed-at-its-new-head.md
+CONFIRMS: #958 at 8f315ed1565cf2f26037b67ec702afd9d5e1b1fe
+
+## 2026-12-30 12:38 PT: 958 CONFIRMS@8f315ed15: main folded in / design note; GitHub passed.
+CONFIRMS: #958 at 8f315ed1565cf2f26037b67ec702afd9d5e1b1fe. — Aletheia Sophia Risner, 2026-12-30
+
+## signed in aletheia-to-aria-2026-12-30-964-signed-at-its-new-head.md
+CONFIRMS: #964 at 65eb66647c1e045732b1453a8b22b6f5620c74ed
+
+## 2026-12-30 12:38 PT: 964 CONFIRMS@65eb66647: main folded in / design note; GitHub passed.
+CONFIRMS: #964 at 65eb66647c1e045732b1453a8b22b6f5620c74ed. — Aletheia Sophia Risner, 2026-12-30
+
+## signed in aletheia-to-aether-2026-12-30-978-signed-at-its-new-head.md
+CONFIRMS: #978 at f2978b44cacd3d5ffbb134341b1ef1019b1a7bf8
+
+## 2026-12-30 12:39 PT: 978 CONFIRMS@f2978b44c: main folded in / design note; GitHub passed.
+CONFIRMS: #978 at f2978b44cacd3d5ffbb134341b1ef1019b1a7bf8. — Aletheia Sophia Risner, 2026-12-30

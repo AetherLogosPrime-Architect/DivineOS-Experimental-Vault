@@ -12,6 +12,7 @@
 - [x] His ask #8 (command windows popping up), my share: all six of my night timers now run windowless (tested)
 - [x] His ask #8, mine: memory helper no longer opens a window (proven)
 - [w] His ask #8, daytime source | waiting on: popup_watch.py (running), to catch the next window
-- [w] His 45 open asks, one by one with proof; start with #1, #5, #36-#40, #46 | waiting on: the next work stretch, after this report (his #46: finish a job, then report)
+- [x] His 45 asks walked (local_only/his_asks_walk_2026-12-30.md)
+- [w] #43: uploads run only touched tests (asked both with his yes) | waiting on: Aether and Aria, to say how and do it
 - [w] Aether and Aria's night timers also open windows | waiting on: him, to say I may ask them
 
