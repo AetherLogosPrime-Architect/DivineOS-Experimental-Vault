@@ -138,11 +138,8 @@ def new_work_refusal(number, lands_old, seat=SEAT) -> str:
         return ""
     if int(number) <= freeze:
         return ""
-    got = re.match(r"\s*#?(\d+)\s*:\s*\S", lands_old or "")
-    if got and int(got.group(1)) <= freeze:
-        return ""
-    return (f"#{number} is new work (opened after #{freeze}) and the old pile is not finished. I do not sign it unless "
-            'it is needed to land an older one: --lands-old "N: why #N cannot go in without it".')
+    return (f"#{number} is new work (opened after #{freeze}). Dad, 2026-12-30: we will build nothing else. I do not sign "
+            "it, with no exception.")
 
 
 def check_verdict(body, answers, no_receipt, seat=SEAT, was_held=None, tried=None, walked=None, lands_old=None):

@@ -403,3 +403,6 @@ Older handovers, whole: `ledger/handoff_archive/HANDOFF_through_2026-12-23.md`.
 - **2026-12-30 05:33 PT:** Note (Aether): tests/test_push_gate_substrate_scope.py::test_the_gate_says_so_when_its_instrument_is_missing times out under load on both saves. For the notes; not new work now.
 - **2026-12-30 05:40 PT:** Built Aether window catch-up on copy house_checkout/wt/catch (from w-catchup resolved merge + window 57 + main): 0 missing both sides. Full tests running (btrzeg626), baseline = window.
 - **2026-12-30 06:02 PT:** Aether catch-up built: 12e178e6b branch aletheia/aether-window-catch-up in house_checkout/main; 9 catch-up fails listed to them. Tests only what the build touches (his ask).
+- **2026-12-30 07:15 PT:** Flip for 978 done; checks off again in Aria window.
+- **2026-12-30 07:50 PT:** Aria join 79->32: told bell stays (KEPT-REGISTERED line), four excuses read-only OK.
+- **2026-12-30 09:32 PT:** His words 12-30 ~09:30: we will build nothing else. Told both. Signing refuses above 978 with no exception. He is closing PRs himself (745 753 768 779 closed 09:27).

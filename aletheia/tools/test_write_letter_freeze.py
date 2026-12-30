@@ -31,12 +31,10 @@ def test_old_work_and_a_hold_on_new_work_go_through(tmp_path):
     sign(seat, answers, 979, kind="HOLD")
 
 
-def test_new_work_that_an_older_one_needs_goes_through_only_when_named(tmp_path):
+def test_naming_an_older_one_no_longer_opens_the_door(tmp_path):
     seat, answers = seat_with(tmp_path)
-    sign(seat, answers, 979, lands_old="955: its test needs this")
-    for bad in ("980: newer than the freeze", "955", "because"):
-        with pytest.raises(w.LetterRefused, match="new work"):
-            sign(seat, answers, 979, lands_old=bad)
+    with pytest.raises(w.LetterRefused, match="new work"):
+        sign(seat, answers, 979, lands_old="955: its test needs this")
 
 
 def test_no_freeze_file_means_no_freeze(tmp_path):

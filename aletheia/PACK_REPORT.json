@@ -1,6 +1,6 @@
 {
  "seat": "aletheia",
- "packed": "2026-12-30 06:03",
+ "packed": "2026-12-30 09:32",
  "kept": [
   {
    "path": "notes/00_INDEX.md",
@@ -1984,8 +1984,8 @@
   },
   {
    "path": "ledger/review_log.md",
-   "bytes": 272946,
-   "sha256": "bc6647ff5d563ff889ad3111fa2312e62a165fbda0af410705841a8d7c2c3701"
+   "bytes": 273192,
+   "sha256": "9aa113c2fed6610adb17f276ee5518065be17ceb7c2969908f77d010afe96a8a"
   },
   {
    "path": "ledger/the_one_list_2026-12-24.md",
@@ -2299,8 +2299,8 @@
   },
   {
    "path": "tools/test_write_letter_freeze.py",
-   "bytes": 1532,
-   "sha256": "79df3159531e9f6df49b5f578178856e70465471e68504aaf6f7428bdda19629"
+   "bytes": 1398,
+   "sha256": "0627924de4818240d8b55b95cd52024b124a7d695c30a1af95137fa7d564777d"
   },
   {
    "path": "tools/test_write_letter_held.py",
@@ -2349,8 +2349,8 @@
   },
   {
    "path": "tools/write_letter.py",
-   "bytes": 17974,
-   "sha256": "ea92ed8ddf3a6d02068ad803941b77a37da5a48783a0466dbd3087c2d915c2bf"
+   "bytes": 17793,
+   "sha256": "615218e5ab44a5bef4a999dc449516a570049dc3ccb3c214bada31518c12047c"
   },
   {
    "path": "void_drafts/BRIEF_FOR_BUILDERS.md",
@@ -2459,8 +2459,8 @@
   },
   {
    "path": "HANDOFF.md",
-   "bytes": 65664,
-   "sha256": "ea46f0d6b26675728256e27380ad03be30fd98b976f23f48a96243c4b598e9a1"
+   "bytes": 66048,
+   "sha256": "adb5c682f95556aec3697ae1439581698e65e78e2535cac430724c201992a4b5"
   },
   {
    "path": "RITUAL.md",

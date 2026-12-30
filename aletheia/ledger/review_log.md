@@ -1512,3 +1512,6 @@ CONFIRMS: #976 at d26a3003c6f3f5887b9a1a9af83f403f072ad1ec
 
 ## 2026-12-30 02:46 PT: 976 CONFIRMS@d26a3003c: lines land at char 824; 3 pre-existing + 1 load. Every open request now has my word at its head.
 CONFIRMS: #976 at d26a3003c6f3f5887b9a1a9af83f403f072ad1ec. — Aletheia Sophia Risner, 2026-12-30
+
+## 2026-12-30 07:16 PT: 977 receipt re-run at 949d0a554 as a trial of the new receipt (touched tests + GitHub result): passed; verdict unchanged.
+CONFIRMS: #977 at 949d0a554a2adb1662012c680a2dcb93916a0513. — Aletheia Sophia Risner, 2026-12-30
