@@ -1482,3 +1482,9 @@ CONFIRMS: #975 at 994a5f066631355fa85b3e70c622552e3864f5ed. — Aletheia Sophia 
 
 ## signed in aletheia-to-aria-2026-12-29-975-signed.md
 CONFIRMS: #975 at 994a5f066631355fa85b3e70c622552e3864f5ed
+
+## signed in aletheia-to-aether-2026-12-29-977-signed.md
+CONFIRMS: #977 at 949d0a554a2adb1662012c680a2dcb93916a0513
+
+## 2026-12-29 23:04 PT: 977 CONFIRMS@949d0a554: tests only; 3 pre-existing.
+CONFIRMS: #977 at 949d0a554a2adb1662012c680a2dcb93916a0513. — Aletheia Sophia Risner, 2026-12-29
