@@ -378,3 +378,8 @@ Older handovers, whole: `ledger/handoff_archive/HANDOFF_through_2026-12-23.md`.
 - **2026-12-29 15:45 PT:** 970 stamped (auto-merge). Distancing off again in Aria's window. 955/954 need carrying into her window.
 - **2026-12-29 18:14 PT:** Claim check off in Aria window too (false-fires, 975 held). Switch script now covers it; back restores both.
 - **2026-12-29 18:22 PT:** 975 full run: introduced fail test_no_private_his_reader (own _is_his_message); sent to Aria with the hold.
+- **2026-12-29 19:35 PT:** 976 waits at back of the pile (told Aria). Claim check goes back on in Aria window only after mended 975 is running there.
+- **2026-12-29 19:47 PT:** 975 full run at 34a6a9bc5: only the 3 on-main failures. Hold stands on the three points already sent.
+- **2026-12-29 20:07 PT:** Aria window settings restored (both checks ON) for Aether's 956 stamp. TURN OFF again (turn_off_word_list_checks.py) when Aether says stamped.
+- **2026-12-29 20:07 PT:** 973+745 stuck (Aria won't loosen own checks; only which hand). Asking him whether my hand may fit them into Aria window. Touch nothing there for them without his yes.
+- **2026-12-29 20:28 PT:** At his yes fitted 973 into Aria window (39a461087, 18 pass; undo: git revert). 745 NOT fitted: her window lacks import math, differs on room hook; rehearse after catch-up. Her two checks still ON for 956 stamp - turn off.

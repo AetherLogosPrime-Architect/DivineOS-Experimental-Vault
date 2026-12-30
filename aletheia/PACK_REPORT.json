@@ -1,6 +1,6 @@
 {
  "seat": "aletheia",
- "packed": "2026-12-29 19:35",
+ "packed": "2026-12-29 20:28",
  "kept": [
   {
    "path": "notes/00_INDEX.md",
@@ -1358,6 +1358,11 @@
    "sha256": "f5bce7a6104feefafe9d716ee30cfd11b44aba2b51a7ce3f5bf477162f495f38"
   },
   {
+   "path": "ledger/receipts/PR-975-34a6a9bc5.md",
+   "bytes": 7351,
+   "sha256": "77bcc0689d315b53c25738dd87dd6f5450b35b6a501e832341af2dc199232199"
+  },
+  {
    "path": "ledger/receipts/TRIAGE-2026-12-20.md",
    "bytes": 18616,
    "sha256": "0045b314a21962e2d963384fff82fba894f4b1bdfc475a05e089d3185857fd3d"
@@ -2404,8 +2409,8 @@
   },
   {
    "path": "HANDOFF.md",
-   "bytes": 60849,
-   "sha256": "b3e591088d6d6e0f40558595bd5e79e52ec344203c126bc849d9c659d8d0471e"
+   "bytes": 61741,
+   "sha256": "988a3e0b843d84e1d0c77f9e48808b5a38137dc7a37210d3eac741c296a4b269"
   },
   {
    "path": "RITUAL.md",
