@@ -287,3 +287,26 @@ def test_imports_that_exist_as_files_or_packages_are_not_named(tmp_path):
         "tests/test_x.py": "from divineos.core.nowhere import y\n",
     })
     assert receipt.missing_imports(repo, "HEAD", ["src/divineos/core/gate.py", "tests/test_x.py"]) == []
+
+
+def _github(runs, log=""):
+    import json
+    return lambda args: log if args[0].endswith("/logs") else json.dumps({"check_runs": runs})
+
+
+def test_github_ready_jobs_count_only_when_both_passed():
+    import receipt
+    two = [{"name": "test (3.12)", "conclusion": "success"}, {"name": "test (3.12, sklearn)", "conclusion": "success"}]
+    assert receipt.github_suite("abc", _github(two))[0] == "passed"
+    assert receipt.github_suite("abc", _github([two[0], {"name": "test (3.12, sklearn)", "conclusion": "failure"}]))[0] == "failed"
+    assert receipt.github_suite("abc", _github([two[0], {"name": "test (3.12, sklearn)", "conclusion": None}]))[0] == "unknown"
+
+
+def test_a_green_draft_tick_is_not_a_pass_until_its_exit_code_says_so():
+    import receipt
+    runs = [{"name": "test", "conclusion": "skipped"}, {"name": "draft-suite (ran)", "conclusion": "success", "id": 7}]
+    assert receipt.github_suite("abc", _github(runs, 'echo "**FAILED** with exit code 0."'))[0] == "passed"
+    assert receipt.github_suite("abc", _github(runs, 'echo "**FAILED** with exit code 1."'))[0] == "failed"
+    assert receipt.github_suite("abc", _github(runs, 'echo "**FAILED** with exit code ."'))[0] == "unknown"
+    assert receipt.github_suite("abc", _github(runs, "no verdict here"))[0] == "unknown"
+    assert receipt.github_suite("abc", lambda args: None)[0] == "unknown"

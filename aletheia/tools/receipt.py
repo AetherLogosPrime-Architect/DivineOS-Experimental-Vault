@@ -16,6 +16,7 @@ import ast
 import datetime
 import json
 import pathlib
+import re
 import shutil
 import subprocess
 import sys
@@ -275,6 +276,43 @@ def missing_imports(repo, rev, paths):
     return sorted(set(out))
 
 
+GITHUB = "AetherLogosPrime-Architect/DivineOS-Experimental"
+
+
+def _gh_text(args):
+    r = subprocess.run(["gh", "api", *args], capture_output=True, timeout=120)
+    return r.stdout.decode("utf-8", "replace") if r.returncode == 0 else None
+
+
+def github_suite(head, ask=_gh_text):
+    """("passed" | "failed" | "unknown", where) for GitHub's own whole-suite run at ``head``.
+
+    Dad, 2026-12-30: "Why ... are you running the full test suite when GITHUB ALREADY DOES THIS?!" It does: the
+    ``test`` jobs on a ready request, the ``draft-suite`` job on a draft. A draft's job turns green whether or not
+    the tests passed, so its exit code is read from its log, never its tick. Anything I cannot read is unknown."""
+    raw = ask([f"repos/{GITHUB}/commits/{head}/check-runs?per_page=100"])
+    try:
+        runs = json.loads(raw)["check_runs"]
+    except (TypeError, ValueError, KeyError):
+        return "unknown", "GitHub's checks could not be read"
+    ready = [c for c in runs if c.get("name", "").startswith("test (") and c.get("conclusion") != "skipped"]
+    if ready:
+        if any(c.get("conclusion") == "failure" for c in ready):
+            return "failed", "test jobs failed"
+        if len(ready) >= 2 and all(c.get("conclusion") == "success" for c in ready):
+            return "passed", "test jobs " + " and ".join(sorted(c["name"] for c in ready))
+        return "unknown", "test jobs not finished"
+    for c in runs:
+        if not c.get("name", "").startswith("draft-suite") or c.get("conclusion") != "success":
+            continue
+        log = ask([f"repos/{GITHUB}/actions/jobs/{c['id']}/logs"]) or ""
+        code = re.search(r"\*\*FAILED\*\* with exit code (\d*)\.", log)
+        if not code or not code.group(1):
+            return "unknown", "the draft suite's exit code is not in its log"
+        return ("passed" if code.group(1) == "0" else "failed"), f"draft-suite job {c['id']}, exit code {code.group(1)}"
+    return "unknown", "GitHub has not run the suite at this head"
+
+
 def landing_effects(repo, base, tree, head, changed=()):
     """What landing this head would really do: the change net of main, and every hook it switches off. Both were
     mine to remember (question 10 as an OWED line; the settings file not looked at until 2026-12-28, when four yeses of
@@ -483,7 +521,11 @@ def main(n):
         L += [f"  - {t}" for t in still[:15]] + [""]
 
     L += ["## Full suite"]
-    if "--full" not in sys.argv:
+    state, where = github_suite(head)
+    L += [f"- GitHub's own whole-suite run at this head: **{state}** ({where})"]
+    if state == "passed":
+        L += ["- not repeated here (his ask, 2026-12-30). It leaves out tests marked slow and runs on Linux, not this machine.", ""]
+    elif "--full" not in sys.argv:
         L += ["- NOT RUN: pass --full. The changed test files alone cannot see a failure in a file the PR does not touch (#919, 2026-12-19).", ""]
         verdict_blockers.append("full suite not run")
     elif not (env_ok and fetched):
