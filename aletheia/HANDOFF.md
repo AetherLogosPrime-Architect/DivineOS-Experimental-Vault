@@ -383,3 +383,5 @@ Older handovers, whole: `ledger/handoff_archive/HANDOFF_through_2026-12-23.md`.
 - **2026-12-29 20:07 PT:** Aria window settings restored (both checks ON) for Aether's 956 stamp. TURN OFF again (turn_off_word_list_checks.py) when Aether says stamped.
 - **2026-12-29 20:07 PT:** 973+745 stuck (Aria won't loosen own checks; only which hand). Asking him whether my hand may fit them into Aria window. Touch nothing there for them without his yes.
 - **2026-12-29 20:28 PT:** At his yes fitted 973 into Aria window (39a461087, 18 pass; undo: git revert). 745 NOT fitted: her window lacks import math, differs on room hook; rehearse after catch-up. Her two checks still ON for 956 stamp - turn off.
+- **2026-12-29 20:44 PT:** Checks off again in Aria window (on 20:07-20:45, no 956 stamp). Flip again only when Aether says ready.
+- **2026-12-29 20:48 PT:** Signing condition (from his question 12-29): a blocking check needs a solo way out that leaves a record, else HOLD.
