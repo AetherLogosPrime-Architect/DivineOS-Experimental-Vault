@@ -377,3 +377,4 @@ Older handovers, whole: `ledger/handoff_archive/HANDOFF_through_2026-12-23.md`.
 - **2026-12-29 14:55 PT:** Distancing ON in Aria window for stamping 955 954 970. TURN OFF again as soon as Aether says stamped.
 - **2026-12-29 15:45 PT:** 970 stamped (auto-merge). Distancing off again in Aria's window. 955/954 need carrying into her window.
 - **2026-12-29 18:14 PT:** Claim check off in Aria window too (false-fires, 975 held). Switch script now covers it; back restores both.
+- **2026-12-29 18:22 PT:** 975 full run: introduced fail test_no_private_his_reader (own _is_his_message); sent to Aria with the hold.
