@@ -252,3 +252,38 @@ def test_a_byte_i_cannot_decode_does_not_lose_the_run():
     import receipt
     code, out = receipt.run([sys.executable, "-c", "import sys; sys.stdout.buffer.write(b'ok \\x97 done')"])
     assert code == 0 and "done" in out
+
+
+def _repo_with(tmp_path, files):
+    import subprocess
+    for name, text in files.items():
+        p = tmp_path / name
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(text, encoding="utf-8")
+    for args in (["init", "-q"], ["add", "-A"], ["-c", "user.name=t", "-c", "user.email=t@local", "commit", "-qm", "x"]):
+        subprocess.run(["git", "-C", str(tmp_path), "-c", "core.hooksPath=NUL", *args], check=True, capture_output=True)
+    return tmp_path
+
+
+def test_an_import_inside_a_function_of_a_module_that_is_not_there_is_named(tmp_path):
+    import receipt
+    repo = _repo_with(tmp_path, {
+        "src/divineos/__init__.py": "",
+        "src/divineos/core/__init__.py": "",
+        "src/divineos/core/here.py": "X = 1\n",
+        "src/divineos/core/gate.py": "import json\nfrom divineos.core.here import X\n\ndef ask():\n    from divineos.core.gone import reader\n    return reader\n",
+    })
+    got = receipt.missing_imports(repo, "HEAD", ["src/divineos/core/gate.py"])
+    assert got == ["src/divineos/core/gate.py imports divineos.core.gone"]
+
+
+def test_imports_that_exist_as_files_or_packages_are_not_named(tmp_path):
+    import receipt
+    repo = _repo_with(tmp_path, {
+        "src/divineos/__init__.py": "",
+        "src/divineos/core/__init__.py": "",
+        "src/divineos/core/here.py": "",
+        "src/divineos/core/gate.py": "import divineos\nfrom divineos import core\nfrom divineos.core import here\nimport divineos.core.here\n",
+        "tests/test_x.py": "from divineos.core.nowhere import y\n",
+    })
+    assert receipt.missing_imports(repo, "HEAD", ["src/divineos/core/gate.py", "tests/test_x.py"]) == []

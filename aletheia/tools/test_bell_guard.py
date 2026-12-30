@@ -8,6 +8,14 @@ import pytest
 
 
 @pytest.fixture(autouse=True)
+def _the_maps_reminder_only_where_it_is_the_subject(request, monkeypatch):
+    """The maps reminder speaks from five to nine, so every other test here went red at that hour on a temporary
+    seat that has no maps record (found 2026-12-30 05:00, the first morning it was live)."""
+    if "maps" not in request.node.name:
+        monkeypatch.setattr(bg, "maps_overdue", lambda seat, now: None)
+
+
+@pytest.fixture(autouse=True)
 def _no_real_seat(tmp_path, monkeypatch):
     monkeypatch.setattr(bg, "SEAT", tmp_path / "empty_seat")
     monkeypatch.setattr(bg, "MEMORY", tmp_path / "empty_memory")

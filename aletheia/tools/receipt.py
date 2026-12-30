@@ -12,6 +12,7 @@ Rules it keeps (my notes, 10/11/12/16):
 - every step says RAN, or NOT RUN with the reason; "could not look" never reads as "passed"
 - the tests must pass at the head AND fail with the PR's code put back to main's
 """
+import ast
 import datetime
 import json
 import pathlib
@@ -232,7 +233,49 @@ def changed_tests(changed):
     return out
 
 
-def landing_effects(repo, base, tree, head):
+def missing_imports(repo, rev, paths):
+    """``file imports module`` for every ``divineos`` module a changed file imports that ``rev`` does not hold.
+    Imports inside functions count: that is the kind that passes every test which injects its answer and then
+    fails in the live house (2026-12-29, #975: two modules that lived only on the builder's branch, and my own
+    first read called the design right)."""
+
+    def show(*args):
+        r = subprocess.run(["git", "-C", str(repo), *args], capture_output=True)
+        return r.stdout.decode("utf-8", "replace") if r.returncode == 0 else None
+
+    listed = show("ls-tree", "-r", "--name-only", rev, "--", "src")
+    if listed is None:
+        raise OSError(f"cannot list {rev}")
+    held = set(listed.split("\n"))
+
+    def there(mod):
+        base = "src/" + mod.replace(".", "/")
+        return base + ".py" in held or any(n.startswith(base + "/") for n in held)
+
+    out = []
+    for path in paths:
+        if not path.endswith(".py") or path.startswith("tests/"):
+            continue
+        text = show("show", f"{rev}:{path}")
+        if text is None:
+            continue
+        try:
+            nodes = list(ast.walk(ast.parse(text)))
+        except SyntaxError:
+            out.append(f"{path} does not parse")
+            continue
+        for node in nodes:
+            if isinstance(node, ast.ImportFrom) and node.level == 0:
+                names = [node.module or ""]
+            elif isinstance(node, ast.Import):
+                names = [a.name for a in node.names]
+            else:
+                continue
+            out += [f"{path} imports {m}" for m in names if (m == "divineos" or m.startswith("divineos.")) and not there(m)]
+    return sorted(set(out))
+
+
+def landing_effects(repo, base, tree, head, changed=()):
     """What landing this head would really do: the change net of main, and every hook it switches off. Both were
     mine to remember (question 10 as an OWED line; the settings file not looked at until 2026-12-28, when four yeses of
     mine switched off two checks). The machine prints them now; could not look is said, never left out."""
@@ -243,6 +286,11 @@ def landing_effects(repo, base, tree, head):
         out.append("HOOKS SWITCHED OFF: " + (", ".join(gone) if gone else "none"))
     except (OSError, ValueError) as exc:
         out.append(f"HOOKS SWITCHED OFF: could not look ({str(exc)[:120]})")
+    try:
+        lost = missing_imports(repo, tree or head, [new for status, _old, new in changed if status != "D"])
+        out.append("IMPORTS OF MODULES THAT ARE NOT THERE: " + ("; ".join(lost) if lost else "none"))
+    except OSError as exc:
+        out.append(f"IMPORTS OF MODULES THAT ARE NOT THERE: could not look ({str(exc)[:120]})")
     return out + [""]
 
 
@@ -346,10 +394,11 @@ def main(n):
             L.append(f"  - {merge.detail}")
         if not merge.clean:
             verdict_blockers.append(f"merge: {state}")
-        L += landing_effects(CLONE, f"origin/{pr['baseRefName']}", merge.tree if merge.clean else None, head)
         rc, out = git("diff", "--name-status", f"origin/{pr['baseRefName']}...{ref}")
         rows = [r.split("\t") for r in out.splitlines() if r]
         changed = rows if rc == 0 else []
+        L += landing_effects(CLONE, f"origin/{pr['baseRefName']}", merge.tree if merge.clean else None, head,
+                             [(r[0], r[1], r[-1]) for r in rows])
         # git reports renames/copies as "R084<TAB>old<TAB>new": the OLD path leaves main, and r[-1] alone hides it
         def norm(r):
             s = r[0][0]
