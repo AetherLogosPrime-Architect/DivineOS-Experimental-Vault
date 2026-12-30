@@ -55,7 +55,9 @@ def already_shown(session, hit, state=STATE):
 
 def start_helper():
     """Start the helper so it outlives this hook. It loads for a few seconds, then answers."""
-    flags = getattr(subprocess, "DETACHED_PROCESS", 0) | getattr(subprocess, "CREATE_NEW_PROCESS_GROUP", 0)
+    # Not DETACHED_PROCESS: the venv python is a launcher, and its child then opens a black window on his screen
+    # (measured 2026-12-30: one window that way, none this way).
+    flags = getattr(subprocess, "CREATE_NO_WINDOW", 0) | getattr(subprocess, "CREATE_NEW_PROCESS_GROUP", 0)
     STATE.mkdir(parents=True, exist_ok=True)
     with open(STATE / "helper.log", "a", encoding="utf-8") as log:
         subprocess.Popen([str(PYTHON), "-X", "utf8", "-B", str(SEAT / "tools" / "linkage_server.py")],

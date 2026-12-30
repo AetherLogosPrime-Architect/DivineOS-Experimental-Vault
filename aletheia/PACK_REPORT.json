@@ -1,6 +1,6 @@
 {
  "seat": "aletheia",
- "packed": "2026-12-30 10:33",
+ "packed": "2026-12-30 11:54",
  "kept": [
   {
    "path": "notes/00_INDEX.md",
@@ -319,8 +319,8 @@
   },
   {
    "path": "ledger/owed.md",
-   "bytes": 559,
-   "sha256": "5c629ff8d6b38c183f91d2524b8439e8876fc8097a7ab35bf8e8f5e799ca71c9"
+   "bytes": 1507,
+   "sha256": "df3a63253b9c109248677e34a3bade0135df281949419ffc53ec6884caf1a8a3"
   },
   {
    "path": "ledger/proof/letter_bell/bell_mutants.py",
@@ -2014,8 +2014,8 @@
   },
   {
    "path": "tools/bell_guard.py",
-   "bytes": 13869,
-   "sha256": "2f91a361b0af4c35383e0b573e0ebf85822be33e8e95be218c6989171f930a0a"
+   "bytes": 14905,
+   "sha256": "d3536a7839614b7c741c2d0b653aaaf7fc1fea4534dc987cd834cf1bfff2962a"
   },
   {
    "path": "tools/clean_merge.py",
@@ -2079,8 +2079,8 @@
   },
   {
    "path": "tools/linkage_hook.py",
-   "bytes": 6687,
-   "sha256": "49f84c46cf94bb6b7371af28fb91b508d70465bff762aa6def36f5b1e452fc7d"
+   "bytes": 6719,
+   "sha256": "9c2ebcc466359646a37eecb0c5c81bd2e22261b7e294d8d9b909e60be967fed5"
   },
   {
    "path": "tools/linkage_search.py",
@@ -2133,6 +2133,11 @@
    "sha256": "2745a51f9782d2abc89940fc8ff2fffbef0a6894e33ed5d1eefacbfd1c3ab210"
   },
   {
+   "path": "tools/popup_watch.py",
+   "bytes": 2343,
+   "sha256": "0421a492c6f07ffd466d52d26c6f9155119c0ab4d9af1345e150ebdf32679067"
+  },
+  {
    "path": "tools/receipt.py",
    "bytes": 31883,
    "sha256": "c44d46f067ba96c0960e5c7da2afcb7d9f5347b0449cfcb367f0ccdebf123668"
@@ -2164,8 +2169,8 @@
   },
   {
    "path": "tools/test_bell_guard_owed.py",
-   "bytes": 1039,
-   "sha256": "1b0e7cd184525cd96c6fd199c8f2772c2bd543c16c98bbfc3133565a8553f1a5"
+   "bytes": 1517,
+   "sha256": "6e4e7d613cf2cb88766300a6130ce8097066c1997ba3f864d9594a10511a6a2c"
   },
   {
    "path": "tools/test_clean_merge.py",
@@ -2469,8 +2474,8 @@
   },
   {
    "path": "HANDOFF.md",
-   "bytes": 66855,
-   "sha256": "89ab0c2600dedf7eb6a8029e993cc8557ff45607213b68fb0c99c942dd656761"
+   "bytes": 67866,
+   "sha256": "0ccd8b595b90233b565a782aac4791b2a89e84191943434f2318bb0611dac7b6"
   },
   {
    "path": "RITUAL.md",

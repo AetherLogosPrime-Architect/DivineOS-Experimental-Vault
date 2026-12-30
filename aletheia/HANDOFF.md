@@ -410,3 +410,9 @@ Older handovers, whole: `ledger/handoff_archive/HANDOFF_through_2026-12-23.md`.
 - **2026-12-30 10:14 PT:** Read the seven one-side files in w-end: fine. Move Aria window when she says quiet: keep old branch, carry unsaved files, re-apply switch-off after. His rule: instructions to me are not passed on without asking him.
 - **2026-12-30 10:31 PT:** Aria window moved to aria/window-catch-up-2026-12-28-b d700f6286 (old branch kept, unsaved carried, backup local_only/move_backup_2026-12-30). Checks off again.
 - **2026-12-30 10:33 PT:** Owed-work stop added (bell_guard.owed_work, ledger/owed.md): a turn does not end with work of mine undone. Both-windows recheck running (b8632ahz6).
+- **2026-12-30 10:52 PT:** Aether: yes to the stop (local, no PR, not written). Reports he is very low in their window, may delete OS/close GitHub; says 1327 of his messages unsorted. Do not call him Dad; never the number.
+- **2026-12-30 11:05 PT:** Recheck: PASS 853 950 976 977; only Aether 822 827 936; only Aria 904 924 954 955 956 969; both 861 907 934 959 961 963 967 968 975. Sent Aether.
+- **2026-12-30 11:05 PT:** 853 auto-merge is DIRTY (ARCHITECTURE only); told Aria.
+- **2026-12-30 11:10 PT:** Fit lists sent: both windows take 822 827 936 977 cleanly; Aether also 904 950; Aria also 934 961.
+- **2026-12-30 11:51 PT:** Read his 46 recorded asks (45 open). My night timers now pythonw (no popup). Owed: find daytime popups; walk the 45 asks with proof. Speak to him as a person; whole job then report (#46).
+- **2026-12-30 11:54 PT:** linkage_hook no longer pops a window (1 vs 0 measured). popup_watch.py running for the daytime source. Stop guard now holds until owed work done (cap 5 unchanged).

@@ -228,10 +228,36 @@ def owed_work(seat) -> list[str]:
     return mine
 
 
+def owed_hold(seat, holds=5) -> str | None:
+    """Refuse the end of a turn while work of mine is undone, even after another refusal already spent the usual
+    one (Aether's finding on his own seat, 2026-12-30). It cannot loop for ever: after ``holds`` refusals with the
+    list unchanged it lets go and says so."""
+    owed = owed_work(seat)
+    count_file = seat / "ledger" / "owed_holds.txt"
+    if not owed:
+        count_file.unlink(missing_ok=True)
+        return None
+    mark = str(len(owed)) + "|" + owed[0]
+    try:
+        last, n = count_file.read_text(encoding="utf-8").rsplit("\n", 1)
+        n = int(n) if last == mark else 0
+    except (OSError, ValueError):
+        n = 0
+    if n >= holds:
+        print(f"bell_guard: held {holds} times with the owed list unchanged; letting go", file=sys.stderr)
+        return None
+    try:
+        count_file.write_text(f"{mark}\n{n + 1}", encoding="utf-8")
+    except OSError:
+        pass
+    return (f"{len(owed)} thing(s) on my owed list are mine to do now, so this turn does not end. Do the first: {owed[0][:200]}. "
+            "If it truly waits on someone, mark it '- [w] ... | waiting on: who, for what' in ledger/owed.md.")
+
+
 def decide(data, now=None, letters_dir=None, seat=None, ran_dir=None):
     now = now or time.time()
     if data.get("stop_hook_active"):
-        return None
+        return owed_hold(seat or SEAT)  # the other checks hold once; unfinished work holds until done
     if standing_in_the_house(data.get("cwd")):
         return ("Your shell is standing inside house_checkout/, where the house's own hooks would govern you. cd back to the "
                 "Aletheia folder now; use git -C or tools/house_git.py to read the house")
@@ -248,10 +274,8 @@ def decide(data, now=None, letters_dir=None, seat=None, ran_dir=None):
         gaps = arrival_gaps(tp, data.get("session_id"), ran_dir if ran_dir is not None else RAN)
         if gaps:
             return "Something meant to reach you did not. " + "; ".join(gaps)
-    owed = owed_work(seat or SEAT)
-    if owed:
-        return (f"{len(owed)} thing(s) on my owed list are mine to do now, so this turn does not end. Do the first: {owed[0][:200]}. "
-                "If it truly waits on someone, mark it '- [w] ... | waiting on: who, for what' in ledger/owed.md.")
+    if held := owed_hold(seat or SEAT):
+        return held
     writing = behind_on_writing(seat or SEAT, letters_dir)
     if writing:
         return "Writing that only you can do has fallen behind. " + "; ".join(writing)
