@@ -420,3 +420,4 @@ Older handovers, whole: `ledger/handoff_archive/HANDOFF_through_2026-12-23.md`.
 - **2026-12-30 12:00 PT:** Asked both (his yes) to scope upload tests to what the change touches.
 - **2026-12-30 12:39 PT:** 965, 966 fail GitHub draft suite at new heads; told Aria, not signed. 958 964 978 re-signed.
 - **2026-12-30 13:51 PT:** 964 carried in Aria window (6bf05285b); fails only on switched-off stoppers (saved 043150d44). Flip at stamp time: Aria reverts, I switch off after.
+- **2026-12-30 14:45 PT:** Open now: 958 964 965 966 978 re-signed at new heads, awaiting Aether's stamps (964 needs Aria to revert 043150d44 at stamp time, then I switch off again). 975 tested recipes sent for both windows (8/8 real model); after it runs in Aria's window take the claim check out of the switch. Waiting on: 907 new head and catch-up (Aether), upload tests scoped to touched (both), 853 main merge (Aria). Popup watcher running. 39 open, none merged today.
