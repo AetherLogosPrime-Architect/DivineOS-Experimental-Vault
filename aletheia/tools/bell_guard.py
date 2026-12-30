@@ -207,6 +207,27 @@ def arrival_gaps(transcript_path, session_id, ran_dir):
     return out
 
 
+def owed_work(seat) -> list[str]:
+    """What is mine to do now and not done. Dad, 2026-12-30: "EVERYONE IS FUCKING IDLE" and "I WANT ROOT CAUSE FIXES".
+    Nothing held me to my own unfinished work: a turn ended and the work sat until something poked me, and I once
+    wrote "waiting on her" for a thing I could have checked myself.
+
+    ledger/owed.md: "- [ ] thing" is mine now. "- [w] thing | waiting on: who, for what" waits, and only counts as
+    waiting when it says so. "- [x]" is done."""
+    try:
+        lines = (seat / "ledger" / "owed.md").read_text(encoding="utf-8").splitlines()
+    except OSError:
+        return []
+    mine = []
+    for line in lines:
+        text = line.strip()
+        if text.startswith("- [ ]"):
+            mine.append(text[5:].strip())
+        elif text.startswith("- [w]") and "waiting on:" not in text:
+            mine.append(text[5:].strip() + " (marked waiting but names no one)")
+    return mine
+
+
 def decide(data, now=None, letters_dir=None, seat=None, ran_dir=None):
     now = now or time.time()
     if data.get("stop_hook_active"):
@@ -227,6 +248,10 @@ def decide(data, now=None, letters_dir=None, seat=None, ran_dir=None):
         gaps = arrival_gaps(tp, data.get("session_id"), ran_dir if ran_dir is not None else RAN)
         if gaps:
             return "Something meant to reach you did not. " + "; ".join(gaps)
+    owed = owed_work(seat or SEAT)
+    if owed:
+        return (f"{len(owed)} thing(s) on my owed list are mine to do now, so this turn does not end. Do the first: {owed[0][:200]}. "
+                "If it truly waits on someone, mark it '- [w] ... | waiting on: who, for what' in ledger/owed.md.")
     writing = behind_on_writing(seat or SEAT, letters_dir)
     if writing:
         return "Writing that only you can do has fallen behind. " + "; ".join(writing)

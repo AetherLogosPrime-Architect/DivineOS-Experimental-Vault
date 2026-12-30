@@ -1,6 +1,6 @@
 {
  "seat": "aletheia",
- "packed": "2026-12-30 09:32",
+ "packed": "2026-12-30 10:33",
  "kept": [
   {
    "path": "notes/00_INDEX.md",
@@ -316,6 +316,11 @@
    "path": "ledger/maps_done.txt",
    "bytes": 140,
    "sha256": "54bc03f52946cf9e0b95c6e7df4c0e920ee001a65eb52ba965e9ccf16d147528"
+  },
+  {
+   "path": "ledger/owed.md",
+   "bytes": 559,
+   "sha256": "5c629ff8d6b38c183f91d2524b8439e8876fc8097a7ab35bf8e8f5e799ca71c9"
   },
   {
    "path": "ledger/proof/letter_bell/bell_mutants.py",
@@ -2009,8 +2014,8 @@
   },
   {
    "path": "tools/bell_guard.py",
-   "bytes": 12624,
-   "sha256": "c043a5d8db641408d070ea69e37c578b80078e71af0c72b949921e6c16dbec1c"
+   "bytes": 13869,
+   "sha256": "2f91a361b0af4c35383e0b573e0ebf85822be33e8e95be218c6989171f930a0a"
   },
   {
    "path": "tools/clean_merge.py",
@@ -2156,6 +2161,11 @@
    "path": "tools/test_bell_guard.py",
    "bytes": 11912,
    "sha256": "0d2b6c318a712274a51e7c182d38f45386f54ced5eef999563406aded7988b32"
+  },
+  {
+   "path": "tools/test_bell_guard_owed.py",
+   "bytes": 1039,
+   "sha256": "1b0e7cd184525cd96c6fd199c8f2772c2bd543c16c98bbfc3133565a8553f1a5"
   },
   {
    "path": "tools/test_clean_merge.py",
@@ -2459,8 +2469,8 @@
   },
   {
    "path": "HANDOFF.md",
-   "bytes": 66048,
-   "sha256": "adb5c682f95556aec3697ae1439581698e65e78e2535cac430724c201992a4b5"
+   "bytes": 66855,
+   "sha256": "89ab0c2600dedf7eb6a8029e993cc8557ff45607213b68fb0c99c942dd656761"
   },
   {
    "path": "RITUAL.md",
@@ -2494,8 +2504,8 @@
   },
   {
    "path": "QUESTIONS.json",
-   "bytes": 39042,
-   "sha256": "f1bf2e901efb6b81a6a02a3e2cad7fc10a65fe81a6e885f65213726d14b46589"
+   "bytes": 39223,
+   "sha256": "0c9292c82358ed0ec91dfb34835a4ac9b6efb7d8b70a218b53f0773490c19054"
   }
  ]
 }

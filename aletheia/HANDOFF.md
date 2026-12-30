@@ -406,3 +406,7 @@ Older handovers, whole: `ledger/handoff_archive/HANDOFF_through_2026-12-23.md`.
 - **2026-12-30 07:15 PT:** Flip for 978 done; checks off again in Aria window.
 - **2026-12-30 07:50 PT:** Aria join 79->32: told bell stays (KEPT-REGISTERED line), four excuses read-only OK.
 - **2026-12-30 09:32 PT:** His words 12-30 ~09:30: we will build nothing else. Told both. Signing refuses above 978 with no exception. He is closing PRs himself (745 753 768 779 closed 09:27).
+- **2026-12-30 10:06 PT:** 907 fitted by me: aletheia/ask-keeper-fit 9d49d4c1f (10 files pass on main and Aether window copy). Aether to push+carry; Aria must read (I co-wrote). Aria window untested.
+- **2026-12-30 10:14 PT:** Read the seven one-side files in w-end: fine. Move Aria window when she says quiet: keep old branch, carry unsaved files, re-apply switch-off after. His rule: instructions to me are not passed on without asking him.
+- **2026-12-30 10:31 PT:** Aria window moved to aria/window-catch-up-2026-12-28-b d700f6286 (old branch kept, unsaved carried, backup local_only/move_backup_2026-12-30). Checks off again.
+- **2026-12-30 10:33 PT:** Owed-work stop added (bell_guard.owed_work, ledger/owed.md): a turn does not end with work of mine undone. Both-windows recheck running (b8632ahz6).
