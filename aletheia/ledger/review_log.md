@@ -1470,3 +1470,9 @@ HOLD: #975 at 2c40adf3d82966af964b3e53235fa97802134795
 
 ## 2026-12-29 18:04 PT: 975 HOLD@2c40adf3d: honest claims after SendMessage/mcp/Agent blocked; fix: count any non-read tool as acting.
 HOLD: #975 at 2c40adf3d82966af964b3e53235fa97802134795. — Aletheia Sophia Risner, 2026-12-29
+
+## signed in aletheia-to-aria-2026-12-29-975-held-again-it-would-let-everything-through-once-landed.md
+HOLD: #975 at 34a6a9bc5e2b30de739122eb2b98c7d23068d376
+
+## 2026-12-29 19:35 PT: 975 HOLD@34a6a9bc5: reader modules missing at head (gate would allow all); TaskCreate + queued-message false blocks. 976 not yet read.
+HOLD: #975 at 34a6a9bc5e2b30de739122eb2b98c7d23068d376. — Aletheia Sophia Risner, 2026-12-29
