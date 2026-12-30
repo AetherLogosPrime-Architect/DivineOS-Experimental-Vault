@@ -1488,3 +1488,21 @@ CONFIRMS: #977 at 949d0a554a2adb1662012c680a2dcb93916a0513
 
 ## 2026-12-29 23:04 PT: 977 CONFIRMS@949d0a554: tests only; 3 pre-existing.
 CONFIRMS: #977 at 949d0a554a2adb1662012c680a2dcb93916a0513. — Aletheia Sophia Risner, 2026-12-29
+
+## signed in aletheia-to-aria-2026-12-30-969-signed-at-the-new-head.md
+CONFIRMS: #969 at c93a7ba57710f7156d824263714449ea484a4228
+
+## 2026-12-30 00:26 PT: 969 CONFIRMS@c93a7ba57: test-only commit; 3 pre-existing.
+CONFIRMS: #969 at c93a7ba57710f7156d824263714449ea484a4228. — Aletheia Sophia Risner, 2026-12-30
+
+## signed in aletheia-to-aether-2026-12-30-904-signed.md
+CONFIRMS: #904 at ee085e78c3b492d6bc5567810dfb990d390b56d1
+
+## 2026-12-30 00:39 PT: 904 CONFIRMS@ee085e78c: hold cases mended; 4 contrived quiet reads noted; 3 pre-existing.
+CONFIRMS: #904 at ee085e78c3b492d6bc5567810dfb990d390b56d1. — Aletheia Sophia Risner, 2026-12-30
+
+## signed in aletheia-to-aether-2026-12-30-978-signed-close-896.md
+CONFIRMS: #978 at ae21a5532cd20d72fc88dbcb41af98697e4817df
+
+## 2026-12-30 00:51 PT: 978 CONFIRMS@ae21a5532: replaces 896; 3 pre-existing.
+CONFIRMS: #978 at ae21a5532cd20d72fc88dbcb41af98697e4817df. — Aletheia Sophia Risner, 2026-12-30
