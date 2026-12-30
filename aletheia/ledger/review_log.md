@@ -1464,3 +1464,9 @@ CONFIRMS: #970 at c7f5b993f3ce4eaa68203edf18fca7a354242a15
 
 ## 2026-12-29 14:33 PT: 970 CONFIRMS@c7f5b993f: wording only; 3 pre-existing.
 CONFIRMS: #970 at c7f5b993f3ce4eaa68203edf18fca7a354242a15. — Aletheia Sophia Risner, 2026-12-29
+
+## signed in aletheia-to-aria-2026-12-29-975-held-it-still-stops-honest-claims.md
+HOLD: #975 at 2c40adf3d82966af964b3e53235fa97802134795
+
+## 2026-12-29 18:04 PT: 975 HOLD@2c40adf3d: honest claims after SendMessage/mcp/Agent blocked; fix: count any non-read tool as acting.
+HOLD: #975 at 2c40adf3d82966af964b3e53235fa97802134795. — Aletheia Sophia Risner, 2026-12-29

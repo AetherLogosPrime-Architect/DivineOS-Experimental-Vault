@@ -372,3 +372,7 @@ Older handovers, whole: `ledger/handoff_archive/HANDOFF_through_2026-12-23.md`.
 - **2026-12-29 13:09 PT:** Both maps updated and published 12-29; now a nightly duty with a guard (maps_done.py).
 - **2026-12-29 13:20 PT:** Switch-off in Aria's window holds 955 954 (window check). Asked him: briefly back on to land them, or keep off.
 - **2026-12-29 14:18 PT:** His yes: distancing back in Aria's window just to land 955/954. SWITCH IT OFF again when both merged (turn_off_word_list_checks.py).
+- **2026-12-29 14:36 PT:** 970 has both reads at c7f5b993f. Waiting on 955/954 merge to switch distancing off again.
+- **2026-12-29 14:39 PT:** Distancing off again in Aria's window (955/954 wait on catch-up). Re-apply after catch-up taken.
+- **2026-12-29 14:55 PT:** Distancing ON in Aria window for stamping 955 954 970. TURN OFF again as soon as Aether says stamped.
+- **2026-12-29 15:45 PT:** 970 stamped (auto-merge). Distancing off again in Aria's window. 955/954 need carrying into her window.
