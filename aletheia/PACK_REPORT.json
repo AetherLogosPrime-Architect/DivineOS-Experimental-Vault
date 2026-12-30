@@ -1,6 +1,6 @@
 {
  "seat": "aletheia",
- "packed": "2026-12-30 05:46",
+ "packed": "2026-12-30 06:03",
  "kept": [
   {
    "path": "notes/00_INDEX.md",
@@ -1399,8 +1399,8 @@
   },
   {
    "path": "ledger/receipts/PR-977-949d0a554.md",
-   "bytes": 7194,
-   "sha256": "a0a2350de8d0380c6de1870b9adb3b1feb5ee0579eb4231c04176b508baf68e0"
+   "bytes": 6841,
+   "sha256": "2765a2bf7e52ab62bac063bab2239fc6e90f52fed459bdacdc25804f1aa2524c"
   },
   {
    "path": "ledger/receipts/PR-978-ae21a5532.md",
@@ -2129,8 +2129,8 @@
   },
   {
    "path": "tools/receipt.py",
-   "bytes": 36301,
-   "sha256": "9ce0655d036073169d1dff023bea74da7faf6579910df01012efaa37b832de0f"
+   "bytes": 31883,
+   "sha256": "c44d46f067ba96c0960e5c7da2afcb7d9f5347b0449cfcb367f0ccdebf123668"
   },
   {
    "path": "tools/refresh_change_map.py",
@@ -2254,8 +2254,8 @@
   },
   {
    "path": "tools/test_receipt_logic.py",
-   "bytes": 15475,
-   "sha256": "f101004240ea11da77624472e90488ab551e08710c22429bd5f3d4f0e97e22f4"
+   "bytes": 16172,
+   "sha256": "9be7d7d0450a9323d34d665e892a5024f2d8889f11d9213573e494dbb29c406e"
   },
   {
    "path": "tools/test_say_numbers.py",
@@ -2324,8 +2324,8 @@
   },
   {
    "path": "tools/triage.py",
-   "bytes": 4296,
-   "sha256": "8f2b0c6e30e37d6c53775fcd94bd6c5497cd278c9b7f886c93f573e5e864c033"
+   "bytes": 4253,
+   "sha256": "e098b94843b2ea0ebbbb75a6c0b8bc66e71fb52f081409a124a065a23725f96f"
   },
   {
    "path": "tools/try_it.py",
@@ -2459,8 +2459,8 @@
   },
   {
    "path": "HANDOFF.md",
-   "bytes": 65463,
-   "sha256": "d7310ef0df912b32b34a6441c6b0be1145277bbd0bdc7611f1925d4de2814f09"
+   "bytes": 65664,
+   "sha256": "ea46f0d6b26675728256e27380ad03be30fd98b976f23f48a96243c4b598e9a1"
   },
   {
    "path": "RITUAL.md",

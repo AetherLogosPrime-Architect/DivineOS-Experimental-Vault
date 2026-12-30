@@ -310,3 +310,16 @@ def test_a_green_draft_tick_is_not_a_pass_until_its_exit_code_says_so():
     assert receipt.github_suite("abc", _github(runs, 'echo "**FAILED** with exit code ."'))[0] == "unknown"
     assert receipt.github_suite("abc", _github(runs, "no verdict here"))[0] == "unknown"
     assert receipt.github_suite("abc", lambda args: None)[0] == "unknown"
+
+
+def test_only_the_tests_that_touch_what_changed_are_picked(tmp_path):
+    import receipt
+    repo = _repo_with(tmp_path, {
+        "src/divineos/__init__.py": "", "src/divineos/core/__init__.py": "", "src/divineos/core/gate.py": "",
+        "tests/test_gate_direct.py": "from divineos.core import gate\n",
+        "tests/test_gate_dotted.py": "import divineos.core.gate\n",
+        "tests/test_hook.py": "H = 'stop-thing.sh'\n",
+        "tests/test_elsewhere.py": "import json\n",
+    })
+    got = receipt.touched_tests(repo, "HEAD", ["src/divineos/core/gate.py", ".claude/hooks/stop-thing.sh"])
+    assert got == ["tests/test_gate_direct.py", "tests/test_gate_dotted.py", "tests/test_hook.py"]

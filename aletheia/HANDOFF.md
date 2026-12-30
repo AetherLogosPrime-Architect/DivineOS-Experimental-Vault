@@ -402,3 +402,4 @@ Older handovers, whole: `ledger/handoff_archive/HANDOFF_through_2026-12-23.md`.
 - **2026-12-30 05:32 PT:** 907 rehearsed on Aether window: 211/216; needs --how (window rule) and sort-fence bell expectation. Sent. Read its new head first when up.
 - **2026-12-30 05:33 PT:** Note (Aether): tests/test_push_gate_substrate_scope.py::test_the_gate_says_so_when_its_instrument_is_missing times out under load on both saves. For the notes; not new work now.
 - **2026-12-30 05:40 PT:** Built Aether window catch-up on copy house_checkout/wt/catch (from w-catchup resolved merge + window 57 + main): 0 missing both sides. Full tests running (btrzeg626), baseline = window.
+- **2026-12-30 06:02 PT:** Aether catch-up built: 12e178e6b branch aletheia/aether-window-catch-up in house_checkout/main; 9 catch-up fails listed to them. Tests only what the build touches (his ask).

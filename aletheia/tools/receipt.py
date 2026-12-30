@@ -313,6 +313,31 @@ def github_suite(head, ask=_gh_text):
     return "unknown", "GitHub has not run the suite at this head"
 
 
+def touched_tests(repo, rev, paths):
+    """The test files that touch what changed: the changed ones, and any that name a changed module or hook."""
+    want = []
+    for path in paths:
+        pp = pathlib.PurePosixPath(path)
+        if path.startswith("src/") and pp.suffix == ".py":
+            mod = path[4:-3].replace("/", ".").removesuffix(".__init__")
+            want += [mod, f"from {mod.rpartition('.')[0]} import.*\\b{mod.rpartition('.')[2]}\\b"] if "." in mod else [mod]
+        elif pp.suffix in (".sh", ".py", ".json") and not path.startswith("tests/"):
+            want.append(pp.name)
+    found = {p for p in paths if p.startswith("tests/") and pp_is_test(p)}
+    if want:
+        args = ["git", "-C", str(repo), "grep", "-lE", "|".join(want), rev, "--", "tests"]
+        r = subprocess.run(args, capture_output=True)
+        found |= {l.split(":", 1)[1] for l in r.stdout.decode("utf-8", "replace").splitlines() if pp_is_test(l.split(":", 1)[1])}
+    listed = subprocess.run(["git", "-C", str(repo), "ls-tree", "-r", "--name-only", rev, "--", "tests"], capture_output=True)
+    there = set(listed.stdout.decode("utf-8", "replace").split("\n"))
+    return sorted(found & there)
+
+
+def pp_is_test(path):
+    name = pathlib.PurePosixPath(path).name
+    return name.endswith(".py") and (name.startswith("test_") or name.endswith("_test.py"))
+
+
 def landing_effects(repo, base, tree, head, changed=()):
     """What landing this head would really do: the change net of main, and every hook it switches off. Both were
     mine to remember (question 10 as an OWED line; the settings file not looked at until 2026-12-28, when four yeses of
@@ -520,120 +545,38 @@ def main(n):
               f"- tests that still PASS with the PR's code removed: {len(still)} (fine if they test old behaviour; read them)"]
         L += [f"  - {t}" for t in still[:15]] + [""]
 
-    L += ["## Full suite"]
+    # Dad, 2026-12-30: "i have asked for the tests to ONLY cover what the build touches". GitHub already runs
+    # the whole suite at every head; here I run only the tests that touch what changed, and read GitHub's result.
+    L += ["## Tests that touch what changed"]
     state, where = github_suite(head)
     L += [f"- GitHub's own whole-suite run at this head: **{state}** ({where})"]
-    if state == "passed":
-        L += ["- not repeated here (his ask, 2026-12-30). It leaves out tests marked slow and runs on Linux, not this machine.", ""]
-    elif "--full" not in sys.argv:
-        L += ["- NOT RUN: pass --full. The changed test files alone cannot see a failure in a file the PR does not touch (#919, 2026-12-19).", ""]
-        verdict_blockers.append("full suite not run")
-    elif not (env_ok and fetched):
+    if state == "failed":
+        verdict_blockers.append("GitHub's run failed at this head")
+    elif state == "unknown":
+        verdict_blockers.append("GitHub's run at this head could not be read")
+    if not (env_ok and fetched):
         L += ["- NOT RUN: no working test environment or no fetched head", ""]
-        verdict_blockers.append("full suite not run")
+        verdict_blockers.append("touching tests not run")
     else:
-        def suite(ref_name, tag):
-            # unique folder every time: a leftover folder from an earlier run must never be mistaken for a checkout
-            d = WT / f"pr{n}-{tag}-{pt:%H%M%S}"
-            rc_, o_ = git("worktree", "add", "--detach", str(d), ref_name)
-            if rc_ != 0 or not (d / "tests").is_dir():
-                raise RuntimeError(f"could not make a checkout of {ref_name} at {d}: {o_}")
-            return d
-        # Results come from pytest's own XML, never from splitting a text line: a parametrised id such as
-        # test_x[a - b] contains " - " and a text split mislabels a real failure (Aria, 2026-12-19).
-        def junit(w, targets, extra=()):
-            x = w / ".aletheia_junit.xml"
-            x.unlink(missing_ok=True)  # a leftover file must never be read as this run's answer
-            rc_, o_ = run([str(VENV_PY), "-m", "pytest", "-q", "--tb=line", "-p", "no:cacheprovider",
-                           "--junitxml", str(x), *extra, *targets], cwd=w, timeout=3600)
-            try:
-                import shutil as _sh
-                keep = SEAT.parent / "local_only" / "fullruns"
-                keep.mkdir(parents=True, exist_ok=True)
-                # one file per KIND of run, so a re-run of a few tests alone can never overwrite the whole run's record
-                # (2026-12-22: I read 'the last file' as the full run's and it was the last small re-run)
-                _sh.copyfile(x, keep / ("junit_full_run.xml" if extra else "junit_alone_last.xml"))
-                # and one per PR and head, so the NEXT receipt cannot overwrite the evidence for this one
-                # (2026-12-23: 938 had a failure I could not name and 936's run had already replaced its record)
-                if extra:
-                    _sh.copyfile(x, keep / f"junit_full_PR-{int(sys.argv[1])}-{pathlib.Path(w).name[-20:]}-{int(time.time())}.xml")
-            except OSError:
-                pass
-            return rc_, o_, junit_results(x)
-
-        def file_of(w, key):
-            parts = key.split("::")[0].split(".")
-            for i in range(len(parts), 0, -1):
-                p = "/".join(parts[:i]) + ".py"
-                if (w / p).exists():
-                    return p
-            return None
-
-        d = suite(ref, "full")
-        rc, out, res = junit(d, ["tests"], ("-n", WORKERS))  # 2026-12-24: auto crashed 18 workers with two other suites running
-        summary = next((ln for ln in reversed(out.splitlines()) if " passed" in ln or " failed" in ln), "(no summary line found)")
-        L += [f"- at the head: pytest exit {rc}; `{summary.strip('= ')}`"]
-        bad = sorted(k for k, (st, _) in (res or {}).items() if st in ("failure", "error"))
-        files = sorted({f for f in (file_of(d, k) for k in bad) if f})
-        cleanup(d)
-        if res is None or (rc != 0 and not bad):
-            L += ["- exit was non-zero but I could not read which tests failed: UNPARSED, treat as red", ""]
-            verdict_blockers.append("full suite red and unparsed")
-        elif bad:
-            # Fair comparison: the head ran in parallel under load, so re-run the failing FILES alone at the head
-            # AND alone on the base. Same conditions on both sides. Compare the failure MESSAGE too: the same
-            # test failing for a different reason is not the same failure (#919, 2026-12-19).
-            def _first_line0(r, t):
-                m = ((r or {}).get(t) or ("", ""))[1]
-                return f"\n      it said: {m[:150]}" if m else ""
-            def alone(ref_name, tag):
-                w = suite(ref_name, tag)
-                present = [f for f in files if (w / f).exists()]   # a file the base lacks is a NEW test file
-                got = rerun_results(present, lambda fs: junit(w, fs)[2])
-                cleanup(w)
-                # None means 'I could not read the result of the re-run', which is NOT the same as 'nothing failed'
-                # (2026-12-22, #777: a re-run with no result file made every failing test read 'passed alone',
-                # including 7 of the PR's own tests that fail alone)
-                return got
-            hr = alone(ref, "alonehead")
-            br = alone(f"origin/{pr['baseRefName']}", "alonebase")
-            klass = classify_alone(bad, hr, br)
-            msg = lambda r, k: (r or {})[k][1] if k in (r or {}) else ""
-            if klass["unclassified"]:
-                L += ["- RE-RUN ALONE GAVE NO RESULT FILE (head: %s, base: %s): I cannot say any of the %d failure(s) passed alone, so none is called flaky" % (
-                    "missing" if hr is None else "ok", "missing" if br is None else "ok", len(bad))]
-                L += [f"  - UNCLASSIFIED: {t}{_first_line0(res, t)}" for t in bad] + [""]
-                verdict_blockers.append("full suite failures could not be re-run alone: read them by hand")
-            flaky, not_rerun = klass["flaky"], klass["not_rerun"]
-            pre_same, pre_diff, new = klass["pre_same"], klass["pre_diff"], klass["new"]
-            h = {t: msg(hr, t) for t in bad}
-            b = {t: msg(br, t) for t in bad}
-            L += [f"- failed in the full parallel run at the head: {len(bad)}"]
-            unnamed = unnamed_failures(summary, len(bad))
-            if unnamed:
-                L += [f"  - UNNAMED: pytest's summary counts {unnamed} more failure(s) than I could name (a test that failed twice, or an error in teardown); I cannot say these passed alone"]
-                verdict_blockers.append(f"{unnamed} failure(s) in the full run are not named")
-            def _first_line(t):
-                m = ((res or {}).get(t) or ("", ""))[1]
-                return f"\n      under load it said: {m[:150]}" if m else ""
-            L += [f"  - passed when re-run alone at the head (load/flaky, not this PR's doing, but name it): {t}{_first_line(t)}" for t in flaky]
-            L += [f"  - NOT IN THE RE-RUN'S RESULT (cannot call it flaky or pre-existing; read it): {t}{_first_line0(res, t)}" for t in not_rerun]
-            if not_rerun:
-                verdict_blockers.append(f"{len(not_rerun)} failure(s) absent from the alone re-run")
-            L += [f"  - pre-existing, same message on the base tip: {t}" for t in pre_same]
-            L += [f"  - SAME TEST, DIFFERENT MESSAGE head vs base (read both): {t}\n      head: {h[t]}\n      base: {b[t]}" for t in pre_diff]
-            L += [f"  - INTRODUCED (fails alone at head, passes alone on base): {t}\n      head: {h[t]}" for t in new] + [""]
-            if new:
-                verdict_blockers.append(f"full suite: {len(new)} failure(s) introduced")
-            if pre_diff:
-                verdict_blockers.append(f"full suite: {len(pre_diff)} test(s) fail on both sides for DIFFERENT reasons: read them")
-            if pre_same:
-                verdict_blockers.append(f"full suite: {len(pre_same)} pre-existing failure(s) on the base tip (name them in the verdict)")
-            if flaky:
-                verdict_blockers.append(f"full suite: {len(flaky)} failure(s) only under parallel load (name them)")
-        else:
-            L += ["- no failures", ""]
-
+        try:
+            touched = touched_tests(CLONE, head, [r[2] for r in rows if r[0] != "D"])
+            L += [f"- test files that touch it: {len(touched)}"]
+            if touched:
+                d = WT / f"pr{n}-touched-{pt:%H%M%S}"
+                rc_, o_ = git("worktree", "add", "--detach", str(d), ref)
+                if rc_ != 0:
+                    raise RuntimeError(f"could not make a checkout: {o_[-200:]}")
+                rc, out = run([str(VENV_PY), "-m", "pytest", "-q", "--tb=line", "-p", "no:cacheprovider", "-n", WORKERS, *touched], cwd=d, timeout=1800)
+                last = out.strip().splitlines()[-1] if out.strip() else "no output"
+                failed = sorted({l.split(" - ")[0][7:] for l in out.splitlines() if l.startswith("FAILED ")})
+                L += [f"- at the head: exit {rc}; `{last[:160]}`"] + [f"  - FAILED {t[:150]}" for t in failed[:12]]
+                if rc != 0:
+                    verdict_blockers.append(f"{len(failed) or 'some'} test(s) that touch it fail at the head: say whether they fail on main too")
+                cleanup(d)
+        except (OSError, RuntimeError, subprocess.SubprocessError) as exc:
+            L += [f"- NOT RUN: {str(exc)[:160]}"]
+            verdict_blockers.append("touching tests not run")
+        L += [""]
     L += ["## Known limits of this harness (so a clean receipt is read with them)",
           "- the suite summary is printed, not compared: a PR that raises the SKIPPED count still reads green (base has roughly 157)",
           "- it does not read what the tests assert: a passing test can still be hollow",

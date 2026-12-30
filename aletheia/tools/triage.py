@@ -41,7 +41,7 @@ def summarise(path):
 
 
 def main(argv):
-    full = "--full" in argv
+    full = False  # the whole suite is GitHub's job (his ask, 2026-12-30)
     resummarize = "--resummarize" in argv
     nums = [int(a) for a in argv if a.isdigit()]
     t0 = datetime.datetime.now(zoneinfo.ZoneInfo("America/Los_Angeles"))
