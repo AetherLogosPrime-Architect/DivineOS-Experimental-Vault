@@ -545,6 +545,7 @@
 "core/logic/warrants.py": "NO: ImportError: cannot import name 'create_warrant' from partially initialized module 'divineos.core.logic.warrants' (most likely due to a circular impor",
 "core/loop_prevention.py": "yes",
 "core/m3_discipline.py": "yes",
+"core/main_state.py": "yes",
 "core/mansion_decoration_room.py": "yes",
 "core/mansion_quiet_marker.py": "yes",
 "core/mansion_tasting_room.py": "yes",

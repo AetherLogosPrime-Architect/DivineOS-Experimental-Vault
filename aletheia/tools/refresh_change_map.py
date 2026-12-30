@@ -58,7 +58,7 @@ import time
 last = re.search(r'const ASOF = "([A-Z][a-z]+ \d+, \d{4})', page)
 since = time.strftime("%Y-%m-%d", time.strptime(last.group(1), "%B %d, %Y")) if last else "2026-12-07"
 since_words = last.group(1) if last else "the last rebuild"
-merged_since = [g for g in live if g["state"] == "MERGED" and day(g["mergedAt"]) > since]
+merged_since = [g for g in live if g["state"] == "MERGED" and day(g["mergedAt"]) >= since]
 open_ready = [g for g in live if g["state"] == "OPEN" and not g["isDraft"]]
 open_draft = [g for g in live if g["state"] == "OPEN" and g["isDraft"]]
 
@@ -78,7 +78,7 @@ else:
 
 rooms = [
     {"cls": "ready", "title": "Went in since the last update",
-     "note": f"{len(merged_since)} changes merged after {since_words}, read from GitHub on the date shown above.",
+     "note": f"{len(merged_since)} changes merged on or after {since_words}, read from GitHub on the date shown above.",
      "items": [item(g, "Merged " + day(g["mergedAt"]) + ".") for g in sorted(merged_since, key=lambda g: g["mergedAt"], reverse=True)]},
     {"cls": "wait", "title": "Open and out of draft",
      "note": "Open pull requests that are no longer drafts. Who each one is waiting on was NOT re-judged in this rebuild: October 31 was the last time that was worked out by hand.",
