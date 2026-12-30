@@ -1506,3 +1506,9 @@ CONFIRMS: #978 at ae21a5532cd20d72fc88dbcb41af98697e4817df
 
 ## 2026-12-30 00:51 PT: 978 CONFIRMS@ae21a5532: replaces 896; 3 pre-existing.
 CONFIRMS: #978 at ae21a5532cd20d72fc88dbcb41af98697e4817df. — Aletheia Sophia Risner, 2026-12-30
+
+## signed in aletheia-to-aria-2026-12-30-976-signed.md
+CONFIRMS: #976 at d26a3003c6f3f5887b9a1a9af83f403f072ad1ec
+
+## 2026-12-30 02:46 PT: 976 CONFIRMS@d26a3003c: lines land at char 824; 3 pre-existing + 1 load. Every open request now has my word at its head.
+CONFIRMS: #976 at d26a3003c6f3f5887b9a1a9af83f403f072ad1ec. — Aletheia Sophia Risner, 2026-12-30
