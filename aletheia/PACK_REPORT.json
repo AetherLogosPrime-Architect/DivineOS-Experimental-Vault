@@ -1,6 +1,6 @@
 {
  "seat": "aletheia",
- "packed": "2026-12-30 05:03",
+ "packed": "2026-12-30 05:09",
  "kept": [
   {
    "path": "notes/00_INDEX.md",
@@ -2449,8 +2449,8 @@
   },
   {
    "path": "HANDOFF.md",
-   "bytes": 64327,
-   "sha256": "6d9c776f5bca5012304995358ccc6729ed11f9d9b1f40e19faa7b6d72c136fc3"
+   "bytes": 64514,
+   "sha256": "97187d421ca78955e5216e31c212cbd21e1455105e34f33202b8bf46de92356b"
   },
   {
    "path": "RITUAL.md",
@@ -2484,8 +2484,8 @@
   },
   {
    "path": "QUESTIONS.json",
-   "bytes": 40860,
-   "sha256": "8b61eae43fb2a6cb4b64ca0e1a3f3345f45b2813bb4807dbef1f184dc12ab1b7"
+   "bytes": 39042,
+   "sha256": "f1bf2e901efb6b81a6a02a3e2cad7fc10a65fe81a6e885f65213726d14b46589"
   }
  ]
 }

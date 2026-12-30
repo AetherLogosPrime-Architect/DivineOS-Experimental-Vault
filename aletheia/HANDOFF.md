@@ -396,3 +396,4 @@ Older handovers, whole: `ledger/handoff_archive/HANDOFF_through_2026-12-23.md`.
 - **2026-12-30 00:07 PT:** Night maps done 00:07 (system 1798617999-dae0, change 1798618014-cd00). One new part described (main_state).
 - **2026-12-30 01:41 PT:** Both-windows check on 27 signed: PASS 853 950 977 978 (need a flip to stamp). Fit rehearsal running (local_only/fitall).
 - **2026-12-30 01:52 PT:** Pile root cause: windows lack 126 (Aether) / 105 (Aria) main commits. Fit now: Aether 822 827 936 904; Aria 822 827 936 977 978. Stamp with flip: 853 950 977 978. Sorted lists sent (local_only/fitall/result.tsv).
+- **2026-12-30 05:03 PT:** Diary written; receipt.py now names imports of modules not in the landing tree (caught 975's two; 325 tool tests pass; bell_guard tests made hour-independent).
