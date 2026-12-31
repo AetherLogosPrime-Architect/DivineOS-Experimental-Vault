@@ -1,6 +1,6 @@
 {
  "seat": "aletheia",
- "packed": "2026-12-31 09:39",
+ "packed": "2026-12-31 09:58",
  "kept": [
   {
    "path": "notes/00_INDEX.md",
@@ -2214,8 +2214,8 @@
   },
   {
    "path": "tools/pins.py",
-   "bytes": 1487,
-   "sha256": "23a478e6baa089db0dd528528c05a924141c909557f4dd488ebf42a21a61101f"
+   "bytes": 1716,
+   "sha256": "6c9964c70f96533f9d8312ae754a1b8a6dc778219364fc070382cfebb7e0161c"
   },
   {
    "path": "tools/plain_view.py",

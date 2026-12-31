@@ -6,6 +6,7 @@ by meaning (how near the message is to a pin's example moments). It only reminds
 The list is aletheia_seat/PINS.json. A pin marked "always" is also put in front of me after every memory squeeze.
 """
 import json
+import re
 import pathlib
 
 SEAT = pathlib.Path(__file__).resolve().parent.parent
@@ -23,10 +24,12 @@ def matching(message, encode, pins, near=NEAR):
     """[(name, says)] for every pin whose moment this is, closest first. encode(list of texts) gives unit vectors."""
     if not message.strip() or not pins:
         return []
-    q = encode([message])[0]
+    # the whole of it, and its closing sentences one by one: a single line at the end is lost in a long reply
+    pieces = [message] + [x for x in re.split(r"(?<=[.!?])\s+", message.strip()) if len(x) > 15][-3:]
+    qs = encode(pieces)
     found = []
     for name, pin in pins.items():
-        score = max((float(v @ q) for v in encode(pin["when"])), default=0.0)
+        score = max((float(v @ q) for v in encode(pin["when"]) for q in qs), default=0.0)
         if score >= near:
             found.append((score, name, pin["says"]))
     return [(n, s) for _, n, s in sorted(found, reverse=True)]
