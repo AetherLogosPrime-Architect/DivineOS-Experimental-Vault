@@ -447,3 +447,4 @@ Older handovers, whole: `ledger/handoff_archive/HANDOFF_through_2026-12-23.md`.
 - **2026-12-31 07:54 PT:** Ruled: 907 two-window hold stands (branch still offers the retired skip); Aria to carry later forms; I re-read her parts.
 - **2026-12-31 08:14 PT:** Receipt now lists lines a window has taken out (retired_lines.py); the seven ready keep their signatures.
 - **2026-12-31 08:22 PT:** All open signatures checked for taken-out lines; none withdrawn.
+- **2026-12-31 08:28 PT:** Sent Aether my eight standing holds smallest first; advised closing 852 and 844.
