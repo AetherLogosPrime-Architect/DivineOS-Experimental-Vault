@@ -424,3 +424,6 @@ Older handovers, whole: `ledger/handoff_archive/HANDOFF_through_2026-12-23.md`.
 - **2026-12-30 16:14 PT:** Nine pass both: 853 950 958 959 969 975 976 977 978. Aria window unsaved (archives) blocks stamps; asked. Switch now removes only distancing.
 - **2026-12-30 16:15 PT:** Aether: 975 live in his window. 965/966 test wants both stoppers registered: told him register only at stamp, then revert.
 - **2026-12-30 16:48 PT:** Stamps now held by stations (975 walk files, 958 lenses, 969 audit filing needs second walk). Asked him whether build's walk may count for filing.
+- **2026-12-30 17:01 PT:** 867 and 868 signed (calm-version door; 868 stacked, GitHub runs after retarget). Pending: his yes on walk-counts-for-filing (969 etc.); Aether stamps; 853 main merge (Aria).
+- **2026-12-30 18:23 PT:** His yes: a change's own walk counts for filing its audit record. Write on a copy; ask him before passing to Aria.
+- **2026-12-30 18:27 PT:** Walk door: audit submit already freed when alone on the line (tested _is_artifact_filing); told Aria; no change made.

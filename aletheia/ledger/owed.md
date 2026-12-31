@@ -18,4 +18,4 @@
 - [x] 975 in both windows; claim check out of the switch
 - [x] Recheck on both windows; lists sent (9 pass)
 - [w] Stamp the nine | waiting on: Aria, to save her window, then Aether, to stamp
-- [w] Audit-filing door asks a second walk: change only with his yes | waiting on: him, to say whether the build's own walk may count
+- [x] His yes 'let it count': no change needed; the door frees the filing when alone on the line. Told Aria.
