@@ -433,3 +433,6 @@ Older handovers, whole: `ledger/handoff_archive/HANDOFF_through_2026-12-23.md`.
 - **2026-12-30 19:59 PT:** Merged today 867 954 955 956; 35 open; no heads moved. Waiting: stamps (builders' paperwork), 964 new head (Aether), standing-yes request.
 - **2026-12-30 20:11 PT:** 964@2d3b97eb4 read (stopper-off-with-his-words test good, quote verified) but clashes with main; asked Aether to join main. Maps updated.
 - **2026-12-30 20:39 PT:** His 'so much other stuff': owed list now injected at wake (pile archived), INFLIGHT.md + guard, PINS.json live, maps updated; told Aria dead post-response audit, Aether two old findings.
+- **2026-12-30 20:46 PT:** Drawer: December sorted (his page in local_only/your_words_december_2026-12-30.md), Oct-Nov with 8 readers. 311 letters from Downloads saved.
+- **2026-12-30 20:50 PT:** 964 signed at 4373a1967. Drawer readers: Oct-Nov 1,2,3,5,6 in; 4,7,8 reading.
+- **2026-12-30 21:02 PT:** Drawer Oct-Dec sorted (local_only/drawer, themes.tsv); his page sent; Aether told where. Hooks registered 74/81 vs his seven.

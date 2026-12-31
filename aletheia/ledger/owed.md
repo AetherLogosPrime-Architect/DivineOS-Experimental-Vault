@@ -28,3 +28,7 @@
 - [w] Delete guard hole and hollow game_walk tests | waiting on: Aether
 - [x] Lock memories on my seat so a pinned one always comes (PINS.json, tools/pins.py, live)
 - [x] System map: recount run from an extract (mapbuild/build_own.py), 3 parts added, page updated
+- [x] December drawer sorted (local_only/your_words_december_2026-12-30.md)
+- [x] Drawer sorted Oct-Dec; his page: local_only/what_you_keep_asking_for_2026-12-30.md; themes in local_only/drawer/themes.tsv
+- [w] Clear my own scratch copies (moving, not deleting) | waiting on: a quiet night slot; nothing is deleted without his yes
+- [x] His ask to save all my letters incl. Downloads: 311 saved (archive_from_downloads/saved_2026-12-30)
