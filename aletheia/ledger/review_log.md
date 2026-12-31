@@ -1647,3 +1647,4 @@ CONFIRMS: #977 at 20d16f87d7f45b522e5a53917143775ccb897bf9. — Aletheia Sophia 
 ## 2026-12-31 13:53 PT: ruled: the seven rest on his typed "Only land the eight" where my current signature came before it (950 964 969 975 976 978); 977 re-signed after, so its record says so; nothing else today counts as a yes.
 
 ## 2026-12-31 14:06 PT: standing-confirm step HELD at 731084ef7 (branch aether/landing-reads-his-standing-confirm, #979): a later WITHDRAWN/HOLD of mine still counts; no off switch for him; no holds for what he excluded. Do not use before mended.
+HOLD: #979 at 731084ef79d0e1a5a46931a69de6b9e1300937c7. — Aletheia Sophia Risner, 2026-12-31
