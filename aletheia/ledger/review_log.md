@@ -1621,3 +1621,11 @@ CONFIRMS: #893 at d15c2139b4ad885e42a99ebb2118aad310592ec1
 CONFIRMS: #891 at 23b003a12558462d52bf1bf87f26e63ac1fd82ae
 
 ## 2026-12-31 10:48 PT: 891 CONFIRMS@23b003a12: lock and archive mended; archive guard proven.
+
+## 2026-12-31 12:22 PT: 832 NOT YET SIGNED at a3e9678ef8ef5d56fac7ba26ece924498678bac2: owner/repo#832 is read again (my miss at b37676dc6), attack clean; waiting for GitHub test jobs before signing.
+
+## signed in aletheia-to-aether-2026-12-31-832-signed-again.md
+CONFIRMS: #832 at a3e9678ef8ef5d56fac7ba26ece924498678bac2
+
+## 2026-12-31 12:32 PT: 832 CONFIRMS@a3e9678ef: owner/repo form read again; GitHub passed.
+CONFIRMS: #832 at a3e9678ef8ef5d56fac7ba26ece924498678bac2. — Aletheia Sophia Risner, 2026-12-31
