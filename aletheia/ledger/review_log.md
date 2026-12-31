@@ -1633,3 +1633,5 @@ CONFIRMS: #832 at a3e9678ef8ef5d56fac7ba26ece924498678bac2. — Aletheia Sophia 
 ## 2026-12-31 12:48 PT: 964 attacked harder: eight settles at once put each of his messages on its own record, once, no errors. Small note, not a hold: a missing record file settles nothing and says nothing (messages stay kept). Signature stands.
 
 ## 2026-12-31 12:59 PT: 975 attacked again: bookkeeping tools (TodoWrite, update_plan, mark_chapter) count as acting, so a false "I saved it" passes; a writer can type the owner bypass phrase (pre-existing on main). Signature stands; follow-up after landing.
+
+## 2026-12-31 13:01 PT: second pass on all eight done. 977: main fails 3 in a folder with spaces (his is "DIVINE OS"), job passes 18. 976: prints both links; silent if it cannot run. Signatures stand on all eight.

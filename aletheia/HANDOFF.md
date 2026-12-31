@@ -470,3 +470,4 @@ Older handovers, whole: `ledger/handoff_archive/HANDOFF_through_2026-12-23.md`.
 - **2026-12-31 12:32 PT:** 832 signed again at a3e9678ef.
 - **2026-12-31 12:36 PT:** Eight re-tested together with 832's new head: 2386 pass, 0 fail. None merged yet; builders owe walks and readings.
 - **2026-12-31 12:48 PT:** 964 concurrency attack: holds; note: missing record file is silent.
+- **2026-12-31 13:01 PT:** Second pass on all eight finished; signatures stand.
