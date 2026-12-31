@@ -1,6 +1,6 @@
 {
  "seat": "aletheia",
- "packed": "2026-12-31 13:01",
+ "packed": "2026-12-31 13:04",
  "kept": [
   {
    "path": "notes/00_INDEX.md",
@@ -2109,8 +2109,8 @@
   },
   {
    "path": "ledger/review_log.md",
-   "bytes": 281395,
-   "sha256": "09f253da5bd485f0ef6556ef1a46c6eef21d2799d111b805bb09d80a92234fb7"
+   "bytes": 281555,
+   "sha256": "1f1297056a0d7e3790eb9d125349032bd88626619fe8048dab91d8613498b15a"
   },
   {
    "path": "ledger/stranded_in_windows_2026-12-31.md",
