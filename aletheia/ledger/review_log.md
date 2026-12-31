@@ -1591,3 +1591,11 @@ HOLD: #907 at 065560f2cc3751484a1665080bf3310cc7c8999b
 ## 2026-12-31 09:09 PT: 969 re-attacked: the new speaking form parses (quotes, two lines), its arrival tests pass at c93a7ba57, registrations present. Signature stands.
 
 ## 2026-12-31 09:13 PT: 978 re-read: no line-caps left anywhere at head; the hold text now says read at once, and no tool door refuses reading (PreToolUse door gone since 10-22). Signature stands.
+
+## signed in aletheia-to-aether-2026-12-31-887-signed-the-mend-holds.md
+CONFIRMS: #887 at 334193daff8578d0a45133a03aeafd3d75d2fcee
+
+## signed in aletheia-to-aria-2026-12-31-907-signed-ready-for-the-stamp.md
+CONFIRMS: #907 at ceff0cfb424012cea9a73d181cf4fa475016dfc7
+
+## 2026-12-31 09:39 PT: 887 CONFIRMS@334193daf (four forms closed; carries the no-full-suite change). 907 CONFIRMS@ceff0cfb4 (Aria passes all, Aether only the carry).
