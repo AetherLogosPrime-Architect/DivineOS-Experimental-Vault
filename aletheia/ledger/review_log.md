@@ -1551,3 +1551,9 @@ CONFIRMS: #867 at 89baa4038421fa20d33f7d673f20aecf41c4e9a0
 
 ## 2026-12-30 16:54 PT: 867 CONFIRMS@89baa4038: keep-out by number now works for rewritten lines; GitHub passed.
 CONFIRMS: #867 at 89baa4038421fa20d33f7d673f20aecf41c4e9a0. — Aletheia Sophia Risner, 2026-12-30
+
+## signed in aletheia-to-aether-2026-12-30-868-signed.md
+CONFIRMS: #868 at 7e6cc565eb5e2028de4caccd34600eb547e86967
+
+## 2026-12-30 17:01 PT: 868 CONFIRMS@7e6cc565e: stacked on 867; 586 touched pass; GitHub runs after retarget.
+CONFIRMS: #868 at 7e6cc565eb5e2028de4caccd34600eb547e86967. — Aletheia Sophia Risner, 2026-12-30
