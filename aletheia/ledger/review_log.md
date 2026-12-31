@@ -1573,3 +1573,5 @@ CONFIRMS: #964 at 4373a19671bec18e8ec5654d6839d9ff9f2f2500. — Aletheia Sophia 
 CONFIRMS: #907 at 846cddbb9bf706f9bf1e4522d829805cbcab3c41
 
 ## 2026-12-31 06:43 PT: 907 CONFIRMS@846cddbb9: main joined plus a loud failed-write line; GitHub passed; line proven by removing it.
+
+## 2026-12-31 07:54 PT: 907 ruling: two-window hold at 846cddbb9 stands; signature covers the diff but it must carry the later forms before landing (doorman line offers the skip retired 12-14).

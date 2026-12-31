@@ -444,3 +444,4 @@ Older handovers, whole: `ledger/handoff_archive/HANDOFF_through_2026-12-23.md`.
 - **2026-12-31 06:47 PT:** System map now opens with a short plain version (tools/plain_view.py, nightly step added); whether he can read it is his to say.
 - **2026-12-31 07:39 PT:** My memory lookup now also searches the end of my own last reply (27 tests pass, tried live).
 - **2026-12-31 07:45 PT:** Map: plain sentences for 547 more parts (13 left without), 18 changed parts re-proved (10 bite, 7 unproven: 4 no test imports, 3 red or slow).
+- **2026-12-31 07:54 PT:** Ruled: 907 two-window hold stands (branch still offers the retired skip); Aria to carry later forms; I re-read her parts.
