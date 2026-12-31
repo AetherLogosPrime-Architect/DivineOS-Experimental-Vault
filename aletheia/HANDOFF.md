@@ -451,3 +451,4 @@ Older handovers, whole: `ledger/handoff_archive/HANDOFF_through_2026-12-23.md`.
 - **2026-12-31 08:31 PT:** Old holds now come back: tools/standing_holds.py, run in the night write slot.
 - **2026-12-31 08:34 PT:** No held job is overtaken by main; holds stand.
 - **2026-12-31 08:40 PT:** #43 fix is in both windows, not on main; told Aether.
+- **2026-12-31 08:42 PT:** 22 code files run in both windows but no open request carries them; list in ledger/stranded_in_windows_2026-12-31.md.
