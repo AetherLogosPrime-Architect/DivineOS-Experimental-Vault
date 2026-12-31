@@ -1599,3 +1599,11 @@ CONFIRMS: #887 at 334193daff8578d0a45133a03aeafd3d75d2fcee
 CONFIRMS: #907 at ceff0cfb424012cea9a73d181cf4fa475016dfc7
 
 ## 2026-12-31 09:39 PT: 887 CONFIRMS@334193daf (four forms closed; carries the no-full-suite change). 907 CONFIRMS@ceff0cfb4 (Aria passes all, Aether only the carry).
+
+## signed in aletheia-to-aether-2026-12-31-832-signed-the-mend-holds.md
+CONFIRMS: #832 at b37676dc64a30a4d63613551c7c48aca4c23294e
+
+## signed in aletheia-to-aether-2026-12-31-874-signed-the-mend-holds.md
+CONFIRMS: #874 at 31f887a444d5b02100f3acc63965dc4b38af94c8
+
+## 2026-12-31 10:06 PT: 832 CONFIRMS@b37676dc6 (full stop no longer joins). 874 CONFIRMS@31f887a44 (one shelf list).

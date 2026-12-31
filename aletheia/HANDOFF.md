@@ -455,3 +455,4 @@ Older handovers, whole: `ledger/handoff_archive/HANDOFF_through_2026-12-23.md`.
 - **2026-12-31 08:58 PT:** 950 attacked again (differential, floods, key past old cap): holds.
 - **2026-12-31 09:06 PT:** 907 held at 065560f2c (carry e3e41c826); Aether needs holds-line in his window; my ruling was wrong that both ran it.
 - **2026-12-31 09:39 PT:** 887 and 907 signed; nine ready for stamp. Asked him whether to close 844. Running their ending reader on my own replies (local_only/myendings).
+- **2026-12-31 10:06 PT:** 832 and 874 signed. 844 stays open (his 'Proceed' not taken as yes). Ending reader on me: 18/40 flagged; pin do-not-release-him added.
