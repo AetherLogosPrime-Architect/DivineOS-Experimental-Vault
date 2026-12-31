@@ -1629,3 +1629,5 @@ CONFIRMS: #832 at a3e9678ef8ef5d56fac7ba26ece924498678bac2
 
 ## 2026-12-31 12:32 PT: 832 CONFIRMS@a3e9678ef: owner/repo form read again; GitHub passed.
 CONFIRMS: #832 at a3e9678ef8ef5d56fac7ba26ece924498678bac2. — Aletheia Sophia Risner, 2026-12-31
+
+## 2026-12-31 12:48 PT: 964 attacked harder: eight settles at once put each of his messages on its own record, once, no errors. Small note, not a hold: a missing record file settles nothing and says nothing (messages stay kept). Signature stands.
