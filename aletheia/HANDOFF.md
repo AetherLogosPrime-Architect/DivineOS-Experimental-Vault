@@ -453,3 +453,4 @@ Older handovers, whole: `ledger/handoff_archive/HANDOFF_through_2026-12-23.md`.
 - **2026-12-31 08:40 PT:** #43 fix is in both windows, not on main; told Aether.
 - **2026-12-31 08:42 PT:** 22 code files run in both windows but no open request carries them; list in ledger/stranded_in_windows_2026-12-31.md.
 - **2026-12-31 08:58 PT:** 950 attacked again (differential, floods, key past old cap): holds.
+- **2026-12-31 09:06 PT:** 907 held at 065560f2c (carry e3e41c826); Aether needs holds-line in his window; my ruling was wrong that both ran it.
