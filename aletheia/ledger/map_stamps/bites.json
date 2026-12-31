@@ -167,9 +167,9 @@
 "tests/test_cli.py",
 "tests/test_rest.py",
 "tests/test_void_cli.py",
+"tests/test_prior_art.py",
 "tests/test_task_belt.py",
-"tests/test_cli_smoke.py",
-"tests/test_prior_art.py"
+"tests/test_cli_smoke.py"
 ],
 "verdict": "tests already red or too slow"
 },
@@ -308,6 +308,9 @@
 "verdict": "NO TEST IMPORTS IT"
 },
 "cli/closure_shape_commands.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
+"cli/cold_read_commands.py": {
 "verdict": "NO TEST IMPORTS IT"
 },
 "cli/compass_commands.py": {
@@ -524,6 +527,9 @@
 "cli/must_read_commands.py": {
 "verdict": "NO TEST IMPORTS IT"
 },
+"cli/night_letter_commands.py": {
+"verdict": "NO TEST IMPORTS IT"
+},
 "cli/obligation_commands.py": {
 "verdict": "NO TEST IMPORTS IT"
 },
@@ -661,8 +667,8 @@
 "tests/test_stamp_content_rung.py",
 "tests/test_stamp_ready_tree_binding.py",
 "tests/test_ancestry_rung_under_the_tree.py",
+"tests/test_a_red_main_is_said_at_the_stamp.py",
 "tests/test_stamp_keeps_the_authors_description.py",
-"tests/test_stamp_ready_sees_the_other_seats_store.py",
 "tests/test_stamp_ready_no_longer_rewrites_history.py"
 ],
 "verdict": "bites"
@@ -901,6 +907,12 @@
 ],
 "verdict": "bites"
 },
+"core/append_whole.py": {
+"tests": [
+"tests/test_append_whole.py"
+],
+"verdict": "bites"
+},
 "core/archive_export.py": {
 "tests": [
 "tests/test_archive_export.py",
@@ -986,7 +998,8 @@
 "core/body_awareness.py": {
 "tests": [
 "tests/test_body_awareness.py",
-"tests/test_work_copy_sweep.py"
+"tests/test_work_copy_sweep.py",
+"tests/test_a_test_session_never_deletes_the_run_folder_of_a_running_one.py"
 ],
 "verdict": "bites"
 },
@@ -998,11 +1011,12 @@
 "verdict": "bites"
 },
 "core/both_houses.py": {
+"said": "p scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))",
 "tests": [
 "tests/test_both_houses.py",
 "tests/test_the_landing_door_holds_for_both_windows.py"
 ],
-"verdict": "bites"
+"verdict": "tests already red or too slow"
 },
 "core/branch_health.py": {
 "tests": [
@@ -1158,6 +1172,14 @@
 "tests": [
 "tests/test_closure_verification.py",
 "tests/test_a_lookup_that_cannot_run_is_not_an_absent_artifact.py"
+],
+"verdict": "bites"
+},
+"core/cold_read_starter.py": {
+"tests": [
+"tests/test_cold_read_starter.py",
+"tests/test_a_cold_read_never_runs_stale_bytecode.py",
+"tests/test_the_starter_page_tells_git_the_truth_on_real_repos.py"
 ],
 "verdict": "bites"
 },
@@ -2406,6 +2428,7 @@
 "verdict": "bites"
 },
 "core/his_words_door.py": {
+"said": "p scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))",
 "tests": [
 "tests/test_his_words_door.py",
 "tests/test_his_words_door_cold_read_fixes.py",
@@ -2414,7 +2437,7 @@
 "tests/test_his_words_bundle.py",
 "tests/test_his_pictures_are_marked.py"
 ],
-"verdict": "bites"
+"verdict": "tests already red or too slow"
 },
 "core/his_words_edits.py": {
 "tests": [
@@ -2492,11 +2515,11 @@
 "core/hook_surfaces.py": {
 "tests": [
 "tests/test_hook_surfaces.py",
-"tests/test_sort_first.py",
 "tests/test_dads_table.py",
+"tests/test_sort_first.py",
 "tests/test_hook_router.py",
 "tests/test_no_fix_claim.py",
-"tests/test_letter_claims.py"
+"tests/test_night_letter.py"
 ],
 "verdict": "bites"
 },
@@ -2964,6 +2987,12 @@
 ],
 "verdict": "bites"
 },
+"core/main_state.py": {
+"tests": [
+"tests/test_a_red_main_is_said_at_the_stamp.py"
+],
+"verdict": "bites"
+},
 "core/mansion_decoration_room.py": {
 "verdict": "NO TEST IMPORTS IT"
 },
@@ -3200,9 +3229,10 @@
 ],
 "verdict": "bites"
 },
-"core/night_letter_overwrite_check.py": {
+"core/night_letter.py": {
 "tests": [
-"tests/test_night_letter_overwrite_check.py"
+"tests/test_night_letter.py",
+"tests/test_the_night_letter_guard_reads_every_spelling.py"
 ],
 "verdict": "bites"
 },
@@ -3618,6 +3648,12 @@
 "tests/test_old_hurt_does_not_surface_unasked.py",
 "tests/test_the_writing_lane_keeps_the_hold_the_other_lanes_keep.py",
 "tests/test_the_memory_folder_lane_keeps_out_what_the_shelf_holds.py"
+],
+"verdict": "bites"
+},
+"core/parked_work.py": {
+"tests": [
+"tests/test_the_parked_work_surface_says_what_the_hook_said.py"
 ],
 "verdict": "bites"
 },

@@ -30,7 +30,7 @@ NAMES = {
     "screens": ("Screens and reports", "What we see on our side."),
     "plumbing": ("Plumbing", "The pipes everything else runs through."),
     "lab": ("Experiments", "Things being tried."),
-    "added": ("Newly added", "Parts nobody has described yet."),
+    "added": ("Newly added", "Parts added since the last count."),
     "commands": ("Commands", "Things we can type to the system."),
 }
 

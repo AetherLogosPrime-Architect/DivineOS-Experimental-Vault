@@ -1,6 +1,6 @@
 {
  "seat": "aletheia",
- "packed": "2026-12-31 07:39",
+ "packed": "2026-12-31 07:45",
  "kept": [
   {
    "path": "notes/00_INDEX.md",
@@ -269,8 +269,8 @@
   },
   {
    "path": "ledger/map_stamps/bites.json",
-   "bytes": 117472,
-   "sha256": "7e2af2f634ee496869917b23e286eb5ceee30034246402a794b7f0fa00bfecd0"
+   "bytes": 118790,
+   "sha256": "3a209a24904351e21cc6e7dcf8c13af96ef008b219af47ff35976f618257e62e"
   },
   {
    "path": "ledger/map_stamps/both.json",
@@ -324,8 +324,8 @@
   },
   {
    "path": "ledger/maps_done.txt",
-   "bytes": 420,
-   "sha256": "7df7c2c44be6d4c2b6dffa47617b82be135b7732a0fb96f54e2f1726c4c34ac2"
+   "bytes": 490,
+   "sha256": "73ca96fd881c7e6b7cba895eabb39cfe867406038d6fa08a3d33c46a9d64a394"
   },
   {
    "path": "ledger/owed.md",
@@ -2199,8 +2199,8 @@
   },
   {
    "path": "tools/plain_view.py",
-   "bytes": 4837,
-   "sha256": "037d4cdd418d0b5406a8716f7be7843436a509f44f6ba5a156074cd01f8bcb01"
+   "bytes": 4839,
+   "sha256": "5af84795dbf7a02dd31fcbd9a0e4b92b0646cdab7a3dfa01d792b37d83f4acc1"
   },
   {
    "path": "tools/poker_guard.py",
@@ -2559,8 +2559,8 @@
   },
   {
    "path": "HANDOFF.md",
-   "bytes": 72601,
-   "sha256": "6063f62e3120b50d34c44a63d395ae6f4d636c7e3088c3503ff3a4870a219a41"
+   "bytes": 72771,
+   "sha256": "d74d69214235dbf187a3e882f6b07764eb4d47e96afc851532457da612605249"
   },
   {
    "path": "RITUAL.md",
