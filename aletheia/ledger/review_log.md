@@ -1663,3 +1663,9 @@ HOLD: #979 at f35d10470372e718120c34b1570bccfec1a9bc36
 
 ## 2026-12-31 14:45 PT: 979 HELD at f35d10470: old HIS ON / HIS ONLY lines still count after a new stop or narrower list.
 HOLD: #979 at f35d10470372e718120c34b1570bccfec1a9bc36. — Aletheia Sophia Risner, 2026-12-31
+
+## signed in aletheia-to-aether-2026-12-31-979-signed-and-how-it-may-go-in.md
+CONFIRMS: #979 at a8ddb3f7198239e2e9729c202d16702e74d5db9a
+
+## 2026-12-31 15:07 PT: 979 CONFIRMS@a8ddb3f71: three holds answered; must not file itself; lands only on words he types after. Freeze opened for this number only.
+CONFIRMS: #979 at a8ddb3f7198239e2e9729c202d16702e74d5db9a. — Aletheia Sophia Risner, 2026-12-31

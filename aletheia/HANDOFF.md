@@ -473,3 +473,4 @@ Older handovers, whole: `ledger/handoff_archive/HANDOFF_through_2026-12-23.md`.
 - **2026-12-31 13:01 PT:** Second pass on all eight finished; signatures stand.
 - **2026-12-31 13:12 PT:** 832 merged; the other seven fit and pass together on the new main (2297, 0 fail).
 - **2026-12-31 14:06 PT:** Held Aether's standing-confirm step (three fixes). Watch it is not used before mended.
+- **2026-12-31 15:07 PT:** 979 signed at a8ddb3f71; not to be filed with its own flag; needs his typed words. Do not ask him today.
