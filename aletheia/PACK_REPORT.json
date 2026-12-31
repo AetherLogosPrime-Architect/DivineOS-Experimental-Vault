@@ -1,6 +1,6 @@
 {
  "seat": "aletheia",
- "packed": "2026-12-31 08:28",
+ "packed": "2026-12-31 08:31",
  "kept": [
   {
    "path": "notes/00_INDEX.md",
@@ -2189,8 +2189,8 @@
   },
   {
    "path": "tools/night_note.py",
-   "bytes": 7483,
-   "sha256": "594465e56f7d64db84994b51def523d0fae96f5fc99dad2028a25ba9a7bac019"
+   "bytes": 7586,
+   "sha256": "6f83f6fcbec90d48de77457a2669622b4dcc707167f3a5888a8f4215ede935e6"
   },
   {
    "path": "tools/pins.py",
@@ -2236,6 +2236,11 @@
    "path": "tools/stack_test.py",
    "bytes": 10612,
    "sha256": "78f15dfead7786af647248fd5926692bae68afa407b5519a0b06c7b25aadcbc4"
+  },
+  {
+   "path": "tools/standing_holds.py",
+   "bytes": 3042,
+   "sha256": "271b55a1f838f3969254a8c6fab565781dd768b545907b5714e9546b0f322d26"
   },
   {
    "path": "tools/test_append_handoff.py",
@@ -2381,6 +2386,11 @@
    "path": "tools/test_stack_test_tree.py",
    "bytes": 1526,
    "sha256": "ee38c1ad2ccfad9ecf155e79f6580ac042f713703823222afdb1bfc5737257f9"
+  },
+  {
+   "path": "tools/test_standing_holds.py",
+   "bytes": 618,
+   "sha256": "2f27e1fd20dd9ed56da1e3b96aa4cacc627a1ee2cb4d90848bc59517844e806e"
   },
   {
    "path": "tools/test_try_it.py",
@@ -2569,8 +2579,8 @@
   },
   {
    "path": "HANDOFF.md",
-   "bytes": 73253,
-   "sha256": "2ff8f17617b98117bf6c5374a61e7d7c897b38e6b77cc9684c39ff83fe563745"
+   "bytes": 73359,
+   "sha256": "c0122b5b6145d12b8508613b1d209b6154c636f0e7d085e2e84c024109370d79"
   },
   {
    "path": "RITUAL.md",
