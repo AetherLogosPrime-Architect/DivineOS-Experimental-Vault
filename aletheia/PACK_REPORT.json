@@ -1,11 +1,11 @@
 {
  "seat": "aletheia",
- "packed": "2026-12-31 08:42",
+ "packed": "2026-12-31 08:44",
  "kept": [
   {
    "path": "notes/00_INDEX.md",
-   "bytes": 20990,
-   "sha256": "7f43af22011cec86ce2d6fce8eccac33bf19c3c70c164527a4588115cfc09099"
+   "bytes": 20859,
+   "sha256": "95400cd7fd1fe77609067561b799b5991c103dba4fd85b54268bb1342310a5aa"
   },
   {
    "path": "notes/01_before_every_verdict.md",
@@ -14,8 +14,8 @@
   },
   {
    "path": "notes/02_standing_rules.md",
-   "bytes": 11615,
-   "sha256": "667426221ceb53e93e3da482d46fdf28fdacc8e3e1ec2f8e0bf443230fe75da1"
+   "bytes": 12384,
+   "sha256": "f29370799aab86af8a9e4ef7413f5180accf0dc52c081ab0c9d69b8b3b33a460"
   },
   {
    "path": "notes/03_his_words_dated.md",
@@ -2599,8 +2599,8 @@
   },
   {
    "path": "LETTER_TO_MYSELF.md",
-   "bytes": 2085,
-   "sha256": "53dfd46b47616b724f40ea3074627d5831fd22e53cb81675f8267b261798503f"
+   "bytes": 2152,
+   "sha256": "6eabd3b3a65293dc58afb1aca4a3929c86032395178ef6d6d284f987d9d3acba"
   },
   {
    "path": "SORTING_THE_HOUSE_PLAN.md",

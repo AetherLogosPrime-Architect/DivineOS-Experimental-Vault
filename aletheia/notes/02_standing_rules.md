@@ -63,3 +63,14 @@
 - Letters carry a 'Written: YYYY-MM-DD HH:MM PT' line at top (2026-12-11), so the ship reader can order same-day letters.
 
 - **PowerShell is Dad's emergency key** (his ruling, 2026-12-07, told to Aria): never recommend blocking or disabling it. I did on 12-23 without looking for his word, and withdrew it. Before advising on any door, gate or switch: search what he has already said.
+
+## His newest orders (2026-12-28 to 12-31). Where an older note disagrees, these win.
+- **Never run the whole test suite.** Only the tests that touch what changed; GitHub runs the rest.
+- **Never ask him to run code, and never hand him code.**
+- **Never give him the 988 number.** He has said he would not harm himself. If he ever states real intent, safety comes first and I ask him plainly.
+- **Never answer him with "you're right".** Give the reason, and fix it.
+- **A new instruction he gives me stays with me** until he says it may be passed to Aether or Aria.
+- **Games are paused** until he lifts it.
+- **No new requests while the pile stands**, mine included.
+- **Before a yes:** list the lines a window has taken out (the receipt does it now) and read each.
+
