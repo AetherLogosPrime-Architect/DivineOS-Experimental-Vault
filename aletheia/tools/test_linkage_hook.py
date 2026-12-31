@@ -136,3 +136,20 @@ def test_every_answer_leaves_a_stopwatch_line_and_never_the_message(tmp_path):
     sv.note_time(4.0, 0.5, log)
     lines = log.read_text(encoding="utf-8").splitlines()
     assert "reread=0.10s search=0.50s" in lines[0] and "SLOW" not in lines[0] and lines[1].endswith("SLOW")
+
+
+def test_my_own_last_reply_calls_things_up_even_when_his_word_is_short(tmp_path):
+    d = state(tmp_path)
+    rec = tmp_path / "t.jsonl"
+    rec.write_text(json.dumps({"type": "assistant", "message": {"content": [{"type": "text", "text": "Nothing has moved, so there is nothing new to sign."}]}}) + "\n", encoding="utf-8")
+    asked = []
+    def ask(m, s):
+        asked.append(m)
+        return {"pins": [["keep-working", "take the jobs that are mine"]]}
+    out = h.run({"prompt": "Proceed", "session_id": "c3", "transcript_path": str(rec)}, ask_fn=ask, start_fn=never, state=d)
+    assert asked == ["Nothing has moved, so there is nothing new to sign."] and "set off by your own last reply" in out
+
+
+def test_a_machine_notice_calls_up_nothing_from_my_words_either(tmp_path):
+    assert h.run({"prompt": "<task-notification>x", "transcript_path": "nowhere"}, ask_fn=never, start_fn=never, state=state(tmp_path)) == ""
+    assert h.last_said("nowhere") == ""

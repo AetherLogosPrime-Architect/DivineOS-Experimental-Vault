@@ -89,6 +89,45 @@ def ensure_helper(port=PORT, start_fn=start_helper):
     return "[  OK  ] memory-helper: was asleep, started now (ready in about 15 s)"
 
 
+def last_said(path, keep=600):
+    """The end of my own last reply, read from the harness's record. '' when it cannot be read."""
+    try:
+        with open(path, "rb") as fh:
+            fh.seek(0, 2)
+            fh.seek(max(0, fh.tell() - 300_000))
+            lines = fh.read().decode("utf-8", "replace").splitlines()
+    except (OSError, TypeError):
+        return ""
+    for line in reversed(lines):
+        try:
+            d = json.loads(line)
+            if d.get("type") != "assistant" or d.get("isSidechain"):
+                continue
+            text = " ".join(x.get("text", "") for x in d["message"]["content"] if isinstance(x, dict) and x.get("type") == "text").strip()
+        except (ValueError, KeyError, TypeError, AttributeError):
+            continue
+        if text:
+            return text[-keep:]
+    return ""
+
+
+def set_off_by_me(data, ask_fn, secret, state, already_said=()):
+    """What my own last reply calls up (Dad asked that memories come from my words as well as his). Lines, or []."""
+    mine = last_said(data.get("transcript_path"))
+    if len(mine) < SHORT:
+        return []
+    try:
+        hit = ask_fn(mine, secret)
+    except (OSError, ValueError):
+        return []   # the search on his message is the one that reports a helper that is down
+    if not hit:
+        return []
+    out = [f"Nailed in place ({name}), set off by your own last reply: {says}" for name, says in hit.get("pins", []) if name not in already_said]
+    if "note" in hit and not already_shown(data.get("session_id", "none"), hit, state):
+        out.append("Set off by your own last reply. " + render(hit))
+    return out
+
+
 def render(hit):
     return f"From your own notes, maybe relevant ({hit['note']}, changed {hit['day']}): \"{hit['sentence']}\""
 
@@ -97,7 +136,14 @@ def run(data, ask_fn=ask, start_fn=start_helper, state=STATE, up_fn=None):
     """The text to print, or '' for nothing."""
     prompt = data.get("prompt") or ""
     if not worth_searching(prompt):
-        return ""
+        # a machine notice calls up nothing; a short word from him ("Proceed") still lets my own last reply call something up
+        if prompt.strip().startswith(MACHINE_OPENERS) or not data.get("transcript_path"):
+            return ""
+        try:
+            secret = (state / "token").read_text(encoding="utf-8").strip()
+        except OSError:
+            return ""
+        return "\n".join(set_off_by_me(data, ask_fn, secret, state))
     try:
         secret = (state / "token").read_text(encoding="utf-8").strip()
     except OSError:
@@ -118,12 +164,12 @@ def run(data, ask_fn=ask, start_fn=start_helper, state=STATE, up_fn=None):
             waking = f"It could not be started either ({start_exc})."
         return (f"Memory search is down ({type(exc).__name__}), so nothing was looked up for this message. That does not mean there is "
                 f"nothing to remember. {waking}")
-    if not hit:
-        return ""
+    hit = hit or {}
     # pinned first, and every time: they are never pushed aside by what else was found, nor dropped as already shown
     out = [f"Nailed in place ({name}): {says}" for name, says in hit.get("pins", [])]
     if "note" in hit and not already_shown(data.get("session_id", "none"), hit, state):
         out.append(render(hit))
+    out += set_off_by_me(data, ask_fn, secret, state, already_said=[n for n, _ in hit.get("pins", [])])
     return "\n".join(out)
 
 
