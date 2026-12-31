@@ -1,6 +1,6 @@
 {
  "seat": "aletheia",
- "packed": "2026-12-30 20:11",
+ "packed": "2026-12-30 20:39",
  "kept": [
   {
    "path": "notes/00_INDEX.md",
@@ -248,6 +248,11 @@
    "sha256": "b68d8c39a6a10517a5daa4d8c848997570fb4f1034cbfa5acc4e6bc75af45e40"
   },
   {
+   "path": "ledger/handoff_archive/the_pile_2026-12-23.md",
+   "bytes": 13431,
+   "sha256": "bf59f5d042aea04aaf6377db8df48946dafe53c98a565b9faf3ef14d65dac7eb"
+  },
+  {
    "path": "ledger/LENS_SWEEP_FINDINGS.md",
    "bytes": 46931,
    "sha256": "dd7184c592d12f99542c9899860d0baa685d5a6e2799ffb7a4c64535da03e5b3"
@@ -255,7 +260,7 @@
   {
    "path": "ledger/map_stamps/at.json",
    "bytes": 106,
-   "sha256": "76fb47d0a82b0f2b26e909bff5b126cac12a9c33a35e6208226719549797702b"
+   "sha256": "b74a45bfe37258bf6ac4a2a8dede1c5f8cb6b90062de8a095cbbc53677915982"
   },
   {
    "path": "ledger/map_stamps/bites.json",
@@ -264,13 +269,13 @@
   },
   {
    "path": "ledger/map_stamps/both.json",
-   "bytes": 91779,
-   "sha256": "838fdae66349965d343c375b5236c76cfda23835dfacffd43edd37706d6c887c"
+   "bytes": 91971,
+   "sha256": "ebb10b5c2fdf305bf770bce183fdd910d19beb30b14829d8a75a79f7db14ba9e"
   },
   {
    "path": "ledger/map_stamps/loads.json",
-   "bytes": 58748,
-   "sha256": "74de675f4219745809cf8adc37e125b7b10d5aed85039ce434a40f057c2efb4f"
+   "bytes": 58867,
+   "sha256": "c6a187af4cc82ff3c81a5e28c5ba5b158fdfdbd212d8247d96f4c1c7c8d17076"
   },
   {
    "path": "ledger/map_stamps/probed.json",
@@ -279,13 +284,13 @@
   },
   {
    "path": "ledger/map_stamps/ran.json",
-   "bytes": 81332,
-   "sha256": "5bddc59cfd4d3b791b9d954d0bcfaad4813ab672bdd9485f522e22f27424ee19"
+   "bytes": 81579,
+   "sha256": "4a9560139e7048a8101da34e2d0bec11e48a09284ba4cc43d546c1e69bbead3f"
   },
   {
    "path": "ledger/map_stamps/same.json",
-   "bytes": 42274,
-   "sha256": "9187ed6b384a6b026d920731f1ee87a2c6c62ec6430e120c93943e9bbdd5f8db"
+   "bytes": 42316,
+   "sha256": "bfbc8a0e1e3898d32fdb0cc7c9ab5340d1d434f1a4fff286693be26420f5974a"
   },
   {
    "path": "ledger/map_stamps/STAMPS.md",
@@ -294,8 +299,8 @@
   },
   {
    "path": "ledger/map_stamps/there.json",
-   "bytes": 58583,
-   "sha256": "2ce7851602cd937e8d464a8fb5563fbc974da8c3b23e2e06f563c45eb515577e"
+   "bytes": 58708,
+   "sha256": "67ae76541ffbc8acd153b1d32eea2ba8b970fd3c82fa966d4ee0878ad931851a"
   },
   {
    "path": "ledger/map_stamps/tried.json",
@@ -314,13 +319,13 @@
   },
   {
    "path": "ledger/maps_done.txt",
-   "bytes": 210,
-   "sha256": "12ceadfba0338e4c4075b622f28405aa6d86a6e427a7778c4cc03709315fa648"
+   "bytes": 280,
+   "sha256": "b4757ae19ccde3f40273cde35bd8443d4cc2706d740a97d658950d32d94bac17"
   },
   {
    "path": "ledger/owed.md",
-   "bytes": 2499,
-   "sha256": "82778b92a9d7c01b963104d38fb383c23998d2f84ba786f1e2309c2060b93e1c"
+   "bytes": 3076,
+   "sha256": "8a36c78534378c178e7a2bbaac943205cc0eaf429171025eccc1617f602d08c2"
   },
   {
    "path": "ledger/proof/letter_bell/bell_mutants.py",
@@ -2039,18 +2044,13 @@
   },
   {
    "path": "ledger/review_log.md",
-   "bytes": 275708,
-   "sha256": "87927d49010505217d542a29049a746a2b7eedd5cbbd576ae08e297c3a2a67e2"
+   "bytes": 276163,
+   "sha256": "7e6839d929e95e553a8fb2ce452bf10e5ff364718bf5c8ee2916cafcb38f0714"
   },
   {
    "path": "ledger/the_one_list_2026-12-24.md",
    "bytes": 1607,
    "sha256": "f0730ea704e68f5f0827dac9acf5248944013b571c5ce283bf7b434bba27e0fb"
-  },
-  {
-   "path": "ledger/the_pile.md",
-   "bytes": 13431,
-   "sha256": "bf59f5d042aea04aaf6377db8df48946dafe53c98a565b9faf3ef14d65dac7eb"
   },
   {
    "path": "ledger/word_locks_2026-12-24.md",
@@ -2064,8 +2064,8 @@
   },
   {
    "path": "tools/bell_guard.py",
-   "bytes": 14905,
-   "sha256": "d3536a7839614b7c741c2d0b653aaaf7fc1fea4534dc987cd834cf1bfff2962a"
+   "bytes": 15234,
+   "sha256": "55ca8feb1f8ab9c0195761337735b5c32d12ae074a618d54ede47906d84763e8"
   },
   {
    "path": "tools/clean_merge.py",
@@ -2129,8 +2129,8 @@
   },
   {
    "path": "tools/linkage_hook.py",
-   "bytes": 6719,
-   "sha256": "9c2ebcc466359646a37eecb0c5c81bd2e22261b7e294d8d9b909e60be967fed5"
+   "bytes": 7074,
+   "sha256": "91a1feaf3eda57730523075cabdecc60c23277ec1287d9473af3d05c21d14db9"
   },
   {
    "path": "tools/linkage_search.py",
@@ -2139,8 +2139,8 @@
   },
   {
    "path": "tools/linkage_server.py",
-   "bytes": 4951,
-   "sha256": "21aa7cda5bc17349dfc82b19ef94fc57735a06816a368c80489f7240fc86a339"
+   "bytes": 5141,
+   "sha256": "c7be22c2b563839833bf7b20a5cf1f77ef68cc203732415dad47e8a7f1fa6135"
   },
   {
    "path": "tools/look_doorman.py",
@@ -2176,6 +2176,11 @@
    "path": "tools/night_note.py",
    "bytes": 7436,
    "sha256": "ed8338da6c39f8f03ec3c4be7172d6ff0ca777b095b9ee7d8178f4dd2e670b9f"
+  },
+  {
+   "path": "tools/pins.py",
+   "bytes": 1487,
+   "sha256": "23a478e6baa089db0dd528528c05a924141c909557f4dd488ebf42a21a61101f"
   },
   {
    "path": "tools/poker_guard.py",
@@ -2214,8 +2219,8 @@
   },
   {
    "path": "tools/test_bell_guard.py",
-   "bytes": 11912,
-   "sha256": "0d2b6c318a712274a51e7c182d38f45386f54ced5eef999563406aded7988b32"
+   "bytes": 12488,
+   "sha256": "9b8341753d8ecb993587e63465a8a064a1d304de83b8b0bc38599506a55e9db7"
   },
   {
    "path": "tools/test_bell_guard_owed.py",
@@ -2313,6 +2318,11 @@
    "sha256": "90c53181684fafe76fff8cf68b94bc95abd9c5d3ce0dff3c1209bd7c7bbf6e35"
   },
   {
+   "path": "tools/test_pins.py",
+   "bytes": 1353,
+   "sha256": "1cef97b71c76e580b8b57b8e363bab5de460ced95d6d90e2b8c79623f15b1cf3"
+  },
+  {
    "path": "tools/test_poker_guard.py",
    "bytes": 6727,
    "sha256": "77888eecbc960388d6ed941a6afae6756eb87dc57e3587e7f02d249867b11b44"
@@ -2349,8 +2359,8 @@
   },
   {
    "path": "tools/test_wake.py",
-   "bytes": 4079,
-   "sha256": "5ea7d089986b6fca8333a7618eb174cd47107116d467a39ce207ece52f1ac6cb"
+   "bytes": 4439,
+   "sha256": "6a443ab96ac17bd659a256e1fb5d1dde1960eb2929568d6e6e52b99bc55d6cce"
   },
   {
    "path": "tools/test_when_free.py",
@@ -2404,8 +2414,8 @@
   },
   {
    "path": "tools/wake.py",
-   "bytes": 5752,
-   "sha256": "0fb04f58c647501913b4a48b19234a02cc8423192c98f5094326b14de8e85617"
+   "bytes": 6886,
+   "sha256": "14bd379f387fc724fbc1227f30e81ba4b17152f96832baed378daaf3843a43de"
   },
   {
    "path": "tools/when_free.py",
@@ -2524,8 +2534,8 @@
   },
   {
    "path": "HANDOFF.md",
-   "bytes": 70775,
-   "sha256": "9c87d10f5131d1f111f5c3933f3cb41ca9a6e3d7714af2769dd1d5c35415a6db"
+   "bytes": 70989,
+   "sha256": "1505745ae4c5838454a7c45ab80b8eabc6d7cc2037a08d1f5b140927690be91b"
   },
   {
    "path": "RITUAL.md",

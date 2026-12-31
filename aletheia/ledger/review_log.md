@@ -1559,3 +1559,6 @@ CONFIRMS: #868 at 7e6cc565eb5e2028de4caccd34600eb547e86967
 CONFIRMS: #868 at 7e6cc565eb5e2028de4caccd34600eb547e86967. — Aletheia Sophia Risner, 2026-12-30
 
 ## 2026-12-30 18:59 PT: F82 retest 12-30: warmth_monitor/sycophancy_detector not wired to replies; asymmetry instead: Stop gates act only on chat with him (16 Aether, 22 Aria), none on letters. Not tested whether they cause coldness. No change made.
+
+## 2026-12-30 20:11 PT: 964 NOT SIGNED at 2d3b97eb4a826051bb1177653c3f6baa694fc1cf (no verdict either way yet)
+Stopper-off-with-his-words test reads right; quote verified as typed by him 12-29 in Aether window; break cases as expected (made-up words pass, so check by hand). Clashes with main in log-session-end.sh, settings.json, ARCHITECTURE.md, hook_surfaces.py; touched tests not run for that reason. Asked Aether to join main and send the new head.

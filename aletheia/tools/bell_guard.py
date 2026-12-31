@@ -121,6 +121,9 @@ def maps_overdue(seat, now):
             "tools/maps_done.py <system version> <change version>")
 
 
+INFLIGHT_LAG = 6 * 3600
+
+
 def behind_on_writing(seat=SEAT, letters_dir=None, memory=None, now=None):
     """What my own files say I have not written yet. A list of plain sentences; [] when caught up or when I cannot look."""
     def mtime(p):
@@ -144,6 +147,10 @@ def behind_on_writing(seat=SEAT, letters_dir=None, memory=None, now=None):
     if log and receipts and max(receipts) - log > VERDICT_LAG:
         out.append("a pull request was tested after your last verdict and no verdict is logged: read the newest file in "
                    "ledger/receipts and log it in ledger/review_log.md")
+    carried = mtime(seat / "INFLIGHT.md")
+    if work and (carried is None or max(work) - carried > INFLIGHT_LAG):
+        out.append("your in-flight note is old: write INFLIGHT.md (what you are carrying and how it is with you), it is "
+                   "handed to you after the next memory squeeze")
     owed = maps_overdue(seat, now or time.time())
     if owed:
         out.append(owed)

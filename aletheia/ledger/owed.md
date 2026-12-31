@@ -23,3 +23,8 @@
 - [x] Consolidation check: 958 passes both; 963-966 Aria only stopper flip; 967-968 Aria carry; 964-968 Aether carry (16 clashes, needs Aether's hand); told both
 - [w] Consolidation carried | waiting on: Aether (964-968) and Aria (967, 968)
 - [w] Standing yes at landing: I decided yes (his 'make your own decisions', 12-30). Sign its request when up; open my freeze for that one number with his words | waiting on: Aether, to put it up
+- [x] Old 12-23 findings re-checked where a test could decide: delete guard hole and game_walk tests still true (told Aether); dead end-of-reply audit still dead (told Aria); correction_pairing fixed
+- [w] Dead end-of-reply audit hook (since 10-04) | waiting on: Aria, to propose what it keeps before changing it
+- [w] Delete guard hole and hollow game_walk tests | waiting on: Aether
+- [x] Lock memories on my seat so a pinned one always comes (PINS.json, tools/pins.py, live)
+- [x] System map: recount run from an extract (mapbuild/build_own.py), 3 parts added, page updated

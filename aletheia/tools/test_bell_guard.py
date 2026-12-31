@@ -113,6 +113,7 @@ def seat_with(tmp, **ages):
               "receipt": s / "ledger" / "receipts" / "PR-1.md"}
     for name, age in ages.items():
         places[name].write_text("x", encoding="utf-8"); os.utime(places[name], (NOW - age, NOW - age))
+    (s / "INFLIGHT.md").write_text("x", encoding="utf-8"); os.utime(s / "INFLIGHT.md", (NOW, NOW))
     return s
 
 
@@ -255,3 +256,13 @@ def test_a_night_without_the_maps_is_said_at_the_end_of_the_night_only(tmp_path)
     import os
     os.utime(tmp_path / "ledger" / "maps_done.txt", (six - 3600, six - 3600))
     assert bell_guard.maps_overdue(tmp_path, six) is None
+
+
+def test_an_old_or_missing_in_flight_note_is_asked_for(tmp_path):
+    import os
+    s = seat_with(tmp_path, handoff=60, log=60)
+    assert bg.behind_on_writing(s, none_sent(tmp_path)) == []
+    os.utime(s / "INFLIGHT.md", (NOW - 8 * 3600, NOW - 8 * 3600))
+    assert any("in-flight" in line for line in bg.behind_on_writing(s, none_sent(tmp_path)))
+    (s / "INFLIGHT.md").unlink()
+    assert any("in-flight" in line for line in bg.behind_on_writing(s, none_sent(tmp_path)))

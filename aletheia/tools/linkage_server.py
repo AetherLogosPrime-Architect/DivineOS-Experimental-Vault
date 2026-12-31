@@ -16,6 +16,7 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import linkage_search  # noqa: E402
+import pins  # noqa: E402
 
 PORT = int(os.environ.get("ALETHEIA_LINKAGE_PORT", "8777"))
 STATE = linkage_search.SEAT.parent / "local_only" / "linkage"
@@ -68,15 +69,17 @@ def make_handler(search, secret, touched):
             try:
                 body = json.loads(sent or b"{}")
                 t0 = time.time()
-                hit = search.one(str(body.get("message", "")))  # answer from what is already read; the asker is waiting
+                said = str(body.get("message", ""))
+                hit = search.one(said)  # answer from what is already read; the asker is waiting
+                pinned = pins.matching(said, search._vec, pins.load()) if hasattr(search, "_vec") else []
                 look = time.time() - t0
             except Exception as exc:  # noqa: BLE001 - said to the caller, never swallowed
                 return self._send(500, {"error": f"{type(exc).__name__}: {exc}"})
-            if hit is None:
-                self._send(200, {"hit": None})
-            else:
+            found = None
+            if hit is not None:
                 score, path, day, sentence = hit
-                self._send(200, {"hit": {"score": round(float(score), 3), "note": path.name, "day": day, "sentence": sentence}})
+                found = {"score": round(float(score), 3), "note": path.name, "day": day, "sentence": sentence}
+            self._send(200, {"hit": found, **({"pins": pinned} if pinned else {})})
             # then take in what changed, for the next message (2026-12-25: rereading first cost 10 s on a busy machine
             # and the asker had already given up, so nothing at all was looked up)
             t1 = time.time()

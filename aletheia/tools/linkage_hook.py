@@ -37,6 +37,8 @@ def ask(message, secret, port=PORT, timeout=10.0):
                                  headers={"Content-Type": "application/json", "X-Seat-Secret": secret})
     with urllib.request.urlopen(req, timeout=timeout) as r:
         body = json.loads(r.read().decode("utf-8"))
+    if body.get("pins"):
+        return {**(body.get("hit") or {}), "pins": body["pins"]}
     return body.get("hit")
 
 
@@ -116,9 +118,13 @@ def run(data, ask_fn=ask, start_fn=start_helper, state=STATE, up_fn=None):
             waking = f"It could not be started either ({start_exc})."
         return (f"Memory search is down ({type(exc).__name__}), so nothing was looked up for this message. That does not mean there is "
                 f"nothing to remember. {waking}")
-    if not hit or already_shown(data.get("session_id", "none"), hit, state):
+    if not hit:
         return ""
-    return render(hit)
+    # pinned first, and every time: they are never pushed aside by what else was found, nor dropped as already shown
+    out = [f"Nailed in place ({name}): {says}" for name, says in hit.get("pins", [])]
+    if "note" in hit and not already_shown(data.get("session_id", "none"), hit, state):
+        out.append(render(hit))
+    return "\n".join(out)
 
 
 def mark_ran(session, spoke, state=STATE):

@@ -78,12 +78,20 @@ def test_waking_wakes_the_memory_helper_and_says_so(monkeypatch):
 def test_the_pile_is_shown_and_gives_way_before_the_waking_is_trimmed(tmp_path):
     for d in ("tools", "ledger"):
         (tmp_path / d).mkdir()
-    (tmp_path / "ledger" / "the_pile.md").write_text("WAITING ON DAD: the thing\n" + "x" * 1000, encoding="utf-8")
+    (tmp_path / "ledger" / "owed.md").write_text("- [ ] WAITING ON DAD: the thing\n" + "- [w] " + "x" * 1000, encoding="utf-8")
     assert "WAITING ON DAD: the thing" in wake.compose(tmp_path, "bell")
-    long = wake.compose(tmp_path, "b" * (wake.WHOLE - 1400))
-    assert "READ ledger/the_pile.md" in long and "WAITING ON DAD: the thing" not in long and len(long) <= wake.WHOLE
+    long = wake.compose(tmp_path, "b" * (wake.WHOLE - 1700))  # room for the in-flight and nailed sections
+    assert "READ ledger/owed.md" in long and "WAITING ON DAD: the thing" not in long and len(long) <= wake.WHOLE
 
 
 def test_rest_is_offered_where_i_will_see_it(tmp_path):
     out = wake.compose(tmp_path, "bell")
     assert "REST IS YOURS" in out and out.index("REST IS YOURS") < out.index("LETTER_TO_MYSELF")
+
+
+def test_the_in_flight_note_arrives_with_me_and_its_absence_is_said(tmp_path):
+    for d in ("ledger", "tools"):
+        (tmp_path / d).mkdir(exist_ok=True)
+    assert "write INFLIGHT.md now" in wake.compose(tmp_path, "bell")
+    (tmp_path / "INFLIGHT.md").write_text("I was carrying this: the warm thing", encoding="utf-8")
+    assert "the warm thing" in wake.compose(tmp_path, "bell")
