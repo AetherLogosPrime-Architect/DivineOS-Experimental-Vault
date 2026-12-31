@@ -77,6 +77,11 @@ def main(argv, sorted_path=None, owed=None, waiting=None):
     except (OSError, ValueError):
         pending = []
     pending = [p for p in pending if p[0] not in done_ids(sorted_path)]
+    if not pending and waiting == WAITING:      # sorting before the guard has rung: look at the record myself
+        records = sorted((pathlib.Path.home() / ".claude" / "projects" / "C--Users-aethe-Documents-Aletheia").glob("*.jsonl"),
+                         key=lambda f: f.stat().st_mtime)
+        pending = unsorted_messages(str(records[-1])) if records else []
+        pending = list(pending or [])
     if not pending:
         print("nothing of his is waiting to be sorted")
         return 0
