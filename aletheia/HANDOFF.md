@@ -428,3 +428,7 @@ Older handovers, whole: `ledger/handoff_archive/HANDOFF_through_2026-12-23.md`.
 - **2026-12-30 18:23 PT:** His yes: a change's own walk counts for filing its audit record. Write on a copy; ask him before passing to Aria.
 - **2026-12-30 18:27 PT:** Walk door: audit submit already freed when alone on the line (tested _is_artifact_filing); told Aria; no change made.
 - **2026-12-30 19:45 PT:** Consolidation: 958 passes; Aria needs flip + carry 967 968; Aether carry 964-968 by hand (16 clashes). Asked him about Aether's standing-yes-at-landing.
+- **2026-12-30 19:49 PT:** Aether carried 964 to w-catchup; stoppers test blocks save. Told them: test honours an off recorded with his words+date; silent off still fails. Re-read 964 new head.
+- **2026-12-30 19:54 PT:** He left decisions to me 12-30: told Aether to build standing-yes-at-landing (my conditions). Only new request I will sign; open freeze for that number only.
+- **2026-12-30 19:59 PT:** Merged today 867 954 955 956; 35 open; no heads moved. Waiting: stamps (builders' paperwork), 964 new head (Aether), standing-yes request.
+- **2026-12-30 20:11 PT:** 964@2d3b97eb4 read (stopper-off-with-his-words test good, quote verified) but clashes with main; asked Aether to join main. Maps updated.
