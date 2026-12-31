@@ -2239,8 +2239,8 @@
   },
   {
    "path": "tools/standing_holds.py",
-   "bytes": 3042,
-   "sha256": "271b55a1f838f3969254a8c6fab565781dd768b545907b5714e9546b0f322d26"
+   "bytes": 3161,
+   "sha256": "37de2c77957b2e9e41657ac205996ef4309e1eaa3baf9a9262627aba03469a78"
   },
   {
    "path": "tools/test_append_handoff.py",
@@ -2389,8 +2389,8 @@
   },
   {
    "path": "tools/test_standing_holds.py",
-   "bytes": 618,
-   "sha256": "2f27e1fd20dd9ed56da1e3b96aa4cacc627a1ee2cb4d90848bc59517844e806e"
+   "bytes": 853,
+   "sha256": "5bebe5d33beb41722cbeea05b3c9c35bac333fa72c59a2b461dd8ea01e1b2cb0"
   },
   {
    "path": "tools/test_try_it.py",

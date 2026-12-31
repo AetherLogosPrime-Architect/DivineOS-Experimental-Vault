@@ -20,6 +20,7 @@ REPO = "AetherLogosPrime-Architect/DivineOS-Experimental"
 OLD_DAYS = 3
 VERDICT = re.compile(r"^(CONFIRMS|HOLD|WITHDRAWN): #(\d+) at ([0-9a-f]{7,40})")
 DAY = re.compile(r"20\d\d-\d\d-\d\d")
+SIGNED_ON = re.compile(r"Risner, (20\d\d-\d\d-\d\d)\s*$")
 
 
 def last_verdicts(log: str) -> dict:
@@ -32,8 +33,8 @@ def last_verdicts(log: str) -> dict:
         if not (m := VERDICT.match(line)):
             continue
         kind, n, sha = m.group(1), int(m.group(2)), m.group(3)
-        own = DAY.search(line[m.end():])
-        date = own.group(0) if own else heading
+        own = SIGNED_ON.search(line)   # only the date I signed with: a branch name carries dates too
+        date = own.group(1) if own else heading
         old = out.get(n)
         if old and old[0] == kind and old[1][:9] == sha[:9] and old[2]:
             date = old[2]
