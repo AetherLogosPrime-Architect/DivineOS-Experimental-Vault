@@ -449,3 +449,4 @@ Older handovers, whole: `ledger/handoff_archive/HANDOFF_through_2026-12-23.md`.
 - **2026-12-31 08:22 PT:** All open signatures checked for taken-out lines; none withdrawn.
 - **2026-12-31 08:28 PT:** Sent Aether my eight standing holds smallest first; advised closing 852 and 844.
 - **2026-12-31 08:31 PT:** Old holds now come back: tools/standing_holds.py, run in the night write slot.
+- **2026-12-31 08:34 PT:** No held job is overtaken by main; holds stand.

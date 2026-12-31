@@ -1580,3 +1580,5 @@ WITHDRAWN: #907 at 846cddbb9bf706f9bf1e4522d829805cbcab3c41. — Aletheia Sophia
 ## 2026-12-31 08:14 PT: checked 950 964 969 975 976 977 978 for lines a window had taken out: 3 flags read by hand, none an old form; signatures stand. tools/retired_lines.py now runs inside every receipt.
 
 ## 2026-12-31 08:22 PT: ran retired_lines over all open signed heads: 868 965 966 967 968 flagged; read by hand, all newer forms in the windows; no withdrawals. Two join points sent to Aether.
+
+## 2026-12-31 08:34 PT: ran each held job's own tests on main: every one still fails there (824 832 849 852 874 887 891 893 905), so none is overtaken; holds and mends stand. Nothing new to send.
