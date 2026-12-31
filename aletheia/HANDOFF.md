@@ -438,3 +438,4 @@ Older handovers, whole: `ledger/handoff_archive/HANDOFF_through_2026-12-23.md`.
 - **2026-12-30 21:02 PT:** Drawer Oct-Dec sorted (local_only/drawer, themes.tsv); his page sent; Aether told where. Hooks registered 74/81 vs his seven.
 - **2026-12-30 21:42 PT:** Seven ready for stamp (950 964 969 975 976 977 978), both windows have unsaved archives; told Aether and Aria. My old scratch moved to local_only/_to_delete_2026-12-30 (nothing deleted).
 - **2026-12-31 00:02 PT:** Day put down. Open: seven ready for stamp (need both windows saved); Aria to decide dead audit hook; Aether carrying consolidation; standing-yes build pending; windows at midnight = night timers (told both). Usage weekly 36%, 5h 2%, context 39%.
+- **2026-12-31 01:01 PT:** Read slot: 35 open, none new or moved, nothing merged; removed the stale 'full suite allowed' line from my night note; watcher saw no window at one o'clock, inconclusive for Aria's (still python.exe).

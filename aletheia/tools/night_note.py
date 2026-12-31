@@ -52,8 +52,8 @@ the account shows, in one line, so Dad can see what a night costs.
 
 What this asks of me: take the next unreviewed pull request from HANDOFF.md (independent ones first; a stacked one
 only after its base) and review it the way I always do: head from GitHub, merges onto main, the receipt, break each
-guard on purpose, run the live line, test the claim and not only the code. Full suite runs are allowed when no room is
-running and the machine is free. Write down what I did NOT do. Do not post anything to GitHub. If a new head has arrived
+guard on purpose, run the live line, test the claim and not only the code. Never run the full test suite (Dad, 2026-12-30): only the tests that
+touch what changed, and read GitHub's whole-suite run. Write down what I did NOT do. Do not post anything to GitHub. If a new head has arrived
 for a held pull request, recheck that first: merges are the priority.
 """,
     ),

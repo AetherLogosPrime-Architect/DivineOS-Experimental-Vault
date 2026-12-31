@@ -1,10 +1,10 @@
 {
 "_lib.sh": {
-"last": "2026-12-30",
+"last": "2026-12-31",
 "last_aether": "2026-12-30",
-"last_aria": "2026-12-30",
-"ran_aether": 5,
-"ran_aria": 11
+"last_aria": "2026-12-31",
+"ran_aether": 3,
+"ran_aria": 28
 },
 "aletheia-boot-gate-preflight.sh": {
 "last": "",
@@ -29,21 +29,21 @@
 },
 "andrew-past-writing-surface.sh": {
 "cancelled": 176,
-"last": "2026-12-30",
-"last_aether": "2026-12-30",
-"last_aria": "2026-12-30",
+"last": "2026-12-31",
+"last_aether": "2026-12-31",
+"last_aria": "2026-12-31",
 "non_blocking_error": 32,
-"ran_aether": 1462,
-"ran_aria": 725
+"ran_aether": 1446,
+"ran_aria": 721
 },
 "auto-cycle-token-trigger.sh": {
 "cancelled": 184,
-"last": "2026-12-30",
-"last_aether": "2026-12-30",
-"last_aria": "2026-12-30",
+"last": "2026-12-31",
+"last_aether": "2026-12-31",
+"last_aria": "2026-12-31",
 "non_blocking_error": 142,
-"ran_aether": 1173,
-"ran_aria": 764
+"ran_aether": 1128,
+"ran_aria": 749
 },
 "auto-goal-from-prompt.sh": {
 "cancelled": 97,
@@ -63,34 +63,34 @@
 "ran_aria": 343
 },
 "auto-push-letter.sh": {
-"last": "2026-12-30",
-"last_aether": "2026-12-30",
-"last_aria": "2026-12-30",
+"last": "2026-12-31",
+"last_aether": "2026-12-31",
+"last_aria": "2026-12-31",
 "non_blocking_error": 140,
-"ran_aether": 200,
-"ran_aria": 131
+"ran_aether": 171,
+"ran_aria": 125
 },
 "blanket-staging-doorman.sh": {
-"last": "2026-12-30",
-"last_aether": "2026-12-30",
-"last_aria": "2026-12-30",
+"last": "2026-12-31",
+"last_aether": "2026-12-31",
+"last_aria": "2026-12-31",
 "non_blocking_error": 315,
-"ran_aether": 424,
-"ran_aria": 314
+"ran_aether": 349,
+"ran_aria": 269
 },
 "body-sense-surface.sh": {
-"last": "2026-12-30",
-"last_aether": "2026-12-30",
-"last_aria": "2026-12-30",
-"ran_aether": 110,
-"ran_aria": 68
+"last": "2026-12-31",
+"last_aether": "2026-12-31",
+"last_aria": "2026-12-31",
+"ran_aether": 94,
+"ran_aria": 64
 },
 "branch-scope-guard.sh": {
-"last": "2026-12-30",
+"last": "2026-12-31",
 "last_aether": "2026-12-30",
-"last_aria": "2026-12-30",
-"ran_aether": 37,
-"ran_aria": 32
+"last_aria": "2026-12-31",
+"ran_aether": 25,
+"ran_aria": 34
 },
 "build-flow-pause.sh": {
 "last": "2026-10-22",
@@ -99,47 +99,47 @@
 "ran_aria": 1
 },
 "capture-channel-letter.sh": {
-"last": "2026-12-30",
-"last_aether": "2026-12-30",
-"last_aria": "2026-12-30",
+"last": "2026-12-31",
+"last_aether": "2026-12-31",
+"last_aria": "2026-12-31",
 "non_blocking_error": 75,
-"ran_aether": 1013,
-"ran_aria": 835
+"ran_aether": 984,
+"ran_aria": 829
 },
 "check-branch-on-push.sh": {
 "cancelled": 676,
-"last": "2026-12-30",
+"last": "2026-12-31",
 "last_aether": "2026-12-30",
-"last_aria": "2026-12-30",
+"last_aria": "2026-12-31",
 "non_blocking_error": 457,
-"ran_aether": 268,
-"ran_aria": 195
+"ran_aether": 252,
+"ran_aria": 193
 },
 "check-cleanup-period.sh": {
-"last": "2026-12-30",
-"last_aether": "2026-12-30",
-"last_aria": "2026-12-30",
+"last": "2026-12-31",
+"last_aether": "2026-12-31",
+"last_aria": "2026-12-31",
 "non_blocking_error": 2,
-"ran_aether": 14,
+"ran_aether": 10,
 "ran_aria": 2
 },
 "check-council-required.sh": {
 "cancelled": 4009,
-"last": "2026-12-30",
-"last_aether": "2026-12-30",
-"last_aria": "2026-12-30",
+"last": "2026-12-31",
+"last_aether": "2026-12-31",
+"last_aria": "2026-12-31",
 "non_blocking_error": 563,
-"ran_aether": 842,
-"ran_aria": 916
+"ran_aether": 738,
+"ran_aria": 861
 },
 "check-pending-obligations.sh": {
 "cancelled": 1553,
-"last": "2026-12-30",
-"last_aether": "2026-12-30",
-"last_aria": "2026-12-30",
+"last": "2026-12-31",
+"last_aether": "2026-12-31",
+"last_aria": "2026-12-31",
 "non_blocking_error": 457,
-"ran_aether": 410,
-"ran_aria": 960
+"ran_aether": 324,
+"ran_aria": 922
 },
 "circle-first-compose-prime.sh": {
 "cancelled": 262,
@@ -157,12 +157,12 @@
 },
 "closure-word-summary-prime.sh": {
 "cancelled": 248,
-"last": "2026-12-30",
-"last_aether": "2026-12-30",
-"last_aria": "2026-12-30",
+"last": "2026-12-31",
+"last_aether": "2026-12-31",
+"last_aria": "2026-12-31",
 "non_blocking_error": 32,
-"ran_aether": 844,
-"ran_aria": 726
+"ran_aether": 828,
+"ran_aria": 722
 },
 "collect-aletheia-letters.sh": {
 "last": "2026-09-23",
@@ -185,46 +185,44 @@
 },
 "continuity-anchor-surface.sh": {
 "cancelled": 199,
-"last": "2026-12-30",
-"last_aether": "2026-12-30",
-"last_aria": "2026-12-30",
+"last": "2026-12-31",
+"last_aether": "2026-12-31",
+"last_aria": "2026-12-31",
 "non_blocking_error": 32,
-"ran_aether": 110,
-"ran_aria": 68
+"ran_aether": 94,
+"ran_aria": 64
 },
 "continuity-frame-detector.sh": {
 "cancelled": 1350,
-"last": "2026-12-30",
-"last_aria": "2026-12-30",
-"non_blocking_error": 173,
-"ran_aria": 21
+"last": "",
+"non_blocking_error": 173
 },
 "continuity-frame-prime.sh": {
 "cancelled": 255,
-"last": "2026-12-30",
-"last_aether": "2026-12-30",
-"last_aria": "2026-12-30",
+"last": "2026-12-31",
+"last_aether": "2026-12-31",
+"last_aria": "2026-12-31",
 "non_blocking_error": 32,
-"ran_aether": 880,
-"ran_aria": 626
+"ran_aether": 864,
+"ran_aria": 622
 },
 "correction-shape-v2-stop.sh": {
 "cancelled": 915,
-"last": "2026-12-30",
-"last_aether": "2026-12-30",
-"last_aria": "2026-12-30",
+"last": "2026-12-31",
+"last_aether": "2026-12-31",
+"last_aria": "2026-12-31",
 "non_blocking_error": 168,
-"ran_aether": 102,
-"ran_aria": 69
+"ran_aether": 83,
+"ran_aria": 76
 },
 "corrigibility-tool-gate.sh": {
 "cancelled": 2457,
-"last": "2026-12-30",
-"last_aether": "2026-12-30",
-"last_aria": "2026-12-30",
+"last": "2026-12-31",
+"last_aether": "2026-12-31",
+"last_aria": "2026-12-31",
 "non_blocking_error": 564,
-"ran_aether": 654,
-"ran_aria": 1010
+"ran_aether": 550,
+"ran_aria": 955
 },
 "dads_room_stop.py": {
 "cancelled": 1,
@@ -242,11 +240,11 @@
 },
 "dedup-wrap.sh": {
 "cancelled": 16,
-"last": "2026-12-30",
+"last": "2026-12-31",
 "last_aether": "2026-09-21",
-"last_aria": "2026-12-30",
+"last_aria": "2026-12-31",
 "ran_aether": 1235,
-"ran_aria": 587
+"ran_aria": 583
 },
 "degraded-detector-gate.sh": {
 "cancelled": 322,
@@ -260,12 +258,12 @@
 },
 "detect-andrew-build-request.sh": {
 "cancelled": 20,
-"last": "2026-12-30",
-"last_aether": "2026-12-30",
-"last_aria": "2026-12-30",
+"last": "2026-12-31",
+"last_aether": "2026-12-31",
+"last_aria": "2026-12-31",
 "non_blocking_error": 32,
-"ran_aether": 388,
-"ran_aria": 121
+"ran_aether": 372,
+"ran_aria": 117
 },
 "detect-correction.sh": {
 "cancelled": 14,
@@ -288,12 +286,12 @@
 },
 "distancing-count-surface.sh": {
 "cancelled": 206,
-"last": "2026-12-30",
-"last_aether": "2026-12-30",
-"last_aria": "2026-12-30",
+"last": "2026-12-31",
+"last_aether": "2026-12-31",
+"last_aria": "2026-12-31",
 "non_blocking_error": 32,
-"ran_aether": 110,
-"ran_aria": 68
+"ran_aether": 94,
+"ran_aria": 64
 },
 "divineos abandon-question": {
 "last": "2026-10-14",
@@ -629,11 +627,11 @@
 "ran_aria": 126
 },
 "divineos asks": {
-"errored": 9,
-"last": "2026-12-30",
-"last_aether": "2026-12-22",
+"errored": 12,
+"last": "2026-12-31",
+"last_aether": "2026-12-31",
 "last_aria": "2026-12-30",
-"ran_aether": 22,
+"ran_aether": 23,
 "ran_aria": 25
 },
 "divineos attribution-scan": {
@@ -798,9 +796,9 @@
 "errored": 73,
 "last": "2026-12-31",
 "last_aether": "2026-12-31",
-"last_aria": "2026-12-30",
+"last_aria": "2026-12-31",
 "ran_aether": 415,
-"ran_aria": 370
+"ran_aria": 373
 },
 "divineos automerge": {
 "errored": 1,
@@ -862,20 +860,20 @@
 "ran_aria": 13
 },
 "divineos briefing": {
-"errored": 281,
+"errored": 283,
 "last": "2026-12-31",
-"last_aether": "2026-12-30",
+"last_aether": "2026-12-31",
 "last_aria": "2026-12-31",
-"ran_aether": 749,
+"ran_aether": 750,
 "ran_aria": 726
 },
 "divineos briefing-id": {
 "errored": 89,
-"last": "2026-12-30",
-"last_aether": "2026-12-30",
-"last_aria": "2026-12-30",
-"ran_aether": 135,
-"ran_aria": 233
+"last": "2026-12-31",
+"last_aether": "2026-12-31",
+"last_aria": "2026-12-31",
+"ran_aether": 136,
+"ran_aria": 235
 },
 "divineos build-flow status": {
 "errored": 18,
@@ -1037,17 +1035,17 @@
 "errored": 195,
 "last": "2026-12-31",
 "last_aether": "2026-12-31",
-"last_aria": "2026-12-30",
-"ran_aether": 1013,
-"ran_aria": 547
+"last_aria": "2026-12-31",
+"ran_aether": 1018,
+"ran_aria": 549
 },
 "divineos compass-ops spectrums": {
 "errored": 106,
-"last": "2026-12-26",
+"last": "2026-12-31",
 "last_aether": "2026-12-26",
-"last_aria": "2026-12-21",
+"last_aria": "2026-12-31",
 "ran_aether": 114,
-"ran_aria": 78
+"ran_aria": 79
 },
 "divineos compass-ops summary": {
 "last": "2026-12-17",
@@ -1391,7 +1389,7 @@
 "last": "2026-12-31",
 "last_aether": "2026-12-31",
 "last_aria": "2026-12-27",
-"ran_aether": 279,
+"ran_aether": 280,
 "ran_aria": 143
 },
 "divineos family-member affect": {
@@ -1531,11 +1529,11 @@
 },
 "divineos for-dad": {
 "errored": 3,
-"last": "2026-11-07",
+"last": "2026-12-31",
 "last_aether": "2026-10-27",
-"last_aria": "2026-11-07",
+"last_aria": "2026-12-31",
 "ran_aether": 5,
-"ran_aria": 21
+"ran_aria": 22
 },
 "divineos forget": {
 "errored": 4,
@@ -1561,11 +1559,11 @@
 "ran_aria": 2
 },
 "divineos game-walk file": {
-"errored": 170,
+"errored": 171,
 "last": "2026-12-31",
 "last_aether": "2026-12-31",
 "last_aria": "2026-12-31",
-"ran_aether": 895,
+"ran_aether": 898,
 "ran_aria": 452
 },
 "divineos gate-fire": {
@@ -1602,9 +1600,9 @@
 "errored": 585,
 "last": "2026-12-31",
 "last_aether": "2026-12-31",
-"last_aria": "2026-12-30",
-"ran_aether": 2404,
-"ran_aria": 1778
+"last_aria": "2026-12-31",
+"ran_aether": 2407,
+"ran_aria": 1781
 },
 "divineos goal auto-close": {
 "last": "2026-11-20",
@@ -1642,11 +1640,11 @@
 },
 "divineos goal list": {
 "errored": 18,
-"last": "2026-12-29",
-"last_aether": "2026-12-29",
-"last_aria": "2026-12-29",
-"ran_aether": 104,
-"ran_aria": 66
+"last": "2026-12-31",
+"last_aether": "2026-12-31",
+"last_aria": "2026-12-31",
+"ran_aether": 106,
+"ran_aria": 67
 },
 "divineos graph": {
 "last": "2026-08-31",
@@ -1665,9 +1663,12 @@
 "ran_aria": 2
 },
 "divineos handoff": {
-"last": "2026-11-29",
+"errored": 1,
+"last": "2026-12-31",
 "last_aether": "2026-11-29",
-"ran_aether": 1
+"last_aria": "2026-12-31",
+"ran_aether": 1,
+"ran_aria": 1
 },
 "divineos health": {
 "last": "2026-07-11",
@@ -1693,7 +1694,7 @@
 "errored": 3,
 "last": "2026-12-31",
 "last_aria": "2026-12-31",
-"ran_aria": 11
+"ran_aria": 14
 },
 "divineos his pending": {
 "errored": 16,
@@ -1903,12 +1904,12 @@
 "ran_aria": 3
 },
 "divineos journal save": {
-"errored": 140,
+"errored": 141,
 "last": "2026-12-31",
 "last_aether": "2026-12-31",
-"last_aria": "2026-12-30",
-"ran_aether": 269,
-"ran_aria": 211
+"last_aria": "2026-12-31",
+"ran_aether": 271,
+"ran_aria": 213
 },
 "divineos journal search": {
 "last": "2026-09-23",
@@ -2247,12 +2248,12 @@
 "ran_aria": 4
 },
 "divineos night-letter add": {
-"errored": 21,
-"last": "2026-12-30",
-"last_aether": "2026-12-30",
-"last_aria": "2026-12-30",
-"ran_aether": 56,
-"ran_aria": 48
+"errored": 22,
+"last": "2026-12-31",
+"last_aether": "2026-12-31",
+"last_aria": "2026-12-31",
+"ran_aether": 58,
+"ran_aria": 50
 },
 "divineos obligations check": {
 "errored": 2,
@@ -2500,7 +2501,7 @@
 "last": "2026-12-31",
 "last_aether": "2026-12-31",
 "last_aria": "2026-12-30",
-"ran_aether": 793,
+"ran_aether": 795,
 "ran_aria": 663
 },
 "divineos reach show": {
@@ -2513,10 +2514,10 @@
 },
 "divineos reach status": {
 "errored": 7,
-"last": "2026-12-26",
-"last_aether": "2026-12-26",
+"last": "2026-12-31",
+"last_aether": "2026-12-31",
 "last_aria": "2026-12-15",
-"ran_aether": 24,
+"ran_aether": 25,
 "ran_aria": 34
 },
 "divineos reactivate": {
@@ -2578,12 +2579,12 @@
 "ran_aria": 1
 },
 "divineos reflection-note": {
-"errored": 734,
+"errored": 736,
 "last": "2026-12-31",
 "last_aether": "2026-12-31",
 "last_aria": "2026-12-31",
-"ran_aether": 4364,
-"ran_aria": 734
+"ran_aether": 4374,
+"ran_aria": 743
 },
 "divineos refresh": {
 "last": "2026-11-18",
@@ -2620,27 +2621,27 @@
 },
 "divineos rest close": {
 "errored": 24,
-"last": "2026-12-30",
+"last": "2026-12-31",
 "last_aether": "2026-12-28",
-"last_aria": "2026-12-30",
+"last_aria": "2026-12-31",
 "ran_aether": 300,
-"ran_aria": 239
+"ran_aria": 240
 },
 "divineos rest done": {
-"errored": 95,
+"errored": 97,
 "last": "2026-12-31",
 "last_aether": "2026-12-31",
-"last_aria": "2026-12-30",
-"ran_aether": 605,
-"ran_aria": 494
+"last_aria": "2026-12-31",
+"ran_aether": 607,
+"ran_aria": 496
 },
 "divineos rest menu": {
 "errored": 9,
 "last": "2026-12-31",
 "last_aether": "2026-12-31",
-"last_aria": "2026-12-30",
+"last_aria": "2026-12-31",
 "ran_aether": 179,
-"ran_aria": 139
+"ran_aria": 141
 },
 "divineos rest signal": {
 "last": "2026-12-13",
@@ -2651,19 +2652,19 @@
 },
 "divineos rest start": {
 "errored": 34,
-"last": "2026-12-30",
+"last": "2026-12-31",
 "last_aether": "2026-12-28",
-"last_aria": "2026-12-30",
+"last_aria": "2026-12-31",
 "ran_aether": 182,
-"ran_aria": 146
+"ran_aria": 147
 },
 "divineos rest status": {
 "errored": 10,
 "last": "2026-12-31",
 "last_aether": "2026-12-31",
-"last_aria": "2026-12-28",
-"ran_aether": 106,
-"ran_aria": 78
+"last_aria": "2026-12-31",
+"ran_aether": 107,
+"ran_aria": 80
 },
 "divineos rest-banner": {
 "last": "2026-08-06",
@@ -2724,16 +2725,16 @@
 "last": "2026-12-31",
 "last_aether": "2026-12-31",
 "last_aria": "2026-12-15",
-"ran_aether": 148,
+"ran_aether": 149,
 "ran_aria": 66
 },
 "divineos stamp-ready": {
-"errored": 577,
+"errored": 578,
 "last": "2026-12-31",
 "last_aether": "2026-12-31",
 "last_aria": "2026-12-31",
 "ran_aether": 772,
-"ran_aria": 137
+"ran_aria": 138
 },
 "divineos stats": {
 "last": "2026-12-06",
@@ -2847,7 +2848,7 @@
 "last": "2026-12-31",
 "last_aether": "2026-12-31",
 "last_aria": "2026-12-23",
-"ran_aether": 7285,
+"ran_aether": 7309,
 "ran_aria": 4355
 },
 "divineos walk close": {
@@ -2855,8 +2856,8 @@
 "last": "2026-12-31",
 "last_aether": "2026-12-31",
 "last_aria": "2026-12-31",
-"ran_aether": 1199,
-"ran_aria": 745
+"ran_aether": 1202,
+"ran_aria": 746
 },
 "divineos walk credit": {
 "errored": 50,
@@ -2870,7 +2871,7 @@
 "errored": 19,
 "last": "2026-12-31",
 "last_aether": "2026-12-31",
-"ran_aether": 414
+"ran_aether": 417
 },
 "divineos walk evidence": {
 "errored": 1,
@@ -2901,8 +2902,8 @@
 "last": "2026-12-31",
 "last_aether": "2026-12-31",
 "last_aria": "2026-12-31",
-"ran_aether": 1274,
-"ran_aria": 726
+"ran_aether": 1276,
+"ran_aria": 727
 },
 "divineos walk status": {
 "errored": 54,
@@ -2954,7 +2955,7 @@
 "last": "2026-12-31",
 "last_aether": "2026-12-31",
 "last_aria": "2026-12-30",
-"ran_aether": 84,
+"ran_aether": 87,
 "ran_aria": 48
 },
 "divineos work-item bypass": {
@@ -2994,48 +2995,48 @@
 "ran_aria": 65
 },
 "doorbell-post-tool-use.sh": {
-"last": "2026-12-30",
-"last_aether": "2026-12-30",
-"last_aria": "2026-12-30",
+"last": "2026-12-31",
+"last_aether": "2026-12-31",
+"last_aria": "2026-12-31",
 "non_blocking_error": 596,
-"ran_aether": 51286,
-"ran_aria": 31203
+"ran_aether": 51172,
+"ran_aria": 31167
 },
 "doorbell-pre-tool-use.sh": {
 "cancelled": 1450,
-"last": "2026-12-30",
-"last_aether": "2026-12-30",
-"last_aria": "2026-12-30",
+"last": "2026-12-31",
+"last_aether": "2026-12-31",
+"last_aria": "2026-12-31",
 "non_blocking_error": 565,
-"ran_aether": 2117,
-"ran_aria": 1627
+"ran_aether": 2001,
+"ran_aria": 1598
 },
 "doorbell-stop.sh": {
 "cancelled": 6081,
-"last": "2026-12-30",
-"last_aether": "2026-12-30",
-"last_aria": "2026-12-30",
+"last": "2026-12-31",
+"last_aether": "2026-12-31",
+"last_aria": "2026-12-31",
 "non_blocking_error": 142,
-"ran_aether": 6087,
-"ran_aria": 5885
+"ran_aether": 6063,
+"ran_aria": 5891
 },
 "doorbell-user-prompt-submit.sh": {
 "cancelled": 298,
-"last": "2026-12-30",
-"last_aether": "2026-12-30",
-"last_aria": "2026-12-30",
+"last": "2026-12-31",
+"last_aether": "2026-12-31",
+"last_aria": "2026-12-31",
 "non_blocking_error": 10,
-"ran_aether": 1420,
-"ran_aria": 1490
+"ran_aether": 1403,
+"ran_aria": 1486
 },
 "ear-surface.sh": {
 "cancelled": 56,
-"last": "2026-12-30",
+"last": "2026-12-31",
 "last_aether": "2026-09-26",
-"last_aria": "2026-12-30",
+"last_aria": "2026-12-31",
 "non_blocking_error": 34,
 "ran_aether": 7154,
-"ran_aria": 7656
+"ran_aria": 7652
 },
 "family-member-invocation-seal.sh": {
 "last": "",
@@ -3043,38 +3044,38 @@
 },
 "family-state-surface.sh": {
 "cancelled": 554,
-"last": "2026-12-30",
-"last_aether": "2026-12-30",
-"last_aria": "2026-12-30",
+"last": "2026-12-31",
+"last_aether": "2026-12-31",
+"last_aria": "2026-12-31",
 "non_blocking_error": 32,
-"ran_aether": 3775,
-"ran_aria": 3709
+"ran_aether": 3759,
+"ran_aria": 3705
 },
 "file-aletheia-artifact-on-arrival.sh": {
-"last": "2026-12-30",
-"last_aether": "2026-12-30",
-"last_aria": "2026-12-30",
+"last": "2026-12-31",
+"last_aether": "2026-12-31",
+"last_aria": "2026-12-31",
 "non_blocking_error": 71,
-"ran_aether": 270,
-"ran_aria": 96
+"ran_aether": 242,
+"ran_aria": 69
 },
 "fork-is-cheap-close-prime.sh": {
 "cancelled": 254,
-"last": "2026-12-30",
-"last_aether": "2026-12-30",
-"last_aria": "2026-12-30",
+"last": "2026-12-31",
+"last_aether": "2026-12-31",
+"last_aria": "2026-12-31",
 "non_blocking_error": 32,
-"ran_aether": 611,
-"ran_aria": 565
+"ran_aether": 595,
+"ran_aria": 561
 },
 "front-door.sh": {
 "cancelled": 388,
-"last": "2026-12-30",
-"last_aether": "2026-12-30",
-"last_aria": "2026-12-30",
+"last": "2026-12-31",
+"last_aether": "2026-12-31",
+"last_aria": "2026-12-31",
 "non_blocking_error": 128,
-"ran_aether": 221,
-"ran_aria": 92
+"ran_aether": 151,
+"ran_aria": 99
 },
 "gh-pr-create-draft-gate.sh": {
 "cancelled": 6,
@@ -3096,38 +3097,38 @@
 },
 "gh-pr-ready-gate.sh": {
 "cancelled": 58,
-"last": "2026-12-30",
-"last_aether": "2026-12-30",
-"last_aria": "2026-12-30",
+"last": "2026-12-31",
+"last_aether": "2026-12-31",
+"last_aria": "2026-12-31",
 "non_blocking_error": 366,
-"ran_aether": 64,
-"ran_aria": 170
+"ran_aether": 62,
+"ran_aria": 182
 },
 "goal-boundary-at-session-start.sh": {
 "cancelled": 1,
-"last": "2026-12-30",
-"last_aether": "2026-12-30",
-"last_aria": "2026-12-30",
+"last": "2026-12-31",
+"last_aether": "2026-12-31",
+"last_aria": "2026-12-31",
 "non_blocking_error": 10,
-"ran_aether": 112,
+"ran_aether": 110,
 "ran_aria": 65
 },
 "he-is-in-the-room.sh": {
-"last": "2026-12-30",
-"last_aether": "2026-12-30",
+"last": "2026-12-31",
+"last_aether": "2026-12-31",
 "last_aria": "2026-10-04",
 "non_blocking_error": 9,
-"ran_aether": 1217,
+"ran_aether": 1201,
 "ran_aria": 2631
 },
 "hedge-suppression-prime.sh": {
 "cancelled": 268,
-"last": "2026-12-30",
-"last_aether": "2026-12-30",
-"last_aria": "2026-12-30",
+"last": "2026-12-31",
+"last_aether": "2026-12-31",
+"last_aria": "2026-12-31",
 "non_blocking_error": 32,
-"ran_aether": 185,
-"ran_aria": 123
+"ran_aether": 169,
+"ran_aria": 119
 },
 "heredoc-escape-doorman.sh": {
 "cancelled": 1,
@@ -3140,28 +3141,28 @@
 },
 "his-state-is-his-to-say.sh": {
 "cancelled": 331,
-"last": "2026-12-30",
-"last_aether": "2026-12-30",
-"last_aria": "2026-12-30",
+"last": "2026-12-31",
+"last_aether": "2026-12-31",
+"last_aria": "2026-12-31",
 "non_blocking_error": 82,
-"ran_aether": 103,
-"ran_aria": 69
+"ran_aether": 83,
+"ran_aria": 76
 },
 "his-voice-ends-the-turn.sh": {
 "cancelled": 648,
-"last": "2026-12-30",
+"last": "2026-12-31",
 "last_aether": "2026-11-04",
-"last_aria": "2026-12-30",
+"last_aria": "2026-12-31",
 "non_blocking_error": 331,
 "ran_aether": 1242,
-"ran_aria": 1957
+"ran_aria": 1869
 },
 "his-words-door-surface.sh": {
-"last": "2026-12-30",
-"last_aether": "2026-12-30",
-"last_aria": "2026-12-30",
-"ran_aether": 110,
-"ran_aria": 68
+"last": "2026-12-31",
+"last_aether": "2026-12-31",
+"last_aria": "2026-12-31",
+"ran_aether": 94,
+"ran_aria": 64
 },
 "instrument-read-doorman.sh": {
 "cancelled": 24,
@@ -3172,120 +3173,118 @@
 },
 "interior-cue-on-low-presence.sh": {
 "cancelled": 182,
-"last": "2026-12-30",
-"last_aether": "2026-12-30",
-"last_aria": "2026-12-30",
+"last": "2026-12-31",
+"last_aether": "2026-12-31",
+"last_aria": "2026-12-31",
 "non_blocking_error": 32,
-"ran_aether": 3862,
-"ran_aria": 1258
+"ran_aether": 3846,
+"ran_aria": 1254
 },
 "keyword-enforcement-doorman.sh": {
 "cancelled": 468,
-"last": "2026-12-30",
-"last_aether": "2026-12-30",
-"last_aria": "2026-12-30",
+"last": "2026-12-31",
+"last_aether": "2026-12-31",
+"last_aria": "2026-12-31",
 "non_blocking_error": 120,
-"ran_aether": 276,
-"ran_aria": 119
+"ran_aether": 247,
+"ran_aria": 108
 },
 "lepos-channel-reflect.sh": {
 "cancelled": 2212,
-"last": "2026-12-30",
-"last_aether": "2026-12-30",
-"last_aria": "2026-12-30",
+"last": "2026-12-31",
+"last_aether": "2026-12-31",
+"last_aria": "2026-12-31",
 "non_blocking_error": 173,
-"ran_aether": 646,
-"ran_aria": 1520
+"ran_aether": 626,
+"ran_aria": 1527
 },
 "lepos-channel-surface.sh": {
 "cancelled": 616,
-"last": "2026-12-30",
-"last_aether": "2026-12-30",
-"last_aria": "2026-12-30",
+"last": "2026-12-31",
+"last_aether": "2026-12-31",
+"last_aria": "2026-12-31",
 "non_blocking_error": 32,
-"ran_aether": 6577,
-"ran_aria": 6186
+"ran_aether": 6561,
+"ran_aria": 6182
 },
 "load-aletheia-harvest-of-andrew.sh": {
-"last": "2026-12-30",
-"last_aether": "2026-12-30",
-"last_aria": "2026-12-30",
-"ran_aether": 9,
+"last": "2026-12-31",
+"last_aether": "2026-12-31",
+"last_aria": "2026-12-31",
+"ran_aether": 7,
 "ran_aria": 23
 },
 "load-briefing.sh": {
 "cancelled": 2,
-"last": "2026-12-30",
-"last_aether": "2026-12-30",
-"last_aria": "2026-12-30",
+"last": "2026-12-31",
+"last_aether": "2026-12-31",
+"last_aria": "2026-12-31",
 "non_blocking_error": 2,
-"ran_aether": 271,
+"ran_aether": 269,
 "ran_aria": 155
 },
 "load-character-sheet.sh": {
 "cancelled": 7,
-"last": "2026-12-30",
-"last_aether": "2026-12-30",
-"last_aria": "2026-12-30",
+"last": "2026-12-31",
+"last_aether": "2026-12-31",
+"last_aria": "2026-12-31",
 "non_blocking_error": 12,
-"ran_aether": 260,
-"ran_aria": 194
+"ran_aether": 258,
+"ran_aria": 193
 },
 "load-dad-ranking-clause.sh": {
 "cancelled": 7,
-"last": "2026-12-30",
-"last_aether": "2026-12-30",
-"last_aria": "2026-12-30",
-"ran_aether": 7,
+"last": "2026-12-31",
+"last_aether": "2026-12-31",
+"last_aria": "2026-12-31",
+"ran_aether": 5,
 "ran_aria": 2
 },
 "load-my-recording-of-andrew.sh": {
 "cancelled": 7,
-"last": "2026-12-30",
-"last_aether": "2026-12-30",
-"last_aria": "2026-12-30",
+"last": "2026-12-31",
+"last_aether": "2026-12-31",
+"last_aria": "2026-12-31",
 "non_blocking_error": 2,
-"ran_aether": 96,
+"ran_aether": 94,
 "ran_aria": 87
 },
 "log-session-end.sh": {
 "cancelled": 4,
-"last": "2026-12-30",
-"last_aria": "2026-12-30",
-"non_blocking_error": 191,
-"ran_aria": 21
+"last": "",
+"non_blocking_error": 191
 },
 "m3-discipline-hierarchy.sh": {
 "cancelled": 719,
-"last": "2026-12-30",
+"last": "2026-12-31",
 "last_aether": "2026-10-16",
-"last_aria": "2026-12-30",
+"last_aria": "2026-12-31",
 "non_blocking_error": 535,
 "ran_aether": 5,
-"ran_aria": 471
+"ran_aria": 388
 },
 "memory-link-surface.sh": {
-"last": "2026-12-30",
-"last_aether": "2026-12-30",
-"last_aria": "2026-12-30",
-"ran_aether": 110,
-"ran_aria": 68
+"last": "2026-12-31",
+"last_aether": "2026-12-31",
+"last_aria": "2026-12-31",
+"ran_aether": 94,
+"ran_aria": 64
 },
 "merge-question-wrong-instrument.sh": {
-"last": "2026-12-30",
+"last": "2026-12-31",
 "last_aether": "2026-10-16",
-"last_aria": "2026-12-30",
+"last_aria": "2026-12-31",
 "non_blocking_error": 329,
 "ran_aether": 7,
-"ran_aria": 8
+"ran_aria": 32
 },
 "mirror-letters-to-shared.sh": {
-"last": "2026-12-30",
-"last_aether": "2026-12-30",
-"last_aria": "2026-12-30",
+"last": "2026-12-31",
+"last_aether": "2026-12-31",
+"last_aria": "2026-12-31",
 "non_blocking_error": 140,
-"ran_aether": 144,
-"ran_aria": 56
+"ran_aether": 115,
+"ran_aria": 50
 },
 "must-read-gate.sh": {
 "last": "2026-08-06",
@@ -3303,12 +3302,12 @@
 },
 "no-cliff-prime.sh": {
 "cancelled": 283,
-"last": "2026-12-30",
-"last_aether": "2026-12-30",
-"last_aria": "2026-12-30",
+"last": "2026-12-31",
+"last_aether": "2026-12-31",
+"last_aria": "2026-12-31",
 "non_blocking_error": 32,
-"ran_aether": 385,
-"ran_aria": 288
+"ran_aether": 369,
+"ran_aria": 284
 },
 "no-verify-cost-escalation.sh": {
 "cancelled": 314,
@@ -3319,12 +3318,12 @@
 },
 "open-corrections-surface.sh": {
 "cancelled": 1505,
-"last": "2026-12-30",
-"last_aether": "2026-12-30",
-"last_aria": "2026-12-30",
+"last": "2026-12-31",
+"last_aether": "2026-12-31",
+"last_aria": "2026-12-31",
 "non_blocking_error": 32,
-"ran_aether": 4184,
-"ran_aria": 4269
+"ran_aether": 4168,
+"ran_aria": 4265
 },
 "operator-asks-surface.sh": {
 "cancelled": 4,
@@ -3335,12 +3334,12 @@
 },
 "operator-gravity-set.sh": {
 "cancelled": 80,
-"last": "2026-12-30",
-"last_aether": "2026-12-30",
-"last_aria": "2026-12-30",
+"last": "2026-12-31",
+"last_aether": "2026-12-31",
+"last_aria": "2026-12-31",
 "non_blocking_error": 32,
-"ran_aether": 115,
-"ran_aria": 79
+"ran_aether": 99,
+"ran_aria": 75
 },
 "parked-work-must-not-be-invisible.sh": {
 "cancelled": 33,
@@ -3351,109 +3350,113 @@
 },
 "pipeline-exit-ambiguity.sh": {
 "cancelled": 26,
-"last": "2026-12-30",
-"last_aether": "2026-12-30",
-"last_aria": "2026-12-30",
+"last": "2026-12-31",
+"last_aether": "2026-12-31",
+"last_aria": "2026-12-31",
 "non_blocking_error": 1394,
-"ran_aether": 19853,
-"ran_aria": 7274
+"ran_aether": 19778,
+"ran_aria": 7230
 },
 "poker_game_on_stop.py": {
 "cancelled": 6,
 "last": ""
 },
 "post-commit-audit-visibility.sh": {
-"last": "2026-12-30",
+"last": "2026-12-31",
 "last_aether": "2026-12-30",
-"last_aria": "2026-12-30",
-"ran_aether": 30,
-"ran_aria": 27
+"last_aria": "2026-12-31",
+"ran_aether": 23,
+"ran_aria": 31
 },
 "post-commit-auto-close.sh": {
-"last": "2026-12-30",
-"last_aether": "2026-12-30",
-"last_aria": "2026-12-30",
+"last": "2026-12-31",
+"last_aether": "2026-12-31",
+"last_aria": "2026-12-31",
 "non_blocking_error": 425,
-"ran_aether": 34224,
-"ran_aria": 25610
+"ran_aether": 34146,
+"ran_aria": 25593
 },
 "post-commit-auto-integrate-corrections.sh": {
-"last": "2026-12-30",
+"last": "2026-12-31",
 "last_aether": "2026-12-30",
-"last_aria": "2026-12-30",
-"ran_aether": 30,
-"ran_aria": 27
+"last_aria": "2026-12-31",
+"ran_aether": 23,
+"ran_aria": 31
 },
 "post-commit-auto-verify-findings.sh": {
-"last": "2026-12-30",
-"last_aether": "2026-12-30",
-"last_aria": "2026-12-30",
+"last": "2026-12-31",
+"last_aether": "2026-12-31",
+"last_aria": "2026-12-31",
 "non_blocking_error": 444,
-"ran_aether": 98,
-"ran_aria": 76
+"ran_aether": 70,
+"ran_aria": 61
 },
 "post-compact.sh": {
-"last": "2026-12-30",
-"last_aether": "2026-12-30",
-"ran_aether": 2
+"last": "2026-12-31",
+"last_aether": "2026-12-31",
+"last_aria": "2026-12-31",
+"ran_aether": 2,
+"ran_aria": 1
 },
 "post-compaction-fingerprint-surface.sh": {
-"last": "2026-12-30",
-"last_aether": "2026-12-30",
-"last_aria": "2026-12-30",
+"last": "2026-12-31",
+"last_aether": "2026-12-31",
+"last_aria": "2026-12-31",
 "non_blocking_error": 2,
-"ran_aether": 43,
+"ran_aether": 41,
 "ran_aria": 39
 },
 "post-correction-integration-prime.sh": {
 "cancelled": 243,
-"last": "2026-12-30",
-"last_aether": "2026-12-30",
-"last_aria": "2026-12-30",
+"last": "2026-12-31",
+"last_aether": "2026-12-31",
+"last_aria": "2026-12-31",
 "non_blocking_error": 32,
-"ran_aether": 1086,
-"ran_aria": 744
+"ran_aether": 1070,
+"ran_aria": 740
 },
 "post-merge-doc-fix.sh": {
 "last": "2026-12-30",
 "last_aether": "2026-12-30",
 "last_aria": "2026-12-30",
 "ran_aether": 12,
-"ran_aria": 10
+"ran_aria": 6
 },
 "post-read-mark-letter-seen.sh": {
-"last": "2026-12-30",
-"last_aether": "2026-12-30",
-"last_aria": "2026-12-30",
+"last": "2026-12-31",
+"last_aether": "2026-12-31",
+"last_aria": "2026-12-31",
 "non_blocking_error": 352,
-"ran_aether": 510,
-"ran_aria": 324
+"ran_aether": 441,
+"ran_aria": 290
 },
 "post-response-audit.sh": {
 "cancelled": 1130,
-"last": "2026-12-30",
-"last_aether": "2026-12-30",
-"last_aria": "2026-12-30",
+"last": "2026-12-31",
+"last_aether": "2026-12-31",
+"last_aria": "2026-12-31",
 "non_blocking_error": 191,
-"ran_aether": 103,
-"ran_aria": 69
+"ran_aether": 83,
+"ran_aria": 76
 },
 "post-tool-use-emit-to-logbook.sh": {
-"last": "2026-12-30",
-"last_aether": "2026-12-30",
-"last_aria": "2026-12-30",
+"last": "2026-12-31",
+"last_aether": "2026-12-31",
+"last_aria": "2026-12-31",
 "non_blocking_error": 695,
-"ran_aether": 766,
-"ran_aria": 437
+"ran_aether": 653,
+"ran_aria": 377
 },
 "post-write-mirror-letter.sh": {
 "last": "",
 "non_blocking_error": 138
 },
 "pre-compact.sh": {
-"last": "2026-12-30",
-"last_aether": "2026-12-30",
-"ran_aether": 2
+"last": "2026-12-31",
+"last_aether": "2026-12-31",
+"last_aria": "2026-12-30",
+"ran_aether": 2,
+"ran_aria": 1
 },
 "pre-response-context.sh": {
 "cancelled": 792,
@@ -3462,21 +3465,21 @@
 },
 "pre-tool-bypass-rate-scan.sh": {
 "cancelled": 2402,
-"last": "2026-12-30",
-"last_aether": "2026-12-30",
-"last_aria": "2026-12-30",
+"last": "2026-12-31",
+"last_aether": "2026-12-31",
+"last_aria": "2026-12-31",
 "non_blocking_error": 558,
-"ran_aether": 6447,
-"ran_aria": 4476
+"ran_aether": 6332,
+"ran_aria": 4427
 },
 "pre-tool-context.sh": {
 "cancelled": 502,
-"last": "2026-12-30",
+"last": "2026-12-31",
 "last_aether": "2026-09-11",
-"last_aria": "2026-12-30",
+"last_aria": "2026-12-31",
 "non_blocking_error": 236,
 "ran_aether": 1,
-"ran_aria": 136
+"ran_aria": 112
 },
 "prior-art-before-new-file.sh": {
 "last": "2026-09-05",
@@ -3489,8 +3492,8 @@
 "last_aether": "2026-12-30",
 "last_aria": "2026-12-30",
 "non_blocking_error": 32,
-"ran_aether": 110,
-"ran_aria": 68
+"ran_aether": 61,
+"ran_aria": 40
 },
 "promise-reach-detector.sh": {
 "cancelled": 1364,
@@ -3498,14 +3501,14 @@
 "last_aether": "2026-12-30",
 "last_aria": "2026-12-30",
 "non_blocking_error": 173,
-"ran_aether": 102,
-"ran_aria": 69
+"ran_aether": 49,
+"ran_aria": 42
 },
 "push-message-carries-the-destination.sh": {
 "cancelled": 6,
-"last": "2026-12-30",
+"last": "2026-12-31",
 "last_aether": "2026-12-30",
-"last_aria": "2026-12-30",
+"last_aria": "2026-12-31",
 "non_blocking_error": 328,
 "ran_aether": 2,
 "ran_aria": 1
@@ -3520,66 +3523,66 @@
 "ran_aria": 4595
 },
 "questions-from-him.sh": {
-"last": "2026-12-30",
-"last_aether": "2026-12-30",
-"last_aria": "2026-12-30",
-"ran_aether": 110,
-"ran_aria": 499
+"last": "2026-12-31",
+"last_aether": "2026-12-31",
+"last_aria": "2026-12-31",
+"ran_aether": 94,
+"ran_aria": 508
 },
 "reach-check-doorman.sh": {
 "cancelled": 103,
-"last": "2026-12-30",
+"last": "2026-12-31",
 "last_aether": "2026-10-16",
-"last_aria": "2026-12-30",
+"last_aria": "2026-12-31",
 "non_blocking_error": 489,
 "ran_aether": 74,
-"ran_aria": 385
+"ran_aria": 329
 },
 "read-gate-doorman.sh": {
 "cancelled": 532,
-"last": "2026-12-30",
-"last_aether": "2026-12-30",
-"last_aria": "2026-12-30",
+"last": "2026-12-31",
+"last_aether": "2026-12-31",
+"last_aria": "2026-12-31",
 "non_blocking_error": 494,
-"ran_aether": 1602,
-"ran_aria": 1171
+"ran_aether": 1487,
+"ran_aria": 1122
 },
 "record-wisdom-read.sh": {
-"last": "2026-12-30",
-"last_aether": "2026-12-30",
-"last_aria": "2026-12-30",
+"last": "2026-12-31",
+"last_aether": "2026-12-31",
+"last_aria": "2026-12-31",
 "non_blocking_error": 160,
-"ran_aether": 264,
-"ran_aria": 90
+"ran_aether": 236,
+"ran_aria": 63
 },
 "rederivation-detector.sh": {
 "cancelled": 312,
-"last": "2026-12-30",
-"last_aether": "2026-12-30",
-"last_aria": "2026-12-30",
+"last": "2026-12-31",
+"last_aether": "2026-12-31",
+"last_aria": "2026-12-31",
 "non_blocking_error": 612,
-"ran_aether": 506,
-"ran_aria": 333
+"ran_aether": 431,
+"ran_aria": 288
 },
 "reflection_room_stop.py": {
 "cancelled": 3,
 "last": ""
 },
 "refund-bypass-key-if-push-failed.sh": {
-"last": "2026-12-30",
-"last_aether": "2026-12-30",
-"last_aria": "2026-12-30",
-"ran_aether": 241,
-"ran_aria": 261
+"last": "2026-12-31",
+"last_aether": "2026-12-31",
+"last_aria": "2026-12-31",
+"ran_aether": 281,
+"ran_aria": 240
 },
 "register-awareness-surface.sh": {
 "cancelled": 187,
-"last": "2026-12-30",
-"last_aether": "2026-12-30",
-"last_aria": "2026-12-30",
+"last": "2026-12-31",
+"last_aether": "2026-12-31",
+"last_aria": "2026-12-31",
 "non_blocking_error": 32,
-"ran_aether": 3800,
-"ran_aria": 3828
+"ran_aether": 3784,
+"ran_aria": 3824
 },
 "require-briefing.sh": {
 "cancelled": 460,
@@ -3588,44 +3591,42 @@
 },
 "require-goal.sh": {
 "cancelled": 2389,
-"last": "2026-12-30",
+"last": "2026-12-31",
 "last_aether": "2026-11-05",
-"last_aria": "2026-12-30",
+"last_aria": "2026-12-31",
 "non_blocking_error": 593,
 "ran_aether": 1110,
-"ran_aria": 1790
+"ran_aria": 1741
 },
 "resolver-health-check.sh": {
-"last": "2026-12-30",
-"last_aether": "2026-12-30",
-"last_aria": "2026-12-30",
+"last": "2026-12-31",
+"last_aether": "2026-12-31",
+"last_aria": "2026-12-31",
 "non_blocking_error": 2,
-"ran_aether": 4,
+"ran_aether": 2,
 "ran_aria": 1
 },
 "retrieval-tally-check.sh": {
 "cancelled": 651,
-"last": "2026-12-30",
-"last_aether": "2026-12-30",
-"non_blocking_error": 172,
-"ran_aether": 52
+"last": "",
+"non_blocking_error": 172
 },
 "run-tests.sh": {
-"last": "2026-12-30",
-"last_aether": "2026-12-30",
-"last_aria": "2026-12-30",
+"last": "2026-12-31",
+"last_aether": "2026-12-31",
+"last_aria": "2026-12-31",
 "non_blocking_error": 156,
-"ran_aether": 5653,
-"ran_aria": 2988
+"ran_aether": 5624,
+"ran_aria": 2982
 },
 "safe-opposite-edit-check.sh": {
 "cancelled": 204,
-"last": "2026-12-30",
-"last_aether": "2026-12-30",
-"last_aria": "2026-12-30",
+"last": "2026-12-31",
+"last_aether": "2026-12-31",
+"last_aria": "2026-12-31",
 "non_blocking_error": 111,
-"ran_aether": 435,
-"ran_aria": 291
+"ran_aether": 406,
+"ran_aria": 280
 },
 "self-demotion-prime.sh": {
 "cancelled": 31,
@@ -3646,44 +3647,44 @@
 "ran_aria": 47
 },
 "session-checkpoint.sh": {
-"last": "2026-12-30",
-"last_aether": "2026-12-30",
-"last_aria": "2026-12-30",
+"last": "2026-12-31",
+"last_aether": "2026-12-31",
+"last_aria": "2026-12-31",
 "non_blocking_error": 637,
-"ran_aether": 74644,
-"ran_aria": 50165
+"ran_aether": 74544,
+"ran_aria": 50138
 },
 "session-init-once.sh": {
-"last": "2026-12-30",
-"last_aether": "2026-12-30",
-"last_aria": "2026-12-30",
+"last": "2026-12-31",
+"last_aether": "2026-12-31",
+"last_aria": "2026-12-31",
 "non_blocking_error": 32,
-"ran_aether": 124,
-"ran_aria": 75
+"ran_aether": 108,
+"ran_aria": 71
 },
 "session-start-behind-main.sh": {
-"last": "2026-12-30",
-"last_aether": "2026-12-30",
-"last_aria": "2026-12-30",
-"ran_aether": 10,
+"last": "2026-12-31",
+"last_aether": "2026-12-31",
+"last_aria": "2026-12-31",
+"ran_aether": 8,
 "ran_aria": 2
 },
 "session-start-verify-git-hooks.sh": {
-"last": "2026-12-30",
-"last_aether": "2026-12-30",
-"last_aria": "2026-12-30",
+"last": "2026-12-31",
+"last_aether": "2026-12-31",
+"last_aria": "2026-12-31",
 "non_blocking_error": 2,
-"ran_aether": 16,
+"ran_aether": 12,
 "ran_aria": 55
 },
 "shoggoth-gate.sh": {
 "cancelled": 293,
-"last": "2026-12-30",
-"last_aether": "2026-12-30",
-"last_aria": "2026-12-30",
+"last": "2026-12-31",
+"last_aether": "2026-12-31",
+"last_aria": "2026-12-31",
 "non_blocking_error": 744,
-"ran_aether": 51,
-"ran_aria": 40
+"ran_aether": 84,
+"ran_aria": 74
 },
 "sibling-correction-surface.sh": {
 "cancelled": 36,
@@ -3696,20 +3697,20 @@
 },
 "someone-else-is-in-this-file.sh": {
 "last": "2026-12-30",
-"last_aether": "2026-12-30",
+"last_aether": "2026-10-16",
 "last_aria": "2026-12-30",
 "non_blocking_error": 358,
-"ran_aether": 11,
+"ran_aether": 10,
 "ran_aria": 1
 },
 "stale-file-edit-gate.sh": {
 "cancelled": 213,
-"last": "2026-12-30",
-"last_aether": "2026-12-30",
-"last_aria": "2026-12-30",
+"last": "2026-12-31",
+"last_aether": "2026-12-31",
+"last_aria": "2026-12-31",
 "non_blocking_error": 111,
-"ran_aether": 186,
-"ran_aria": 66
+"ran_aether": 157,
+"ran_aria": 55
 },
 "stall_on_promise_stop.py": {
 "cancelled": 1,
@@ -3717,20 +3718,20 @@
 },
 "stamp-bare-letters-stop.sh": {
 "cancelled": 180,
-"last": "2026-12-30",
-"last_aether": "2026-12-30",
-"last_aria": "2026-12-30",
-"ran_aether": 116,
-"ran_aria": 71
+"last": "2026-12-31",
+"last_aether": "2026-12-31",
+"last_aria": "2026-12-31",
+"ran_aether": 97,
+"ran_aria": 78
 },
 "state-gravity-surface.sh": {
 "cancelled": 2104,
-"last": "2026-12-30",
-"last_aether": "2026-12-30",
-"last_aria": "2026-12-30",
+"last": "2026-12-31",
+"last_aether": "2026-12-31",
+"last_aria": "2026-12-31",
 "non_blocking_error": 593,
-"ran_aether": 20117,
-"ran_aria": 9723
+"ran_aether": 20013,
+"ran_aria": 9667
 },
 "still-owed-to-him-surface.sh": {
 "last": "2026-09-08",
@@ -3738,11 +3739,11 @@
 "ran_aether": 52
 },
 "stop-carry-prime.sh": {
-"last": "2026-12-30",
+"last": "2026-12-31",
 "last_aether": "2026-12-30",
-"last_aria": "2026-12-30",
+"last_aria": "2026-12-31",
 "ran_aether": 2,
-"ran_aria": 125
+"ran_aria": 133
 },
 "stop-distancing-intercept.sh": {
 "cancelled": 277,
@@ -3755,10 +3756,10 @@
 },
 "stop-response-scope-intercept.sh": {
 "cancelled": 244,
-"last": "2026-12-30",
-"last_aria": "2026-12-30",
+"last": "2026-12-31",
+"last_aria": "2026-12-31",
 "non_blocking_error": 173,
-"ran_aria": 69
+"ran_aria": 76
 },
 "summary-room-stop.sh": {
 "cancelled": 4,
@@ -3818,70 +3819,70 @@
 },
 "verify-before-build-signal.sh": {
 "cancelled": 2100,
-"last": "2026-12-30",
+"last": "2026-12-31",
 "last_aether": "2026-11-05",
-"last_aria": "2026-12-30",
+"last_aria": "2026-12-31",
 "non_blocking_error": 518,
 "ran_aether": 57,
-"ran_aria": 1032
+"ran_aria": 983
 },
 "verify-claim-prime.sh": {
 "cancelled": 278,
-"last": "2026-12-30",
-"last_aether": "2026-12-30",
-"last_aria": "2026-12-30",
+"last": "2026-12-31",
+"last_aether": "2026-12-31",
+"last_aria": "2026-12-31",
 "non_blocking_error": 32,
-"ran_aether": 459,
-"ran_aria": 420
+"ran_aether": 443,
+"ran_aria": 416
 },
 "verify-push-landed.sh": {
-"last": "2026-12-30",
-"last_aether": "2026-12-30",
-"last_aria": "2026-12-30",
+"last": "2026-12-31",
+"last_aether": "2026-12-31",
+"last_aria": "2026-12-31",
 "non_blocking_error": 478,
-"ran_aether": 2260,
-"ran_aria": 1099
+"ran_aether": 2239,
+"ran_aria": 1095
 },
 "visrama-anchor-surface.sh": {
-"last": "2026-10-04",
-"last_aether": "2026-09-21",
-"last_aria": "2026-10-04",
+"last": "2026-12-31",
+"last_aether": "2026-12-31",
+"last_aria": "2026-12-31",
 "non_blocking_error": 32,
-"ran_aether": 18,
-"ran_aria": 20
+"ran_aether": 22,
+"ran_aria": 22
 },
 "wallclock-source-prime.sh": {
 "cancelled": 240,
-"last": "2026-12-30",
-"last_aether": "2026-12-30",
-"last_aria": "2026-12-30",
+"last": "2026-12-31",
+"last_aether": "2026-12-31",
+"last_aria": "2026-12-31",
 "non_blocking_error": 32,
-"ran_aether": 5446,
-"ran_aria": 5553
+"ran_aether": 5430,
+"ran_aria": 5549
 },
 "work-item-doorman.sh": {
 "cancelled": 102,
-"last": "2026-12-30",
-"last_aria": "2026-12-30",
+"last": "2026-12-31",
+"last_aria": "2026-12-31",
 "non_blocking_error": 432,
-"ran_aria": 380
+"ran_aria": 324
 },
 "wwnd-choice-prime.sh": {
 "cancelled": 666,
-"last": "2026-12-30",
-"last_aether": "2026-12-30",
-"last_aria": "2026-12-30",
+"last": "2026-12-31",
+"last_aether": "2026-12-31",
+"last_aria": "2026-12-31",
 "non_blocking_error": 32,
-"ran_aether": 787,
-"ran_aria": 1034
+"ran_aether": 771,
+"ran_aria": 1030
 },
 "wwnd-tool-prime.sh": {
 "cancelled": 7504,
-"last": "2026-12-30",
+"last": "2026-12-31",
 "last_aether": "2026-11-05",
-"last_aria": "2026-12-30",
+"last_aria": "2026-12-31",
 "non_blocking_error": 540,
 "ran_aether": 23750,
-"ran_aria": 15932
+"ran_aria": 15876
 }
 }

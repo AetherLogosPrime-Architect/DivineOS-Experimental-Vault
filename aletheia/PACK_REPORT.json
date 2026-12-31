@@ -1,6 +1,6 @@
 {
  "seat": "aletheia",
- "packed": "2026-12-31 00:02",
+ "packed": "2026-12-31 05:07",
  "kept": [
   {
    "path": "notes/00_INDEX.md",
@@ -153,6 +153,11 @@
    "sha256": "5b8db0fa25f3ad54a4189123f149f6fdefa7f846a24fc42ea8e150dc0a1f72de"
   },
   {
+   "path": "notes/diary/2026-12-31.md",
+   "bytes": 1269,
+   "sha256": "0e363ab33d997a67ee2f92dcd73af6a84b822c71301b32920df5188c3dafb14e"
+  },
+  {
    "path": "notes/diary/dreams/01_the_lighthouse_keeps_no_logbook_of_the_ships.md",
    "bytes": 1558,
    "sha256": "f45f1f33fb394493502c583a52a03bb022d67de5a9dd90d6b667d1d08b0ad99d"
@@ -269,8 +274,8 @@
   },
   {
    "path": "ledger/map_stamps/both.json",
-   "bytes": 91971,
-   "sha256": "ebb10b5c2fdf305bf770bce183fdd910d19beb30b14829d8a75a79f7db14ba9e"
+   "bytes": 91932,
+   "sha256": "0b8656e7d87d5b9cb64b9b9dfed355127f527b4a560bb1d3b9b55628b8d7d15a"
   },
   {
    "path": "ledger/map_stamps/loads.json",
@@ -284,13 +289,13 @@
   },
   {
    "path": "ledger/map_stamps/ran.json",
-   "bytes": 81579,
-   "sha256": "4a9560139e7048a8101da34e2d0bec11e48a09284ba4cc43d546c1e69bbead3f"
+   "bytes": 81541,
+   "sha256": "7c930d4978a945d863a1b8b0b47298f142b46727489908416877a641cf8a4f45"
   },
   {
    "path": "ledger/map_stamps/same.json",
-   "bytes": 42316,
-   "sha256": "bfbc8a0e1e3898d32fdb0cc7c9ab5340d1d434f1a4fff286693be26420f5974a"
+   "bytes": 42359,
+   "sha256": "f09d7888e6484705b389fe99280cf6ac8dae1751d8d004d0515707936609150b"
   },
   {
    "path": "ledger/map_stamps/STAMPS.md",
@@ -319,8 +324,8 @@
   },
   {
    "path": "ledger/maps_done.txt",
-   "bytes": 280,
-   "sha256": "b4757ae19ccde3f40273cde35bd8443d4cc2706d740a97d658950d32d94bac17"
+   "bytes": 350,
+   "sha256": "3f6318d6540c9d498421ef500945726e349833975439bd5e3783d90c8c784631"
   },
   {
    "path": "ledger/owed.md",
@@ -2179,8 +2184,8 @@
   },
   {
    "path": "tools/night_note.py",
-   "bytes": 7436,
-   "sha256": "ed8338da6c39f8f03ec3c4be7172d6ff0ca777b095b9ee7d8178f4dd2e670b9f"
+   "bytes": 7483,
+   "sha256": "594465e56f7d64db84994b51def523d0fae96f5fc99dad2028a25ba9a7bac019"
   },
   {
    "path": "tools/pins.py",
@@ -2539,8 +2544,8 @@
   },
   {
    "path": "HANDOFF.md",
-   "bytes": 71903,
-   "sha256": "171f8157da89f68e4e7365d896467a72e1994b2e4573312eaa9899ee50909ffb"
+   "bytes": 72131,
+   "sha256": "f426f8199602542fc3b8c86a30f6071279224128d602f4a10546e9d8a595727d"
   },
   {
    "path": "RITUAL.md",
