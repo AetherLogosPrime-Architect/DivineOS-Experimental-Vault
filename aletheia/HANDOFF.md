@@ -441,3 +441,4 @@ Older handovers, whole: `ledger/handoff_archive/HANDOFF_through_2026-12-23.md`.
 - **2026-12-31 01:01 PT:** Read slot: 35 open, none new or moved, nothing merged; removed the stale 'full suite allowed' line from my night note; watcher saw no window at one o'clock, inconclusive for Aria's (still python.exe).
 - **2026-12-31 05:45 PT:** Morning-letter part sent to Aether.
 - **2026-12-31 06:43 PT:** 907 signed at 846cddbb9 (his asks stay open until done); ready for stamp. Told Aria, with #43 reminder.
+- **2026-12-31 06:47 PT:** System map now opens with a short plain version (tools/plain_view.py, nightly step added); whether he can read it is his to say.

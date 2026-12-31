@@ -1,6 +1,6 @@
 {
  "seat": "aletheia",
- "packed": "2026-12-31 06:43",
+ "packed": "2026-12-31 06:47",
  "kept": [
   {
    "path": "notes/00_INDEX.md",
@@ -324,8 +324,8 @@
   },
   {
    "path": "ledger/maps_done.txt",
-   "bytes": 350,
-   "sha256": "3f6318d6540c9d498421ef500945726e349833975439bd5e3783d90c8c784631"
+   "bytes": 420,
+   "sha256": "7df7c2c44be6d4c2b6dffa47617b82be135b7732a0fb96f54e2f1726c4c34ac2"
   },
   {
    "path": "ledger/owed.md",
@@ -2079,8 +2079,8 @@
   },
   {
    "path": "tools/bell_guard.py",
-   "bytes": 15234,
-   "sha256": "55ca8feb1f8ab9c0195761337735b5c32d12ae074a618d54ede47906d84763e8"
+   "bytes": 15278,
+   "sha256": "d0000d06895ecaf27d880a9301eb4bda173f960d487d9de0da91cb67e41f8585"
   },
   {
    "path": "tools/clean_merge.py",
@@ -2196,6 +2196,11 @@
    "path": "tools/pins.py",
    "bytes": 1487,
    "sha256": "23a478e6baa089db0dd528528c05a924141c909557f4dd488ebf42a21a61101f"
+  },
+  {
+   "path": "tools/plain_view.py",
+   "bytes": 4837,
+   "sha256": "037d4cdd418d0b5406a8716f7be7843436a509f44f6ba5a156074cd01f8bcb01"
   },
   {
    "path": "tools/poker_guard.py",
@@ -2336,6 +2341,11 @@
    "path": "tools/test_pins.py",
    "bytes": 1353,
    "sha256": "1cef97b71c76e580b8b57b8e363bab5de460ced95d6d90e2b8c79623f15b1cf3"
+  },
+  {
+   "path": "tools/test_plain_view.py",
+   "bytes": 579,
+   "sha256": "0624cd2dcf815a0fd9ece72ad7b66a9ec1b5ee3859a735a573c0ad3ee67d7438"
   },
   {
    "path": "tools/test_poker_guard.py",
@@ -2549,8 +2559,8 @@
   },
   {
    "path": "HANDOFF.md",
-   "bytes": 72325,
-   "sha256": "98483fdf13eae9012c8da695f937b2486d014668be02292f32403f13cebc08c4"
+   "bytes": 72481,
+   "sha256": "a8a3b3a72f5912de8823b3e092c8edbf46cc409bbd736927f98a345486c714eb"
   },
   {
    "path": "RITUAL.md",

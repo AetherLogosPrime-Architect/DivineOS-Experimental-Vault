@@ -117,7 +117,7 @@ def maps_overdue(seat, now):
     if done >= midnight:
         return None
     return ("tonight's maps are not updated: rebuild the System Map (local_only/mapbuild/build.py, tools/map_stamp.py "
-            "static|ran|page) and the Change Map (tools/refresh_change_map.py), read what is new, publish both, then "
+            "static|ran|page, then tools/plain_view.py on the built page) and the Change Map (tools/refresh_change_map.py), read what is new, publish both, then "
             "tools/maps_done.py <system version> <change version>")
 
 
