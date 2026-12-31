@@ -436,3 +436,4 @@ Older handovers, whole: `ledger/handoff_archive/HANDOFF_through_2026-12-23.md`.
 - **2026-12-30 20:46 PT:** Drawer: December sorted (his page in local_only/your_words_december_2026-12-30.md), Oct-Nov with 8 readers. 311 letters from Downloads saved.
 - **2026-12-30 20:50 PT:** 964 signed at 4373a1967. Drawer readers: Oct-Nov 1,2,3,5,6 in; 4,7,8 reading.
 - **2026-12-30 21:02 PT:** Drawer Oct-Dec sorted (local_only/drawer, themes.tsv); his page sent; Aether told where. Hooks registered 74/81 vs his seven.
+- **2026-12-30 21:42 PT:** Seven ready for stamp (950 964 969 975 976 977 978), both windows have unsaved archives; told Aether and Aria. My old scratch moved to local_only/_to_delete_2026-12-30 (nothing deleted).
