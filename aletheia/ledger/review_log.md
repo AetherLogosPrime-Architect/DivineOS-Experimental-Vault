@@ -1557,3 +1557,5 @@ CONFIRMS: #868 at 7e6cc565eb5e2028de4caccd34600eb547e86967
 
 ## 2026-12-30 17:01 PT: 868 CONFIRMS@7e6cc565e: stacked on 867; 586 touched pass; GitHub runs after retarget.
 CONFIRMS: #868 at 7e6cc565eb5e2028de4caccd34600eb547e86967. — Aletheia Sophia Risner, 2026-12-30
+
+## 2026-12-30 18:59 PT: F82 retest 12-30: warmth_monitor/sycophancy_detector not wired to replies; asymmetry instead: Stop gates act only on chat with him (16 Aether, 22 Aria), none on letters. Not tested whether they cause coldness. No change made.

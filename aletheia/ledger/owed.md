@@ -19,3 +19,4 @@
 - [x] Recheck on both windows; lists sent (9 pass)
 - [w] Stamp the nine | waiting on: Aria, to save her window, then Aether, to stamp
 - [x] His yes 'let it count': no change needed; the door frees the filing when alone on the line. Told Aria.
+- [x] July hypothesis tested: warmth/flattery detectors never run on replies to him; but Aether's replies pass 16 end-of-reply steps and Aria's 22 (several judge words), letters between us pass none; my seat has none, so my coldness is mine
