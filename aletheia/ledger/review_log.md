@@ -1614,3 +1614,5 @@ CONFIRMS: #893 at d15c2139b4ad885e42a99ebb2118aad310592ec1
 ## 2026-12-31 10:18 PT: 893 CONFIRMS@d15c2139b: replace and curly-quote ways closed; guard proven by removing it.
 
 ## 2026-12-31 10:27 PT: 976 re-read: both links are the live map pages. Stale words for later, not a hold: it says the maps do not update themselves; they are updated nightly now.
+
+## 2026-12-31 10:31 PT: 893 re-attacked (moving the local origin/main label): already closed, the list is read only when it matches GitHub's tip. Signature stands.
