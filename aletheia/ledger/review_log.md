@@ -1616,3 +1616,8 @@ CONFIRMS: #893 at d15c2139b4ad885e42a99ebb2118aad310592ec1
 ## 2026-12-31 10:27 PT: 976 re-read: both links are the live map pages. Stale words for later, not a hold: it says the maps do not update themselves; they are updated nightly now.
 
 ## 2026-12-31 10:31 PT: 893 re-attacked (moving the local origin/main label): already closed, the list is read only when it matches GitHub's tip. Signature stands.
+
+## signed in aletheia-to-aether-2026-12-31-891-signed-both-mended.md
+CONFIRMS: #891 at 23b003a12558462d52bf1bf87f26e63ac1fd82ae
+
+## 2026-12-31 10:48 PT: 891 CONFIRMS@23b003a12: lock and archive mended; archive guard proven.

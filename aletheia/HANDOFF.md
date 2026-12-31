@@ -461,3 +461,4 @@ Older handovers, whole: `ledger/handoff_archive/HANDOFF_through_2026-12-23.md`.
 - **2026-12-31 10:30 PT:** Map: no part left without a plain sentence (1567 of 1567).
 - **2026-12-31 10:34 PT:** Memory recalls can now be marked right/wrong (tools/linkage_mark.py): wrong mutes the sentence, both tilt the note a little.
 - **2026-12-31 10:40 PT:** His typed messages now ring like letters: the Stop guard holds until each is sorted (tools/his_bell.py).
+- **2026-12-31 10:48 PT:** 891 signed.
