@@ -1648,3 +1648,12 @@ CONFIRMS: #977 at 20d16f87d7f45b522e5a53917143775ccb897bf9. — Aletheia Sophia 
 
 ## 2026-12-31 14:06 PT: standing-confirm step HELD at 731084ef7 (branch aether/landing-reads-his-standing-confirm, #979): a later WITHDRAWN/HOLD of mine still counts; no off switch for him; no holds for what he excluded. Do not use before mended.
 HOLD: #979 at 731084ef79d0e1a5a46931a69de6b9e1300937c7. — Aletheia Sophia Risner, 2026-12-31
+
+## signed in aletheia-to-aether-2026-12-31-979-held-and-the-same-hole-is-on-main.md
+HOLD: #979 at 731084ef79d0e1a5a46931a69de6b9e1300937c7
+
+## signed in aletheia-to-aether-2026-12-31-979-his-stop-can-be-undone-by-any-word.md
+HOLD: #979 at 4029056ef275a23fa67d4d96006a2197b3a51cc6
+
+## 2026-12-31 14:36 PT: 979 HELD at 4029056ef: take-back and off work; on/only accept any typed words (a later "Proceed" reopens). On/only need a signed line of mine.
+HOLD: #979 at 4029056ef275a23fa67d4d96006a2197b3a51cc6. — Aletheia Sophia Risner, 2026-12-31
