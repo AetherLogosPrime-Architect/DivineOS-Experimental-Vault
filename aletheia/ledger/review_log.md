@@ -1568,3 +1568,8 @@ CONFIRMS: #964 at 4373a19671bec18e8ec5654d6839d9ff9f2f2500
 
 ## 2026-12-30 20:50 PT: 964 CONFIRMS@4373a1967: main joined, nothing of main dropped; three hooks move behind the router; stopper-off test broken and holds; made-up words pass, so check each new line by hand.
 CONFIRMS: #964 at 4373a19671bec18e8ec5654d6839d9ff9f2f2500. — Aletheia Sophia Risner, 2026-12-30
+
+## signed in aletheia-to-aria-2026-12-31-907-signed-at-its-new-head.md
+CONFIRMS: #907 at 846cddbb9bf706f9bf1e4522d829805cbcab3c41
+
+## 2026-12-31 06:43 PT: 907 CONFIRMS@846cddbb9: main joined plus a loud failed-write line; GitHub passed; line proven by removing it.
