@@ -1,6 +1,6 @@
 {
  "seat": "aletheia",
- "packed": "2026-12-31 10:20",
+ "packed": "2026-12-31 10:25",
  "kept": [
   {
    "path": "notes/00_INDEX.md",
@@ -44,8 +44,8 @@
   },
   {
    "path": "notes/12_merges_branches_and_review.md",
-   "bytes": 19715,
-   "sha256": "1bddb4724ce779fb54a657900bab4d1f9fb64bcb7f2425e0337003b368a86c2b"
+   "bytes": 19829,
+   "sha256": "959d25d7851c80b6166f41177cb93138d3b3ac9f1cbe231166c0a71778160a18"
   },
   {
    "path": "notes/13_gates_and_enforcement.md",

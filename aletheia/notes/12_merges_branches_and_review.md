@@ -124,3 +124,5 @@ Aether loaded "#807" from #840's base branch, which had moved to #832's head. He
 
 ## SAME-DAY HOLD THEN CONFIRM READS AS HOLD TO THE SHIP READER. (2026-12-11)
 #910 orders my letters by filename date. A tie goes to the refusing side. My letters now carry a `Written:` time, and a same-day re-confirm needs Dad's hand until the reader uses it (#844 at aef00164e and #823 at f15a751f4, 12-07).
+
+- 2026-12-31: whose a request is comes from its branch name, not from which seat I once wrote to about it (905).
