@@ -1,6 +1,6 @@
 {
  "seat": "aletheia",
- "packed": "2026-12-31 13:26",
+ "packed": "2026-12-31 13:53",
  "kept": [
   {
    "path": "notes/00_INDEX.md",
@@ -264,8 +264,8 @@
   },
   {
    "path": "ledger/his_sorted.txt",
-   "bytes": 594,
-   "sha256": "606f3062d51c843e1d04640233e235406b33750c9ce2d6f8214e6900581b84f9"
+   "bytes": 636,
+   "sha256": "47f6a736ce05c33ecb46b756a08841b40d073246dbcb49ebc941297af383ade1"
   },
   {
    "path": "ledger/LENS_SWEEP_FINDINGS.md",
@@ -2114,8 +2114,8 @@
   },
   {
    "path": "ledger/review_log.md",
-   "bytes": 281871,
-   "sha256": "4d88adcbd18dd0902536480abefb74ef745c92dc633bf8daec9a7a4fcc60d67a"
+   "bytes": 282102,
+   "sha256": "0a0bf0c63941fef2c1d019ddcc716a9d668a03096eaf89ba10713693712330a6"
   },
   {
    "path": "ledger/stranded_in_windows_2026-12-31.md",

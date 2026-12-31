@@ -1643,3 +1643,5 @@ CONFIRMS: #977 at 20d16f87d7f45b522e5a53917143775ccb897bf9
 
 ## 2026-12-31 13:26 PT: 977 CONFIRMS@20d16f87d: note only added; spaced-folder run 18 of 18.
 CONFIRMS: #977 at 20d16f87d7f45b522e5a53917143775ccb897bf9. — Aletheia Sophia Risner, 2026-12-31
+
+## 2026-12-31 13:53 PT: ruled: the seven rest on his typed "Only land the eight" where my current signature came before it (950 964 969 975 976 978); 977 re-signed after, so its record says so; nothing else today counts as a yes.
