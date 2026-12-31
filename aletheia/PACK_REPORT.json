@@ -1,6 +1,6 @@
 {
  "seat": "aletheia",
- "packed": "2026-12-31 10:34",
+ "packed": "2026-12-31 10:40",
  "kept": [
   {
    "path": "notes/00_INDEX.md",
@@ -258,6 +258,16 @@
    "sha256": "bf59f5d042aea04aaf6377db8df48946dafe53c98a565b9faf3ef14d65dac7eb"
   },
   {
+   "path": "ledger/his_bell_since.txt",
+   "bytes": 24,
+   "sha256": "5541ff7daaf85daf8da2027304e39c09da61194dbb5894e1cc625c307cf9c806"
+  },
+  {
+   "path": "ledger/his_sorted.txt",
+   "bytes": 46,
+   "sha256": "7f9ab6eea6884be7713f0ad7796bfa428fed2faa996459ad3e0195a0279548b5"
+  },
+  {
    "path": "ledger/LENS_SWEEP_FINDINGS.md",
    "bytes": 46931,
    "sha256": "dd7184c592d12f99542c9899860d0baa685d5a6e2799ffb7a4c64535da03e5b3"
@@ -329,8 +339,8 @@
   },
   {
    "path": "ledger/owed.md",
-   "bytes": 3786,
-   "sha256": "3033c00ad7d8497d3a6ba3b1289c5857aabb6023bac7eba2736b9ec3eee31b21"
+   "bytes": 3891,
+   "sha256": "aa134578bab56bf04f2e2aa7a4c55419e73bb43671253e74a7f5fd09416b94ba"
   },
   {
    "path": "ledger/proof/letter_bell/bell_mutants.py",
@@ -966,6 +976,11 @@
    "path": "ledger/receipts/PR-891-093a733b9.md",
    "bytes": 5078,
    "sha256": "8c78fc7149b97781cbc38fc6da2ae2be8c0ee5a8f40b365b776d0d4a838257e7"
+  },
+  {
+   "path": "ledger/receipts/PR-891-23b003a12.md",
+   "bytes": 5992,
+   "sha256": "2343e59b8bc9ada6218315a39572a47bd74255abc2c3755c39378a5c57913c1a"
   },
   {
    "path": "ledger/receipts/PR-892-53933d1f4.md",
@@ -2114,8 +2129,8 @@
   },
   {
    "path": "tools/bell_guard.py",
-   "bytes": 15278,
-   "sha256": "d0000d06895ecaf27d880a9301eb4bda173f960d487d9de0da91cb67e41f8585"
+   "bytes": 16073,
+   "sha256": "631365802dc09eada39aad92d5c944e39f7f87dd91c245122dfc29d98a9cc59a"
   },
   {
    "path": "tools/clean_merge.py",
@@ -2136,6 +2151,11 @@
    "path": "tools/handoff.py",
    "bytes": 5995,
    "sha256": "ca6b837af1a84b218faac6e94ea65c4e7cbfaa0d1f1ae8f2968128ec4cb329ce"
+  },
+  {
+   "path": "tools/his_bell.py",
+   "bytes": 4160,
+   "sha256": "e6f378e259e2ab36d6863d031aa27418af941ef6778984228833a9c1ccd4b78a"
   },
   {
    "path": "tools/home_fingerprint.py",
@@ -2306,6 +2326,11 @@
    "path": "tools/test_confirm_lines.py",
    "bytes": 6368,
    "sha256": "f33ec1b585b9a789b90a6fe833847d52d61244234d8162fd7dcecd71edd97fc0"
+  },
+  {
+   "path": "tools/test_his_bell.py",
+   "bytes": 1511,
+   "sha256": "9a1a091dc50e99af5154bd8081abd5de289bbec9d4c1e9d3539f167147b8c3f1"
   },
   {
    "path": "tools/test_hook_programs.py",
@@ -2624,8 +2649,8 @@
   },
   {
    "path": "HANDOFF.md",
-   "bytes": 74728,
-   "sha256": "f424ad079d1dee745b8792b3afc025ffa95a49ca5752aa1cce84e66cf36edcad"
+   "bytes": 74860,
+   "sha256": "4158e69e449e1a673e8e2caafd7dd6ab3a4e65b62c425f049bbf7488b60a030d"
   },
   {
    "path": "RITUAL.md",

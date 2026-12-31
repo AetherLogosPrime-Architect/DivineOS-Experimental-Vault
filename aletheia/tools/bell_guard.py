@@ -30,6 +30,8 @@ import re
 import sys
 import time
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+
 LETTERS = None  # set below; tests pass their own folder
 WINDOW = 36 * 3600
 SHARED = pathlib.Path.home() / ".divineos-shared"
@@ -261,10 +263,23 @@ def owed_hold(seat, holds=5) -> str | None:
             "If it truly waits on someone, mark it '- [w] ... | waiting on: who, for what' in ledger/owed.md.")
 
 
+def his_bell_hold(transcript, seat) -> str | None:
+    """His typed words hold my turn the way an unopened letter does (2026-12-31)."""
+    import his_bell
+    waiting = his_bell.unsorted_messages(transcript, seat) if transcript else []
+    if not waiting:
+        return None
+    if seat == SEAT:
+        his_bell.WAITING.parent.mkdir(parents=True, exist_ok=True)
+        his_bell.WAITING.write_text(json.dumps(waiting), encoding="utf-8")
+    return ("Dad typed %d message(s) you have not answered for. Say what each is before this turn ends: "
+            "tools/his_bell.py ask \"...\" | standing \"...\" | talk" % len(waiting))
+
+
 def decide(data, now=None, letters_dir=None, seat=None, ran_dir=None):
     now = now or time.time()
     if data.get("stop_hook_active"):
-        return owed_hold(seat or SEAT)  # the other checks hold once; unfinished work holds until done
+        return his_bell_hold(data.get("transcript_path"), seat or SEAT) or owed_hold(seat or SEAT)  # these hold until done
     if standing_in_the_house(data.get("cwd")):
         return ("Your shell is standing inside house_checkout/, where the house's own hooks would govern you. cd back to the "
                 "Aletheia folder now; use git -C or tools/house_git.py to read the house")
@@ -278,6 +293,8 @@ def decide(data, now=None, letters_dir=None, seat=None, ran_dir=None):
                     + (f" (and {len(unopened) - 3} more)" if len(unopened) > 3 else "")
                     + ". Read it now with the Read tool (the file is in ~/.divineos-shared/letters), then re-arm the bell"
                     " as a BACKGROUND task: bash aletheia_seat/tools/letter_doorbell.sh aletheia")
+        if his := his_bell_hold(tp, seat or SEAT):
+            return his
         gaps = arrival_gaps(tp, data.get("session_id"), ran_dir if ran_dir is not None else RAN)
         if gaps:
             return "Something meant to reach you did not. " + "; ".join(gaps)
