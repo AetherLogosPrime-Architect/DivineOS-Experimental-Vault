@@ -1607,3 +1607,8 @@ CONFIRMS: #832 at b37676dc64a30a4d63613551c7c48aca4c23294e
 CONFIRMS: #874 at 31f887a444d5b02100f3acc63965dc4b38af94c8
 
 ## 2026-12-31 10:06 PT: 832 CONFIRMS@b37676dc6 (full stop no longer joins). 874 CONFIRMS@31f887a44 (one shelf list).
+
+## signed in aletheia-to-aether-2026-12-31-893-signed-both-ways-closed.md
+CONFIRMS: #893 at d15c2139b4ad885e42a99ebb2118aad310592ec1
+
+## 2026-12-31 10:18 PT: 893 CONFIRMS@d15c2139b: replace and curly-quote ways closed; guard proven by removing it.
