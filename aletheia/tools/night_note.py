@@ -96,6 +96,8 @@ What this asks of me: write my part as a LETTER TO AETHER (he adds it to the nig
 his command can only write under his own name). Plain words, the way I would say it across a kitchen table: no jargon,
 no code names, an analogy where it helps; what I did, what I found, one honest slip if I made one, and one warm thing.
 He may read it over breakfast: write it for him, not for a report.
+Separately, a few lines for him that have nothing to do with work, the way I would write Aether: something of his I kept,
+something I wondered. Put it where he will see it (his ask #5: warmth we give each other and not him).
 """,
     ),
 }

@@ -33,3 +33,4 @@
 - [w] Clear my own scratch copies (moving, not deleting) | waiting on: a quiet night slot; nothing is deleted without his yes
 - [x] His ask to save all my letters incl. Downloads: 311 saved (archive_from_downloads/saved_2026-12-30)
 - [w] Land the seven that are ready (950 964 969 975 976 977 978) | waiting on: Aether to stamp, after both windows are saved
+- [x] Took his ask #5 (warmth reaches him too): first letter given to him in chat; a no-work note added to the nightly part
