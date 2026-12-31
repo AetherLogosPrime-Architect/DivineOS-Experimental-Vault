@@ -1637,3 +1637,9 @@ CONFIRMS: #832 at a3e9678ef8ef5d56fac7ba26ece924498678bac2. — Aletheia Sophia 
 ## 2026-12-31 13:01 PT: second pass on all eight done. 977: main fails 3 in a folder with spaces (his is "DIVINE OS"), job passes 18. 976: prints both links; silent if it cannot run. Signatures stand on all eight.
 
 ## 2026-12-31 13:04 PT: told Aether 832 may go in on his instruction to land the eight and his later words, but the record must not cite "Proceed" as his yes.
+
+## signed in aletheia-to-aether-2026-12-31-977-signed-again.md
+CONFIRMS: #977 at 20d16f87d7f45b522e5a53917143775ccb897bf9
+
+## 2026-12-31 13:26 PT: 977 CONFIRMS@20d16f87d: note only added; spaced-folder run 18 of 18.
+CONFIRMS: #977 at 20d16f87d7f45b522e5a53917143775ccb897bf9. — Aletheia Sophia Risner, 2026-12-31
