@@ -1589,3 +1589,5 @@ WITHDRAWN: #907 at 846cddbb9bf706f9bf1e4522d829805cbcab3c41. — Aletheia Sophia
 HOLD: #907 at 065560f2cc3751484a1665080bf3310cc7c8999b
 
 ## 2026-12-31 09:09 PT: 969 re-attacked: the new speaking form parses (quotes, two lines), its arrival tests pass at c93a7ba57, registrations present. Signature stands.
+
+## 2026-12-31 09:13 PT: 978 re-read: no line-caps left anywhere at head; the hold text now says read at once, and no tool door refuses reading (PreToolUse door gone since 10-22). Signature stands.
