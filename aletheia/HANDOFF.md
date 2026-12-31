@@ -427,3 +427,4 @@ Older handovers, whole: `ledger/handoff_archive/HANDOFF_through_2026-12-23.md`.
 - **2026-12-30 17:01 PT:** 867 and 868 signed (calm-version door; 868 stacked, GitHub runs after retarget). Pending: his yes on walk-counts-for-filing (969 etc.); Aether stamps; 853 main merge (Aria).
 - **2026-12-30 18:23 PT:** His yes: a change's own walk counts for filing its audit record. Write on a copy; ask him before passing to Aria.
 - **2026-12-30 18:27 PT:** Walk door: audit submit already freed when alone on the line (tested _is_artifact_filing); told Aria; no change made.
+- **2026-12-30 19:45 PT:** Consolidation: 958 passes; Aria needs flip + carry 967 968; Aether carry 964-968 by hand (16 clashes). Asked him about Aether's standing-yes-at-landing.

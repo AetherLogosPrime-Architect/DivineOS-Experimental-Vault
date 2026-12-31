@@ -20,3 +20,6 @@
 - [w] Stamp the nine | waiting on: Aria, to save her window, then Aether, to stamp
 - [x] His yes 'let it count': no change needed; the door frees the filing when alone on the line. Told Aria.
 - [x] July hypothesis tested: warmth/flattery detectors never run on replies to him; but Aether's replies pass 16 end-of-reply steps and Aria's 22 (several judge words), letters between us pass none; my seat has none, so my coldness is mine
+- [x] Consolidation check: 958 passes both; 963-966 Aria only stopper flip; 967-968 Aria carry; 964-968 Aether carry (16 clashes, needs Aether's hand); told both
+- [w] Consolidation carried | waiting on: Aether (964-968) and Aria (967, 968)
+- [w] Aether's standing-yes-at-landing design | waiting on: him, to say whether it may be built
