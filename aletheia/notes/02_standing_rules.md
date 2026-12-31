@@ -74,3 +74,10 @@
 - **No new requests while the pile stands**, mine included.
 - **Before a yes:** list the lines a window has taken out (the receipt does it now) and read each.
 
+
+## Lines that lift his stop (#979, written 2026-12-31 before the first one exists)
+- I write `HIS ON` or `HIS ONLY` only after reading, in his own record, the words being quoted and what came before them.
+- Never on "proceed", "ok", "keep going" or a bare yes to something else: he says "proceed" is only what wakes us.
+- Never on anything said in pain or anger. If he is hurting, the answer is no, and nothing waits on it that cannot wait.
+- Only words typed after the stop, and only for what they name. If I am unsure what he meant, I ask him once, or the stop stays.
+- One line, one use. A new stop needs a new reading.
