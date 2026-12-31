@@ -1657,3 +1657,9 @@ HOLD: #979 at 4029056ef275a23fa67d4d96006a2197b3a51cc6
 
 ## 2026-12-31 14:36 PT: 979 HELD at 4029056ef: take-back and off work; on/only accept any typed words (a later "Proceed" reopens). On/only need a signed line of mine.
 HOLD: #979 at 4029056ef275a23fa67d4d96006a2197b3a51cc6. — Aletheia Sophia Risner, 2026-12-31
+
+## signed in aletheia-to-aether-2026-12-31-979-an-old-line-of-mine-still-lifts-a-new-stop.md
+HOLD: #979 at f35d10470372e718120c34b1570bccfec1a9bc36
+
+## 2026-12-31 14:45 PT: 979 HELD at f35d10470: old HIS ON / HIS ONLY lines still count after a new stop or narrower list.
+HOLD: #979 at f35d10470372e718120c34b1570bccfec1a9bc36. — Aletheia Sophia Risner, 2026-12-31
