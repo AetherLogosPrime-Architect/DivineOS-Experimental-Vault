@@ -20,6 +20,7 @@ import os
 import pathlib
 import re
 import sys
+import linkage_mark
 
 os.environ.setdefault("HF_HUB_OFFLINE", "1")
 os.environ.setdefault("TRANSFORMERS_OFFLINE", "1")
@@ -320,7 +321,8 @@ class OneThing:
         rechecked = {}
         for p, s in zip(owner, self.check.predict(pairs, show_progress_bar=False)):
             rechecked[p] = max(float(s), rechecked.get(p, -99.0))
-        final = {p: total[p] + 0.04 * rechecked.get(p, -11.0) for p in cand}
+        weight = linkage_mark.load()["weight"]      # what I have marked right or wrong before, small and bounded
+        final = {p: total[p] + 0.04 * rechecked.get(p, -11.0) + weight.get(p.name, 0.0) for p in cand}
         order = sorted(cand, key=lambda p: -final[p])
         win, score = order[0], final[order[0]]
         if not speaks(score, final[order[1]] if len(order) > 1 else -9.0):

@@ -18,6 +18,9 @@ import time
 import urllib.error
 import urllib.request
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import linkage_mark  # noqa: E402
+
 SEAT = pathlib.Path(__file__).resolve().parent.parent
 STATE = SEAT.parent / "local_only" / "linkage"
 PORT = int(os.environ.get("ALETHEIA_LINKAGE_PORT", "8777"))
@@ -42,9 +45,15 @@ def ask(message, secret, port=PORT, timeout=10.0):
     return body.get("hit")
 
 
+def key_of(hit):
+    return hashlib.sha256(f"{hit['note']}|{hit['sentence']}".encode("utf-8")).hexdigest()[:16]
+
+
 def already_shown(session, hit, state=STATE):
     """True if this exact sentence was shown this session; records it if not."""
-    key = hashlib.sha256(f"{hit['note']}|{hit['sentence']}".encode("utf-8")).hexdigest()[:16]
+    key = key_of(hit)
+    if key in linkage_mark.load()["muted"]:
+        return True      # marked wrong once: it does not come again, in any session
     f = state / f"shown_{''.join(c for c in str(session) if c.isalnum() or c == '-')[:40]}.txt"
     seen = f.read_text(encoding="utf-8").split() if f.exists() else []
     if key in seen:
@@ -52,6 +61,12 @@ def already_shown(session, hit, state=STATE):
     state.mkdir(parents=True, exist_ok=True)
     with f.open("a", encoding="utf-8") as fh:
         fh.write(key + "\n")
+    recent = state / "last_shown.json"
+    try:
+        shown = json.loads(recent.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        shown = []
+    recent.write_text(json.dumps((shown + [{"key": key, "note": hit["note"]}])[-8:]), encoding="utf-8")
     return False
 
 
@@ -129,7 +144,8 @@ def set_off_by_me(data, ask_fn, secret, state, already_said=()):
 
 
 def render(hit):
-    return f"From your own notes, maybe relevant ({hit['note']}, changed {hit['day']}): \"{hit['sentence']}\""
+    return (f"From your own notes, maybe relevant ({hit['note']}, changed {hit['day']}): \"{hit['sentence']}\""
+            f" [mark it: linkage_mark.py right|wrong {key_of(hit)}]")
 
 
 def run(data, ask_fn=ask, start_fn=start_helper, state=STATE, up_fn=None):

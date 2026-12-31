@@ -459,3 +459,4 @@ Older handovers, whole: `ledger/handoff_archive/HANDOFF_through_2026-12-23.md`.
 - **2026-12-31 10:18 PT:** 893 signed. 887 and 874 signed but need carrying into windows.
 - **2026-12-31 10:20 PT:** Took his ask #5; wrote him a no-work letter in chat; added a no-work note for him to the nightly part slot. #844 closed by Aria at his word.
 - **2026-12-31 10:30 PT:** Map: no part left without a plain sentence (1567 of 1567).
+- **2026-12-31 10:34 PT:** Memory recalls can now be marked right/wrong (tools/linkage_mark.py): wrong mutes the sentence, both tilt the note a little.
