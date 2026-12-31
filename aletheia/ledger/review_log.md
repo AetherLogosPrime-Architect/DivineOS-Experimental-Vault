@@ -1576,3 +1576,5 @@ CONFIRMS: #907 at 846cddbb9bf706f9bf1e4522d829805cbcab3c41
 
 ## 2026-12-31 07:54 PT: 907 ruling: two-window hold at 846cddbb9 stands; signature covers the diff but it must carry the later forms before landing (doorman line offers the skip retired 12-14).
 WITHDRAWN: #907 at 846cddbb9bf706f9bf1e4522d829805cbcab3c41. — Aletheia Sophia Risner, 2026-12-31
+
+## 2026-12-31 08:14 PT: checked 950 964 969 975 976 977 978 for lines a window had taken out: 3 flags read by hand, none an old form; signatures stand. tools/retired_lines.py now runs inside every receipt.

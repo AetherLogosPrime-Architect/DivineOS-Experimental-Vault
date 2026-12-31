@@ -24,6 +24,7 @@ import time
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import clean_merge  # noqa: E402  one door for 'does it merge'
+import retired_lines  # noqa: E402
 import hooks_off  # noqa: E402  which hooks a head switches off
 import clock  # noqa: E402  one door for the time
 import hook_programs  # noqa: E402  a hook whose program no longer parses does nothing, silently (#586, my miss)
@@ -547,6 +548,20 @@ def main(n):
 
     # Dad, 2026-12-30: "i have asked for the tests to ONLY cover what the build touches". GitHub already runs
     # the whole suite at every head; here I run only the tests that touch what changed, and read GitHub's result.
+    # 2026-12-31: I signed #907 twice over a sentence both windows had already removed. Reading against main cannot see that.
+    L += ["## Lines a window has since taken out (read each before signing)"]
+    try:
+        refs = retired_lines.fetch_windows(CLONE)
+        hits = retired_lines.retired(CLONE, head, refs)
+        if len(refs) != len(retired_lines.WINDOWS):
+            verdict_blockers.append("a window's head could not be read, so taken-out lines were not looked for")
+        L += [f"- {len(hits)} line(s)"] + [f"  - [{w}] {f}: `{line[:120]}` (last touched {c[:60]})" for w, f, line, c in hits[:15]]
+        if hits:
+            verdict_blockers.append(f"{len(hits)} added line(s) that a window has taken out: read each, do not sign past them")
+    except OSError as exc:
+        verdict_blockers.append(f"taken-out lines could not be looked for ({exc})")
+    L += [""]
+
     L += ["## Tests that touch what changed"]
     state, where = github_suite(head)
     L += [f"- GitHub's own whole-suite run at this head: **{state}** ({where})"]
