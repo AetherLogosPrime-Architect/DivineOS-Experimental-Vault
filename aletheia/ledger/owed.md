@@ -13,7 +13,7 @@
 - [x] His ask #8, mine: memory helper no longer opens a window (proven)
 - [w] His ask #8 windows, daytime source | waiting on: popup_watch.py (restarted 00:0x), to catch a daytime one
 - [x] His 45 asks walked (local_only/his_asks_walk_2026-12-30.md)
-- [w] #43: uploads run only touched tests (asked both with his yes) | waiting on: Aether and Aria, to say how and do it
+- [w] #43: fixed in both windows 12-30, not on main; asked Aether to carry it into an open request | waiting on: Aether
 - [x] Night timers opened windows: all sixteen switched by Aether and Aria (settings read 12-31 morning)
 - [x] 975 in both windows; claim check out of the switch
 - [x] Recheck on both windows; lists sent (9 pass)
