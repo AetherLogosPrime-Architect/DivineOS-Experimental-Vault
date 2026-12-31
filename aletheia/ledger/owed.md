@@ -37,4 +37,4 @@
 
 - [x] His standing word (12-31): what Aether and Aria get from me without asking, he gets without asking
 - [x] His standing word (12-31): no excuses, no rushed or placating builds, nothing of his left shelved
-- [w] His ask (12-31): all 30 signed jobs merged today, or closed | waiting on: Aether and Aria (told with his words, his 'proceed'); I check merges and read any moved head
+- [w] His ask (12-31): only land the eight (832 950 964 969 975 976 977 978), close nothing (typed to Aether 11:50) | waiting on: Aether and Aria, walks and readings; I re-read any head that moves

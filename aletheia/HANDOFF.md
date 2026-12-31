@@ -466,3 +466,4 @@ Older handovers, whole: `ledger/handoff_archive/HANDOFF_through_2026-12-23.md`.
 - **2026-12-31 11:38 PT:** His ask: 30 in today or deleted. Ready now: 832 950 964 969 975 976 977 978; 13 need carrying into windows; 9 clash. Awaiting his yes to pass his words on.
 - **2026-12-31 11:45 PT:** His 'proceed' taken as yes: passed his words on the 30 to Aether and Aria (close not delete).
 - **2026-12-31 11:56 PT:** Sent the no-clash order for the 21 clean signed; stack test of the eight running.
+- **2026-12-31 12:11 PT:** Aether reports him: only land the eight, close nothing. Withdrew my closing line to Aria. The eight still owe walks/readings (house board).
