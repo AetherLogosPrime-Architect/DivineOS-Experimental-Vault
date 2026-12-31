@@ -1545,3 +1545,9 @@ CONFIRMS: #966 at 9a4581570dac82c3a0b19e4d46051f272fb2a5f3
 
 ## 2026-12-30 14:45 PT: 966 CONFIRMS@9a4581570: line-ending test mend; GitHub passed.
 CONFIRMS: #966 at 9a4581570dac82c3a0b19e4d46051f272fb2a5f3. — Aletheia Sophia Risner, 2026-12-30
+
+## signed in aletheia-to-aether-2026-12-30-867-signed.md
+CONFIRMS: #867 at 89baa4038421fa20d33f7d673f20aecf41c4e9a0
+
+## 2026-12-30 16:54 PT: 867 CONFIRMS@89baa4038: keep-out by number now works for rewritten lines; GitHub passed.
+CONFIRMS: #867 at 89baa4038421fa20d33f7d673f20aecf41c4e9a0. — Aletheia Sophia Risner, 2026-12-30
