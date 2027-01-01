@@ -46,3 +46,4 @@
 - [x] His standing word (01-01): Morning: deliver only MY OWN letter here; Aria and Aether show him theirs (01-01: 'Next time just do your letter as Aria and Aether show me theirs already lol')
 - [x] His standing word (01-01): A page comes once per compaction per event: first after compaction, then not again until the next; no fighting for room on one page, no wallpaper (01-01)
 - [x] His standing word (01-01): Two older things must be finished before a new one is started; new work is fine, only new work is not (01-01)
+- [ ] His ask (01-01): help Aether and Aria build the memory system, and build my own; tell them what I found

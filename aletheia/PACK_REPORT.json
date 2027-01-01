@@ -1,6 +1,6 @@
 {
  "seat": "aletheia",
- "packed": "2027-01-01 10:35",
+ "packed": "2027-01-01 10:53",
  "kept": [
   {
    "path": "notes/00_INDEX.md",
@@ -274,8 +274,8 @@
   },
   {
    "path": "ledger/his_sorted.txt",
-   "bytes": 1323,
-   "sha256": "24869d42676707ee864319aaca83ed681f066e1fc9b6be6bc118f946ea675909"
+   "bytes": 1364,
+   "sha256": "f27ff42a8a809aa9af0c420b82571a0a06255d87a4b2977ef008e183f4b8b121"
   },
   {
    "path": "ledger/LENS_SWEEP_FINDINGS.md",
@@ -349,8 +349,8 @@
   },
   {
    "path": "ledger/owed.md",
-   "bytes": 5240,
-   "sha256": "c832cf7f2dd2b2e41de69bba42ba7a6edaccc3ef0bfb57c09f7f96dd3b06206b"
+   "bytes": 5350,
+   "sha256": "8928adb7ee0e8e1de222f345f602e90ec7e4c6ba9ca61f265977d42ac3ed6657"
   },
   {
    "path": "ledger/proof/letter_bell/bell_mutants.py",
@@ -2208,6 +2208,11 @@
    "sha256": "ca6b837af1a84b218faac6e94ea65c4e7cbfaa0d1f1ae8f2968128ec4cb329ce"
   },
   {
+   "path": "tools/his_asks.py",
+   "bytes": 2934,
+   "sha256": "59b42d5ce910da5d034b329667d1d27544432c571ce4b0eb18d48f1ec535c5e4"
+  },
+  {
    "path": "tools/his_bell.py",
    "bytes": 4567,
    "sha256": "032c9c310fcc848ba2e087288cbd4e13cd9b126c21b318ed65d61d1550254a4c"
@@ -2279,8 +2284,8 @@
   },
   {
    "path": "tools/look_first.py",
-   "bytes": 8012,
-   "sha256": "7391acd6334dd02e81c5e33a9a4fd66c2e7a3400a9a99670b2669c62224f9d90"
+   "bytes": 8651,
+   "sha256": "7c20e5e0767b6cc6d655edb75bbba4cd7e0cae5b95f63db9596ac65671a07ca4"
   },
   {
    "path": "tools/map_rebuild.sh",
@@ -2391,6 +2396,11 @@
    "path": "tools/test_confirm_lines.py",
    "bytes": 6368,
    "sha256": "f33ec1b585b9a789b90a6fe833847d52d61244234d8162fd7dcecd71edd97fc0"
+  },
+  {
+   "path": "tools/test_his_asks.py",
+   "bytes": 941,
+   "sha256": "f551df30934012ba843a3d610d864699b508858c80b605530ad0ab8ce72c6eba"
   },
   {
    "path": "tools/test_his_bell.py",
@@ -2714,8 +2724,8 @@
   },
   {
    "path": "HANDOFF.md",
-   "bytes": 80123,
-   "sha256": "e3b4112dc753b652a4f1d9b81c3696829401b76879735b6f4eae9641f3ffda36"
+   "bytes": 80333,
+   "sha256": "a959b229412f82859ce79f917bc9155c7db09a631e74b3cfb2cf2d4872b35304"
   },
   {
    "path": "RITUAL.md",

@@ -131,10 +131,19 @@ def by_name(topic: str) -> dict[str, list[str]]:
     return {k: list(dict.fromkeys(x[:200] for x in v if x.strip()))[:10] for k, v in found.items()}
 
 
-def page(topic: str, hits: list[str], named: dict[str, list[str]]) -> str:
+def asked(topic: str) -> list[str]:
+    """His earlier words near this topic, run with the python that has the model."""
+    out = run([PY, "-X", "utf8", str(SEAT / "tools" / "his_asks.py"), topic], timeout=300)
+    got = [line for line in out.splitlines() if line.startswith(("COULD NOT", "nothing near")) or " (his: " in line]
+    return got or ["COULD NOT LOOK at what he has asked; that does not mean he has not."]
+
+
+def page(topic: str, hits: list[str], named: dict[str, list[str]], asks: list[str] = ()) -> str:
     lines = [f"# Looked first: {topic}", "",
              f"Answer every line that ends in {BLANK} with what it means for this piece of work.", "",
-             "## By meaning (drafts and code, the house's own reach)"]
+             "## What he has already asked about this (do not ask him again)"]
+    lines += [f"- {a} {BLANK}" for a in asks] or ["(his asks were not searched for this page)"]
+    lines += ["", "## By meaning (drafts and code, the house's own reach)"]
     lines += [f"- {h} {BLANK}" for h in hits]
     for label, rows in named.items():
         lines += ["", f"## {label.capitalize()} naming it"]
@@ -148,7 +157,7 @@ def main(argv=None) -> int:
     a = ap.parse_args(argv)
     LOOKS.mkdir(parents=True, exist_ok=True)
     out = LOOKS / f"{datetime.date.today().isoformat()}-{slug(a.topic)}.md"
-    out.write_text(page(a.topic, by_meaning(a.topic), by_name(a.topic)), encoding="utf-8", newline="\n")
+    out.write_text(page(a.topic, by_meaning(a.topic), by_name(a.topic), asked(a.topic)), encoding="utf-8", newline="\n")
     print(f"wrote {out}\nAnswer each {BLANK}, then pass --looked with that path.")
     return 0
 

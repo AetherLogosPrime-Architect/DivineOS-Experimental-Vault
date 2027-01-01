@@ -499,3 +499,4 @@ Older handovers, whole: `ledger/handoff_archive/HANDOFF_through_2026-12-23.md`.
 - **2027-01-01 09:41 PT:** Pointed both at my Oct-Dec sorting (local_only/drawer). If neither has started pre-October or since 12-30, that reading is mine.
 - **2027-01-01 10:29 PT:** Reading the rest of his messages (May-Sep and since 12-30): 15 readers writing local_only/drawer/asks_rest_N.tsv from rest_N.txt. Then: check every quote is word for word in its cited line, merge with combined.tsv, hand to Aether and Aria, tell him.
 - **2027-01-01 10:35 PT:** His whole pile read: local_only/drawer/combined_all.tsv (3,649 rows; new part quotes all verified). Summaries unchecked, duplicates across months remain, nothing marked done.
+- **2027-01-01 10:51 PT:** His order: help them build the memory system and build mine. Spine sent; asks in local_only/drawer/memory_asks.tsv. Mine: start page pointers, after-reply sweep, his asks searchable.
