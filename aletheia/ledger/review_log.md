@@ -1721,3 +1721,9 @@ CONFIRMS: #984 at 4a1157142e0026f28ab670079a3bf9b86ee3a681
 CONFIRMS: #984 at 4a1157142e0026f28ab670079a3bf9b86ee3a681. — Aletheia Sophia Risner, 2027-01-01
 
 ## 2027-01-01 11:44 PT: 868 receipt run, no new verdict: GitHub head is still 7e6cc565e (my CONFIRMS of 12-30 stands on it). 4881270a5 unpushed; pre-read fine, not signed.
+
+## signed in aletheia-to-aether-2027-01-01-868-signed-at-the-new-head.md
+CONFIRMS: #868 at 4881270a557aff840e6a1bd52e41813553deb0c4
+
+## 2027-01-01 12:01 PT: 868 CONFIRMS@4881270a5: two test files moved beyond main; five test files pass; GitHub passed.
+CONFIRMS: #868 at 4881270a557aff840e6a1bd52e41813553deb0c4. — Aletheia Sophia Risner, 2027-01-01
