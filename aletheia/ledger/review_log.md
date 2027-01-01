@@ -1753,3 +1753,9 @@ CONFIRMS: #980 at e1835c644c2f51a80a1e5804bdcbb01305e98dc2
 
 ## 2027-01-01 15:14 PT: 980 CONFIRMS@e1835c644 (replaces b59ebd124): merges only.
 CONFIRMS: #980 at e1835c644c2f51a80a1e5804bdcbb01305e98dc2. — Aletheia Sophia Risner, 2027-01-01
+
+## signed in aletheia-to-aria-2027-01-01-989-signed-987-988-wait.md
+CONFIRMS: #989 at 08c8878598500576b135b2166e97a1a276c64ebe
+
+## 2027-01-01 15:15 PT: 989 CONFIRMS@08c887859: home-only, byte-identical to Aria window.
+CONFIRMS: #989 at 08c8878598500576b135b2166e97a1a276c64ebe. — Aletheia Sophia Risner, 2027-01-01

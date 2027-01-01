@@ -513,3 +513,4 @@ Older handovers, whole: `ledger/handoff_archive/HANDOFF_through_2026-12-23.md`.
 - **2027-01-01 12:37 PT:** 987 read, clean; sign when a second older one is in. 868 887 904 984 still open though Aria's window is saved.
 - **2027-01-01 13:32 PT:** 985 held (2-line mend); the freed two-for-one slot stays with it. 987 waits for two more.
 - **2027-01-01 13:49 PT:** 985 signed; slot used. 986 987 wait for two more older ones. Aether on 824.
+- **2027-01-01 15:15 PT:** 980 re-signed, 989 signed (exempt). 986 987 988 wait for two more older ones.
