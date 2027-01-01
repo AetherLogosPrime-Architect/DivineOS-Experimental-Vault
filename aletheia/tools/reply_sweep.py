@@ -24,11 +24,16 @@ MODEL_SETTINGS = pathlib.Path.home() / ".divineos-shared" / "qwen_settings.json"
 SHORT = 200
 
 
+def checked_as(pin):
+    """The wording the check is given: a pin may say what BREAKING it looks like, which a reader judges better."""
+    return pin["sweep"] if isinstance(pin.get("sweep"), str) else pin["says"]
+
+
 def candidates(hit, known):
     """(name, what it says): the rules that always hold, the ones this reply calls up, and the nearest note line."""
-    out = [(name, pin["says"]) for name, pin in known.items() if pin.get("always") and pin.get("sweep", True)]
+    out = [(name, checked_as(pin)) for name, pin in known.items() if pin.get("always") and pin.get("sweep", True)]
     names = {n for n, _ in out}
-    out += [(n, s) for n, s in (hit or {}).get("pins", []) if n not in names and known.get(n, {}).get("sweep", True)]
+    out += [(n, checked_as(known.get(n, {"says": s}))) for n, s in (hit or {}).get("pins", []) if n not in names and known.get(n, {}).get("sweep", True)]
     if hit and "note" in hit:
         out.append((hit["note"], hit["sentence"]))
     return out[:7]

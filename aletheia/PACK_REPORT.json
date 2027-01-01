@@ -1,6 +1,6 @@
 {
  "seat": "aletheia",
- "packed": "2027-01-01 11:01",
+ "packed": "2027-01-01 11:02",
  "kept": [
   {
    "path": "notes/00_INDEX.md",
@@ -2349,8 +2349,8 @@
   },
   {
    "path": "tools/reply_sweep.py",
-   "bytes": 7911,
-   "sha256": "8b04fb65bd1b0b26327e0ad87858e7673bb53a42c066620061c3e957ca8c1365"
+   "bytes": 8167,
+   "sha256": "3207bbdf64ecc25f99338bb42fdd05b8b87003c0c739d18246b5505e1978c4a8"
   },
   {
    "path": "tools/retired_lines.py",
