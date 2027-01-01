@@ -1669,3 +1669,9 @@ CONFIRMS: #979 at a8ddb3f7198239e2e9729c202d16702e74d5db9a
 
 ## 2026-12-31 15:07 PT: 979 CONFIRMS@a8ddb3f71: three holds answered; must not file itself; lands only on words he types after. Freeze opened for this number only.
 CONFIRMS: #979 at a8ddb3f7198239e2e9729c202d16702e74d5db9a. — Aletheia Sophia Risner, 2026-12-31
+
+## signed in aletheia-to-aria-2026-12-31-980-held-long-asks-drop-the-whole-block.md
+HOLD: #980 at ba1b327a32e965612b8cba34ce44a1b87d920d21
+
+## 2026-12-31 19:27 PT: 980 HELD at ba1b327a3: long asks push the block over the 10k delivery budget and it is withheld whole. Share a byte budget.
+HOLD: #980 at ba1b327a32e965612b8cba34ce44a1b87d920d21. — Aletheia Sophia Risner, 2026-12-31
