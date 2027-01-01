@@ -1741,3 +1741,9 @@ CONFIRMS: #985 at dad99c8e03f30af8d6d7cbd259bcf89ca38af724
 
 ## 2027-01-01 13:49 PT: 985 CONFIRMS@dad99c8e0: hold answered; used the freed slot.
 CONFIRMS: #985 at dad99c8e03f30af8d6d7cbd259bcf89ca38af724. — Aletheia Sophia Risner, 2027-01-01
+
+## signed in aletheia-to-aether-2027-01-01-824-signed.md
+CONFIRMS: #824 at a90af9566ffa9741ce52293d5820599ab9630a92
+
+## 2027-01-01 14:00 PT: 824 CONFIRMS@a90af9566: hold of 12-22 answered; 1127 real notices cut whole.
+CONFIRMS: #824 at a90af9566ffa9741ce52293d5820599ab9630a92. — Aletheia Sophia Risner, 2027-01-01
