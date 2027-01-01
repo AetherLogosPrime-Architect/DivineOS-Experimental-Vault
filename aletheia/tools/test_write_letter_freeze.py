@@ -54,3 +54,16 @@ def test_not_being_able_to_count_is_not_a_yes(tmp_path, monkeypatch):
 def test_no_rule_file_means_no_rule(tmp_path, monkeypatch):
     seat, answers = seat_with(tmp_path, monkeypatch, 0, rule=False)
     sign(seat, answers, 5000)
+
+
+def test_one_he_exempted_goes_through_and_uses_up_nothing(tmp_path, monkeypatch):
+    seat, answers = seat_with(tmp_path, monkeypatch, 0)
+    rule = seat / "ledger" / "two_for_one.json"
+    d = json.loads(rule.read_text(encoding="utf-8"))
+    d["exempt"] = {"984": "his words"}
+    rule.write_text(json.dumps(d), encoding="utf-8")
+    sign(seat, answers, 984)
+    w.count_started([984], seat)
+    assert json.loads(rule.read_text(encoding="utf-8"))["started"] == []
+    with pytest.raises(w.LetterRefused, match="Two older things"):
+        sign(seat, answers, 985)

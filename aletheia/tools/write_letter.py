@@ -155,7 +155,7 @@ def new_work_refusal(number, seat=SEAT) -> str:
     counted here. "Older" is anything numbered at or under the mark; "finished" is gone in, or closed."""
     rule = _rule(seat)
     number = int(number)
-    if not rule or number <= rule["mark"] or number in rule["started"]:
+    if not rule or number <= rule["mark"] or number in rule["started"] or str(number) in rule.get("exempt", {}):
         return ""
     done = finished_older(rule["mark"], rule["since"])
     if done is None:
@@ -173,7 +173,7 @@ def count_started(numbers, seat=SEAT):
     if not rule:
         return
     for n in numbers:
-        if n > rule["mark"] and n not in rule["started"]:
+        if n > rule["mark"] and n not in rule["started"] and str(n) not in rule.get("exempt", {}):
             rule["started"].append(n)
     (seat / "ledger" / "two_for_one.json").write_text(json.dumps(rule, indent=1) + "\n", encoding="utf-8")
 

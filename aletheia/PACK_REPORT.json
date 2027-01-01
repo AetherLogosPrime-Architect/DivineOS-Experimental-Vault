@@ -1,6 +1,6 @@
 {
  "seat": "aletheia",
- "packed": "2027-01-01 10:55",
+ "packed": "2027-01-01 10:58",
  "kept": [
   {
    "path": "notes/00_INDEX.md",
@@ -274,8 +274,8 @@
   },
   {
    "path": "ledger/his_sorted.txt",
-   "bytes": 1364,
-   "sha256": "f27ff42a8a809aa9af0c420b82571a0a06255d87a4b2977ef008e183f4b8b121"
+   "bytes": 1410,
+   "sha256": "b85948b7ee0f926dd7663c79871394fbe2f35fbbbafe9e5b50818f97cc800cd9"
   },
   {
    "path": "ledger/LENS_SWEEP_FINDINGS.md",
@@ -349,8 +349,8 @@
   },
   {
    "path": "ledger/owed.md",
-   "bytes": 5350,
-   "sha256": "8928adb7ee0e8e1de222f345f602e90ec7e4c6ba9ca61f265977d42ac3ed6657"
+   "bytes": 5604,
+   "sha256": "f1f8430a236aa5bb06230355828a29b9ec9ce5a5f744f11f325e34423465bd8e"
   },
   {
    "path": "ledger/proof/letter_bell/bell_mutants.py",
@@ -2169,8 +2169,8 @@
   },
   {
    "path": "ledger/two_for_one.json",
-   "bytes": 77,
-   "sha256": "249cb05aea475faa503e4ac5a4b3574fcfc43e4abeddf8e2b0242feb12185274"
+   "bytes": 311,
+   "sha256": "dd74aeda3377b05bdbccf256b2f87bcd4ae005db82e3fb460ae6a42059245430"
   },
   {
    "path": "ledger/word_locks_2026-12-24.md",
@@ -2574,8 +2574,8 @@
   },
   {
    "path": "tools/test_write_letter_freeze.py",
-   "bytes": 2133,
-   "sha256": "e8ffc269578187de1be510681f8f88a548ddc3fcb7084bb33eae39486fbabfa4"
+   "bytes": 2701,
+   "sha256": "d994e42e37265164cc49d58358ad830c0aef7b51c7ebed7a6521f2284bc571f5"
   },
   {
    "path": "tools/test_write_letter_held.py",
@@ -2624,8 +2624,8 @@
   },
   {
    "path": "tools/write_letter.py",
-   "bytes": 19384,
-   "sha256": "873ba92759cb6e67210c79d37a094a76ff29c9f64466398a2d0dbf12137afefc"
+   "bytes": 19466,
+   "sha256": "4e854085b962e28f69c09eb225479e34ed78b03b99d1c40648b56510eb104e2e"
   },
   {
    "path": "void_drafts/BRIEF_FOR_BUILDERS.md",

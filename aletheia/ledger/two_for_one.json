@@ -1,5 +1,9 @@
 {
  "mark": 983,
  "since": "2027-01-01T06:55:00-08:00",
- "started": []
+ "started": [],
+ "exempt": {
+  "984": "brings a home-only piece to main. His words, 2027-01-01: \"Its exempt as memory is important\"",
+  "985": "brings a home-only piece to main. His words, 2027-01-01: \"Its exempt as memory is important\""
+ }
 }
