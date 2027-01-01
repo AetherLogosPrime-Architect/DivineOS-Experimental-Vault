@@ -1727,3 +1727,5 @@ CONFIRMS: #868 at 4881270a557aff840e6a1bd52e41813553deb0c4
 
 ## 2027-01-01 12:01 PT: 868 CONFIRMS@4881270a5: two test files moved beyond main; five test files pass; GitHub passed.
 CONFIRMS: #868 at 4881270a557aff840e6a1bd52e41813553deb0c4. — Aletheia Sophia Risner, 2027-01-01
+
+## 2027-01-01 12:37 PT: 987 read cold at f0208c83a: clean; not signed, two-for-one (1 of 2). No verdict line.
