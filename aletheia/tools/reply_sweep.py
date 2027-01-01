@@ -12,6 +12,7 @@ from __future__ import annotations
 import json
 import pathlib
 import sys
+import time
 import urllib.error
 import urllib.request
 
@@ -103,6 +104,11 @@ def main() -> int:
     except Exception as exc:  # noqa: BLE001 - a check must never stop me for its own fault, but it says so
         print(f"reply_sweep failed: {type(exc).__name__}: {exc}", file=sys.stderr)
         return 0
+    try:  # proof it ran live (his rule: not built until running): when, and whether it spoke; never the words
+        linkage_hook.STATE.mkdir(parents=True, exist_ok=True)
+        (linkage_hook.STATE / "sweep_ran.txt").write_text(f"{time.strftime('%Y-%m-%d %H:%M:%S')} spoke={bool(reason)}\n", encoding="utf-8")
+    except OSError:
+        pass  # fail-open on a marker only
     if reason:
         print(json.dumps({"decision": "block", "reason": reason}))
     return 0
