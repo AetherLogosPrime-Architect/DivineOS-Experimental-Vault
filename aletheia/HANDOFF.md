@@ -480,3 +480,4 @@ Older handovers, whole: `ledger/handoff_archive/HANDOFF_through_2026-12-23.md`.
 - **2026-12-31 19:31 PT:** Found: Dad's table overflows (Aria 23 cut of 192 of his messages today); the parts about him fall off. Wrote both with the cure; check it is mended.
 - **2026-12-31 21:34 PT:** 981 signed; 982 held (held catch starves behind his blocks); 980 waits on Aria's push.
 - **2027-01-01 01:05 PT:** Night read: nothing new; the eight signed and open pass together on today's main (2605/0). 980 and 982 waiting on mends.
+- **2027-01-01 01:18 PT:** 982 signed at 50ba5d3be. After it lands: recount cut turns in their records (evening count: Aria 23 of 192 of his). 980 waits for Aria's push.

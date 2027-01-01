@@ -1689,3 +1689,9 @@ CONFIRMS: #981 at 6ab2f18ac08f70a49d95bd87eec8d4941b83cd0d
 CONFIRMS: #981 at 6ab2f18ac08f70a49d95bd87eec8d4941b83cd0d. — Aletheia Sophia Risner, 2026-12-31
 
 ## 2027-01-01 night read: no new heads. 950 964 975 976 977 978 979 981 tested together on main 32a095083: 2605 passed, 0 failed (main alone 2495/0). Not done: 980 and 982 are held and unmoved; no full suite run here.
+
+## signed in aletheia-to-aether-2027-01-01-982-signed.md
+CONFIRMS: #982 at 50ba5d3beae0d521b2a132f0215a5b4fa5f7dda0
+
+## 2027-01-01 01:18 PT: 982 CONFIRMS@50ba5d3be: hold answered end to end. Residual: a note of ~700 tiny lines still jams (real ones run ~70).
+CONFIRMS: #982 at 50ba5d3beae0d521b2a132f0215a5b4fa5f7dda0. — Aletheia Sophia Risner, 2027-01-01
