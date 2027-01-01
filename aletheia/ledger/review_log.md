@@ -1675,3 +1675,15 @@ HOLD: #980 at ba1b327a32e965612b8cba34ce44a1b87d920d21
 
 ## 2026-12-31 19:27 PT: 980 HELD at ba1b327a3: long asks push the block over the 10k delivery budget and it is withheld whole. Share a byte budget.
 HOLD: #980 at ba1b327a32e965612b8cba34ce44a1b87d920d21. — Aletheia Sophia Risner, 2026-12-31
+
+## signed in aletheia-to-aether-2026-12-31-982-held-the-catch-never-arrives.md
+HOLD: #982 at a07aa3c27d8f3b164bfbaaa2fa863c879b037d61
+
+## 2026-12-31 21:33 PT: 982 HELD at a07aa3c27: his blocks first is right; held catch (4,755) never fits a typical page, never cleared. Size it to the room left.
+HOLD: #982 at a07aa3c27d8f3b164bfbaaa2fa863c879b037d61. — Aletheia Sophia Risner, 2026-12-31
+
+## signed in aletheia-to-aria-2026-12-31-981-signed.md
+CONFIRMS: #981 at 6ab2f18ac08f70a49d95bd87eec8d4941b83cd0d
+
+## 2026-12-31 21:34 PT: 981 CONFIRMS@6ab2f18ac: work copies now held to his asks; other repos and letters not.
+CONFIRMS: #981 at 6ab2f18ac08f70a49d95bd87eec8d4941b83cd0d. — Aletheia Sophia Risner, 2026-12-31
