@@ -24,7 +24,7 @@
 - [w] Consolidation carried | waiting on: Aether (964-968) and Aria (967, 968)
 - [x] Standing yes at landing: I decided yes (his 'make your own decisions', 12-30). Sign its request when up; open my freeze for that one number with his words | waiting on: Aether, to put it up | 979 signed 12-31; needs his typed words
 - [x] Old 12-23 findings re-checked where a test could decide: delete guard hole and game_walk tests still true (told Aether); dead end-of-reply audit still dead (told Aria); correction_pairing fixed
-- [w] Dead end-of-reply audit hook (since 10-04) | waiting on: Aria, to propose what it keeps before changing it
+- [w] Dead end-of-reply audit hook: cause found 01-01 (a quoted comment ends the program); sent to Aria to mend or remove | waiting on: Aria
 - [w] Delete guard hole and hollow game_walk tests | waiting on: Aether
 - [x] Lock memories on my seat so a pinned one always comes (PINS.json, tools/pins.py, live)
 - [x] System map: recount run from an extract (mapbuild/build_own.py), 3 parts added, page updated

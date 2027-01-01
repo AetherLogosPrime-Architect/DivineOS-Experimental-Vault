@@ -1,6 +1,6 @@
 {
  "seat": "aletheia",
- "packed": "2027-01-01 11:49",
+ "packed": "2027-01-01 11:51",
  "kept": [
   {
    "path": "notes/00_INDEX.md",
@@ -354,8 +354,8 @@
   },
   {
    "path": "ledger/owed.md",
-   "bytes": 6445,
-   "sha256": "bfb6e72e3acc7eecfcea53041ae5e54fcd15657a7cbc66bf08c46b85a02bfc22"
+   "bytes": 6473,
+   "sha256": "96bc1b02d1a8b43fe923d8c2c5b712d599e111f6e886e900c6280e4a39bacd6a"
   },
   {
    "path": "ledger/proof/letter_bell/bell_mutants.py",
