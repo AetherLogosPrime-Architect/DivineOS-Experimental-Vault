@@ -42,3 +42,4 @@
 - [w] 975 follow-up: bookkeeping tools must not count as acting; typed bypass phrase | waiting on: Aria, after 975 lands
 
 - [x] His ask (12-31): the change map is all placeholder text: fix it | done 12-31: 211 entries written, tool refuses placeholders, page read on screen
+- [x] His standing word (01-01): In the morning, deliver the night letter to him here in chat (01-01: 'You are supposed to deliver the night letter here :P')
