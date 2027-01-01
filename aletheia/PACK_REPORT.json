@@ -254,8 +254,8 @@
   },
   {
    "path": "ledger/freeze_new_work.txt",
-   "bytes": 4,
-   "sha256": "4c3c4e46c36538b813fff26ea17e8695dfcde1e87c12593645ffeed40e6a4d0c"
+   "bytes": 371,
+   "sha256": "8b5defd3cebf11086bf52cd40235c663237feb743af2b0fdcba9b5abc48a9530"
   },
   {
    "path": "ledger/handoff_archive/HANDOFF_through_2026-12-23.md",
