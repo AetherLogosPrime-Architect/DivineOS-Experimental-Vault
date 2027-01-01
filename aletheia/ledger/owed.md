@@ -52,6 +52,6 @@
 - [w] 964: a missing record file is silent (found 12-31) | waiting on: Aria, after 964 lands
 - [w] 976: stale 'maps do not update' wording, silent on failure (12-31) | waiting on: Aria, after 976 lands
 - [w] 982: a note of several hundred tiny lines still jams the held queue (01-01) | waiting on: Aether, after 982 lands
-- [w] 852: read 01-01, the window code supersedes it; advised closing in favour of bringing that across | waiting on: Aether
+- [x] 852: read 01-01, the window code supersedes it; advised closing in favour of bringing that across | closed by Aether 01-01, branch kept
 
 - [x] His ask (01-01): tackle items from my list while waiting | done 01-01: sweep found already running, dead hook cause found, 852 settled, finished ones closed, scratch moved aside, 868 signed
