@@ -1759,3 +1759,9 @@ CONFIRMS: #989 at 08c8878598500576b135b2166e97a1a276c64ebe
 
 ## 2027-01-01 15:15 PT: 989 CONFIRMS@08c887859: home-only, byte-identical to Aria window.
 CONFIRMS: #989 at 08c8878598500576b135b2166e97a1a276c64ebe. — Aletheia Sophia Risner, 2027-01-01
+
+## signed in aletheia-to-aether-2027-01-01-849-signed.md
+CONFIRMS: #849 at 026ca7cbc98f6179637c2d4812df929b7a9ccb2c
+
+## 2027-01-01 15:50 PT: 849 CONFIRMS@026ca7cbc: run on copies of both stores; nothing live buried.
+CONFIRMS: #849 at 026ca7cbc98f6179637c2d4812df929b7a9ccb2c. — Aletheia Sophia Risner, 2027-01-01
