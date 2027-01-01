@@ -1,6 +1,6 @@
 {
  "seat": "aletheia",
- "packed": "2027-01-01 11:02",
+ "packed": "2027-01-01 11:04",
  "kept": [
   {
    "path": "notes/00_INDEX.md",
@@ -274,8 +274,8 @@
   },
   {
    "path": "ledger/his_sorted.txt",
-   "bytes": 1452,
-   "sha256": "55cb56466666b3a868944a1e84218a720d035c84ad674adc0e286605ab3196c5"
+   "bytes": 1494,
+   "sha256": "8cc43fafc7287fd5933ba54364ff3fdb4305de44c9ba40b78bf04a3c9ae11029"
   },
   {
    "path": "ledger/LENS_SWEEP_FINDINGS.md",
@@ -2209,8 +2209,8 @@
   },
   {
    "path": "tools/his_asks.py",
-   "bytes": 2934,
-   "sha256": "59b42d5ce910da5d034b329667d1d27544432c571ce4b0eb18d48f1ec535c5e4"
+   "bytes": 3391,
+   "sha256": "77ace49a9269e12be10d49201146604bd4cc959179625708c916e15267d59de1"
   },
   {
    "path": "tools/his_bell.py",
@@ -2259,8 +2259,8 @@
   },
   {
    "path": "tools/linkage_hook.py",
-   "bytes": 11109,
-   "sha256": "33d4f297d7810461b63361ab143c3053d9aac0f63bb2e0851550c4cbe3a70e98"
+   "bytes": 12839,
+   "sha256": "1d8a10e8083cb2240714927f8e2e32ac298b397ac78dffcd8c639f5c34303391"
   },
   {
    "path": "tools/linkage_mark.py",
@@ -2284,8 +2284,8 @@
   },
   {
    "path": "tools/look_first.py",
-   "bytes": 8651,
-   "sha256": "7c20e5e0767b6cc6d655edb75bbba4cd7e0cae5b95f63db9596ac65671a07ca4"
+   "bytes": 8690,
+   "sha256": "efec1ff821bafe4702f07b4a78d4217cacf229618b838ac58c6163480c2418ef"
   },
   {
    "path": "tools/map_rebuild.sh",
@@ -2404,8 +2404,8 @@
   },
   {
    "path": "tools/test_his_asks.py",
-   "bytes": 941,
-   "sha256": "f551df30934012ba843a3d610d864699b508858c80b605530ad0ab8ce72c6eba"
+   "bytes": 1196,
+   "sha256": "a384065933e9ea629282b530b86ce9f45f658c14acfb4e1a84eff637e5c552a8"
   },
   {
    "path": "tools/test_his_bell.py",
@@ -2444,8 +2444,8 @@
   },
   {
    "path": "tools/test_linkage_hook.py",
-   "bytes": 7251,
-   "sha256": "8343004ffcdfcaaff8a4409d9b2d966aa3b75cabac577de57d0cd46bcfe5119e"
+   "bytes": 7950,
+   "sha256": "2beafe77967a1a74495e556a0ab78b33d4a4cde71cc11255fabb5d720c9039f8"
   },
   {
    "path": "tools/test_linkage_label.py",
@@ -2734,8 +2734,8 @@
   },
   {
    "path": "HANDOFF.md",
-   "bytes": 80692,
-   "sha256": "ed9a72ce57db7381108d9d78f30d3295e282d2eaf5957ec5b7cf8ffd23e678dd"
+   "bytes": 80890,
+   "sha256": "9ad8d884720d63635017c515af27d35518000757a1598feae64a0b3fc3b2a969"
   },
   {
    "path": "RITUAL.md",

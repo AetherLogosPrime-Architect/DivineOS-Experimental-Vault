@@ -502,3 +502,4 @@ Older handovers, whole: `ledger/handoff_archive/HANDOFF_through_2026-12-23.md`.
 - **2027-01-01 10:51 PT:** His order: help them build the memory system and build mine. Spine sent; asks in local_only/drawer/memory_asks.tsv. Mine: start page pointers, after-reply sweep, his asks searchable.
 - **2027-01-01 10:54 PT:** Mine built: his_asks in look_first; WHERE.md pointers on wake; reply_sweep.py Stop hook (local model, quotes my words, once). Watch its false alarms and mark them.
 - **2027-01-01 11:00 PT:** Told both: home-only pieces exempt from two-for-one (his words). 984/985 listed exempt; check their files against the window before signing.
+- **2027-01-01 11:04 PT:** My memory: his_asks shows calm sentences only; memory now fires before my own tool actions too (PreToolUse). Not yet done: mid-work marks and seeing it catch things live.

@@ -24,3 +24,9 @@ def test_nothing_near_is_nothing():
 def test_not_being_able_to_look_is_said(monkeypatch, tmp_path):
     monkeypatch.setattr(A, "ASKS", tmp_path / "missing.tsv")
     assert A.lines_for("x")[0].startswith("COULD NOT LOOK")
+
+
+def test_his_own_line_comes_only_when_asked_for():
+    row = ("Jul", "BUILD", "build memory linking", "WHY IS THIS NOT DONE")
+    assert A.shown(row) == "Jul BUILD: build memory linking"
+    assert "WHY IS THIS NOT DONE" in A.shown(row, his_words=True)

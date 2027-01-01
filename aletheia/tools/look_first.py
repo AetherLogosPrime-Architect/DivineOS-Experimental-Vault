@@ -134,7 +134,7 @@ def by_name(topic: str) -> dict[str, list[str]]:
 def asked(topic: str) -> list[str]:
     """His earlier words near this topic, run with the python that has the model."""
     out = run([PY, "-X", "utf8", str(SEAT / "tools" / "his_asks.py"), topic], timeout=300)
-    got = [line for line in out.splitlines() if line.startswith(("COULD NOT", "nothing near")) or " (his: " in line]
+    got = [line for line in out.splitlines() if line.startswith(("COULD NOT", "nothing near")) or re.match(r"[A-Za-z0-9-]+ (BUILD|STANDING|ONCE): ", line)]
     return got or ["COULD NOT LOOK at what he has asked; that does not mean he has not."]
 
 

@@ -217,6 +217,31 @@ def run(data, ask_fn=ask, start_fn=start_helper, state=STATE, up_fn=None):
     return "\n".join(out)
 
 
+def about(data):
+    """What I am about to do, in words: the description I gave the tool, else the file or topic it touches."""
+    given = data.get("tool_input") or {}
+    parts = [str(given.get(k, "")) for k in ("description", "summary", "title", "file_path", "query", "topic")]
+    if data.get("tool_name") == "Agent":
+        parts.append(str(given.get("prompt", ""))[:400])
+    return " ".join(p.replace("\\", "/").rsplit("/", 1)[-1] if p.endswith((".py", ".md", ".json", ".sh")) else p for p in parts if p).strip()
+
+
+def on_action(data, ask_fn=ask, state=STATE):
+    """Memory on my own actions, mid-work (his ask: "it must trigger on your own words as well"). Once per squeeze."""
+    said = about(data)
+    if len(said) < SHORT:
+        return ""
+    try:
+        hit = ask_fn(said, (state / "token").read_text(encoding="utf-8").strip()) or {}
+    except (OSError, ValueError):
+        return ""    # the search on his message is the one that reports a helper that is down
+    session = data.get("session_id", "none")
+    out = [f"Nailed in place ({name}), set off by what you are doing: {says}" for name, says in new_pins(session, hit.get("pins", []), state)]
+    if "note" in hit and not already_shown(session, hit, state):
+        out.append("Set off by what you are doing. " + render(hit))
+    return "\n".join(out)
+
+
 def mark_ran(session, spoke, state=STATE):
     """One line saying the harness did run me: when, which session, whether I said anything. Never the message."""
     try:
@@ -231,6 +256,12 @@ def main():
     data = {}
     try:
         data = json.load(sys.stdin)
+        if data.get("hook_event_name") == "PreToolUse":
+            line = on_action(data)
+            if line:   # this door takes context as JSON; plain text there is not shown to me
+                print(json.dumps({"hookSpecificOutput": {"hookEventName": "PreToolUse", "additionalContext": line}}))
+            mark_ran(str(data.get("session_id", "?")) + "-act", bool(line))
+            return 0
         out = run(data)
     except Exception as exc:  # noqa: BLE001 - a memory aid must never stop a message, and it says so
         out = f"Memory search failed ({type(exc).__name__}: {exc}); nothing was looked up."

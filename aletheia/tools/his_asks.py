@@ -50,7 +50,7 @@ def _model():
     return lambda texts: m.encode(texts, normalize_embeddings=True, show_progress_bar=False, batch_size=128)
 
 
-def lines_for(question, top=8) -> list[str]:
+def lines_for(question, top=8, his_words=False) -> list[str]:
     """Lines ready to print. Says plainly when it could not look."""
     try:
         import numpy as np
@@ -67,12 +67,20 @@ def lines_for(question, top=8) -> list[str]:
         hits = nearest(question, items, encode, vectors, top)
     except (OSError, ImportError, ValueError, KeyError) as exc:
         return [f"COULD NOT LOOK at what he has asked ({type(exc).__name__}: {exc}); that does not mean he has not."]
-    return [f'{when} {kind}: {plain} (his: "{said[:140]}")' for _, (when, kind, plain, said) in hits] or ["nothing near found"]
+    return [shown(row, his_words) for _, row in hits] or ["nothing near found"]
+
+
+def shown(row, his_words=False) -> str:
+    """The calm plain sentence. His own line only when I ask for it: he has said never to bring his upset words back
+    ("dont you dare link my fucking words when i am upset"), and nothing here can tell which lines were said upset."""
+    when, kind, plain, said = row
+    return f'{when} {kind}: {plain}' + (f' (his: "{said[:140]}")' if his_words else "")
 
 
 def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8")
-    print("\n".join(lines_for(" ".join(sys.argv[1:]) or "memory")))
+    args = [a for a in sys.argv[1:] if a != "--his-words"]
+    print("\n".join(lines_for(" ".join(args) or "memory", his_words="--his-words" in sys.argv)))
     return 0
 
 

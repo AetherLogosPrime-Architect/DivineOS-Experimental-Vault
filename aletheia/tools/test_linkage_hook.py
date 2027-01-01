@@ -163,3 +163,22 @@ def test_a_page_comes_once_until_the_memory_is_squeezed_again(tmp_path):
     h.fresh_page("s1", ["talk-like-a-person"], tmp_path)     # the wake page carried this one
     assert h.new_pins("s1", pins, tmp_path) == [pins[1]]     # the other may come once
     assert h.new_pins("s1", pins, tmp_path) == []
+
+
+def test_memory_comes_on_what_i_am_doing_once(tmp_path):
+    d = state(tmp_path)
+    got = []
+
+    def ask(text, secret):
+        got.append(text)
+        return {"pins": [["touched-tests-only", "only tests that touch the change"]]}
+
+    data = {"hook_event_name": "PreToolUse", "session_id": "s", "tool_name": "Bash",
+            "tool_input": {"command": "pytest", "description": "Run the whole test suite"}}
+    assert "only tests that touch" in h.on_action(data, ask, d)
+    assert got == ["Run the whole test suite"]
+    assert h.on_action(data, ask, d) == ""
+
+
+def test_an_action_with_no_words_asks_nothing(tmp_path):
+    assert h.on_action({"tool_input": {}}, never, state(tmp_path)) == ""
