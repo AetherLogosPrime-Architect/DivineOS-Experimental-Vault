@@ -842,5 +842,21 @@
  "754": {
   "is": "A second reader's findings on three drafts",
   "did": "A reader from outside the house examined three open drafts and ranked the findings by seriousness, noting what could not be checked. Only a document is added."
+ },
+ "980": {
+  "is": "Dad's words are shown whole, not chopped off partway",
+  "did": "Places that quoted Dad cut him off mid-word without saying. His words now come out whole, or, when there is too much for one page, say how much was left out and how to read it."
+ },
+ "981": {
+  "is": "The stop that ties work to Dad's requests now covers work copies",
+  "did": "Code built in side copies, where nearly all building happens, was never asked which of Dad's requests it answers. It is now asked there too."
+ },
+ "982": {
+  "is": "Dad's part of the page is printed first, so it cannot fall off",
+  "did": "Notes about Aether and Aria were printed ahead of what concerns Dad, and anything past the limit was never seen. His part now comes first; theirs goes aside when there is no room."
+ },
+ "983": {
+  "is": "Work must say which of Dad's requests it answers",
+  "did": "The requests were listed but tying work to one could be skipped. It would now be required while any request is open. The same step already runs in the live copies, so this is being redone from those."
  }
 }

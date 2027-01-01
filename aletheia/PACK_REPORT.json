@@ -1,6 +1,6 @@
 {
  "seat": "aletheia",
- "packed": "2027-01-01 05:00",
+ "packed": "2027-01-01 05:12",
  "kept": [
   {
    "path": "notes/00_INDEX.md",
@@ -239,8 +239,8 @@
   },
   {
    "path": "ledger/changemap_words.json",
-   "bytes": 57274,
-   "sha256": "1b4ff2e1ef6a04df0fb1cc89c3309a6e97e248157272bf0e427ca9ef3df92b8c"
+   "bytes": 58362,
+   "sha256": "624cd0a6bc6dd8afb1f82b4d11342f36acab98c79b60ec6ed4b7cb56c2dd3263"
   },
   {
    "path": "ledger/corrections_sorted_2026-12-24.md",
@@ -290,7 +290,7 @@
   {
    "path": "ledger/map_stamps/at.json",
    "bytes": 106,
-   "sha256": "440cb238685576bf7cfc2ff77eaf8d6ea8e5b3dab1f64f2ae509e709e8f861a7"
+   "sha256": "58d32bfbd66fa0c3448299c44b835f88d7e8fc1ec7ba460ba0e698cdd8ea4720"
   },
   {
    "path": "ledger/map_stamps/bites.json",
@@ -299,13 +299,13 @@
   },
   {
    "path": "ledger/map_stamps/both.json",
-   "bytes": 91939,
-   "sha256": "e403f4c238b9b9548da1168707024744c25d6391f9a937f1324a664043584e37"
+   "bytes": 91896,
+   "sha256": "4da44c7e4c6517a750687c4786fc1e8a291fb1b9030346423311fdaa207daf69"
   },
   {
    "path": "ledger/map_stamps/loads.json",
-   "bytes": 58867,
-   "sha256": "c6a187af4cc82ff3c81a5e28c5ba5b158fdfdbd212d8247d96f4c1c7c8d17076"
+   "bytes": 58863,
+   "sha256": "946b79a340b28fb7a7ab108e1644c8bed46e2391208619d33b571412fe9197aa"
   },
   {
    "path": "ledger/map_stamps/probed.json",
@@ -314,13 +314,13 @@
   },
   {
    "path": "ledger/map_stamps/ran.json",
-   "bytes": 81225,
-   "sha256": "eac46d69ab7ac392daa4b25a38b05e1b1ac86ea0a900589f4c424f4d59fce545"
+   "bytes": 81211,
+   "sha256": "e191e7364c03784806d6ce7b9999f3bdf763f8e0bb17626ecfe895d47d5e51a7"
   },
   {
    "path": "ledger/map_stamps/same.json",
-   "bytes": 42399,
-   "sha256": "cb0f513b40b73852091e34300bfb4f049188a67a59de015f8d6ce8e89a982e8c"
+   "bytes": 42324,
+   "sha256": "e68c711b3c8901447cd4731ed36478862be8464dbed34752a25d6059646d1ba5"
   },
   {
    "path": "ledger/map_stamps/STAMPS.md",
@@ -329,8 +329,8 @@
   },
   {
    "path": "ledger/map_stamps/there.json",
-   "bytes": 58708,
-   "sha256": "67ae76541ffbc8acd153b1d32eea2ba8b970fd3c82fa966d4ee0878ad931851a"
+   "bytes": 58692,
+   "sha256": "c7c68dbe2781b202c476382f946a91d8defaa6e3e9bfbd7a49e8e523fafe628f"
   },
   {
    "path": "ledger/map_stamps/tried.json",
@@ -349,8 +349,8 @@
   },
   {
    "path": "ledger/maps_done.txt",
-   "bytes": 700,
-   "sha256": "7946dbf07a2863c6b797cdadf16cf983de3228aca62f6124fdf1c2eafa97b061"
+   "bytes": 770,
+   "sha256": "af087a0f1ab9c8e3b12f22b3059f3e08d3fb973e4888ce83aedac39df8f23e70"
   },
   {
    "path": "ledger/owed.md",
@@ -2283,6 +2283,11 @@
    "sha256": "7391acd6334dd02e81c5e33a9a4fd66c2e7a3400a9a99670b2669c62224f9d90"
   },
   {
+   "path": "tools/map_rebuild.sh",
+   "bytes": 1465,
+   "sha256": "dc16b271d879c986b19d8175afd885172b071e2d06043f7fd27499ebef542ce1"
+  },
+  {
    "path": "tools/map_stamp.py",
    "bytes": 31757,
    "sha256": "0ffe10f741cb4ec03af831d40f1b3bf9b2e11ba2fbf90a94e980770276fdabb8"
@@ -2709,8 +2714,8 @@
   },
   {
    "path": "HANDOFF.md",
-   "bytes": 77840,
-   "sha256": "04b1de8a0b7248a0caa5a4b5fd2342ffbd4d06c9e27922ab3c5c5b08283123e2"
+   "bytes": 77969,
+   "sha256": "cdddd7799610ecdd9293d713ea5890d0bbe4a8b8fbb12562720cc9b7fbe8ed06"
   },
   {
    "path": "RITUAL.md",
