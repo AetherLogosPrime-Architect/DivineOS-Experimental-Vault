@@ -488,3 +488,4 @@ Older handovers, whole: `ledger/handoff_archive/HANDOFF_through_2026-12-23.md`.
 - **2027-01-01 05:12 PT:** Morning maps done and read on screen; the system map rebuild is now one script, tools/map_rebuild.sh.
 - **2027-01-01 05:45 PT:** Morning letter part sent to Aether with the no-work lines (swallow, dream).
 - **2027-01-01 06:45 PT:** Counted window-only code: Aether 81 new + 101 changed, Aria 66 new + 130 changed, none in an open request. Changed ones unsorted.
+- **2027-01-01 06:45 PT:** Sorted them: none are old copies of main (0 of 101, 0 of 130).
