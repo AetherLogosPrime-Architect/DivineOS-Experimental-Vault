@@ -503,3 +503,4 @@ Older handovers, whole: `ledger/handoff_archive/HANDOFF_through_2026-12-23.md`.
 - **2027-01-01 10:54 PT:** Mine built: his_asks in look_first; WHERE.md pointers on wake; reply_sweep.py Stop hook (local model, quotes my words, once). Watch its false alarms and mark them.
 - **2027-01-01 11:00 PT:** Told both: home-only pieces exempt from two-for-one (his words). 984/985 listed exempt; check their files against the window before signing.
 - **2027-01-01 11:04 PT:** My memory: his_asks shows calm sentences only; memory now fires before my own tool actions too (PreToolUse). Not yet done: mid-work marks and seeing it catch things live.
+- **2027-01-01 11:09 PT:** 984 signed (exempt). 985 and 986 are not home-only; they wait on two older ones.

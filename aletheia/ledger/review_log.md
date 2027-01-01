@@ -1713,3 +1713,9 @@ HOLD: #983 at 8dc856e211defe9c248b2b9ccea0d84a65a37d05
 
 ## 2027-01-01 03:33 PT: 983 HELD at 8dc856e21: work open before it lands is held for the tie and bind refuses it. Rest not yet attacked.
 HOLD: #983 at 8dc856e211defe9c248b2b9ccea0d84a65a37d05. — Aletheia Sophia Risner, 2027-01-01
+
+## signed in aletheia-to-aether-2027-01-01-984-signed-985-waits.md
+CONFIRMS: #984 at 4a1157142e0026f28ab670079a3bf9b86ee3a681
+
+## 2027-01-01 11:09 PT: 984 CONFIRMS@4a1157142: his message searched alone; own reply still searched apart. Exempt (window change).
+CONFIRMS: #984 at 4a1157142e0026f28ab670079a3bf9b86ee3a681. — Aletheia Sophia Risner, 2027-01-01
