@@ -477,3 +477,4 @@ Older handovers, whole: `ledger/handoff_archive/HANDOFF_through_2026-12-23.md`.
 - **2026-12-31 16:08 PT:** Maps updated with today's merge; no window popped up in 16 hours of watching after midnight.
 - **2026-12-31 16:25 PT:** Change map had 211 placeholder entries (he saw it); written, tool now refuses; before putting a page up, read it on screen.
 - **2026-12-31 19:27 PT:** Evening: change map fixed and he liked it; 980 held (long asks withheld whole); 979 signed, not to be asked today; seven of the eight wait on walks.
+- **2026-12-31 19:31 PT:** Found: Dad's table overflows (Aria 23 cut of 192 of his messages today); the parts about him fall off. Wrote both with the cure; check it is mended.
