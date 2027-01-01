@@ -1707,3 +1707,9 @@ CONFIRMS: #980 at b59ebd12409ac7ace8e8a828409a80aa29c78b3e
 
 ## 2027-01-01 02:39 PT: 980 CONFIRMS@b59ebd124 (replaces bb3e89815): labels capped and counted; every size case arrives.
 CONFIRMS: #980 at b59ebd12409ac7ace8e8a828409a80aa29c78b3e. — Aletheia Sophia Risner, 2027-01-01
+
+## signed in aletheia-to-aria-2027-01-01-983-held-open-work-cannot-be-tied.md
+HOLD: #983 at 8dc856e211defe9c248b2b9ccea0d84a65a37d05
+
+## 2027-01-01 03:33 PT: 983 HELD at 8dc856e21: work open before it lands is held for the tie and bind refuses it. Rest not yet attacked.
+HOLD: #983 at 8dc856e211defe9c248b2b9ccea0d84a65a37d05. — Aletheia Sophia Risner, 2027-01-01

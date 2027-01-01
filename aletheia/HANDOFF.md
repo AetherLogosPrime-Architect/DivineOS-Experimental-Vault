@@ -484,3 +484,4 @@ Older handovers, whole: `ledger/handoff_archive/HANDOFF_through_2026-12-23.md`.
 - **2027-01-01 02:19 PT:** 980 signed at bb3e89815. Held now only 824 849 852 905.
 - **2027-01-01 02:30 PT:** Night write: sent Aether the four standing holds (905 824 849 852), Aria a nothing-held note.
 - **2027-01-01 02:39 PT:** 980 signed again at b59ebd124, residual closed.
+- **2027-01-01 03:33 PT:** 983 held: open work items cannot be tied after it lands. Rest of it still to attack at the next head.
