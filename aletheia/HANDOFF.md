@@ -507,3 +507,4 @@ Older handovers, whole: `ledger/handoff_archive/HANDOFF_through_2026-12-23.md`.
 - **2027-01-01 11:30 PT:** Drawer opened: chased Aria (dead audit hook, 89 days) and Aether (852 close or carry). drawer_check.py runs in the night write slot.
 - **2027-01-01 11:34 PT:** 868: new head 7c7eb01b8 not on GitHub yet; re-read when it arrives (counts toward two older).
 - **2027-01-01 11:44 PT:** 868: 4881270a5 unpushed (in w-832b); pre-read fine. Sign when GitHub has it.
+- **2027-01-01 11:49 PT:** The own-words sweep already runs in both windows (core/own_words_stop.py), not on main; told both; 852 superseded.
