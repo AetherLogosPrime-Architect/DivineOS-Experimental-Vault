@@ -108,3 +108,11 @@ def test_what_the_wake_page_carried_is_not_said_again(tmp_path, monkeypatch):
     wake.start_fresh_page("... " + pin["says"] + " ...", json.dumps({"session_id": "s9", "source": "compact"}))
     wake.start_fresh_page("x", json.dumps({"session_id": "s9", "source": "resume"}))
     assert len(got) == 1 and got[0][0] == "s9" and name in got[0][1]
+
+
+def test_the_pointers_arrive_whole_on_the_real_page_at_its_usual_fill():
+    """His ask, 2026-01-01: a start page of basics and pointers. Tested as full as it really is, never from empty."""
+    page = wake.compose(wake.SEAT, "[  OK  ] letter-bell: alive (heartbeat 7 s old)\n[  OK  ] memory-helper: awake")
+    where = (wake.SEAT / "WHERE.md").read_text(encoding="utf-8").strip()
+    assert where in page
+    assert len(page) + page.count("\n") < 10_000

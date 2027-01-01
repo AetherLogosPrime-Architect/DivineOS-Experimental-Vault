@@ -2549,8 +2549,8 @@
   },
   {
    "path": "tools/test_wake.py",
-   "bytes": 5080,
-   "sha256": "432605d8dfa10c051668c9f3e645f109874ddfcceb951bea2d4a08415749d9e2"
+   "bytes": 5537,
+   "sha256": "96092bee62ee4e47ef1931d6c0c1b6536c349aa1d5f6c8b5b4cbbcdb84800e90"
   },
   {
    "path": "tools/test_when_free.py",
@@ -2604,8 +2604,8 @@
   },
   {
    "path": "tools/wake.py",
-   "bytes": 7874,
-   "sha256": "0f88d97964e36dadfc08d41b2af70a222d3938364fd71115ad740a7eea9bde5d"
+   "bytes": 8288,
+   "sha256": "7cd33278d7f99361b436a29003cc0d731845ae3802b61e7b42ad8e737383733f"
   },
   {
    "path": "tools/when_free.py",

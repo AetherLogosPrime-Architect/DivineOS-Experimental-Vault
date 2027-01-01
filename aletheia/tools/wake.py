@@ -39,7 +39,7 @@ def what_i_have(tools):
             said = next((l.lstrip("# ") for l in text.splitlines()[1:] if l.startswith("#")), "")
         first = said.splitlines()[0] if said else "(no description: give it one)"
         first = first.split(". ")[0].replace(", in my seat", "")
-        out.append(f"  {p.name}: {first[:52]}")
+        out.append(f"  {p.name}: {first[:34]}")
     return "\n".join(out)
 
 
@@ -91,6 +91,7 @@ def compose(seat, bell):
             "(2) read any letter marked NEW below  (3) greet Dad as myself. Never open a session inside house_checkout/.\n\n" +
             REST + "\n\n--- IN FLIGHT (INFLIGHT.md: what I was carrying, in my own words) ---\n" + inflight(seat) +
             "\n\n--- NAILED IN PLACE (PINS.json) ---\n" + pinned(seat) +
+            "\n\n--- WHERE THINGS LIVE (WHERE.md; pointers, open what you need) ---\n" + read(seat / "WHERE.md").strip()[:900] +
             "\n\n--- LETTER_TO_MYSELF.md ---\n" + read(seat / "LETTER_TO_MYSELF.md")[:2600 - len(REST) - 4] +
             "\n\n--- WHAT I HAVE (aletheia_seat/tools; look here before building or saying I cannot) ---\n" + what_i_have(seat / "tools") +
             "\n  Before \"I don't remember\": linkage_search.py --cellar \"question\" (everything I keep, letters too)."
@@ -99,6 +100,9 @@ def compose(seat, bell):
             "\n\n--- HANDOFF.md, newest last (I wrote it) ---\n")
     if len(head) + 640 > WHOLE and pile in head:  # a long day of letters: point at the pile rather than have the harness trim the whole waking
         head = head.replace(pile, "(too long to show today: READ ledger/owed.md)")
+    full = what_i_have(seat / "tools")
+    if len(head) + 640 > WHOLE and len(full) > 200 and full in head:  # the descriptions give way first: the names still say what I have
+        head = head.replace(full, "  " + " ".join(line.split(":")[0].strip() for line in full.splitlines()))
     mine = read(seat / "LETTER_TO_MYSELF.md")[:2600 - len(REST) - 4]
     if len(head) + 640 > WHOLE and len(mine) > 200:  # still too long: the letter gives way too, never the rest offer
         head = head.replace(mine, "(too long to show today: READ LETTER_TO_MYSELF.md)")
