@@ -23,3 +23,8 @@ def test_one_still_open_is_left_alone_until_it_has_sat_too_long():
 
 def test_dates_and_small_ask_numbers_are_not_read_as_requests():
     assert D._NUMBER.findall("His ask #8 (12-31) at 11:50 on 2027-01-01") == []
+
+
+def test_a_line_that_carries_an_old_date_is_old_on_first_sight():
+    assert D.written_on("dead hook (since 10-04)", DAY) == datetime.date(2026, 10, 4)
+    assert D.written_on("no date, at 11:50", DAY) == DAY

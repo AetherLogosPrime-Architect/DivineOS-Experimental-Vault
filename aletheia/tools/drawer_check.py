@@ -30,11 +30,23 @@ def key(item):
     return hashlib.sha256(item.split(" | ")[0].encode("utf-8")).hexdigest()[:12]
 
 
+def written_on(item, today):
+    """The oldest date the line itself carries (MM-DD), so an old item is not counted as new on first sight."""
+    days = []
+    for month, day in re.findall(r"(?<![\d:-])(0[1-9]|1[0-2])-([0-3]\d)(?![\d:-])", item):
+        try:
+            d = datetime.date(today.year, int(month), int(day))
+        except ValueError:
+            continue
+        days.append(d if d <= today else d.replace(year=today.year - 1))
+    return min(days, default=today)
+
+
 def flags(items, states, seen, today, stale=STALE_DAYS):
     """[(why, item)]: finished first, then the oldest. Records first sightings into `seen`."""
     done, old = [], []
     for item in items:
-        first = datetime.date.fromisoformat(seen.setdefault(key(item), today.isoformat()))
+        first = datetime.date.fromisoformat(seen.setdefault(key(item), written_on(item, today).isoformat()))
         numbers = [int(n) for n in _NUMBER.findall(item.split(" | ")[0]) if int(n) < 1900]
         if numbers and all(states.get(n) in ("MERGED", "CLOSED") for n in numbers):
             done.append(("everything it names is finished: close it or say what is left", item))
