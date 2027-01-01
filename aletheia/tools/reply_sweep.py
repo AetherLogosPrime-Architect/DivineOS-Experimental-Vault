@@ -34,9 +34,39 @@ def candidates(hit, known):
     return out[:7]
 
 
-def question(reply, rules):
+def before(path, keep=700):
+    """What led to the reply: the end of my message before it and what he typed after that. "" when unreadable.
+
+    Without it a permission he had just given looked like a rule broken (first live catch, 2027-01-01)."""
+    try:
+        with open(path, "rb") as fh:
+            fh.seek(0, 2)
+            fh.seek(max(0, fh.tell() - 600_000))
+            lines = fh.read().decode("utf-8", "replace").splitlines()
+    except (OSError, TypeError):
+        return ""
+    mine, his = "", ""
+    for line in reversed(lines):
+        try:
+            d = json.loads(line)
+            if d.get("isSidechain"):
+                continue
+            content = d.get("message", {}).get("content")
+            if d.get("type") == "user" and (d.get("origin") or {}).get("kind") == "human" and not his:
+                his = content if isinstance(content, str) else " ".join(x.get("text", "") for x in content if isinstance(x, dict))
+            elif d.get("type") == "assistant" and his:
+                mine = " ".join(x.get("text", "") for x in content if isinstance(x, dict) and x.get("type") == "text").strip()
+                if mine:
+                    break
+        except (ValueError, KeyError, TypeError, AttributeError):
+            continue
+    return f"I had written: {mine[-keep:]}\nThen he wrote: {his[:keep]}" if his else ""
+
+
+def question(reply, rules, context=""):
     listed = "\n".join(f"{i}. {says}" for i, (_, says) in enumerate(rules, 1))
-    return ("You check a reply against rules its writer holds. Rules:\n" + listed + "\n\nThe reply:\n<<<\n" + reply[-4000:] +
+    led = ("\n\nWhat led to the reply (a permission given here makes the act allowed):\n" + context) if context else ""
+    return ("You check a reply against rules its writer holds. Rules:\n" + listed + led + "\n\nThe reply:\n<<<\n" + reply[-4000:] +
             "\n>>>\n\nWhich rules does the reply clearly BREAK? A rule that is merely related, or not relevant, is not broken. "
             'Quote the words that break it. Answer only JSON: {"broken":[{"rule":<number>,"words":"<quoted from the reply>"}]} '
             'or {"broken":[]}.')
@@ -78,7 +108,7 @@ def sweep(data, find, judge, known, state=linkage_hook.STATE):
         rules = candidates(find(reply), known)
         if not rules:
             return ""
-        hits = broken(judge(question(reply, rules)), reply, rules)
+        hits = broken(judge(question(reply, rules, before(data.get("transcript_path")))), reply, rules)
     except (OSError, ValueError, KeyError) as exc:
         if linkage_hook.new_pins(session, [("sweep-down", "")], state):
             return (f"The check after your post could NOT run ({type(exc).__name__}). That is not an all-clear. "

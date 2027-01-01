@@ -2349,8 +2349,8 @@
   },
   {
    "path": "tools/reply_sweep.py",
-   "bytes": 5448,
-   "sha256": "63797af97d72ae3fae460cf88265633b22d928951fef291cdeb13d3e9c3973d1"
+   "bytes": 6979,
+   "sha256": "990ff4c91d80027fe2ac78bdcd450a91a5ba782d6fdb9b2a84f877ddd412af25"
   },
   {
    "path": "tools/retired_lines.py",
@@ -2519,8 +2519,8 @@
   },
   {
    "path": "tools/test_reply_sweep.py",
-   "bytes": 1940,
-   "sha256": "ae509f369dbc1f7d0c71dad5d6ef7088e6112fa876189c54029c7393745dfd4c"
+   "bytes": 2629,
+   "sha256": "2d8bf39efebdbc0e1c5c406d8ba01981814b8b232eebf47c1e23c0b1d77165cd"
   },
   {
    "path": "tools/test_retired_lines.py",
