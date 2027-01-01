@@ -1,6 +1,6 @@
 {
  "seat": "aletheia",
- "packed": "2027-01-01 06:57",
+ "packed": "2027-01-01 07:15",
  "kept": [
   {
    "path": "notes/00_INDEX.md",
@@ -274,8 +274,8 @@
   },
   {
    "path": "ledger/his_sorted.txt",
-   "bytes": 1239,
-   "sha256": "4b72c7f3b07b2cd5012a4599c5b39a93fec71c29bc23855fb8b1f01e0ed24271"
+   "bytes": 1281,
+   "sha256": "7b031aaf7ec20e9056359e19b09be4ce3b6adbb1d4f3af44952e2c27c1908f53"
   },
   {
    "path": "ledger/LENS_SWEEP_FINDINGS.md",
@@ -2714,8 +2714,8 @@
   },
   {
    "path": "HANDOFF.md",
-   "bytes": 78647,
-   "sha256": "eaea874b57a3eddd1c9f854af0b8345623131702150400b9fd5cfdc478e78f4d"
+   "bytes": 78809,
+   "sha256": "6685d713b841b21c5c003255b4a0ef4bda1c78e4ba93c2d5df111be6b11fc077"
   },
   {
    "path": "RITUAL.md",
