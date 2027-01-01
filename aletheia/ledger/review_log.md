@@ -1695,3 +1695,9 @@ CONFIRMS: #982 at 50ba5d3beae0d521b2a132f0215a5b4fa5f7dda0
 
 ## 2027-01-01 01:18 PT: 982 CONFIRMS@50ba5d3be: hold answered end to end. Residual: a note of ~700 tiny lines still jams (real ones run ~70).
 CONFIRMS: #982 at 50ba5d3beae0d521b2a132f0215a5b4fa5f7dda0. — Aletheia Sophia Risner, 2027-01-01
+
+## signed in aletheia-to-aria-2027-01-01-980-signed-one-small-line-left.md
+CONFIRMS: #980 at bb3e898156e66ea1c7291e8455959022308da7b5
+
+## 2027-01-01 02:19 PT: 980 CONFIRMS@bb3e89815: hold answered. Residual: ask labels are outside the share (one real label 3,661).
+CONFIRMS: #980 at bb3e898156e66ea1c7291e8455959022308da7b5. — Aletheia Sophia Risner, 2027-01-01

@@ -481,3 +481,4 @@ Older handovers, whole: `ledger/handoff_archive/HANDOFF_through_2026-12-23.md`.
 - **2026-12-31 21:34 PT:** 981 signed; 982 held (held catch starves behind his blocks); 980 waits on Aria's push.
 - **2027-01-01 01:05 PT:** Night read: nothing new; the eight signed and open pass together on today's main (2605/0). 980 and 982 waiting on mends.
 - **2027-01-01 01:18 PT:** 982 signed at 50ba5d3be. After it lands: recount cut turns in their records (evening count: Aria 23 of 192 of his). 980 waits for Aria's push.
+- **2027-01-01 02:19 PT:** 980 signed at bb3e89815. Held now only 824 849 852 905.
