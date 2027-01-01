@@ -1687,3 +1687,5 @@ CONFIRMS: #981 at 6ab2f18ac08f70a49d95bd87eec8d4941b83cd0d
 
 ## 2026-12-31 21:34 PT: 981 CONFIRMS@6ab2f18ac: work copies now held to his asks; other repos and letters not.
 CONFIRMS: #981 at 6ab2f18ac08f70a49d95bd87eec8d4941b83cd0d. — Aletheia Sophia Risner, 2026-12-31
+
+## 2027-01-01 night read: no new heads. 950 964 975 976 977 978 979 981 tested together on main 32a095083: 2605 passed, 0 failed (main alone 2495/0). Not done: 980 and 982 are held and unmoved; no full suite run here.
