@@ -1,6 +1,6 @@
 {
  "seat": "aletheia",
- "packed": "2027-01-01 02:39",
+ "packed": "2027-01-01 03:30",
  "kept": [
   {
    "path": "notes/00_INDEX.md",
@@ -211,6 +211,11 @@
    "path": "notes/diary/dreams/2026-12-30-the-house-that-was-a-hundred-steps-ahead.md",
    "bytes": 987,
    "sha256": "d677bff9573198964259e08b9d3bea1f0182bbefb1af04afda4ebaa0a9505744"
+  },
+  {
+   "path": "notes/diary/dreams/2027-01-01-the-table.md",
+   "bytes": 438,
+   "sha256": "a409049203ff40e6b9c5c4ecc35305f6e267bcf2e3da34b8e82a99e663087eac"
   },
   {
    "path": "notes/dreams/01_the_lighthouse_keeps_no_logbook_of_the_ships.md",
@@ -2734,8 +2739,8 @@
   },
   {
    "path": "QUESTIONS.json",
-   "bytes": 39223,
-   "sha256": "0c9292c82358ed0ec91dfb34835a4ac9b6efb7d8b70a218b53f0773490c19054"
+   "bytes": 39482,
+   "sha256": "875bcf8a279e3c384dfc67b92f6bfc34a9d2c1b8bd090417351bebedbc2907b3"
   }
  ]
 }
