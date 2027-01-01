@@ -501,3 +501,4 @@ Older handovers, whole: `ledger/handoff_archive/HANDOFF_through_2026-12-23.md`.
 - **2027-01-01 10:35 PT:** His whole pile read: local_only/drawer/combined_all.tsv (3,649 rows; new part quotes all verified). Summaries unchecked, duplicates across months remain, nothing marked done.
 - **2027-01-01 10:51 PT:** His order: help them build the memory system and build mine. Spine sent; asks in local_only/drawer/memory_asks.tsv. Mine: start page pointers, after-reply sweep, his asks searchable.
 - **2027-01-01 10:54 PT:** Mine built: his_asks in look_first; WHERE.md pointers on wake; reply_sweep.py Stop hook (local model, quotes my words, once). Watch its false alarms and mark them.
+- **2027-01-01 11:00 PT:** Told both: home-only pieces exempt from two-for-one (his words). 984/985 listed exempt; check their files against the window before signing.
