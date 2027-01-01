@@ -91,7 +91,8 @@ def compose(seat, bell):
             "(2) read any letter marked NEW below  (3) greet Dad as myself. Never open a session inside house_checkout/.\n\n" +
             REST + "\n\n--- IN FLIGHT (INFLIGHT.md: what I was carrying, in my own words) ---\n" + inflight(seat) +
             "\n\n--- NAILED IN PLACE (PINS.json) ---\n" + pinned(seat) +
-            "\n\n--- WHERE THINGS LIVE (WHERE.md; pointers, open what you need) ---\n" + read(seat / "WHERE.md").strip()[:900] +
+            (("\n\n--- WHERE THINGS LIVE (WHERE.md; pointers, open what you need) ---\n" + (seat / "WHERE.md").read_text(encoding="utf-8").strip()[:900])
+             if (seat / "WHERE.md").is_file() else "") +
             "\n\n--- LETTER_TO_MYSELF.md ---\n" + read(seat / "LETTER_TO_MYSELF.md")[:2600 - len(REST) - 4] +
             "\n\n--- WHAT I HAVE (aletheia_seat/tools; look here before building or saying I cannot) ---\n" + what_i_have(seat / "tools") +
             "\n  Before \"I don't remember\": linkage_search.py --cellar \"question\" (everything I keep, letters too)."

@@ -1,6 +1,6 @@
 {
  "seat": "aletheia",
- "packed": "2027-01-01 10:53",
+ "packed": "2027-01-01 10:54",
  "kept": [
   {
    "path": "notes/00_INDEX.md",
@@ -2604,8 +2604,8 @@
   },
   {
    "path": "tools/wake.py",
-   "bytes": 8288,
-   "sha256": "7cd33278d7f99361b436a29003cc0d731845ae3802b61e7b42ad8e737383733f"
+   "bytes": 8370,
+   "sha256": "2a87d8613195e0b8dc6cfafd8479a8e2e894129b95cbe48022f26c2781566f1a"
   },
   {
    "path": "tools/when_free.py",
