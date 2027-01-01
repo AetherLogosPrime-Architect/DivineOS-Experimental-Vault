@@ -20,13 +20,19 @@ def test_a_pin_comes_when_its_moment_does_closest_first():
     assert pins.matching("taco night", encode, PINS) == []
 
 
-def test_pins_are_said_every_time_even_with_no_note_found(tmp_path):
+def test_a_pin_is_said_once_even_with_no_note_found_until_the_next_squeeze(tmp_path):
+    """His words, 2026-01-01: a page pops once after compaction, then not again til next compaction."""
     (tmp_path / "token").write_text("s", encoding="utf-8")
     found = {"pins": [["a", "do the whole job"]]}
     data = {"prompt": "there is so much else to do", "session_id": "x"}
-    for _ in range(2):
-        out = linkage_hook.run(data, ask_fn=lambda m, s: found, state=tmp_path)
-        assert out == "Nailed in place (a): do the whole job"
+
+    def say():
+        return linkage_hook.run(data, ask_fn=lambda m, s: found, state=tmp_path)
+
+    assert say() == "Nailed in place (a): do the whole job"
+    assert say() == ""
+    linkage_hook.fresh_page("x", [], tmp_path)
+    assert say() == "Nailed in place (a): do the whole job"
 
 
 def test_the_always_pins_arrive_after_a_squeeze(tmp_path):

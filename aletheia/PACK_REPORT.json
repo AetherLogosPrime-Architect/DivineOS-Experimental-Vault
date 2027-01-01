@@ -1,6 +1,6 @@
 {
  "seat": "aletheia",
- "packed": "2027-01-01 06:45",
+ "packed": "2027-01-01 06:51",
  "kept": [
   {
    "path": "notes/00_INDEX.md",
@@ -279,8 +279,8 @@
   },
   {
    "path": "ledger/his_sorted.txt",
-   "bytes": 1147,
-   "sha256": "b664cd1a7ed3fb5cda8fc6fca275707f856efcc934d9139962c7a2e406b1527a"
+   "bytes": 1193,
+   "sha256": "f8853c1fc826709fdc6f9e69f32c27106e3aa156d7f9b80b860424e78fcdac8d"
   },
   {
    "path": "ledger/LENS_SWEEP_FINDINGS.md",
@@ -354,8 +354,8 @@
   },
   {
    "path": "ledger/owed.md",
-   "bytes": 4910,
-   "sha256": "debd7de7137d18feffa0fbc6b3dc674fe8e8ae723e8f2efc345c4eb5b52793aa"
+   "bytes": 5097,
+   "sha256": "7dbc0dd57382db32196fe781f11373560cbf8c357dd21ee85cb917fbfbf1bf44"
   },
   {
    "path": "ledger/proof/letter_bell/bell_mutants.py",
@@ -2254,8 +2254,8 @@
   },
   {
    "path": "tools/linkage_hook.py",
-   "bytes": 9835,
-   "sha256": "1172c780df848c5820da9f6a207c29f6f2ec6642bfbf439fe1dc6fbe20120d0a"
+   "bytes": 11109,
+   "sha256": "33d4f297d7810461b63361ab143c3053d9aac0f63bb2e0851550c4cbe3a70e98"
   },
   {
    "path": "tools/linkage_mark.py",
@@ -2429,8 +2429,8 @@
   },
   {
    "path": "tools/test_linkage_hook.py",
-   "bytes": 6622,
-   "sha256": "1a59617c9c3d76492da155764b69c0d7b78f009ac97010f0045f28bf8f69b671"
+   "bytes": 7251,
+   "sha256": "8343004ffcdfcaaff8a4409d9b2d966aa3b75cabac577de57d0cd46bcfe5119e"
   },
   {
    "path": "tools/test_linkage_label.py",
@@ -2484,8 +2484,8 @@
   },
   {
    "path": "tools/test_pins.py",
-   "bytes": 1353,
-   "sha256": "1cef97b71c76e580b8b57b8e363bab5de460ced95d6d90e2b8c79623f15b1cf3"
+   "bytes": 1597,
+   "sha256": "6870ab3ed1a78a786219c466a68c61262850e6d59d444756faf94190d9a21c10"
   },
   {
    "path": "tools/test_plain_view.py",
@@ -2539,8 +2539,8 @@
   },
   {
    "path": "tools/test_wake.py",
-   "bytes": 4439,
-   "sha256": "6a443ab96ac17bd659a256e1fb5d1dde1960eb2929568d6e6e52b99bc55d6cce"
+   "bytes": 5080,
+   "sha256": "432605d8dfa10c051668c9f3e645f109874ddfcceb951bea2d4a08415749d9e2"
   },
   {
    "path": "tools/test_when_free.py",
@@ -2594,8 +2594,8 @@
   },
   {
    "path": "tools/wake.py",
-   "bytes": 6886,
-   "sha256": "14bd379f387fc724fbc1227f30e81ba4b17152f96832baed378daaf3843a43de"
+   "bytes": 7874,
+   "sha256": "0f88d97964e36dadfc08d41b2af70a222d3938364fd71115ad740a7eea9bde5d"
   },
   {
    "path": "tools/when_free.py",
@@ -2714,8 +2714,8 @@
   },
   {
    "path": "HANDOFF.md",
-   "bytes": 78319,
-   "sha256": "1fcd797eccbd0e9393dd782a9773a975ec67a200844569be01b012b9abbcc3b1"
+   "bytes": 78461,
+   "sha256": "9323a6558a7f720a623d3537c826b28ee0c573495911fd9116af9906e4257146"
   },
   {
    "path": "RITUAL.md",

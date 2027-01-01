@@ -153,3 +153,13 @@ def test_my_own_last_reply_calls_things_up_even_when_his_word_is_short(tmp_path)
 def test_a_machine_notice_calls_up_nothing_from_my_words_either(tmp_path):
     assert h.run({"prompt": "<task-notification>x", "transcript_path": "nowhere"}, ask_fn=never, start_fn=never, state=state(tmp_path)) == ""
     assert h.last_said("nowhere") == ""
+
+
+def test_a_page_comes_once_until_the_memory_is_squeezed_again(tmp_path):
+    """His words, 2026-01-01: "the page should pop once, first after compaction, then not again til next compaction"."""
+    pins = [("talk-like-a-person", "speak to him as a person"), ("keep-working", "finish the job")]
+    assert h.new_pins("s1", pins, tmp_path) == pins
+    assert h.new_pins("s1", pins, tmp_path) == []
+    h.fresh_page("s1", ["talk-like-a-person"], tmp_path)     # the wake page carried this one
+    assert h.new_pins("s1", pins, tmp_path) == [pins[1]]     # the other may come once
+    assert h.new_pins("s1", pins, tmp_path) == []

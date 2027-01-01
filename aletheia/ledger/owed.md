@@ -44,3 +44,4 @@
 - [x] His ask (12-31): the change map is all placeholder text: fix it | done 12-31: 211 entries written, tool refuses placeholders, page read on screen
 - [x] His standing word (01-01): In the morning, deliver the night letter to him here in chat (01-01: 'You are supposed to deliver the night letter here :P')
 - [x] His standing word (01-01): Morning: deliver only MY OWN letter here; Aria and Aether show him theirs (01-01: 'Next time just do your letter as Aria and Aether show me theirs already lol')
+- [x] His standing word (01-01): A page comes once per compaction per event: first after compaction, then not again until the next; no fighting for room on one page, no wallpaper (01-01)

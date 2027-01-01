@@ -1,3 +1,4 @@
+import json
 """What reaches me on waking: small enough to arrive whole, with what I have and what I wrote last."""
 import pathlib
 
@@ -95,3 +96,15 @@ def test_the_in_flight_note_arrives_with_me_and_its_absence_is_said(tmp_path):
     assert "write INFLIGHT.md now" in wake.compose(tmp_path, "bell")
     (tmp_path / "INFLIGHT.md").write_text("I was carrying this: the warm thing", encoding="utf-8")
     assert "the warm thing" in wake.compose(tmp_path, "bell")
+
+
+def test_what_the_wake_page_carried_is_not_said_again(tmp_path, monkeypatch):
+    import linkage_hook
+
+    got = []
+    monkeypatch.setattr(linkage_hook, "fresh_page", lambda session, delivered, state=None: got.append((session, delivered)))
+    known = json.loads((wake.SEAT / "PINS.json").read_text(encoding="utf-8"))
+    name, pin = next(iter(known.items()))
+    wake.start_fresh_page("... " + pin["says"] + " ...", json.dumps({"session_id": "s9", "source": "compact"}))
+    wake.start_fresh_page("x", json.dumps({"session_id": "s9", "source": "resume"}))
+    assert len(got) == 1 and got[0][0] == "s9" and name in got[0][1]

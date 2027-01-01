@@ -3,7 +3,8 @@
 
 Reads the hook's JSON from stdin, asks the warm helper on 127.0.0.1, and prints at most one short block, which the harness adds to what I see.
 - Very short messages and machine notices are not searched (the harness's own unique tags, not words of anyone's).
-- The same note sentence is not shown twice in one session.
+- A note sentence or a pinned memory is shown once, and not again until the memory is next squeezed (wake.py
+  starts the page afresh).
 - If the helper is down it is started, and I am TOLD that nothing was looked up: silence must not read as "nothing to remember" (Aether).
 - Any failure prints one line and exits 0: a memory aid must never stop a message.
 """
@@ -54,7 +55,7 @@ def already_shown(session, hit, state=STATE):
     key = key_of(hit)
     if key in linkage_mark.load()["muted"]:
         return True      # marked wrong once: it does not come again, in any session
-    f = state / f"shown_{''.join(c for c in str(session) if c.isalnum() or c == '-')[:40]}.txt"
+    f = _page(session, state)
     seen = f.read_text(encoding="utf-8").split() if f.exists() else []
     if key in seen:
         return True
@@ -68,6 +69,32 @@ def already_shown(session, hit, state=STATE):
         shown = []
     recent.write_text(json.dumps((shown + [{"key": key, "note": hit["note"]}])[-8:]), encoding="utf-8")
     return False
+
+
+def _page(session, state):
+    return state / f"shown_{''.join(c for c in str(session) if c.isalnum() or c == '-')[:40]}.txt"
+
+
+def new_pins(session, pins, state=STATE):
+    """The pins not yet on the page since the last squeeze; records them.
+
+    Dad, 2026-01-01: "you only need one page per compaction per event.. the page should pop once, first after
+    compaction, then not again til next compaction.. otherwise its just filling it with spam".
+    """
+    f = _page(session, state)
+    seen = f.read_text(encoding="utf-8").split() if f.exists() else []
+    fresh = [(name, says) for name, says in pins if f"pin:{name}" not in seen]
+    if fresh:
+        state.mkdir(parents=True, exist_ok=True)
+        with f.open("a", encoding="utf-8") as fh:
+            fh.write("".join(f"pin:{name}\n" for name, _ in fresh))
+    return fresh
+
+
+def fresh_page(session, delivered, state=STATE):
+    """The memory was just squeezed (or begun): forget what was shown, keep only what the wake page delivers now."""
+    state.mkdir(parents=True, exist_ok=True)
+    _page(session, state).write_text("".join(f"pin:{name}\n" for name in delivered), encoding="utf-8")
 
 
 def start_helper():
@@ -137,7 +164,8 @@ def set_off_by_me(data, ask_fn, secret, state, already_said=()):
         return []   # the search on his message is the one that reports a helper that is down
     if not hit:
         return []
-    out = [f"Nailed in place ({name}), set off by your own last reply: {says}" for name, says in hit.get("pins", []) if name not in already_said]
+    pins = new_pins(data.get("session_id", "none"), [(n, t) for n, t in hit.get("pins", []) if n not in already_said], state)
+    out = [f"Nailed in place ({name}), set off by your own last reply: {says}" for name, says in pins]
     if "note" in hit and not already_shown(data.get("session_id", "none"), hit, state):
         out.append("Set off by your own last reply. " + render(hit))
     return out
@@ -181,8 +209,8 @@ def run(data, ask_fn=ask, start_fn=start_helper, state=STATE, up_fn=None):
         return (f"Memory search is down ({type(exc).__name__}), so nothing was looked up for this message. That does not mean there is "
                 f"nothing to remember. {waking}")
     hit = hit or {}
-    # pinned first, and every time: they are never pushed aside by what else was found, nor dropped as already shown
-    out = [f"Nailed in place ({name}): {says}" for name, says in hit.get("pins", [])]
+    # pinned first, never pushed aside by what else was found; once per squeeze, like any page
+    out = [f"Nailed in place ({name}): {says}" for name, says in new_pins(data.get("session_id", "none"), hit.get("pins", []), state)]
     if "note" in hit and not already_shown(data.get("session_id", "none"), hit, state):
         out.append(render(hit))
     out += set_off_by_me(data, ask_fn, secret, state, already_said=[n for n, _ in hit.get("pins", [])])

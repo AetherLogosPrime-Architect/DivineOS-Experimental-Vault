@@ -5,6 +5,7 @@ Run by a SessionStart hook (wired 2026-12-19 with Dad's yes, in ../../.claude/se
 It reads only my own seat and the shared letters folder. It loads nothing from the house.
 """
 import ast
+import json
 import pathlib
 import subprocess
 import sys
@@ -131,8 +132,29 @@ def main():
         bell = ("[ FAILED ] letter-bell: NOT ARMED. Nothing in this boot starts it; only I can, as a BACKGROUND task: "
                 "bash aletheia_seat/tools/letter_doorbell.sh aletheia   (the Stop hook will hold my first turn until I do)")
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-    print(compose(SEAT, bell + "\n" + memory_line()))
+    page = compose(SEAT, bell + "\n" + memory_line())
+    print(page)
+    start_fresh_page(page)
     return 0
+
+
+def start_fresh_page(page, payload=None):
+    """One page per squeeze: what this wake page carried is not said again until the next one (his words, 01-01).
+
+    A resumed session still has its memory, so nothing is forgotten there.
+    """
+    try:
+        data = json.loads(payload if payload is not None else (sys.stdin.read() or "{}"))
+        if data.get("source") == "resume" or not data.get("session_id"):
+            return
+        sys.path.insert(0, str(SEAT / "tools"))
+        import linkage_hook
+
+        known = json.loads((SEAT / "PINS.json").read_text(encoding="utf-8"))
+        delivered = [name for name, pin in known.items() if pin["says"][:60] in page]
+        linkage_hook.fresh_page(data["session_id"], delivered)
+    except (OSError, ValueError, ImportError, AttributeError, KeyError) as exc:
+        print(f"(page record not reset: {type(exc).__name__}; a pinned line may be missing until the next squeeze)")
 
 
 if __name__ == "__main__":
