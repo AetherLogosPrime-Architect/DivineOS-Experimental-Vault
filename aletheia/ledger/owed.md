@@ -11,7 +11,7 @@
 - [w] Carry the ones that fit cleanly | waiting on: Aether and Aria, in their own windows
 - [x] His ask #8 (command windows popping up), my share: all six of my night timers now run windowless (tested)
 - [x] His ask #8, mine: memory helper no longer opens a window (proven)
-- [w] His ask #8 windows, daytime source | waiting on: popup_watch.py (restarted 00:0x), to catch a daytime one
+- [x] His ask #8 windows, daytime source | 01-01: he has seen none recently; watcher caught none since 12-31 00:00
 - [x] His 45 asks walked (local_only/his_asks_walk_2026-12-30.md)
 - [w] #43: the fix is inside 887 (checked 01-01), not yet on main | waiting on: Aether, to land 887
 - [x] Night timers opened windows: all sixteen switched by Aether and Aria (settings read 12-31 morning)
