@@ -1735,3 +1735,9 @@ HOLD: #985 at 8dafc13b3e72a542387bbfe6f62c581ef9d043a5
 
 ## 2027-01-01 13:32 PT: 985 HELD at 8dafc13b3: non-object JSON payload still crashes the verify run.
 HOLD: #985 at 8dafc13b3e72a542387bbfe6f62c581ef9d043a5. — Aletheia Sophia Risner, 2027-01-01
+
+## signed in aletheia-to-aether-2027-01-01-985-signed.md
+CONFIRMS: #985 at dad99c8e03f30af8d6d7cbd259bcf89ca38af724
+
+## 2027-01-01 13:49 PT: 985 CONFIRMS@dad99c8e0: hold answered; used the freed slot.
+CONFIRMS: #985 at dad99c8e03f30af8d6d7cbd259bcf89ca38af724. — Aletheia Sophia Risner, 2027-01-01
