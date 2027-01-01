@@ -1,0 +1,112 @@
+#!/usr/bin/env python
+"""Stop hook: after my reply, does anything I keep say part of it was wrong?
+
+Dad, 2027-01-01: "an after post scan for any corrections needed, they pop up, you add them to the end of your post, i see
+its corrected and i dont need to say anything". And: only the correction is added, never the post again.
+
+The memory helper finds what my reply calls up; the local model answers yes or no (never a word match). Silent when
+nothing goes against it. When it could not look it says so, once per squeeze: silence must mean "checked".
+"""
+from __future__ import annotations
+
+import json
+import pathlib
+import sys
+import urllib.error
+import urllib.request
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import linkage_hook  # noqa: E402
+
+SEAT = pathlib.Path(__file__).resolve().parent.parent
+MODEL_SETTINGS = pathlib.Path.home() / ".divineos-shared" / "qwen_settings.json"
+SHORT = 200
+
+
+def candidates(hit, known):
+    """(name, what it says): the rules that always hold, the ones this reply calls up, and the nearest note line."""
+    out = [(name, pin["says"]) for name, pin in known.items() if pin.get("always")]
+    names = {n for n, _ in out}
+    out += [(n, s) for n, s in (hit or {}).get("pins", []) if n not in names]
+    if hit and "note" in hit:
+        out.append((hit["note"], hit["sentence"]))
+    return out[:7]
+
+
+def question(reply, rules):
+    listed = "\n".join(f"{i}. {says}" for i, (_, says) in enumerate(rules, 1))
+    return ("You check a reply against rules its writer holds. Rules:\n" + listed + "\n\nThe reply:\n<<<\n" + reply[-4000:] +
+            "\n>>>\n\nWhich rules does the reply clearly BREAK? A rule that is merely related, or not relevant, is not broken. "
+            'Quote the words that break it. Answer only JSON: {"broken":[{"rule":<number>,"words":"<quoted from the reply>"}]} '
+            'or {"broken":[]}.')
+
+
+def ask_model(prompt, timeout=75):
+    cfg = json.loads(MODEL_SETTINGS.read_text(encoding="utf-8"))
+    body = {"model": cfg["model"], "prompt": prompt, "stream": False, "format": "json", "keep_alive": cfg["keep_alive"],
+            "options": {"num_ctx": cfg["num_ctx"], "temperature": 0}}
+    req = urllib.request.Request("http://127.0.0.1:11434/api/generate", data=json.dumps(body).encode("utf-8"),
+                                 headers={"Content-Type": "application/json"})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return json.loads(json.loads(r.read().decode("utf-8"))["response"])
+
+
+def broken(answer, reply, rules):
+    """Only rows whose quoted words are really in the reply: a check that cannot point at the words does not speak."""
+    said = " ".join(reply.split()).lower()
+    out = []
+    for row in answer.get("broken", []):
+        try:
+            n, words = int(row["rule"]), " ".join(str(row["words"]).split())
+        except (KeyError, TypeError, ValueError):
+            continue
+        if 1 <= n <= len(rules) and len(words) >= 8 and words.lower() in said:
+            out.append((rules[n - 1], words))
+    return out
+
+
+def sweep(data, find, judge, known, state=linkage_hook.STATE):
+    """The reason to hand back to me, or ""."""
+    if data.get("stop_hook_active"):
+        return ""                       # once per reply: the correction itself is not swept, so no loop
+    reply = linkage_hook.last_said(data.get("transcript_path"), keep=4000)
+    if len(reply) < SHORT:
+        return ""
+    session = data.get("session_id", "none")
+    try:
+        rules = candidates(find(reply), known)
+        if not rules:
+            return ""
+        hits = broken(judge(question(reply, rules)), reply, rules)
+    except (OSError, ValueError, KeyError) as exc:
+        if linkage_hook.new_pins(session, [("sweep-down", "")], state):
+            return (f"The check after your post could NOT run ({type(exc).__name__}). That is not an all-clear. "
+                    "Nothing to add for him unless you already know of a mistake.")
+        return ""
+    if not hits:
+        return ""
+    lines = [f'- {name}: "{says}" (your words: "{words}")' for (name, says), words in hits]
+    return ("CHECK AFTER YOUR POST. It may go against something you keep:\n" + "\n".join(lines) +
+            "\nIf it does, add only the correction, never the post again. If the check is wrong, say nothing about it to him.")
+
+
+def main() -> int:
+    try:
+        data = json.load(sys.stdin)
+        known = json.loads((SEAT / "PINS.json").read_text(encoding="utf-8"))
+
+        def find(reply):
+            secret = (linkage_hook.STATE / "token").read_text(encoding="utf-8").strip()
+            return linkage_hook.ask(reply, secret)
+
+        reason = sweep(data, find, ask_model, known)
+    except Exception as exc:  # noqa: BLE001 - a check must never stop me for its own fault, but it says so
+        print(f"reply_sweep failed: {type(exc).__name__}: {exc}", file=sys.stderr)
+        return 0
+    if reason:
+        print(json.dumps({"decision": "block", "reason": reason}))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -1,6 +1,6 @@
 {
  "seat": "aletheia",
- "packed": "2027-01-01 10:54",
+ "packed": "2027-01-01 10:55",
  "kept": [
   {
    "path": "notes/00_INDEX.md",
@@ -2348,6 +2348,11 @@
    "sha256": "e12cbea19d85f01566d2f9ff5fee3acdd0f5d7c2233ab8957c1f639956b50376"
   },
   {
+   "path": "tools/reply_sweep.py",
+   "bytes": 5060,
+   "sha256": "17c43d75eec0f3e77df03139912f70f537909a336dd3e9cde73229e976ea61e5"
+  },
+  {
    "path": "tools/retired_lines.py",
    "bytes": 3283,
    "sha256": "318d6dcf494eaa06e0caeee2bb08204c907e02fe234f2c1139fb461cb65d9845"
@@ -2511,6 +2516,11 @@
    "path": "tools/test_receipt_logic.py",
    "bytes": 16172,
    "sha256": "9be7d7d0450a9323d34d665e892a5024f2d8889f11d9213573e494dbb29c406e"
+  },
+  {
+   "path": "tools/test_reply_sweep.py",
+   "bytes": 1940,
+   "sha256": "ae509f369dbc1f7d0c71dad5d6ef7088e6112fa876189c54029c7393745dfd4c"
   },
   {
    "path": "tools/test_retired_lines.py",
@@ -2724,8 +2734,8 @@
   },
   {
    "path": "HANDOFF.md",
-   "bytes": 80333,
-   "sha256": "a959b229412f82859ce79f917bc9155c7db09a631e74b3cfb2cf2d4872b35304"
+   "bytes": 80524,
+   "sha256": "56741990a2c4e317508a30be70cfaab33f6eb958438db87bc8cd108ba472f022"
   },
   {
    "path": "RITUAL.md",
