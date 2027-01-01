@@ -54,4 +54,4 @@
 - [w] 982: a note of several hundred tiny lines still jams the held queue (01-01) | waiting on: Aether, after 982 lands
 - [w] 852: read 01-01, the window code supersedes it; advised closing in favour of bringing that across | waiting on: Aether
 
-- [ ] His ask (01-01): tackle items from my list while waiting
+- [x] His ask (01-01): tackle items from my list while waiting | done 01-01: sweep found already running, dead hook cause found, 852 settled, finished ones closed, scratch moved aside, 868 signed

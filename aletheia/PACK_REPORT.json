@@ -249,8 +249,8 @@
   },
   {
    "path": "ledger/drawer_seen.json",
-   "bytes": 645,
-   "sha256": "35f78f47557523d899a10fdc82696518a30766095d77d6da9b549c19217934d6"
+   "bytes": 741,
+   "sha256": "77765fd26e37d6940b3c2d5f4086a042136e761e3b0ce2de14a5c8ebebb04d55"
   },
   {
    "path": "ledger/faults.md",
@@ -354,8 +354,13 @@
   },
   {
    "path": "ledger/owed.md",
-   "bytes": 6473,
-   "sha256": "96bc1b02d1a8b43fe923d8c2c5b712d599e111f6e886e900c6280e4a39bacd6a"
+   "bytes": 6606,
+   "sha256": "398fb93525a9b1b5f97e2c41847c1ac6915ae4513f21b6059c57896023305eeb"
+  },
+  {
+   "path": "ledger/owed_holds.txt",
+   "bytes": 61,
+   "sha256": "9a2bacae4e88caf02d5ae503185773a75c8fd41c0011453d2236c796ac4185d8"
   },
   {
    "path": "ledger/proof/letter_bell/bell_mutants.py",
