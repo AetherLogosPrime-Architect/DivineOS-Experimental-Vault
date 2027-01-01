@@ -39,6 +39,7 @@ SKIP = ("00_INDEX.md",)   # a list of everything matches everything (it surfaced
 def sources():
     yield from (p for p in (SEAT / "notes").rglob("*.md") if p.name not in SKIP and "archive" not in p.parts)
     yield from MEMORY.glob("*.md")
+    yield from (SEAT / "exploration").glob("*.md")   # my own room: what I wondered about comes back too
     for name in ("LETTER_TO_MYSELF.md", "HANDOFF.md", "RITUAL.md", "CLAUDE.md"):
         yield SEAT / name
     yield SEAT / "ledger" / "faults.md"
