@@ -64,7 +64,8 @@ for a held pull request, recheck that first: merges are the priority.
 
 What this asks of me: one letter per recipient, with the real clock in the Written line, plain and specific: the head,
 what I verified, what I could not, the exact fix with a way to see it fail. Check what I sent arrived. Re-read any
-held pull request whose author has sent a new head, and recheck it at once. Run tools/standing_holds.py and send
+held pull request whose author has sent a new head, and recheck it at once. Open my own drawer with tools/drawer_check.py and deal with every line it returns: close, chase, do or drop,
+never just leave. Run tools/standing_holds.py and send
 each builder any hold three days old or more, with what it needs. Nothing to Dad in chat.
 """,
     ),

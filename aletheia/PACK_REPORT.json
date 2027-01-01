@@ -1,6 +1,6 @@
 {
  "seat": "aletheia",
- "packed": "2027-01-01 11:11",
+ "packed": "2027-01-01 11:29",
  "kept": [
   {
    "path": "notes/00_INDEX.md",
@@ -248,6 +248,11 @@
    "sha256": "e7ecf1e5998fe9a516bcd422e464d39d8312dc2b0c326349036611de19c3ccd2"
   },
   {
+   "path": "ledger/drawer_seen.json",
+   "bytes": 645,
+   "sha256": "3123d5a947aa31918b03eb9797e4c9dd994768bcc4ff6da528a639ea32f1b1dc"
+  },
+  {
    "path": "ledger/faults.md",
    "bytes": 15155,
    "sha256": "0ecf452d8a47394c0e370e8f49445333f946e2265953c2bfcf86cfbab85eedd8"
@@ -274,8 +279,8 @@
   },
   {
    "path": "ledger/his_sorted.txt",
-   "bytes": 1494,
-   "sha256": "8cc43fafc7287fd5933ba54364ff3fdb4305de44c9ba40b78bf04a3c9ae11029"
+   "bytes": 1666,
+   "sha256": "2f0cc7065ec3866295d375895d827519477d06d7a01920453caedf06f811b9c5"
   },
   {
    "path": "ledger/LENS_SWEEP_FINDINGS.md",
@@ -349,8 +354,8 @@
   },
   {
    "path": "ledger/owed.md",
-   "bytes": 5604,
-   "sha256": "f1f8430a236aa5bb06230355828a29b9ec9ce5a5f744f11f325e34423465bd8e"
+   "bytes": 6269,
+   "sha256": "6b226c54e10e25c5b4f7247cd45de285e7d229c4fde4b56f1661f61edd5ac5fa"
   },
   {
    "path": "ledger/proof/letter_bell/bell_mutants.py",
@@ -2208,6 +2213,11 @@
    "sha256": "1787fb502e8566bcab7deee5410472cc83066289ba4d6dce31a7a0b5d8e3b89d"
   },
   {
+   "path": "tools/drawer_check.py",
+   "bytes": 2962,
+   "sha256": "b11a87991439c665c7d3c631d09d9e0966618ae462fa092de8f3861f4403d1b3"
+  },
+  {
    "path": "tools/handoff.py",
    "bytes": 5995,
    "sha256": "ca6b837af1a84b218faac6e94ea65c4e7cbfaa0d1f1ae8f2968128ec4cb329ce"
@@ -2319,8 +2329,8 @@
   },
   {
    "path": "tools/night_note.py",
-   "bytes": 7811,
-   "sha256": "3f30d40955070e8584885e2512d99c437d1728e292141b3ff088b7bc03c79f9b"
+   "bytes": 7938,
+   "sha256": "16b9b313c81d99efcad7af4efec6cb71915f358bcb331302c5d8feea7981b006"
   },
   {
    "path": "tools/pins.py",
@@ -2406,6 +2416,11 @@
    "path": "tools/test_confirm_lines.py",
    "bytes": 6368,
    "sha256": "f33ec1b585b9a789b90a6fe833847d52d61244234d8162fd7dcecd71edd97fc0"
+  },
+  {
+   "path": "tools/test_drawer_check.py",
+   "bytes": 945,
+   "sha256": "5d07ced4c133e0d908eec68161b7fb3d21f3c38999d2691c509abde48c38782f"
   },
   {
    "path": "tools/test_his_asks.py",
