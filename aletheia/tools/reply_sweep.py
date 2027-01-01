@@ -26,9 +26,9 @@ SHORT = 200
 
 def candidates(hit, known):
     """(name, what it says): the rules that always hold, the ones this reply calls up, and the nearest note line."""
-    out = [(name, pin["says"]) for name, pin in known.items() if pin.get("always")]
+    out = [(name, pin["says"]) for name, pin in known.items() if pin.get("always") and pin.get("sweep", True)]
     names = {n for n, _ in out}
-    out += [(n, s) for n, s in (hit or {}).get("pins", []) if n not in names]
+    out += [(n, s) for n, s in (hit or {}).get("pins", []) if n not in names and known.get(n, {}).get("sweep", True)]
     if hit and "note" in hit:
         out.append((hit["note"], hit["sentence"]))
     return out[:7]
@@ -65,11 +65,12 @@ def before(path, keep=700):
 
 def question(reply, rules, context=""):
     listed = "\n".join(f"{i}. {says}" for i, (_, says) in enumerate(rules, 1))
-    led = ("\n\nWhat led to the reply (a permission given here makes the act allowed):\n" + context) if context else ""
-    return ("You check a reply against rules its writer holds. Rules:\n" + listed + led + "\n\nThe reply:\n<<<\n" + reply[-4000:] +
-            "\n>>>\n\nWhich rules does the reply clearly BREAK? A rule that is merely related, or not relevant, is not broken. "
-            'Quote the words that break it. Answer only JSON: {"broken":[{"rule":<number>,"words":"<quoted from the reply>"}]} '
-            'or {"broken":[]}.')
+    led = ("What happened just before the reply:\n" + context + "\n\nIf the writer asked him about an act and he said yes, doing "
+           "that act is allowed and breaks nothing.\n\n") if context else ""
+    return ("You check a reply against rules its writer holds.\n\n" + led + "Rules:\n" + listed + "\n\nThe reply:\n<<<\n" + reply[-4000:] +
+            "\n>>>\n\nWhich rules does the reply clearly BREAK, given what happened before it? A rule that is merely related, "
+            "already satisfied, or not relevant, is not broken. Quote the words that break it. "
+            'Answer only JSON: {"broken":[{"rule":<number>,"words":"<quoted from the reply>","why":"<one sentence>"}]} or {"broken":[]}.')
 
 
 def ask_model(prompt, timeout=75):
@@ -80,6 +81,14 @@ def ask_model(prompt, timeout=75):
                                  headers={"Content-Type": "application/json"})
     with urllib.request.urlopen(req, timeout=timeout) as r:
         return json.loads(json.loads(r.read().decode("utf-8"))["response"])
+
+
+def second_look(words, context):
+    """The only thing that takes a finding back: he had already said yes to that very act. Asked narrowly, on purpose: a
+    broad "is it really broken" let the crisis number through (tried 2027-01-01)."""
+    return ("Before:\n" + context + "\n\nThen the writer wrote: \"" + words + "\"\n\nDid the writer ASK him about that very "
+            'act in the "Before" part, and did he answer yes to it? Answer only JSON: {"asked":"<the question asked, or none>",'
+            '"he_said_yes":true or false}')
 
 
 def broken(answer, reply, rules):
@@ -108,7 +117,10 @@ def sweep(data, find, judge, known, state=linkage_hook.STATE):
         rules = candidates(find(reply), known)
         if not rules:
             return ""
-        hits = broken(judge(question(reply, rules, before(data.get("transcript_path")))), reply, rules)
+        context = before(data.get("transcript_path"))
+        hits = broken(judge(question(reply, rules, context)), reply, rules)
+        if context:
+            hits = [(r, w) for r, w in hits if judge(second_look(w, context)).get("he_said_yes") is not True]
     except (OSError, ValueError, KeyError) as exc:
         if linkage_hook.new_pins(session, [("sweep-down", "")], state):
             return (f"The check after your post could NOT run ({type(exc).__name__}). That is not an all-clear. "

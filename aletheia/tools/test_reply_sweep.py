@@ -54,3 +54,15 @@ def test_the_check_is_shown_the_yes_that_led_to_the_reply(tmp_path):
     seen = []
     R.sweep({"session_id": "s", "transcript_path": str(f)}, find, lambda p: seen.append(p) or {"broken": []}, KNOWN, tmp_path)
     assert "May I tell them?" in seen[0] and "Then he wrote: Yes" in seen[0]
+
+
+def test_only_a_yes_to_that_act_takes_a_finding_back(tmp_path):
+    rows = [{"type": "assistant", "message": {"content": [{"type": "text", "text": "May I tell them?"}]}},
+            {"type": "user", "origin": {"kind": "human"}, "message": {"content": "Yes"}},
+            {"type": "assistant", "message": {"content": [{"type": "text", "text": REPLY}]}}]
+    f = tmp_path / "y.jsonl"
+    f.write_text("".join(json.dumps(r) + "\n" for r in rows), encoding="utf-8")
+    d = {"session_id": "s", "transcript_path": str(f)}
+    found = {"broken": [{"rule": 1, "words": "You're right, and"}]}
+    assert R.sweep(d, find, lambda p: dict(found, he_said_yes=True), KNOWN, tmp_path) == ""
+    assert "plain" in R.sweep(d, find, lambda p: dict(found, he_said_yes=False), KNOWN, tmp_path)
