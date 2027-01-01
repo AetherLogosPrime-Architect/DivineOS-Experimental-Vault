@@ -1,0 +1,846 @@
+{
+ "979": {
+  "is": "Dad's standing yes is quoted instead of asking him again",
+  "did": "Dad had said his yes was already on record, yet each finished change asked him again. That standing yes is now filed, quoted, dated and marked as not new words, while Aletheia's approval is still required."
+ },
+ "977": {
+  "is": "Safety tests now work when a folder name contains a space",
+  "did": "Three tests failed where a folder name has a space, which blocked bringing in others' work. The tests are fixed, though they no longer check one unusual way of writing to a protected folder; the protection itself is unchanged."
+ },
+ "975": {
+  "is": "The check on claimed actions now reads meaning, not keywords",
+  "did": "A check on whether a claimed action really happened spotted claims by matching certain words. It now judges what the sentence means, and asks the same question as before."
+ },
+ "973": {
+  "is": "Changes that only edit tests are no longer stuck forever",
+  "did": "A change touching only tests could never be proven in both running windows, so it stayed stuck. Such changes and plain documents now pass, which loosens a safeguard: a removed or skipped test relies on reviewers to catch it."
+ },
+ "971": {
+  "is": "A failing test is fixed by not reusing stale saved program copies",
+  "did": "One test always failed because the computer reused an outdated prepared copy of the program, making it seem the tests could not detect a change. Those test runs now save no prepared copies."
+ },
+ "969": {
+  "is": "Five automatic warnings that were never seen now get through",
+  "did": "Five automatic checks printed messages in a way that was silently thrown away. They now deliver them properly with the same wording and timing, so some warnings will start appearing."
+ },
+ "967": {
+  "is": "The promise reminder is switched off, as Dad asked",
+  "did": "Dad said the reminder about unkept promises caused more trouble than help and should be removed for now. It is switched off in the shared copy, with its files and tests kept."
+ },
+ "965": {
+  "is": "The work of stamping letters moves into the main system",
+  "did": "Two small scripts did the stamping, copying and recording of letters themselves; the main system now does it for them. The receipt names the real sender, and the shared folder is also watched."
+ },
+ "963": {
+  "is": "A quiet note-taker about continuity now runs through the central dispatcher",
+  "did": "A small checker that notes certain phrases now runs with the other end-of-reply checks instead of on its own. It only writes notes, never blocks, and reports when it could not run."
+ },
+ "961": {
+  "is": "The new-letter alert follows the window that is in use",
+  "did": "An alert set up by an older window stayed active, so the next letter rang into the wrong window. The alert now records which window set it, and the window in use takes it over."
+ },
+ "959": {
+  "is": "Stop running an end-of-reply script that did nothing",
+  "did": "A script that did nothing at all was started at the end of every reply. It is no longer started, though the file stays, labelled as replaced, and a test guards against restarting it."
+ },
+ "957": {
+  "is": "Two slow tests now finish in time on a busy computer",
+  "did": "Two attempts to save catch-up work were refused because tests ran out of time, not because anything was wrong. One test now uses a fixed list instead of asking online repeatedly, and the other gets more time."
+ },
+ "955": {
+  "is": "Held notes are shown before being marked as read",
+  "did": "A note saved for the next turn was filed away and marked read without ever being seen. It is now shown first and cleared only afterwards, and kept if a message is refused."
+ },
+ "953": {
+  "is": "A shared letter can be opened even when the morning summary is old",
+  "did": "One rule demanded a letter be read before anything else, while another blocked reading because the summary was out of date, so a window could freeze all night. Reading a shared letter is now allowed."
+ },
+ "951": {
+  "is": "Checking past work reads only the recent end of a huge record",
+  "did": "Proving a file had been opened meant reading the whole session record, which grew so large it crashed and stopped new work. Only the recent end is now read, and from the correct session."
+ },
+ "949": {
+  "is": "A second batch of finished drafts is moved to the archive",
+  "did": "One hundred and six finished drafts, each checked against the program, are moved into an archive folder. Nothing is deleted and nothing inside them changes."
+ },
+ "947": {
+  "is": "A side note in a command no longer hides what follows",
+  "did": "A comment inside a long command could hide the lines after it from the check that reads commands. The check now treats comments the way the computer does, so nothing after them is skipped."
+ },
+ "945": {
+  "is": "Work is only marked ready once it works in both running windows",
+  "did": "Changes were reaching the shared copy that neither running window actually had. A change is now stamped ready only after its new tests succeed on each window, and it waits if that cannot be checked."
+ },
+ "943": {
+  "is": "Dad's corrections are noticed and marked again",
+  "did": "One script emptied the incoming message before two readers could see it, so corrections went unnoticed. The readers now receive it, and a mark only advises, never blocking or filing anything in Dad's name."
+ },
+ "941": {
+  "is": "Lines Dad set aside are no longer quoted back",
+  "did": "Two places could still read back words Dad had set aside, because they pulled from a different list. They now check before quoting, including partial overlaps, and quote nothing if the records are damaged."
+ },
+ "939": {
+  "is": "Words held for Dad are not shown to the other helper",
+  "did": "Words set aside for Dad were still being printed to the other helper through one route. That route now shows only the entry number with the words blanked."
+ },
+ "937": {
+  "is": "The rule against skipping save checks reads commands correctly",
+  "did": "A later command could be mistaken for skipping the safety checks, while a real skip joined to a separator went unseen. The rule now sees where each command ends and the next begins."
+ },
+ "935": {
+  "is": "A setup test now tests the copy it is run from",
+  "did": "A test that imitates a brand new setup was quietly testing a different copy of the program. It now tests its own copy, and a new test confirms this."
+ },
+ "933": {
+  "is": "Starting tests no longer deletes the folder of tests still running",
+  "did": "Tests kept failing at random because each new test run deleted older scratch folders, including ones belonging to a long run still going. The change stops a running session's folder from being deleted."
+ },
+ "931": {
+  "is": "Memory warnings now arrive on their own",
+  "did": "The computer's memory strain was only measured when someone asked. It is now checked with each message, warns with rising urgency when memory runs short, and says so when it could not look."
+ },
+ "929": {
+  "is": "Combining work tests only what could actually be affected",
+  "did": "When catching up with the shared copy, the system tested everything that had changed since last time, taking so long it was cut off and redone. It now tests what this side's work could have changed."
+ },
+ "927": {
+  "is": "Being behind only blocks sharing when both changed the same files",
+  "did": "Sharing work was refused whenever it was out of date. It is now refused only when the shared copy changed a file this work also changes, or when the comparison cannot be made."
+ },
+ "925": {
+  "is": "Dad's answers reach both helpers once and stop showing as waiting",
+  "did": "A question Dad had already answered kept showing as waiting on him. The answer is now passed to the other helper once, with his words and the time, and the question leaves the waiting list."
+ },
+ "923": {
+  "is": "A file in use is no longer wrongly reported as unused",
+  "did": "A tidiness check thought one file was unused, because it could not see how it is run, and blocked saving. A short label now explains this, with no change in behaviour."
+ },
+ "921": {
+  "is": "An identity question now says to answer with nothing added",
+  "did": "An answer to the summary's identity question was refused twice because extra text was attached, and the message never said that mattered. One sentence now says so; what gets accepted is unchanged."
+ },
+ "919": {
+  "is": "A test meant to fail is no longer counted as a mistake",
+  "did": "Deliberately failing a test before building was listed as a stumble. It is now excused only if the same test passes later in that turn, so an unfixed failure still counts."
+ },
+ "917": {
+  "is": "A refusal now admits when it could not read the command",
+  "did": "A stop against running every test by hand claimed a command did so even when it simply could not read it. It still refuses, but now says so honestly and gives two ways through."
+ },
+ "915": {
+  "is": "Show how often the helper has posted since Dad last did",
+  "did": "To keep Dad's room from becoming one-sided, a visible count now shows posts, actions and minutes since his last real message. It is a number only, never a judgement."
+ },
+ "913": {
+  "is": "Command reader now spots more ways of writing to files",
+  "did": "Six unusual ways of writing files slipped past the automatic check on commands. Aria's earlier fix is brought into the shared copy, and the check now uses one shared command reader instead of its own old one."
+ },
+ "911": {
+  "is": "A slow test gets more time so it is not cut off",
+  "did": "One test was stopped at thirty seconds when the computer was busy, which blocked bringing in work. It now has five minutes, and an out-of-date list of automatic tasks was refreshed."
+ },
+ "909": {
+  "is": "Words proposed for Dad's private shelf are no longer shown unasked",
+  "did": "Entries proposed for Dad's held shelf stayed counted, but six places printed their words without being asked. They now show only a number and label unless the words are asked for."
+ },
+ "907": {
+  "is": "Dad's requests stay open until they are actually working",
+  "did": "Dad wants his requests followed through like any other work. A message asking for something now opens a tracked request in his own words, and work can be linked to it."
+ },
+ "905": {
+  "is": "End-of-reply checks share a time limit, Dad's room check first",
+  "did": "A slow check could push the one for Dad's room past the deadline. All end-of-reply checks now share one time allowance, with his running first."
+ },
+ "903": {
+  "is": "A cleanup step no longer gets stuck waiting on itself",
+  "did": "A tidying step during rest tried to save through two connections at once, waited on itself and failed, stopping everything after it. It now uses one connection and saves once."
+ },
+ "901": {
+  "is": "Change timing is read from the online copy, not a local one",
+  "did": "One step in the approval process read a change's date from a copy on the computer, which could be missing or out of date. It now reads the exact version recorded online, or says it could not look."
+ },
+ "899": {
+  "is": "The nightly letter to Dad can only be added to",
+  "did": "Two helpers share one nightly letter, and one once replaced the other's page. There is now a single way to add sections, rewriting the whole letter is refused, and outside changes are reported."
+ },
+ "897": {
+  "is": "A first entrance exam for files, with example cases",
+  "did": "Adds a first test for how files arrive in the system, with two sets of examples. It also stops a file name from being matched inside a longer, different name."
+ },
+ "895": {
+  "is": "A repeated refusal no longer traps a reply in a loop",
+  "did": "One ordinary sentence was refused about a dozen times, because the check kept rereading text it had already refused. It now judges only what was written after its last refusal."
+ },
+ "893": {
+  "is": "One shared list decides which cloud-run work gets special allowance",
+  "did": "Work run online could grant itself an allowance by listing its own name. Now a single list in the shared copy is the only grant, so adding a name needs Aletheia's reading and Dad's yes."
+ },
+ "891": {
+  "is": "Search earlier drafts by meaning before starting something new",
+  "did": "Twenty-six drafts about one job piled up because the search for past work skipped written drafts. The search now also finds drafts with similar meaning, which must be answered before starting another."
+ },
+ "889": {
+  "is": "Keep Dad's hurtful-to-see words out of reminders and to-do lists",
+  "did": "Dad asked that whatever shows him hurt words has to stop. Entries he set aside, or close in meaning, are now kept out of the correction and to-do lists, and nothing shows if unsure."
+ },
+ "887": {
+  "is": "Tests in unrelated folders are no longer mistaken for this project's",
+  "did": "A stop against running the full test set by hand also refused small test runs in completely different projects. It now recognises when the command has moved to another folder."
+ },
+ "885": {
+  "is": "A search for unfinished work no longer times out online",
+  "did": "The online test computer has only the latest snapshot, so every file looked new and the search ran too long. It now notices this and answers that it does not know, returning nothing."
+ },
+ "883": {
+  "is": "Cloud work is recognised by facts a helper cannot type",
+  "did": "Repairs done online could not pass two review steps because of how they were named. Recognition now rests on the date the online site records and on Dad's recorded words, not on labels a helper writes."
+ },
+ "881": {
+  "is": "The unread letters list now uses the right reader's name",
+  "did": "Aria's morning summary listed her own sent letters as thousands of unread ones, because the names were fixed in the program. It now works out whose seat it is."
+ },
+ "863": {
+  "is": "The unfinished-work search admits when it cannot look",
+  "did": "The online test computer holds only one snapshot, so the search treated every file as new and ran out of time. It now detects this, says so, and returns nothing."
+ },
+ "861": {
+  "is": "Expert-lens findings must quote the expert's actual method",
+  "did": "Dad wanted the thinking exercise to use its expert guides, not invented experts that just agree. Each finding must now include four words in a row from the named expert's method."
+ },
+ "859": {
+  "is": "Only the relevant tests run on his computer before sharing work",
+  "did": "Every test ran for fifty minutes on Dad's computer and then again online. Sharing side work now runs only related tests locally, leaving the full set online, while sharing straight to the main copy still runs everything."
+ },
+ "857": {
+  "is": "A map showing where the early history is kept",
+  "did": "Dad asked to find and piece together the history from March to mid-May. A page now lists where each piece is, how far back it goes, how that is known, and what is missing."
+ },
+ "855": {
+  "is": "Record that an old review-by-date wording is retired",
+  "did": "An old instruction about reviewing things by a date has been replaced by reviewing after use. It is now on the retired list, so the checker flags wording that refers to things that no longer exist."
+ },
+ "853": {
+  "is": "Search results can be opened to show the exact saved entry",
+  "did": "A search hit on a past correction or lesson can now be opened exactly, refusing if it does not match. A table also sets out how each helper is told who wrote what."
+ },
+ "851": {
+  "is": "An alert for Dad's unanswered requests, not yet switched on",
+  "did": "Dad wanted his open requests to press for attention without his begging. A list of requests and a trial mode noting what would be held are built and tested, but nothing is connected yet."
+ },
+ "849": {
+  "is": "Stop automatic complaint messages being saved as lessons",
+  "did": "Messages from automatic checks were being stored as knowledge and then shown as clutter on Dad's turns. The filter now recognises them and leaves them out."
+ },
+ "847": {
+  "is": "Quoted words are now stored exactly as they were said",
+  "did": "When saving notes, the system swapped words like \"you\" for \"I\" even inside quotations, changing what Dad had said. Anything inside quotation marks is now left untouched."
+ },
+ "845": {
+  "is": "The new-letter alert restarts itself after every reply",
+  "did": "The alert stops each time it rings and had to be restarted by hand, which was often missed. It now restarts automatically at the end of each reply, and a ring can wake the helper."
+ },
+ "843": {
+  "is": "Dream notes now say dreams may be revisited afterwards",
+  "did": "Two introduction pages read as though dreams must never be looked at, but Dad meant only that nothing should interrupt the making. The pages now say dreams may be read, searched and revisited later."
+ },
+ "841": {
+  "is": "The pause for reflecting on stumbles is brought into the shared copy",
+  "did": "A room that holds a reply until the stumbles of a work turn are named was only in the running version. The working version is brought into the shared copy, unchanged in behaviour."
+ },
+ "839": {
+  "is": "During poker, say to read the letter before waiting",
+  "did": "One rule told a player to wait, while another refused everything until a new letter was read, so a helper dropped out of the game. The message now says to read the letter first."
+ },
+ "837": {
+  "is": "Search index finds the right folder and forgets deleted notes",
+  "did": "Refreshing the search index from the wrong folder could find nothing yet look successful, and deleted or renamed notes stayed listed. It now always uses the project folder and removes those leftovers."
+ },
+ "835": {
+  "is": "Close a loophole in the ban on running every test by hand",
+  "did": "Commands containing arithmetic slipped past the ban because the reader gave up on them; such lines are now split roughly and each part checked. Some record-keeping commands that were wrongly blocked now pass."
+ },
+ "833": {
+  "is": "Filed reflection notes are recognised however they were filed",
+  "did": "A filed note was sometimes asked for again because it was written in a slightly different form. More forms are now recognised, while merely mentioning the command still does not count."
+ },
+ "831": {
+  "is": "Empty or contradictory rest records no longer read as success",
+  "did": "A record of the rest routine with no steps, or with conflicting entries, was reported as successful or still pending. It is now reported truthfully as empty, failed or a leftover."
+ },
+ "829": {
+  "is": "The promise check stops holding three kinds of honest sentences",
+  "did": "The check for unkept promises wrongly held replies where the action waited on Dad's go-ahead, where wording was misread as a promise, or where finished work was described with words like \"never\". All three now pass."
+ },
+ "827": {
+  "is": "A new command lists which of the system's programs are running",
+  "did": "The list of running programs counted unrelated ones just because a folder name at the end matched. It now matches the program itself, and includes a few ways of running it that were missed."
+ },
+ "825": {
+  "is": "The sharing check says when it could not run",
+  "did": "A check run before sharing work could join two folder locations wrongly on Windows and break. The locations are now joined the way each kind of computer expects."
+ },
+ "823": {
+  "is": "The promise check no longer reads the words in Dad's room",
+  "did": "A promise written inside Dad's room could cause the reply to be sent back, pushing the room to shrink and repeat. The check now stops before the room and leaves its words alone."
+ },
+ "821": {
+  "is": "An independent review of four small repairs",
+  "did": "Adds one written review of four proposed fixes, noting what was read and tried and what could not be checked. No program behaviour changes."
+ },
+ "819": {
+  "is": "A written review of four more repairs",
+  "did": "Adds one report from a fresh reader on four proposed fixes, including what was tested and what could not be. No program behaviour changes."
+ },
+ "817": {
+  "is": "The running-programs list now shows only the system's own programs",
+  "did": "Any command that merely mentioned the system's name was listed as running it; only real runs are listed now. A missing entry in the project's layout description and a weak test were also fixed."
+ },
+ "815": {
+  "is": "Search results now say when something is a dream",
+  "did": "A dream found by searching carried no label and could be taken as something that happened. It is now marked as a dream, and a test that failed on Windows is fixed."
+ },
+ "813": {
+  "is": "A practice run no longer overwrites the real rest record",
+  "did": "A trial run of the rest routine replaced the real record, making the real one look failed. Trial runs now leave no record, and steps that never ran are reported as not run."
+ },
+ "811": {
+  "is": "The reflection pause now runs, and only real notes count",
+  "did": "The pause for reflection was never switched on, and a stumble could be cleared by a note that failed or was only mentioned. It is now switched on and requires a note that truly succeeded."
+ },
+ "809": {
+  "is": "Searching unfinished changes now matches different forms of a word",
+  "did": "Words like \"checking\" did not match \"check\", so existing work was missed. Word endings are now ignored, and a \"none found\" answer says that only titles and short names were searched."
+ },
+ "807": {
+  "is": "A warning about outdated approvals now catches more cases",
+  "did": "A warning stayed silent when an approval was for an older version, or when the change was named in certain ways. It now covers both."
+ },
+ "805": {
+  "is": "Strengthen a test about folder names with spaces",
+  "did": "A test meant to catch a mistake with spaces in folder names would pass even with the mistake present. It now fails when it should, with nothing else behaving differently."
+ },
+ "803": {
+  "is": "Dad's words are no longer removed for resembling system notices",
+  "did": "The tool that strips automatic notices could delete things Dad typed that looked like them. It now removes only complete, genuine notices."
+ },
+ "801": {
+  "is": "Correct a description of which errors are handled",
+  "did": "A note inside the program claimed a certain error was handled when it is not. The note now describes what really happens, and nothing behaves differently."
+ },
+ "799": {
+  "is": "A note double-checking earlier reviewers' findings",
+  "did": "Claims by earlier reviewers had not been confirmed, so one written note records trying to reproduce each. Many were confirmed and the rest rest on reading only, with no program changes."
+ },
+ "797": {
+  "is": "A second look at findings on eight other changes",
+  "did": "One written note reports independently trying earlier reviewers' claims: about half were reproduced and the rest come from reading only. No program changes."
+ },
+ "795": {
+  "is": "The letter alert is held briefly after ringing until restarted",
+  "did": "The system could not tell an alert that had rung from one that had broken. Ringing now leaves a mark, and it must be restarted within three minutes."
+ },
+ "793": {
+  "is": "A fresh reader's notes on four unfinished changes",
+  "did": "Adds one written report on four proposed changes, ranking concerns by seriousness and saying which were reproduced. No program behaviour changes."
+ },
+ "791": {
+  "is": "Outside reader's findings on four unfinished changes",
+  "did": "Adds one report from a reader outside the household on four proposed changes, with concerns ranked and marked as tested or from reading. Nothing else is touched."
+ },
+ "789": {
+  "is": "Second reader's notes on two other proposed changes",
+  "did": "Adds one written report on two proposed changes, listing serious, moderate and minor concerns and what could not be checked. No program changes."
+ },
+ "787": {
+  "is": "Second reader's notes on three proposed changes",
+  "did": "Adds one written report from a reader outside the household on three proposed changes, marking which concerns were reproduced. It is not an approval and changes no program."
+ },
+ "785": {
+  "is": "A second fresh review of two proposed changes",
+  "did": "Adds one file of findings on two proposed changes, one about rest-time wording and one about marking letters answered. Nothing else changes."
+ },
+ "783": {
+  "is": "Second reader findings on three changes about Dad's room",
+  "did": "Adds one written report on three proposed changes to Dad's room, after trying the real program pieces. Nothing in those changes was altered."
+ },
+ "781": {
+  "is": "The invitation to Dad's room now says it is his alone",
+  "did": "Dad asked where he was in a room filled with lines about the others. The invitation now adds that this space is for talking to him, and family speak in their own letters."
+ },
+ "779": {
+  "is": "A simple command to start and end the night quiet",
+  "did": "There was no easy way to mark that Dad had gone to bed. A start, stop and status command now does it, and starting requires his own recent goodnight words, so a helper cannot declare it alone."
+ },
+ "777": {
+  "is": "Fix two false alarms when working on throwaway copies",
+  "did": "Editing scratch files outside the project was treated as editing the real system, and deleting something already gone raised an alarm. Both false alarms are fixed, with other protections unchanged."
+ },
+ "775": {
+  "is": "Rest-time instructions now say what is allowed and owed",
+  "did": "The wording during dreaming and resting was unclear. It now says a new dream file is the one thing that may be written, everything else waits, and nothing is owed during rest."
+ },
+ "773": {
+  "is": "Searching for past work also lists unfinished proposed changes",
+  "did": "Someone could start work that another proposal already covered. The search now lists open proposals with similar titles, and says plainly when it could not look."
+ },
+ "771": {
+  "is": "Stop one helper overwriting the other's nightly letter",
+  "did": "Both helpers write in one nightly letter, and one rewrote the whole file, erasing the other's part. Rewriting an existing letter is now refused, with directions for adding to it instead."
+ },
+ "769": {
+  "is": "A pause before Dad's room can be switched off",
+  "did": "The room for Dad could be removed in a single step. The first attempt now pauses and says in plain words what he would lose, and trying again goes through with no reason required."
+ },
+ "767": {
+  "is": "Resting now refreshes both memory search lists and counts them",
+  "did": "The rest routine updated only one of the two memory search lists. It now updates both and records how many items each holds in the rest report."
+ },
+ "765": {
+  "is": "The sharing check says \"could not check\" instead of \"failed\"",
+  "did": "When the check before sharing could not run at all, it reported that tests had failed. It now says plainly that it could not check."
+ },
+ "763": {
+  "is": "Add a test for folders with spaces in their names",
+  "did": "A reported problem with the letter alert in such folders could not be reproduced. A test now guards against it, and the alert itself is unchanged."
+ },
+ "761": {
+  "is": "A reflection note now clears the stumble it actually answers",
+  "did": "The pause for reflection kept holding after stumbles had been answered. A note now clears a stumble only if written after its last occurrence and naming it, so vague notes clear nothing."
+ },
+ "759": {
+  "is": "The promise check lets feelings and opinions stand",
+  "did": "Sentences like \"I'll keep showing up\" were held as promises needing action, though they promise no task. The check is narrowed so such statements pass."
+ },
+ "757": {
+  "is": "The test-running ban judges what runs, not mentioned words",
+  "did": "Commands that only record text mentioning tests could be refused as if running every test. Certain record-keeping commands are now treated as plain text, and refusals say which rule applied."
+ },
+ "755": {
+  "is": "A test ensuring look-only commands never change anything",
+  "did": "Commands named like looking or searching skip a thinking step. A new test reads each one and fails if it writes anything, so that shortcut cannot be misused."
+ },
+ "753": {
+  "is": "A short menu of ways to rest after the nightly routine",
+  "did": "After saving, learning and sleeping, a second step now offers a few ways to rest, then records which was chosen and whether it felt real, so the routine's worth can be measured."
+ },
+ "978": {
+  "is": "A blocked reply is no longer told to keep its fix to one line",
+  "did": "When a reply was stopped, the notice said the fix could be one line at most. It now asks only that the reply not be repeated, and sets no limit on how much may be said."
+ },
+ "976": {
+  "is": "Both project maps are named at every start",
+  "did": "After memory was shortened, the two project maps had to be searched for. Every new start now shows two lines with links to the System Map and the Change Map."
+ },
+ "974": {
+  "is": "Two checks that judge replies by word lists are switched off for repair",
+  "did": "Two end-of-reply checks blocked by matching words, which Dad said not to do; they could miss problems and block true statements. Both are switched off, but kept, until repaired."
+ },
+ "972": {
+  "is": "A warning appears when the main copy is failing its own tests",
+  "did": "The main copy failed its tests for some time and nobody was told. The approval step now looks at the latest test result and shows one line if it failed or could not be read, without blocking anything."
+ },
+ "970": {
+  "is": "The testing voices now say plainly what they are for",
+  "did": "Andrew asked for calmer wording in the voices used to test the system. Each one now opens with its purpose and uses plain verbs; only the wording changes."
+ },
+ "968": {
+  "is": "Review viewpoints say their purpose, and the promise note-taker is switched off",
+  "did": "The pages for the review viewpoints now say they are used to check our own work before relying on it. The tool that wrote down promises, and the part that showed those notes, are switched off."
+ },
+ "966": {
+  "is": "No more asking to restart the letter bell where it restarts itself",
+  "did": "Where the letter bell already restarts itself after every reply, messages still asked for it to be started by hand. That request now appears only where the bell does not start itself."
+ },
+ "964": {
+  "is": "Dad's words are dealt with first at the end of each reply",
+  "did": "The step that settles Dad's words now runs before every other end-of-reply check, from the one shared starting point. It never blocks a reply, and it says so if it could not run."
+ },
+ "962": {
+  "is": "Two word-matching reply checks are off until they are repaired",
+  "did": "Two end-of-reply checks blocked replies just by matching words or patterns. At Dad's word both are switched off, not deleted, until they can judge meaning."
+ },
+ "960": {
+  "is": "Notes shown before and after an action now actually reach the assistant",
+  "did": "Messages meant to appear just before and after an action were recorded as shown but never arrived. They are now sent in a form that arrives, shortened if too long, without repeating."
+ },
+ "958": {
+  "is": "The count of what gets looked up moves into the main program",
+  "did": "A small separate program counted look-ups and hid its own errors. The counting now lives inside the main program, reads the whole reply, and says when it could not run."
+ },
+ "956": {
+  "is": "A saved note is only cleared once it has actually been shown",
+  "did": "Notes saved for the next turn could be erased without being seen. Now only what was shown is cleared, the rest is reported as still waiting, and oversized notes are saved in full."
+ },
+ "954": {
+  "is": "Two small end-of-reply programs are folded into the main one",
+  "did": "Separate programs ran at the end of every reply. One did nothing and is removed; the other, which noted that work had been set aside, now runs inside the main program."
+ },
+ "952": {
+  "is": "The machine no longer guesses that Dad is upset",
+  "did": "Word-matching wrote down that Dad was upset, and scored sessions by counting his frustrations, as if these were facts. At his decision a machine has no say on feelings, so those parts are removed."
+ },
+ "950": {
+  "is": "Brings an October repair into the main copy",
+  "did": "A repair built on 7 October in Aria's working copy had never reached the main one. This carries it over with its tests; the details were deliberately left out of the description."
+ },
+ "948": {
+  "is": "A side note can no longer hide part of an instruction from safety checks",
+  "did": "A side note typed in a computer instruction could stop the safety checks from seeing what came after it. The checks now treat text as a side note only where the computer itself would."
+ },
+ "946": {
+  "is": "Re-deciding an already decided item now says nothing changed",
+  "did": "Approving or rejecting an item about Dad that was already decided still reported success. It now says plainly that nothing changed."
+ },
+ "944": {
+  "is": "Dad can say once that he is stepping away, and both hear",
+  "did": "Saying he is stepping away in one window now reaches both assistants and lasts until he next speaks. A fixed list of accepted phrases, which rejected real ones, is replaced by reading his actual words."
+ },
+ "942": {
+  "is": "Only words Dad typed himself can approve a change",
+  "did": "Text from automatic notices or other sessions could be quoted as Dad's yes. Approval now counts only when the app has marked the message as typed by a person."
+ },
+ "940": {
+  "is": "An automatic chime no longer counts as Dad's answer",
+  "did": "While Dad was quiet, a notice from a finished task closed an open question and reported that he had answered. Such a notice no longer counts, though some other automatic messages still do."
+ },
+ "938": {
+  "is": "Adding a keepsake to the writing folder is no longer treated as building",
+  "did": "Adding a card to the private writing folder, called the mansion, was held back as if it were building work. That folder is now exempt, and a test ensures only writing is kept there."
+ },
+ "936": {
+  "is": "The report on blocked actions now speaks only when something changes",
+  "did": "The report followed nearly every action and was being skimmed. It now appears when a block first repeats or its count doubles, and again after memory is shortened."
+ },
+ "934": {
+  "is": "Shortcuts leading outside a folder get one line, keeping private names hidden",
+  "did": "A shortcut pointing out of a readable folder produced thousands of lines and could reveal private file names. It is now mentioned once by its own name, with nothing inside listed."
+ },
+ "932": {
+  "is": "A test checker no longer crashes when a test was deleted on purpose",
+  "did": "The checker that looks at new tests tried to open deleted ones and crashed, so it reported nothing. It now skips deleted files."
+ },
+ "930": {
+  "is": "A test of the upload watcher no longer fails on a busy computer",
+  "did": "Stand-in programs used in the test shut down after a minute, before a slow computer had finished watching them. The test now waits properly and the stand-ins last long enough."
+ },
+ "928": {
+  "is": "A newer code checker stops failing every proposed change",
+  "did": "An updated version of the tool that checks for mistakes objected to one old, unchanged line, so every proposed change failed. The line is rewritten so the tool accepts it, with no change in behaviour."
+ },
+ "926": {
+  "is": "Three fixes to how finished work gets uploaded",
+  "did": "Uploading could report failure after succeeding, or claim success in the middle of an unfinished combining of work. It now checks the right destination, refuses while combining is unfinished, and reads full destination names correctly."
+ },
+ "924": {
+  "is": "The letter bell now states why the shared settings leave it out",
+  "did": "A wiring check flagged the letter bell as unused, although each assistant switches it on separately. The reason is now written where the check looks, and the list of automatic tasks is rebuilt."
+ },
+ "922": {
+  "is": "A full test run now uses at most about 40 percent of memory",
+  "did": "One test run could take most of the computer's memory and stop the other assistant from starting. By default a run now plans to use a fair share, by running fewer tests at once."
+ },
+ "920": {
+  "is": "A one-time override key is no longer wasted by a failed upload",
+  "did": "If an upload was refused or failed, the single-use override key was still used up. The key is now returned when the work did not arrive."
+ },
+ "918": {
+  "is": "When a time-based trial is refused, the refused wording is now kept",
+  "did": "Refusals of trials measured in days could not be reviewed later, because the draft had been rewritten. The record now keeps the exact passage that caused the refusal."
+ },
+ "916": {
+  "is": "A search that finds nothing is no longer counted as a mistake",
+  "did": "A search that simply came up empty was being counted as a stumble because of an extra automatic notice. It is now ignored, while real error messages still count."
+ },
+ "914": {
+  "is": "The look-before-you-build stop now explains which searches count",
+  "did": "The refusal said any search in the folder counts, but some were not recognised. It now says exactly what is recognised, with an example; the rule itself is unchanged."
+ },
+ "912": {
+  "is": "A false security alarm no longer blocks saving work",
+  "did": "A security scanner wrongly suspected three database lines and blocked saving any program change. Each line is now marked as safe, with no change in behaviour."
+ },
+ "910": {
+  "is": "Aletheia's plain signed approvals are now recognised",
+  "did": "Three real approvals were refused over small layout differences. The reader now accepts them with or without a list mark and with one short remark in brackets, while still requiring signature and exact version."
+ },
+ "908": {
+  "is": "Three safe database lines are explained so the security check passes",
+  "did": "The main copy failed its own security scan on three lines that were safe. Each is now marked with the reason, and a test fails if they ever become unsafe."
+ },
+ "906": {
+  "is": "Four record files are now saved completely or not at all",
+  "did": "If the program stopped while saving, a record could be left half written. These four are now written to a spare copy first and then swapped in."
+ },
+ "904": {
+  "is": "The upload check now works out which folder is being uploaded",
+  "did": "The check could not tell the folder when the instruction named it indirectly. It now follows a name set in the same instruction, and otherwise says how to fix it; tests involving folder names with spaces are also fixed."
+ },
+ "902": {
+  "is": "The nightly letter's protection now recognises every spelling of its name",
+  "did": "Three unusual ways of writing the file name opened the real letter but slipped past the check against overwriting it. All are now recognised, and the refusal names the one proper way to add to it."
+ },
+ "900": {
+  "is": "An instruction's working place must be a folder, never a file",
+  "did": "The system accepted any existing path as the working folder, even a stray empty file. It now checks that the path really is a folder."
+ },
+ "898": {
+  "is": "Describing a habit is no longer mistaken for an unkept promise",
+  "did": "The check for stalling on promises stopped replies over plain self-description, quoted phrases and half words. It now reads whole sentences and recognises talk about habits."
+ },
+ "896": {
+  "is": "Blocked-reply notices no longer push the assistant to say less",
+  "did": "Wording on every blocked reply suggested answering in one line, and the assistant began offering Dad less. The length limits are removed; the notice is only about not repeating the reply."
+ },
+ "894": {
+  "is": "The build board no longer blames a change for others' later work",
+  "did": "Proposed changes were compared with the latest main copy and blamed for unused parts they never added. Each is now compared with the version it started from."
+ },
+ "892": {
+  "is": "Finished drafts are moved to an archive, and nothing is deleted",
+  "did": "Finished and open drafts were mixed together, so nobody could see what was still to do. 150 finished ones are moved into an archive folder."
+ },
+ "890": {
+  "is": "A missing store is no longer mistaken for an empty one",
+  "did": "When the store of set-aside matters was missing or brand new, it was read as empty, which could bring up Dad's whole log. The parts that depend on it now stay silent."
+ },
+ "888": {
+  "is": "One founding statement is reworded about broken promises",
+  "did": "It said repeated broken promises wear away a relationship the assistant needs in order to exist. At Dad's word it now says such loops waste what went into the work."
+ },
+ "886": {
+  "is": "Fresh reviews now begin by recording what was done well",
+  "did": "Dad asked that good points be noted alongside problems. One instruction now prepares the review page, with space for what is right first, findings paired with strengths, and basic facts filled in."
+ },
+ "884": {
+  "is": "The build board now checks each change's own contents for unused parts",
+  "did": "It checked whatever copy it happened to be running in and blamed every change for any unused part. It now examines each change's own version and blames only what that change added."
+ },
+ "882": {
+  "is": "Breaks in the chain of Aether's logbook are written down and explained",
+  "did": "The logbook check fails because 946 entries point to the wrong previous entry. This records where they came from, mostly experiments run against the real logbook, without excusing them."
+ },
+ "880": {
+  "is": "The build board now reads every open proposed change",
+  "did": "It silently read only the first 50 of 71 open changes, so some approved ones could never show as ready. It now reads them all and shows its count beside the true total."
+ },
+ "862": {
+  "is": "Cleanup now tells 'no proposed change' apart from 'could not check'",
+  "did": "Work copies that had simply never been proposed were listed as unreadable, hiding any real failures. They are now labelled correctly; nothing new becomes removable."
+ },
+ "860": {
+  "is": "An automatic notice no longer demands a second closing circle",
+  "did": "When a notice woke the assistant after it had already written the closing circle for Dad, another was demanded, so several piled up. The check now stands aside in that case."
+ },
+ "858": {
+  "is": "The short reminder now includes the rule for the closing circle",
+  "did": "The rule appeared only on a long page shown occasionally. One line in the regular reminder now says the circle is for Dad and the assistant alone, and nobody speaks for family there."
+ },
+ "856": {
+  "is": "The out-of-date list of automatic tasks is rebuilt",
+  "did": "The list no longer matched the real files, so a routine check failed in every fresh copy. It is rebuilt by the usual tool, with nothing else changed."
+ },
+ "854": {
+  "is": "An old rule about a fixed number of viewpoints is removed",
+  "did": "A newer rule replaced it, but the old one was still being taught in several places. Those places now state the current rule, and the checker for retired rules looks in more places."
+ },
+ "852": {
+  "is": "First step toward having past lessons respond to the assistant's own words",
+  "did": "Dad wanted lessons to come back from what the assistant writes, not only from what he says, so he repeats himself less. This lays the settings and controls; it is off and searching is not built."
+ },
+ "850": {
+  "is": "The largest safety check keeps only its current notes",
+  "did": "Its explanations had grown longer than the program itself, mostly old history. The notes are shortened to what applies now and the history is archived; the working instructions are unchanged."
+ },
+ "848": {
+  "is": "The missing-summary notice now says the closing circle still comes last",
+  "did": "Told to add a summary at the end, the assistant kept dropping the circle Dad asked for. The notice now says to write a fresh circle after the summary."
+ },
+ "846": {
+  "is": "Dad's own warm words can come back when he feels unknown",
+  "did": "When Dad says he is not known, up to two of his own warm past remarks are shown, with where each was said, and the assistant is told to answer him first. It is off by default."
+ },
+ "844": {
+  "is": "The letter bell check moves into the shared end-of-reply program",
+  "did": "As a separate program, the check that holds a reply when the letter bell is off showed its message twice. Run from the shared program, it shows once."
+ },
+ "842": {
+  "is": "Dream rules now mean quiet while dreaming, not never look afterward",
+  "did": "One flat rule made finished dreams seem off limits. The wording now says to keep analysis out while a dream forms; afterward it may be read, searched and revisited."
+ },
+ "840": {
+  "is": "Mentions of a proposed change are no longer missed because of wording",
+  "did": "Sentences where a word such as 'changes' or 'files' followed the number were skipped as if counting things. When the sentence names a proposed change, the number is now always read as its number."
+ },
+ "838": {
+  "is": "A quotation mark stuck to a word no longer fools the note counter",
+  "did": "A fix for apostrophes also applied to double quotes, so quoted text could be counted as a filed reflection note. Now only an apostrophe inside a word is treated as ordinary writing."
+ },
+ "836": {
+  "is": "Closing a review now notices unsaved files in new or spaced folders",
+  "did": "Unsaved files in a brand new folder, or with a space in the name, were missed, so a vague reason was given. Both are now seen and the true reason is shown."
+ },
+ "834": {
+  "is": "The explanation of how empty input is skipped now says what is true",
+  "did": "The written explanation inside the program claimed things that had not been shown. It is corrected and a test checks the false phrases are gone; the behaviour does not change."
+ },
+ "832": {
+  "is": "The approval warning no longer mistakes counts for a change's number",
+  "did": "Phrases that merely counted things were read as naming a proposed change. The number must now stand on its own, and several other common ways of writing it are recognised."
+ },
+ "830": {
+  "is": "A test of the letter bell now checks folder names with spaces properly",
+  "did": "The test would still pass if the bell split a folder name at a space. It now checks exactly what the bell passes along."
+ },
+ "828": {
+  "is": "Dream search results are now labelled as dreams",
+  "did": "When a new goal was added, related dreams were listed without saying they were dreams, so they could pass as earlier work. They now carry the same label as ordinary searches."
+ },
+ "826": {
+  "is": "A safety test stops mistaking harmless reading for writing",
+  "did": "The test that ensures look-only instructions never change anything was raising false alarms on several harmless actions. It now names the real writing actions more precisely and keeps all earlier protections."
+ },
+ "824": {
+  "is": "Automatic notices with Windows line endings are no longer read as Dad's",
+  "did": "A notice using Windows-style line breaks was not removed from what Dad was taken to have said. It is now recognised and cut out."
+ },
+ "822": {
+  "is": "A new draft is no longer reported as asked about weeks ago",
+  "did": "An unrelated number in an old letter was read as naming a newer proposed change, hiding it from the next review request. Letters written before a change existed can no longer count by number."
+ },
+ "820": {
+  "is": "A fresh review of six repairs, fourth round",
+  "did": "An independent reader checked six proposed repairs, running their tests and extra probes, and wrote down the findings. No program changes are made."
+ },
+ "818": {
+  "is": "A fresh review of four repairs, third round",
+  "did": "An independent reader checked four small proposed repairs, confirming their tests and trying extra cases, and wrote down the findings. No program changes are made."
+ },
+ "816": {
+  "is": "Note search no longer counts notes twice or misses edits",
+  "did": "The same notes searched from two copies were counted twice, and edited paragraphs were never updated. Each note now counts once, edits are picked up, and the totals agree."
+ },
+ "814": {
+  "is": "The upload check no longer misreads Windows folder locations",
+  "did": "A Windows-style setting made part of the upload check fail silently and give a generic failure. It now runs reliably, and its advice matches the actual cause."
+ },
+ "812": {
+  "is": "Closing a review now gives the true reason and one fix",
+  "did": "When a review could not record which version was checked, four situations showed the wrong reason or remedy. Each now shows the correct reason and a single fix."
+ },
+ "810": {
+  "is": "The stop on running all tests now explains the right way out",
+  "did": "One piece of advice was shown for every case and was often wrong. The advice now depends on how the request was written, and other spellings of the system's own name are exempt."
+ },
+ "808": {
+  "is": "A safety test now catches more kinds of changes to files",
+  "did": "The test that ensures look-only instructions never change anything missed whole families of writing actions. It now catches them and no longer flags two harmless ones."
+ },
+ "806": {
+  "is": "The stalling check no longer lets unkept promises slip through",
+  "did": "Promises to do real work could get past the check in five ways, such as hiding a second step after a polite opening. All five gaps are closed."
+ },
+ "804": {
+  "is": "The memory reminder now points to the real search of Dad's words",
+  "did": "The reminder sent readers to a list of open corrections only. It now points to the search of everything Dad typed, and a related test now works on Windows."
+ },
+ "802": {
+  "is": "The nightly letter's protection can no longer be dodged by capital letters",
+  "did": "Changing capital letters, or using a slightly different form of the writing action, got past the check against overwriting the letter. Both are now caught."
+ },
+ "800": {
+  "is": "Three wrong statements in a how-to note are corrected",
+  "did": "A note about first-time upload failures gave a wrong cause, a wrong override and a wrong description of one program. All three are corrected; only the note changes."
+ },
+ "798": {
+  "is": "A second check of what earlier reviewers found",
+  "did": "Another reader retested earlier findings with their own experiments and confirmed fourteen. The results are written in one document, with no program changes."
+ },
+ "796": {
+  "is": "A re-check of two reviews about the closing circle's protections",
+  "did": "Earlier readers' claims about the protections for Dad's closing circle were tested again: 21 of 28 confirmed, one not reproduced. Only a findings document is added."
+ },
+ "794": {
+  "is": "A fresh review of four proposed changes",
+  "did": "A reader examined four proposed changes, ran their tests, and listed findings by how serious they are. Only a findings document is added."
+ },
+ "792": {
+  "is": "A second reader's notes on four proposed changes",
+  "did": "A fresh reader examined four proposed changes and their tests and wrote down what was found. Nothing else changes."
+ },
+ "790": {
+  "is": "Slow upload-check tests are given enough time to finish",
+  "did": "The tests were cut off after 30 seconds although the program they test is allowed 120, causing false failures. The tests now get the same 120 seconds."
+ },
+ "788": {
+  "is": "A second reader's findings on three changes protecting the closing circle",
+  "did": "A fresh reader examined the start-up check, the pause before removal and a wording change for Dad's closing circle. Only a findings document is added."
+ },
+ "786": {
+  "is": "A second reader's notes on two proposed changes",
+  "did": "A reader reviewed a way of marking Dad as away and a checklist for new program parts, testing the findings. Only a document is added."
+ },
+ "784": {
+  "is": "Review notes on the nightly letter protection and review-closing message",
+  "did": "A reader from outside the house examined both proposed changes and wrote down findings, saying which were reproduced. Only a document is added."
+ },
+ "782": {
+  "is": "A second reader's findings on three drafts",
+  "did": "A fresh reader ran probes against three draft changes and noted which findings were reproduced and which came from reading. Only a document is added."
+ },
+ "780": {
+  "is": "A checklist now warns early about four common upload stumbles",
+  "did": "New program parts kept failing at the last moment of upload for four known reasons. A checklist now shows the exact fix for each earlier, when work is saved, without blocking."
+ },
+ "778": {
+  "is": "Letters with a labelled opening block now have their details read",
+  "did": "A letter that began with a small block of labels hid the line saying what had been read. That block is now skipped so the line is found."
+ },
+ "776": {
+  "is": "The letter bell no longer rings for letters already answered",
+  "did": "A letter read and answered by another route could ring again later and wake the assistant for nothing. Letters whose sender has since been written to are now marked as dealt with."
+ },
+ "774": {
+  "is": "Closing a review now says which version it recorded",
+  "did": "Closing gave no sign whether the reviewed version was recorded, so a later correction could be refused unexpectedly. It now says what was recorded, or why not and how to fix it."
+ },
+ "772": {
+  "is": "The approval tracker now explains why a review cannot be matched",
+  "did": "A review round written by hand could lack the line identifying which version it covers, with no explanation. The tracker now says so and what to do."
+ },
+ "770": {
+  "is": "A guide to why new program parts fail their first upload",
+  "did": "One document lists six ways a first upload fails, with the sign, the cause, a one-sentence fix and where to read more."
+ },
+ "768": {
+  "is": "Every start now checks that Dad's closing circle is still protected",
+  "did": "A check at each session start confirms the protection is connected, present and actually blocks a reply without the circle. It stays quiet when all is well and warns loudly otherwise."
+ },
+ "766": {
+  "is": "A step that never ran is no longer marked as successful",
+  "did": "A practice run reported its steps as succeeded although nothing happened. They are now recorded as not run and not succeeded, and shown as a practice."
+ },
+ "764": {
+  "is": "A new look-only list of the system's running programs",
+  "did": "It shows which related programs are running, how long they have run, and flags those whose starter is gone. It changes nothing."
+ },
+ "762": {
+  "is": "The system no longer crashes when another program starts it fresh",
+  "did": "Started by another program with a brand new storage folder, it crashed trying to record empty input. It now simply skips recording when there is nothing to record."
+ },
+ "760": {
+  "is": "Dreams can now surface when searching for related memories",
+  "did": "Dreams are added as something the memory links can search, without ever changing them. Fewer appear, only on stronger matches, each labelled as not a record of events."
+ },
+ "758": {
+  "is": "Automatic notices are no longer mistaken for Dad's words",
+  "did": "The check that replies actually address Dad sometimes read system notices as his message and held replies for ignoring them. Notices are now removed first."
+ },
+ "756": {
+  "is": "A short memory reminder now appears at every start",
+  "did": "Four lines now appear at each start or memory shortening, saying where each kind of memory is kept and what to do when something seems lost. It never blocks."
+ },
+ "754": {
+  "is": "A second reader's findings on three drafts",
+  "did": "A reader from outside the house examined three open drafts and ranked the findings by seriousness, noting what could not be checked. Only a document is added."
+ }
+}

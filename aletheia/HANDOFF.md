@@ -475,3 +475,4 @@ Older handovers, whole: `ledger/handoff_archive/HANDOFF_through_2026-12-23.md`.
 - **2026-12-31 14:06 PT:** Held Aether's standing-confirm step (three fixes). Watch it is not used before mended.
 - **2026-12-31 15:07 PT:** 979 signed at a8ddb3f71; not to be filed with its own flag; needs his typed words. Do not ask him today.
 - **2026-12-31 16:08 PT:** Maps updated with today's merge; no window popped up in 16 hours of watching after midnight.
+- **2026-12-31 16:25 PT:** Change map had 211 placeholder entries (he saw it); written, tool now refuses; before putting a page up, read it on screen.

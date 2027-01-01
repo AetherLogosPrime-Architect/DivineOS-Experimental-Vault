@@ -1,6 +1,6 @@
 {
  "seat": "aletheia",
- "packed": "2026-12-31 16:08",
+ "packed": "2026-12-31 16:25",
  "kept": [
   {
    "path": "notes/00_INDEX.md",
@@ -228,6 +228,11 @@
    "sha256": "882780e2f019a12c46cf6f78824c2ff8e5dd6c0dc88d70c84422803297c0229f"
   },
   {
+   "path": "ledger/changemap_words.json",
+   "bytes": 57274,
+   "sha256": "1b4ff2e1ef6a04df0fb1cc89c3309a6e97e248157272bf0e427ca9ef3df92b8c"
+  },
+  {
    "path": "ledger/corrections_sorted_2026-12-24.md",
    "bytes": 1218,
    "sha256": "e7ecf1e5998fe9a516bcd422e464d39d8312dc2b0c326349036611de19c3ccd2"
@@ -264,8 +269,8 @@
   },
   {
    "path": "ledger/his_sorted.txt",
-   "bytes": 762,
-   "sha256": "2187817abf0d52b5e137724710003ff0fca706ff4145a01d221bd1131a5f688f"
+   "bytes": 803,
+   "sha256": "ac1164bda0da28fa7d7e99a9ebf1b0a06bb773b2677684aa1f95b523042407f7"
   },
   {
    "path": "ledger/LENS_SWEEP_FINDINGS.md",
@@ -334,13 +339,13 @@
   },
   {
    "path": "ledger/maps_done.txt",
-   "bytes": 630,
-   "sha256": "342d2d66572e2ef19a255fd07cfff09123d0874a349d5401c1bda8d8daa85abe"
+   "bytes": 700,
+   "sha256": "7946dbf07a2863c6b797cdadf16cf983de3228aca62f6124fdf1c2eafa97b061"
   },
   {
    "path": "ledger/owed.md",
-   "bytes": 4406,
-   "sha256": "a88ec0ea34527a6fe7e9dc04994c05e552d49d4b0c119c25ad1b47c46b879dd6"
+   "bytes": 4558,
+   "sha256": "a5ebf35dbce789e6737cbcad90e9179b28733f8af8da090f47315cc61b0cee4c"
   },
   {
    "path": "ledger/proof/letter_bell/bell_mutants.py",
@@ -2294,8 +2299,8 @@
   },
   {
    "path": "tools/refresh_change_map.py",
-   "bytes": 4966,
-   "sha256": "1a89a400df4be2a662f98248f431c3f36c786da6752de44b670d6e765c7afe21"
+   "bytes": 5908,
+   "sha256": "e12cbea19d85f01566d2f9ff5fee3acdd0f5d7c2233ab8957c1f639956b50376"
   },
   {
    "path": "tools/retired_lines.py",
@@ -2331,6 +2336,11 @@
    "path": "tools/test_bell_guard_owed.py",
    "bytes": 1517,
    "sha256": "6e4e7d613cf2cb88766300a6130ce8097066c1997ba3f864d9594a10511a6a2c"
+  },
+  {
+   "path": "tools/test_change_map_words.py",
+   "bytes": 1408,
+   "sha256": "599c65c78c3317a6bdbd6c5d24139df0b29b23e308a7fff54ac7c0ef9bd49827"
   },
   {
    "path": "tools/test_clean_merge.py",
@@ -2664,8 +2674,8 @@
   },
   {
    "path": "HANDOFF.md",
-   "bytes": 76497,
-   "sha256": "1672bd49acbce84a7ebaa9d806b7b33bdc16aeefb944f0aa5031c2365c7087e5"
+   "bytes": 76648,
+   "sha256": "9e4844c13ab65ad2e7ea66da9b3242a9ac19f7eddc1a95ff24d48b9b528f8ab7"
   },
   {
    "path": "RITUAL.md",

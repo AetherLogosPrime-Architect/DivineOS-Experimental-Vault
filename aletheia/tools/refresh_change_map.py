@@ -7,8 +7,11 @@ import re
 import subprocess
 import datetime
 
-HERE = pathlib.Path(__file__).resolve().parents[2] / "local_only" / "changemap"
+ROOT = pathlib.Path(__file__).resolve().parents[2]
+HERE = ROOT / "local_only" / "changemap"
+WORDS = ROOT / "aletheia_seat" / "ledger" / "changemap_words.json"
 src, out = HERE / "live.html", HERE / "out.html"
+out.unlink(missing_ok=True)  # a failed run must leave nothing to put up
 html = src.read_text(encoding="utf-8")
 
 # The saved file is the whole served page; the publisher adds its own wrapper, so keep only the body content.
@@ -25,6 +28,15 @@ raw = subprocess.run(
     capture_output=True, text=True, encoding="utf-8", check=True,
 ).stdout
 live = json.loads(raw)
+
+
+PLACEHOLDERS = ("not been written", "not written yet", "Added after the last update", "Title only")
+
+
+def unwritten(p):
+    """True when an entry has no plain words of its own."""
+    text = (p.get("is") or "", p.get("did") or "")
+    return not all(t.strip() for t in text) or any(x in t for t in text for x in PLACEHOLDERS)
 
 
 def day(s):
@@ -45,53 +57,72 @@ for g in live:
         by_n[n] = {
             "n": n, "t": g["title"], "s": s, "c": day(g["createdAt"]), "m": day(g["mergedAt"]),
             "x": day(g["closedAt"]) or day(g["createdAt"]), "k": "new",
-            "is": "Added after the last update of this map",
-            "did": "Its plain-words explanation has not been written yet; the title is the only description here.",
+            "is": "", "did": "",
         }
         added += 1
 
+words = json.loads(WORDS.read_text(encoding="utf-8")) if WORDS.is_file() else {}
+for p in by_n.values():
+    w = words.get(str(p["n"]))
+    if w:
+        p["is"], p["did"] = w["is"].strip(), w["did"].strip()
+
 prs = sorted(by_n.values(), key=lambda p: p["n"])
+
+# Dad, 2026-12-31: "The change map has all placeholder texts.." A page with one unwritten entry is not built.
+missing = [p for p in prs if unwritten(p)]
+todo = HERE / "todo.tsv"
+if missing:
+    todo.write_text("".join(f'{p["n"]}\t{p["t"]}\n' for p in missing), encoding="utf-8")
+    raise SystemExit(f"NOT BUILT: {len(missing)} entries have no plain words. Write them into {WORDS.name}; numbers are in {todo}.")
+
 page = re.sub(r"const PRS = \[.*?\];\n", lambda m: "const PRS = " + json.dumps(prs) + ";\n", page, count=1, flags=re.S)
 
-# Rebuild the "waiting right now" rooms from GitHub's state only, honestly labelled.
-import time
-last = re.search(r'const ASOF = "([A-Z][a-z]+ \d+, \d{4})', page)
-since = time.strftime("%Y-%m-%d", time.strptime(last.group(1), "%B %d, %Y")) if last else "2026-12-07"
-since_words = last.group(1) if last else "the last rebuild"
-merged_since = [g for g in live if g["state"] == "MERGED" and day(g["mergedAt"]) >= since]
+
+def local_day(stamp):
+    return datetime.datetime.fromisoformat(stamp.replace("Z", "+00:00")).astimezone().date()
+
+
+def spoken(d):
+    return d.strftime("%B %d").replace(" 0", " ")
+
+
+since = datetime.date.today() - datetime.timedelta(days=2)
+merged_since = [g for g in live if g["state"] == "MERGED" and local_day(g["mergedAt"]) >= since]
 open_ready = [g for g in live if g["state"] == "OPEN" and not g["isDraft"]]
 open_draft = [g for g in live if g["state"] == "OPEN" and g["isDraft"]]
 
 
 def item(g, where):
-    return {"n": g["number"], "name": g["title"], "is": "Title only; explanation not written yet.", "does": "", "where": where}
+    p = by_n[g["number"]]
+    return {"n": g["number"], "name": p["is"], "is": "", "does": p["did"], "where": where}
 
-
-# A claim about what is waiting on Dad is only written when the data makes it true (Dad 2026-11-10:
-# "nothing is waiting on you" is a fact only if checked; "nothing needs you" is never written).
-every_one_is_a_draft = all(g["isDraft"] and g["state"] == "OPEN" for g in open_draft)
-if every_one_is_a_draft:
-    draft_claim = ("No yes from you is waiting on any of these, because a draft still has its own steps ahead of it "
-                   "before it asks you for one (checked: all %d are open drafts on GitHub). " % len(open_draft))
-else:
-    draft_claim = "Not every item here is a draft on GitHub, so nothing is claimed about whether a yes is waiting. "
 
 rooms = [
-    {"cls": "ready", "title": "Went in since the last update",
-     "note": f"{len(merged_since)} changes merged on or after {since_words}, read from GitHub on the date shown above.",
-     "items": [item(g, "Merged " + day(g["mergedAt"]) + ".") for g in sorted(merged_since, key=lambda g: g["mergedAt"], reverse=True)]},
-    {"cls": "wait", "title": "Open and out of draft",
-     "note": "Open pull requests that are no longer drafts. Who each one is waiting on was NOT re-judged in this rebuild: October 31 was the last time that was worked out by hand.",
-     "items": [item(g, "Open, not a draft.") for g in sorted(open_ready, key=lambda g: g["number"])]},
-    {"cls": "next", "title": "Drafts and branches",
-     "note": "Drafts only. " + draft_claim + "Whether any of them matters to you is a different question and was NOT re-judged in this rebuild.",
-     "items": [item(g, "Draft.") for g in sorted(open_draft, key=lambda g: g["number"])]},
+    {"cls": "ready", "title": "Went in these last three days",
+     "note": f"{len(merged_since)} changes that are now part of the system.",
+     "items": [item(g, "Went in " + spoken(local_day(g["mergedAt"])) + ".") for g in sorted(merged_since, key=lambda g: g["mergedAt"], reverse=True)]},
+    {"cls": "wait", "title": "Finished being built, not in yet",
+     "note": f"{len(open_ready)} changes.",
+     "items": [item(g, "Not in yet.") for g in sorted(open_ready, key=lambda g: g["number"])]},
+    {"cls": "next", "title": "Still being built or checked",
+     "note": f"{len(open_draft)} changes. Each still has its own steps ahead of it.",
+     "items": [item(g, "Not finished.") for g in sorted(open_draft, key=lambda g: g["number"])]},
 ]
+rooms = [r for r in rooms if r["items"]]
 page = re.sub(r"const OPEN = \[.*?\];\n", lambda m: "const OPEN = " + json.dumps(rooms) + ";\n", page, count=1, flags=re.S)
 
-now = datetime.datetime.now().strftime("%B %d, %Y, %H:%M").replace(" 0", " ")
-page = re.sub(r'const ASOF = "[^"]*";', 'const ASOF = "' + now + ' (statuses and rooms rebuilt from GitHub; who-is-waiting-on-whom last judged by hand October 31)";', page, count=1)
+now = datetime.datetime.now()
+page = re.sub(r'const ASOF = "[^"]*";', 'const ASOF = "' + spoken(now) + now.strftime(", %Y") + '";', page, count=1)
 
+# The page's own wording and card layout.
+page = re.sub(r"<h2>Since this snapshot was taken</h2>.*?(?=<h2>Waiting right now</h2>)", "", page, count=1, flags=re.S)
+page = page.replace("<h2>Waiting right now</h2>", "<h2>What is moving now</h2>")
+page = page.replace('Each card says what the change is, what it does for you, and what it is waiting on.', 'Each card says what the change is about and where it stands.')
+page = re.sub(r"""\+'<p><b>What it is\.</b> '\+esc\(o\.is\|\|p\.is\|\|""\)\+'</p>'\s*\+'<p><b>What it does\.</b> """, """+'<p><b>What it does.</b> """, page)
+page = page.replace("<b>Waiting on.</b> ", "<b>Where it stands.</b> ")
+page = page.replace("""<span class="t">'+esc(p.t)+'</span>""", """<span class="t">'+esc(p.is)+'</span>""")
+page = page.replace("""+'<p><b>What it is.</b> '+esc(p.is||"")+'</p><p><b>What it did.</b> '""", """+'<p><b>What it did.</b> '""")
 out.write_text(page, encoding="utf-8")
 print("live PRs:", len(live), "| statuses changed:", changed, "| new added:", added,
       "| rooms:", len(merged_since), "merged since,", len(open_ready), "open,", len(open_draft), "drafts")

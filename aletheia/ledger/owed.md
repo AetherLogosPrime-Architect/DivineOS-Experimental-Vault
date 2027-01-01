@@ -40,3 +40,5 @@
 - [w] His ask (12-31): only land the eight (832 950 964 969 975 976 977 978), close nothing (typed to Aether 11:50) | waiting on: Aether and Aria, walks and readings; I re-read any head that moves
 - [x] His standing word (12-31): keep finding real work while the others have the next move
 - [w] 975 follow-up: bookkeeping tools must not count as acting; typed bypass phrase | waiting on: Aria, after 975 lands
+
+- [x] His ask (12-31): the change map is all placeholder text: fix it | done 12-31: 211 entries written, tool refuses placeholders, page read on screen
