@@ -22,6 +22,8 @@ from __future__ import annotations
 
 import argparse
 import datetime
+import json
+import subprocess
 import pathlib
 import re
 import sys
@@ -127,19 +129,53 @@ def walk_missing(walked, sha) -> str:
     return "" if not open_ones else "lenses not answered: " + "; ".join(open_ones)
 
 
-def new_work_refusal(number, lands_old, seat=SEAT) -> str:
-    """Dad asked many times that nothing new be started while the pile sits, and on 2026-12-30 said his guiding had
-    stopped working. Notes did not hold it: I signed a new one hours after saying it would wait. A request cannot
-    merge without my CONFIRMS, so the stop lives here. ledger/freeze_new_work.txt holds the highest number that
-    existed when it began; delete the file when the pile is finished."""
+def finished_older(mark, since):
+    """How many requests numbered at or under `mark` went in or were closed after `since`. None: could not ask."""
     try:
-        freeze = int((seat / "ledger" / "freeze_new_work.txt").read_text(encoding="utf-8").split()[0])
-    except (OSError, ValueError, IndexError):
+        raw = subprocess.run(["gh", "pr", "list", "--repo", "AetherLogosPrime-Architect/DivineOS-Experimental", "--state",
+                              "closed", "--limit", "200", "--json", "number,closedAt"],
+                             capture_output=True, text=True, encoding="utf-8", timeout=60, check=True).stdout
+        began = datetime.datetime.fromisoformat(since)
+        return sum(1 for r in json.loads(raw)
+                   if r["number"] <= mark and datetime.datetime.fromisoformat(r["closedAt"].replace("Z", "+00:00")) > began)
+    except (OSError, subprocess.SubprocessError, ValueError, KeyError):
+        return None
+
+
+def _rule(seat):
+    try:
+        return json.loads((seat / "ledger" / "two_for_one.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+
+
+def new_work_refusal(number, seat=SEAT) -> str:
+    """Dad, 2027-01-01: "the rule was never enforced but it was that 2 older things must be finished before you
+    start a new one, otherwise the pile never shrinks". A request cannot merge without my CONFIRMS, so it is
+    counted here. "Older" is anything numbered at or under the mark; "finished" is gone in, or closed."""
+    rule = _rule(seat)
+    number = int(number)
+    if not rule or number <= rule["mark"] or number in rule["started"]:
         return ""
-    if int(number) <= freeze:
+    done = finished_older(rule["mark"], rule["since"])
+    if done is None:
+        return f"#{number} is new work and I could not count what has been finished, so I do not sign it yet."
+    need = 2 * (len(rule["started"]) + 1)
+    if done >= need:
         return ""
-    return (f"#{number} is new work (opened after #{freeze}). Dad, 2026-12-30: we will build nothing else. I do not sign "
-            "it, with no exception.")
+    return (f"#{number} is new work. Two older things finish before one new one: {done} finished, {need} needed. "
+            "Holding it is fine; signing it waits.")
+
+
+def count_started(numbers, seat=SEAT):
+    """After a signed letter is written: each new request signed in it uses up its two."""
+    rule = _rule(seat)
+    if not rule:
+        return
+    for n in numbers:
+        if n > rule["mark"] and n not in rule["started"]:
+            rule["started"].append(n)
+    (seat / "ledger" / "two_for_one.json").write_text(json.dumps(rule, indent=1) + "\n", encoding="utf-8")
 
 
 def check_verdict(body, answers, no_receipt, seat=SEAT, was_held=None, tried=None, walked=None, lands_old=None):
@@ -161,7 +197,7 @@ def check_verdict(body, answers, no_receipt, seat=SEAT, was_held=None, tried=Non
         raise LetterRefused("this letter signs a verdict, and the card comes first. Answer all eight in a file (lines '1. ...' to "
                             "'8. ...') and pass --answers FILE.\n" + verdict_card(seat))
     for kind, number, sha in signed:
-        if kind == "CONFIRMS" and (why := new_work_refusal(number, lands_old, seat)):
+        if kind == "CONFIRMS" and (why := new_work_refusal(number, seat)):
             raise LetterRefused(why)
         repo = seat.parent / "house_checkout" / "main"
         if kind == "CONFIRMS" and (seat == SEAT or repo.exists()):
@@ -250,6 +286,7 @@ def write_letter(
     except FileExistsError:
         raise LetterRefused(f"{name} already exists: a letter is never overwritten (add to the title or write a new one)") from None
     record_signed(body, path, seat)
+    count_started([int(n) for kind, n, _ in _SIGNED.findall(body) if kind == "CONFIRMS"], seat)
     return path
 
 

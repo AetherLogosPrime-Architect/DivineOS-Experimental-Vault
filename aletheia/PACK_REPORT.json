@@ -1,6 +1,6 @@
 {
  "seat": "aletheia",
- "packed": "2027-01-01 06:51",
+ "packed": "2027-01-01 06:57",
  "kept": [
   {
    "path": "notes/00_INDEX.md",
@@ -253,11 +253,6 @@
    "sha256": "0ecf452d8a47394c0e370e8f49445333f946e2265953c2bfcf86cfbab85eedd8"
   },
   {
-   "path": "ledger/freeze_new_work.txt",
-   "bytes": 371,
-   "sha256": "8b5defd3cebf11086bf52cd40235c663237feb743af2b0fdcba9b5abc48a9530"
-  },
-  {
    "path": "ledger/handoff_archive/HANDOFF_through_2026-12-23.md",
    "bytes": 55309,
    "sha256": "32d75c2c89b12e2fe58d269900bf89ad8d4c8e939f2ebaeca6f71979a9039c24"
@@ -279,8 +274,8 @@
   },
   {
    "path": "ledger/his_sorted.txt",
-   "bytes": 1193,
-   "sha256": "f8853c1fc826709fdc6f9e69f32c27106e3aa156d7f9b80b860424e78fcdac8d"
+   "bytes": 1239,
+   "sha256": "4b72c7f3b07b2cd5012a4599c5b39a93fec71c29bc23855fb8b1f01e0ed24271"
   },
   {
    "path": "ledger/LENS_SWEEP_FINDINGS.md",
@@ -354,8 +349,8 @@
   },
   {
    "path": "ledger/owed.md",
-   "bytes": 5097,
-   "sha256": "7dbc0dd57382db32196fe781f11373560cbf8c357dd21ee85cb917fbfbf1bf44"
+   "bytes": 5240,
+   "sha256": "c832cf7f2dd2b2e41de69bba42ba7a6edaccc3ef0bfb57c09f7f96dd3b06206b"
   },
   {
    "path": "ledger/proof/letter_bell/bell_mutants.py",
@@ -2173,6 +2168,11 @@
    "sha256": "f0730ea704e68f5f0827dac9acf5248944013b571c5ce283bf7b434bba27e0fb"
   },
   {
+   "path": "ledger/two_for_one.json",
+   "bytes": 77,
+   "sha256": "249cb05aea475faa503e4ac5a4b3574fcfc43e4abeddf8e2b0242feb12185274"
+  },
+  {
    "path": "ledger/word_locks_2026-12-24.md",
    "bytes": 1650,
    "sha256": "a06600c2dcc54c819c2b821bf39c90ebe72ca56293f3557ef312ae4cc0a4bd01"
@@ -2554,8 +2554,8 @@
   },
   {
    "path": "tools/test_write_letter_freeze.py",
-   "bytes": 1398,
-   "sha256": "0627924de4818240d8b55b95cd52024b124a7d695c30a1af95137fa7d564777d"
+   "bytes": 2133,
+   "sha256": "e8ffc269578187de1be510681f8f88a548ddc3fcb7084bb33eae39486fbabfa4"
   },
   {
    "path": "tools/test_write_letter_held.py",
@@ -2604,8 +2604,8 @@
   },
   {
    "path": "tools/write_letter.py",
-   "bytes": 17793,
-   "sha256": "615218e5ab44a5bef4a999dc449516a570049dc3ccb3c214bada31518c12047c"
+   "bytes": 19384,
+   "sha256": "873ba92759cb6e67210c79d37a094a76ff29c9f64466398a2d0dbf12137afefc"
   },
   {
    "path": "void_drafts/BRIEF_FOR_BUILDERS.md",
@@ -2714,8 +2714,8 @@
   },
   {
    "path": "HANDOFF.md",
-   "bytes": 78461,
-   "sha256": "9323a6558a7f720a623d3537c826b28ee0c573495911fd9116af9906e4257146"
+   "bytes": 78647,
+   "sha256": "eaea874b57a3eddd1c9f854af0b8345623131702150400b9fd5cfdc478e78f4d"
   },
   {
    "path": "RITUAL.md",

@@ -490,3 +490,4 @@ Older handovers, whole: `ledger/handoff_archive/HANDOFF_through_2026-12-23.md`.
 - **2027-01-01 06:45 PT:** Counted window-only code: Aether 81 new + 101 changed, Aria 66 new + 130 changed, none in an open request. Changed ones unsorted.
 - **2027-01-01 06:45 PT:** Sorted them: none are old copies of main (0 of 101, 0 of 130).
 - **2027-01-01 06:51 PT:** His page rule (once per squeeze per event) done on my seat: pins and notes come once; wake starts the page afresh.
+- **2027-01-01 06:57 PT:** His rule: two older finished before one new. Enforced in write_letter (ledger/two_for_one.json); flat freeze removed. Ask pending: pass it to Aether and Aria.
