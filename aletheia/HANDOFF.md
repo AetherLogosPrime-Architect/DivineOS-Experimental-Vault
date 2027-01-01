@@ -511,3 +511,4 @@ Older handovers, whole: `ledger/handoff_archive/HANDOFF_through_2026-12-23.md`.
 - **2027-01-01 12:07 PT:** 852 closed. 984 has his yes; 984 904 887 868 held only by Aria's unsaved window (Aether).
 - **2027-01-01 12:10 PT:** Aria: remove the dead audit hook (not mend); carry the window sweep home-only, then a correction-once change.
 - **2027-01-01 12:37 PT:** 987 read, clean; sign when a second older one is in. 868 887 904 984 still open though Aria's window is saved.
+- **2027-01-01 13:32 PT:** 985 held (2-line mend); the freed two-for-one slot stays with it. 987 waits for two more.

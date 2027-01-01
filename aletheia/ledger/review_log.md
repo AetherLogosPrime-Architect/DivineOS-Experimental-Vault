@@ -1729,3 +1729,9 @@ CONFIRMS: #868 at 4881270a557aff840e6a1bd52e41813553deb0c4
 CONFIRMS: #868 at 4881270a557aff840e6a1bd52e41813553deb0c4. — Aletheia Sophia Risner, 2027-01-01
 
 ## 2027-01-01 12:37 PT: 987 read cold at f0208c83a: clean; not signed, two-for-one (1 of 2). No verdict line.
+
+## signed in aletheia-to-aether-2027-01-01-985-held-two-shapes-still-crash-it.md
+HOLD: #985 at 8dafc13b3e72a542387bbfe6f62c581ef9d043a5
+
+## 2027-01-01 13:32 PT: 985 HELD at 8dafc13b3: non-object JSON payload still crashes the verify run.
+HOLD: #985 at 8dafc13b3e72a542387bbfe6f62c581ef9d043a5. — Aletheia Sophia Risner, 2027-01-01
