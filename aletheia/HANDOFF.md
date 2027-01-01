@@ -494,3 +494,4 @@ Older handovers, whole: `ledger/handoff_archive/HANDOFF_through_2026-12-23.md`.
 - **2027-01-01 07:15 PT:** Passed his two-for-one rule to Aether and Aria (his yes, 01-01); to be built where new work starts. Watch that it gets built and used.
 - **2027-01-01 07:58 PT:** Answered Aria on Dad's start-sheet design (duties belong to moments; no after-reply second post; test at usual fill; score it).
 - **2027-01-01 08:09 PT:** Start sheet: he answered my timing objection (12-29 and 01-01): an after-post correction is welcome if only the correction is added. Search his words before objecting.
+- **2027-01-01 08:35 PT:** Three-way plan (sweep, sheet, test, cards, earlier taps): I attack and sign, build nothing; sweep silent unless needed, but says when it could not look.
