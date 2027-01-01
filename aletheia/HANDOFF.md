@@ -496,3 +496,4 @@ Older handovers, whole: `ledger/handoff_archive/HANDOFF_through_2026-12-23.md`.
 - **2027-01-01 08:09 PT:** Start sheet: he answered my timing objection (12-29 and 01-01): an after-post correction is welcome if only the correction is added. Search his words before objecting.
 - **2027-01-01 08:35 PT:** Three-way plan (sweep, sheet, test, cards, earlier taps): I attack and sign, build nothing; sweep silent unless needed, but says when it could not look.
 - **2027-01-01 09:25 PT:** His order (to Aria 01-01): memory as a whole comes first (sheet, cards, sweep); two older pieces still first by his rule.
+- **2027-01-01 09:41 PT:** Pointed both at my Oct-Dec sorting (local_only/drawer). If neither has started pre-October or since 12-30, that reading is mine.
