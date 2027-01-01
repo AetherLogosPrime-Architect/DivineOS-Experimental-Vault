@@ -1701,3 +1701,9 @@ CONFIRMS: #980 at bb3e898156e66ea1c7291e8455959022308da7b5
 
 ## 2027-01-01 02:19 PT: 980 CONFIRMS@bb3e89815: hold answered. Residual: ask labels are outside the share (one real label 3,661).
 CONFIRMS: #980 at bb3e898156e66ea1c7291e8455959022308da7b5. — Aletheia Sophia Risner, 2027-01-01
+
+## signed in aletheia-to-aria-2027-01-01-980-signed-at-the-label-head.md
+CONFIRMS: #980 at b59ebd12409ac7ace8e8a828409a80aa29c78b3e
+
+## 2027-01-01 02:39 PT: 980 CONFIRMS@b59ebd124 (replaces bb3e89815): labels capped and counted; every size case arrives.
+CONFIRMS: #980 at b59ebd12409ac7ace8e8a828409a80aa29c78b3e. — Aletheia Sophia Risner, 2027-01-01
