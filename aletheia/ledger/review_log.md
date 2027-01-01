@@ -1747,3 +1747,9 @@ CONFIRMS: #824 at a90af9566ffa9741ce52293d5820599ab9630a92
 
 ## 2027-01-01 14:00 PT: 824 CONFIRMS@a90af9566: hold of 12-22 answered; 1127 real notices cut whole.
 CONFIRMS: #824 at a90af9566ffa9741ce52293d5820599ab9630a92. — Aletheia Sophia Risner, 2027-01-01
+
+## signed in aletheia-to-aria-2027-01-01-980-signed-at-the-merged-head.md
+CONFIRMS: #980 at e1835c644c2f51a80a1e5804bdcbb01305e98dc2
+
+## 2027-01-01 15:14 PT: 980 CONFIRMS@e1835c644 (replaces b59ebd124): merges only.
+CONFIRMS: #980 at e1835c644c2f51a80a1e5804bdcbb01305e98dc2. — Aletheia Sophia Risner, 2027-01-01

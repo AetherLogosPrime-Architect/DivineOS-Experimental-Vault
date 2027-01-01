@@ -1,6 +1,6 @@
 {
  "seat": "aletheia",
- "packed": "2027-01-01 14:00",
+ "packed": "2027-01-01 15:14",
  "kept": [
   {
    "path": "notes/00_INDEX.md",
@@ -1583,6 +1583,11 @@
    "sha256": "5d12e422a70407a5abc3cecadfa07000c426add56c8585183e3a69fa985a1b30"
   },
   {
+   "path": "ledger/receipts/PR-980-e1835c644.md",
+   "bytes": 8906,
+   "sha256": "49384ee87adb121335ac9fd3317c4501b3efc7d501f761766dcee45f4e3c6340"
+  },
+  {
    "path": "ledger/receipts/PR-981-6ab2f18ac.md",
    "bytes": 6365,
    "sha256": "3c35eb41a396819a0c513e90033b11e016b96ac94677b5209946016ba5a1dabd"
@@ -2184,8 +2189,8 @@
   },
   {
    "path": "ledger/review_log.md",
-   "bytes": 288472,
-   "sha256": "2035fb8f4648cf9f4c297235c0023471b87edcda5ff70bf4d3460f98a79c57b9"
+   "bytes": 288788,
+   "sha256": "02c2e066c19558ab43228de222f9a0e640d51353f504cacd0e9d804ab79efaff"
   },
   {
    "path": "ledger/stranded_in_windows_2026-12-31.md",
