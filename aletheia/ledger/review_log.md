@@ -1777,3 +1777,5 @@ CONFIRMS: #986 at 306b78cc31362eb2c8ec5a38bb4d1d33df762234
 
 ## 2027-01-01 19:42 PT: 986 CONFIRMS@306b78cc3 (replaces ef15282d9): one guard test added.
 CONFIRMS: #986 at 306b78cc31362eb2c8ec5a38bb4d1d33df762234. — Aletheia Sophia Risner, 2027-01-01
+
+## 2027-01-02 night read: 988 f8fdf0574 and 987 cd40b558e read cold, clean; no verdict (two-for-one). Nothing local run beyond greps and merge checks; GitHub suite read. 990 c0a383ed8 is to ride inside 959.

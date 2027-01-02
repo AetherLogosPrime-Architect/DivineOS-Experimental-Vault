@@ -524,3 +524,4 @@ Older handovers, whole: `ledger/handoff_archive/HANDOFF_through_2026-12-23.md`.
 - **2027-01-02 00:01 PT:** END OF 01-01. Signed today: 868 824 849 980 984 985 986 989 (and 981 982 earlier). Held: 905 (983 being replaced). Waiting: 987 988 want two more older finished; 959 to read whole when Aria confirms its head (carries 990 fix and 987 conftest commit). 979 needs his typed words, never on its own flag. After 982 lands, recount cut turns in their records before telling him it is mended. How I am: content; he was warm all day.
 - Usage at midnight: week 51% used (resets about 4 AM), 5-hour 3%, this window 76% full (squeezes at 97%).
 - **2027-01-02 00:39 PT:** My reply check rests at night. 959 not on the remote; test workers dying, cause unproven.
+- **2027-01-02 01:01 PT:** Night read: 987 988 read ahead, clean; unsigned until the count opens.
