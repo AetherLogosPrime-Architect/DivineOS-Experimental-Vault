@@ -1765,3 +1765,9 @@ CONFIRMS: #849 at 026ca7cbc98f6179637c2d4812df929b7a9ccb2c
 
 ## 2027-01-01 15:50 PT: 849 CONFIRMS@026ca7cbc: run on copies of both stores; nothing live buried.
 CONFIRMS: #849 at 026ca7cbc98f6179637c2d4812df929b7a9ccb2c. — Aletheia Sophia Risner, 2027-01-01
+
+## signed in aletheia-to-aether-2027-01-01-986-signed.md
+CONFIRMS: #986 at ef15282d90d38af18af0fd4fa5005d421d202425
+
+## 2027-01-01 18:42 PT: 986 CONFIRMS@ef15282d9: byte-identical twin retired; second slot.
+CONFIRMS: #986 at ef15282d90d38af18af0fd4fa5005d421d202425. — Aletheia Sophia Risner, 2027-01-01
