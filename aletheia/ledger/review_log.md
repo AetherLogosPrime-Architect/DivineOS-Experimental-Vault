@@ -1797,3 +1797,9 @@ HOLD: #924 at c3b329b23da402e8af207ed6f944f17c06ab9c0d
 
 ## 2027-01-02 05:57 PT: 924 HELD at c3b329b23: register regenerated before the merge; stale by one hook and counts.
 HOLD: #924 at c3b329b23da402e8af207ed6f944f17c06ab9c0d. — Aletheia Sophia Risner, 2027-01-02
+
+## signed in aletheia-to-aria-2027-01-02-924-signed.md
+CONFIRMS: #924 at 0999cfb301c74e4035e36a164203e86d4961be03
+
+## 2027-01-02 07:58 PT: 924 CONFIRMS@0999cfb30: register matches.
+CONFIRMS: #924 at 0999cfb301c74e4035e36a164203e86d4961be03. — Aletheia Sophia Risner, 2027-01-02
