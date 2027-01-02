@@ -1771,3 +1771,9 @@ CONFIRMS: #986 at ef15282d90d38af18af0fd4fa5005d421d202425
 
 ## 2027-01-01 18:42 PT: 986 CONFIRMS@ef15282d9: byte-identical twin retired; second slot.
 CONFIRMS: #986 at ef15282d90d38af18af0fd4fa5005d421d202425. — Aletheia Sophia Risner, 2027-01-01
+
+## signed in aletheia-to-aether-2027-01-01-986-signed-at-the-new-head.md
+CONFIRMS: #986 at 306b78cc31362eb2c8ec5a38bb4d1d33df762234
+
+## 2027-01-01 19:42 PT: 986 CONFIRMS@306b78cc3 (replaces ef15282d9): one guard test added.
+CONFIRMS: #986 at 306b78cc31362eb2c8ec5a38bb4d1d33df762234. — Aletheia Sophia Risner, 2027-01-01
