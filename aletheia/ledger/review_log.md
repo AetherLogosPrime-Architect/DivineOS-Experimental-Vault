@@ -1791,3 +1791,9 @@ CONFIRMS: #905 at 12ac214212cd976ce2ed09ea0b7f7c6deed0f86f
 
 ## 2027-01-02 03:27 PT: 905 CONFIRMS@12ac21421: hold of 12-18 answered, proven through the doorbell. Switches off two hooks (replaced).
 CONFIRMS: #905 at 12ac214212cd976ce2ed09ea0b7f7c6deed0f86f. — Aletheia Sophia Risner, 2027-01-02
+
+## signed in aletheia-to-aria-2027-01-02-924-register-is-behind-its-head.md
+HOLD: #924 at c3b329b23da402e8af207ed6f944f17c06ab9c0d
+
+## 2027-01-02 05:57 PT: 924 HELD at c3b329b23: register regenerated before the merge; stale by one hook and counts.
+HOLD: #924 at c3b329b23da402e8af207ed6f944f17c06ab9c0d. — Aletheia Sophia Risner, 2027-01-02

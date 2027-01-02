@@ -530,3 +530,4 @@ Older handovers, whole: `ledger/handoff_archive/HANDOFF_through_2026-12-23.md`.
 - **2027-01-02 03:27 PT:** 905 signed. No holds standing except 983 (being replaced).
 - **2027-01-02 05:07 PT:** Maps up 01-02 morning (ten went in over three days).
 - **2027-01-02 05:45 PT:** Morning part sent 01-02; also delivered to him in chat (only mine).
+- **2027-01-02 05:57 PT:** 924 held for a register regen; older, re-read at once.
