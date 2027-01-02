@@ -858,5 +858,33 @@
  "983": {
   "is": "Work must say which of Dad's requests it answers",
   "did": "The requests were listed but tying work to one could be skipped. It would now be required while any request is open. The same step already runs in the live copies, so this is being redone from those."
+ },
+ "984": {
+  "is": "Memory now reads what Dad says, not the pile of chatter around it",
+  "did": "Their memory was searching a lump of their own status lines with Dad's words buried inside, so his words were barely read. His message is now searched by itself."
+ },
+ "985": {
+  "is": "One checker for the permanent record instead of two",
+  "did": "A second checker nothing ever used is put away. The one that runs now lists a damaged entry and keeps checking the rest, instead of stopping dead."
+ },
+ "986": {
+  "is": "A duplicate copy of one of the checks is put away",
+  "did": "Two identical copies of the same check existed and only one was used. The unused one is kept in the archive, and a new test stops a second copy creeping back."
+ },
+ "987": {
+  "is": "An old word-matching stop is put away",
+  "did": "A stop that judged by matching words, and that nothing used, is moved to the archive. It also stops tests from accidentally working on the real project."
+ },
+ "988": {
+  "is": "Two unused programs are put away",
+  "did": "A listening server nobody started and an early health monitor that measured things no longer there are moved to the archive. Nothing is deleted."
+ },
+ "989": {
+  "is": "A plain-words page on the clean-up of the little programs can now be opened",
+  "did": "It was built for Dad and ran only in Aria's copy. It is now reachable from the main system, and each use is recorded."
+ },
+ "990": {
+  "is": "A start-up message no longer breaks other commands",
+  "did": "A notice printed the first time the system ran got mixed into other output and broke it. It now goes to the side channel. Folded into an older change."
  }
 }

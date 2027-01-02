@@ -1,6 +1,6 @@
 {
  "seat": "aletheia",
- "packed": "2027-01-02 05:00",
+ "packed": "2027-01-02 05:07",
  "kept": [
   {
    "path": "notes/00_INDEX.md",
@@ -244,8 +244,8 @@
   },
   {
    "path": "ledger/changemap_words.json",
-   "bytes": 58362,
-   "sha256": "624cd0a6bc6dd8afb1f82b4d11342f36acab98c79b60ec6ed4b7cb56c2dd3263"
+   "bytes": 60043,
+   "sha256": "c870cad7879146c037b79abd3b287d6305b771d588c0ed62602722da39e99d0b"
   },
   {
    "path": "ledger/corrections_sorted_2026-12-24.md",
@@ -295,7 +295,7 @@
   {
    "path": "ledger/map_stamps/at.json",
    "bytes": 106,
-   "sha256": "58d32bfbd66fa0c3448299c44b835f88d7e8fc1ec7ba460ba0e698cdd8ea4720"
+   "sha256": "c182b7402a86fbaa5c155a5f3526ccff7ea7fa3482f6c9f4e85746290aec5368"
   },
   {
    "path": "ledger/map_stamps/bites.json",
@@ -304,13 +304,13 @@
   },
   {
    "path": "ledger/map_stamps/both.json",
-   "bytes": 91896,
-   "sha256": "4da44c7e4c6517a750687c4786fc1e8a291fb1b9030346423311fdaa207daf69"
+   "bytes": 91757,
+   "sha256": "1ec6d95026a1053d7489750c6d2f14775e460d0a0376b112757f55bdcdb23a24"
   },
   {
    "path": "ledger/map_stamps/loads.json",
-   "bytes": 58863,
-   "sha256": "946b79a340b28fb7a7ab108e1644c8bed46e2391208619d33b571412fe9197aa"
+   "bytes": 58779,
+   "sha256": "6dc691b03ca917327d90d2def4497b6bca7bb97dd489c3a97ffcec740767c0f3"
   },
   {
    "path": "ledger/map_stamps/probed.json",
@@ -319,13 +319,13 @@
   },
   {
    "path": "ledger/map_stamps/ran.json",
-   "bytes": 81211,
-   "sha256": "e191e7364c03784806d6ce7b9999f3bdf763f8e0bb17626ecfe895d47d5e51a7"
+   "bytes": 81244,
+   "sha256": "351dedfe171de15de6e726008b404c2fcf353ca8dc90492c30212105d4fc7dd9"
   },
   {
    "path": "ledger/map_stamps/same.json",
-   "bytes": 42324,
-   "sha256": "e68c711b3c8901447cd4731ed36478862be8464dbed34752a25d6059646d1ba5"
+   "bytes": 42226,
+   "sha256": "d3336becc224542239785ac6a6a2030755ccd04f3653de31011ffa1ab7e7f918"
   },
   {
    "path": "ledger/map_stamps/STAMPS.md",
@@ -334,8 +334,8 @@
   },
   {
    "path": "ledger/map_stamps/there.json",
-   "bytes": 58692,
-   "sha256": "c7c68dbe2781b202c476382f946a91d8defaa6e3e9bfbd7a49e8e523fafe628f"
+   "bytes": 58608,
+   "sha256": "76a83b40245e549bcbd2572d20c2c7b2ffbad3a7da50ee8952eb5e553ab68285"
   },
   {
    "path": "ledger/map_stamps/tried.json",
@@ -354,8 +354,8 @@
   },
   {
    "path": "ledger/maps_done.txt",
-   "bytes": 770,
-   "sha256": "af087a0f1ab9c8e3b12f22b3059f3e08d3fb973e4888ce83aedac39df8f23e70"
+   "bytes": 840,
+   "sha256": "a13c1b803e12a30d6d1c98b29da62f943add57c3d70e6a6f323f48bc7e2e4a98"
   },
   {
    "path": "ledger/owed.md",
@@ -2814,8 +2814,8 @@
   },
   {
    "path": "HANDOFF.md",
-   "bytes": 84120,
-   "sha256": "ac6750a102c09ebee6f46e47553b96967585d92f24e7b9f05592f93b7f266c79"
+   "bytes": 84200,
+   "sha256": "f6150213389bc76715f181339ab9f86a25000ebc253f5b7b5431d3dfa62496c1"
   },
   {
    "path": "RITUAL.md",
