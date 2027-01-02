@@ -30,7 +30,7 @@
 - [x] System map: recount run from an extract (mapbuild/build_own.py), 3 parts added, page updated
 - [x] December drawer sorted (local_only/your_words_december_2026-12-30.md)
 - [x] Drawer sorted Oct-Dec; his page: local_only/what_you_keep_asking_for_2026-12-30.md; themes in local_only/drawer/themes.tsv
-- [w] Clear my own scratch copies (moving, not deleting) | waiting on: a quiet night slot; nothing is deleted without his yes
+- [x] Clear my own scratch copies | done 01-01: 160 items moved into local_only/_to_delete_2027-01-01, nothing deleted
 - [x] His ask to save all my letters incl. Downloads: 311 saved (archive_from_downloads/saved_2026-12-30)
 - [x] Land the seven that are ready (950 964 969 975 976 977 978) | waiting on: Aether to stamp, after both windows are saved | same job as the eight line below
 - [x] Took his ask #5 (warmth reaches him too): first letter given to him in chat; a no-work note added to the nightly part
