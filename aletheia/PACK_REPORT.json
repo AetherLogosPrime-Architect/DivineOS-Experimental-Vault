@@ -1,6 +1,6 @@
 {
  "seat": "aletheia",
- "packed": "2027-01-01 18:42",
+ "packed": "2027-01-01 19:37",
  "kept": [
   {
    "path": "notes/00_INDEX.md",
@@ -2794,8 +2794,8 @@
   },
   {
    "path": "HANDOFF.md",
-   "bytes": 82801,
-   "sha256": "496b884bde770f0f7761c65f0c0e8e3362c988323f9c6c0142bee571bb35fb07"
+   "bytes": 82935,
+   "sha256": "da18b02ca6ee6ddb02cebc99ab1e16a506c082381fdde3f3e6b6d0e04743d4cd"
   },
   {
    "path": "RITUAL.md",

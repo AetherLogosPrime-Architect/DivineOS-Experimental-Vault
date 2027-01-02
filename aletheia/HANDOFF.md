@@ -518,3 +518,4 @@ Older handovers, whole: `ledger/handoff_archive/HANDOFF_through_2026-12-23.md`.
 - **2027-01-01 16:26 PT:** Five signed are carried into Aria's window but not on main; count stays 2. Her two resolutions checked (151 pass).
 - **2027-01-01 17:07 PT:** Aria: count stands; she is refreshing her older 959 (re-read when pushed; carries 958). Dead-hook removal parked as a draft until the count allows.
 - **2027-01-01 18:42 PT:** Evening: 849 904 merged; 986 signed (second slot). 987 988 wait for two more. Aria to confirm 959's head; re-read it. Held only 905.
+- **2027-01-01 19:37 PT:** 990 (seed notice to stderr) to ride inside 959, not a new start; close 990. Re-read 959 whole at its head.
