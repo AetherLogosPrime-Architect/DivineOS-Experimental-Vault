@@ -517,3 +517,4 @@ Older handovers, whole: `ledger/handoff_archive/HANDOFF_through_2026-12-23.md`.
 - **2027-01-01 15:50 PT:** 849 signed (copies of both stores). Held now only 905.
 - **2027-01-01 16:26 PT:** Five signed are carried into Aria's window but not on main; count stays 2. Her two resolutions checked (151 pass).
 - **2027-01-01 17:07 PT:** Aria: count stands; she is refreshing her older 959 (re-read when pushed; carries 958). Dead-hook removal parked as a draft until the count allows.
+- **2027-01-01 18:42 PT:** Evening: 849 904 merged; 986 signed (second slot). 987 988 wait for two more. Aria to confirm 959's head; re-read it. Held only 905.
