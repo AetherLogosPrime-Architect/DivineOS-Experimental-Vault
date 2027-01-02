@@ -531,3 +531,4 @@ Older handovers, whole: `ledger/handoff_archive/HANDOFF_through_2026-12-23.md`.
 - **2027-01-02 05:07 PT:** Maps up 01-02 morning (ten went in over three days).
 - **2027-01-02 05:45 PT:** Morning part sent 01-02; also delivered to him in chat (only mine).
 - **2027-01-02 05:57 PT:** 924 held for a register regen; older, re-read at once.
+- **2027-01-02 07:55 PT:** He asked the pull request status: 31 open, 27 signed waiting, 983 held, 924 mended (re-read), 987 988 wait. Asked Aether which wait only on his yes; bring him that list.
