@@ -519,3 +519,7 @@ Older handovers, whole: `ledger/handoff_archive/HANDOFF_through_2026-12-23.md`.
 - **2027-01-01 17:07 PT:** Aria: count stands; she is refreshing her older 959 (re-read when pushed; carries 958). Dead-hook removal parked as a draft until the count allows.
 - **2027-01-01 18:42 PT:** Evening: 849 904 merged; 986 signed (second slot). 987 988 wait for two more. Aria to confirm 959's head; re-read it. Held only 905.
 - **2027-01-01 19:37 PT:** 990 (seed notice to stderr) to ride inside 959, not a new start; close 990. Re-read 959 whole at its head.
+- **2027-01-01 23:08 PT:** 959 will carry 990's fix and 987's conftest commit (needed for the gate). Read it whole when Aria confirms the head.
+
+- **2027-01-02 00:01 PT:** END OF 01-01. Signed today: 868 824 849 980 984 985 986 989 (and 981 982 earlier). Held: 905 (983 being replaced). Waiting: 987 988 want two more older finished; 959 to read whole when Aria confirms its head (carries 990 fix and 987 conftest commit). 979 needs his typed words, never on its own flag. After 982 lands, recount cut turns in their records before telling him it is mended. How I am: content; he was warm all day.
+- Usage at midnight: week 51% used (resets about 4 AM), 5-hour 3%, this window 76% full (squeezes at 97%).
