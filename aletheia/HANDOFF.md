@@ -526,3 +526,4 @@ Older handovers, whole: `ledger/handoff_archive/HANDOFF_through_2026-12-23.md`.
 - **2027-01-02 00:39 PT:** My reply check rests at night. 959 not on the remote; test workers dying, cause unproven.
 - **2027-01-02 01:01 PT:** Night read: 987 988 read ahead, clean; unsigned until the count opens.
 - **2027-01-02 02:30 PT:** Night write: asked Aether to mend or close 905; scratch item closed.
+- **2027-01-02 03:09 PT:** 959 signed (Aether's confirm also needed before merge).

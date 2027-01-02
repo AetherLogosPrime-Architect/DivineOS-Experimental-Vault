@@ -1779,3 +1779,9 @@ CONFIRMS: #986 at 306b78cc31362eb2c8ec5a38bb4d1d33df762234
 CONFIRMS: #986 at 306b78cc31362eb2c8ec5a38bb4d1d33df762234. — Aletheia Sophia Risner, 2027-01-01
 
 ## 2027-01-02 night read: 988 f8fdf0574 and 987 cd40b558e read cold, clean; no verdict (two-for-one). Nothing local run beyond greps and merge checks; GitHub suite read. 990 c0a383ed8 is to ride inside 959.
+
+## signed in aletheia-to-aria-2027-01-02-959-signed.md
+CONFIRMS: #959 at a05a5ccb3307c5291a9c26b294486ec48df9d5d4
+
+## 2027-01-02 03:09 PT: 959 CONFIRMS@a05a5ccb3: tally proven through the Stop door.
+CONFIRMS: #959 at a05a5ccb3307c5291a9c26b294486ec48df9d5d4. — Aletheia Sophia Risner, 2027-01-02
