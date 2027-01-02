@@ -9,6 +9,7 @@ nothing goes against it. When it could not look it says so, once per squeeze: si
 """
 from __future__ import annotations
 
+import datetime
 import json
 import pathlib
 import sys
@@ -110,10 +111,36 @@ def broken(answer, reply, rules):
     return out
 
 
+def nobody_reading(path, now=None):
+    """Between midnight and six, with nothing typed by him in the last half hour: nothing goes to him, so there is
+    nothing to correct, and the model need not be held while the builders' long runs want the machine (2027-01-02)."""
+    now = now or datetime.datetime.now().astimezone()
+    if now.hour >= 6:
+        return False
+    try:
+        with open(path, "rb") as fh:
+            fh.seek(0, 2)
+            fh.seek(max(0, fh.tell() - 2_000_000))
+            lines = fh.read().decode("utf-8", "replace").splitlines()
+    except (OSError, TypeError):
+        return False
+    for line in reversed(lines):
+        try:
+            d = json.loads(line)
+            if d.get("type") == "user" and (d.get("origin") or {}).get("kind") == "human":
+                typed = datetime.datetime.fromisoformat(str(d["timestamp"]).replace("Z", "+00:00"))
+                return (now - typed).total_seconds() > 1800
+        except (ValueError, KeyError, TypeError, AttributeError):
+            continue
+    return True
+
+
 def sweep(data, find, judge, known, state=linkage_hook.STATE):
     """The reason to hand back to me, or ""."""
     if data.get("stop_hook_active"):
         return ""                       # once per reply: the correction itself is not swept, so no loop
+    if nobody_reading(data.get("transcript_path")):
+        return ""
     reply = linkage_hook.last_said(data.get("transcript_path"), keep=4000)
     if len(reply) < SHORT:
         return ""

@@ -1,6 +1,6 @@
 {
  "seat": "aletheia",
- "packed": "2027-01-02 00:00",
+ "packed": "2027-01-02 00:39",
  "kept": [
   {
    "path": "notes/00_INDEX.md",
@@ -2409,8 +2409,8 @@
   },
   {
    "path": "tools/reply_sweep.py",
-   "bytes": 8167,
-   "sha256": "3207bbdf64ecc25f99338bb42fdd05b8b87003c0c739d18246b5505e1978c4a8"
+   "bytes": 9302,
+   "sha256": "757302040c969c3c735df191fc21ce152db99b10a28acc8ef67e32137bebee3e"
   },
   {
    "path": "tools/retired_lines.py",
@@ -2584,8 +2584,8 @@
   },
   {
    "path": "tools/test_reply_sweep.py",
-   "bytes": 3408,
-   "sha256": "c2381530175de244ac83d17d25dfa7f7e19b4eeb4c895ed5ef75f2d6b8f36e59"
+   "bytes": 4261,
+   "sha256": "98d1bd6e87db8bb22c61e943144e23bb90dcf53876951463b7ba820a135754e1"
   },
   {
    "path": "tools/test_retired_lines.py",
