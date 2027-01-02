@@ -1,6 +1,6 @@
 {
  "seat": "aletheia",
- "packed": "2027-01-02 05:57",
+ "packed": "2027-01-02 07:55",
  "kept": [
   {
    "path": "notes/00_INDEX.md",
@@ -284,8 +284,8 @@
   },
   {
    "path": "ledger/his_sorted.txt",
-   "bytes": 1749,
-   "sha256": "0b22d4a0a3bba398787550c5440a73f1c9c70965e7bff7b3491768938d674d0f"
+   "bytes": 1791,
+   "sha256": "89339266d26725856b3b5070b09aa0321fc82144ece0a2e2a50186054fc0affe"
   },
   {
    "path": "ledger/LENS_SWEEP_FINDINGS.md",
